@@ -11,11 +11,21 @@ fi
 uv sync --index-url "${PYPI_MIRROR:-https://pypi.org/simple/}"
 yarn --frozen-lockfile --production
 
-# Install theme submodule and vendor assets
-PREBUILD_NETLIFY=1 scripts/pre-build/install-theme.sh
+# Clone mkdocs-material theme directly (avoids git submodule exit 128 on Vercel)
+rm -rf mkdocs-material
+git clone --depth=1 https://github.com/OI-wiki/mkdocs-material.git mkdocs-material
+bash scripts/pre-build/install-theme-vendor.sh
 
-# Inject git hash into mkdocs.yml
-git rev-parse --short HEAD | xargs -I % sed -i "s/githash: ''/githash: '%'/g" mkdocs.yml || true
+# Inject git hash into mkdocs.yml without failing if .git is absent
+GITHASH="${VERCEL_GIT_COMMIT_SHA:-}"
+if [[ -n "$GITHASH" ]]; then
+    GITHASH="${GITHASH:0:7}"
+elif git rev-parse --short HEAD &> /dev/null; then
+    GITHASH="$(git rev-parse --short HEAD)"
+else
+    GITHASH="vercel"
+fi
+sed -i "s/githash: ''/githash: '${GITHASH}'/g" mkdocs.yml
 
 # Dynamically set site_url for Vercel preview/production URLs
 DEPLOY_HOST="${VERCEL_PROJECT_PRODUCTION_URL:-${VERCEL_URL:-}}"
