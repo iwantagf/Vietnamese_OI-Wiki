@@ -3,7 +3,7 @@
 Tên đầy đủ của Cây Chủ tịch là Cây phân đoạn giá trị bền bỉ (Persistent Segment Tree trên miền giá trị), tham khảo [thảo luận trên Zhihu](https://www.zhihu.com/question/59195374).
 
 ???+ warning "Về Cây phân đoạn hàm (Functional Segment Tree)"
-    **Cây phân đoạn hàm** là cây phân đoạn sử dụng tư duy lập trình hàm. Trong tư duy lập trình hàm, các phép tính máy tính được xem như các hàm toán học, và tránh các trạng thái hoặc biến có thể thay đổi. Không khó để nhận ra rằng cây phân đoạn hàm là [bền bỉ hoàn toàn](persistent.md#完全可持久化-fully-persistent).
+    **Cây phân đoạn hàm** là cây phân đoạn sử dụng tư duy lập trình hàm. Trong tư duy lập trình hàm, các phép tính máy tính được xem như các hàm toán học, và tránh các trạng thái hoặc biến có thể thay đổi. Không khó để nhận ra rằng cây phân đoạn hàm là [bền bỉ hoàn toàn](persistent.md#bền-bỉ-hoàn-toàn-fully-persistent).
 
 ## Giới thiệu
 

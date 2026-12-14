@@ -8,7 +8,7 @@ $$
 \left\lfloor\dfrac{ai+b}{c}\right\rfloor
 $$
 
-Ý tưởng chính của thuật toán là tận dụng cấu trúc đệ quy tự nhiên của phân số để đưa bài toán về các bài toán có quy mô nhỏ hơn và giải bằng đệ quy. Do cấu trúc đệ quy của phân số có [liên hệ](./continued-fraction.md#连分数表示的求法) trực tiếp với [thuật toán Euclid](./gcd.md#欧几里得算法), nên phương pháp tính tổng này cũng được gọi là thuật toán tựa Euclid.
+Ý tưởng chính của thuật toán là tận dụng cấu trúc đệ quy tự nhiên của phân số để đưa bài toán về các bài toán có quy mô nhỏ hơn và giải bằng đệ quy. Do cấu trúc đệ quy của phân số có [liên hệ](./continued-fraction.md#cách-tìm-biểu-diễn-liên-phân-số) trực tiếp với [thuật toán Euclid](./gcd.md#thuật-toán-euclid), nên phương pháp tính tổng này cũng được gọi là thuật toán tựa Euclid.
 
 Vì các phương pháp như [liên phân số](./continued-fraction.md) và [cây Stern–Brocot](./stern-brocot.md) cũng mô tả cấu trúc đệ quy của phân số, nên những bài toán giải được bằng thuật toán tựa Euclid thông thường cũng có thể giải bằng các phương pháp này. So với các phương pháp đó, thuật toán tựa Euclid thường dễ hiểu hơn và có phần cài đặt ngắn gọn hơn.
 
@@ -63,7 +63,7 @@ $$
 \end{aligned}
 $$
 
-Trong quá trình biến đổi, ta đã sử dụng nhiều lần các tính chất của [hàm làm tròn](./basic.md#取整函数). Thay điều kiện đã biến đổi vào, biểu thức ban đầu có thể viết thành:
+Trong quá trình biến đổi, ta đã sử dụng nhiều lần các tính chất của [hàm làm tròn](./basic.md#hàm-làm-tròn). Thay điều kiện đã biến đổi vào, biểu thức ban đầu có thể viết thành:
 
 $$
 \begin{aligned}
@@ -138,7 +138,7 @@ $$
 
 Thuật toán đệ quy này hoạt động hiệu quả chủ yếu vì hai lý do:
 
--   Thứ nhất, hệ số góc của đường thẳng liên tục được lấy phần lẻ rồi lấy nghịch đảo, điều này tương đương với việc tính [khai triển liên phân số](./continued-fraction.md#连分数表示的求法) của hệ số góc $k=a/c$. Vì độ dài khai triển liên phân số của một phân số hữu tỉ là $O(\log\min\{a,c\})$, nên quá trình này chắc chắn kết thúc sau $O(\log\min\{a,c\})$ bước;
+-   Thứ nhất, hệ số góc của đường thẳng liên tục được lấy phần lẻ rồi lấy nghịch đảo, điều này tương đương với việc tính [khai triển liên phân số](./continued-fraction.md#cách-tìm-biểu-diễn-liên-phân-số) của hệ số góc $k=a/c$. Vì độ dài khai triển liên phân số của một phân số hữu tỉ là $O(\log\min\{a,c\})$, nên quá trình này chắc chắn kết thúc sau $O(\log\min\{a,c\})$ bước;
 -   Thứ hai, vì mỗi lần lật hệ trục tọa độ thì hệ số góc của đường thẳng đều nhỏ hơn $1$, nên theo trực giác ta có $m<n$, tức là sau một vòng lặp như vậy, phạm vi hoành độ luôn bị thu hẹp lại. Trong phần tính toán độ phức tạp ở trên, phân tích chặt chẽ đã chỉ ra rằng sau mỗi hai vòng lặp, $S=mn$ giảm đi ít nhất một nửa, do đó quá trình này chắc chắn kết thúc sau $O(\log n)$ bước.
 
 Đây cũng là lý do độ phức tạp của thuật toán tựa Euclid khi hệ số góc là số hữu tỉ là $O(\log\min\{a,c,n\})$.
@@ -295,7 +295,7 @@ Sử dụng trực quan hình học tương tự, có thể mở rộng thuật 
     f(a,b,c,n) = nm - f(ca,-cb,a^2r-b^2,m).
     $$
     
-    Để tránh tràn số nguyên, mỗi lần cần chia cả $a,b,c$ cho ước chung lớn nhất của chúng. Vì quá trình tính toán này hoàn toàn giống với quá trình tính liên phân số của $k$, nên theo [lý thuyết liên phân số](./continued-fraction.md#二次无理数), chỉ cần đảm bảo $\gcd(a,b,c)=1$ thì chúng chắc chắn nằm trong phạm vi kiểu số nguyên trong suốt quá trình tính. Ngoài ra, mặc dù $(a,b,c,n)$ không bị tràn, nhưng với giới hạn dữ liệu của bài này, $f(a,b,c,n)$ có thể vượt quá phạm vi số nguyên $64$-bit; cứ để tràn số tự nhiên là được, không cần xử lý thêm, vì kết quả cuối cùng chắc chắn nằm trong đoạn $[-n,n]$.
+    Để tránh tràn số nguyên, mỗi lần cần chia cả $a,b,c$ cho ước chung lớn nhất của chúng. Vì quá trình tính toán này hoàn toàn giống với quá trình tính liên phân số của $k$, nên theo [lý thuyết liên phân số](./continued-fraction.md#số-vô-tỷ-bậc-hai), chỉ cần đảm bảo $\gcd(a,b,c)=1$ thì chúng chắc chắn nằm trong phạm vi kiểu số nguyên trong suốt quá trình tính. Ngoài ra, mặc dù $(a,b,c,n)$ không bị tràn, nhưng với giới hạn dữ liệu của bài này, $f(a,b,c,n)$ có thể vượt quá phạm vi số nguyên $64$-bit; cứ để tràn số tự nhiên là được, không cần xử lý thêm, vì kết quả cuối cùng chắc chắn nằm trong đoạn $[-n,n]$.
     
     Mặc dù hệ số góc không bao giờ bằng $0$, độ phức tạp của thuật toán vẫn là $O(\log n)$, điều này dễ dàng thấy từ lập luận về độ phức tạp của thuật toán ở trên.
     
@@ -307,7 +307,7 @@ Sử dụng trực quan hình học tương tự, có thể mở rộng thuật 
     Cho các số nguyên dương $a,b,c,d$, tìm phân số tối giản $p/q$ thỏa mãn $a/b<p/q<c/d$ sao cho $(q,p)$ có thứ tự từ điển nhỏ nhất.
 
 ??? note "Lời giải"
-    Bài toán này cũng là một ứng dụng kinh điển của [cây Stern–Brocot](./stern-brocot.md), lời giải liên quan có thể xem [tại đây](./continued-fraction.md#连分数的树). Vì nó chỉ phụ thuộc vào cấu trúc đệ quy của phân số, nên cũng có thể giải bằng phương pháp tương tự thuật toán Euclid, do đó cũng có thể xem như một ứng dụng của thuật toán tựa Euclid.
+    Bài toán này cũng là một ứng dụng kinh điển của [cây Stern–Brocot](./stern-brocot.md), lời giải liên quan có thể xem [tại đây](./continued-fraction.md#cây-của-liên-phân-số). Vì nó chỉ phụ thuộc vào cấu trúc đệ quy của phân số, nên cũng có thể giải bằng phương pháp tương tự thuật toán Euclid, do đó cũng có thể xem như một ứng dụng của thuật toán tựa Euclid.
     
     Nếu giữa $a/b$ và $c/d$ (không tính hai đầu mút) tồn tại ít nhất một số tự nhiên, có thể lấy ngay $(q,p)=(1,\lfloor a/b\rfloor+1)$. Ngược lại, chắc chắn có
     
@@ -315,7 +315,7 @@ Sử dụng trực quan hình học tương tự, có thể mở rộng thuật 
     \left\lfloor\dfrac{a}{b}\right\rfloor \le \dfrac{a}{b} <\dfrac{p}{q} <\dfrac{c}{d}\le\left\lfloor\dfrac{a}{b}\right\rfloor+1.
     $$
     
-    Từ bất đẳng thức này có thể thấy phần nguyên của $p/q$ được xác định là $\lfloor a/b\rfloor$; trực tiếp khử phần nguyên này đi rồi lấy nghịch đảo toàn bộ để xác định phần lẻ của nó. Đây chính là [phương pháp cơ bản](./continued-fraction.md#连分数表示的求法) để xác định liên phân số của $p/q$. Nếu đáp án cuối cùng là $p/q$, thì độ phức tạp thời gian của thuật toán là $O(\log\min\{p,q\})$.
+    Từ bất đẳng thức này có thể thấy phần nguyên của $p/q$ được xác định là $\lfloor a/b\rfloor$; trực tiếp khử phần nguyên này đi rồi lấy nghịch đảo toàn bộ để xác định phần lẻ của nó. Đây chính là [phương pháp cơ bản](./continued-fraction.md#cách-tìm-biểu-diễn-liên-phân-số) để xác định liên phân số của $p/q$. Nếu đáp án cuối cùng là $p/q$, thì độ phức tạp thời gian của thuật toán là $O(\log\min\{p,q\})$.
     
     Ở đây có một chi tiết nhỏ cần lưu ý: liệu phân số có thứ tự từ điển nhỏ nhất thu được sau khi lấy nghịch đảo có đúng là phân số có thứ tự từ điển nhỏ nhất trước khi lấy nghịch đảo hay không. Nói cách khác, trong số các phân số $p/q$ thỏa mãn $a/b<p/q<c/d$, phân số có $(q,p)$ nhỏ nhất theo thứ tự từ điển có đồng thời là phân số có $(p,q)$ nhỏ nhất theo thứ tự từ điển hay không. Giả sử ngược lại, gọi $p/q$ là phân số có $(q,p)$ nhỏ nhất theo thứ tự từ điển, nhưng $r/s\neq p/q$ mới là phân số có $(r,s)$ nhỏ nhất theo thứ tự từ điển. Khi đó chắc chắn có $r<p$ và $q<s$. Nhưng điều này dẫn đến
     
@@ -366,7 +366,7 @@ Tất nhiên, định nghĩa như vậy cần xét thêm một loạt các trư�
 
 Nếu có chỗ nào chưa rõ trong mô tả trực quan hình học, có thể tham khảo định nghĩa bằng phương pháp đại số ở trên để hỗ trợ hiểu bài. Mô tả trực quan hình học sẽ giúp ích cho việc hiểu quá trình hoạt động của thuật toán ở phần sau.
 
-Ý tưởng cơ bản của thuật toán Euclid vạn năng là coi cả $U$ và $R$ trong dãy thao tác là các phần tử trong một [vị nhóm (monoid)](../algebra/basic.md#群), xem toàn bộ dãy thao tác như tích của các phần tử trong vị nhóm đó, và đáp án cuối cùng của bài toán sẽ liên quan đến tích này.
+Ý tưởng cơ bản của thuật toán Euclid vạn năng là coi cả $U$ và $R$ trong dãy thao tác là các phần tử trong một [vị nhóm (monoid)](../algebra/basic.md#nhóm), xem toàn bộ dãy thao tác như tích của các phần tử trong vị nhóm đó, và đáp án cuối cùng của bài toán sẽ liên quan đến tích này.
 
 Chẳng hạn, trong bài toán này, có thể định nghĩa vector trạng thái $v = (1,y,\sum y)$, biểu thị trạng thái hiện tại sau khi bắt đầu từ gốc tọa độ và trải qua một số lần cắt đường lưới lên trên và sang phải. Trong đó, thành phần thứ nhất là hằng số, thành phần thứ hai là tung độ $y$, và thành phần thứ ba là tổng cần tìm. Ban đầu, ta có $v=(1,0,0)$. Mỗi lần cắt đường lưới lên trên, tung độ tăng thêm $1$, tức là tương đương với việc nhân bên phải vector trạng thái với ma trận
 
@@ -688,7 +688,7 @@ Sử dụng thuật toán Euclid vạn năng có thể thu được cài đặt 
         F(k,n,U,R) = F(k^{-1},m,R,U)R^{n-\lfloor k^{-1}m\rfloor}.
         $$
     
-    Trong thuật toán, quá trình lặp của $k$ thực chất chính là đang tìm khai triển liên phân số của $\sqrt{r}$. Để làm điều này, có thể áp dụng [thuật toán PQa](./pell-equation.md#pqa-算法). Quá trình tìm liên phân số và quá trình lặp của thuật toán Euclid vạn năng có thể được thực hiện đồng thời.
+    Trong thuật toán, quá trình lặp của $k$ thực chất chính là đang tìm khai triển liên phân số của $\sqrt{r}$. Để làm điều này, có thể áp dụng [thuật toán PQa](./pell-equation.md#thuật-toán-pqa). Quá trình tìm liên phân số và quá trình lặp của thuật toán Euclid vạn năng có thể được thực hiện đồng thời.
     
     Tương tự trường hợp của thuật toán tựa Euclid, độ phức tạp của thuật toán vẫn là $O(\log n)$.
     

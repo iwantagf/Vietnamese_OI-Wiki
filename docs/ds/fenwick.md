@@ -754,7 +754,7 @@ Nhờ vậy, độ phức tạp thời gian giảm xuống còn $\Theta(\log n)$
 
 ### Cặp nghịch thế toàn cục (Thứ tự bộ phận 2 chiều toàn cục)
 
-Đọc thêm và tham khảo cài đặt tại: [Cặp nghịch thế](../math/permutation.md#逆序数)
+Đọc thêm và tham khảo cài đặt tại: [Cặp nghịch thế](../math/permutation.md#số-nghịch-thế)
 
 Cặp nghịch thế toàn cục cũng có thể được giải quyết khéo léo bằng Fenwick Tree trọng số. Bài toán như sau: cho dãy $a$ độ dài $n$, tìm số lượng cặp chỉ số $(i, j)$ trong $a$ thỏa mãn $i < j$ và $a[i] > a[j]$.
 
@@ -800,7 +800,7 @@ Ngoài ra, đối với bài toán cặp nghịch thế ban đầu, còn một c
 
 Lý do: các phần tử xuất hiện trong $b[x + 1 \ldots V]$ chắc chắn lớn hơn $x = a[j]$ hiện tại, và việc duyệt xuôi $j$ tự nhiên đảm bảo các phần tử đã có trong mảng trọng số này có chỉ số $i$ trên mảng gốc nhỏ hơn chỉ số $j$ đang duyệt.
 
-Bên cạnh đó, việc đếm cặp nghịch thế còn có thể giải quyết thông qua [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md#逆序对). Phương pháp này có thể tránh được việc rời rạc hóa. Độ phức tạp thời gian cũng là $O(n\log n)$. Cài đặt tham khảo cho cả hai thuật toán đều nằm trong chương [Cặp nghịch thế](../math/permutation.md#逆序数).
+Bên cạnh đó, việc đếm cặp nghịch thế còn có thể giải quyết thông qua [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md#cặp-nghịch-thế). Phương pháp này có thể tránh được việc rời rạc hóa. Độ phức tạp thời gian cũng là $O(n\log n)$. Cài đặt tham khảo cho cả hai thuật toán đều nằm trong chương [Cặp nghịch thế](../math/permutation.md#số-nghịch-thế).
 
 ## Fenwick Tree duy trì thông tin không có phép toán nghịch đảo
 

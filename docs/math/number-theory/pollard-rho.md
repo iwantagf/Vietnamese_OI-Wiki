@@ -263,7 +263,7 @@ Số lần lặp kỳ vọng trong thuật toán Pollard Rho là $O(\sqrt p)$, v
 
 Bài tập ví dụ: [P4718【Mẫu】Thuật toán Pollard-Rho](https://www.luogu.com.cn/problem/P4718)
 
-Với một số $n$, dùng [thuật toán Miller–Rabin](./prime.md#millerrabin-素性测试) để kiểm tra xem có phải số nguyên tố hay không; nếu đúng thì có thể trả về trực tiếp, ngược lại dùng thuật toán Pollard Rho tìm một ước $p$, chia $n$ cho ước $p$. Sau đó phân tích đệ quy $n$ và $p$, dùng Miller–Rabin kiểm tra xem có xuất hiện ước nguyên tố không, rồi cập nhật bằng max\_factor là có thể tìm được ước nguyên tố lớn nhất. Vì dữ liệu của bài này quá lớn, phương pháp phát hiện chu trình Floyd không đủ nhanh, nên ở đây áp dụng phương pháp tối ưu hóa bằng nhân đôi.
+Với một số $n$, dùng [thuật toán Miller–Rabin](./prime.md#kiểm-tra-tính-nguyên-tố-millerrabin) để kiểm tra xem có phải số nguyên tố hay không; nếu đúng thì có thể trả về trực tiếp, ngược lại dùng thuật toán Pollard Rho tìm một ước $p$, chia $n$ cho ước $p$. Sau đó phân tích đệ quy $n$ và $p$, dùng Miller–Rabin kiểm tra xem có xuất hiện ước nguyên tố không, rồi cập nhật bằng max\_factor là có thể tìm được ước nguyên tố lớn nhất. Vì dữ liệu của bài này quá lớn, phương pháp phát hiện chu trình Floyd không đủ nhanh, nên ở đây áp dụng phương pháp tối ưu hóa bằng nhân đôi.
 
 ??? note "Cài đặt"
     ```cpp

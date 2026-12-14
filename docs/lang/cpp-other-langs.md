@@ -12,7 +12,7 @@ Trong C++, bạn vẫn có thể sử dụng con trỏ theo phong cách C, nhưn
 
 ### bool
 
-Xem thêm [Kiểu boolean](var.md#布尔类型).
+Xem thêm [Kiểu boolean](var.md#kiểu-boolean).
 
 Khác với C++, ngôn ngữ C ban đầu không có kiểu boolean.
 

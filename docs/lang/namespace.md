@@ -58,7 +58,7 @@ Do đó, nếu thực hiện `using namespace std;`, toàn bộ các tên trong 
     
     Vì vậy, trong các dự án kỹ thuật phần mềm thực tế, không khuyến khích sử dụng chỉ thị `using namespace tên_không_gian_tên;`.
 
-Với chỉ thị `using`, đoạn mã trong [Cơ bản về cú pháp C++](./basic.md#cin-与-cout) có thể viết theo hai cách tương đương sau:
+Với chỉ thị `using`, đoạn mã trong [Cơ bản về cú pháp C++](./basic.md#cin-và-cout) có thể viết theo hai cách tương đương sau:
 
 ```cpp
 #include <iostream>

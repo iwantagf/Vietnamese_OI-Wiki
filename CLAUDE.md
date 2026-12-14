@@ -158,7 +158,7 @@ yarn install
 The project uses comprehensive GitHub Actions for continuous integration and deployment:
 
 #### Main Build Workflow (`build.yml`)
-- **Triggers**: Push to master, PR to master, manual dispatch
+- **Triggers**: Push to main, PR to main, manual dispatch
 - **Environment**: Ubuntu-latest, Python 3.10, Node.js 20
 - **Steps**:
   1. Install Python dependencies via uv
@@ -209,7 +209,7 @@ node --loader ts-node/esm scripts/checker/checker.ts
 ```
 
 ### Deployment Strategy
-- **Production**: Automatic deployment from master branch to GitHub Pages
+- **Production**: The Vietnamese wiki uses Vercel. The GitHub Pages deployment steps are for the upstream repository.
 - **Preview**: Netlify builds for PR previews
 - **Mirror**: Automatic sync to Gitee (Chinese mirror)
 - **CDN**: Multi-region deployment with status monitoring

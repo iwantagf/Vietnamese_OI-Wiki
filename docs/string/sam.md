@@ -25,7 +25,7 @@ Về mặt trực quan, SAM của một xâu có thể được hiểu là dạn
 
 ## Định nghĩa
 
-SAM của xâu $s$ là một [DFA](../misc/fsm.md#确定性有限状态自动机) tối tiểu chấp nhận tất cả các hậu tố của $s$.
+SAM của xâu $s$ là một [DFA](../misc/fsm.md#ô-tô-mát-hữu-hạn-đơn-định) tối tiểu chấp nhận tất cả các hậu tố của $s$.
 
 Nói cách khác:
 
@@ -79,7 +79,7 @@ Trong ví dụ cuối cùng này có thể thấy, nếu dựng trực tiếp Tr
 
 ## Thuật toán xây dựng với độ phức tạp tuyến tính
 
-Trước khi mô tả thuật toán xây dựng SAM trong thời gian tuyến tính, ta cần đưa vào hai khái niệm rất quan trọng để hiểu quá trình xây dựng, đồng thời chứng minh ngắn gọn các tính chất của chúng. Trong đó, tập vị trí kết thúc $\operatorname{endpos}$ định nghĩa các đỉnh trong SAM (tức là chỉ ra điều kiện cần và đủ để các đỉnh có thể gộp lại), còn liên kết hậu tố $\operatorname{link}$ chính là sự tương ứng tự nhiên trong SAM của [con trỏ thất bại](./ac-automaton.md#失配指针) trong AC Automaton.
+Trước khi mô tả thuật toán xây dựng SAM trong thời gian tuyến tính, ta cần đưa vào hai khái niệm rất quan trọng để hiểu quá trình xây dựng, đồng thời chứng minh ngắn gọn các tính chất của chúng. Trong đó, tập vị trí kết thúc $\operatorname{endpos}$ định nghĩa các đỉnh trong SAM (tức là chỉ ra điều kiện cần và đủ để các đỉnh có thể gộp lại), còn liên kết hậu tố $\operatorname{link}$ chính là sự tương ứng tự nhiên trong SAM của [con trỏ thất bại](./ac-automaton.md#con-trỏ-fail) trong AC Automaton.
 
 ### Vị trí kết thúc `endpos`
 
@@ -89,7 +89,7 @@ Hai xâu con $t_1$ và $t_2$ có thể có tập vị trí kết thúc hoàn to�
 
 Một sự thật là mỗi lớp tương đương như vậy tương ứng với một trạng thái của SAM[^state-endpos]. Nói cách khác, hễ hai xâu con có tập vị trí kết thúc giống nhau thì đường đi của chúng trong SAM sẽ tương ứng với cùng một trạng thái. Hay nói cách khác, mỗi trạng thái không phải trạng thái ban đầu trong SAM đều tương ứng với một hoặc nhiều xâu con khác rỗng có cùng $\operatorname{endpos}$. Tóm lại, các trạng thái trong SAM chính là toàn bộ các lớp tương đương của các xâu con khác rỗng, cộng thêm trạng thái ban đầu.
 
-Hãy tạm chấp nhận sự thật này, ta sẽ dựa vào nó để giới thiệu thuật toán xây dựng SAM. Ta cũng sẽ chỉ ra rằng mọi tính chất mà SAM cần thỏa mãn, ngoại trừ tính tối tiểu, đều được thỏa mãn; còn tính tối tiểu có thể được suy ra từ [Định lý Myhill–Nerode](../misc/fsm.md#myhillnerode-定理).
+Hãy tạm chấp nhận sự thật này, ta sẽ dựa vào nó để giới thiệu thuật toán xây dựng SAM. Ta cũng sẽ chỉ ra rằng mọi tính chất mà SAM cần thỏa mãn, ngoại trừ tính tối tiểu, đều được thỏa mãn; còn tính tối tiểu có thể được suy ra từ [Định lý Myhill–Nerode](../misc/fsm.md#định-lý-myhillnerode).
 
 Từ giá trị của $\operatorname{endpos}$, ta có thể rút ra một số kết luận quan trọng giải thích mối quan hệ giữa các xâu con khác nhau cùng tương ứng với một trạng thái.
 
@@ -165,7 +165,7 @@ Dưới đây là một **ví dụ** về cây liên kết hậu tố sinh ra kh
 Kết hợp với hình minh họa, nếu có thể hình thành một số nhận thức trực quan về Suffix Automaton, điều đó sẽ rất hữu ích cho việc hiểu thuật toán xây dựng và các ứng dụng ở phần sau.
 
 ???+ example "Giải thích minh họa"
-    -   Trên SAM tồn tại một đường đi dài nhất có nhãn chính xác là bản thân xâu $\texttt{abcbc}$. Đường đi này bắt đầu từ trạng thái ban đầu, mỗi trạng thái đi qua đều tương ứng với một tiền tố của xâu $\texttt{abcbc}$ ($\varepsilon,\texttt{a},\texttt{ab},\texttt{abc},\texttt{abcb},\texttt{abcbc}$). Những trạng thái này rất quan trọng trong phần [ứng dụng](#后缀链接树) sau này.
+    -   Trên SAM tồn tại một đường đi dài nhất có nhãn chính xác là bản thân xâu $\texttt{abcbc}$. Đường đi này bắt đầu từ trạng thái ban đầu, mỗi trạng thái đi qua đều tương ứng với một tiền tố của xâu $\texttt{abcbc}$ ($\varepsilon,\texttt{a},\texttt{ab},\texttt{abc},\texttt{abcb},\texttt{abcbc}$). Những trạng thái này rất quan trọng trong phần [ứng dụng](#cây-liên-kết-hậu-tố) sau này.
     -   Cây liên kết hậu tố có thể được xem như thu được bằng cách "nén" các đường đi từ những "trạng thái tiền tố" này dọc theo liên kết hậu tố về tới nút gốc (tức là trạng thái ban đầu).
     
         -   Dọc theo mỗi đường đi, các tập hợp xâu tương ứng với các đỉnh tạo thành một phân hoạch của tất cả các hậu tố của tiền tố tương ứng. Ví dụ, đường đi từ trạng thái được đánh dấu là $\texttt{abcbc}$ dọc theo liên kết hậu tố về nút gốc là $\texttt{abcbc}\rightarrow\texttt{bc}\rightarrow\varepsilon$. Trong đó, đỉnh $\texttt{abcbc}$ thực chất tương ứng với tập xâu $\{\texttt{abcbc},\texttt{bcbc},\texttt{cbc}\}$, đỉnh $\texttt{bc}$ thực chất tương ứng với tập xâu $\{\texttt{bc},\texttt{c}\}$, và đỉnh $\varepsilon$ tương ứng với xâu rỗng.
@@ -605,7 +605,7 @@ Bài tập ví dụ: [SPOJ - SUBLEX](https://www.spoj.com/problems/SUBLEX/), [TJ
 ??? note "Lời giải 1"
     Sau khi tìm được nút tương ứng với xâu mẫu $P$, tận dụng thông tin của cây liên kết hậu tố, duyệt cây con, hễ phát hiện "nút tiền tố" thì xuất ra.
     
-    Độ phức tạp cho mỗi truy vấn là $O(|P|)+O(\textit{answer}(P))$, trong đó $\textit{answer}(P)$ là số lượng đáp án của lần truy vấn này. Mô phỏng theo [chứng minh số trạng thái là tuyến tính](#状态数) có thể chỉ ra rằng kích thước cây con của cây liên kết hậu tố không vượt quá hai lần kích thước tập $\operatorname{endpos}$ của nút đó, do đó độ phức tạp duyệt cây con là $O(\textit{answer}(P))$.
+    Độ phức tạp cho mỗi truy vấn là $O(|P|)+O(\textit{answer}(P))$, trong đó $\textit{answer}(P)$ là số lượng đáp án của lần truy vấn này. Mô phỏng theo [chứng minh số trạng thái là tuyến tính](#số-lượng-trạng-thái) có thể chỉ ra rằng kích thước cây con của cây liên kết hậu tố không vượt quá hai lần kích thước tập $\operatorname{endpos}$ của nút đó, do đó độ phức tạp duyệt cây con là $O(\textit{answer}(P))$.
 
 ??? note "Lời giải 2"
     Ta vẫn xây dựng Suffix Automaton cho xâu văn bản $T$. Tương tự bài toán trước, ta tính vị trí $\operatorname{firstpos}$ cho tất cả các trạng thái.
@@ -618,7 +618,7 @@ Bài tập ví dụ: [SPOJ - SUBLEX](https://www.spoj.com/problems/SUBLEX/), [TJ
     
     Ta sẽ không thăm lặp lại một trạng thái (vì mỗi trạng thái chỉ có một liên kết hậu tố, nên không tồn tại hai đường đi khác nhau trỏ tới cùng một trạng thái).
     
-    Ta chỉ cần xem xét trường hợp hai trạng thái khác nhau có thể có cùng giá trị $\operatorname{firstpos}$. Trường hợp này chỉ xảy ra khi một trạng thái được sao chép từ trạng thái khác. Tuy nhiên, điều này không gây ảnh hưởng đến việc phân tích độ phức tạp. Mô phỏng theo [chứng minh số trạng thái là tuyến tính](#状态数), số lượng tất cả các trạng thái có hậu tố là $P$ như vậy sẽ không vượt quá $2\textit{answer}(P)$.
+    Ta chỉ cần xem xét trường hợp hai trạng thái khác nhau có thể có cùng giá trị $\operatorname{firstpos}$. Trường hợp này chỉ xảy ra khi một trạng thái được sao chép từ trạng thái khác. Tuy nhiên, điều này không gây ảnh hưởng đến việc phân tích độ phức tạp. Mô phỏng theo [chứng minh số trạng thái là tuyến tính](#số-lượng-trạng-thái), số lượng tất cả các trạng thái có hậu tố là $P$ như vậy sẽ không vượt quá $2\textit{answer}(P)$.
     
     Ngoài ra, chỉ cần bỏ qua giá trị $\operatorname{firstpos}$ của các đỉnh được sao chép là có thể loại bỏ các vị trí trùng lặp. Thực chất, mỗi vị trí xuất hiện trong cây con của $t$ tương ứng chính xác với một trạng thái không phải do sao chép mà có. Do đó, nếu ta ghi nhận thêm cờ `is_clone` cho mỗi trạng thái để biểu thị trạng thái này có phải được sao chép ra hay không, ta có thể đơn giản bỏ qua các trạng thái bị sao chép và chỉ xuất giá trị $\operatorname{firstpos}$ của các trạng thái còn lại.
     

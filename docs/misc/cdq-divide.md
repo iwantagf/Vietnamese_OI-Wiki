@@ -75,7 +75,7 @@ Trong ứng dụng thực tế, ta thường sử dụng một hàm `solve(l,r)`
 
 ## Chia để trị CDQ tối ưu hóa chuyển trạng thái Quy hoạch động 1D/1D
 
-Nội dung liên quan: [Tối ưu hóa DP bằng chia để trị CDQ](../dp/opt/dp-opt.md#cdq-分治优化-dp)
+Nội dung liên quan: [Tối ưu hóa DP bằng chia để trị CDQ](../dp/opt/dp-opt.md#tối-ưu-hóa-dp-bằng-cdq)
 
 Quy hoạch động 1D/1D chỉ một lớp bài toán DP cụ thể, đặc trưng của dạng bài này là mảng DP có một chiều và bước chuyển trạng thái là $O(n)$. Nếu điều kiện thuận lợi, đôi khi có thể thông qua chia để trị CDQ để giảm độ phức tạp thời gian của chúng từ $O(n^2)$ xuống $O(n\log^2n)$.
 

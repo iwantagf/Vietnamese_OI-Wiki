@@ -154,7 +154,7 @@ int main() {
 }
 ```
 
-C++ đã giới thiệu khái niệm tham chiếu (reference), dễ sử dụng hơn và cũng an toàn hơn so với con trỏ. Chi tiết có thể xem tại [C++: Tham chiếu](./reference.md) và [Sự khác biệt giữa C và C++: Con trỏ và Tham chiếu](./cpp-other-langs.md#指针与引用).
+C++ đã giới thiệu khái niệm tham chiếu (reference), dễ sử dụng hơn và cũng an toàn hơn so với con trỏ. Chi tiết có thể xem tại [C++: Tham chiếu](./reference.md) và [Sự khác biệt giữa C và C++: Con trỏ và Tham chiếu](./cpp-other-langs.md#con-trỏ-và-tham-chiếu).
 
 ### Khởi tạo đối tượng động
 

@@ -4,7 +4,7 @@ Cú pháp trong bài viết này tham chiếu theo chuẩn **C++11**, các cú p
 
 ## Biểu thức Lambda
 
-Biểu thức Lambda được đặt tên theo phép tính $\lambda$ trong toán học, tương ứng trực tiếp với trừu tượng hóa lambda trong đó. Trình biên dịch khi biên dịch sẽ dựa vào cú pháp để sinh ra một [**hàm đối tượng**](./new.md#函数对象) ẩn danh, lấy các biến được bắt (capture) làm thành viên của nó, còn tham số và thân hàm được dùng để cài đặt nạp chồng `operator()`.
+Biểu thức Lambda được đặt tên theo phép tính $\lambda$ trong toán học, tương ứng trực tiếp với trừu tượng hóa lambda trong đó. Trình biên dịch khi biên dịch sẽ dựa vào cú pháp để sinh ra một [**hàm đối tượng**](./new.md#đối-tượng-hàm) ẩn danh, lấy các biến được bắt (capture) làm thành viên của nó, còn tham số và thân hàm được dùng để cài đặt nạp chồng `operator()`.
 
 ??? note "Hàm đối tượng (Function Object)"
     Hàm đối tượng là một loại đối tượng lớp, thường được cài đặt bằng cách nạp chồng `operator()`, do đó có thể được gọi giống như hàm. So với hàm thông thường, hàm đối tượng có nhiều ưu điểm, chẳng hạn như có thể lưu giữ trạng thái, có thể truyền làm tham số cho các hàm khác, v.v.
@@ -44,7 +44,7 @@ Dưới đây sẽ giới thiệu lần lượt từng phần trong cú pháp.
 
 ### statement (Thân hàm)
 
-Thân hàm của biểu thức Lambda tương tự như thân hàm của hàm thông thường; ngoài việc có thể truy cập tham số và biến toàn cục, nó còn có thể truy cập các biến đã [bắt (capture)](#capture-menh-de-bat-giu).
+Thân hàm của biểu thức Lambda tương tự như thân hàm của hàm thông thường; ngoài việc có thể truy cập tham số và biến toàn cục, nó còn có thể truy cập các biến đã [bắt (capture)](#capture-mệnh-đề-bắt-giữ).
 
 ### capture (Mệnh đề bắt giữ)
 
@@ -180,7 +180,7 @@ int value = 520;
 }
 ```
 
-Xem chi tiết tại [mutable (Đặc tả khả biến)](#mutable-dac-ta-kha-bien).
+Xem chi tiết tại [mutable (Đặc tả khả biến)](#mutable-đặc-tả-khả-biến).
 
 Vòng đời của biến được định nghĩa trong capture đi theo đối tượng tiếp nhận biểu thức Lambda, trong các ví dụ trên là biến $f$, bởi vì bản thân Lambda thực chất là một lớp, mọi nội dung trong capture đều là biến thành viên `private` của lớp này, ví dụ:
 
@@ -206,10 +206,10 @@ for (auto i : x) std::cout << i << " ";
 
 Đoạn mã này sẽ in ra kết quả mảng `x` sau khi được sắp xếp từ lớn đến nhỏ.
 
-Vì **parameters (Danh sách tham số)** là tùy chọn, nếu không truyền tham số cho lambda, đồng thời khai báo của nó không chứa [mutable](#mutable-dac-ta-kha-bien) và không có kiểu trả về đặt sau (trailing return type), thì có thể lược bỏ cặp dấu ngoặc đơn rỗng.
+Vì **parameters (Danh sách tham số)** là tùy chọn, nếu không truyền tham số cho lambda, đồng thời khai báo của nó không chứa [mutable](#mutable-đặc-tả-khả-biến) và không có kiểu trả về đặt sau (trailing return type), thì có thể lược bỏ cặp dấu ngoặc đơn rỗng.
 
 ??? note "Tham số khai báo bằng `auto`"
-    Từ **C++14** trở đi, nếu tham số sử dụng `auto` để khai báo kiểu, thì sẽ tạo ra một [biểu thức Lambda tổng quát](#lambda-tong-quat-c14).
+    Từ **C++14** trở đi, nếu tham số sử dụng `auto` để khai báo kiểu, thì sẽ tạo ra một [biểu thức Lambda tổng quát](#lambda-tổng-quát-c14).
 
 #### Tham số đối tượng tường minh (C++23)
 

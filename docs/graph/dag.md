@@ -26,7 +26,7 @@ Một cách khác là chạy [DFS](../search/dfs.md) một lần trên đồ th�
 
 ### Quy hoạch động (DP) tìm đường đi dài (ngắn) nhất
 
-Trên đồ thị tổng quát, độ phức tạp thời gian tối ưu để tìm đường đi dài (ngắn) nhất từ một nguồn là $O(nm)$ ([Thuật toán Bellman–Ford](./shortest-path.md#bellmanford-算法), áp dụng cho đồ thị có trọng số âm) hoặc $O(m \log m)$ ([Thuật toán Dijkstra](./shortest-path.md#dijkstra-算法), áp dụng cho đồ thị không có trọng số âm).
+Trên đồ thị tổng quát, độ phức tạp thời gian tối ưu để tìm đường đi dài (ngắn) nhất từ một nguồn là $O(nm)$ ([Thuật toán Bellman–Ford](./shortest-path.md#thuật-toán-bellmanford), áp dụng cho đồ thị có trọng số âm) hoặc $O(m \log m)$ ([Thuật toán Dijkstra](./shortest-path.md#thuật-toán-dijkstra), áp dụng cho đồ thị không có trọng số âm).
 
 Nhưng trên DAG, chúng ta có thể dùng DP để tìm đường đi dài (ngắn) nhất, tối ưu độ phức tạp thời gian xuống $O(n+m)$. Công thức chuyển trạng thái là $dis_v = min(dis_v, dis_u + w_{u,v})$ hoặc $dis_v = max(dis_v, dis_u + w_{u,v})$.
 

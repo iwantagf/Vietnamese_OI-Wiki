@@ -413,7 +413,7 @@ public class Main {
 }
 ```
 
-Về các kiến thức liên quan đến Miller–Rabin, bạn có thể tham khảo [Kiểm tra tính nguyên tố Miller–Rabin](../math/number-theory/prime.md#millerrabin-素性测试).
+Về các kiến thức liên quan đến Miller–Rabin, bạn có thể tham khảo [Kiểm tra tính nguyên tố Miller–Rabin](../math/number-theory/prime.md#kiểm-tra-tính-nguyên-tố-millerrabin).
 
 ## Kiểu dữ liệu nguyên thủy và Kiểu dữ liệu bao đóng
 

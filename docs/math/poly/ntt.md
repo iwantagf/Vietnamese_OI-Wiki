@@ -16,7 +16,7 @@ NTT giải quyết trường hợp nhân đa thức có lấy modulo, có thể 
 
 ### Biến đổi số học
 
-Trong toán học, NTT là biến đổi Fourier rời rạc (DFT) trên một [vành](../algebra/basic.md#环) bất kỳ. Trong trường hợp trường hữu hạn, nó thường được gọi là biến đổi số học (NTT).
+Trong toán học, NTT là biến đổi Fourier rời rạc (DFT) trên một [vành](../algebra/basic.md#vành) bất kỳ. Trong trường hợp trường hữu hạn, nó thường được gọi là biến đổi số học (NTT).
 
 **Biến đổi số học** (NTT) được thực hiện bằng cách đưa biến đổi Fourier rời rạc về $F={\mathbb {Z}/p}$, tập số nguyên modulo số nguyên tố $p$. Đây là một **trường hữu hạn**; chỉ cần $n$ chia hết $p-1$ thì sẽ tồn tại căn bậc $n$ nguyên thủy, nên ta có $p=\xi n+1$ với số nguyên dương $\xi$. Cụ thể, với số nguyên tố $p=qn+1, (n=2^m)$, căn nguyên thủy $g$ thỏa mãn $g^{qn} \equiv 1 \pmod p$; coi $g_n=g^q\pmod p$ là tương đương của $\omega_n$, khi đó nó thỏa mãn các tính chất tương tự, chẳng hạn $g_n^n \equiv 1 \pmod p, g_n^{n/2} \equiv -1 \pmod p$.
 

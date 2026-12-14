@@ -28,7 +28,7 @@ Trước hết, định hướng tất cả các cạnh. Ta quy ước cạnh h�
     
     Do đó sau khi định hướng, đồ thị chắc chắn không tồn tại chu trình.
     
-    Thực chất, ta có thể xây dựng một [thứ tự bộ phận](../math/order-theory.md#二元关系) dựa trên quy tắc định hướng trên, nên đồ thị được xây dựng theo quy tắc này (tức [biểu đồ Hasse](../math/order-theory.md#偏序集的可视化表示hasse-图) của tập thứ tự bộ phận đó) chắc chắn là một DAG.
+    Thực chất, ta có thể xây dựng một [thứ tự bộ phận](../math/order-theory.md#quan-hệ-hai-ngôi) dựa trên quy tắc định hướng trên, nên đồ thị được xây dựng theo quy tắc này (tức [biểu đồ Hasse](../math/order-theory.md#biểu-diễn-trực-quan-của-tập-sắp-thứ-tự-bộ-phận-biểu-đồ-hasse) của tập thứ tự bộ phận đó) chắc chắn là một DAG.
 
 Duyệt $u$ và các đỉnh $v$ mà $u$ hướng tới, sau đó duyệt các đỉnh $w$ mà $v$ hướng tới, rồi kiểm tra xem $u$ có nối với $w$ hay không.
 

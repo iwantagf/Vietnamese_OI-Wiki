@@ -91,7 +91,7 @@ Một chữ số bát phân có thể được biểu diễn bằng 3 chữ số
 
 ## Phương pháp phần bù
 
-Xem thêm: [Mã bù một và mã bù hai](../bit.md#整数与位序列)
+Xem thêm: [Mã bù một và mã bù hai](../bit.md#số-nguyên-và-dãy-bit)
 
 **Phương pháp phần bù** (*method of complements*) là phương pháp dùng số dương để biểu diễn số âm, sao cho có thể thực hiện phép trừ bằng cùng thuật toán / mạch điện / cấu trúc cơ khí như phép cộng số dương. Phương pháp phần bù được sử dụng rộng rãi trong thiết kế máy tính bỏ túi và máy tính nhằm đơn giản hóa cấu trúc.
 
@@ -207,7 +207,7 @@ Ví dụ, nhãn cột của Microsoft Excel sử dụng hệ song ánh cơ số 
 
 Trong hệ đếm song ánh, ta có [hệ nhất phân](https://en.wikipedia.org/wiki/Unary_numeral_system): một chuỗi khác rỗng trong hệ nhất phân chỉ gồm toàn chữ số $1$, và độ dài của chuỗi chính là số mà nó biểu diễn.
 
-Tương tự như phần trình bày ở [Phương pháp phần bù](#补数法), trong hệ song ánh cơ số $k$ với $k>1$, đặt $d=k-1$, khi đó $\cdots dd=:\overline{d}=\sum_{i=0}^{\infty} dk^i=-1$, suy ra $\overline{d}k=0$. Vì vậy nếu $x$ được biểu diễn trong hệ song ánh cơ số $k$ là $a_{n-1}\cdots a_1a_0$, thì $\overline{d}ka_{n-1}\cdots a_1a_0$ chính là $-x$.
+Tương tự như phần trình bày ở [Phương pháp phần bù](#phương-pháp-phần-bù), trong hệ song ánh cơ số $k$ với $k>1$, đặt $d=k-1$, khi đó $\cdots dd=:\overline{d}=\sum_{i=0}^{\infty} dk^i=-1$, suy ra $\overline{d}k=0$. Vì vậy nếu $x$ được biểu diễn trong hệ song ánh cơ số $k$ là $a_{n-1}\cdots a_1a_0$, thì $\overline{d}ka_{n-1}\cdots a_1a_0$ chính là $-x$.
 
 Dưới đây là một số tính chất của số trong hệ song ánh cơ số $k$:
 
@@ -244,7 +244,7 @@ Trong hệ cơ số chuẩn, cơ số tương ứng với mỗi hàng chữ số
 
 $a_n\cdots a_1a_0$ trong hệ cơ số $b$ biểu diễn số $\sum_{i=0}^n a_ib^i$, còn trong hệ cơ số hỗn hợp, nó biểu diễn số $\sum_{i=0}^n a_i\prod_{j=0}^{i-1}b_j$, trong đó $b_j$ là cơ số tương ứng với $a_j$.
 
-Trong lập trình thi đấu, hệ cơ số hỗn hợp phổ biến nhất là [**hệ cơ số giai thừa**](https://en.wikipedia.org/wiki/Factorial_number_system) (*factorial number system*), các số trong hệ này có thể viết là ${a_n\cdots a_1a_0}_{~!}$, biểu diễn số $\sum_{i=0}^na_i i!$[^note2]. Ứng dụng của hệ cơ số giai thừa trong lập trình thi đấu có thể xem tại [Mã Lehmer / Khai triển Cantor](../permutation.md#排名).
+Trong lập trình thi đấu, hệ cơ số hỗn hợp phổ biến nhất là [**hệ cơ số giai thừa**](https://en.wikipedia.org/wiki/Factorial_number_system) (*factorial number system*), các số trong hệ này có thể viết là ${a_n\cdots a_1a_0}_{~!}$, biểu diễn số $\sum_{i=0}^na_i i!$[^note2]. Ứng dụng của hệ cơ số giai thừa trong lập trình thi đấu có thể xem tại [Mã Lehmer / Khai triển Cantor](../permutation.md#thứ-hạng).
 
 ???+ note "Cài đặt (chuyển từ hệ thập phân sang hệ cơ số giai thừa)"
     ```cpp

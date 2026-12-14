@@ -252,7 +252,7 @@ $$
 
 ## Hàm sinh của số Catalan
 
-Tham khảo [Biến đổi đại số cho số Catalan](../combinatorics/catalan.md#代数推演).
+Tham khảo [Biến đổi đại số cho số Catalan](../combinatorics/catalan.md#chứng-minh-đại-số).
 
 ## Ứng dụng
 

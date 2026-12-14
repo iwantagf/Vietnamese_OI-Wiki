@@ -203,7 +203,7 @@ Trong đoạn mã trên:
 -   `push()` hàm chuyển trạng thái, trong đó `d` là một biến toàn cục (viết tắt cho tiện), biểu thị lượng tăng thêm do mỗi lần chuyển trạng thái mang lại. Nếu tìm thấy thì `+=`, ngược lại thì tạo một nút mới có trạng thái `s` và khóa `d`.
 -   `roll()` sau khi duyệt hết một hàng, cuộn đường bao.
 
-Về phân tích độ phức tạp của bảng băm, cũng như sự khác biệt giữa băm mở (open hashing) và băm đóng (closed hashing), có thể tham khảo chương về bảng băm trong [《算法导论》 (CLRS)](../contest/resources.md#书籍).
+Về phân tích độ phức tạp của bảng băm, cũng như sự khác biệt giữa băm mở (open hashing) và băm đóng (closed hashing), có thể tham khảo chương về bảng băm trong [《算法导论》 (CLRS)](../contest/resources.md#sách).
 
 #### Chuyển trạng thái
 
@@ -795,7 +795,7 @@ Các bài toán Plug DP thường có độ khó cài đặt khá cao và xét t
 
 ### Phủ quân domino
 
-[「HDU 1400」Mondriaan’s Dream](https://acm.hdu.edu.cn/showproblem.php?pid=1400) cũng xuất hiện trong [《算法竞赛入门经典训练指南》](../contest/resources.md#书籍), như một bài tập ví dụ trong mục «Quy hoạch động trên đường bao». [Phủ quân domino (Domino tiling)](https://en.wikipedia.org/wiki/Domino_tiling) là một nhóm bài toán toán học rất kinh điển; chỉ cần sửa đổi nhẹ giới hạn dữ liệu là ta có thể thu được các bài toán con với độ khó khác nhau, đòi hỏi phải áp dụng những thuật toán khác nhau để giải quyết.
+[「HDU 1400」Mondriaan’s Dream](https://acm.hdu.edu.cn/showproblem.php?pid=1400) cũng xuất hiện trong [《算法竞赛入门经典训练指南》](../contest/resources.md#sách), như một bài tập ví dụ trong mục «Quy hoạch động trên đường bao». [Phủ quân domino (Domino tiling)](https://en.wikipedia.org/wiki/Domino_tiling) là một nhóm bài toán toán học rất kinh điển; chỉ cần sửa đổi nhẹ giới hạn dữ liệu là ta có thể thu được các bài toán con với độ khó khác nhau, đòi hỏi phải áp dụng những thuật toán khác nhau để giải quyết.
 
 Khi giới hạn $m=2$, bài toán phủ quân domino tương đương với dãy Fibonacci. [《Concrete Mathematics》](https://www.csie.ntu.edu.tw/~r97002/temp/Concrete%20Mathematics%202e.pdf) đã sử dụng bài toán này để dẫn nhập dãy Fibonacci và áp dụng nhiều phương pháp để tìm ra nghiệm giải tích của nó.
 

@@ -111,7 +111,7 @@ Cấp của phần tử luôn không lớn hơn cấp của nhóm; thực tế, 
     
     Đặc biệt, số lượng phần tử sinh của $C_n$ là $\varphi(n)$, ở đây $\varphi(\cdot)$ là [hàm phi Euler](../number-theory/euler-totient.md).
 
-Là một ứng dụng của thảo luận trên, để ý rằng cấp của nhóm nhân các số nguyên modulo $n$ là $\varphi(n)$, cấp của bất kỳ phần tử $a$ nào trong nhóm đều là ước của nó, do đó tất yếu có $a^{\varphi(n)}=1$. Đây chính là [Định lý Euler](../number-theory/fermat.md#欧拉定理), bởi vì các phần tử trong nhóm này chính là tất cả các số nguyên tố cùng nhau với $n$.
+Là một ứng dụng của thảo luận trên, để ý rằng cấp của nhóm nhân các số nguyên modulo $n$ là $\varphi(n)$, cấp của bất kỳ phần tử $a$ nào trong nhóm đều là ước của nó, do đó tất yếu có $a^{\varphi(n)}=1$. Đây chính là [Định lý Euler](../number-theory/fermat.md#định-lý-euler), bởi vì các phần tử trong nhóm này chính là tất cả các số nguyên tố cùng nhau với $n$.
 
 ### Lớp ghép
 
@@ -667,7 +667,7 @@ Cho nhóm cyclic $C_{n}$, nếu theo Định lý cơ bản của số học có 
 
 [^cayley]: Bản thân Định lý Cayley không phản ánh quá nhiều thông tin về cấu trúc của chính nhóm đó, bởi vì kích thước của nhóm $S_G$ thường rất lớn, rất khó nói một nhóm con nào đó của nó có kích thước đúng bằng $|G|$ sở hữu những tính chất xác định nào. Tuy nhiên, sự phát triển ban đầu của lý thuyết nhóm chủ yếu tập trung vào nhóm phép thế. Vì vậy, Định lý Cayley thực chất đang nói rằng mọi cấu trúc nhóm có thể có đều là những đối tượng đã được nghiên cứu đầy đủ này. Mặc dù khi nghiên cứu thực tế, cần những công cụ tinh tế hơn.
 
-[^conjugate]: Tổng quát hơn, các phần tử liên hợp trong nhóm phép thế tất yếu có cùng [kiểu](../permutation.md#置换的型).
+[^conjugate]: Tổng quát hơn, các phần tử liên hợp trong nhóm phép thế tất yếu có cùng [kiểu](../permutation.md#dạng-của-phép-thế).
 
 [^proof-abelian]: Tham khảo Milne, J.S. (2021) Group Theory trang 25.
 

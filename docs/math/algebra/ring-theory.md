@@ -33,7 +33,7 @@ Tương tự trường hợp của nhóm, ta có thể xây dựng khái niệm 
 ???+ example "Ví dụ: Vành số nguyên $\mathbf Z$ (tiếp)"
     Với mọi số nguyên khác không $n$, ánh xạ lấy phần dư theo modulo $n$, tức là $\pi:\mathbf Z\rightarrow\mathbf Z/n\mathbf Z$, trong đó $\pi(a)=\bar a$, đều là đồng cấu vành.
 
-Các [thảo luận](./group-theory.md#群同态) về hạt nhân và ảnh của đồng cấu nhóm có thể được chuyển gần như nguyên vẹn sang đây. Kích thước (tương đối) của ảnh đồng cấu quyết định đồng cấu có phải toàn ánh hay không, còn việc hạt nhân của đồng cấu có tầm thường hay không quyết định đồng cấu có phải đơn ánh hay không. Hạt nhân của đồng cấu vành được định nghĩa như sau:
+Các [thảo luận](./group-theory.md#đồng-cấu-nhóm) về hạt nhân và ảnh của đồng cấu nhóm có thể được chuyển gần như nguyên vẹn sang đây. Kích thước (tương đối) của ảnh đồng cấu quyết định đồng cấu có phải toàn ánh hay không, còn việc hạt nhân của đồng cấu có tầm thường hay không quyết định đồng cấu có phải đơn ánh hay không. Hạt nhân của đồng cấu vành được định nghĩa như sau:
 
 ???+ abstract "Hạt nhân của đồng cấu"
     **Hạt nhân** (kernel) của đồng cấu $\pi:R\rightarrow S$ từ vành $R$ vào vành $S$ là $\{r\in R:\pi(r)=0\}$, ký hiệu là $\ker\pi$, trong đó $0$ là phần tử đơn vị phép cộng của $S$.
@@ -50,7 +50,7 @@ Hiển nhiên, hạt nhân và ảnh của một đồng cấu vành đều là 
 Ở đây yêu cầu i-đê-an $I$ phải đóng đối với phép nhân trái và nhân phải với mọi phần tử của vành $R$. Điều kiện này là tự nhiên. Bởi vì các phần tử trong i-đê-an sẽ được ánh xạ tới phần tử không qua đồng cấu vành, mà bất kỳ số nào nhân trái hoặc nhân phải với không đều phải bằng không; đó chính là tính đóng được yêu cầu. Ngoài ra, vì cấu trúc cộng của vành là nhóm Abel nên mọi nhóm con đều là nhóm con chuẩn tắc; còn cấu trúc nhân của vành lại rất sơ khai, không đặt thêm ràng buộc phụ nào lên cấu trúc con. Điều này cho thấy điều kiện đóng với phép nhân trái và nhân phải cũng là điều kiện đủ.
 
 ???+ example "Ví dụ: Vành số nguyên $\mathbf Z$ (tiếp)"
-    Làm ví dụ, vành con $n\mathbf Z$ được nhắc ở trên thực chất là một i-đê-an của $\mathbf Z$. Đó là tập hợp gồm tất cả các bội của $n$. Một bội của $n$, khi nhân với bất kỳ số nguyên nào, đều cho ra một bội của $n$. Trên thực tế, mọi i-đê-an của $\mathbf Z$ đều có dạng như vậy; những vành như thế được gọi là [miền i-đê-an chính](#主理想整环). Đối với vành tổng quát, có những i-đê-an không phải là tập hợp các bội của một phần tử nào đó; sự tồn tại của những vành tổng quát như vậy chính là động lực ban đầu để nghiên cứu i-đê-an (thay vì chỉ nghiên cứu bội số một cách đơn thuần)[^ideal-history].
+    Làm ví dụ, vành con $n\mathbf Z$ được nhắc ở trên thực chất là một i-đê-an của $\mathbf Z$. Đó là tập hợp gồm tất cả các bội của $n$. Một bội của $n$, khi nhân với bất kỳ số nguyên nào, đều cho ra một bội của $n$. Trên thực tế, mọi i-đê-an của $\mathbf Z$ đều có dạng như vậy; những vành như thế được gọi là [miền i-đê-an chính](#miền-i-đê-an-chính). Đối với vành tổng quát, có những i-đê-an không phải là tập hợp các bội của một phần tử nào đó; sự tồn tại của những vành tổng quát như vậy chính là động lực ban đầu để nghiên cứu i-đê-an (thay vì chỉ nghiên cứu bội số một cách đơn thuần)[^ideal-history].
 
 ### Vành thương
 
@@ -167,7 +167,7 @@ I-đê-an cực đại, khi đối chiếu sang lý thuyết chia hết, chính 
 ???+ abstract "I-đê-an nguyên tố"
     Đối với vành giao hoán $R$ và i-đê-an $P$ của nó, nếu $P\neq R$, và với mọi phần tử $a,b\in R$, hễ $ab\in P$ thì luôn có $a\in P$ hoặc $b\in P$, thì i-đê-an $P$ được gọi là một **i-đê-an nguyên tố** (prime ideal).
 
-Định nghĩa này thoạt nhìn có vẻ hơi đột ngột, nhưng nếu đối chiếu với [định nghĩa số nguyên tố](../number-theory/basic.md#算术基本定理), định nghĩa i-đê-an nguyên tố này cũng rất tự nhiên.
+Định nghĩa này thoạt nhìn có vẻ hơi đột ngột, nhưng nếu đối chiếu với [định nghĩa số nguyên tố](../number-theory/basic.md#định-lý-cơ-bản-của-số-học), định nghĩa i-đê-an nguyên tố này cũng rất tự nhiên.
 
 ???+ note "Định lý"
     Giả sử vành giao hoán khác không có đơn vị $R$ có i-đê-an $P$, khi đó vành thương $R/P$ là miền nguyên khi và chỉ khi $P$ là i-đê-an nguyên tố.
@@ -219,7 +219,7 @@ Trước hết, ở đây mở rộng các khái niệm liên quan trong lý thu
 ???+ abstract "Liên kết"
     Giả sử vành giao hoán $R$ có các phần tử $a,b\in R$, nếu chúng chỉ sai khác nhau một phần tử khả nghịch, tức tồn tại phần tử khả nghịch $u\in R$ thỏa mãn $a=bu$, thì ta nói $a$ và $b$ **liên kết** (associate) với nhau.
 
-Quan hệ chia hết là một quan hệ [thứ tự bộ phận](../order-theory.md#二元关系) trên vành, còn quan hệ liên kết là một quan hệ tương đương trên vành. Xét từ góc độ i-đê-an, $a\mid b$ tương đương với $(b)\subseteq (a)$, còn $a$ và $b$ liên kết tương đương với $(a)=(b)$. Do đó, khi thảo luận về các phần tử trong vành, người ta thường không phân biệt sự khác nhau giữa các phần tử liên kết. Tương tự trường hợp số nguyên, ước chung lớn nhất của $a$ và $b$ trong vành giao hoán được định nghĩa là cận dưới đúng của $\{a,b\}$.
+Quan hệ chia hết là một quan hệ [thứ tự bộ phận](../order-theory.md#quan-hệ-hai-ngôi) trên vành, còn quan hệ liên kết là một quan hệ tương đương trên vành. Xét từ góc độ i-đê-an, $a\mid b$ tương đương với $(b)\subseteq (a)$, còn $a$ và $b$ liên kết tương đương với $(a)=(b)$. Do đó, khi thảo luận về các phần tử trong vành, người ta thường không phân biệt sự khác nhau giữa các phần tử liên kết. Tương tự trường hợp số nguyên, ước chung lớn nhất của $a$ và $b$ trong vành giao hoán được định nghĩa là cận dưới đúng của $\{a,b\}$.
 
 ???+ abstract "Ước chung lớn nhất"
     Đối với vành giao hoán $R$ và các phần tử $a,b\in R$ của nó, nếu tồn tại phần tử khác không $d\in R$ thỏa mãn $d\mid a$ và $d\mid b$, đồng thời với mọi $d'$ thỏa mãn $d'\mid a$ và $d'\mid b$ đều có $d'\mid d$, thì $d$ được gọi là **ước chung lớn nhất** (greatest common divisor) của $a$ và $b$, ký hiệu là $\gcd(a,b)$.
@@ -249,7 +249,7 @@ Ngược lại, kết luận này không đúng.
 ??? example "Phản ví dụ"
     Trong vành số nguyên bậc hai $\mathbf Z[\sqrt{-5}]$, $3$ là phần tử bất khả quy, nhưng $9=3\cdot 3=(2+\sqrt{-5})(2-\sqrt{-5})$, nên nó không phải phần tử nguyên tố.
     
-    Ở đây đưa ra chứng minh cho phản ví dụ này; bạn đọc chưa quen với vành số nguyên bậc hai vui lòng đọc phần [Vành số nguyên bậc hai](#例子二次整数环) trước. Giả sử $N(\cdot)$ là chuẩn trên vành số nguyên bậc hai. Với mọi phân tích $3=ab$ đều có $N(a)N(b)=N(3)=9$. Nếu cả $a,b$ đều không phải phần tử khả nghịch, thì $N(a)$ và $N(b)$ đều lớn hơn $1$, do đó tất yếu phải có $N(a)=N(b)=3$. Nhưng trên $\mathbf Z[\sqrt{-5}]$ không có phần tử nào như vậy, tức là $x^2+5y^2=3$ không có nghiệm nguyên. Điều này chứng tỏ $3$ là phần tử bất khả quy. Còn việc $3$ không phải phần tử nguyên tố, chính là cần chứng minh $3$ không chia hết $2\pm\sqrt{-5}$, điều này hiển nhiên.
+    Ở đây đưa ra chứng minh cho phản ví dụ này; bạn đọc chưa quen với vành số nguyên bậc hai vui lòng đọc phần [Vành số nguyên bậc hai](#ví-dụ-vành-số-nguyên-bậc-hai) trước. Giả sử $N(\cdot)$ là chuẩn trên vành số nguyên bậc hai. Với mọi phân tích $3=ab$ đều có $N(a)N(b)=N(3)=9$. Nếu cả $a,b$ đều không phải phần tử khả nghịch, thì $N(a)$ và $N(b)$ đều lớn hơn $1$, do đó tất yếu phải có $N(a)=N(b)=3$. Nhưng trên $\mathbf Z[\sqrt{-5}]$ không có phần tử nào như vậy, tức là $x^2+5y^2=3$ không có nghiệm nguyên. Điều này chứng tỏ $3$ là phần tử bất khả quy. Còn việc $3$ không phải phần tử nguyên tố, chính là cần chứng minh $3$ không chia hết $2\pm\sqrt{-5}$, điều này hiển nhiên.
 
 ### Miền Euclid
 
@@ -312,7 +312,7 @@ Nói cách khác, [định lý Bézout](../number-theory/bezouts.md) vẫn đún
 
 ### Miền phân tích duy nhất
 
-Khái niệm tổng quát hơn miền i-đê-an chính là miền phân tích duy nhất. Định lý phân tích duy nhất của số nguyên được gọi là [Định lý cơ bản của số học](../number-theory/basic.md#算术基本定理). Định lý phân tích duy nhất tương tự thực ra vẫn đúng trong một số miền nguyên không phải là miền i-đê-an chính. Những miền nguyên như vậy được gọi là miền phân tích duy nhất.
+Khái niệm tổng quát hơn miền i-đê-an chính là miền phân tích duy nhất. Định lý phân tích duy nhất của số nguyên được gọi là [Định lý cơ bản của số học](../number-theory/basic.md#định-lý-cơ-bản-của-số-học). Định lý phân tích duy nhất tương tự thực ra vẫn đúng trong một số miền nguyên không phải là miền i-đê-an chính. Những miền nguyên như vậy được gọi là miền phân tích duy nhất.
 
 ???+ abstract "Miền phân tích duy nhất"
     Đối với miền nguyên $R$, nếu mọi phần tử khác không và không khả nghịch $r$ đều có thể viết dưới dạng $r=p_1\cdots p_n$, ở đây $p_1,\cdots,p_n$ là các phần tử bất khả quy có thể lặp lại, và cách phân tích như vậy là duy nhất theo nghĩa liên kết và sắp xếp lại thứ tự, thì miền nguyên $R$ được gọi là **miền phân tích duy nhất** (unique factorization domain, UFD).
@@ -481,7 +481,7 @@ Tuy nhiên, một dãy số như vậy chỉ được phép xuất hiện hữu 
 Đôi khi cần thay phần tử trong vành vào biến hình thức của đa thức. Chẳng hạn giả sử $f(x)$ là đa thức của $R$ và $a\in R$, thì kết quả của việc thay $a$ vào đa thức $f(x)$ chính là $f(a)$. Ý nghĩa của nó là: trong tổng hình thức của đa thức, thay $x$ bằng $a$, sẽ thu được một biểu thức số học trong $R$, và $f(a)$ chính là kết quả thu được khi tính toán biểu thức này trong $R$.
 
 ??? info "«Đa thức» và «Hàm đa thức»"
-    Bạn đọc không nên nhầm lẫn hai khái niệm này. Đa thức chỉ là một dãy hệ số dài hữu hạn, nó không tự động trở thành hàm số. Mặc dù thao tác thay phần tử trong vành vào biến hình thức thực sự ánh xạ đa thức thành hàm đa thức, nhưng ánh xạ như vậy chưa chắc là đơn ánh. Chẳng hạn, $f(x)=x^p-x$ xét như đa thức trên trường $\mathbf F_p$ hiển nhiên không bằng đa thức không; nhưng $f(x)$ xét như hàm đa thức $\mathbf F_p\rightarrow \mathbf F_p$ lại đồng nhất bằng không (chính là định lý nhỏ Fermat). Tuy hai khái niệm khác nhau, nhiều khái niệm của hàm đa thức đều có thể mở rộng sang trường hợp đa thức, ví dụ có thể mô phỏng vi phân, nguyên hàm, hợp hàm của hàm đa thức để định nghĩa [đạo hàm](../poly/intro.md#导数), [nguyên hàm](../poly/intro.md#导数), [hợp](../poly/intro.md#复合) (hình thức) của đa thức, v.v. Các phép toán hình thức này không phụ thuộc vào bất kỳ cấu trúc tôpô nào, nhưng vẫn thỏa mãn rất nhiều quy tắc tính toán.
+    Bạn đọc không nên nhầm lẫn hai khái niệm này. Đa thức chỉ là một dãy hệ số dài hữu hạn, nó không tự động trở thành hàm số. Mặc dù thao tác thay phần tử trong vành vào biến hình thức thực sự ánh xạ đa thức thành hàm đa thức, nhưng ánh xạ như vậy chưa chắc là đơn ánh. Chẳng hạn, $f(x)=x^p-x$ xét như đa thức trên trường $\mathbf F_p$ hiển nhiên không bằng đa thức không; nhưng $f(x)$ xét như hàm đa thức $\mathbf F_p\rightarrow \mathbf F_p$ lại đồng nhất bằng không (chính là định lý nhỏ Fermat). Tuy hai khái niệm khác nhau, nhiều khái niệm của hàm đa thức đều có thể mở rộng sang trường hợp đa thức, ví dụ có thể mô phỏng vi phân, nguyên hàm, hợp hàm của hàm đa thức để định nghĩa [đạo hàm](../poly/intro.md#đạo-hàm), [nguyên hàm](../poly/intro.md#đạo-hàm), [hợp](../poly/intro.md#phép-hợp) (hình thức) của đa thức, v.v. Các phép toán hình thức này không phụ thuộc vào bất kỳ cấu trúc tôpô nào, nhưng vẫn thỏa mãn rất nhiều quy tắc tính toán.
 
 Đối với các đa thức
 
@@ -564,7 +564,7 @@ Khái niệm nghiệm có thể mở rộng sang trường hợp nghiệm bội.
 ??? note "Chứng minh"
     Chỉ cần lưu ý $F[x]$ là miền phân tích duy nhất.
 
-Mặc dù đa thức trên trường thỏa mãn định lý phân tích duy nhất, nhưng không có phương pháp tổng quát nào để xác định một đa thức cho trước có khả quy hay không. Các trường hợp bậc nhỏ tương đối dễ. Chẳng hạn, mọi đa thức bậc nhất đều là đa thức bất khả quy. Trên những trường đặc biệt, mọi đa thức bất khả quy đều là đa thức bậc nhất. Những trường như vậy được gọi là [trường đóng đại số](./field-theory.md#代数闭域). Trên các trường như vậy, mọi đa thức có bậc lớn hơn không đều có nghiệm, do đó bất kỳ đa thức nào có bậc lớn hơn một đều có thể phân tích tiếp. Một ví dụ như vậy là trường số phức $\mathbf C$. Còn trên trường số thực $\mathbf R$, tồn tại đa thức bất khả quy bậc hai; trên trường số hữu tỉ $\mathbf Q$, cấu trúc của đa thức bất khả quy lại càng phức tạp hơn. Trang [Lý thuyết trường](./field-theory.md) có nhiều thảo luận hơn về đa thức trên trường số hữu tỉ và trường hữu hạn.
+Mặc dù đa thức trên trường thỏa mãn định lý phân tích duy nhất, nhưng không có phương pháp tổng quát nào để xác định một đa thức cho trước có khả quy hay không. Các trường hợp bậc nhỏ tương đối dễ. Chẳng hạn, mọi đa thức bậc nhất đều là đa thức bất khả quy. Trên những trường đặc biệt, mọi đa thức bất khả quy đều là đa thức bậc nhất. Những trường như vậy được gọi là [trường đóng đại số](./field-theory.md#trường-đóng-đại-số). Trên các trường như vậy, mọi đa thức có bậc lớn hơn không đều có nghiệm, do đó bất kỳ đa thức nào có bậc lớn hơn một đều có thể phân tích tiếp. Một ví dụ như vậy là trường số phức $\mathbf C$. Còn trên trường số thực $\mathbf R$, tồn tại đa thức bất khả quy bậc hai; trên trường số hữu tỉ $\mathbf Q$, cấu trúc của đa thức bất khả quy lại càng phức tạp hơn. Trang [Lý thuyết trường](./field-theory.md) có nhiều thảo luận hơn về đa thức trên trường số hữu tỉ và trường hữu hạn.
 
 Các kết luận trên đều nói về đa thức trên trường. Đa thức trên miền nguyên tổng quát hơn thường có thể quy về trường hợp này.
 
@@ -684,7 +684,7 @@ Trong trường hợp số học, để định lý đúng thì các modulo cầ
 
 ### Ứng dụng: Công thức nội suy Lagrange
 
-Đọc thêm: [Nội suy Lagrange](../numerical/interp.md#lagrange-插值法), [Nội suy đa thức nhanh](../poly/multipoint-eval-interpolation.md#多项式的快速插值)
+Đọc thêm: [Nội suy Lagrange](../numerical/interp.md#phương-pháp-nội-suy-lagrange), [Nội suy đa thức nhanh](../poly/multipoint-eval-interpolation.md#nội-suy-nhanh-đa-thức)
 
 Bài toán nội suy (interpolation) là: cho một dãy các cặp điểm giá trị $\{(x_i,y_i)\}_{i=1}^n$, tìm đa thức $f(x)$ trên trường $F$ sao cho $f(x_i)=y_i$ đúng với mọi $i=1,\cdots,n$. Đương nhiên giả sử mọi $x_i$ đôi một khác nhau. Công thức nội suy Lagrange đưa ra nghiệm tổng quát cho lớp bài toán này.
 
@@ -727,7 +727,7 @@ Tổng quát hơn, mở rộng phương pháp này còn có thể dẫn xuất r
 
 ### Ứng dụng: Nhóm nhân các lớp đồng dư số nguyên
 
-Đọc thêm: [Căn nguyên thủy](../number-theory/primitive-root.md), [Định lý cơ bản của nhóm Abel hữu hạn sinh](./group-theory.md#分类定理)
+Đọc thêm: [Căn nguyên thủy](../number-theory/primitive-root.md), [Định lý cơ bản của nhóm Abel hữu hạn sinh](./group-theory.md#định-lý-phân-loại)
 
 Như một ứng dụng của Định lý thặng dư Trung Hoa và các nội dung liên quan đến lý thuyết nhóm, ở đây thảo luận cấu trúc của nhóm nhân số nguyên modulo $n$. Mục này lược bỏ ký hiệu gạch ngang của lớp đồng dư.
 
@@ -806,7 +806,7 @@ $$
 
 trong đó $p$ là số nguyên tố lẻ; nếu không, nhóm nhân số nguyên modulo $n$ nhất định có nhóm con $C_2\times C_2$, không thể là nhóm cyclic. Khi nhóm nhân là nhóm cyclic, phần tử sinh của nhóm nhân được gọi là **căn nguyên thủy** (primitive root) của modulo đó. Vì vậy, định lý ở đây chính là điều kiện cần và đủ để tồn tại căn nguyên thủy.
 
-Tất nhiên, việc phân tích cấu trúc nhóm nhân hàm chứa nhiều thông tin hơn cả điều kiện tồn tại căn nguyên thủy. Nó phản ánh rõ ràng cấp của các phần tử khác nhau trong nhóm nhân. Trong nhóm $(\mathbf Z/n\mathbf Z)^\times$, phần tử $x$ thỏa mãn $x^k=1$, tức nghiệm của phương trình đồng dư $x^k\equiv 1\pmod n$, được gọi là **căn đơn vị bậc $k$ modulo $n$** ($k$-th root of unity modulo $n$); phần tử có cấp đúng bằng $k$ được gọi là **căn nguyên thủy đơn vị bậc $k$ modulo $n$** (primitive $k$-th root of unity modulo $n$). Sử dụng cấu trúc của nhóm nhân, sự tồn tại và số lượng của các căn đơn vị này đều có thể được tính toán chính xác. Cuối cùng, bội chung nhỏ nhất của cấp của tất cả các phần tử trong nhóm $(\mathbf Z/n\mathbf Z)^\times$, tức số nguyên dương $k$ nhỏ nhất thỏa mãn $x^k=1$ với mọi $x\in (\mathbf Z/n\mathbf Z)^\times$, biểu diễn dưới dạng hàm của $n$, chính là [hàm Carmichael](../number-theory/primitive-root.md#carmichael-函数). Hàng loạt tính chất của nó đều có thể thu được từ cấu trúc của nhóm nhân.
+Tất nhiên, việc phân tích cấu trúc nhóm nhân hàm chứa nhiều thông tin hơn cả điều kiện tồn tại căn nguyên thủy. Nó phản ánh rõ ràng cấp của các phần tử khác nhau trong nhóm nhân. Trong nhóm $(\mathbf Z/n\mathbf Z)^\times$, phần tử $x$ thỏa mãn $x^k=1$, tức nghiệm của phương trình đồng dư $x^k\equiv 1\pmod n$, được gọi là **căn đơn vị bậc $k$ modulo $n$** ($k$-th root of unity modulo $n$); phần tử có cấp đúng bằng $k$ được gọi là **căn nguyên thủy đơn vị bậc $k$ modulo $n$** (primitive $k$-th root of unity modulo $n$). Sử dụng cấu trúc của nhóm nhân, sự tồn tại và số lượng của các căn đơn vị này đều có thể được tính toán chính xác. Cuối cùng, bội chung nhỏ nhất của cấp của tất cả các phần tử trong nhóm $(\mathbf Z/n\mathbf Z)^\times$, tức số nguyên dương $k$ nhỏ nhất thỏa mãn $x^k=1$ với mọi $x\in (\mathbf Z/n\mathbf Z)^\times$, biểu diễn dưới dạng hàm của $n$, chính là [hàm Carmichael](../number-theory/primitive-root.md#hàm-carmichael). Hàng loạt tính chất của nó đều có thể thu được từ cấu trúc của nhóm nhân.
 
 ## Tài liệu tham khảo và chú thích
 

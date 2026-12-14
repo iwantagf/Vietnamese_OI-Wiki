@@ -201,7 +201,7 @@ Với tập sắp thứ tự bộ phận hữu hạn $S$ và thứ tự bộ ph�
         
         Do đó không khó suy ra $\{f^{-1}(\{i\}):1\leq i\leq d\}$ là một cách phủ bằng phản xích, suy ra số phản xích phủ tối thiểu nhiều nhất là $d$.
 
-Định lý Dilworth tương đương với [Định lý ghép cặp Hall](../graph/graph-matching/graph-match.md#hall-定理).
+Định lý Dilworth tương đương với [Định lý ghép cặp Hall](../graph/graph-matching/graph-match.md#định-lý-hall).
 
 Ta có thể dùng định lý Dilworth để chứng minh định lý sau:
 
@@ -233,7 +233,7 @@ Ta có thể dùng định lý Dilworth để chứng minh định lý sau:
         (i,h_i)\preceq(j,h_j) \iff (i\leq j \land h_i\geq h_j)
         $$
         
-        Từ đó theo định lý Dilworth ta có: **Số dãy con không tăng ít nhất cần để phủ một dãy bằng độ dài dãy con tăng dài nhất**. Do vậy có thể giải bài toán này bằng [cách làm $O(n\log n)$ của dãy con không giảm dài nhất](../dp/basic.md#算法二).
+        Từ đó theo định lý Dilworth ta có: **Số dãy con không tăng ít nhất cần để phủ một dãy bằng độ dài dãy con tăng dài nhất**. Do vậy có thể giải bài toán này bằng [cách làm $O(n\log n)$ của dãy con không giảm dài nhất](../dp/basic.md#thuật-toán-2).
     
     ??? note "Code tham khảo"
         ```cpp

@@ -6,7 +6,7 @@ Trang này chủ yếu liệt kê một số mẹo nhỏ trong lập trình thi 
 
 Tính cục bộ (locality) đề cập đến việc chương trình có xu hướng truy cập các mục dữ liệu nằm gần các mục dữ liệu vừa được truy cập gần đây, hoặc chính các mục dữ liệu vừa được truy cập gần đây. Tính cục bộ được chia thành tính cục bộ theo thời gian (temporal locality) và tính cục bộ theo không gian (spatial locality).
 
-Để biết thêm chi tiết, bạn có thể tham khảo [Trải vòng lặp (Loop Unroll)](../lang/optimizations.md#循环展开-loop-unroll), [Tối ưu hóa bố cục mã (Code Layout Optimizations)](../lang/optimizations.md#代码布局优化-code-layout-optimizations) và các nội dung liên quan.
+Để biết thêm chi tiết, bạn có thể tham khảo [Trải vòng lặp (Loop Unroll)](../lang/optimizations.md#mở-rộng-vòng-lặp-loop-unroll), [Tối ưu hóa bố cục mã (Code Layout Optimizations)](../lang/optimizations.md#tối-ưu-hóa-bố-cục-mã-code-layout-optimizations) và các nội dung liên quan.
 
 ## Định nghĩa macro vòng lặp
 

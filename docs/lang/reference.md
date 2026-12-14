@@ -191,11 +191,11 @@ int main() {
 }
 ```
 
-Tuy nhiên, không phải lúc nào cũng cần làm vậy, ví dụ như [tối ưu hóa giá trị trả về của hàm](./value-category.md#常见误区).
+Tuy nhiên, không phải lúc nào cũng cần làm vậy, ví dụ như [tối ưu hóa giá trị trả về của hàm](./value-category.md#những-nhầm-lẫn-thường-gặp).
 
 ### Tham chiếu rvalue kéo dài vòng đời biến tạm
 
-Về mặt ngữ nghĩa, biến tạm có thể phát sinh thêm thao tác sao chép hoặc di chuyển; mặc dù trong đa số trường hợp trình biên dịch có thể tối ưu thông qua [loại bỏ sao chép (copy elision)](./value-category.md#复制消除), nhưng tham chiếu có thể buộc trình biên dịch bỏ qua các thao tác dư thừa này, tránh sự thiếu chắc chắn.
+Về mặt ngữ nghĩa, biến tạm có thể phát sinh thêm thao tác sao chép hoặc di chuyển; mặc dù trong đa số trường hợp trình biên dịch có thể tối ưu thông qua [loại bỏ sao chép (copy elision)](./value-category.md#lược-bỏ-sao-chép), nhưng tham chiếu có thể buộc trình biên dịch bỏ qua các thao tác dư thừa này, tránh sự thiếu chắc chắn.
 
 ## Tài liệu tham khảo
 

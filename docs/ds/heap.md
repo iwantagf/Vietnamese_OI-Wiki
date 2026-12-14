@@ -2,7 +2,7 @@ author: ouuan, HeRaNO
 
 Heap là một cấu trúc cây mà mỗi nút đều có một khóa, và khóa của mỗi nút đều lớn hơn hoặc bằng / nhỏ hơn hoặc bằng khóa của nút cha.
 
-Heap mà khóa của mỗi nút đều lớn hơn hoặc bằng khóa của nút cha gọi là Min-Heap, ngược lại gọi là Max-Heap. [`priority_queue` trong STL](../lang/csl/container-adapter.md#优先队列) thực chất chính là một Max-Heap.
+Heap mà khóa của mỗi nút đều lớn hơn hoặc bằng khóa của nút cha gọi là Min-Heap, ngược lại gọi là Max-Heap. [`priority_queue` trong STL](../lang/csl/container-adapter.md#hàng-đợi-ưu-tiên) thực chất chính là một Max-Heap.
 
 Các thao tác chính mà (Min-)Heap hỗ trợ gồm: chèn một phần tử, truy vấn giá trị nhỏ nhất, xóa giá trị nhỏ nhất, gộp hai Heap, giảm giá trị của một phần tử.
 

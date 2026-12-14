@@ -14,7 +14,7 @@ Kỹ thuật này chủ yếu được áp dụng cho một lớp các bài toá
 -   Với mỗi dãy cụ thể $s\in\Sigma^n$, ta có thể dùng quy hoạch động để kiểm tra xem nó có hợp lệ hay không (tức là $s\in A$), tính trọng số của nó hoặc tìm một giá trị liên quan.
 -   Cuối cùng, ta muốn thống kê số lượng tất cả các dãy trong tập $A$, tổng trọng số, giá trị kỳ vọng, v.v.
 
-Khi đó, việc duyệt tất cả các dãy là bất khả thi. Vì vậy, ta xem xét trừu tượng hóa quá trình "kiểm tra một dãy có hợp lệ hay không" (tức là DP tầng trong) thành một [Ô-tô-mát hữu hạn đơn định](../misc/fsm.md#确定性有限状态自动机) (DFA). Tổng quát, với một dãy cố định $s\in\Sigma^n$, hàm trạng thái của DP tầng trong có thể biểu diễn là $g(i,x;s)$, tức là giá trị của một đại lượng nào đó khi đã xử lý xong tiền tố độ dài $i$ của dãy $s$ và các thành phần trạng thái khác là $x$. Tương ứng, công thức chuyển trạng thái của DP tầng trong là
+Khi đó, việc duyệt tất cả các dãy là bất khả thi. Vì vậy, ta xem xét trừu tượng hóa quá trình "kiểm tra một dãy có hợp lệ hay không" (tức là DP tầng trong) thành một [Ô-tô-mát hữu hạn đơn định](../misc/fsm.md#ô-tô-mát-hữu-hạn-đơn-định) (DFA). Tổng quát, với một dãy cố định $s\in\Sigma^n$, hàm trạng thái của DP tầng trong có thể biểu diễn là $g(i,x;s)$, tức là giá trị của một đại lượng nào đó khi đã xử lý xong tiền tố độ dài $i$ của dãy $s$ và các thành phần trạng thái khác là $x$. Tương ứng, công thức chuyển trạng thái của DP tầng trong là
 
 $$
 g(i,\cdot;s) = G(g(i-1,\cdot;s),s_i).

@@ -142,7 +142,7 @@ Dưới đây đặt $p\in\mathbf{P}$, đa thức hệ số nguyên $f(x)=\sum_{
     Với số nguyên tố $p$,
     
     -   $(\forall x\in\mathbf{Z}),~~x^{p-1}-1 \equiv \prod_{i=1}^{p-1}(x-i)\pmod p$.
-    -   ([Định lý Wilson](./factorial.md#wilson-定理)) $(p-1)! \equiv -1 \pmod p$.
+    -   ([Định lý Wilson](./factorial.md#định-lý-wilson)) $(p-1)! \equiv -1 \pmod p$.
 
 ???+ note "Định lý 3 (Định lý Lagrange)"
     Phương trình $(6)$ có tối đa $n$ nghiệm phân biệt.
@@ -263,7 +263,7 @@ Sử dụng định lý này có thể hạ bậc phương trình đồng dư.
 
 ## Phương pháp giải phương trình (hệ phương trình) đồng dư bậc cao
 
-Trước hết chúng ta có thể nhờ [Định lý thặng dư Trung Hoa](./crt.md) để chuyển việc giải **hệ phương trình đồng dư** về giải **phương trình đồng dư**, cũng như chuyển việc giải phương trình đồng dư modulo **hợp số** $m$ về giải phương trình đồng dư modulo **lũy thừa số nguyên tố**. Sau đó chúng ta nhờ [Định lý 1](#素数幂模同余方程) để chuyển việc giải phương trình đồng dư modulo **lũy thừa số nguyên tố** về giải phương trình đồng dư modulo **số nguyên tố**.
+Trước hết chúng ta có thể nhờ [Định lý thặng dư Trung Hoa](./crt.md) để chuyển việc giải **hệ phương trình đồng dư** về giải **phương trình đồng dư**, cũng như chuyển việc giải phương trình đồng dư modulo **hợp số** $m$ về giải phương trình đồng dư modulo **lũy thừa số nguyên tố**. Sau đó chúng ta nhờ [Định lý 1](#phương-trình-đồng-dư-modulo-lũy-thừa-số-nguyên-tố) để chuyển việc giải phương trình đồng dư modulo **lũy thừa số nguyên tố** về giải phương trình đồng dư modulo **số nguyên tố**.
 
 Kết hợp một số định lý về phương trình đồng dư modulo số nguyên tố, ta chỉ cần xét cách giải phương trình
 

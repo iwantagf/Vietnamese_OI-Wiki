@@ -2,7 +2,7 @@ Trước khi bắt đầu bài viết, toàn thể thành viên nhóm dự án *
 
 Trang này sẽ liệt kê các quy chuẩn định dạng và phương châm biên tập được khuyến nghị sử dụng trong quá trình viết bài cho **OI Wiki**. Trước khi soạn thảo hoặc chỉnh sửa trang Wiki, vui lòng đọc kỹ các nội dung dưới đây để giúp bạn hoàn thành nội dung với chất lượng cao nhất.
 
-Nếu bạn đã nóng lòng muốn bắt tay vào làm ngay, hãy đọc trước hai mục [Bản tóm tắt (TL;DR)](#ban-tom-tat-tldr) và [Minh họa bằng hình ảnh](#minh-hoa-bang-hinh-anh).
+Nếu bạn đã nóng lòng muốn bắt tay vào làm ngay, hãy đọc trước hai mục [Bản tóm tắt (TL;DR)](#bản-tóm-tắt-tldr) và [Minh họa bằng hình ảnh](#minh-họa-bằng-hình-ảnh).
 
 ??? abstract "Changelog"
     **Lưu ý**: Chỉ ghi nhận các thay đổi liên quan đến viết bài, rà soát, v.v., không ghi nhận các chỉnh sửa nhỏ về định dạng.
@@ -114,8 +114,8 @@ Nếu bạn đã nóng lòng muốn bắt tay vào làm ngay, hãy đọc trư�
 ## Yêu cầu định dạng đối với tài liệu này
 
 -   <span id="FREQ-1">FREQ-1</span>: Khi sửa đổi các mục của sổ tay định dạng cần đồng thời bổ sung Changelog. Nếu chỉ sửa lỗi định dạng nhỏ thì không cần bổ sung Changelog.
--   <span id="FREQ-2">FREQ-2</span>: Ngoại trừ mục [Bản tóm tắt (TL;DR)](#ban-tom-tat-tldr), các mục trong sổ tay định dạng đều cần có mã số không trùng lặp, khớp với biểu thức chính quy `(?<category>[A-Z]{4})-(?<id>[1-9][0-9]*(?:\.[1-9][0-9]*)*)`, trong đó `category` cần mang ý nghĩa trực quan. Văn bản giải thích không cần mã số.
--   <span id="FREQ-3">FREQ-3</span>: Các mục trong [Bản tóm tắt (TL;DR)](#ban-tom-tat-tldr) phải xuất phát từ nội dung các chương khác trong sổ tay định dạng, và ở cuối mục cần trích dẫn mã số mục tương ứng.
+-   <span id="FREQ-2">FREQ-2</span>: Ngoại trừ mục [Bản tóm tắt (TL;DR)](#bản-tóm-tắt-tldr), các mục trong sổ tay định dạng đều cần có mã số không trùng lặp, khớp với biểu thức chính quy `(?<category>[A-Z]{4})-(?<id>[1-9][0-9]*(?:\.[1-9][0-9]*)*)`, trong đó `category` cần mang ý nghĩa trực quan. Văn bản giải thích không cần mã số.
+-   <span id="FREQ-3">FREQ-3</span>: Các mục trong [Bản tóm tắt (TL;DR)](#bản-tóm-tắt-tldr) phải xuất phát từ nội dung các chương khác trong sổ tay định dạng, và ở cuối mục cần trích dẫn mã số mục tương ứng.
 -   <span id="FREQ-4">FREQ-4</span>: Mã số của mục một khi đã xác định thì không nên thay đổi. Nếu thực sự cần thay đổi (như xóa, gộp mục), phải ghi chú bằng văn bản tương tự như "Đã bãi bỏ", "Chuyển sang XXXX-id".
 
 ## Yêu cầu đối với tài liệu đóng góp
@@ -140,7 +140,7 @@ Khi bạn dự định đóng góp nội dung cho một phần nào đó, bạn 
 
 -   <span id="SAVE-6">SAVE-6</span>: Vui lòng đảm bảo tính ổn định của các liên kết trích dẫn trong tài liệu của bạn. **Không khuyến khích** trích dẫn tài nguyên từ các dịch vụ **tự dựng** (như bài tập trên OJ tự dựng). Khuyến nghị khi thêm liên kết ngoài hãy đồng thời lưu liên kết đó vào Internet Archive[^webarchive] để phòng trường hợp liên kết không thể thay thế bị hỏng.
 
--   <span id="SAVE-7">SAVE-7</span>: Với liên kết nội bộ trong trang web, vui lòng bỏ tên miền trang web và sử dụng đường dẫn tương đối trỏ tới tệp `.md` tương ứng. Ví dụ, trong trang này (`intro/format`) khi liên kết tới phần giới thiệu mục linh tinh (`misc`), nên dùng `[Giới thiệu mục linh tinh](../misc/index.md)`. Có thể thêm hash vào liên kết để trỏ tới một mục cụ thể, ví dụ [`[Quy chuẩn định dạng thông tin Pull Request](./htc.md#quy-chuan-dinh-dang-thong-tin-pull-request)`](./htc.md#quy-chuan-dinh-dang-thong-tin-pull-request); giá trị hash có thể lấy qua nút nằm bên phải mỗi tiêu đề hoặc từ liên kết trong mục lục bên phải trang web.
+-   <span id="SAVE-7">SAVE-7</span>: Với liên kết nội bộ trong trang web, vui lòng bỏ tên miền trang web và sử dụng đường dẫn tương đối trỏ tới tệp `.md` tương ứng. Ví dụ, trong trang này (`intro/format`) khi liên kết tới phần giới thiệu mục linh tinh (`misc`), nên dùng `[Giới thiệu mục linh tinh](../misc/index.md)`. Có thể thêm hash vào liên kết để trỏ tới một mục cụ thể, ví dụ [`[Quy chuẩn định dạng thông tin Pull Request](./htc.md#quy-chuẩn-định-dạng-thông-tin-pull-request)`](./htc.md#quy-chuẩn-định-dạng-thông-tin-pull-request); giá trị hash có thể lấy qua nút nằm bên phải mỗi tiêu đề hoặc từ liên kết trong mục lục bên phải trang web.
 
 ### Tính hợp lý của tài liệu
 
@@ -164,7 +164,7 @@ Khi bạn dự định đóng góp nội dung cho một phần nào đó, bạn 
 
         Trang ví dụ: [WSL (Windows 10)](../tools/wsl.md)
 
-Trừ trường hợp nội dung hiện có chất lượng quá thấp, khuyến nghị đóng góp theo hướng **bổ sung** thay vì ghi đè trực tiếp. Nếu chưa chắc chắn, có thể tham khảo mục [Kênh trao đổi trong Giới thiệu dự án](./about.md#kenh-trao-doi) để liên hệ với nhóm dự án **OI Wiki**.
+Trừ trường hợp nội dung hiện có chất lượng quá thấp, khuyến nghị đóng góp theo hướng **bổ sung** thay vì ghi đè trực tiếp. Nếu chưa chắc chắn, có thể tham khảo mục [Kênh trao đổi trong Giới thiệu dự án](./about.md#kênh-trao-đổi) để liên hệ với nhóm dự án **OI Wiki**.
 
 ### Yêu cầu định dạng cơ bản của tài liệu
 
@@ -472,7 +472,7 @@ Nếu còn thắc mắc về `mkdocs-material` (giao diện mà chúng ta sử d
 
     -   <span id="CONT-10.2.4">CONT-10.2.4</span>: Không khuyến khích dùng macro để định nghĩa hằng số, khuyến khích dùng trực tiếp các từ khóa `constexpr`/`const` để định nghĩa hằng số.
 
-    -   <span id="CONT-10.2.5">CONT-10.2.5</span>: Không khuyến khích dùng từ khóa `inline` cho hàm, xem chi tiết tại [Tối ưu biên dịch](../lang/optimizations.md#inline---noi-tuyen).
+    -   <span id="CONT-10.2.5">CONT-10.2.5</span>: Không khuyến khích dùng từ khóa `inline` cho hàm, xem chi tiết tại [Tối ưu biên dịch](../lang/optimizations.md#inline---nội-tuyến).
 
     -   <span id="CONT-10.2.6">CONT-10.2.6</span>: Hạn chế tối đa các kỹ thuật lập trình meta template phức tạp như type traits, chuyên biệt hóa từng phần (partial specialization). Nếu thực sự cần dùng, phải thêm chú thích giải thích ý nghĩa.
 
@@ -707,7 +707,7 @@ Nếu bạn cần thêm bài tập ví dụ:
 -   <span id="CODE-3.7">CODE-3.7</span>: Không sử dụng các định nghĩa macro tương tự `#define int long long`.
 -   <span id="CODE-3.8">CODE-3.8</span>: Nếu cần dùng [nhập/xuất có định dạng kiểu C](https://en.cppreference.com/w/cpp/io/c#Formatted_input.2Foutput), hãy đặc biệt lưu ý cách viết đặc tả định dạng: như `size_t` ứng với `%zu`, `ptrdiff_t` ứng với `%td`. Ví dụ khi in kích thước của một container STL, mã nên viết dạng `printf("%zu", container.size());`.
 -   <span id="CODE-3.9">CODE-3.9</span>: Do thư viện `<chrono>` của `libstdc++` trong môi trường kiểm thử hiện tại đang có [BUG](https://github.com/actions/runner-images/issues/8659), vui lòng tránh sử dụng thư viện `<chrono>`.
--   <span id="CODE-3.10">CODE-3.10</span>: Do `long` và `unsigned long` có kích thước 32-bit ở một số môi trường kiểm thử nhưng lại là 64-bit ở các môi trường khác, để đảm bảo hành vi mã nhất quán trên mọi nền tảng, không khuyến khích dùng hai kiểu này. Khuyến khích dùng [các kiểu số nguyên độ rộng cố định](../lang/var.md#cac-kieu-so-nguyen-do-rong-co-dinh).
+-   <span id="CODE-3.10">CODE-3.10</span>: Do `long` và `unsigned long` có kích thước 32-bit ở một số môi trường kiểm thử nhưng lại là 64-bit ở các môi trường khác, để đảm bảo hành vi mã nhất quán trên mọi nền tảng, không khuyến khích dùng hai kiểu này. Khuyến khích dùng [các kiểu số nguyên độ rộng cố định](../lang/var.md#kiểu-số-nguyên-độ-rộng-cố-định).
 -   <span id="CODE-3.11">CODE-3.11</span>: Không khuyến khích dùng các hàm không chuẩn như `__gcd`, `__int128`, loạt hàm `__builtin_`. Nếu cần sử dụng, phải đảm bảo mã của bạn vượt qua kiểm thử đa nền tảng, ví dụ [đoạn mã này](https://github.com/OI-wiki/OI-wiki/blob/4af83d6db6017f4c36db6d4a7583bbc3f6257484/docs/ds/code/tree-decompose/tree-decompose_1.cpp#L24-L47) cung cấp cài đặt đa nền tảng cho hàm thành viên `_Find_first()` đặc trưng của `libstdc++` trong [std::bitset](../lang/csl/bitset.md).
 
 Ngoài ra, để nâng cao tính dễ đọc của mã nguồn, khuyến nghị tuân thủ [CONT-10](#CONT-10).

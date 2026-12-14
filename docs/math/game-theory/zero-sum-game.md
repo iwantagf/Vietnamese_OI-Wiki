@@ -1,6 +1,6 @@
 Kiến thức tiên quyết: [Giới thiệu Lý thuyết trò chơi](./intro.md)
 
-Bài viết này thảo luận về [trò chơi có tổng bằng không](./intro.md#零和非零和博弈) (hai người chơi).
+Bài viết này thảo luận về [trò chơi có tổng bằng không](./intro.md#trò-chơi-có-tổng-bằng-không--tổng-khác-không) (hai người chơi).
 
 Trong trò chơi có tổng bằng không, tổng lợi ích của hai người chơi luôn bằng không; lợi ích của một bên tất yếu đồng nghĩa với tổn thất của bên còn lại. Trò chơi có tổng bằng không có thể xem là trường hợp đặc biệt của trò chơi có tổng không đổi. Ngược lại, bất kỳ trò chơi có tổng không đổi nào cũng có thể được quy đổi tương đương thành trò chơi có tổng bằng không bằng cách cộng hoặc trừ một hằng số vào toàn bộ lợi ích của một bên, do đó chỉ cần xét trò chơi có tổng bằng không.
 
@@ -20,13 +20,13 @@ v(s), & s \in S_0,\\
 \end{cases}
 $$
 
-Trong đó, $t\in s$ biểu thị $t$ là trạng thái kế tiếp của $s$. Đây chính là [tư tưởng Minimax](../../search/alpha-beta.md#minimax-算法).
+Trong đó, $t\in s$ biểu thị $t$ là trạng thái kế tiếp của $s$. Đây chính là [tư tưởng Minimax](../../search/alpha-beta.md#thuật-toán-minimax).
 
 Khi áp dụng thuật toán này vào bài toán thực tế, thường có các phương pháp cụ thể sau:
 
 -   Nếu số lượng trạng thái trong trò chơi ít, có thể cài đặt trực tiếp thuật toán này bằng cách duyệt vét cạn.
 
--   Nếu số lượng trạng thái trong trò chơi khá lớn và không có cấu trúc đặc biệt, có thể cân nhắc dùng [Cắt tỉa Alpha–Beta](../../search/alpha-beta.md#alphabeta-剪枝) kết hợp với các thuật toán cắt tỉa tìm kiếm khác.
+-   Nếu số lượng trạng thái trong trò chơi khá lớn và không có cấu trúc đặc biệt, có thể cân nhắc dùng [Cắt tỉa Alpha–Beta](../../search/alpha-beta.md#cắt-tỉa-alphabeta) kết hợp với các thuật toán cắt tỉa tìm kiếm khác.
 
 -   Nếu một trạng thái đơn lẻ trong trò chơi thường xuyên là trạng thái kế tiếp của nhiều trạng thái khác, để tránh tìm kiếm lặp lại, có thể cân nhắc tìm kiếm có nhớ hoặc các thuật toán quy hoạch động khác.
 
@@ -47,11 +47,11 @@ Khi áp dụng thuật toán này vào bài toán thực tế, thường có cá
 
     Trong đó, $a_{s\to t}$ biểu thị hành động có thể chuyển trạng thái từ $s$ sang $t$; nếu có nhiều hành động như vậy, ta chọn hành động có lợi ích $w(a)$ cao nhất.
 
--   Các trò chơi tổ hợp công bằng đều là trò chơi tuần tự có tổng bằng không, chỉ cần đặt lợi ích của bên thắng và bên thua lần lượt là $+1$ và $-1$. Lúc này, hệ thức truy hồi của hàm lợi ích $V(\cdot)$ thực chất chính là [bổ đề](./impartial-game.md#博弈图和状态) xác định trạng thái thắng và trạng thái thua.
+-   Các trò chơi tổ hợp công bằng đều là trò chơi tuần tự có tổng bằng không, chỉ cần đặt lợi ích của bên thắng và bên thua lần lượt là $+1$ và $-1$. Lúc này, hệ thức truy hồi của hàm lợi ích $V(\cdot)$ thực chất chính là [bổ đề](./impartial-game.md#đồ-thị-trò-chơi-và-trạng-thái) xác định trạng thái thắng và trạng thái thua.
 
     Dạng bài này còn có một biến thể phổ biến là tìm số lượt ít nhất mà bên thắng cần và số lượt nhiều nhất mà bên thua có thể cầm cự. Để làm điều đó, ta thực hiện BFS từ các trạng thái kết thúc, xác định trạng thái thắng và trạng thái thua theo bổ đề, đồng thời ghi lại số vòng BFS tại thời điểm mỗi trạng thái được xác định — đó chính là số lượt cần tìm. Lý do là vì để xác định một trạng thái thắng chỉ cần một trạng thái kế tiếp là trạng thái thua, nên nó luôn được chuyển từ trạng thái thua có số vòng nhỏ nhất trong các trạng thái kế tiếp; còn để xác định một trạng thái thua thì đòi hỏi mọi trạng thái kế tiếp đều là trạng thái thắng, nên nó luôn được chuyển từ trạng thái thắng có số vòng lớn nhất trong các trạng thái kế tiếp.
 
-    Phương pháp này cũng có thể tổng quát hóa cho [trò chơi trên đồ thị có hướng](./impartial-game.md#有向图游戏) nói chung.
+    Phương pháp này cũng có thể tổng quát hóa cho [trò chơi trên đồ thị có hướng](./impartial-game.md#trò-chơi-trên-đồ-thị-có-hướng) nói chung.
 
 ### Bài tập ví dụ
 
@@ -146,7 +146,7 @@ $$
 w_+ = \min_{a_2\in A_2}\max_{a_1\in A_1} v(a_1,a_2).
 $$
 
-Vì hành động của người chơi $2$ bị lộ một chiều đối với người chơi $1$, đây phải là kết quả tốt nhất mà người chơi $1$ có thể nhận được. Người chơi $1$ kỳ vọng rằng khi chơi thực tế, lợi ích thu được sẽ thỏa mãn $w\in[w_-,w_+]$. Mặc dù bất đẳng thức $w_-\le w_+$ luôn đúng (chứng minh xem tại [Định lý đối ngẫu yếu](../linear-programming.md#对偶原理)), nhưng dấu bằng không nhất thiết xảy ra, do đó chỉ dùng các phương pháp phân tích trò chơi tuần tự nhìn chung không thể xác định duy nhất kết quả trò chơi.
+Vì hành động của người chơi $2$ bị lộ một chiều đối với người chơi $1$, đây phải là kết quả tốt nhất mà người chơi $1$ có thể nhận được. Người chơi $1$ kỳ vọng rằng khi chơi thực tế, lợi ích thu được sẽ thỏa mãn $w\in[w_-,w_+]$. Mặc dù bất đẳng thức $w_-\le w_+$ luôn đúng (chứng minh xem tại [Định lý đối ngẫu yếu](../linear-programming.md#nguyên-lý-đối-ngẫu)), nhưng dấu bằng không nhất thiết xảy ra, do đó chỉ dùng các phương pháp phân tích trò chơi tuần tự nhìn chung không thể xác định duy nhất kết quả trò chơi.
 
 ???+ example "Ví dụ (tiếp)"
     Trong trò chơi oẳn tù tì, nếu có thứ tự ra tay trước sau thì người đi trước chắc chắn thua, người đi sau chắc chắn thắng. Chuyển sang ngôn ngữ toán học, đó chính là bất đẳng thức sau:
@@ -213,7 +213,7 @@ Sau khi đưa vào chiến lược hỗn hợp, kết quả thu được từ t�
     \end{aligned}
     $$
     
-    Bài toán này hiển nhiên khả thi và hàm mục tiêu bị chặn, nên tồn tại nghiệm tối ưu. Theo [nguyên lý đối ngẫu](../linear-programming.md#对偶原理), giá trị tối ưu của nó bằng giá trị tối ưu của bài toán đối ngẫu:
+    Bài toán này hiển nhiên khả thi và hàm mục tiêu bị chặn, nên tồn tại nghiệm tối ưu. Theo [nguyên lý đối ngẫu](../linear-programming.md#nguyên-lý-đối-ngẫu), giá trị tối ưu của nó bằng giá trị tối ưu của bài toán đối ngẫu:
     
     $$
     (D) \qquad

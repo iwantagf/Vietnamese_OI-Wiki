@@ -224,7 +224,7 @@ R=
 \end{bmatrix}.
 $$
 
-Đối với không gian ba chiều, phép quay vectơ cần sử dụng hai tham số góc, tức là góc quay thiên đỉnh và góc quay phương vị; có thể dựa vào [Hệ tọa độ cầu trong không gian](../coordinate.md#空间球坐标系) để quay vectơ.
+Đối với không gian ba chiều, phép quay vectơ cần sử dụng hai tham số góc, tức là góc quay thiên đỉnh và góc quay phương vị; có thể dựa vào [Hệ tọa độ cầu trong không gian](../coordinate.md#hệ-tọa-độ-cầu-trong-không-gian) để quay vectơ.
 
 #### Quay vectơ quanh một đường thẳng
 

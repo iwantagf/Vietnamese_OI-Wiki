@@ -353,7 +353,7 @@ Về phần tiền xử lý, tiền xử lý $O(v\sqrt v)$ hoặc $O(v^2)$ khá 
 
 ### Kết hợp với sàng Eratosthenes
 
-Hiệu suất đọc ghi liên tiếp cao của `bitset` khiến nó rất thích hợp để kết hợp với [Sàng Eratosthenes](../../math/number-theory/sieve.md#埃拉托斯特尼筛法) để lập bảng số nguyên tố.
+Hiệu suất đọc ghi liên tiếp cao của `bitset` khiến nó rất thích hợp để kết hợp với [Sàng Eratosthenes](../../math/number-theory/sieve.md#sàng-eratosthenes) để lập bảng số nguyên tố.
 
 Cách dùng cũng rất đơn giản, chỉ cần thay thế mảng boolean trong sàng Eratosthenes bằng `bitset`.
 

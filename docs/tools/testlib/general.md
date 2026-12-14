@@ -103,7 +103,7 @@ Nó có một phiên bản rút gọn `ensure()`, chúng ta có thể dùng tr�
     
     Hàm toàn cục `::ensuref/ensure()` thường được dùng trong generator và validator, nếu kiểm tra thất bại sẽ thống nhất trả về `_fail`.
     
-    Hàm thành viên `InStream::ensuref/ensure()` thường dùng để phán đoán đầu ra của thí sinh và chương trình tham khảo có hợp lệ hay không. Khi `InStream` là `ouf`, trả về `_wa`; khi là `inf` (thông thường không kiểm tra dữ liệu đầu vào trong checker, việc này nên làm trong validator) hoặc `ans`, trả về `_fail`. Xem chi tiết tại [Checker - Viết hàm readAns](./checker.md#好的实现).
+    Hàm thành viên `InStream::ensuref/ensure()` thường dùng để phán đoán đầu ra của thí sinh và chương trình tham khảo có hợp lệ hay không. Khi `InStream` là `ouf`, trả về `_wa`; khi là `inf` (thông thường không kiểm tra dữ liệu đầu vào trong checker, việc này nên làm trong validator) hoặc `ans`, trả về `_fail`. Xem chi tiết tại [Checker - Viết hàm readAns](./checker.md#cài-đặt-tốt).
 
 **Bài viết này chủ yếu được dịch và tổng hợp từ loạt bài [Testlib - Codeforces](https://codeforces.com/testlib). Kho lưu trữ GitHub của `testlib.h` là [MikeMirzayanov/testlib](https://github.com/MikeMirzayanov/testlib).**
 

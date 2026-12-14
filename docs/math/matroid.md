@@ -234,7 +234,7 @@ Cho một đồ thị vô hướng liên thông $G = (V, E)$, mỗi cạnh $e \i
 
 **Thuật toán tham lam**:
 
-Trong khuôn khổ matroid đồ thị, [thuật toán Kruskal](../graph/mst.md#kruskal-算法) là một thuật toán tham lam điển hình dựa trên lý thuyết matroid, có thể dùng để xây dựng cây khung nhỏ nhất. Mặc dù [thuật toán Prim](../graph/mst.md#prim-算法) cũng là một thuật toán tham lam hiệu quả, tương tự có thể tìm được cây khung nhỏ nhất, nhưng nó không phụ thuộc chặt chẽ vào tham lam trên matroid. Do đó, trong các thảo luận về lý thuyết matroid, thuật toán Kruskal là ví dụ thuật toán tham lam chính.
+Trong khuôn khổ matroid đồ thị, [thuật toán Kruskal](../graph/mst.md#thuật-toán-kruskal) là một thuật toán tham lam điển hình dựa trên lý thuyết matroid, có thể dùng để xây dựng cây khung nhỏ nhất. Mặc dù [thuật toán Prim](../graph/mst.md#thuật-toán-prim) cũng là một thuật toán tham lam hiệu quả, tương tự có thể tìm được cây khung nhỏ nhất, nhưng nó không phụ thuộc chặt chẽ vào tham lam trên matroid. Do đó, trong các thảo luận về lý thuyết matroid, thuật toán Kruskal là ví dụ thuật toán tham lam chính.
 
 -   **Thuật toán Kruskal**:
     1.  **Sắp xếp cạnh**: Sắp xếp tất cả các cạnh theo thứ tự trọng số tăng dần.

@@ -15,7 +15,7 @@ Bằng thuật toán Euclid mở rộng hoặc lũy thừa nhanh, ta có thể t
 
 ### Thuật toán Euclid mở rộng
 
-Việc tìm nghịch đảo tương đương với giải phương trình đồng dư tuyến tính. Do đó, ta có thể sử dụng [Thuật toán Euclid mở rộng](./gcd.md#扩展欧几里得算法) để tìm nghịch đảo trong thời gian $O(\log\min\{a,m\})$. Đồng thời, vì phương trình tuyến tính tương ứng với nghịch đảo có dạng khá đặc biệt nên ta có thể đơn giản hóa các bước thực hiện một cách thích hợp.
+Việc tìm nghịch đảo tương đương với giải phương trình đồng dư tuyến tính. Do đó, ta có thể sử dụng [Thuật toán Euclid mở rộng](./gcd.md#thuật-toán-euclid-mở-rộng) để tìm nghịch đảo trong thời gian $O(\log\min\{a,m\})$. Đồng thời, vì phương trình tuyến tính tương ứng với nghịch đảo có dạng khá đặc biệt nên ta có thể đơn giản hóa các bước thực hiện một cách thích hợp.
 
 ???+ example "Cài đặt tham khảo"
     === "C++"
@@ -32,7 +32,7 @@ Thuật toán này áp dụng cho mọi trường hợp tồn tại nghịch đ�
 
 ### Phương pháp lũy thừa nhanh
 
-Phương pháp này chủ yếu áp dụng cho trường hợp modulo là số nguyên tố $p$. Khi đó, theo [Định lý nhỏ Fermat](./fermat.md#费马小定理), với mọi $a\perp p$ ta đều có
+Phương pháp này chủ yếu áp dụng cho trường hợp modulo là số nguyên tố $p$. Khi đó, theo [Định lý nhỏ Fermat](./fermat.md#định-lý-nhỏ-fermat), với mọi $a\perp p$ ta đều có
 
 $$
 a\cdot a^{p-2} = a^{p-1} \equiv 1 \pmod p.
@@ -51,7 +51,7 @@ Theo tính duy nhất của nghịch đảo, nghịch đảo $a^{-1}\bmod p$ ch�
         --8<-- "docs/math/code/inverse/inverse-2.py:core"
         ```
 
-Tất nhiên, về mặt lý thuyết, phương pháp này có thể được mở rộng cho modulo $m$ tổng quát nhờ [Định lý Euler](./fermat.md#欧拉定理), tức là dùng $a^{\varphi(m)-1}\bmod m$ để tính nghịch đảo. Tuy nhiên, việc tính đơn lẻ [hàm Euler](./euler-totient.md) $\varphi(m)$ không hề dễ dàng, nên thuật toán này thường không hiệu quả trong trường hợp tổng quát.
+Tất nhiên, về mặt lý thuyết, phương pháp này có thể được mở rộng cho modulo $m$ tổng quát nhờ [Định lý Euler](./fermat.md#định-lý-euler), tức là dùng $a^{\varphi(m)-1}\bmod m$ để tính nghịch đảo. Tuy nhiên, việc tính đơn lẻ [hàm Euler](./euler-totient.md) $\varphi(m)$ không hề dễ dàng, nên thuật toán này thường không hiệu quả trong trường hợp tổng quát.
 
 ## Cách tìm nhiều nghịch đảo
 

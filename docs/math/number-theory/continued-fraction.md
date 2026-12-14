@@ -93,7 +93,7 @@ $$
 a_k = \left\lfloor\frac{p_k}{q_k}\right\rfloor,\ r_{k+1} = \dfrac{1}{r_k-a_k} = \dfrac{q_k}{p_k-a_kq_k} = \dfrac{q_k}{p_k\bmod q_k}.
 $$
 
-Quá trình tính toán lúc này thực chất là thực hiện [thuật toán Euclid](./gcd.md#欧几里得算法) trên $p$ và $q$. Điều này cũng cho thấy, với số hữu tỷ $x=\dfrac{p}{q}$, độ dài biểu diễn liên phân số là $O(\log\min\{p, q\})$. Độ phức tạp để tính liên phân số của số hữu tỷ $\dfrac{p}{q}$ cũng là $O(\log\min\{p, q\})$.
+Quá trình tính toán lúc này thực chất là thực hiện [thuật toán Euclid](./gcd.md#thuật-toán-euclid) trên $p$ và $q$. Điều này cũng cho thấy, với số hữu tỷ $x=\dfrac{p}{q}$, độ dài biểu diễn liên phân số là $O(\log\min\{p, q\})$. Độ phức tạp để tính liên phân số của số hữu tỷ $\dfrac{p}{q}$ cũng là $O(\log\min\{p, q\})$.
 
 ???+ example "Cài đặt tham khảo"
     Cho tử số $p$ và mẫu số $q$ của phân số, xuất ra dãy hệ số $[a_0,a_1,\ldots,a_n]$ của liên phân số.
@@ -570,7 +570,7 @@ Thực tế, phương trình nghiệm nguyên bậc nhất hai ẩn có thể gi
     Cho $A, B, C \in \mathbf Z$. Tìm $x, y \in \mathbf Z$ sao cho $Ax + By = C$.
 
 ??? note "Lời giải"
-    Mặc dù bài toán này thường được giải bằng [thuật toán Euclid mở rộng](./bezouts.md#两个变量的情形), nhưng cũng có thể giải thông qua liên phân số.
+    Mặc dù bài toán này thường được giải bằng [thuật toán Euclid mở rộng](./bezouts.md#trường-hợp-hai-biến), nhưng cũng có thể giải thông qua liên phân số.
     
     Giả sử $\dfrac{A}{B}=[a_0, a_1, \ldots, a_k]$. Ở trên đã chứng minh $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$. Thay $p_k$ và $q_k$ bởi $A$ và $B$, ta thu được
     
@@ -1004,7 +1004,7 @@ Phần lớn các kết luận về liên phân số ở phần trước đều 
 
 ??? note "Giải thích hình học"
     -   Mỗi phân số $\nu=\dfrac{p}{q}$ đều tương ứng với một điểm nguyên $\vec\nu=(q,p)$ trong góc phần tư thứ nhất, độ lớn của phân số tương ứng với hệ số góc của đường thẳng nối với gốc tọa độ.
-    -   Vector chỉ phương của đường thẳng $y=\xi x$ là $\vec\xi=(1,\xi)$. Sử dụng khái niệm [tích có hướng](../linear-algebra/product.md#二维向量的情形) $(x_1,y_1)\times(x_2,y_2)=x_1y_2-x_2y_1$, có thể dựa vào dấu của $\vec\xi\times\vec\nu=p-q\xi$ để xác định điểm nằm phía trên hay phía dưới đường thẳng. Do đó, các điểm nằm phía trên đường thẳng tương ứng với các phân số lớn hơn hoặc bằng $\xi$, các điểm nằm phía dưới đường thẳng tương ứng với các phân số nhỏ hơn hoặc bằng $\xi$. Giá trị tuyệt đối của tích có hướng $|\vec\xi\times\vec\nu|$ tỷ lệ thuận với khoảng cách từ điểm $\vec\nu$ đến đường thẳng $y=\xi x$:
+    -   Vector chỉ phương của đường thẳng $y=\xi x$ là $\vec\xi=(1,\xi)$. Sử dụng khái niệm [tích có hướng](../linear-algebra/product.md#trường-hợp-vectơ-hai-chiều) $(x_1,y_1)\times(x_2,y_2)=x_1y_2-x_2y_1$, có thể dựa vào dấu của $\vec\xi\times\vec\nu=p-q\xi$ để xác định điểm nằm phía trên hay phía dưới đường thẳng. Do đó, các điểm nằm phía trên đường thẳng tương ứng với các phân số lớn hơn hoặc bằng $\xi$, các điểm nằm phía dưới đường thẳng tương ứng với các phân số nhỏ hơn hoặc bằng $\xi$. Giá trị tuyệt đối của tích có hướng $|\vec\xi\times\vec\nu|$ tỷ lệ thuận với khoảng cách từ điểm $\vec\nu$ đến đường thẳng $y=\xi x$:
     
         $$
         \dfrac{|p-q\xi|}{\sqrt{1+\xi^2}},
@@ -1087,7 +1087,7 @@ Hiểu biểu diễn liên phân số như đường đi trên cây Stern–Broc
     Cho các liên phân số $\alpha=[\alpha_0,\alpha_1,\ldots,\alpha_n]$ và $\beta=[\beta_0,\beta_1,\ldots,\beta_m]$, so sánh độ lớn của chúng.
 
 ??? note "Lời giải"
-    Trước hết chuyển cả hai biểu diễn liên phân số về dạng có tận cùng bằng $1$. Không mất tính tổng quát, giả sử đề bài đã cho sẵn dạng liên phân số như vậy, tức là $\alpha_n=\beta_m=1$. Vì các vị trí chẵn (chỉ số bắt đầu từ $0$) là số bước đi sang phải, còn các vị trí lẻ là số bước đi sang trái, nên $\alpha<\beta$ khi và chỉ khi so sánh theo [thứ tự từ điển](../../string/basic.md#字典序), ta có
+    Trước hết chuyển cả hai biểu diễn liên phân số về dạng có tận cùng bằng $1$. Không mất tính tổng quát, giả sử đề bài đã cho sẵn dạng liên phân số như vậy, tức là $\alpha_n=\beta_m=1$. Vì các vị trí chẵn (chỉ số bắt đầu từ $0$) là số bước đi sang phải, còn các vị trí lẻ là số bước đi sang trái, nên $\alpha<\beta$ khi và chỉ khi so sánh theo [thứ tự từ điển](../../string/basic.md#thứ-tự-từ-điển), ta có
     
     $$
     (\alpha_0,-\alpha_1,\alpha_2,\ldots,(-1)^{n-1}\alpha_{n-1},0,\ldots)<(\beta_0,-\beta_1,\beta_2,\ldots,(-1)^{m-1}\beta_{m-1},0,\ldots).
@@ -1175,7 +1175,7 @@ Biến đổi tuyến tính phân thức có các tính chất sau:
     
     khi đó chúng có các tính chất sau:[^pgl2]
     
-    1.  Hợp thành $L_1\circ L_2$ và biến đổi nghịch đảo $L_1^{-1}$ của biến đổi tuyến tính phân thức vẫn là biến đổi tuyến tính phân thức, tức là tập hợp tất cả các biến đổi tuyến tính phân thức tạo thành một [nhóm](../algebra/basic.md#群);
+    1.  Hợp thành $L_1\circ L_2$ và biến đổi nghịch đảo $L_1^{-1}$ của biến đổi tuyến tính phân thức vẫn là biến đổi tuyến tính phân thức, tức là tập hợp tất cả các biến đổi tuyến tính phân thức tạo thành một [nhóm](../algebra/basic.md#nhóm);
     2.  Biến đổi tuyến tính phân thức không đổi khi nhân đồng thời các hệ số với một hằng số khác 0, tức là với mọi $\lambda\neq 0$, nếu $M_2=\lambda M_1$, thì $L_2=L_1$;
     3.  Ma trận hệ số của hợp thành các biến đổi tuyến tính phân thức tương ứng với tích của các ma trận hệ số, tức là nếu $M_1M_2=M_3$, thì $L_1\circ L_2=L_3$;
     4.  Ma trận hệ số của biến đổi nghịch đảo tương ứng với ma trận nghịch đảo của ma trận hệ số, tức là nếu $M_1^{-1}=M_2$, thì $L_1^{-1}=L_2$.
@@ -1724,7 +1724,7 @@ Sau khi nắm vững các khái niệm cơ bản, cần nghiên cứu một số
     
     Bất đẳng thức thứ hai đúng vì điều kiện $\Delta y>r\Delta x$ mâu thuẫn với việc $(x,y)$ đã nằm trên bao lồi trên. Quan sát các điều kiện mà $(\Delta x,\Delta y)$ cần thỏa mãn, với các điểm $(x,y)$ khác nhau, chỉ có cận trên của $\Delta x$ thay đổi. Do đó, chỉ cần giải được bài toán con này, ta có thể tìm đệ quy được tất cả các điểm nguyên của bài toán gốc.
     
-    Tiếp theo, xét cách giải bài toán con. So với bài toán gốc, bài toán con tương đương với việc sửa cận trên của $x$ thành $N'$, và tìm điểm nguyên đầu tiên kề với gốc tọa độ trên bao lồi trên. Ký hiệu nghiệm của bài toán con là $(q,p)$. Khi đó, $p$ và $q$ tất yếu nguyên tố cùng nhau (nếu không thì không phải điểm nguyên đầu tiên), và hệ số góc $\dfrac{p}{q}$ của đường thẳng nối với gốc tọa độ là lớn nhất trong tất cả các điểm nguyên nằm dưới đường thẳng $y=rx$ có hoành độ không vượt quá $N'$ (nếu không thì không nằm trên bao lồi). Kết hợp với [Giải thích hình học](#giai-thich-hinh-hoc) ở trên, điểm $(x,y)$ như vậy tất yếu tương ứng với một phân số trung gian dưới của $r$. Vì phân số trung gian dưới có mẫu số càng lớn thì càng gần $r$, nên nghiệm $(q,p)$ của bài toán con tương ứng với phân số trung gian dưới có mẫu số lớn nhất trong tất cả các phân số trung gian dưới có mẫu số không vượt quá $N'$.
+    Tiếp theo, xét cách giải bài toán con. So với bài toán gốc, bài toán con tương đương với việc sửa cận trên của $x$ thành $N'$, và tìm điểm nguyên đầu tiên kề với gốc tọa độ trên bao lồi trên. Ký hiệu nghiệm của bài toán con là $(q,p)$. Khi đó, $p$ và $q$ tất yếu nguyên tố cùng nhau (nếu không thì không phải điểm nguyên đầu tiên), và hệ số góc $\dfrac{p}{q}$ của đường thẳng nối với gốc tọa độ là lớn nhất trong tất cả các điểm nguyên nằm dưới đường thẳng $y=rx$ có hoành độ không vượt quá $N'$ (nếu không thì không nằm trên bao lồi). Kết hợp với [Giải thích hình học](#giải-thích-hình-học) ở trên, điểm $(x,y)$ như vậy tất yếu tương ứng với một phân số trung gian dưới của $r$. Vì phân số trung gian dưới có mẫu số càng lớn thì càng gần $r$, nên nghiệm $(q,p)$ của bài toán con tương ứng với phân số trung gian dưới có mẫu số lớn nhất trong tất cả các phân số trung gian dưới có mẫu số không vượt quá $N'$.
     
     Tất nhiên, khi giải thực tế, không cần phải tìm lại phân số trung gian dưới như vậy cho mỗi bài toán con. Trước tiên nên tìm tất cả các giản phân, điều này tương đương với việc cung cấp phương pháp duyệt qua toàn bộ các phân số trung gian dưới. Sau đó duyệt các phân số trung gian dưới theo thứ tự mẫu số từ lớn đến nhỏ, mỗi lần đều thử cộng nó vào điểm nguyên trước đó $(x,y)$ cho đến khi không thể cộng thêm được nữa mới tiếp tục thử phân số trung gian dưới tiếp theo.
     
@@ -1764,7 +1764,7 @@ Sau khi nắm vững các khái niệm cơ bản, cần nghiên cứu một số
     \Delta y \le \dfrac{A}{B}\Delta x+\dfrac{C-(By-Ax)}{B}.
     $$
     
-    Kết hợp với [Giải thích hình học](#giai-thich-hinh-hoc) ở trên, chỉ cần số hạng hằng số phía sau nhỏ hơn $1$, thì trong các điểm nguyên $(\Delta x,\Delta y)$ thỏa mãn bất đẳng thức này, điểm có hoành độ nhỏ nhất nhất định tương ứng với một phân số trung gian trên nào đó. Điều này là vì nó là phân số xấp xỉ một số thực từ phía trên tốt nhất trong tất cả các phân số có mẫu số không vượt quá mẫu số của nó, và điều đó chỉ có thể là phân số trung gian trên. Và mỗi lần sau khi cộng thêm bước tăng, đều làm cho cận trên của $\Delta y$ trở nên chặt hơn, điều này có nghĩa là phải khảo sát phân số trung gian trên có mẫu số lớn hơn.
+    Kết hợp với [Giải thích hình học](#giải-thích-hình-học) ở trên, chỉ cần số hạng hằng số phía sau nhỏ hơn $1$, thì trong các điểm nguyên $(\Delta x,\Delta y)$ thỏa mãn bất đẳng thức này, điểm có hoành độ nhỏ nhất nhất định tương ứng với một phân số trung gian trên nào đó. Điều này là vì nó là phân số xấp xỉ một số thực từ phía trên tốt nhất trong tất cả các phân số có mẫu số không vượt quá mẫu số của nó, và điều đó chỉ có thể là phân số trung gian trên. Và mỗi lần sau khi cộng thêm bước tăng, đều làm cho cận trên của $\Delta y$ trở nên chặt hơn, điều này có nghĩa là phải khảo sát phân số trung gian trên có mẫu số lớn hơn.
     
     Làm theo ý tưởng của bài tập ví dụ trước. Khảo sát tất cả các phân số trung gian trên theo thứ tự mẫu số từ nhỏ đến lớn; nếu tìm được phân số trung gian trên có cả hoành độ và tung độ đều không vượt quá giới hạn, thì cộng vào và cập nhật cận trên tương ứng. Khi đã cộng xong tất cả các phân số trung gian trên khả dĩ, kết quả thu được chính là nghiệm tối ưu. So với bài trước, bài toán này cần đồng thời đảm bảo cả hoành độ và tung độ đều không vượt giới hạn, cần đặc biệt lưu ý. Dựa trên lập luận tương tự bài tập ví dụ trước, nhưng lần này dùng $B\Delta y-A\Delta x$ thay cho $\Delta x$ trước đó, có thể chứng minh độ phức tạp của thuật toán này là $O(\log\min\{A,B\})$.
     
@@ -1851,7 +1851,7 @@ Sau khi nắm vững các khái niệm cơ bản, cần nghiên cứu một số
     
     Bài toán bây giờ quy về: cho modulo $m$ và số dư $r$, tìm cặp số nguyên dương $(p,q)$ không vượt quá $n$ sao cho $qr\equiv p\pmod m$. Trong trường hợp đã biết nghiệm như vậy là duy nhất, thực chất chỉ cần tìm $q\in[1,n]$ sao cho $qr\bmod m$ nhỏ nhất là được, vì lúc này có duy nhất một $q$ sao cho số dư không vượt quá $n$. Đây chính là phát biểu tương đương đã nhắc đến ở trên.
     
-    Trong hệ tọa độ phẳng $(q,k)$, điều này tương đương với việc tìm điểm nguyên nằm dưới đường thẳng $qr-km=0$ và gần nó nhất khi $q\in[1,n]$, vì số dư $qr\bmod m$ tỷ lệ thuận với khoảng cách từ điểm nguyên đến đường thẳng. Kết hợp với [Giải thích hình học](#giai-thich-hinh-hoc) ở trên, điểm nguyên như vậy tất yếu tương ứng với một phân số trung gian dưới nào đó của phân số hữu tỷ $\dfrac{r}{m}$. Độ phức tạp thuật toán là $O(\log\min\{r,m\})$.
+    Trong hệ tọa độ phẳng $(q,k)$, điều này tương đương với việc tìm điểm nguyên nằm dưới đường thẳng $qr-km=0$ và gần nó nhất khi $q\in[1,n]$, vì số dư $qr\bmod m$ tỷ lệ thuận với khoảng cách từ điểm nguyên đến đường thẳng. Kết hợp với [Giải thích hình học](#giải-thích-hình-học) ở trên, điểm nguyên như vậy tất yếu tương ứng với một phân số trung gian dưới nào đó của phân số hữu tỷ $\dfrac{r}{m}$. Độ phức tạp thuật toán là $O(\log\min\{r,m\})$.
     
     === "C++"
         ```cpp

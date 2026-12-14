@@ -279,7 +279,7 @@ Lấy [Dãy Fibonacci (Fibonacci Sequence)](../combinatorics/fibonacci.md) làm 
 
 Nếu có một bài toán yêu cầu bạn tìm giá trị số hạng thứ $n$ của dãy Fibonacci, cách đơn giản nhất chính là tính truy hồi trực tiếp. Nhưng nếu giới hạn của $n$ đạt đến mức $10^{18}$, tính truy hồi trực tiếp sẽ không khả thi; lúc này ta có thể cân nhắc tăng tốc truy hồi bằng ma trận.
 
-Theo [dạng ma trận của công thức truy hồi](../combinatorics/fibonacci.md#矩阵形式) dãy Fibonacci:
+Theo [dạng ma trận của công thức truy hồi](../combinatorics/fibonacci.md#dạng-ma-trận) dãy Fibonacci:
 
 $$
 \begin{bmatrix}

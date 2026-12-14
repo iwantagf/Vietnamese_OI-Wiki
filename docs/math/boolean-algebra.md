@@ -39,7 +39,7 @@ Bảng chân trị tương ứng (từ [Wikipedia](https://commons.wikimedia.org
 
 ![](./images/logical-connectives-table.svg)
 
-Biểu đồ Venn và [Biểu đồ Hasse](./order-theory.md#偏序集的可视化表示hasse-图) tương ứng (lấy quan hệ bao hàm tập hợp $\subseteq$ làm thứ tự bộ phận, từ [Wikipedia](https://en.wikipedia.org/wiki/File:Logical_connectives_Hasse_diagram.svg), có chỉnh sửa nhẹ):
+Biểu đồ Venn và [Biểu đồ Hasse](./order-theory.md#biểu-diễn-trực-quan-của-tập-sắp-thứ-tự-bộ-phận-biểu-đồ-hasse) tương ứng (lấy quan hệ bao hàm tập hợp $\subseteq$ làm thứ tự bộ phận, từ [Wikipedia](https://en.wikipedia.org/wiki/File:Logical_connectives_Hasse_diagram.svg), có chỉnh sửa nhẹ):
 
 ![](./images/logical-connectives-hasse-diagram.svg)
 
@@ -47,7 +47,7 @@ Vì đầu vào của hàm Boolean $n$ ngôi có $2^n$ trường hợp, nên có
 
 Chúng ta gọi tổ hợp của các toán tử logic là **biểu thức logic** (logical expression).
 
-Nếu coi $\mathbf{B}$ là một [lớp thặng dư](./number-theory/basic.md#同余类与剩余系) theo modulo $2$, khi đó phép XOR tương đương với phép cộng modulo $2$, và phép AND tương đương với phép nhân modulo $2$, vì vậy đôi khi ta cũng dùng $\mathbf{Z}_2$ để biểu diễn miền Boolean.
+Nếu coi $\mathbf{B}$ là một [lớp thặng dư](./number-theory/basic.md#lớp-đồng-dư-và-hệ-thặng-dư) theo modulo $2$, khi đó phép XOR tương đương với phép cộng modulo $2$, và phép AND tương đương với phép nhân modulo $2$, vì vậy đôi khi ta cũng dùng $\mathbf{Z}_2$ để biểu diễn miền Boolean.
 
 ### Thứ tự ưu tiên
 
@@ -55,7 +55,7 @@ Toán tử logic một ngôi có độ ưu tiên cao hơn toán tử logic hai n
 
 Độ ưu tiên giữa các toán tử logic hai ngôi có nhiều quy ước khác nhau: một số tài liệu cho rằng $\land$, $\lor$, $\oplus$ có độ ưu tiên cao hơn $\to$, $\gets$, $\leftrightarrow$, trong khi một số tài liệu khác lại giữ quan điểm ngược lại. Vì vậy, khi sử dụng, nên thêm nhiều dấu ngoặc đơn để làm rõ thứ tự thực hiện.
 
-Quy định trong C++ xem tại [Bảng tổng hợp thứ tự ưu tiên toán tử C++](../lang/op.md#c-运算符优先级总表).
+Quy định trong C++ xem tại [Bảng tổng hợp thứ tự ưu tiên toán tử C++](../lang/op.md#bảng-tổng-hợp-độ-ưu-tiên-toán-tử-c).
 
 ### Toán tử tự đủ và tập toán tử đầy đủ
 
@@ -101,8 +101,8 @@ Dưới đây là các tập toán tử đầy đủ cực tiểu phổ biến[^
 
 Trước hết là các tính chất liên quan đến cấu trúc đại số:
 
--   Phép AND và phép OR đều tạo thành một [vị nhóm giao hoán](./algebra/basic.md#群) trên $\mathbf{B}$. Tức là cả phép AND và phép OR đều có tính chất giao hoán, kết hợp và có phần tử đơn vị ($x\land 1=x\lor 0=x$).
--   Phép XOR và phép XNOR đều tạo thành một [nhóm](./algebra/basic.md#群) trên $\mathbf{B}$. Tức là cả phép XOR và phép XNOR đều có tính chất giao hoán, kết hợp, có phần tử đơn vị ($x\oplus 0=x\odot 1=x$) và phần tử nghịch đảo ($x\oplus x=0$, $x\odot x=1$).
+-   Phép AND và phép OR đều tạo thành một [vị nhóm giao hoán](./algebra/basic.md#nhóm) trên $\mathbf{B}$. Tức là cả phép AND và phép OR đều có tính chất giao hoán, kết hợp và có phần tử đơn vị ($x\land 1=x\lor 0=x$).
+-   Phép XOR và phép XNOR đều tạo thành một [nhóm](./algebra/basic.md#nhóm) trên $\mathbf{B}$. Tức là cả phép XOR và phép XNOR đều có tính chất giao hoán, kết hợp, có phần tử đơn vị ($x\oplus 0=x\odot 1=x$) và phần tử nghịch đảo ($x\oplus x=0$, $x\odot x=1$).
 -   Phép NAND và phép NOR đều không có tính chất kết hợp, nên không tạo thành nửa nhóm.
 
 Đối với $\land$ và $\lor$, ta có:

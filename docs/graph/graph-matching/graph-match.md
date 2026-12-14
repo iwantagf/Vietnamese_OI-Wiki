@@ -185,7 +185,7 @@ Trong đồ thị tổng quát có trọng số, có thể dùng thuật toán E
 
 ## Các bài toán liên quan
 
-Cặp ghép cực đại (có trọng số lớn nhất) có mối liên hệ mật thiết với các bài toán lý thuyết đồ thị khác. Mục này chỉ thảo luận về đồ thị tổng quát; về các kết luận trên đồ thị hai phía có thể tham khảo trang [Cặp ghép cực đại trên đồ thị hai phía](./bigraph-match.md#相关问题).
+Cặp ghép cực đại (có trọng số lớn nhất) có mối liên hệ mật thiết với các bài toán lý thuyết đồ thị khác. Mục này chỉ thảo luận về đồ thị tổng quát; về các kết luận trên đồ thị hai phía có thể tham khảo trang [Cặp ghép cực đại trên đồ thị hai phía](./bigraph-match.md#các-bài-toán-liên-quan).
 
 ### Cặp ghép cực đại có trọng số lớn nhất
 

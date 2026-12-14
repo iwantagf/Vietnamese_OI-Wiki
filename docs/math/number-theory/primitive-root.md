@@ -1,6 +1,6 @@
-Kiến thức tiên quyết: [Định lý Fermat nhỏ](./fermat.md#费马小定理), [Định lý Euler](./fermat.md#欧拉定理), [Định lý Lagrange](./congruence-equation.md#素数模同余方程)
+Kiến thức tiên quyết: [Định lý Fermat nhỏ](./fermat.md#định-lý-nhỏ-fermat), [Định lý Euler](./fermat.md#định-lý-euler), [Định lý Lagrange](./congruence-equation.md#phương-trình-đồng-dư-modulo-số-nguyên-tố)
 
-Bậc và căn nguyên thủy là những công cụ quan trọng để hiểu cấu trúc phép nhân của [hệ thặng dư thu gọn](./basic.md#同余类与剩余系) $\mathbf Z_m^*$ modulo $m$. Dựa trên đó, có thể định nghĩa các khái niệm như [logarit rời rạc](./discrete-logarithm.md). Để thảo luận tổng quát hơn, có thể tham khảo các mục liên quan trong phần đại số trừu tượng như [Lý thuyết nhóm](../algebra/group-theory.md#阶) và [Lý thuyết vành](../algebra/ring-theory.md#应用整数同余类的乘法群).
+Bậc và căn nguyên thủy là những công cụ quan trọng để hiểu cấu trúc phép nhân của [hệ thặng dư thu gọn](./basic.md#lớp-đồng-dư-và-hệ-thặng-dư) $\mathbf Z_m^*$ modulo $m$. Dựa trên đó, có thể định nghĩa các khái niệm như [logarit rời rạc](./discrete-logarithm.md). Để thảo luận tổng quát hơn, có thể tham khảo các mục liên quan trong phần đại số trừu tượng như [Lý thuyết nhóm](../algebra/group-theory.md#cấp) và [Lý thuyết vành](../algebra/ring-theory.md#ứng-dụng-nhóm-nhân-các-lớp-đồng-dư-số-nguyên).
 
 ## Bậc
 
@@ -12,7 +12,7 @@ Với $n\in\mathbf Z$, lũy thừa $a^n\bmod m$ thể hiện một cấu trúc t
     Với $a\in\mathbf Z,m\in\mathbf N_+$ và $a\perp m$, số nguyên dương $n$ nhỏ nhất thỏa mãn đồng dư thức $a^n \equiv 1 \pmod m$ được gọi là **bậc của $a$ modulo $m$** (the order of $a$ modulo $m$), ký hiệu là $\delta_m(a)$ hoặc $\operatorname{ord}_m(a)$.
 
 ???+ tip "Chú thích"
-    Trong [Đại số trừu tượng](../algebra/group-theory.md#阶), «bậc» ở đây chính là bậc của phần tử $a$ trong nhóm tạo bởi hệ thặng dư thu gọn modulo $m$ đối với phép nhân. Việc dùng ký hiệu $\delta$ để biểu diễn bậc chỉ áp dụng cho nhóm đặc biệt này. Nhiều tính chất dưới đây có thể được tổng quát hóa trực tiếp sang tính chất bậc của phần tử nhóm trong đại số trừu tượng.
+    Trong [Đại số trừu tượng](../algebra/group-theory.md#cấp), «bậc» ở đây chính là bậc của phần tử $a$ trong nhóm tạo bởi hệ thặng dư thu gọn modulo $m$ đối với phép nhân. Việc dùng ký hiệu $\delta$ để biểu diễn bậc chỉ áp dụng cho nhóm đặc biệt này. Nhiều tính chất dưới đây có thể được tổng quát hóa trực tiếp sang tính chất bậc của phần tử nhóm trong đại số trừu tượng.
     
     Ngoài ra còn có khái niệm «nửa bậc» (half-order), trong lý thuyết số thường được biểu diễn bằng ký hiệu $\delta^-$. Đó là số nguyên dương nhỏ nhất thỏa mãn đồng dư thức $a^n \equiv -1 \pmod m$. Nửa bậc không phải là khái niệm trong lý thuyết nhóm. Bậc luôn tồn tại, còn nửa bậc chưa chắc đã tồn tại.
 
@@ -44,7 +44,7 @@ $$
 ??? note "Chứng minh"
     Như đã trình bày ở trên, $a^{n}\equiv a^{n\bmod\delta_m(a)}\pmod m$. Theo Tính chất 1, trong $0\le r < \delta_m(a)$, giá trị $r$ duy nhất làm cho $a^r\equiv 1\pmod m$ đúng chính là $r=0$. Do đó, $a^n \equiv 1 \pmod m$ khi và chỉ khi $n\bmod \delta_m(a) = 0$, tức là $\delta_m(a)\mid n$.
 
-Trong [Định lý Euler](./fermat.md#欧拉定理), quan hệ đồng dư $a^{\varphi(m)}\equiv 1\pmod m$ đúng với mọi $a\perp m$. Kết hợp với Tính chất 2, điều này cho thấy với mọi $a\perp m$, đều có $\delta_m(a)\mid\varphi(m)$. Nói cách khác, $\varphi(m)$ là một bội chung của bậc của tất cả $a\perp m$. Đối với một số nguyên dương $m$, bội chung nhỏ nhất của bậc $\delta_m(a)$ của tất cả $a\perp m$, ký hiệu là $\lambda(m)$, chính là [hàm Carmichael](#carmichael-函数) của $m$. Phần sau sẽ thảo luận chi tiết về tính chất của nó.
+Trong [Định lý Euler](./fermat.md#định-lý-euler), quan hệ đồng dư $a^{\varphi(m)}\equiv 1\pmod m$ đúng với mọi $a\perp m$. Kết hợp với Tính chất 2, điều này cho thấy với mọi $a\perp m$, đều có $\delta_m(a)\mid\varphi(m)$. Nói cách khác, $\varphi(m)$ là một bội chung của bậc của tất cả $a\perp m$. Đối với một số nguyên dương $m$, bội chung nhỏ nhất của bậc $\delta_m(a)$ của tất cả $a\perp m$, ký hiệu là $\lambda(m)$, chính là [hàm Carmichael](#hàm-carmichael) của $m$. Phần sau sẽ thảo luận chi tiết về tính chất của nó.
 
 Tương tự như các cấu trúc tuần hoàn khác, có thể tính bậc của $a^k$ dựa trên bậc của $a$.
 
@@ -206,10 +206,10 @@ Căn nguyên thủy là những phần tử đặc biệt — bậc của nó b�
 ???+ abstract "Căn nguyên thủy"
     Với $m\in\mathbf N_+$, nếu tồn tại $g\in\mathbf Z$ và $g\perp m$ sao cho $\delta_m(g)=|\mathbf Z_m^*|=\varphi(m)$, thì $g$ được gọi là **căn nguyên thủy modulo $m$** (primitive root modulo $m$). Trong đó, $\varphi(m)$ là [hàm phi Euler](./euler-totient.md).
 
-Không phải mọi số nguyên dương $m$ đều tồn tại căn nguyên thủy modulo $m$. Theo [Tính chất 1](#幂的循环结构) ở trên, nếu căn nguyên thủy $g$ modulo $m$ tồn tại, thì các lớp đồng dư chứa $g,g^2,\cdots,g^{\varphi(m)}$ đôi một khác nhau, tạo thành hệ thặng dư thu gọn modulo $m$. Đặc biệt, với số nguyên tố $p$, các số dư $g^i\bmod p$ đôi một khác nhau với $i=1,2,\cdots,p-1$.
+Không phải mọi số nguyên dương $m$ đều tồn tại căn nguyên thủy modulo $m$. Theo [Tính chất 1](#cấu-trúc-tuần-hoàn-của-lũy-thừa) ở trên, nếu căn nguyên thủy $g$ modulo $m$ tồn tại, thì các lớp đồng dư chứa $g,g^2,\cdots,g^{\varphi(m)}$ đôi một khác nhau, tạo thành hệ thặng dư thu gọn modulo $m$. Đặc biệt, với số nguyên tố $p$, các số dư $g^i\bmod p$ đôi một khác nhau với $i=1,2,\cdots,p-1$.
 
 ???+ tip "Chú thích"
-    Trong [Đại số trừu tượng](../algebra/ring-theory.md#应用整数同余类的乘法群), căn nguyên thủy chính là phần tử sinh của nhóm cyclic. Khái niệm này chỉ có tên gọi là «căn nguyên thủy» trong nhóm tạo bởi hệ thặng dư thu gọn modulo $m$ đối với phép nhân, còn trong nhóm cyclic tổng quát đều gọi là «phần tử sinh». Không phải mọi nhóm tạo bởi hệ thặng dư thu gọn modulo $m$ đối với phép nhân đều là nhóm cyclic; sự tồn tại của căn nguyên thủy cho thấy nó đẳng cấu với nhóm cyclic, còn nếu không tồn tại căn nguyên thủy thì cho thấy không đẳng cấu.
+    Trong [Đại số trừu tượng](../algebra/ring-theory.md#ứng-dụng-nhóm-nhân-các-lớp-đồng-dư-số-nguyên), căn nguyên thủy chính là phần tử sinh của nhóm cyclic. Khái niệm này chỉ có tên gọi là «căn nguyên thủy» trong nhóm tạo bởi hệ thặng dư thu gọn modulo $m$ đối với phép nhân, còn trong nhóm cyclic tổng quát đều gọi là «phần tử sinh». Không phải mọi nhóm tạo bởi hệ thặng dư thu gọn modulo $m$ đối với phép nhân đều là nhóm cyclic; sự tồn tại của căn nguyên thủy cho thấy nó đẳng cấu với nhóm cyclic, còn nếu không tồn tại căn nguyên thủy thì cho thấy không đẳng cấu.
 
 Khi modulo bằng $1$, nhóm nhân số nguyên modulo $1$ chính là $\{0\}$. Đây hiển nhiên là nhóm cyclic, nên căn nguyên thủy chính là $0$.
 
@@ -225,7 +225,7 @@ Nếu đã biết toàn bộ các thừa số nguyên tố của $\varphi(m)$, t
     $$
 
 ??? note "Chứng minh"
-    Điều kiện cần là hiển nhiên. Để chứng minh điều kiện đủ, xét phương pháp phản chứng. Nếu $g$ không phải là căn nguyên thủy modulo $m$, thì chắc chắn có $\delta_m(g)< \varphi(m)$. Theo [Tính chất 2](#幂的循环结构) và định lý Euler, ta có $\delta_m(g)\mid\varphi(m)$. Từ đó, gọi $p$ là một thừa số nguyên tố của $\dfrac{\varphi(m)}{\delta_m(g)}$, ta sẽ có $\delta_m(g)\mid\dfrac{\varphi(m)}{p}$. Áp dụng lại Tính chất 2 ta thu được
+    Điều kiện cần là hiển nhiên. Để chứng minh điều kiện đủ, xét phương pháp phản chứng. Nếu $g$ không phải là căn nguyên thủy modulo $m$, thì chắc chắn có $\delta_m(g)< \varphi(m)$. Theo [Tính chất 2](#cấu-trúc-tuần-hoàn-của-lũy-thừa) và định lý Euler, ta có $\delta_m(g)\mid\varphi(m)$. Từ đó, gọi $p$ là một thừa số nguyên tố của $\dfrac{\varphi(m)}{\delta_m(g)}$, ta sẽ có $\delta_m(g)\mid\dfrac{\varphi(m)}{p}$. Áp dụng lại Tính chất 2 ta thu được
     
     $$
     g^{\frac{\varphi(m)}{p}} \equiv 1 \pmod m.
@@ -241,7 +241,7 @@ Căn nguyên thủy nếu tồn tại cũng chưa chắc là duy nhất. Tổng 
     Nếu số nguyên dương $m$ có căn nguyên thủy $g$, thì khi và chỉ khi $d\mid\varphi(m)$, phần tử bậc $d$ modulo $m$ tồn tại và có đúng $\varphi(d)$ phần tử. Đặc biệt, số lượng căn nguyên thủy modulo $m$ là $\varphi(\varphi(m))$.
 
 ??? note "Chứng minh"
-    Theo định nghĩa căn nguyên thủy, mọi lớp đồng dư thu gọn modulo $m$ đều có thể viết dưới dạng $g^k\bmod m$, với $k$ là một trong các số $1,2,\cdots,\varphi(m)$. Theo [Tính chất 3](#幂的循环结构), bậc của các phần tử này bằng
+    Theo định nghĩa căn nguyên thủy, mọi lớp đồng dư thu gọn modulo $m$ đều có thể viết dưới dạng $g^k\bmod m$, với $k$ là một trong các số $1,2,\cdots,\varphi(m)$. Theo [Tính chất 3](#cấu-trúc-tuần-hoàn-của-lũy-thừa), bậc của các phần tử này bằng
     
     $$
     \delta_m(g^k) = \dfrac{\varphi(m)}{(\varphi(m),k)}.
@@ -285,11 +285,11 @@ Mục này sẽ thiết lập định lý tồn tại căn nguyên thủy sau đ
         f(x) = x^{d(k-1)} + x^{d(k-2)} + \cdots + x^d + 1. 
         $$
         
-        Theo [Định lý Euler](./fermat.md#欧拉定理), phương trình đồng dư $(x^d-1)f(x)=x^{p-1}-1\equiv 0\pmod{p}$ có đúng $p-1$ nghiệm phân biệt. Các nghiệm này lần lượt là nghiệm của $x^d-1$ và $f(x)$. Theo [Định lý Lagrange](./congruence-equation.md#素数模同余方程), chúng lần lượt có tối đa $d$ và $d(k-1)$ nghiệm phân biệt. Vì $d+d(k-1)=p-1$, nên $x^d-1$ bắt buộc phải có đúng $d$ nghiệm phân biệt. Điều này chứng tỏ phương trình đồng dư $x^d\equiv 1\pmod p$ có đúng $d$ nghiệm phân biệt.
+        Theo [Định lý Euler](./fermat.md#định-lý-euler), phương trình đồng dư $(x^d-1)f(x)=x^{p-1}-1\equiv 0\pmod{p}$ có đúng $p-1$ nghiệm phân biệt. Các nghiệm này lần lượt là nghiệm của $x^d-1$ và $f(x)$. Theo [Định lý Lagrange](./congruence-equation.md#phương-trình-đồng-dư-modulo-số-nguyên-tố), chúng lần lượt có tối đa $d$ và $d(k-1)$ nghiệm phân biệt. Vì $d+d(k-1)=p-1$, nên $x^d-1$ bắt buộc phải có đúng $d$ nghiệm phân biệt. Điều này chứng tỏ phương trình đồng dư $x^d\equiv 1\pmod p$ có đúng $d$ nghiệm phân biệt.
         
         **Bước 2**: Với $d\mid(p-1)$, có đúng $\varphi(d)$ phần tử bậc $d$.
         
-        Sắp xếp tất cả các ước của $p-1$ theo thứ tự, sau đó áp dụng quy nạp. Vì phần tử bậc $1$ chỉ có thể là $1$, tức là chỉ có một phần tử, nên bước cơ sở của quy nạp đúng. Với $d\mid(p-1)$, theo [Tính chất 2](#幂的循环结构) ở trên, nghiệm của phương trình đồng dư $x^d\equiv 1\pmod p$ nhất định thỏa mãn $\delta_p(x)\mid d$. Do đó, số lượng phần tử bậc $d$ trong đó là
+        Sắp xếp tất cả các ước của $p-1$ theo thứ tự, sau đó áp dụng quy nạp. Vì phần tử bậc $1$ chỉ có thể là $1$, tức là chỉ có một phần tử, nên bước cơ sở của quy nạp đúng. Với $d\mid(p-1)$, theo [Tính chất 2](#cấu-trúc-tuần-hoàn-của-lũy-thừa) ở trên, nghiệm của phương trình đồng dư $x^d\equiv 1\pmod p$ nhất định thỏa mãn $\delta_p(x)\mid d$. Do đó, số lượng phần tử bậc $d$ trong đó là
         
         $$
         N(d) = d - \sum_{e\mid d,~e\neq d} N(e) = d - \sum_{e\mid d,~e\neq d} \varphi(e) = \varphi(d).
@@ -335,7 +335,7 @@ Mục này sẽ thiết lập định lý tồn tại căn nguyên thủy sau đ
         
         **Bước 3**: Với $g$ được chọn ở trên, với mọi $e\ge 1$, $g$ đều là căn nguyên thủy modulo $p^e$.
         
-        Cách chọn $g$ đảm bảo mệnh đề đúng khi $e=1$. Giả sử mệnh đề đúng với $e$, nay cần chứng minh mệnh đề cũng đúng với $e+1$. Ký hiệu tắt $\delta_{p^{e+1}}(g)$ là $\delta$. Vì $g^\delta\equiv 1\pmod{p^{e+1}}$, nên tất nhiên cũng có $g^\delta\equiv 1\pmod{p^e}$. Theo giả thiết quy nạp, $\delta_{p^e}(g) = \varphi(p^e)$. Do đó, theo [Tính chất 2](#幂的循环结构) của bậc ở trên, ta có $\varphi(p^e)\mid\delta$. Mặt khác, theo định lý Euler, $\delta\mid\varphi(p^{e+1})$. Tuy nhiên, $\varphi(p^{e+1})=p\varphi(p^e)$. Do đó, chỉ có hai khả năng: $\delta=\varphi(p^e)$ hoặc $\delta=\varphi(p^{e+1})$. Nhưng kết luận ở Bước 2 chỉ ra rằng $g^{\varphi(p^e)}\not\equiv 1\pmod{p^{e+1}}$. Vì vậy, khả năng $\delta=\varphi(p^e)$ không xảy ra. Khả năng duy nhất là $\delta=\varphi(p^{e+1})$. Điều này chứng tỏ $g$ là căn nguyên thủy modulo $p^{e+1}$. Theo quy nạp toán học, mệnh đề đúng với mọi $e\ge 1$.
+        Cách chọn $g$ đảm bảo mệnh đề đúng khi $e=1$. Giả sử mệnh đề đúng với $e$, nay cần chứng minh mệnh đề cũng đúng với $e+1$. Ký hiệu tắt $\delta_{p^{e+1}}(g)$ là $\delta$. Vì $g^\delta\equiv 1\pmod{p^{e+1}}$, nên tất nhiên cũng có $g^\delta\equiv 1\pmod{p^e}$. Theo giả thiết quy nạp, $\delta_{p^e}(g) = \varphi(p^e)$. Do đó, theo [Tính chất 2](#cấu-trúc-tuần-hoàn-của-lũy-thừa) của bậc ở trên, ta có $\varphi(p^e)\mid\delta$. Mặt khác, theo định lý Euler, $\delta\mid\varphi(p^{e+1})$. Tuy nhiên, $\varphi(p^{e+1})=p\varphi(p^e)$. Do đó, chỉ có hai khả năng: $\delta=\varphi(p^e)$ hoặc $\delta=\varphi(p^{e+1})$. Nhưng kết luận ở Bước 2 chỉ ra rằng $g^{\varphi(p^e)}\not\equiv 1\pmod{p^{e+1}}$. Vì vậy, khả năng $\delta=\varphi(p^e)$ không xảy ra. Khả năng duy nhất là $\delta=\varphi(p^{e+1})$. Điều này chứng tỏ $g$ là căn nguyên thủy modulo $p^{e+1}$. Theo quy nạp toán học, mệnh đề đúng với mọi $e\ge 1$.
 
 3.  $m=2p^{e}$, trong đó $p$ là số nguyên tố lẻ, $e\in\mathbf N_+$.
 
@@ -343,7 +343,7 @@ Mục này sẽ thiết lập định lý tồn tại căn nguyên thủy sau đ
         Với số nguyên tố lẻ $p$ và $e \in \mathbf{N}_+$, căn nguyên thủy modulo $2p^e$ tồn tại.
 
     ??? note "Chứng minh"
-        Gọi $g$ là căn nguyên thủy modulo $p^{e}$, thì $g+p^e$ cũng là căn nguyên thủy modulo $p^{e}$. Trong hai số đó chắc chắn có một số là số lẻ, không mất tính tổng quát giả sử đó là $g$. Hiển nhiên, $(g,2p^e)=1$. Đặt $\delta=\delta_{2p^e}(g)$, cần chứng minh $\delta=\varphi(2p^e)$. Theo định lý Euler, $\delta\mid\varphi(2p^e)$. Đồng thời, theo định nghĩa $g^\delta\equiv 1\pmod{2p^e}$, nên $g^\delta\equiv 1\pmod{p^e}$, do đó theo [Tính chất 2](#幂的循环结构) của bậc và cách chọn $g$, ta có $\delta_{p^e}(g)=\varphi(p^e)\mid \delta$. Theo biểu thức của hàm phi Euler, $\varphi(2p^e) = \varphi(p^e)$. Vậy $\delta=\delta_{2p^e}(g)=\varphi(p^e)=\varphi(2p^e)$. Điều này chứng tỏ $g$ là căn nguyên thủy modulo $2p^e$.
+        Gọi $g$ là căn nguyên thủy modulo $p^{e}$, thì $g+p^e$ cũng là căn nguyên thủy modulo $p^{e}$. Trong hai số đó chắc chắn có một số là số lẻ, không mất tính tổng quát giả sử đó là $g$. Hiển nhiên, $(g,2p^e)=1$. Đặt $\delta=\delta_{2p^e}(g)$, cần chứng minh $\delta=\varphi(2p^e)$. Theo định lý Euler, $\delta\mid\varphi(2p^e)$. Đồng thời, theo định nghĩa $g^\delta\equiv 1\pmod{2p^e}$, nên $g^\delta\equiv 1\pmod{p^e}$, do đó theo [Tính chất 2](#cấu-trúc-tuần-hoàn-của-lũy-thừa) của bậc và cách chọn $g$, ta có $\delta_{p^e}(g)=\varphi(p^e)\mid \delta$. Theo biểu thức của hàm phi Euler, $\varphi(2p^e) = \varphi(p^e)$. Vậy $\delta=\delta_{2p^e}(g)=\varphi(p^e)=\varphi(2p^e)$. Điều này chứng tỏ $g$ là căn nguyên thủy modulo $2p^e$.
 
 4.  $m\ne 1,2,4,p^{e},2p^{e}$, trong đó $p$ là số nguyên tố lẻ, $e\in\mathbf N_+$.
 
@@ -423,7 +423,7 @@ So với khái niệm cục bộ là bậc của phần tử modulo $m$, hàm Ca
 ???+ abstract "Hàm Carmichael"
     Với $m\in\mathbf N_+$, định nghĩa $\lambda(m)$ là số nguyên dương $n$ nhỏ nhất có thể làm cho quan hệ đồng dư $a^n\equiv 1\pmod m$ đúng với mọi $a\perp m$. Hàm $\lambda:\mathbf N_+\to\mathbf N_+$ được gọi là **hàm Carmichael**.
 
-Theo [Tính chất 2](#幂的循环结构), việc $a^n\equiv 1\pmod m$ đúng với mọi $a\perp m$ có nghĩa là $\delta_m(a)\mid n$ đúng với mọi $a\perp m$. Nói cách khác, số nguyên dương $n$ thỏa mãn điều kiện này nhất định là bội chung của toàn bộ $\delta_m(a)$. Do đó, số $n$ nhỏ nhất như vậy chính là bội chung nhỏ nhất của chúng:
+Theo [Tính chất 2](#cấu-trúc-tuần-hoàn-của-lũy-thừa), việc $a^n\equiv 1\pmod m$ đúng với mọi $a\perp m$ có nghĩa là $\delta_m(a)\mid n$ đúng với mọi $a\perp m$. Nói cách khác, số nguyên dương $n$ thỏa mãn điều kiện này nhất định là bội chung của toàn bộ $\delta_m(a)$. Do đó, số $n$ nhỏ nhất như vậy chính là bội chung nhỏ nhất của chúng:
 
 $$
 \lambda(m) = \operatorname{lcm}\{\delta_m(a) : a\perp m\}.
@@ -431,7 +431,7 @@ $$
 
 Đây cũng thường được dùng làm định nghĩa tương đương của hàm Carmichael.
 
-Áp dụng lặp lại [Tính chất 5](#乘积的阶), ta biết chắc chắn tồn tại một phần tử $a\perp m$ sao cho $\delta_m(a)=\lambda(m)$. Do đó, biểu thức trên cũng có thể viết thành
+Áp dụng lặp lại [Tính chất 5](#bậc-của-tích), ta biết chắc chắn tồn tại một phần tử $a\perp m$ sao cho $\delta_m(a)=\lambda(m)$. Do đó, biểu thức trên cũng có thể viết thành
 
 $$
 \lambda(m) = \max\{\delta_m(a) : a\perp m\}.
@@ -441,7 +441,7 @@ Phần tử $a\perp m$ đạt giá trị lớn nhất này cũng được gọi 
 
 ### Công thức truy hồi
 
-Hàm Carmichael là một [hàm số học](./basic.md#数论函数). Mục này thảo luận về một công thức truy hồi của nó, và từ đó đưa ra một chứng minh khác cho định lý tồn tại căn nguyên thủy.
+Hàm Carmichael là một [hàm số học](./basic.md#hàm-số-học). Mục này thảo luận về một công thức truy hồi của nó, và từ đó đưa ra một chứng minh khác cho định lý tồn tại căn nguyên thủy.
 
 Mặc dù không phải là hàm nhân tính, nhưng khi tính hàm Carmichael, ta vẫn có thể xử lý riêng các thừa số nguyên tố cùng nhau.
 
@@ -449,7 +449,7 @@ Mặc dù không phải là hàm nhân tính, nhưng khi tính hàm Carmichael, 
     Với các số nguyên dương nguyên tố cùng nhau $m_1,m_2$, ta có $\lambda(m_1m_2)=[\lambda(m_1),\lambda(m_2)]$.
 
 ??? note "Chứng minh"
-    Gọi $a_1$ và $a_2$ lần lượt là $\lambda$‑căn nguyên thủy modulo $m_1$ và modulo $m_2$. Đặt $m=m_1m_2$, theo [Định lý Thặng dư Trung Hoa](./crt.md), tồn tại $a\perp m$ sao cho $a\equiv a_i\pmod{m_i}$ đúng với cả $i=1,2$. Vì $a^{\lambda(m)}\equiv 1\pmod m$, nên với $i=1,2$, đều có $a_i^{\lambda(m)} \equiv 1\pmod{m_i}$, từ đó theo [Tính chất 2](#幂的循环结构) và cách chọn $a_i$, ta có $\lambda(m_i)=\delta_{m_i}(a_i)\mid \lambda(m)$. Điều này chứng tỏ $[\lambda(m_1),\lambda(m_2)]\mid\lambda(m)$.
+    Gọi $a_1$ và $a_2$ lần lượt là $\lambda$‑căn nguyên thủy modulo $m_1$ và modulo $m_2$. Đặt $m=m_1m_2$, theo [Định lý Thặng dư Trung Hoa](./crt.md), tồn tại $a\perp m$ sao cho $a\equiv a_i\pmod{m_i}$ đúng với cả $i=1,2$. Vì $a^{\lambda(m)}\equiv 1\pmod m$, nên với $i=1,2$, đều có $a_i^{\lambda(m)} \equiv 1\pmod{m_i}$, từ đó theo [Tính chất 2](#cấu-trúc-tuần-hoàn-của-lũy-thừa) và cách chọn $a_i$, ta có $\lambda(m_i)=\delta_{m_i}(a_i)\mid \lambda(m)$. Điều này chứng tỏ $[\lambda(m_1),\lambda(m_2)]\mid\lambda(m)$.
     
     Ngược lại, với mọi $a\perp m$ và $i=1,2$, đều có $a^{[\lambda(m_1),\lambda(m_2)]} \equiv 1 \pmod{m_i}$. Áp dụng Định lý Thặng dư Trung Hoa, ta thu được $a^{[\lambda(m_1),\lambda(m_2)]} \equiv 1 \pmod{m}$ đúng với mọi $a\perp m$. Theo định nghĩa hàm Carmichael, ta có $\lambda(m)\mid [\lambda(m_1),\lambda(m_2)]$.
     
@@ -461,7 +461,7 @@ Vì vậy, tiếp theo chỉ cần tính giá trị của hàm Carmichael tại 
     Với $m=2^e$ và $e\in\mathbf N_+$, ta có $\lambda(2)=1$, $\lambda(4)=2$, và với mọi $e\ge 3$ đều có $\lambda(m)=2^{e-2}$.
 
 ??? note "Chứng minh"
-    Với trường hợp $m=2,4$, chỉ cần kiểm tra riêng. Với trường hợp $m=2^e$ và $e\ge 3$, trước tiên lặp lại phần đầu chứng minh của [Bổ đề 4](#原根存在定理) ở trên, ta thu được $\lambda(m)\le 2^{e-2}$. Hơn nữa, chỉ cần chứng minh tồn tại phần tử bậc $2^{e-2}$ là đủ. Để làm điều đó, ta có
+    Với trường hợp $m=2,4$, chỉ cần kiểm tra riêng. Với trường hợp $m=2^e$ và $e\ge 3$, trước tiên lặp lại phần đầu chứng minh của [Bổ đề 4](#định-lý-tồn-tại-căn-nguyên-thủy) ở trên, ta thu được $\lambda(m)\le 2^{e-2}$. Hơn nữa, chỉ cần chứng minh tồn tại phần tử bậc $2^{e-2}$ là đủ. Để làm điều đó, ta có
     
     $$
     5^{2^{e-3}} = (1 + 2^2)^{2^{e-3}} \equiv 1 + 2^2\times 2^{e-3} = 1 + 2^{e-1} \not\equiv 1 \pmod{2^e}.
@@ -483,7 +483,7 @@ Sau đó, xử lý trường hợp lũy thừa của số nguyên tố lẻ.
     Với $m=p^e$, trong đó $p$ là số nguyên tố lẻ và $e\in\mathbf N_+$, ta có $\lambda(m)=p^{e-1}(p-1)$.
 
 ??? note "Chứng minh"
-    Trước tiên chứng minh mệnh đề đúng với $e=1$, tức là trường hợp $m=p$ là số nguyên tố lẻ. Để làm vậy, theo định nghĩa hàm Carmichael, mọi số nguyên $a$ nguyên tố cùng nhau với $p$ đều là nghiệm của phương trình đồng dư $x^{\lambda(p)}\equiv 1\pmod{p}$. Theo modulo $p$, phương trình này có tổng cộng $p-1$ nghiệm phân biệt. Theo [Định lý Lagrange](./congruence-equation.md#素数模同余方程), ta có $p-1\le\lambda(p)$. Đồng thời, định lý Euler yêu cầu $\lambda(p)\mid\varphi(p)=p-1$. Do đó, $\lambda(p)=p-1$.
+    Trước tiên chứng minh mệnh đề đúng với $e=1$, tức là trường hợp $m=p$ là số nguyên tố lẻ. Để làm vậy, theo định nghĩa hàm Carmichael, mọi số nguyên $a$ nguyên tố cùng nhau với $p$ đều là nghiệm của phương trình đồng dư $x^{\lambda(p)}\equiv 1\pmod{p}$. Theo modulo $p$, phương trình này có tổng cộng $p-1$ nghiệm phân biệt. Theo [Định lý Lagrange](./congruence-equation.md#phương-trình-đồng-dư-modulo-số-nguyên-tố), ta có $p-1\le\lambda(p)$. Đồng thời, định lý Euler yêu cầu $\lambda(p)\mid\varphi(p)=p-1$. Do đó, $\lambda(p)=p-1$.
     
     Với trường hợp $m=p^e$ và $e> 1$, có thể bắt đầu từ việc chứng minh $1+p$ là phần tử bậc $p^{e-1}$. Để làm vậy, ta có
     
@@ -491,7 +491,7 @@ Sau đó, xử lý trường hợp lũy thừa của số nguyên tố lẻ.
     (1+p)^{p^{e-1}} \equiv 1,\quad (1+p)^{p^{e-2}} \equiv 1 + p^{e-1} \not\equiv 1 \pmod{p^e}.
     $$
     
-    Do đó, $\delta_m(1+p)=p^{e-1}$. Ngoài ra, gọi căn nguyên thủy modulo $p$ là $g$, khi đó vì $g^{\delta_m(g)}\equiv 1 \pmod{p}$, nên theo [Tính chất 2](#幂的循环结构) của bậc, ta có $p-1\mid\delta_m(g)$. Theo định nghĩa hàm Carmichael và định lý Euler, ta có
+    Do đó, $\delta_m(1+p)=p^{e-1}$. Ngoài ra, gọi căn nguyên thủy modulo $p$ là $g$, khi đó vì $g^{\delta_m(g)}\equiv 1 \pmod{p}$, nên theo [Tính chất 2](#cấu-trúc-tuần-hoàn-của-lũy-thừa) của bậc, ta có $p-1\mid\delta_m(g)$. Theo định nghĩa hàm Carmichael và định lý Euler, ta có
     
     $$
     p^{e-1}(p-1) \mid [\delta_m(1+p),\delta_m(g)] \mid \lambda(m) \mid \varphi(m) = p^{e-1}(p-1).
@@ -526,7 +526,7 @@ Vì chứng minh công thức truy hồi trong mục này không hề sử dụn
 
 ### Số Carmichael
 
-Sử dụng hàm Carmichael, có thể thảo luận về tính chất và phân bố của số Carmichael (OEIS: [A002997](https://oeis.org/A002997)). Đây là những hợp số mà [kiểm tra tính nguyên tố Fermat](./prime.md#fermat-素性测试) chắc chắn không thể loại bỏ chính xác.
+Sử dụng hàm Carmichael, có thể thảo luận về tính chất và phân bố của số Carmichael (OEIS: [A002997](https://oeis.org/A002997)). Đây là những hợp số mà [kiểm tra tính nguyên tố Fermat](./prime.md#kiểm-tra-tính-nguyên-tố-fermat) chắc chắn không thể loại bỏ chính xác.
 
 ???+ abstract "Số Carmichael"
     Với hợp số $n$, nếu với mọi số nguyên $a\perp n$ đều có đồng dư thức $a^{n-1} \equiv 1 \pmod n$ đúng, thì $n$ được gọi là **số Carmichael**.

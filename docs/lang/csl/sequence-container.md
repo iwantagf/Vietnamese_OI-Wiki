@@ -230,7 +230,7 @@ for (int i = 0; i != v0.size(); ++i) cout << v0[i] << " ";
 
 ## `deque`
 
-`std::deque` là cấu trúc dữ liệu [hàng đợi hai đầu](../../ds/queue.md#双端队列) do STL cung cấp. Nó cung cấp thao tác chèn và xóa với độ phức tạp tuyến tính, cùng với truy cập ngẫu nhiên trong độ phức tạp hằng số.
+`std::deque` là cấu trúc dữ liệu [hàng đợi hai đầu](../../ds/queue.md#hàng-đợi-hai-đầu) do STL cung cấp. Nó cung cấp thao tác chèn và xóa với độ phức tạp tuyến tính, cùng với truy cập ngẫu nhiên trong độ phức tạp hằng số.
 
 ### Cách sử dụng `deque`
 

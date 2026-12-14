@@ -8,7 +8,7 @@ $$
 \binom{n}{k} = \dfrac{n!}{k!(n-k)!}.
 $$
 
-Khi quy mô bài toán không lớn, số tổ hợp có thể được tính thông qua [công thức truy hồi](../combinatorics/combination.md#组合数性质--二项式推论) với độ phức tạp thời gian $O(nk)$; hoặc dưới modulo là số nguyên tố lớn $p>n$, ta có thể tính giai thừa của tử số và mẫu số để giải trong thời gian $O(n)$. Tuy nhiên, khi quy mô bài toán rất lớn ($n\sim 10^{18}$), các phương pháp này không còn phù hợp.
+Khi quy mô bài toán không lớn, số tổ hợp có thể được tính thông qua [công thức truy hồi](../combinatorics/combination.md#tính-chất-số-tổ-hợp--hệ-quả-nhị-thức) với độ phức tạp thời gian $O(nk)$; hoặc dưới modulo là số nguyên tố lớn $p>n$, ta có thể tính giai thừa của tử số và mẫu số để giải trong thời gian $O(n)$. Tuy nhiên, khi quy mô bài toán rất lớn ($n\sim 10^{18}$), các phương pháp này không còn phù hợp.
 
 Dựa trên định lý Lucas và phần mở rộng của nó, bài viết này trình bày một phương pháp tính số tổ hợp khi modulo không quá lớn ($m \sim 10^6$). Chính xác hơn, chỉ cần tổng các lũy thừa số nguyên tố trong phân tích thừa số nguyên tố duy nhất $m=\prod p_i^{e_i}$ (tức $\sum p_i^{e_i}$) nằm ở ngưỡng $10^6$ là có thể áp dụng phương pháp này, vì bước tiền xử lý của thuật toán có quy mô xấp xỉ giá trị đó.
 
@@ -38,7 +38,7 @@ Trước tiên, xét trường hợp modulo là số nguyên tố $p$. Khi đó,
     \binom{p}{n} \equiv [n=0\lor n=p] \pmod p.
     $$
     
-    Đặt $f(x) = ax^n + bx^m$. Tổng quát, theo [khai triển nhị thức](../combinatorics/combination.md#二项式定理) và [định lý Fermat nhỏ](./fermat.md#费马小定理), ta có
+    Đặt $f(x) = ax^n + bx^m$. Tổng quát, theo [khai triển nhị thức](../combinatorics/combination.md#định-lý-nhị-thức) và [định lý Fermat nhỏ](./fermat.md#định-lý-nhỏ-fermat), ta có
     
     $$
     \begin{aligned}
@@ -77,7 +77,7 @@ Trước tiên, xét trường hợp modulo là số nguyên tố $p$. Khi đó,
     Cho hệ số hai vế bằng nhau, ta thu được định lý Lucas.
 
 ??? note "Chứng minh bằng kết quả giai thừa modulo"
-    Phần này trình bày một cách chứng minh dựa trên các kết quả liên quan đến [giai thừa modulo](./factorial.md#素数模的情形), nhằm tạo sự liên hệ thuận tiện với phần exLucas ở sau. Ta đã biết hệ số nhị thức
+    Phần này trình bày một cách chứng minh dựa trên các kết quả liên quan đến [giai thừa modulo](./factorial.md#trường-hợp-modulo-là-số-nguyên-tố), nhằm tạo sự liên hệ thuận tiện với phần exLucas ở sau. Ta đã biết hệ số nhị thức
     
     $$
     \binom{n}{k} = \dfrac{n!}{k!(n-k)!}.
@@ -187,7 +187,7 @@ $$
 \binom{n}{k} = p^{\nu_p(n!)-\nu_p(k!)-\nu_p((n-k)!)}\dfrac{(n!)_p}{(k!)_p((n-k)!)_p}.
 $$
 
-Các đại lượng như $\nu_p(n!)$ trong biểu thức có thể tính qua [công thức Legendre](./factorial.md#legendre-公式), còn các đại lượng như $(n!)_p$ có thể tính qua [quan hệ truy hồi](./factorial.md#素数幂模的情形). Vì thành phần sau nguyên tố cùng nhau với $p^\alpha$, nghịch đảo modulo của tích ở mẫu số có thể tính bằng [thuật toán Euclid mở rộng](./inverse.md#扩展欧几里得算法). Bài toán được giải quyết.
+Các đại lượng như $\nu_p(n!)$ trong biểu thức có thể tính qua [công thức Legendre](./factorial.md#công-thức-legendre), còn các đại lượng như $(n!)_p$ có thể tính qua [quan hệ truy hồi](./factorial.md#trường-hợp-modulo-là-lũy-thừa-của-số-nguyên-tố). Vì thành phần sau nguyên tố cùng nhau với $p^\alpha$, nghịch đảo modulo của tích ở mẫu số có thể tính bằng [thuật toán Euclid mở rộng](./inverse.md#thuật-toán-euclid-mở-rộng). Bài toán được giải quyết.
 
 Lưu ý rằng nếu số mũ $\nu_p(n!)-\nu_p(k!)-\nu_p((n-k)!)\ge\alpha$, số dư chắc chắn bằng $0$, không cần tính toán thêm.
 

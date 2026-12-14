@@ -364,11 +364,11 @@ Trong đó, độ phức tạp thời gian của `Access` chủ yếu đến t�
 
     -   Định nghĩa hàm thế năng $\Phi = \sum_{x \in T} w(x)$, trong đó $T$ biểu thị tập hợp tất cả các đỉnh.
 
-    Từ phần phân tích [Độ phức tạp thời gian của Splay](./splay.md#时间复杂度), dễ thấy độ phức tạp thời gian khấu hao của thao tác `splay` là $O(\log n)$.
+    Từ phần phân tích [Độ phức tạp thời gian của Splay](./splay.md#độ-phức-tạp-thời-gian), dễ thấy độ phức tạp thời gian khấu hao của thao tác `splay` là $O(\log n)$.
 
 2.  Duyệt cạnh ảo
 
-    Tham khảo [Heavy-Light Decomposition](../graph/hld.md#重链剖分), định nghĩa hai loại cạnh ảo:
+    Tham khảo [Heavy-Light Decomposition](../graph/hld.md#heavy-light-decomposition-phân-rã-chuỗi-nặng), định nghĩa hai loại cạnh ảo:
 
     -   **Cạnh ảo nặng**: cạnh ảo từ đỉnh $v$ lên đỉnh cha của nó, thỏa mãn $size(v) > \frac{1}{2} size(parent(v))$.
 

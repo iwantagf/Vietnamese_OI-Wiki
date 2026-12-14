@@ -367,7 +367,7 @@ $$
 
 ## Bao hàm - loại trừ Min-max
 
-Đối với dãy $\{x_i\}$ thỏa mãn quan hệ [thứ tự toàn phần](../order-theory.md#偏序集) và các phần tử trong đó có tính cộng trừ được, đặt độ dài của dãy là $n$, và đặt $S=\{1,2,3,\cdots,n\}$, khi đó ta có:
+Đối với dãy $\{x_i\}$ thỏa mãn quan hệ [thứ tự toàn phần](../order-theory.md#tập-sắp-thứ-tự-bộ-phận) và các phần tử trong đó có tính cộng trừ được, đặt độ dài của dãy là $n$, và đặt $S=\{1,2,3,\cdots,n\}$, khi đó ta có:
 
 $$
 \max_{i\in S}{x_i}=\sum_{T\subseteq S}{(-1)^{|T|-1}\min_{j\in T}{x_j}}

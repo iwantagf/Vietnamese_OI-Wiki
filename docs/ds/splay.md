@@ -148,7 +148,7 @@ Ngoài ra, thao tác splay sẽ cập nhật thông tin của tất cả các n�
         \end{aligned}
         $$
     
-    Tiếp theo, ta lần lượt phân tích thế năng cho các thao tác **zig**, **zig-zig** và **zig-zag**. Gọi thế năng của nút $x$ trước và sau thao tác lần lượt là $w(x)$ và $w'(x)$. Ký hiệu các nút giống với [phần trên](#thao-tac-splay).
+    Tiếp theo, ta lần lượt phân tích thế năng cho các thao tác **zig**, **zig-zig** và **zig-zag**. Gọi thế năng của nút $x$ trước và sau thao tác lần lượt là $w(x)$ và $w'(x)$. Ký hiệu các nút giống với [phần trên](#thao-tác-splay).
     
     **zig**: Theo tính chất 1 và 2, ta có $w(p) = w'(x)$ và $w'(x) \geq w'(p)$. Do đó, chi phí khấu hao là
     
@@ -294,7 +294,7 @@ Thao tác gộp thực hiện như sau:
     --8<-- "docs/ds/code/splay/splay-1.cpp:merge"
     ```
 
-Thao tác tách tương tự. Do đó, cây Splay có thể mô phỏng ý tưởng của [treap không xoay](./treap.md#无旋-treap) để thực hiện nhiều thao tác khác nhau, bao gồm cả các thao tác trên đoạn. [Phần sau](#thao-tac-tren-day) sẽ giới thiệu phương pháp xử lý các thao tác trên đoạn mang đậm phong cách cây Splay hơn.
+Thao tác tách tương tự. Do đó, cây Splay có thể mô phỏng ý tưởng của [treap không xoay](./treap.md#treap-không-xoay) để thực hiện nhiều thao tác khác nhau, bao gồm cả các thao tác trên đoạn. [Phần sau](#thao-tác-trên-dãy) sẽ giới thiệu phương pháp xử lý các thao tác trên đoạn mang đậm phong cách cây Splay hơn.
 
 ### Thao tác chèn
 
@@ -373,7 +373,7 @@ Cuối phần này, xin đưa ra cài đặt tham khảo cho bài toán mẫu [C
 
 ## Thao tác trên dãy
 
-Cây Splay cũng có thể được áp dụng trên dãy số để duy trì thông tin trên đoạn. So với Cây phân đoạn (Segment Tree), cây Splay có hằng số lớn hơn, nhưng lại hỗ trợ các thao tác trên dãy phức tạp hơn như đảo ngược đoạn, v.v. Như đã đề cập ở trên, cây Splay cũng hỗ trợ thao tác tách và gộp nên có thể mô phỏng [treap không xoay](./treap.md#无旋-treap) để thực hiện các thao tác trên đoạn, phần này xin không đi sâu thêm. Mục này chủ yếu trình bày phương pháp cài đặt thao tác trên đoạn dựa trên thao tác splay.
+Cây Splay cũng có thể được áp dụng trên dãy số để duy trì thông tin trên đoạn. So với Cây phân đoạn (Segment Tree), cây Splay có hằng số lớn hơn, nhưng lại hỗ trợ các thao tác trên dãy phức tạp hơn như đảo ngược đoạn, v.v. Như đã đề cập ở trên, cây Splay cũng hỗ trợ thao tác tách và gộp nên có thể mô phỏng [treap không xoay](./treap.md#treap-không-xoay) để thực hiện các thao tác trên đoạn, phần này xin không đi sâu thêm. Mục này chủ yếu trình bày phương pháp cài đặt thao tác trên đoạn dựa trên thao tác splay.
 
 Cây Splay được dựng từ một dãy số có các tính chất sau:
 

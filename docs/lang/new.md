@@ -40,7 +40,7 @@ int main() {
 
 ## constexpr
 
-> Xem thêm [Biểu thức hằng constexpr (C++11)](const.md#常量表达式-constexprc11)
+> Xem thêm [Biểu thức hằng constexpr (C++11)](const.md#biểu-thức-hằng-constexpr-c11)
 
 ## Vòng lặp `for` dựa trên phạm vi (Range-based `for` loop)
 
@@ -262,7 +262,7 @@ std::cout << x << std::endl;
 ## std::function
 
 ???+ warning "Lưu ý chi phí hiệu năng"
-    `std::function` sẽ tạo ra một mức chi phí hiệu năng nhất định; qua kiểm thử [Benchmark](./lambda.md#lambda-中的递归), thông thường nó gây suy giảm hiệu năng từ 2 đến 3 lần trở lên.
+    `std::function` sẽ tạo ra một mức chi phí hiệu năng nhất định; qua kiểm thử [Benchmark](./lambda.md#đệ-quy-trong-lambda), thông thường nó gây suy giảm hiệu năng từ 2 đến 3 lần trở lên.
     
     Nguyên nhân là do nó sử dụng kỹ thuật xóa kiểu (type erasure), thường được hiện thực thông qua cơ chế hàm ảo (virtual function), mà việc gọi hàm ảo sẽ phát sinh thêm [chi phí](https://stackoverflow.com/questions/5057382/what-is-the-performance-overhead-of-stdfunction).
     

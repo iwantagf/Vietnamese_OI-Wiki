@@ -9,11 +9,11 @@ Bài viết này bàn về bài toán cặp ghép cực đại trên đồ thị
 Một ví dụ điển hình trong đời sống về cặp ghép trên đồ thị hai phía là bài toán ghép đôi nam nữ. Giả sử có một số bạn nam ($X$) và bạn nữ ($Y$), mỗi người chỉ có thể ghép đôi một lần, và những cặp được phép ghép với nhau đã được giới hạn sẵn bởi một danh sách ($E$). Khi đó, nhiệm vụ của thuật toán cặp ghép cực đại trên đồ thị hai phía là tìm ra số lượng cặp ghép nhiều nhất thỏa mãn các ràng buộc đó, sao cho càng nhiều người được ghép đôi thành công càng tốt.
 
 ???+ info "Gợi ý"
-    Bài viết này giả sử đã biết sẵn một cách phân hoạch (tô màu) tập đỉnh $V$ của đồ thị hai phía: $V=X\cup Y$. Nếu chưa biết trước cách phân hoạch tập đỉnh $V$ của đồ thị hai phía, ta có thể tìm được một phân hoạch như vậy trong thời gian $O(|V|+|E|)$ thông qua [thuật toán tô màu đồ thị hai phía](../bi-graph.md#判定).
+    Bài viết này giả sử đã biết sẵn một cách phân hoạch (tô màu) tập đỉnh $V$ của đồ thị hai phía: $V=X\cup Y$. Nếu chưa biết trước cách phân hoạch tập đỉnh $V$ của đồ thị hai phía, ta có thể tìm được một phân hoạch như vậy trong thời gian $O(|V|+|E|)$ thông qua [thuật toán tô màu đồ thị hai phía](../bi-graph.md#kiểm-tra).
 
 ## Thuật toán Kuhn
 
-Thuật toán Kuhn là ứng dụng trực tiếp của [Bổ đề Berge](./graph-match.md#berge-引理). Nó cũng là một phần của [thuật toán Hungary](./bigraph-weight-match.md#hungarian-algorithmkuhnmunkres-algorithm).
+Thuật toán Kuhn là ứng dụng trực tiếp của [Bổ đề Berge](./graph-match.md#bổ-đề-berge). Nó cũng là một phần của [thuật toán Hungary](./bigraph-weight-match.md#hungarian-algorithm-kuhnmunkres-algorithm).
 
 ### Quy trình
 
@@ -27,7 +27,7 @@ Thuật toán Kuhn là ứng dụng trực tiếp của [Bổ đề Berge](./gra
 
 Khi thuật toán bắt đầu, tất cả các cạnh đều hướng về đỉnh phía phải. Mỗi khi tìm được một đường mở, ta cần đảo ngược hướng của toàn bộ các cạnh đã đi qua dọc theo đường mở đó để biểu thị rằng trạng thái ghép của chúng đã bị đảo ngược. Khi thuật toán kết thúc, tất cả các cạnh hướng về đỉnh phía trái chính là các cạnh thuộc cặp ghép.
 
-Vì ta chỉ cần duyệt tối đa $O(|V|)$ đỉnh phía trái [mỗi đỉnh một lần](./graph-match.md#berge-引理), nên tổng độ phức tạp thời gian của thuật toán là $O(|V||E|)$.
+Vì ta chỉ cần duyệt tối đa $O(|V|)$ đỉnh phía trái [mỗi đỉnh một lần](./graph-match.md#bổ-đề-berge), nên tổng độ phức tạp thời gian của thuật toán là $O(|V||E|)$.
 
 ### Tối ưu hóa
 
@@ -52,7 +52,7 @@ Khi cài đặt, ta không cần thực sự duy trì hướng của cạnh, mà
 
 ## Thuật toán Hopcroft–Karp
 
-Thuật toán Hopcroft–Karp tối ưu hóa sâu hơn quá trình tìm đường mở của thuật toán Kuhn, giảm tổng số lượt xuống còn $O(|V|^{1/2})$, qua đó đạt được độ phức tạp thời gian $O(|V|^{1/2}|E|)$. Thuật toán này thực chất là một trường hợp đặc biệt của [thuật toán Dinic](../flow/max-flow.md#dinic-算法).
+Thuật toán Hopcroft–Karp tối ưu hóa sâu hơn quá trình tìm đường mở của thuật toán Kuhn, giảm tổng số lượt xuống còn $O(|V|^{1/2})$, qua đó đạt được độ phức tạp thời gian $O(|V|^{1/2}|E|)$. Thuật toán này thực chất là một trường hợp đặc biệt của [thuật toán Dinic](../flow/max-flow.md#thuật-toán-dinic).
 
 ### Quy trình
 
@@ -71,7 +71,7 @@ So với thuật toán Kuhn ở trên, thay đổi mấu chốt nhất của thu
     
     Giả sử trong lượt BFS hiện tại, các đỉnh được mở rộng đi sâu thêm $\ell$ tầng, khi đó vì các đỉnh chưa ghép ở phía phải được tìm thấy trong BFS đều nằm ở cùng một tầng, nên mọi đường mở mà lượt DFS này có thể tìm thấy đều có độ dài bằng $\ell$. Điều cần chứng minh là sau khi tăng cặp ghép dọc theo tập các đường mở $\{P_i\}$ vừa tìm được trong lượt này, trong đồ thị có hướng được định hướng lại sẽ không còn tồn tại đường mở nào có độ dài không vượt quá $\ell$ nữa.
     
-    Thực tế, nếu $P$ là đường mở ngắn nhất đối với $M$, còn $P'$ là đường mở đối với $M\oplus P$, thì luôn có $|P'|\ge |P| + 2|P\cap P'|$. Nguyên nhân là vì $N=(M\oplus P)\oplus P'$ đã được tăng cặp ghép hai lần so với $M$, do đó tương tự như [chứng minh Bổ đề Berge](./graph-match.md#berge-引理), ta có thể chỉ ra hiệu đối xứng $M\oplus N=P\oplus P'$ chứa ít nhất hai đường mở rời nhau $P_1$ và $P_2$ đối với $M$. Do tính ngắn nhất của $P$, ta có
+    Thực tế, nếu $P$ là đường mở ngắn nhất đối với $M$, còn $P'$ là đường mở đối với $M\oplus P$, thì luôn có $|P'|\ge |P| + 2|P\cap P'|$. Nguyên nhân là vì $N=(M\oplus P)\oplus P'$ đã được tăng cặp ghép hai lần so với $M$, do đó tương tự như [chứng minh Bổ đề Berge](./graph-match.md#bổ-đề-berge), ta có thể chỉ ra hiệu đối xứng $M\oplus N=P\oplus P'$ chứa ít nhất hai đường mở rời nhau $P_1$ và $P_2$ đối với $M$. Do tính ngắn nhất của $P$, ta có
     
     $$
     2|P|\le |P_1|+|P_2|\le |P\oplus P'| = |P| + |P'| - 2|P\cap P'|.
@@ -109,7 +109,7 @@ Bài toán cặp ghép cực đại trên đồ thị hai phía có thể quy v�
 
 Như hình vẽ, ta thêm hai đỉnh lần lượt làm đỉnh nguồn và đỉnh đích. Từ đỉnh nguồn, nối một cạnh tới mỗi đỉnh phía trái; từ mỗi đỉnh phía phải, nối một cạnh tới đỉnh đích; và với mỗi cạnh vô hướng trong đồ thị hai phía, nối một cạnh có hướng từ đỉnh phía trái sang đỉnh phía phải. Tất cả các cạnh đều có sức chứa bằng $1$. Mỗi luồng nguyên trong đồ thị có hướng thu được như vậy sẽ tương ứng một-một với một cặp ghép trong đồ thị hai phía, và giá trị của luồng trên mạng chính là kích thước của cặp ghép tương ứng. Do đó, giải bài toán cặp ghép cực đại trên đồ thị hai phía tương đương với giải bài toán luồng cực đại trên đồ thị có hướng tương ứng.
 
-Bất kỳ thuật toán nào có thể giải bài toán luồng cực đại đều có thể dùng để giải bài toán cặp ghép cực đại trên đồ thị hai phía. Dễ thấy thuật toán Kuhn và thuật toán Hopcroft–Karp đều là các trường hợp đặc biệt của những thuật toán tương ứng trong bài toán luồng cực đại. Tương tự, [thuật toán Push-Relabel](../flow/max-flow.md#push-relabel-预流推进算法) v.v. cũng có thể dùng để giải bài toán cặp ghép cực đại trên đồ thị hai phía. Tuy nhiên cần lưu ý rằng bất kỳ thuật toán luồng cực đại nào khi áp dụng cho bài toán cặp ghép cực đại trên đồ thị hai phía đều cần được tối ưu riêng để tránh hằng số quá lớn.
+Bất kỳ thuật toán nào có thể giải bài toán luồng cực đại đều có thể dùng để giải bài toán cặp ghép cực đại trên đồ thị hai phía. Dễ thấy thuật toán Kuhn và thuật toán Hopcroft–Karp đều là các trường hợp đặc biệt của những thuật toán tương ứng trong bài toán luồng cực đại. Tương tự, [thuật toán Push-Relabel](../flow/max-flow.md#thuật-toán-đẩy-tiền-luồng-push-relabel) v.v. cũng có thể dùng để giải bài toán cặp ghép cực đại trên đồ thị hai phía. Tuy nhiên cần lưu ý rằng bất kỳ thuật toán luồng cực đại nào khi áp dụng cho bài toán cặp ghép cực đại trên đồ thị hai phía đều cần được tối ưu riêng để tránh hằng số quá lớn.
 
 ### Dạng quy hoạch tuyến tính
 
@@ -165,7 +165,7 @@ Có thể chứng minh rằng ba tập đỉnh $\mathcal E,\mathcal O,\mathcal U
 ??? note "Chứng minh"
     1.  Theo định nghĩa, $\mathcal U$ và $\mathcal E\cup\mathcal O$ không giao nhau. Ta chỉ cần chứng minh $\mathcal E$ và $\mathcal O$ không giao nhau. Giả sử ngược lại, với đỉnh $v\in\mathcal E\cap\mathcal O$, tồn tại một đường xen kẽ độ dài chẵn từ đỉnh chưa ghép $a$ tới $v$, và cũng tồn tại một đường xen kẽ độ dài lẻ từ đỉnh chưa ghép $b$ tới $v$. Vì đồ thị $G$ là đồ thị hai phía nên $a\neq b$, và cạnh cuối cùng của hai đường đi khi tới $v$ lần lượt là cạnh ghép và cạnh không ghép. Do đó, khi nối hai đường lại, ta thu được một đường xen kẽ đi từ $a$ qua $v$ tới $b$. Đây là một đường mở. Điều này mâu thuẫn với việc $M$ là cặp ghép cực đại. Vì vậy, $\mathcal E\cap\mathcal O=\varnothing$.
     
-        Gọi $M'$ là một cặp ghép cực đại khác với $M$. Lặp lại [chứng minh của Bổ đề Berge](./graph-match.md#berge-引理), ta có thể chỉ ra $M'\oplus M$ chỉ gồm các đường đi độ dài chẵn và các chu trình chẵn. Xuất phát từ cặp ghép cực đại $M$, ta có thể lần lượt lật ngược các cạnh trong từng thành phần liên thông này (đổi chỗ cạnh ghép và cạnh không ghép) để thu được cặp ghép cực đại $M'$. Khi lật một chu trình chẵn, đỉnh chưa ghép vẫn là đỉnh chưa ghép, tính chẵn lẻ về độ dài của các đường xen kẽ xuất phát từ nó cũng không thay đổi; khi lật một đường đi độ dài chẵn, trạng thái ghép của hai đầu mút đường đi hoán đổi cho nhau, nhưng tính chẵn lẻ của độ dài đường đi từ chúng tới bất kỳ đỉnh nào trên đường đi cũng vẫn nhất quán. Vì vậy, trong suốt quá trình lật, các tập $\mathcal E,\mathcal O,\mathcal U$ luôn được giữ nguyên không đổi. Điều này chứng tỏ phân rã này không phụ thuộc vào việc chọn cặp ghép cực đại $M$.
+        Gọi $M'$ là một cặp ghép cực đại khác với $M$. Lặp lại [chứng minh của Bổ đề Berge](./graph-match.md#bổ-đề-berge), ta có thể chỉ ra $M'\oplus M$ chỉ gồm các đường đi độ dài chẵn và các chu trình chẵn. Xuất phát từ cặp ghép cực đại $M$, ta có thể lần lượt lật ngược các cạnh trong từng thành phần liên thông này (đổi chỗ cạnh ghép và cạnh không ghép) để thu được cặp ghép cực đại $M'$. Khi lật một chu trình chẵn, đỉnh chưa ghép vẫn là đỉnh chưa ghép, tính chẵn lẻ về độ dài của các đường xen kẽ xuất phát từ nó cũng không thay đổi; khi lật một đường đi độ dài chẵn, trạng thái ghép của hai đầu mút đường đi hoán đổi cho nhau, nhưng tính chẵn lẻ của độ dài đường đi từ chúng tới bất kỳ đỉnh nào trên đường đi cũng vẫn nhất quán. Vì vậy, trong suốt quá trình lật, các tập $\mathcal E,\mathcal O,\mathcal U$ luôn được giữ nguyên không đổi. Điều này chứng tỏ phân rã này không phụ thuộc vào việc chọn cặp ghép cực đại $M$.
     2.  Nếu một cạnh ghép xuất hiện trong một đường xen kẽ nào đó xuất phát từ đỉnh chưa ghép $v$, thì hai đầu mút của nó tất yếu có khoảng cách tới $v$ khác tính chẵn lẻ, do đó lần lượt thuộc tập $\mathcal E$ và $\mathcal O$; ngược lại, cả hai đầu mút của nó tất yếu đều nằm trong $\mathcal U$. Điều này cho thấy các cạnh ghép trong cặp ghép cực đại chỉ có thể là cạnh $\mathcal E\mathcal O$ hoặc cạnh $\mathcal U\mathcal U$. Nói cách khác, các đỉnh chưa ghép có thể đi tới được dọc theo đường xen kẽ độ dài không xuất phát từ chính nó, nên chúng chỉ có thể xuất hiện trong tập $\mathcal E$; điều này chứng tỏ các tập $\mathcal O$ và $\mathcal U$ đều gồm các đỉnh đã ghép. Đếm đơn giản ta thấy ngay kích thước của cặp ghép cực đại chính là $|\mathcal O|+|\mathcal U|/2$.
     3.  Theo định nghĩa, bất kỳ đỉnh $a$ nào trong $\mathcal E$ đều có thể đi tới được từ một đỉnh chưa ghép $v$ theo đường xen kẽ độ dài chẵn, nghĩa là các đỉnh trong $\mathcal E$ hoặc là đỉnh chưa ghép, hoặc đường xen kẽ $P$ đi tới đỉnh đó kết thúc bằng một cạnh ghép. Nếu trong đồ thị $G$ tồn tại một cạnh nối giữa $a$ và một đỉnh $b$ nào đó thuộc $\mathcal E\cup\mathcal U$, thì theo lập luận ở đoạn trên, cạnh này tất yếu phải là cạnh không ghép, và ta có thể kéo dài đường xen kẽ $P$ theo cạnh đó. Điều này chứng tỏ đỉnh $b$ cũng thuộc tập $\mathcal O$, mâu thuẫn với tính chất thứ nhất. Do đó, trong đồ thị $G$ không tồn tại cạnh nối giữa đỉnh thuộc $\mathcal E$ và đỉnh thuộc $\mathcal E\cup\mathcal U$.
 
@@ -191,14 +191,14 @@ Tương tự, nếu một cạnh $e$ là cạnh ghép trong mọi cặp ghép c�
     Cho phân rã Dulmage–Mendelsohn của đồ thị hai phía $G=(X,Y,E)$ là $V=\mathcal E\cup\mathcal O\cup\mathcal U$, và $M$ là một cặp ghép cực đại của nó. Khi đó, cạnh $e\in E$ là cạnh quan trọng khi và chỉ khi các đầu mút của $e$ đều nằm trong $\mathcal U$, cạnh $e$ là cạnh ghép trong $M$, và đối với $M$ không tồn tại chu trình xen kẽ nào chứa cạnh $e$.
 
 ??? note "Chứng minh"
-    Các đầu mút của cạnh quan trọng phải là đỉnh quan trọng. Theo tính chất của phân rã Dulmage–Mendelsohn, các cạnh của cặp ghép cực đại chỉ có thể là cạnh $\mathcal E\mathcal O$ hoặc cạnh $\mathcal U\mathcal U$. Nhưng trong $\mathcal E$ không có đỉnh quan trọng, nên cạnh quan trọng chỉ có thể là cạnh $\mathcal U\mathcal U$. Tất nhiên, cạnh quan trọng cũng phải là cạnh ghép trong $M$. Xét $e\in M$ là một cạnh $\mathcal U\mathcal U$. Nó không phải là cạnh quan trọng khi và chỉ khi tồn tại một cặp ghép cực đại khác $M'\neq M$ sao cho $e\in M\oplus M'$. Lặp lại [chứng minh Bổ đề Berge](./graph-match.md#berge-引理), ta có thể chỉ ra $M'\oplus M$ chỉ gồm các đường đi độ dài chẵn và các chu trình chẵn. Một trong hai đầu mút của các đường đi này là đỉnh chưa ghép đối với $M$, nên các đỉnh trên đường đi đều không thuộc $\mathcal U$, điều này mâu thuẫn với cách chọn cạnh $e$. Do đó, cạnh $e$ chỉ có thể xuất hiện trong chu trình chẵn. Vì vậy, một cạnh $\mathcal U\mathcal U$ thuộc $M$ là $e$ không phải cạnh quan trọng khi và chỉ khi đối với $M$ tồn tại một chu trình xen kẽ chứa cạnh $e$. Đây chính là điều phải chứng minh.
+    Các đầu mút của cạnh quan trọng phải là đỉnh quan trọng. Theo tính chất của phân rã Dulmage–Mendelsohn, các cạnh của cặp ghép cực đại chỉ có thể là cạnh $\mathcal E\mathcal O$ hoặc cạnh $\mathcal U\mathcal U$. Nhưng trong $\mathcal E$ không có đỉnh quan trọng, nên cạnh quan trọng chỉ có thể là cạnh $\mathcal U\mathcal U$. Tất nhiên, cạnh quan trọng cũng phải là cạnh ghép trong $M$. Xét $e\in M$ là một cạnh $\mathcal U\mathcal U$. Nó không phải là cạnh quan trọng khi và chỉ khi tồn tại một cặp ghép cực đại khác $M'\neq M$ sao cho $e\in M\oplus M'$. Lặp lại [chứng minh Bổ đề Berge](./graph-match.md#bổ-đề-berge), ta có thể chỉ ra $M'\oplus M$ chỉ gồm các đường đi độ dài chẵn và các chu trình chẵn. Một trong hai đầu mút của các đường đi này là đỉnh chưa ghép đối với $M$, nên các đỉnh trên đường đi đều không thuộc $\mathcal U$, điều này mâu thuẫn với cách chọn cạnh $e$. Do đó, cạnh $e$ chỉ có thể xuất hiện trong chu trình chẵn. Vì vậy, một cạnh $\mathcal U\mathcal U$ thuộc $M$ là $e$ không phải cạnh quan trọng khi và chỉ khi đối với $M$ tồn tại một chu trình xen kẽ chứa cạnh $e$. Đây chính là điều phải chứng minh.
 
 Do đó, để tìm các cạnh quan trọng của cặp ghép cực đại, ta cần thực hiện theo các bước sau:
 
 1.  Tìm cặp ghép cực đại $M$ của đồ thị $G$;
 2.  Định hướng các cạnh của đồ thị $G$ theo $M$ để thu được đồ thị có hướng $G_M$;
 3.  Thực hiện BFS để tìm tập $\mathcal U$ trong phân rã Dulmage–Mendelsohn, tức tập hợp các đỉnh không thể đi tới từ đỉnh chưa ghép dọc theo đường xen kẽ;
-4.  Sử dụng [thuật toán Tarjan](../scc.md#tarjan-算法) để tìm toàn bộ các thành phần liên thông mạnh của đồ thị có hướng $G_M$;
+4.  Sử dụng [thuật toán Tarjan](../scc.md#thuật-toán-tarjan) để tìm toàn bộ các thành phần liên thông mạnh của đồ thị có hướng $G_M$;
 5.  Duyệt qua các cạnh trong cặp ghép $M$, nếu cả hai đầu mút của một cạnh đều nằm trong $\mathcal U$ nhưng không nằm trong cùng một thành phần liên thông mạnh, thì nó chính là một cạnh quan trọng.
 
 Sau khi có được cặp ghép cực đại, độ phức tạp thời gian của các bước tiếp theo là $O(|V|+|E|)$.
@@ -225,7 +225,7 @@ Bài toán tập phủ đỉnh cực tiểu trên đồ thị tổng quát là N
     
     Tiếp theo, cần chứng minh $C$ là tập phủ đỉnh cực tiểu. Để phủ toàn bộ các cạnh của cặp ghép cực đại $M$, bất kỳ tập phủ đỉnh nào cũng cần ít nhất $|M|$ đỉnh. Do đó, chỉ cần chứng minh $|C|=|M|$ thì nó chắc chắn là tập phủ đỉnh cực tiểu. Điều này tương đương với việc chứng minh rằng ngoài việc chứa đúng một đầu mút của mỗi cạnh ghép, $C$ không chứa thêm đỉnh nào khác; tức là $C$ không chứa đỉnh chưa ghép. Giả sử ngược lại, tồn tại đỉnh chưa ghép $v\in C$. Nếu $v\in X$, thì chắc chắn có $v\in U\subseteq Z$, mâu thuẫn với cách xây dựng $C$; nếu $v\in Y$, thì một đường xen kẽ đi tới $v$ chính là một đường mở đối với $M$, theo Bổ đề Berge, điều này mâu thuẫn với việc $M$ là cặp ghép cực đại. Các mâu thuẫn này chứng tỏ không tồn tại đỉnh chưa ghép như vậy, suy ra $C$ là tập phủ đỉnh cực tiểu.
 
-Từ góc độ luồng trên mạng, bài toán tập phủ đỉnh cực tiểu chính là bài toán lát cắt cực tiểu: chọn một đỉnh phía trái tương đương với việc cắt cạnh nối giữa nó và đỉnh nguồn; chọn một đỉnh phía phải tương đương với việc cắt cạnh nối giữa nó và đỉnh đích. Từ góc độ quy hoạch tuyến tính, bài toán tập phủ đỉnh cực tiểu chính là bài toán đối ngẫu của bài toán cặp ghép cực đại. Do đó, định lý Kőnig có thể được xem là trường hợp đặc biệt của [Định lý Luồng cực đại - Lát cắt cực tiểu](../flow/max-flow.md#最大流最小割定理), hoặc tổng quát hơn, là trường hợp đặc biệt của định lý đối ngẫu mạnh trong quy hoạch tuyến tính.
+Từ góc độ luồng trên mạng, bài toán tập phủ đỉnh cực tiểu chính là bài toán lát cắt cực tiểu: chọn một đỉnh phía trái tương đương với việc cắt cạnh nối giữa nó và đỉnh nguồn; chọn một đỉnh phía phải tương đương với việc cắt cạnh nối giữa nó và đỉnh đích. Từ góc độ quy hoạch tuyến tính, bài toán tập phủ đỉnh cực tiểu chính là bài toán đối ngẫu của bài toán cặp ghép cực đại. Do đó, định lý Kőnig có thể được xem là trường hợp đặc biệt của [Định lý Luồng cực đại - Lát cắt cực tiểu](../flow/max-flow.md#định-lý-luồng-cực-đại---lát-cắt-cực-tiểu), hoặc tổng quát hơn, là trường hợp đặc biệt của định lý đối ngẫu mạnh trong quy hoạch tuyến tính.
 
 ### Tập độc lập cực đại trên đồ thị hai phía
 
@@ -263,7 +263,7 @@ Từ đó, ta có kết luận sau:
 
 Chứng minh mang tính kiến thiết, do đó rất dễ dàng dựng lại được phủ đường đi cực tiểu tương ứng dựa trên cặp ghép cực đại thu được. Hơn nữa, cách dựng này cho thấy đối với đồ thị có hướng tổng quát, phép quy về này không còn đúng nữa, chính là vì cặp ghép trong đồ thị hai phía có thể tương ứng với chu trình trong đồ thị có hướng.
 
-Đặc biệt, với tập hợp $X$ và quan hệ thứ tự bộ phận $P$ trên nó, ta có thể dựng đồ thị có hướng không chu trình $G=(X,P)$. Khi đó, theo [Định lý Dilworth](../../math/order-theory.md#dilworth-定理与-mirsky-定理), kích thước của phủ đường đi cực tiểu trên đồ thị $G$ bằng độ dài của phản xích dài nhất của nó, tức là độ rộng của tập thứ tự bộ phận $(X,P)$. Vì vậy, mục này thực chất đã cung cấp một phương pháp tính hiệu quả độ rộng của một tập thứ tự bộ phận bất kỳ.
+Đặc biệt, với tập hợp $X$ và quan hệ thứ tự bộ phận $P$ trên nó, ta có thể dựng đồ thị có hướng không chu trình $G=(X,P)$. Khi đó, theo [Định lý Dilworth](../../math/order-theory.md#định-lý-dilworth-và-định-lý-mirsky), kích thước của phủ đường đi cực tiểu trên đồ thị $G$ bằng độ dài của phản xích dài nhất của nó, tức là độ rộng của tập thứ tự bộ phận $(X,P)$. Vì vậy, mục này thực chất đã cung cấp một phương pháp tính hiệu quả độ rộng của một tập thứ tự bộ phận bất kỳ.
 
 ## Bài tập ví dụ
 

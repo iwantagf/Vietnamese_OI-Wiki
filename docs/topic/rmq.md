@@ -88,7 +88,7 @@ Những bạn chưa biết về Cartesian Tree vui lòng xem trang [Cartesian Tr
 
 ![](../ds/images/cartesian-tree-1.svg)
 
-Không khó để nhận thấy, giá trị min/max giữa hai điểm trên dãy gốc chính bằng trọng số của LCA của hai nút đó trên Cartesian Tree. Dựa vào điểm này, ta có thể giải RMQ thông qua việc tìm LCA giữa hai nút trên cây trong $O(n) \sim O(1)$. Thuật toán LCA trên cây $O(n) \sim O(1)$ đã được mô tả trong [LCA - RMQ chuẩn](../graph/lca.md#标准-rmq), ở đây không trình bày lại.
+Không khó để nhận thấy, giá trị min/max giữa hai điểm trên dãy gốc chính bằng trọng số của LCA của hai nút đó trên Cartesian Tree. Dựa vào điểm này, ta có thể giải RMQ thông qua việc tìm LCA giữa hai nút trên cây trong $O(n) \sim O(1)$. Thuật toán LCA trên cây $O(n) \sim O(1)$ đã được mô tả trong [LCA - RMQ chuẩn](../graph/lca.md#rmq-chuẩn), ở đây không trình bày lại.
 
 Tóm lại, ứng dụng của Cartesian Tree trong RMQ là chuyển bài toán RMQ thông thường thành bài toán LCA, từ đó chuyển thành bài toán ±1 RMQ để giải với độ phức tạp thời gian $O(n) \sim O(1)$. Tất nhiên do số bước chuyển đổi nhiều nên hằng số của RMQ $O(n) \sim O(1)$ khá lớn.
 

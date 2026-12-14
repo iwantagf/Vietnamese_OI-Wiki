@@ -206,7 +206,7 @@ Do thông tin mà HLD duy trì là tĩnh, không hỗ trợ thay đổi cấu tr
 
 Đối với thao tác cập nhật và truy vấn đường đi, vì đường đi đơn giữa hai đỉnh trên cây là duy nhất nên không thay đổi khi đổi gốc, ta xử lý giống như bình thường.
 
-Đối với thao tác cập nhật và truy vấn cây con, ý tưởng chung là ánh xạ cây con sau khi đổi gốc về cây con trên cây ban đầu. Điều này đòi hỏi phải xét các trường hợp về vị trí tương đối giữa gốc của cây con đang thao tác, gốc của toàn bộ cây sau khi đổi gốc, và gốc của cây ban đầu. Chi tiết cụ thể xem tại [ví dụ bên dưới: 「LOJ 139. Heavy-Light Decomposition」](#bai-tap-vi-du).
+Đối với thao tác cập nhật và truy vấn cây con, ý tưởng chung là ánh xạ cây con sau khi đổi gốc về cây con trên cây ban đầu. Điều này đòi hỏi phải xét các trường hợp về vị trí tương đối giữa gốc của cây con đang thao tác, gốc của toàn bộ cây sau khi đổi gốc, và gốc của cây ban đầu. Chi tiết cụ thể xem tại [ví dụ bên dưới: 「LOJ 139. Heavy-Light Decomposition」](#bài-tập-ví-dụ).
 
 ## Bài tập ví dụ
 

@@ -161,18 +161,18 @@ Cách cài đặt thứ hai không dùng đệ quy. Trong quá trình lặp, nó
 
 ???+ warning "Lưu ý"
     -   Modulo thông thường lớn hơn $1$. Trong trường hợp rất đặc biệt khi modulo $p$ bằng $1$, cần xét riêng trường hợp $b=0$.
-    -   Khi số mũ quá lớn, cần sử dụng [Định lý Euler mở rộng](./number-theory/fermat.md#扩展欧拉定理) để hạ bậc số mũ trước khi tính.
+    -   Khi số mũ quá lớn, cần sử dụng [Định lý Euler mở rộng](./number-theory/fermat.md#định-lý-euler-mở-rộng) để hạ bậc số mũ trước khi tính.
 
 ### Tính số Fibonacci
 
-Dựa theo công thức truy hồi của dãy Fibonacci $F_n = F_{n-1} + F_{n-2}$, ta có thể xây dựng một ma trận $2\times 2$ để biểu diễn phép biến đổi từ $F_i,F_{i+1}$ sang $F_{i+1},F_{i+2}$. Do đó, dùng lũy thừa nhanh để tính lũy thừa bậc $n$ của ma trận này có thể tính ra kết quả trong thời gian $\Theta(\log n)$. Để biết thêm chi tiết, xem [Dãy Fibonacci](./combinatorics/fibonacci.md), và xem cài đặt lũy thừa nhanh ma trận tại [Tăng tốc truy hồi bằng ma trận](../math/linear-algebra/matrix.md#矩阵加速递推).
+Dựa theo công thức truy hồi của dãy Fibonacci $F_n = F_{n-1} + F_{n-2}$, ta có thể xây dựng một ma trận $2\times 2$ để biểu diễn phép biến đổi từ $F_i,F_{i+1}$ sang $F_{i+1},F_{i+2}$. Do đó, dùng lũy thừa nhanh để tính lũy thừa bậc $n$ của ma trận này có thể tính ra kết quả trong thời gian $\Theta(\log n)$. Để biết thêm chi tiết, xem [Dãy Fibonacci](./combinatorics/fibonacci.md), và xem cài đặt lũy thừa nhanh ma trận tại [Tăng tốc truy hồi bằng ma trận](../math/linear-algebra/matrix.md#tăng-tốc-truy-hồi-bằng-ma-trận).
 
 ### Hoán vị nhiều lần
 
 ???+ note "Mô tả bài toán"
     Cho một dãy có độ dài $n$ và một phép hoán vị, hãy áp dụng phép hoán vị này lên dãy $k$ lần.
 
-Chỉ cần lấy lũy thừa bậc $k$ của phép hoán vị này rồi áp dụng lên dãy. Độ phức tạp thời gian là $O(n \log k)$. Để biết thêm chi tiết, xem [Hợp của các hoán vị](./permutation.md#复合).
+Chỉ cần lấy lũy thừa bậc $k$ của phép hoán vị này rồi áp dụng lên dãy. Độ phức tạp thời gian là $O(n \log k)$. Để biết thêm chi tiết, xem [Hợp của các hoán vị](./permutation.md#phép-hợp).
 
 ???+ warning "Lưu ý"
     Dựng đồ thị cho phép hoán vị này, sau đó tính lũy thừa bậc $k$ riêng trên từng chu trình (thực chất tương đương với lấy $k$ modulo độ dài chu trình), có thể giải quyết bài toán này với độ phức tạp thời gian $O(n)$.
@@ -188,14 +188,14 @@ Chỉ cần lấy lũy thừa bậc $k$ của phép hoán vị này rồi áp d�
     
     Ngoài ra còn có một thao tác đặc biệt là lặp lại một chuỗi thao tác nào đó $k$ lần (Repeat), thao tác Repeat có thể lồng nhau. Hãy xuất ra tọa độ của mỗi điểm sau khi thực hiện xong các thao tác.
 
-Tham khảo nội dung trong [Vector và Ma trận](./linear-algebra/vector.md#向量与矩阵), mỗi thao tác đều có thể biểu diễn bằng một ma trận biến đổi, và một chuỗi các biến đổi liên tiếp có thể biểu diễn bằng tích các ma trận. Một thao tác Repeat tương đương với việc lấy lũy thừa bậc $k$ của một ma trận. Như vậy, ta có thể tính ma trận cuối cùng của toàn bộ chuỗi biến đổi trong thời gian $O(m \log k)$. Cuối cùng áp dụng ma trận đó lên $n$ điểm, tổng độ phức tạp là $O(n + m \log k)$.
+Tham khảo nội dung trong [Vector và Ma trận](./linear-algebra/vector.md#vectơ-và-ma-trận), mỗi thao tác đều có thể biểu diễn bằng một ma trận biến đổi, và một chuỗi các biến đổi liên tiếp có thể biểu diễn bằng tích các ma trận. Một thao tác Repeat tương đương với việc lấy lũy thừa bậc $k$ của một ma trận. Như vậy, ta có thể tính ma trận cuối cùng của toàn bộ chuỗi biến đổi trong thời gian $O(m \log k)$. Cuối cùng áp dụng ma trận đó lên $n$ điểm, tổng độ phức tạp là $O(n + m \log k)$.
 
 ### Đếm số đường đi có độ dài cố định
 
 ???+ note "Mô tả bài toán"
     Cho một đồ thị có hướng (trọng số cạnh bằng 1), tìm số đường đi có độ dài $k$ từ $u$ đến $v$ giữa mọi cặp hai điểm $u,v$.
 
-Ta lấy lũy thừa bậc $k$ của ma trận kề $M$ của đồ thị đó, khi đó $M_{i,j}$ chính là số đường đi độ dài $k$ từ $i$ đến $j$. Độ phức tạp của thuật toán này là $O(n^3 \log k)$. Chi tiết về thuật toán này xin xem trang [Ma trận](./linear-algebra/matrix.md#定长路径统计).
+Ta lấy lũy thừa bậc $k$ của ma trận kề $M$ của đồ thị đó, khi đó $M_{i,j}$ chính là số đường đi độ dài $k$ từ $i$ đến $j$. Độ phức tạp của thuật toán này là $O(n^3 \log k)$. Chi tiết về thuật toán này xin xem trang [Ma trận](./linear-algebra/matrix.md#đếm-số-đường-đi-có-độ-dài-cố-định).
 
 ### Phép nhân số nguyên theo modulo
 
@@ -212,11 +212,11 @@ a \cdot b = \begin{cases}
 \end{cases}
 $$
 
-Tuy nhiên trong thực tế sử dụng, phương pháp này làm tăng độ phức tạp tính toán dẫn đến hiệu năng thời gian không tối ưu. Khi lập trình thực tế, với modulo nằm trong phạm vi `long long`, người ta thường dùng [Phép nhân nhanh](./number-theory/mod-arithmetic.md#快速乘) để tính tích.
+Tuy nhiên trong thực tế sử dụng, phương pháp này làm tăng độ phức tạp tính toán dẫn đến hiệu năng thời gian không tối ưu. Khi lập trình thực tế, với modulo nằm trong phạm vi `long long`, người ta thường dùng [Phép nhân nhanh](./number-theory/mod-arithmetic.md#nhân-nhanh-fast-multiplication) để tính tích.
 
 ### Lũy thừa nhanh với số lớn
 
-Kiến thức tiên quyết: [Nhân số nguyên lớn](./bignum.md#乘法)
+Kiến thức tiên quyết: [Nhân số nguyên lớn](./bignum.md#phép-nhân)
 
 ???+ example "[Luogu P1045 \[NOIP 2003 Sơ cấp\] Số Mersenne](https://www.luogu.com.cn/problem/P1045)"
     Cho số nguyên $P$ ($1000 < P < 3100000$), hãy tính số chữ số và $500$ chữ số cuối cùng (biểu diễn ở hệ thập phân) của $2^P−1$, nếu không đủ $500$ chữ số thì điền thêm số 0 ở các hàng cao.
@@ -235,7 +235,7 @@ Khi cơ số $a$ cố định, ta có thể vận dụng [Tư tưởng chia kh�
 
 Giả sử số mũ $b$ nằm trong khoảng $[0,n]$, thì kích thước khối $s$ thường được chọn là $\sqrt{n}$ hoặc một lũy thừa của $2$ gần với giá trị đó. Chọn $\sqrt{n}$ giúp đạt độ phức tạp tiền xử lý tối ưu là $O(\sqrt{n})$, còn chọn lũy thừa của $2$ cho phép dùng các phép toán bit để đơn giản hóa việc tính toán.
 
-Đặc biệt, đối với phép tính lũy thừa theo modulo, việc cơ số $a$ giống nhau cũng ngầm yêu cầu modulo $m$ phải giống nhau. Nhờ [Định lý Euler mở rộng](./number-theory/fermat.md#扩展欧拉定理), với modulo $m$ bất kỳ, cận trên phạm vi số mũ cần tiền xử lý là $n = 2\varphi(m)$; với modulo nguyên tố $p$, cận trên phạm vi tiền xử lý là $n = p - 1$. Trong cả hai trường hợp, độ phức tạp tiền xử lý đều là $O(\sqrt{m})$.
+Đặc biệt, đối với phép tính lũy thừa theo modulo, việc cơ số $a$ giống nhau cũng ngầm yêu cầu modulo $m$ phải giống nhau. Nhờ [Định lý Euler mở rộng](./number-theory/fermat.md#định-lý-euler-mở-rộng), với modulo $m$ bất kỳ, cận trên phạm vi số mũ cần tiền xử lý là $n = 2\varphi(m)$; với modulo nguyên tố $p$, cận trên phạm vi tiền xử lý là $n = p - 1$. Trong cả hai trường hợp, độ phức tạp tiền xử lý đều là $O(\sqrt{m})$.
 
 ???+ example "Mã tham khảo"
     ```cpp

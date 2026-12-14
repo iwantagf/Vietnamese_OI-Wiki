@@ -5,7 +5,7 @@ Bài viết này giới thiệu các thuật toán dưới tuyến tính (sublin
 Bài toán đếm số nguyên tố là một trường hợp đặc biệt của bài toán tính tổng tiền tố lũy thừa số nguyên tố. Thuật toán Lucy được giới thiệu trong bài viết này có thể tổng quát hóa trực tiếp sang tổng tiền tố lũy thừa số nguyên tố, và sự tổng quát hóa này cấu thành một phần của các thuật toán tính tổng hàm nhân tính như [sàng Min\_25](./min-25.md).
 
 ???+ tip "Tip"
-    Bài viết này cung cấp nhiều thuật toán đếm số nguyên tố. Để đảm bảo tính dễ đọc, không có quá nhiều tối ưu hằng số được thực hiện. Các thuật toán này có sự khác biệt về hiệu năng thời gian, không gian và độ khó cài đặt; bạn đọc có thể lựa chọn thuật toán phù hợp theo nhu cầu của mình. Với dữ liệu trong phạm vi $10^{11}\sim 10^{13}$, thuật toán ở mục [Quy tắc cắt tỉa Lehmer](#lehmer-截断法则) thường đã đủ hiệu quả và tương đối dễ cài đặt; [Thuật toán Lucy sau tối ưu](#进一步优化) cài đặt hơi phức tạp hơn nhưng có hiệu năng thời gian và không gian cực kỳ xuất sắc. Với phạm vi dữ liệu nhỏ hơn, [Thuật toán Lucy nguyên bản](#lucy-算法) dễ cài đặt nhất và có ứng dụng rộng rãi hơn trong việc tính tổng hàm nhân tính.
+    Bài viết này cung cấp nhiều thuật toán đếm số nguyên tố. Để đảm bảo tính dễ đọc, không có quá nhiều tối ưu hằng số được thực hiện. Các thuật toán này có sự khác biệt về hiệu năng thời gian, không gian và độ khó cài đặt; bạn đọc có thể lựa chọn thuật toán phù hợp theo nhu cầu của mình. Với dữ liệu trong phạm vi $10^{11}\sim 10^{13}$, thuật toán ở mục [Quy tắc cắt tỉa Lehmer](#quy-tắc-cắt-tỉa-lehmer) thường đã đủ hiệu quả và tương đối dễ cài đặt; [Thuật toán Lucy sau tối ưu](#tối-ưu-sâu-hơn) cài đặt hơi phức tạp hơn nhưng có hiệu năng thời gian và không gian cực kỳ xuất sắc. Với phạm vi dữ liệu nhỏ hơn, [Thuật toán Lucy nguyên bản](#thuật-toán-lucy) dễ cài đặt nhất và có ứng dụng rộng rãi hơn trong việc tính tổng hàm nhân tính.
 
 ## Khái niệm và ký hiệu cơ bản
 
@@ -13,7 +13,7 @@ Bài viết này sử dụng các ký hiệu sau:
 
 -   $\mathbf P$ là tập hợp các số nguyên tố (dương), và $p_a$ là số nguyên tố nhỏ thứ $a$ (chỉ số bắt đầu từ $1$). Để thuận tiện trình bày, đặt thêm $p_0=1$. Trong bài viết này, các chữ cái $p$ và $q$ luôn biểu thị số nguyên tố.
 -   $\operatorname{lpf}(n)$ biểu thị ước nguyên tố nhỏ nhất của $n$. Đặt thêm $\operatorname{lpf}(1)=+\infty$.
--   $D(x) = \{\lfloor x/i\rfloor : i = 1,2,\dots,\lfloor x\rfloor\}$. Tính chất của nó xem chi tiết tại mục [Tính chất của chia khối số học](./sqrt-decomposition.md#性质).
+-   $D(x) = \{\lfloor x/i\rfloor : i = 1,2,\dots,\lfloor x\rfloor\}$. Tính chất của nó xem chi tiết tại mục [Tính chất của chia khối số học](./sqrt-decomposition.md#tính-chất).
 -   $\pi(x)$ là số lượng số nguyên tố không vượt quá $x$.
 -   $\varphi(x,a)=\#\{n \in\mathbf N_+ : n \le x,~ (p\mid n \implies p > p_a)\}$ là số lượng các số nguyên dương không vượt quá $x$ mà mọi thừa số nguyên tố của chúng đều lớn hơn $p_a$.
 -   $P_k(x,a)=\#\{n\in\mathbf N_+ : n \le x,~ n = q_1q_2\cdots q_k,~ \forall i(q_i > p_a)\}$ là số lượng các số nguyên dương không vượt quá $x$ có số lượng thừa số nguyên tố (tính cả bội) đúng bằng $k$ và mọi thừa số nguyên tố đều lớn hơn $p_a$.
@@ -173,7 +173,7 @@ Dưới đây là cài đặt tham khảo của thuật toán này khi $c=0$:
     --8<-- "docs/math/code/prime-counting/lmo-offline.cpp:core"
     ```
 
-Cách làm ngoại tuyến này có độ phức tạp không gian khá cao, khó xử lý các bài toán cỡ $10^{13}$. Điểm nghẽn nằm ở chỗ khi tiền xử lý cần lưu trữ thông tin $\operatorname{lpf}$ trong $[1,x/y]$. Thực tế, thông tin này chỉ dùng cho các truy vấn ngoại tuyến sau đó và chỉ cần truy cập tuần tự một lần, nên hoàn toàn có thể sử dụng [sàng phân đoạn](./sieve.md#分块筛选) để tính ngay khi truy vấn.
+Cách làm ngoại tuyến này có độ phức tạp không gian khá cao, khó xử lý các bài toán cỡ $10^{13}$. Điểm nghẽn nằm ở chỗ khi tiền xử lý cần lưu trữ thông tin $\operatorname{lpf}$ trong $[1,x/y]$. Thực tế, thông tin này chỉ dùng cho các truy vấn ngoại tuyến sau đó và chỉ cần truy cập tuần tự một lần, nên hoàn toàn có thể sử dụng [sàng phân đoạn](./sieve.md#sàng-phân-khối) để tính ngay khi truy vấn.
 
 Thực tế, bài báo gốc đã cung cấp một cách cài đặt hoàn toàn dựa trên sàng phân đoạn. Việc tính cả $P_2(x,a)$ và $\varphi(x,a)$ đều được thực hiện trong sàng phân đoạn, qua đó thu được thuật toán có độ phức tạp thời gian $\tilde O(x^{2/3})$ và độ phức tạp không gian $\tilde O(x^{1/3})$. Điều này đòi hỏi phải có cách duyệt trực tiếp tất cả các nút lá, và cải tạo thuật toán ngoại tuyến thành thuật toán trực tuyến (online). Tiếp theo, chúng ta sẽ giới thiệu một cách cài đặt đơn giản.
 
@@ -226,7 +226,7 @@ ta có thể thu được trực tiếp giá trị của hàm đếm số nguyê
     
     Tức là $S(30,2)=S(30,1)-\bigl(S(10,1)-(2-1)\bigr)=15-(5-1)=11$.
 
-Hệ thức truy hồi này rất dễ tính bằng quy hoạch động (DP). Vì $S(x,a)=S(\lfloor x\rfloor,a)$, nên phép chia trong hệ thức truy hồi đều có thể coi là phép chia lấy phần nguyên. Theo [tính chất của chia khối số học](./sqrt-decomposition.md#性质), giá trị ở chiều thứ nhất trong quy hoạch động chắc chắn nằm trong tập hợp $D(x)$, chỉ có $\Theta(\sqrt{x})$ giá trị. Hơn nữa, do hệ thức truy hồi khá đặc biệt, có thể dùng một mảng có độ dài $|D(x)|$ để lưu các giá trị $S(\cdot,a)$; với mỗi $a$, duyệt các phần tử trong $D(x)$ từ lớn đến nhỏ, dùng hệ thức truy hồi để cập nhật mảng, cho đến khi phần tử nhỏ hơn hẳn $p_a^2$. Chỉ cần $\pi(\sqrt{x})$ lần cập nhật là có thể thu được kết quả cuối cùng.
+Hệ thức truy hồi này rất dễ tính bằng quy hoạch động (DP). Vì $S(x,a)=S(\lfloor x\rfloor,a)$, nên phép chia trong hệ thức truy hồi đều có thể coi là phép chia lấy phần nguyên. Theo [tính chất của chia khối số học](./sqrt-decomposition.md#tính-chất), giá trị ở chiều thứ nhất trong quy hoạch động chắc chắn nằm trong tập hợp $D(x)$, chỉ có $\Theta(\sqrt{x})$ giá trị. Hơn nữa, do hệ thức truy hồi khá đặc biệt, có thể dùng một mảng có độ dài $|D(x)|$ để lưu các giá trị $S(\cdot,a)$; với mỗi $a$, duyệt các phần tử trong $D(x)$ từ lớn đến nhỏ, dùng hệ thức truy hồi để cập nhật mảng, cho đến khi phần tử nhỏ hơn hẳn $p_a^2$. Chỉ cần $\pi(\sqrt{x})$ lần cập nhật là có thể thu được kết quả cuối cùng.
 
 Độ phức tạp không gian của thuật toán rõ ràng là $O(x^{1/2})$. Về độ phức tạp thời gian, độ phức tạp của phần tiền xử lý là $O(x^{1/2})$, còn độ phức tạp của phần quy hoạch động được cho bởi
 
@@ -420,7 +420,7 @@ Giả sử hàm số học $f$ thỏa mãn các điều kiện sau:
 1.  $f$ là hàm nhân tính hoàn toàn, tức là $f(mn)=f(m)f(n)$ đúng với mọi số nguyên dương $m,n$;
 2.  Tổng tiền tố $F(x)=\sum_{n \le x}f(n)$ dễ tính.
 
-Các hàm số học thường gặp thỏa mãn những điều kiện này bao gồm hàm lũy thừa và [đặc trưng Dirichlet](https://en.wikipedia.org/wiki/Dirichlet_character) (chẳng hạn [ký hiệu Legendre](./quad-residue.md#legendre-符号)). Tất nhiên, nếu một hàm nào đó có thể biểu diễn thành tổ hợp tuyến tính của một số hàm thỏa mãn các điều kiện này, thì tổng tiền tố của nó tại các số nguyên tố cũng có thể tính được. Do đó, phương pháp của mục này có thể xử lý trường hợp $f$ là đa thức hoặc $f$ là hàm tuần hoàn[^periodic]. Một phương pháp xử lý hàm tuần hoàn gọn nhẹ hơn xem chi tiết ở phần bài tập ví dụ phía sau.
+Các hàm số học thường gặp thỏa mãn những điều kiện này bao gồm hàm lũy thừa và [đặc trưng Dirichlet](https://en.wikipedia.org/wiki/Dirichlet_character) (chẳng hạn [ký hiệu Legendre](./quad-residue.md#ký-hiệu-legendre)). Tất nhiên, nếu một hàm nào đó có thể biểu diễn thành tổ hợp tuyến tính của một số hàm thỏa mãn các điều kiện này, thì tổng tiền tố của nó tại các số nguyên tố cũng có thể tính được. Do đó, phương pháp của mục này có thể xử lý trường hợp $f$ là đa thức hoặc $f$ là hàm tuần hoàn[^periodic]. Một phương pháp xử lý hàm tuần hoàn gọn nhẹ hơn xem chi tiết ở phần bài tập ví dụ phía sau.
 
 Dưới các điều kiện này, có thể tổng quát hóa hệ thức truy hồi ở trên. Định nghĩa $S(x,a)$ là tổng giá trị của $f(\cdot)$ tại các số nguyên còn lại trong đoạn $[2,x]$ sau khi sàng bỏ $a$ số nguyên tố đầu tiên, tức là
 

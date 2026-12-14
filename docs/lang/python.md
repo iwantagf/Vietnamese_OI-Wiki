@@ -392,7 +392,7 @@ Chúng ta chưa giảng cách dùng vòng lặp mà đã giới thiệu trước
 #### Sử dụng NumPy
 
 ??? note "NumPy là gì"
-    [NumPy](https://numpy.org/) là thư viện tính toán khoa học nổi tiếng của Python, cung cấp các phép toán số học và ma trận hiệu năng cao. Khi thử nghiệm nguyên mẫu thuật toán, có thể tận dụng NumPy để tránh phải tự viết tay các thuật toán như sắp xếp, tìm cực trị, v.v. Cấu trúc dữ liệu cốt lõi của NumPy là `ndarray`, tức mảng $n$ chiều, được lưu trữ liên tiếp trong bộ nhớ và có độ dài cố định. Ngoài ra lõi của NumPy được viết bằng C nên hiệu suất tính toán rất cao. Tuy nhiên cần lưu ý rằng nó không phải một phần của thư viện chuẩn; có thể cài đặt bằng `pip install numpy`, nhưng không đảm bảo có sẵn trong môi trường phòng thi OI (xem [Phiên bản Python](#一些平台提供的-python-版本) ở đầu bài).
+    [NumPy](https://numpy.org/) là thư viện tính toán khoa học nổi tiếng của Python, cung cấp các phép toán số học và ma trận hiệu năng cao. Khi thử nghiệm nguyên mẫu thuật toán, có thể tận dụng NumPy để tránh phải tự viết tay các thuật toán như sắp xếp, tìm cực trị, v.v. Cấu trúc dữ liệu cốt lõi của NumPy là `ndarray`, tức mảng $n$ chiều, được lưu trữ liên tiếp trong bộ nhớ và có độ dài cố định. Ngoài ra lõi của NumPy được viết bằng C nên hiệu suất tính toán rất cao. Tuy nhiên cần lưu ý rằng nó không phải một phần của thư viện chuẩn; có thể cài đặt bằng `pip install numpy`, nhưng không đảm bảo có sẵn trong môi trường phòng thi OI (xem [Phiên bản Python](#phiên-bản-python-được-cung-cấp-trên-một-số-nền-tảng) ở đầu bài).
 
 Đoạn mã dưới đây giới thiệu cách tạo và truy cập mảng nhiều chiều bằng NumPy.
 
@@ -532,7 +532,7 @@ for i in range(4):  # Ở đây giả sử nhập 4 dòng dữ liệu
 print(u, v, w)
 ```
 
-Cần lưu ý rằng vòng lặp `for` trong Python có sự khác biệt khá lớn so với C/C++, tác dụng của nó tương tự như ["vòng lặp for dựa trên phạm vi (range-based for loop)"](./new.md#基于范围的-for-循环) được giới thiệu trong C++ 11, bản chất là lặp qua các phần tử trong một dãy. Ví dụ muốn viết vòng lặp duyệt chỉ số mảng thì cần lặp qua `range(len(lst))`, chứ không thực sự định nghĩa điều kiện bắt đầu và kết thúc, nên khi sử dụng không linh hoạt bằng C/C++.
+Cần lưu ý rằng vòng lặp `for` trong Python có sự khác biệt khá lớn so với C/C++, tác dụng của nó tương tự như ["vòng lặp for dựa trên phạm vi (range-based for loop)"](./new.md#vòng-lặp-for-dựa-trên-phạm-vi-range-based-for-loop) được giới thiệu trong C++ 11, bản chất là lặp qua các phần tử trong một dãy. Ví dụ muốn viết vòng lặp duyệt chỉ số mảng thì cần lặp qua `range(len(lst))`, chứ không thực sự định nghĩa điều kiện bắt đầu và kết thúc, nên khi sử dụng không linh hoạt bằng C/C++.
 
 Dưới đây dùng vòng lặp `while` để minh họa cách xử lý dữ liệu nhập không xác định trước số dòng:
 

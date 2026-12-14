@@ -104,7 +104,7 @@ Trong các kỳ thi OI thông thường, độ khó tư duy nên chiếm phần 
 
 Trên mạng có rất nhiều tài liệu hướng dẫn LaTeX, chẳng hạn như:
 
--   [Nhập môn LaTeX](../tools/latex.md#图表)
+-   [Nhập môn LaTeX](../tools/latex.md#hình-ảnh)
 -   [Tổng hợp công thức toán học LaTeX](https://www.luogu.com.cn/blog/IowaBattleship/latex-gong-shi-tai-quan)
 -   [Các lệnh và ký hiệu trong LaTeX](https://blog.csdn.net/anxiaoxi45/article/details/39449445)
 

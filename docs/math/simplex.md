@@ -6,7 +6,7 @@ Trong lập trình thi đấu, phương pháp đơn hình thường được s�
 
 ## Khái niệm cơ bản
 
-Giả sử cần giải bài toán quy hoạch tuyến tính ở [dạng chuẩn](./linear-programming.md#标准形式) sau đây với $n$ biến quyết định và $m+n$ ràng buộc:
+Giả sử cần giải bài toán quy hoạch tuyến tính ở [dạng chuẩn](./linear-programming.md#dạng-chuẩn) sau đây với $n$ biến quyết định và $m+n$ ràng buộc:
 
 $$
 \begin{aligned}
@@ -234,7 +234,7 @@ Giả sử biến vào cơ sở là $x_i$, biến ra khỏi cơ sở là $x_{i'}
 
 Phương pháp đơn hình là quá trình xuất phát từ một nghiệm cơ sở chấp nhận được rồi liên tục thực hiện xoay trục. Thảo luận về xoay trục ở phần trước chưa đầy đủ vì đã bỏ qua một số trường hợp đặc biệt. Một số trường hợp đặc biệt tương ứng với việc thuật toán dừng lại, còn một số khác cần xử lý bổ sung.
 
-Thứ nhất, biến vào cơ sở có thể không tồn tại, tức là $\tilde c\ge 0$. Khi đó, không còn cách nào cải thiện giá trị tối ưu thêm nữa, điều này chứng tỏ nghiệm cơ sở chấp nhận được hiện tại chính là nghiệm tối ưu và thuật toán kết thúc. Để chứng minh chặt chẽ điều này, cần sử dụng [điều kiện bù lỏng](./linear-programming.md#互补松弛条件). Đặt $y=(A_B^{-1})^Tc_B$. Lưu ý rằng trong suốt quá trình thuật toán, luôn duy trì $x$ là nghiệm chấp nhận được và điều kiện bù lỏng luôn thỏa mãn, tức là
+Thứ nhất, biến vào cơ sở có thể không tồn tại, tức là $\tilde c\ge 0$. Khi đó, không còn cách nào cải thiện giá trị tối ưu thêm nữa, điều này chứng tỏ nghiệm cơ sở chấp nhận được hiện tại chính là nghiệm tối ưu và thuật toán kết thúc. Để chứng minh chặt chẽ điều này, cần sử dụng [điều kiện bù lỏng](./linear-programming.md#điều-kiện-bù-lỏng). Đặt $y=(A_B^{-1})^Tc_B$. Lưu ý rằng trong suốt quá trình thuật toán, luôn duy trì $x$ là nghiệm chấp nhận được và điều kiện bù lỏng luôn thỏa mãn, tức là
 
 $$
 x^T(c-A^Ty) = \tilde c^Tx = \tilde c_B^Tx_B + \tilde c_N^Tx_N = 0.
@@ -253,7 +253,7 @@ Do đó, chỉ cần $y$ là nghiệm chấp nhận được của bài toán đ
 
 Thứ hai, biến ra khỏi cơ sở có thể không tồn tại, tức là $A_B^{-1}A_i\le 0$. Khi đó, quá trình xoay trục không tồn tại bất kỳ «điểm nghẽn» nào, nói cách khác, có thể liên tục cải thiện hàm mục tiêu bằng cách tăng giá trị của $x_i$, khiến nó tiến tới $-\infty$. Điều này cho thấy bài toán quy hoạch tuyến tính đã cho không bị chặn, và thuật toán kết thúc.
 
-Cuối cùng, việc chọn biến vào cơ sở và biến ra khỏi cơ sở có thể không duy nhất. Cách chọn không phù hợp có thể dẫn đến quá nhiều lần xoay trục, thậm chí khiến thuật toán rơi vào vòng lặp vô hạn và không thể kết thúc bình thường. Việc xử lý các trường hợp này phức tạp hơn một chút, cần áp dụng một số [quy tắc xoay trục](#转轴规则) để tránh rơi vào vòng lặp và giảm số lần xoay trục.
+Cuối cùng, việc chọn biến vào cơ sở và biến ra khỏi cơ sở có thể không duy nhất. Cách chọn không phù hợp có thể dẫn đến quá nhiều lần xoay trục, thậm chí khiến thuật toán rơi vào vòng lặp vô hạn và không thể kết thúc bình thường. Việc xử lý các trường hợp này phức tạp hơn một chút, cần áp dụng một số [quy tắc xoay trục](#quy-tắc-xoay-trục) để tránh rơi vào vòng lặp và giảm số lần xoay trục.
 
 ### Bảng đơn hình
 
@@ -358,7 +358,7 @@ Cài đặt tham khảo cho việc cập nhật bảng đơn hình thu gọn nh�
     --8<-- "docs/math/code/simplex/simplex_0.cpp:pivot"
     ```
 
-Từ cài đặt này có thể thấy, độ phức tạp thời gian của một lần cập nhật bảng đơn hình là $O(mn)$. Khi thảo luận về [quy tắc xoay trục](#转轴规则) ở phần sau sẽ giải thích rằng độ phức tạp để xác định biến ra khỏi cơ sở và biến vào cơ sở cũng không vượt quá $O(mn)$, do đó độ phức tạp thời gian của một lần xoay trục chính là $O(mn)$.
+Từ cài đặt này có thể thấy, độ phức tạp thời gian của một lần cập nhật bảng đơn hình là $O(mn)$. Khi thảo luận về [quy tắc xoay trục](#quy-tắc-xoay-trục) ở phần sau sẽ giải thích rằng độ phức tạp để xác định biến ra khỏi cơ sở và biến vào cơ sở cũng không vượt quá $O(mn)$, do đó độ phức tạp thời gian của một lần xoay trục chính là $O(mn)$.
 
 Để dễ hiểu hơn, dưới đây liệt kê chi tiết các bước tính toán bằng bảng đơn hình thu gọn trong ví dụ đã xét ở trên.
 
@@ -441,7 +441,7 @@ Ngoài việc sử dụng bảng đơn hình để cài đặt phương pháp đ
 
 Phần này giới thiệu cơ sở hình học của phương pháp đơn hình.
 
-[Phân tích](./linear-programming.md#可行域与问题的解) về miền chấp nhận được của bài toán quy hoạch tuyến tính
+[Phân tích](./linear-programming.md#miền-khả-thi-và-nghiệm-của-bài-toán) về miền chấp nhận được của bài toán quy hoạch tuyến tính
 
 $$
 \mathcal D = \{x\in\mathbf R^n : Ax = b,~ x\ge 0\}
@@ -454,7 +454,7 @@ chỉ ra rằng:
 
 Dễ thấy, khái niệm nghiệm đỉnh hoàn toàn trùng khớp với nghiệm cơ sở chấp nhận được đã định nghĩa ở trên. Vì vậy, chỉ cần tìm nghiệm tối ưu nhất trong tất cả các nghiệm cơ sở chấp nhận được, ta sẽ thu được nghiệm tối ưu của bài toán ban đầu. Mặc dù điều này đơn giản hóa bài toán đi rất nhiều, nhưng số lượng đỉnh của miền chấp nhận được có thể là cấp số mũ, nên việc duyệt vét cạn là không thực tế.
 
-Để khắc phục khó khăn này, có thể xem xét di chuyển dọc theo các [cạnh](./linear-programming.md#可行域与问题的解) của miền chấp nhận được, đi từ một đỉnh sang một đỉnh kề với nó. Vì hai đỉnh kề nhau chắc chắn nằm trên cùng một cạnh, nên chúng thỏa mãn chung ít nhất $n-1$ ràng buộc chặt giống nhau. Nói cách khác, các ràng buộc chặt tương ứng với hai đỉnh kề nhau có thể và chỉ có thể khác nhau đúng một ràng buộc. Do đó, đối với một nghiệm cơ sở chấp nhận được $x$, chỉ cần đổi một biến cơ sở của nó thành một biến phi cơ sở, ta sẽ thu được một nghiệm cơ sở chấp nhận được **kề** (adjacent) là $x'$. Đây chính là thao tác xoay trục.
+Để khắc phục khó khăn này, có thể xem xét di chuyển dọc theo các [cạnh](./linear-programming.md#miền-khả-thi-và-nghiệm-của-bài-toán) của miền chấp nhận được, đi từ một đỉnh sang một đỉnh kề với nó. Vì hai đỉnh kề nhau chắc chắn nằm trên cùng một cạnh, nên chúng thỏa mãn chung ít nhất $n-1$ ràng buộc chặt giống nhau. Nói cách khác, các ràng buộc chặt tương ứng với hai đỉnh kề nhau có thể và chỉ có thể khác nhau đúng một ràng buộc. Do đó, đối với một nghiệm cơ sở chấp nhận được $x$, chỉ cần đổi một biến cơ sở của nó thành một biến phi cơ sở, ta sẽ thu được một nghiệm cơ sở chấp nhận được **kề** (adjacent) là $x'$. Đây chính là thao tác xoay trục.
 
 Vì vậy, việc phương pháp đơn hình xuất phát từ một nghiệm cơ sở chấp nhận được rồi liên tục xoay trục để cải thiện hàm mục tiêu tương đương với việc trên miền chấp nhận được, xuất phát từ đỉnh tương ứng và liên tục di chuyển sang các đỉnh kề để cải thiện hàm mục tiêu.
 
@@ -475,7 +475,7 @@ Sử dụng bảng đơn hình đã có thể giải được nhiều bài toán
 
 ### Dạng bù
 
-[Phương pháp](./linear-programming.md#标准形式) chuyển bài toán quy hoạch tuyến tính dạng tổng quát về dạng chuẩn đã được thảo luận trước đó. Tuy nhiên, để thuận tiện cho việc giải bằng phương pháp đơn hình, còn cần đảm bảo ma trận hệ số $A$ đủ hạng. Mặc dù cách chuyển sang dạng chuẩn trước rồi khử các ràng buộc phụ thuộc tuyến tính vẫn khả thi, nhưng để giải đơn giản hơn, người ta thường áp dụng chiến lược sau:
+[Phương pháp](./linear-programming.md#dạng-chuẩn) chuyển bài toán quy hoạch tuyến tính dạng tổng quát về dạng chuẩn đã được thảo luận trước đó. Tuy nhiên, để thuận tiện cho việc giải bằng phương pháp đơn hình, còn cần đảm bảo ma trận hệ số $A$ đủ hạng. Mặc dù cách chuyển sang dạng chuẩn trước rồi khử các ràng buộc phụ thuộc tuyến tính vẫn khả thi, nhưng để giải đơn giản hơn, người ta thường áp dụng chiến lược sau:
 
 1.  Chuyển bài toán quy hoạch tuyến tính về **dạng bất đẳng thức** (inequality form), tức là dạng $\min\{c^Tx : Ax \le b,~ x \ge 0\}$;
 2.  Bằng cách thêm các biến bù $s$, chuyển bài toán về dạng chuẩn: $\min\{c^Tx : Ax + s = b,~ x\ge 0,~ s \ge 0\}$.
@@ -647,7 +647,7 @@ Phần này cung cấp cài đặt tham khảo của phương pháp đơn hình 
     \end{cases}
     $$
     
-    Bài toán gốc không có nghiệm chấp nhận được ban đầu hiển nhiên. Do đó, có thể xét [bài toán đối ngẫu](./linear-programming.md#对偶问题) của nó:
+    Bài toán gốc không có nghiệm chấp nhận được ban đầu hiển nhiên. Do đó, có thể xét [bài toán đối ngẫu](./linear-programming.md#bài-toán-đối-ngẫu) của nó:
     
     $$
     \begin{align*}

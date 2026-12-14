@@ -54,7 +54,7 @@ Các kiểu số nguyên thông thường có 5 mức theo độ rộng bit: `ch
 
 Chuẩn C++ đảm bảo `1 == sizeof(char) <= sizeof(short) <= sizeof(int) <= sizeof(long) <= sizeof(long long)`
 
-Vì lý do lịch sử, độ rộng bit của kiểu số nguyên có nhiều mô hình phổ biến khác nhau; để giải quyết vấn đề này, C99/C++11 đã giới thiệu [Kiểu số nguyên độ rộng cố định](#定宽整数类型).
+Vì lý do lịch sử, độ rộng bit của kiểu số nguyên có nhiều mô hình phổ biến khác nhau; để giải quyết vấn đề này, C99/C++11 đã giới thiệu [Kiểu số nguyên độ rộng cố định](#kiểu-số-nguyên-độ-rộng-cố-định).
 
 ???+ note "Kích thước của kiểu `int`"
     Trong chuẩn C++, quy định số bit của `int` **ít nhất** là $16$ bit.
@@ -231,7 +231,7 @@ Kiểu `void` là kiểu không có giá trị (vô kiểu). Khác với các ki
 
 ### Kiểu con trỏ rỗng
 
-Vui lòng tham khảo [chương tương ứng của con trỏ](./pointer.md#空指针)
+Vui lòng tham khảo [chương tương ứng của con trỏ](./pointer.md#con-trỏ-null)
 
 ## Kiểu số nguyên độ rộng cố định
 
@@ -437,7 +437,7 @@ Trong quá trình chuyển đổi giá trị số, giá trị có thể bị tha
 
     Ví dụ khi chuyển đổi `(unsigned int)4'294'967'295` (`(unsigned int)0b1111'1111'1111'1111'1111'1111'1111'1111`) sang kiểu `short`, kết quả là `(short)-1` (`(short)0b1111'1111'1111'1111`).
 
--   Nếu kiểu đích là `bool`, thì đó là [Chuyển đổi Boolean](#布尔转换).
+-   Nếu kiểu đích là `bool`, thì đó là [Chuyển đổi Boolean](#chuyển-đổi-boolean).
 
 -   Nếu kiểu nguồn là `bool`, thì `false` chuyển thành 0 của kiểu tương ứng, `true` chuyển thành 1 của kiểu tương ứng.
 
@@ -451,7 +451,7 @@ Khi chuyển đổi số dấu phẩy động có độ rộng bit lớn hơn sa
 
 -   Khi chuyển đổi số dấu phẩy động sang số nguyên, toàn bộ phần thập phân của số dấu phẩy động sẽ bị loại bỏ.
 
-    Nếu kiểu đích là `bool`, thì đó là [Chuyển đổi Boolean](#布尔转换).
+    Nếu kiểu đích là `bool`, thì đó là [Chuyển đổi Boolean](#chuyển-đổi-boolean).
 
 -   Khi chuyển đổi số nguyên sang số dấu phẩy động, số đó sẽ được làm tròn đến giá trị gần nhất trong kiểu đích.
 
@@ -540,4 +540,4 @@ Nếu sửa đổi giá trị của hằng số, ở bước biên dịch sẽ b
 
 [^note15]: Nói chính xác hơn là [điểm khai báo (point of declaration)](https://zh.cppreference.com/w/cpp/language/scope#.E5.A3.B0.E6.98.8E.E7.82.B9).
 
-[^note16]: Trước C++20 quy định số nguyên có dấu ít nhất phải bao phủ phạm vi biểu diễn của [mã bù 1 (ones' complement)](../math/bit.md#整数与位序列) (tức $-2^{x-1}+1\sim 2^{x-1}-1$), nhưng thực tế đại đa số cài đặt đều dùng [mã bù 2 (two's complement)](../math/bit.md#整数与位序列); từ C++20 quy định thêm rằng số nguyên có dấu bắt buộc phải cài đặt bằng mã bù 2. Xem chi tiết tại [Range of values - cppreference](https://en.cppreference.com/w/cpp/language/types.html#Range_of_values).
+[^note16]: Trước C++20 quy định số nguyên có dấu ít nhất phải bao phủ phạm vi biểu diễn của [mã bù 1 (ones' complement)](../math/bit.md#số-nguyên-và-dãy-bit) (tức $-2^{x-1}+1\sim 2^{x-1}-1$), nhưng thực tế đại đa số cài đặt đều dùng [mã bù 2 (two's complement)](../math/bit.md#số-nguyên-và-dãy-bit); từ C++20 quy định thêm rằng số nguyên có dấu bắt buộc phải cài đặt bằng mã bù 2. Xem chi tiết tại [Range of values - cppreference](https://en.cppreference.com/w/cpp/language/types.html#Range_of_values).

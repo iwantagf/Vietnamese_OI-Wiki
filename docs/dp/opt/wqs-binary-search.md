@@ -57,7 +57,7 @@ Giả sử với mọi $\lambda$ trong phạm vi hợp lý, hàm $h(\lambda)$ n�
 1.  Liệu có tồn tại hệ số góc $\lambda$ của đường thẳng sao cho tung độ gốc nhỏ nhất của nó đạt được đúng tại điểm $(y,v(y))$ hay không, và
 2.  Nếu tồn tại, làm thế nào để tìm được hệ số góc $\lambda$ như vậy.
 
-Vấn đề thứ nhất tương đối dễ giải quyết. Bởi vì khi hệ số góc $\lambda$ thay đổi, tập hợp được cắt ra bởi tất cả các đường thẳng này (tức là giao của các nửa mặt phẳng trên tương ứng của chúng) chắc chắn là một tập lồi. Do đó, các đường thẳng này có thể đi qua một điểm nào đó khi và chỉ khi điểm đó nằm trên bao lồi dưới của tập lồi này. Điều này tương đương với việc nói rằng hàm $v(y)$ là một [hàm lồi](./slope-trick.md#离散点集上的凸函数).
+Vấn đề thứ nhất tương đối dễ giải quyết. Bởi vì khi hệ số góc $\lambda$ thay đổi, tập hợp được cắt ra bởi tất cả các đường thẳng này (tức là giao của các nửa mặt phẳng trên tương ứng của chúng) chắc chắn là một tập lồi. Do đó, các đường thẳng này có thể đi qua một điểm nào đó khi và chỉ khi điểm đó nằm trên bao lồi dưới của tập lồi này. Điều này tương đương với việc nói rằng hàm $v(y)$ là một [hàm lồi](./slope-trick.md#hàm-lồi-trên-tập-điểm-rời-rạc).
 
 Vấn đề thứ hai tinh tế hơn. Vì đã biết hoành độ của điểm cần tìm là $y$, nên một ý tưởng tự nhiên là khi tính $h(\lambda)$, ta tiện thể tính luôn giá trị của hàm ràng buộc $g(x)$ tại nghiệm tối ưu hiện tại $x_\lambda$. Ví dụ, trong bài toán đã nêu ở phần trước, khi giải bài toán có mức phạt, ta có thể ghi lại số lượng vật phẩm được chọn khi hàm mục tiêu có mức phạt đạt giá trị tối ưu. Sau đó, so sánh $g(x_\lambda)$ với $y$ mong muốn, và điều chỉnh giá trị của $\lambda$ cho lần tính tiếp theo một cách tương ứng. Đây chính là phương pháp WQS Binary Search truyền thống.
 
@@ -97,7 +97,7 @@ $$
 v^\star(y) = \sup_{\lambda\in\mathbf R^d} h(\lambda)+\lambda\cdot y,
 $$
 
-trong khi hàm mục tiêu của bài toán đối ngẫu là hàm lõm theo $\lambda\in\mathbf R^d$, do đó là hàm đơn cực (unimodal function), có thể giải hiệu quả bằng [tìm kiếm tam phân](../../basic/binary.md#三分法) hoặc [phương pháp chia tỷ lệ vàng](../../basic/binary.md#优化黄金分割法), với độ phức tạp vẫn là $O(T(n)\log^d L)$. Điều này giải quyết hoàn toàn các vấn đề có thể phát sinh khi ghi lại giá trị $g(x_\lambda)$ trong phương pháp WQS Binary Search truyền thống, đồng thời cho phép áp dụng tư tưởng WQS Binary Search vào không gian nhiều chiều.
+trong khi hàm mục tiêu của bài toán đối ngẫu là hàm lõm theo $\lambda\in\mathbf R^d$, do đó là hàm đơn cực (unimodal function), có thể giải hiệu quả bằng [tìm kiếm tam phân](../../basic/binary.md#tìm-kiếm-tam-phân) hoặc [phương pháp chia tỷ lệ vàng](../../basic/binary.md#tối-ưu-phương-pháp-tỷ-lệ-vàng), với độ phức tạp vẫn là $O(T(n)\log^d L)$. Điều này giải quyết hoàn toàn các vấn đề có thể phát sinh khi ghi lại giá trị $g(x_\lambda)$ trong phương pháp WQS Binary Search truyền thống, đồng thời cho phép áp dụng tư tưởng WQS Binary Search vào không gian nhiều chiều.
 
 Ngoài ra, mục này cũng chỉ ra rằng phạm vi của $g(x_\lambda)$ có thể tìm được thông qua $h(\lambda)$ mà không cần ghi lại thêm trong quá trình giải $h(\lambda)$. Ví dụ, đối với trường hợp $d=1$ và bài toán chỉ liên quan đến số nguyên, có thể chứng minh miền giá trị của $g(x_\lambda)$ chính xác là
 
@@ -107,7 +107,7 @@ $$
 
 Điều này thực chất cũng cung cấp thêm một cách giải quyết vấn đề thẳng hàng cho những bài toán bắt buộc phải áp dụng quy trình tìm kiếm nhị phân đã nêu ở phần trước.
 
-Tiếp theo, mục này sẽ dùng lý thuyết giải tích lồi để chứng minh các kết luận này đúng. Về ứng dụng cụ thể của các phương pháp này, có thể tham khảo mục [Bài tập ví dụ](#例题).
+Tiếp theo, mục này sẽ dùng lý thuyết giải tích lồi để chứng minh các kết luận này đúng. Về ứng dụng cụ thể của các phương pháp này, có thể tham khảo mục [Bài tập ví dụ](#bài-tập-ví-dụ).
 
 ### Đối ngẫu Lagrange
 
@@ -438,7 +438,7 @@ Với các số nguyên $\lambda$ liên tiếp, các đoạn này nối tiếp n
 Các phương pháp này có thể chia đại khái thành bốn loại:
 
 -   Quy về tính lồi theo tham số của hàm giá trị của bài toán tối ưu hóa lồi (bao gồm [Quy hoạch tuyến tính](../../math/linear-programming.md), v.v.), điều này bao gồm các phương pháp như xây dựng mô hình [Luồng chi phí cực tiểu](../../graph/flow/min-cost.md);
--   Sử dụng công thức chuyển trạng thái cũng có thể chứng minh quy nạp tính lồi, trong quá trình đó có thể sử dụng một số [phép biến đổi bảo toàn tính lồi](./slope-trick.md#凸函数的变换);
+-   Sử dụng công thức chuyển trạng thái cũng có thể chứng minh quy nạp tính lồi, trong quá trình đó có thể sử dụng một số [phép biến đổi bảo toàn tính lồi](./slope-trick.md#các-phép-biến-đổi-trên-hàm-lồi);
 -   Đối với các bài toán dạng phân hoạch đoạn, có thể kiểm chứng hàm chi phí của mỗi đoạn thỏa mãn [bất đẳng thức tứ giác](./quadrangle.md);
 -   Cuối cùng, đối với các bài toán đặc thù, cũng có thể dùng lập luận hoán đổi (exchange argument) để chứng minh trực tiếp tính lồi.
 
@@ -560,7 +560,7 @@ Sử dụng phương pháp này, ta có thể thu được cách chứng minh t�
     
     Đáp án cuối cùng chính là chi phí lớn nhất tìm được. Chuyển mô hình đồ thị này thành bài toán quy hoạch tuyến tính tương ứng (chi tiết xem chứng minh của hệ quả trên), khi đó tổng lưu lượng $m$ sẽ xuất hiện trong bất đẳng thức biểu thị giới hạn luồng của cạnh $(s,r)$. Theo hệ quả, chi phí lớn nhất $v(m)$ là hàm lõm theo lưu lượng $m$.
     
-    Sử dụng mô hình luồng chi phí này, ta có thể giải quyết bài toán trong độ phức tạp $O(n\log n)$ bằng phương pháp mô phỏng luồng chi phí hoặc [tham lam hoàn tác](../../basic/greedy.md#后悔解法).
+    Sử dụng mô hình luồng chi phí này, ta có thể giải quyết bài toán trong độ phức tạp $O(n\log n)$ bằng phương pháp mô phỏng luồng chi phí hoặc [tham lam hoàn tác](../../basic/greedy.md#cách-giải-tham-lam-hối-hận-regret-greedy).
 
 ### Sử dụng công thức chuyển trạng thái
 
@@ -626,7 +626,7 @@ Phương pháp này cũng có thể dùng để chứng minh tính lồi của b
 
 ### Bất đẳng thức tứ giác
 
-Trong lập trình thi đấu, một lớp bài toán khác thường có tính lồi là [bài toán phân hoạch đoạn](./quadrangle.md#区间分拆问题). Trang đó đã chứng minh rằng nếu hàm chi phí của một đoạn đơn lẻ thỏa mãn bất đẳng thức tứ giác, thì chi phí nhỏ nhất của bài toán phân hoạch đoạn có giới hạn số đoạn là hàm lồi theo số đoạn. Trang đó cũng cung cấp một số phương pháp kiểm tra xem một hàm $w(l,r)$ có thỏa mãn bất đẳng thức tứ giác hay không. Phương pháp trực tiếp nhất là tính sai phân hỗn hợp bậc hai của nó:
+Trong lập trình thi đấu, một lớp bài toán khác thường có tính lồi là [bài toán phân hoạch đoạn](./quadrangle.md#bài-toán-phân-hoạch-đoạn). Trang đó đã chứng minh rằng nếu hàm chi phí của một đoạn đơn lẻ thỏa mãn bất đẳng thức tứ giác, thì chi phí nhỏ nhất của bài toán phân hoạch đoạn có giới hạn số đoạn là hàm lồi theo số đoạn. Trang đó cũng cung cấp một số phương pháp kiểm tra xem một hàm $w(l,r)$ có thỏa mãn bất đẳng thức tứ giác hay không. Phương pháp trực tiếp nhất là tính sai phân hỗn hợp bậc hai của nó:
 
 $$
 \begin{aligned}
@@ -768,7 +768,7 @@ Mục này giới thiệu một số bài tập ví dụ áp dụng phương ph�
     
     Điều này chứng minh $v(m)$ là hàm lồi theo $m$.
     
-    Sau khi thiết lập được tính lồi của hàm $v(m)$, có thể dùng WQS Binary Search để giải bài toán này. Loại bỏ giới hạn số lượng và trừ đi $k$ vào trọng số của mỗi cạnh trắng, rồi giải bài toán cây khung nhỏ nhất. Để làm điều này, có thể áp dụng [thuật toán Kruskal](../../graph/mst.md#kruskal-算法). Sử dụng DSU để duy trì tính liên thông, độ phức tạp của thuật toán là $O(E\log E+E\alpha(V))$, trong đó $E$ và $V$ lần lượt là số cạnh và số đỉnh, $\alpha(\cdot)$ là hàm Ackermann ngược. Phần chính của độ phức tạp là $O(E\log E)$ cho việc sắp xếp các cạnh, điều này có thể tối ưu thêm trong bài toán này. Mặc dù trong quá trình WQS Binary Search cần tính cây khung nhỏ nhất nhiều lần, nhưng mỗi lần chỉ có trọng số của các cạnh trắng được cộng hoặc trừ cùng một số. Vì vậy, khi tiền xử lý có thể sắp xếp riêng các cạnh trắng và cạnh đen, sau đó mỗi lần tính cây khung nhỏ nhất, chỉ cần trộn (merge) các cạnh trắng đã điều chỉnh trọng số với các cạnh đen lại với nhau là được. Như vậy, độ phức tạp tổng thể giảm xuống còn $O(E\log E+E\alpha(V)\log L)$, trong đó $L$ là độ dài miền giá trị của trọng số cạnh.
+    Sau khi thiết lập được tính lồi của hàm $v(m)$, có thể dùng WQS Binary Search để giải bài toán này. Loại bỏ giới hạn số lượng và trừ đi $k$ vào trọng số của mỗi cạnh trắng, rồi giải bài toán cây khung nhỏ nhất. Để làm điều này, có thể áp dụng [thuật toán Kruskal](../../graph/mst.md#thuật-toán-kruskal). Sử dụng DSU để duy trì tính liên thông, độ phức tạp của thuật toán là $O(E\log E+E\alpha(V))$, trong đó $E$ và $V$ lần lượt là số cạnh và số đỉnh, $\alpha(\cdot)$ là hàm Ackermann ngược. Phần chính của độ phức tạp là $O(E\log E)$ cho việc sắp xếp các cạnh, điều này có thể tối ưu thêm trong bài toán này. Mặc dù trong quá trình WQS Binary Search cần tính cây khung nhỏ nhất nhiều lần, nhưng mỗi lần chỉ có trọng số của các cạnh trắng được cộng hoặc trừ cùng một số. Vì vậy, khi tiền xử lý có thể sắp xếp riêng các cạnh trắng và cạnh đen, sau đó mỗi lần tính cây khung nhỏ nhất, chỉ cần trộn (merge) các cạnh trắng đã điều chỉnh trọng số với các cạnh đen lại với nhau là được. Như vậy, độ phức tạp tổng thể giảm xuống còn $O(E\log E+E\alpha(V)\log L)$, trong đó $L$ là độ dài miền giá trị của trọng số cạnh.
     
     Cài đặt tham khảo như sau:
     
@@ -788,7 +788,7 @@ Mục này giới thiệu một số bài tập ví dụ áp dụng phương ph�
     Cho dãy số nguyên dương tăng dần $\{a_i\}$ độ dài $n$ biểu thị vị trí của $n$ ngôi làng dọc theo một đường cao tốc, cần xây dựng $m$ bưu điện. Việc chọn vị trí xây dựng bưu điện cần cực tiểu hóa tổng khoảng cách từ tất cả các ngôi làng đến bưu điện gần nhất của chúng. Tìm giá trị nhỏ nhất này.
 
 ??? note "Lời giải"
-    Đây là [bài toán phân hoạch đoạn](./quadrangle.md#区间分拆问题) điển hình. Chi tiết cài đặt hàng đợi nhị phân (二分队列) vui lòng tham khảo trang đó.
+    Đây là [bài toán phân hoạch đoạn](./quadrangle.md#bài-toán-phân-hoạch-đoạn) điển hình. Chi tiết cài đặt hàng đợi nhị phân (二分队列) vui lòng tham khảo trang đó.
     
     Mỗi bưu điện phục vụ các ngôi làng gần nó nhất, khi đó các ngôi làng này chắc chắn là một số ngôi làng liên tiếp dọc theo đường cao tốc. Vì vậy, xây dựng $m$ bưu điện tương đương với việc chia tất cả các ngôi làng thành $m$ đoạn liên tiếp, và xây dựng một bưu điện có chi phí thấp nhất cho mỗi đoạn làng. Như mọi người đều biết, bưu điện nên được xây dựng tại vị trí trung vị của các vị trí ngôi làng. Từ đó, có thể viết hàm chi phí của đoạn $[l,r]$ là
     
@@ -902,7 +902,7 @@ Mục này giới thiệu một số bài tập ví dụ áp dụng phương ph�
     v(m) = \min_{\{m_i\}}\sum_i f(a_i,m_i)\text{ subject to }\sum_i m_i=m,~m_i\in\mathbf N.
     $$
     
-    Đây là [cận dưới đúng của tích chập](./slope-trick.md#卷积下确界minkowski-和) của một số hàm lồi, nên cũng là hàm lồi. Nếu đề bài yêu cầu $v(m)$, thì có thể dùng phương pháp tương tự như các bài tập ví dụ trước để giải, với độ phức tạp thời gian là $O(n\log^2L)$; nhưng bài này yêu cầu tìm $m$ nhỏ nhất thỏa mãn $v(m)\le V$. Cách làm dùng WQS Binary Search để tính $v(m)$ rồi tìm kiếm nhị phân theo $m$ là không khả thi, độ phức tạp của nó lên tới $O(n\log^3L)$. Đối với bài toán này, có hai cách xử lý sau.
+    Đây là [cận dưới đúng của tích chập](./slope-trick.md#tích-chập-cận-dưới-tổng-minkowski) của một số hàm lồi, nên cũng là hàm lồi. Nếu đề bài yêu cầu $v(m)$, thì có thể dùng phương pháp tương tự như các bài tập ví dụ trước để giải, với độ phức tạp thời gian là $O(n\log^2L)$; nhưng bài này yêu cầu tìm $m$ nhỏ nhất thỏa mãn $v(m)\le V$. Cách làm dùng WQS Binary Search để tính $v(m)$ rồi tìm kiếm nhị phân theo $m$ là không khả thi, độ phức tạp của nó lên tới $O(n\log^3L)$. Đối với bài toán này, có hai cách xử lý sau.
     
     **Cách một**: Vẫn tìm kiếm nhị phân hệ số góc $k$, nhưng căn cứ để tìm kiếm nhị phân là ước lượng cận trên và cận dưới của $v(m)$.
     
@@ -990,7 +990,7 @@ Cuối cùng, liệt kê một số bài tập có thể giải bằng WQS Binar
 -   Conforti, Michele, Gérard Cornuéjols, and Giacomo Zambelli. Integer programming. Springer International Publishing, 2014.
 -   Schrijver, Alexander. Combinatorial optimization: polyhedra and efficiency. Vol. 24, no. 2. Berlin: Springer, 2003.
 
-[^high-d-convex]: Trong các bài toán thực tế, $y$ có thể chỉ nhận hữu hạn các điểm lưới trong $\mathbf R^d$. Điều kiện thực sự cần ở đây là lời giải $v(y)$ của bài toán gốc có thể mở rộng thành một hàm lồi $\tilde v:\mathbf R^d\rightarrow \mathbf R\cup\{\pm\infty\}$ trên $\mathbf R^d$, tức là $v(y)$ **có thể mở rộng lồi** (convex-extensible). Để thuận tiện cho việc trình bày, trong phần chính văn vẫn dùng $v(y)$ để biểu thị hàm sau khi đã mở rộng. Về mặt trực quan hình học, điều này tương đương với việc nói tập điểm $\{(y,v(y))\}$ đều nằm hoàn toàn trên bao lồi dưới của bao lồi của chúng. Đối với trường hợp một chiều, điều kiện này [rất dễ mô tả](./slope-trick.md#离散点集上的凸函数) bằng ngôn ngữ đại số; tuy nhiên, đối với trường hợp nhiều chiều, điều này hơi phức tạp một chút, [bài giảng này](https://kzmurota.fpark.tmu.ac.jp/paper/HIMSummerSchool15Murota.pdf) cung cấp một số điều kiện đủ đơn giản.
+[^high-d-convex]: Trong các bài toán thực tế, $y$ có thể chỉ nhận hữu hạn các điểm lưới trong $\mathbf R^d$. Điều kiện thực sự cần ở đây là lời giải $v(y)$ của bài toán gốc có thể mở rộng thành một hàm lồi $\tilde v:\mathbf R^d\rightarrow \mathbf R\cup\{\pm\infty\}$ trên $\mathbf R^d$, tức là $v(y)$ **có thể mở rộng lồi** (convex-extensible). Để thuận tiện cho việc trình bày, trong phần chính văn vẫn dùng $v(y)$ để biểu thị hàm sau khi đã mở rộng. Về mặt trực quan hình học, điều này tương đương với việc nói tập điểm $\{(y,v(y))\}$ đều nằm hoàn toàn trên bao lồi dưới của bao lồi của chúng. Đối với trường hợp một chiều, điều kiện này [rất dễ mô tả](./slope-trick.md#hàm-lồi-trên-tập-điểm-rời-rạc) bằng ngôn ngữ đại số; tuy nhiên, đối với trường hợp nhiều chiều, điều này hơi phức tạp một chút, [bài giảng này](https://kzmurota.fpark.tmu.ac.jp/paper/HIMSummerSchool15Murota.pdf) cung cấp một số điều kiện đủ đơn giản.
 
 [^other-conditions]: Điều kiện được cung cấp trong định lý có vẻ mạnh hơn một chút so với hàm lồi, nhưng đối với các trường hợp có thể gặp trong lập trình thi đấu, đặc biệt là khi $X$ là tập hữu hạn, chỉ cần nhấn mạnh hàm lồi là đã đủ. Hàm $\tilde v$ được mở rộng từ hàm lồi chính quy $v$ trên tập rời rạc chắc chắn là hàm lồi nửa liên tục dưới, vì bao lồi của hữu hạn điểm chắc chắn là tập lồi đóng, mà cái gọi là hàm lồi nửa liên tục dưới tương đương với việc trên đồ thị của nó là tập lồi đóng. Còn về từ «chính quy» trong hàm lồi chính quy, chỉ cần $v(y)$ nhận giá trị hữu hạn tại ít nhất một điểm và là hàm lồi thì có thể đảm bảo.
 

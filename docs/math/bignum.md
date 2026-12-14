@@ -775,7 +775,7 @@ Toàn bộ quá trình có thể cài đặt bằng đệ quy. Để rõ ràng h
     ```
 
 ??? note "Về `new` và `delete`"
-    Xem [Memory Pool](../contest/common-tricks.md#内存池).
+    Xem [Memory Pool](../contest/common-tricks.md#memory-pool-bể-bộ-nhớ).
 
 Tuy nhiên cách cài đặt như vậy tồn tại một vấn đề: trong hệ cơ số $b$, mỗi hệ số của đa thức đều có thể đạt tới bậc $n \cdot b^2$, trong cài đặt số lớn nén chữ số có thể gây tràn số nguyên (integer overflow); còn nếu xử lý nhớ ngay trong phép nhân đa thức, thì kết quả của $x_1 + x_0$ và $y_1 + y_0$ có thể đạt tới $2 \cdot b^m$, làm tăng thêm một chữ số (nếu dùng cách tính $x_1 - x_0$, thì bắt buộc phải xử lý đặc biệt trường hợp số âm). Do đó, cần lựa chọn cách cài đặt tùy theo tình huống ứng dụng thực tế.
 

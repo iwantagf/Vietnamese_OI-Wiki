@@ -2,7 +2,7 @@ author: GavinZhengOI, PlanariaIce
 
 ## Giới thiệu
 
-Rời rạc hóa (Discretization) là một kỹ thuật xử lý dữ liệu, về bản chất có thể xem như một dạng [Hash](../string/hash.md#hash-的思想), đảm bảo dữ liệu sau khi băm vẫn giữ nguyên quan hệ [thứ tự toàn phần/bán phần](../math/order-theory.md#偏序集) ban đầu.
+Rời rạc hóa (Discretization) là một kỹ thuật xử lý dữ liệu, về bản chất có thể xem như một dạng [Hash](../string/hash.md#tư-tưởng-của-hash), đảm bảo dữ liệu sau khi băm vẫn giữ nguyên quan hệ [thứ tự toàn phần/bán phần](../math/order-theory.md#tập-sắp-thứ-tự-bộ-phận) ban đầu.
 
 Nói một cách dễ hiểu, nếu giá trị của dữ liệu quá lớn hoặc kiểu dữ liệu không hỗ trợ để dùng trực tiếp làm chỉ số mảng một cách thuận tiện, đồng thời chỉ có quan hệ lớn nhỏ tương đối giữa các phần tử ảnh hưởng đến kết quả cuối cùng, thì ta có thể xử lý dữ liệu theo thứ hạng; đó chính là rời rạc hóa.
 

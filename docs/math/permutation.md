@@ -10,7 +10,7 @@ Phép thế và hoán vị là những khái niệm rất phổ biến trong nhi
 
 ## Định nghĩa
 
-Một song ánh (tức tương ứng một-một) $\sigma$ từ tập hợp $X$ vào chính nó được gọi là một **phép thế** (permutation) của $X$. Nếu trên tập hợp $X$ còn có quan hệ [thứ tự toàn phần](./order-theory.md#二元关系), thì một phép thế của nó cũng thường được gọi là một **hoán vị** (permutation). Quan hệ thứ tự toàn phần này được gọi là thứ tự tự nhiên trên tập hợp.
+Một song ánh (tức tương ứng một-một) $\sigma$ từ tập hợp $X$ vào chính nó được gọi là một **phép thế** (permutation) của $X$. Nếu trên tập hợp $X$ còn có quan hệ [thứ tự toàn phần](./order-theory.md#quan-hệ-hai-ngôi), thì một phép thế của nó cũng thường được gọi là một **hoán vị** (permutation). Quan hệ thứ tự toàn phần này được gọi là thứ tự tự nhiên trên tập hợp.
 
 ??? info "«Phép thế» và «Hoán vị»"
     Trong ngữ cảnh tiếng Trung, «phép thế» (置换) thường chỉ việc thay đổi thứ tự các phần tử, còn «hoán vị» (排列) thường chỉ việc sắp xếp các phần tử thành một hàng. Khi giữa các phần tử tồn tại một thứ tự tự nhiên, hai khái niệm này là một: «hoán vị» có thể xem là kết quả của «phép thế»; ngược lại, so với thứ tự tự nhiên của các phần tử, thứ tự các phần tử trong «hoán vị» chính là cách xác định «phép thế». Vì khi dùng từ «hoán vị» trong bài viết này luôn ngầm định tập hợp có sẵn thứ tự tự nhiên, nên bài viết sẽ không cố ý phân biệt hai khái niệm này.
@@ -128,7 +128,7 @@ Nói một cách đơn giản, đầu tiên đi qua ánh xạ $\sigma$, sau đó
 
 Vì phép thế $\sigma$ và $\pi$ về bản chất là hai ánh xạ, nên $(\pi\circ\sigma)(x)=\pi(\sigma(x))$. Thứ tự thực hiện phép hợp hai phép thế là từ phải sang trái. Phép nhân phép thế không có tính chất giao hoán, vì vậy tính toán sai thứ tự có thể dẫn đến kết quả sai.
 
-Việc hợp liên tiếp nhiều lần cùng một phép thế được gọi là lũy thừa của phép thế, có thể dùng [Lũy thừa nhanh](./binary-exponentiation.md#多次置换) để tăng tốc tính toán.
+Việc hợp liên tiếp nhiều lần cùng một phép thế được gọi là lũy thừa của phép thế, có thể dùng [Lũy thừa nhanh](./binary-exponentiation.md#hoán-vị-nhiều-lần) để tăng tốc tính toán.
 
 ### Phép thế nghịch đảo
 
@@ -205,7 +205,7 @@ Nói cách khác, hợp của hai phép thế cùng tính chẵn lẻ là một 
 
 Đặc biệt, một phép chuyển vị đơn lẻ chắc chắn sẽ làm thay đổi tính chẵn lẻ của phép thế. Vì vậy, mặc dù cách phân tích cùng một phép thế thành các phép chuyển vị không duy nhất, nhưng tính chẵn lẻ của số lượng phép chuyển vị cần thiết là xác định.
 
-Dấu của phép thế xuất hiện trong [khai triển Leibniz của định thức](./linear-algebra/determinant.md#全排列方法定义).
+Dấu của phép thế xuất hiện trong [khai triển Leibniz của định thức](./linear-algebra/determinant.md#định-nghĩa-bằng-phương-pháp-hoán-vị-toàn-phần).
 
 ### Bậc của phép thế
 
@@ -236,7 +236,7 @@ $$
 ??? note "Phân tích"
     Điều này là do với bất kỳ hoán vị nào của $1\sim n$, ta đều có thể chia nó thành phân tích xích tương ứng theo dạng phép thế đã cho. Tuy nhiên, thứ tự giữa các xích có cùng độ dài không làm thay đổi phép thế, nên tổng số cách cần chia cho $\prod_k\alpha_k!$. Ngoài ra, bên trong cùng một xích thực chất là một hoán vị vòng tròn, việc chọn điểm bắt đầu cũng không làm thay đổi phép thế, nên cần chia tiếp cho $\prod_kk^{\alpha_k}$. Từ đó ta thu được công thức trên.
 
-Nếu chỉ cho trước số lượng xích $k$ trong phân tích của phép thế, thì số lượng các phép thế khác nhau là [Số Stirling loại một](./combinatorics/stirling.md#第一类斯特林数stirling-number) $\begin{bmatrix}n\\ k\end{bmatrix}$. Số lượng các dạng khác nhau chính là [số phân hoạch](./combinatorics/partition.md) $p_n$ của $n$.
+Nếu chỉ cho trước số lượng xích $k$ trong phân tích của phép thế, thì số lượng các phép thế khác nhau là [Số Stirling loại một](./combinatorics/stirling.md#số-stirling-loại-một-stirling-number) $\begin{bmatrix}n\\ k\end{bmatrix}$. Số lượng các dạng khác nhau chính là [số phân hoạch](./combinatorics/partition.md) $p_n$ của $n$.
 
 Từ dạng của phép thế, ta có thể dễ dàng xác định các tính chất như bậc và tính chẵn lẻ của phép thế đó.
 
@@ -272,7 +272,7 @@ Trong một hoán vị, nếu có một số lớn hơn đứng trước một s
 
 Tổng số nghịch thế xuất hiện trong một hoán vị được gọi là **số nghịch thế** của hoán vị đó. Số nghịch thế của một hoán vị chính là số lần thực hiện phép chuyển vị kề nhau tối thiểu cần thiết để đưa hoán vị đó về dãy tăng dần. Do đó, tính chẵn lẻ của số nghịch thế trùng với tính chẵn lẻ của phép thế tương ứng. Điều này có thể được dùng làm định nghĩa tương đương cho tính chẵn lẻ của phép thế.
 
-Thuật toán tìm số nghịch thế có thể sử dụng [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md#逆序对) hoặc [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md#全局逆序对全局二维偏序), cả hai đều có độ phức tạp thời gian là $O(n\log n)$. Phần giải thích của hai thuật toán xem chi tiết tại các chương tương ứng, dưới đây là cài đặt tham khảo của chúng.
+Thuật toán tìm số nghịch thế có thể sử dụng [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md#cặp-nghịch-thế) hoặc [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md#cặp-nghịch-thế-toàn-cục-thứ-tự-bộ-phận-2-chiều-toàn-cục), cả hai đều có độ phức tạp thời gian là $O(n\log n)$. Phần giải thích của hai thuật toán xem chi tiết tại các chương tương ứng, dưới đây là cài đặt tham khảo của chúng.
 
 ??? example "Cài đặt tham khảo"
     === "Sắp xếp trộn (Merge Sort)"
@@ -287,7 +287,7 @@ Thuật toán tìm số nghịch thế có thể sử dụng [Sắp xếp trộn
 
 ### Thứ tự
 
-Các hoán vị có thể so sánh lớn nhỏ với nhau. Vì mỗi ký hiệu một dòng là một chuỗi, nên thứ tự của các hoán vị chính là [thứ tự từ điển](../string/basic.md#字典序) trên chuỗi đó.
+Các hoán vị có thể so sánh lớn nhỏ với nhau. Vì mỗi ký hiệu một dòng là một chuỗi, nên thứ tự của các hoán vị chính là [thứ tự từ điển](../string/basic.md#thứ-tự-từ-điển) trên chuỗi đó.
 
 Trong thư viện chuẩn C++, tệp tiêu đề `<algorithm>` cung cấp `prev_permutation` và `next_permutation` để lần lượt tìm hoán vị liền trước và liền sau của hoán vị hiện tại theo thứ tự từ điển.
 
@@ -298,7 +298,7 @@ Khi liệt kê tất cả các hoán vị của $n$ phần tử theo thứ tự 
 Trong cộng đồng lập trình thi đấu tiếng Trung, thứ hạng này thường được gọi là «Khai triển Cantor» (康托展开) của hoán vị, nhưng tên gọi này không hoàn toàn chuẩn xác. Cách nói chặt chẽ hơn là: **khai triển Cantor** (Cantor expansion) của thứ hạng một hoán vị tương ứng với **mã Lehmer** (Lehmer code) của hoán vị đó.
 
 ??? info "Về «Khai triển Cantor»"
-    Đúng như tên gọi, khai triển Cantor chỉ một phương pháp khai triển số tự nhiên thành một dãy số. Nó có thể được xem là một hệ cơ số đặc biệt, còn gọi là [hệ cơ số giai thừa](./numeral-sys/base.md#混合基数进制). Trong hệ cơ số này, các hàng chữ số khác nhau có cơ số (radix) không giống nhau. Chẳng hạn, số thập phân $463_{10}$ có thể biểu diễn trong hệ cơ số giai thừa là
+    Đúng như tên gọi, khai triển Cantor chỉ một phương pháp khai triển số tự nhiên thành một dãy số. Nó có thể được xem là một hệ cơ số đặc biệt, còn gọi là [hệ cơ số giai thừa](./numeral-sys/base.md#hệ-cơ-số-hỗn-hợp). Trong hệ cơ số này, các hàng chữ số khác nhau có cơ số (radix) không giống nhau. Chẳng hạn, số thập phân $463_{10}$ có thể biểu diễn trong hệ cơ số giai thừa là
     
     $$
     463_{10}=341010_{!}.

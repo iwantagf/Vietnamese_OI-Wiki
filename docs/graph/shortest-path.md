@@ -598,8 +598,8 @@ Ví dụ: Floyd thì ghi lại `pre[i][j] = k;`, Bellman–Ford và Dijkstra th�
 
 ## Một số trường hợp đặc biệt
 
--   Đường đi ngắn nhất trên đồ thị có trọng số cạnh chỉ gồm $0$ và $1$: [0-1 BFS](./bfs.md#双端队列-bfs);
--   Bài toán đường đi ngắn nhất cho phép tối đa $k$ lần thay đổi chi phí đường đi, v.v.: [Đường đi ngắn nhất trên đồ thị phân tầng](./node.md#分层图最短路).
+-   Đường đi ngắn nhất trên đồ thị có trọng số cạnh chỉ gồm $0$ và $1$: [0-1 BFS](./bfs.md#bfs-hàng-đợi-hai-đầu-0-1-bfs);
+-   Bài toán đường đi ngắn nhất cho phép tối đa $k$ lần thay đổi chi phí đường đi, v.v.: [Đường đi ngắn nhất trên đồ thị phân tầng](./node.md#đường-đi-ngắn-nhất-trên-đồ-thị-phân-tầng).
 
 ## Tài liệu tham khảo và chú thích
 

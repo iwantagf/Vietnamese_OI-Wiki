@@ -262,7 +262,7 @@ Có thể kiểm tra bằng lệnh `man help`.
 # apt install -y build-essential vim ddd gdb fpc emacs gedit anjuta lazarus
 ```
 
-Để cài đặt GUIDE, vui lòng tham khảo [Cài đặt GUIDE trên Debian hoặc Ubuntu](./editor/guide.md#在-debian-或-ubuntu-安装).
+Để cài đặt GUIDE, vui lòng tham khảo [Cài đặt GUIDE trên Debian hoặc Ubuntu](./editor/guide.md#cài-đặt-trên-debian-hoặc-ubuntu).
 
 Những gì được cài đặt ở đây là môi trường cơ bản + môi trường theo yêu cầu chính thức của NOI; nếu cần, bạn có thể dùng `sudo apt install <tên chương trình>` để cài đặt các gói phần mềm khác.
 Nếu muốn cài đặt các phiên bản khác, bạn có thể tham khảo [Sổ tay quản lý gói](https://www.debian.org/doc/manuals/debian-reference/ch02.zh-cn.html) chính thức của Debian.

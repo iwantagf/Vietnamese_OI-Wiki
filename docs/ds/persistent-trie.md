@@ -2,7 +2,7 @@
 
 Trie bền bỉ (Persistent Trie) có cách cài đặt tương tự như cây phân đoạn bền bỉ (Persistent Segment Tree), tức là mỗi lần chỉ sửa đổi các nút mới thêm hoặc có giá trị thay đổi, đồng thời giữ lại các nút không thay đổi, nối cạnh dựa trên phiên bản trước đó, sao cho cuối cùng khi duyệt từ gốc của cây Trie ở mỗi phiên bản đều có thể tách ra một cây Trie hoàn chỉnh và chứa đầy đủ thông tin.
 
-Trong phần lớn các bài toán Trie bền bỉ, Trie đều xuất hiện dưới dạng [01-Trie](../string/trie.md#维护异或极值).
+Trong phần lớn các bài toán Trie bền bỉ, Trie đều xuất hiện dưới dạng [01-Trie](../string/trie.md#duy-trì-cực-trị-xor).
 
 ??? note "Bài tập ví dụ [Tổng XOR lớn nhất](https://www.luogu.com.cn/problem/P4735)"
     Duy trì các thao tác sau trên một mảng $a$ có độ dài $n$:

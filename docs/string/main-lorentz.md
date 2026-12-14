@@ -108,7 +108,7 @@ Duyệt $\textit{cntr}$, dùng phương pháp tương tự để tìm các xâu 
 
 ### Cài đặt
 
-Thuật toán Main–Lorentz đưa ra tất cả các xâu lặp đôi dưới dạng bộ bốn $(\textit{cntr}, l, k_1, k_2)$. Nếu bạn chỉ cần tính số lượng xâu lặp đôi, hoặc chỉ cần tìm một xâu lặp đôi dài nhất, thì thông tin mà bộ bốn này cung cấp là đủ. Theo [Định lý thợ](../basic/complexity.md#主定理), độ phức tạp thời gian của thuật toán Main–Lorentz là $O(n \log n)$.
+Thuật toán Main–Lorentz đưa ra tất cả các xâu lặp đôi dưới dạng bộ bốn $(\textit{cntr}, l, k_1, k_2)$. Nếu bạn chỉ cần tính số lượng xâu lặp đôi, hoặc chỉ cần tìm một xâu lặp đôi dài nhất, thì thông tin mà bộ bốn này cung cấp là đủ. Theo [Định lý thợ](../basic/complexity.md#định-lý-master), độ phức tạp thời gian của thuật toán Main–Lorentz là $O(n \log n)$.
 
 Lưu ý rằng, nếu muốn dùng các bộ bốn này để tìm ra vị trí bắt đầu và vị trí kết thúc của tất cả các xâu lặp đôi, thì độ phức tạp thời gian trong trường hợp xấu nhất sẽ lên tới $O(n^2)$. Chúng tôi đã cài đặt điều này trong chương trình dưới đây, lưu vị trí bắt đầu và vị trí kết thúc của tất cả các xâu lặp đôi vào `repetitions`.
 

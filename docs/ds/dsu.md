@@ -11,7 +11,7 @@ DSU (Disjoint Set Union) là một cấu trúc dữ liệu dùng để quản l�
 -   Gộp (Unite): Gộp hai tập hợp chứa hai phần tử (gộp hai cây tương ứng lại với nhau).
 -   Tìm kiếm (Find): Tìm tập hợp chứa một phần tử nào đó (tìm nút gốc của cây tương ứng), thao tác này có thể dùng để kiểm tra xem hai phần tử có thuộc cùng một tập hợp hay không.
 
-Sau khi chỉnh sửa, DSU có thể hỗ trợ xóa hoặc di chuyển từng phần tử riêng lẻ, hoặc duy trì trọng số cạnh trên cây. Kết hợp với Cây phân đoạn (Segment Tree) tạo nút động, ta còn có thể cài đặt [DSU bền bỉ (Persistent DSU)](./persistent-seg.md#拓展基于主席树的可持久化并查集).
+Sau khi chỉnh sửa, DSU có thể hỗ trợ xóa hoặc di chuyển từng phần tử riêng lẻ, hoặc duy trì trọng số cạnh trên cây. Kết hợp với Cây phân đoạn (Segment Tree) tạo nút động, ta còn có thể cài đặt [DSU bền bỉ (Persistent DSU)](./persistent-seg.md#mở-rộng-dsu-bền-bỉ-dựa-trên-cây-chủ-tịch).
 
 ???+ warning "Warning"
     DSU không thể thực hiện thao tác tách tập hợp với độ phức tạp thấp.

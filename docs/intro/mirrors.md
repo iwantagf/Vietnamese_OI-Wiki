@@ -1,5 +1,5 @@
 ???+ failure "Hạn chế tiếp nhận thông tin mới"
-    Do [OI Wiki không phải là công cụ quảng bá](./what-oi-wiki-is-not.md#oi-wiki-khong-phai-la-cong-cu-quang-ba), trừ trường hợp có lý do đặc biệt, trang này **hoàn toàn không tiếp nhận thêm bất kỳ thông tin mới nào**.
+    Do [OI Wiki không phải là công cụ quảng bá](./what-oi-wiki-is-not.md#oi-wiki-không-phải-là-công-cụ-quảng-bá), trừ trường hợp có lý do đặc biệt, trang này **hoàn toàn không tiếp nhận thêm bất kỳ thông tin mới nào**.
 
 **OI Wiki** được triển khai trên máy chủ nước ngoài, đôi khi có thể gặp tình trạng truy cập không ổn định vì nhiều nguyên nhân khác nhau.
 

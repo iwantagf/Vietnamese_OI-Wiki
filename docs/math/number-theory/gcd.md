@@ -10,7 +10,7 @@
 
 Đối với các số nguyên $a_1,\dots,a_n$ không đồng thời bằng $0$, ước chung lớn nhất của chúng được ký hiệu là $\gcd(a_1,\dots,a_n)$, và khi không gây nhầm lẫn có thể viết gọn là $(a_1,\dots,a_n)$.
 
-Các tính chất của ước chung lớn nhất và bội chung nhỏ nhất xem tại [Cơ sở lý thuyết số](./basic.md#最大公约数与最小公倍数).
+Các tính chất của ước chung lớn nhất và bội chung nhỏ nhất xem tại [Cơ sở lý thuyết số](./basic.md#ước-chung-lớn-nhất-và-bội-chung-nhỏ-nhất).
 
 Vậy làm thế nào để tìm ước chung lớn nhất? Trước tiên ta xét trường hợp hai số.
 
@@ -203,7 +203,7 @@ Các phép toán số lớn cần cài đặt: phép trừ, so sánh lớn nhỏ
 Đoạn code trên tham khảo cách cài đặt `std::gcd` trong C++17 của [libstdc++](https://github.com/gcc-mirror/gcc/blob/1667962ae755db27965778b8c8c684c6c0c4da21/libstdc%2B%2B-v3/include/std/numeric#L173) và [MSVC](https://github.com/microsoft/STL/blob/9aca22477df4eed3222b4974746ee79129eb44e7/stl/inc/numeric#L591). Trong phạm vi dữ liệu `unsigned int` và `unsigned long long`, nếu có thể tính `countr_zero` với tốc độ cực nhanh, thì thuật toán Stein sẽ nhanh hơn thuật toán Euclid, nhưng ngược lại thì có thể chậm hơn thuật toán Euclid.
 
 ???+ note "Về countr_zero"
-    1.  gcc có [hàm tích hợp sẵn (Built-in)](../bit.md#gcc-内建函数) `__builtin_ctz` (32 bit) hoặc `__builtin_ctzll` (64 bit) có thể thay thế cho `countr_zero` trong đoạn code trên;
+    1.  gcc có [hàm tích hợp sẵn (Built-in)](../bit.md#hàm-nội-dựng-built-in-của-gcc) `__builtin_ctz` (32 bit) hoặc `__builtin_ctzll` (64 bit) có thể thay thế cho `countr_zero` trong đoạn code trên;
     2.  Bắt đầu từ C++20, tệp tiêu đề `<bit>` đã bao gồm [`std::countr_zero`](https://en.cppreference.com/w/cpp/numeric/countr_zero);
     3.  Nếu không dùng các hàm không nằm trong thư viện chuẩn, và cũng không thể dùng chuẩn C++20, đoạn code dưới đây là một cách cài đặt đạt $O(1)$ sau khi tiền xử lý trong mô hình Word-RAM with multiplication:
     

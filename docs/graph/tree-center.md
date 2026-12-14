@@ -6,12 +6,13 @@ Trong một cây, nếu khi chọn đỉnh $x$ làm gốc, đường đi dài nh
 
 ## Tính chất
 
+Các tính chất dưới đây xét cây không trọng số.
+
 -   Tâm của cây không nhất thiết là duy nhất, nhưng có tối đa $2$ tâm, và hai tâm này kề nhau.
 -   Tâm của cây luôn nằm trên đường kính của cây.
 -   Đường đi từ mọi đỉnh trên cây đến đỉnh xa nó nhất luôn giao nhau tại tâm của cây.
--   Khi lấy tâm của cây làm gốc, hai đường đi từ nó đến hai đầu mút của đường kính lần lượt là đường đi dài nhất và đường đi dài nhì.
 -   Khi nối hai cây bằng một cạnh, việc nối hai tâm của hai cây sẽ làm cho đường kính của cây mới là nhỏ nhất.
--   Khoảng cách từ tâm của cây đến bất kỳ đỉnh nào khác không vượt quá một nửa đường kính của cây.
+-   Nếu đường kính của cây có độ dài $D$, khoảng cách lớn nhất từ một đỉnh tâm đến các đỉnh khác bằng $\left\lceil D/2 \right\rceil$. Chẳng hạn, đường đi gồm bốn đỉnh có đường kính $3$ và mỗi đỉnh tâm cách đầu mút xa nhất $2$ cạnh.
 
 ## Cách tìm
 

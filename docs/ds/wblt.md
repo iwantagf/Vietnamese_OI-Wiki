@@ -82,7 +82,7 @@ Dưới đây lần lượt giới thiệu phương pháp duy trì cân bằng t
 
 ### Duy trì thông qua phép xoay
 
-Thao tác xoay của WBLT hoàn toàn giống với [thao tác xoay của Treap](./treap.md#旋转), có thể áp dụng chiến lược xoay hoàn toàn nhất quán với Treap. Tất nhiên, bản thân phép xoay cũng có thể được xem là quá trình phân phối lại trọng số các cây con, nên cũng có thể thực hiện bằng cách tách và nối cây con. Kết quả của hai cách cài đặt là hoàn toàn giống nhau, nhưng cách cài đặt thứ hai thuận tiện hơn cho việc bền bỉ hóa WBLT.
+Thao tác xoay của WBLT hoàn toàn giống với [thao tác xoay của Treap](./treap.md#xoay-rotate), có thể áp dụng chiến lược xoay hoàn toàn nhất quán với Treap. Tất nhiên, bản thân phép xoay cũng có thể được xem là quá trình phân phối lại trọng số các cây con, nên cũng có thể thực hiện bằng cách tách và nối cây con. Kết quả của hai cách cài đặt là hoàn toàn giống nhau, nhưng cách cài đặt thứ hai thuận tiện hơn cho việc bền bỉ hóa WBLT.
 
 ???+ example "Code tham khảo"
     === "Không dùng phép nối"
@@ -647,7 +647,7 @@ Nếu muốn cài đặt trực tiếp, cần chú ý các nút có giá trị k
 
 ### Thao tác tách
 
-Thao tác tách của WBLT tương tự [Treap không xoay](./treap.md#分裂split), dựa vào kích thước cây con hoặc trọng số để quyết định đệ quy tách cây con trái hoặc cây con phải xuống dưới. Điểm khác biệt là WBLT cần **gộp** các cây con được tách ra để duy trì sự cân bằng cho các cây sau khi tách.
+Thao tác tách của WBLT tương tự [Treap không xoay](./treap.md#tách-split), dựa vào kích thước cây con hoặc trọng số để quyết định đệ quy tách cây con trái hoặc cây con phải xuống dưới. Điểm khác biệt là WBLT cần **gộp** các cây con được tách ra để duy trì sự cân bằng cho các cây sau khi tách.
 
 Cài đặt tham khảo cho việc tách theo kích thước cây con như sau:
 

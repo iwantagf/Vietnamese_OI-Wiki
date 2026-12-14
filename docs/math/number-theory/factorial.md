@@ -2,7 +2,7 @@ author: aofall, c-forrest, CoelacanthusHex, Early0v0, Enter-tainer, Great-design
 
 ## Giới thiệu
 
-Bài viết này trình bày các kết luận liên quan đến việc tính giai thừa theo một modulo nào đó, đồng thời cung cấp một phương pháp tính có độ phức tạp thời gian tỉ lệ tuyến tính với độ lớn của modulo, do đó phương pháp này chủ yếu phù hợp với trường hợp modulo không quá lớn ($\sim 10^6$). Ngoài phương pháp được giới thiệu ở đây, tùy thuộc vào từng ngữ cảnh, ta còn có thể áp dụng [kỹ thuật đa thức](../poly/shift.md#模素数意义下阶乘) để tính nhanh.
+Bài viết này trình bày các kết luận liên quan đến việc tính giai thừa theo một modulo nào đó, đồng thời cung cấp một phương pháp tính có độ phức tạp thời gian tỉ lệ tuyến tính với độ lớn của modulo, do đó phương pháp này chủ yếu phù hợp với trường hợp modulo không quá lớn ($\sim 10^6$). Ngoài phương pháp được giới thiệu ở đây, tùy thuộc vào từng ngữ cảnh, ta còn có thể áp dụng [kỹ thuật đa thức](../poly/shift.md#giai-thừa-theo-modulo-số-nguyên-tố) để tính nhanh.
 
 Theo [Định lý Thặng dư Trung Hoa](./crt.md), bài toán tính giai thừa theo modulo có thể được quy về trường hợp modulo là lũy thừa của số nguyên tố $p^\alpha$. Khi xử lý loại bài toán này, đối với số nguyên tố $p$ và số nguyên dương $n$, ta thường cần tách toàn bộ thừa số $p$ ra khỏi giai thừa $n!$, từ đó thu được phân tích:
 
@@ -24,7 +24,7 @@ Bài viết này cũng giới thiệu các nội dung liên quan đến bài to�
     Với số tự nhiên $n>1$, $n$ là số nguyên tố khi và chỉ khi $(n-1)!\equiv -1\pmod n$.
 
 ??? note "Chứng minh"
-    Trước hết, chứng minh rằng với số nguyên tố $p$ thì $(p-1)!\equiv -1\pmod{p}$. Đối với điều này, có thể sử dụng [phương trình đồng dư](./congruence-equation.md#素数模同余方程) hoặc [căn nguyên thủy](./primitive-root.md) để thu được hai cách chứng minh ngắn gọn, ở đây xin lược bỏ. Dưới đây trình bày một cách chứng minh ít đòi hỏi kiến thức nền hơn:
+    Trước hết, chứng minh rằng với số nguyên tố $p$ thì $(p-1)!\equiv -1\pmod{p}$. Đối với điều này, có thể sử dụng [phương trình đồng dư](./congruence-equation.md#phương-trình-đồng-dư-modulo-số-nguyên-tố) hoặc [căn nguyên thủy](./primitive-root.md) để thu được hai cách chứng minh ngắn gọn, ở đây xin lược bỏ. Dưới đây trình bày một cách chứng minh ít đòi hỏi kiến thức nền hơn:
     
     Khi $p=2$, mệnh đề hiển nhiên đúng. Tiếp theo xét $p\geq 3$, khi đó ta cần chứng minh tích của tất cả các phần tử khác không (tức các lớp đồng dư) trong $\mathbf{Z}_p$ bằng $\overline{-1}$. Vì mọi phần tử khác không $\overline{a}$ trong $\mathbf{Z}_p$ đều có phần tử nghịch đảo $\overline{a}^{-1}$, nên tích của các cặp phần tử nghịch đảo lẫn nhau trong $\mathbf{Z}_p$ bằng $\overline{1}$. Tuy nhiên cần lưu ý rằng $\overline{a}$ và $\overline{a}^{-1}$ có thể bằng nhau: $\overline{a}=\overline{a}^{-1}$ khi và chỉ khi $a^2\equiv 1\pmod p$, tức là
     
@@ -49,10 +49,10 @@ Sử dụng ký hiệu của bài viết này, Định lý Wilson có thể đư
     \prod_{1\le k<m,\ k\perp m} k \equiv \pm 1 \pmod{m}.
     $$
     
-    Hơn nữa, giá trị $\pm 1$ trong số dư nhận giá trị $-1$ khi và chỉ khi [căn nguyên thủy tồn tại](./primitive-root.md#原根存在定理) theo modulo $m$, tức là khi $m=2,4,p^\alpha,2p^\alpha$, trong đó $p$ là số nguyên tố lẻ và $\alpha$ là số nguyên dương.
+    Hơn nữa, giá trị $\pm 1$ trong số dư nhận giá trị $-1$ khi và chỉ khi [căn nguyên thủy tồn tại](./primitive-root.md#định-lý-tồn-tại-căn-nguyên-thủy) theo modulo $m$, tức là khi $m=2,4,p^\alpha,2p^\alpha$, trong đó $p$ là số nguyên tố lẻ và $\alpha$ là số nguyên dương.
 
 ??? note "Chứng minh"
-    Định lý này có thể được chứng minh dễ dàng thông qua cấu trúc của [nhóm nhân các số nguyên modulo $m$](../algebra/ring-theory.md#应用整数同余类的乘法群). Dưới đây trình bày một chứng minh có ý tưởng tương tự nhưng sơ cấp hơn.
+    Định lý này có thể được chứng minh dễ dàng thông qua cấu trúc của [nhóm nhân các số nguyên modulo $m$](../algebra/ring-theory.md#ứng-dụng-nhóm-nhân-các-lớp-đồng-dư-số-nguyên). Dưới đây trình bày một chứng minh có ý tưởng tương tự nhưng sơ cấp hơn.
     
     Với trường hợp $m=2$, ta có $1!=1\equiv -1\pmod{2}$. Với các trường hợp khác có tồn tại căn nguyên thủy, gọi căn nguyên thủy là $g$, khi đó mọi số nguyên dương $k$ thỏa mãn nhỏ hơn $m$ và nguyên tố cùng nhau với $m$ đều có thể biểu diễn duy nhất dưới dạng $g^i\bmod m$, với $0\le i<\varphi(m)$ và $\varphi(m)$ là [hàm Euler](./euler-totient.md). Kiểm tra trực tiếp có thể thấy $\varphi(m)$ chắc chắn là số chẵn. Vì $g^i$ và $g^{\varphi(m)-i}$ là nghịch đảo nhân của nhau, nên khi ghép cặp từng đôi một trong tích, ta có
     

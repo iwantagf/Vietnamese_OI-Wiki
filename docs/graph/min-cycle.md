@@ -19,7 +19,7 @@ Tổng độ phức tạp thời gian là $O(n^2m)$.
 
 ### Dijkstra
 
-Liên kết liên quan: [Đường đi ngắn nhất / Dijkstra](./shortest-path.md#dijkstra-算法)
+Liên kết liên quan: [Đường đi ngắn nhất / Dijkstra](./shortest-path.md#thuật-toán-dijkstra)
 
 #### Quy trình
 
@@ -31,7 +31,7 @@ Duyệt qua tất cả các cạnh, mỗi lần xóa một cạnh rồi chạy D
 
 ### Floyd
 
-Liên kết liên quan: [Đường đi ngắn nhất / Floyd](./shortest-path.md#floyd-算法)
+Liên kết liên quan: [Đường đi ngắn nhất / Floyd](./shortest-path.md#thuật-toán-floyd)
 
 #### Quy trình
 

@@ -96,11 +96,11 @@ Lặp lại quá trình trên cho đến khi mảng chỉ còn một đoạn có
 
 ## Cặp nghịch thế
 
-Đọc thêm và cài đặt tham khảo: [Cặp nghịch thế](../math/permutation.md#逆序数)
+Đọc thêm và cài đặt tham khảo: [Cặp nghịch thế](../math/permutation.md#số-nghịch-thế)
 
 Cặp nghịch thế là cặp số có thứ tự $(i, j)$ thỏa mãn $i < j$ và $a_i > a_j$.
 
-Mảng sau khi sắp xếp không còn cặp nghịch thế nào. Trong thao tác trộn của sắp xếp trộn, mỗi khi lấy phần tử đầu của đoạn sau làm giá trị nhỏ nhất hiện tại, tổng số phần tử còn lại của đoạn trước chính là số lượng cặp nghịch thế được giảm đi bởi thao tác trộn; do đó độ phức tạp thời gian để tính số lượng cặp nghịch thế bằng sắp xếp trộn là $\Theta (n \log n)$. Ngoài ra, việc đếm cặp nghịch thế cũng có thể được giải quyết bằng cây chỉ số nhị phân (Fenwick Tree / BIT) hoặc cây phân đoạn (Segment Tree), độ phức tạp thời gian cũng là $O(n \log n)$; phần giải thích chi tiết của thuật toán này xem tại mô tả tương ứng trong [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md#全局逆序对全局二维偏序). Cài đặt tham khảo của cả hai thuật toán đều có trong chương [Cặp nghịch thế](../math/permutation.md#逆序数).
+Mảng sau khi sắp xếp không còn cặp nghịch thế nào. Trong thao tác trộn của sắp xếp trộn, mỗi khi lấy phần tử đầu của đoạn sau làm giá trị nhỏ nhất hiện tại, tổng số phần tử còn lại của đoạn trước chính là số lượng cặp nghịch thế được giảm đi bởi thao tác trộn; do đó độ phức tạp thời gian để tính số lượng cặp nghịch thế bằng sắp xếp trộn là $\Theta (n \log n)$. Ngoài ra, việc đếm cặp nghịch thế cũng có thể được giải quyết bằng cây chỉ số nhị phân (Fenwick Tree / BIT) hoặc cây phân đoạn (Segment Tree), độ phức tạp thời gian cũng là $O(n \log n)$; phần giải thích chi tiết của thuật toán này xem tại mô tả tương ứng trong [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md#cặp-nghịch-thế-toàn-cục-thứ-tự-bộ-phận-2-chiều-toàn-cục). Cài đặt tham khảo của cả hai thuật toán đều có trong chương [Cặp nghịch thế](../math/permutation.md#số-nghịch-thế).
 
 ## Liên kết ngoài
 

@@ -165,11 +165,11 @@ for (auto x : s) cout << x << endl;
 
 ## Tùy chỉnh cách so sánh
 
-Trong trường hợp mặc định, hàm so sánh của `set` là `<` (nếu không phải kiểu dữ liệu cơ bản thì cần [nạp chồng toán tử `<`](../op-overload.md#比较运算符)). Tuy nhiên, trong một số trường hợp đặc biệt, chúng ta muốn tùy chỉnh cách so sánh bên trong `set`.
+Trong trường hợp mặc định, hàm so sánh của `set` là `<` (nếu không phải kiểu dữ liệu cơ bản thì cần [nạp chồng toán tử `<`](../op-overload.md#toán-tử-so-sánh)). Tuy nhiên, trong một số trường hợp đặc biệt, chúng ta muốn tùy chỉnh cách so sánh bên trong `set`.
 
 Lúc này ta có thể truyền vào bộ so sánh (comparator) tùy chỉnh.
 
-Cụ thể, ta cần định nghĩa một lớp (class/struct), và trong lớp đó [nạp chồng toán tử `()`](../op-overload.md#函数调用运算符).
+Cụ thể, ta cần định nghĩa một lớp (class/struct), và trong lớp đó [nạp chồng toán tử `()`](../op-overload.md#toán-tử-gọi-hàm).
 
 Ví dụ, nếu muốn duy trì một `set` lưu trữ số nguyên sao cho giá trị lớn hơn đứng trước, ta có thể cài đặt như sau:
 

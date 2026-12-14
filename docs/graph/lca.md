@@ -178,7 +178,7 @@ Khi không có các thao tác link và cut, độ phức tạp thời gian cho m
 
 Ở trên đã đề cập đến việc chuyển bài toán LCA sang bài toán RMQ nhờ thứ tự Euler, với điểm nghẽn nằm ở RMQ. Nếu có thể giải RMQ trong $O(n) \sim O(1)$, thì cũng có thể tìm LCA trong $O(n) \sim O(1)$.
 
-Nhận thấy thứ tự Euler thỏa mãn hiệu giữa hai số liền kề là 1 hoặc -1, nên có thể sử dụng [±1 RMQ](../topic/rmq.md#加减-1-rmq) với độ phức tạp $O(n) \sim O(1)$.
+Nhận thấy thứ tự Euler thỏa mãn hiệu giữa hai số liền kề là 1 hoặc -1, nên có thể sử dụng [±1 RMQ](../topic/rmq.md#1-rmq) với độ phức tạp $O(n) \sim O(1)$.
 
 Độ phức tạp thời gian $O(n) \sim O(1)$, độ phức tạp không gian $O(n)$, hỗ trợ truy vấn trực tuyến (online), hằng số lớn.
 

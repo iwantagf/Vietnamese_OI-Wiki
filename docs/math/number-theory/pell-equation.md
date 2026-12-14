@@ -22,7 +22,7 @@ $$
 
 nên phương trình Pell tổng quát đại khái tương đương với việc tìm số nguyên bậc hai có chuẩn bằng $N$. Tuy nhiên, giữa hai khái niệm này thực sự có một sự khác biệt tinh tế. Khi $x$ và $y$ đều là số nguyên, $x+y\sqrt{D}$ chắc chắn là số nguyên bậc hai; ngược lại, số nguyên bậc hai không nhất thiết yêu cầu $x$ và $y$ đều là số nguyên — trong trường hợp $D\equiv 1\pmod 4$, $x$ và $y$ còn có thể đồng thời là số bán nguyên[^half-int].
 
-Sự khác biệt này đặc biệt quan trọng khi tìm đơn vị cơ bản. Bởi vì đơn vị trong vành số nguyên bậc hai là các số nguyên bậc hai có chuẩn bằng $\pm 1$. Đối với $D\equiv 2,3\pmod 4$, để tìm được các đơn vị như vậy, chỉ cần giải phương trình Pell tổng quát trong trường hợp $N=\pm 1$; nhưng đối với $D\equiv 1\pmod 4$, cần phải xét thêm trường hợp $N=\pm 4$. [Phần dưới đây](#truong-hop-chuan-bang-4) sẽ thảo luận về phương pháp tìm đơn vị.
+Sự khác biệt này đặc biệt quan trọng khi tìm đơn vị cơ bản. Bởi vì đơn vị trong vành số nguyên bậc hai là các số nguyên bậc hai có chuẩn bằng $\pm 1$. Đối với $D\equiv 2,3\pmod 4$, để tìm được các đơn vị như vậy, chỉ cần giải phương trình Pell tổng quát trong trường hợp $N=\pm 1$; nhưng đối với $D\equiv 1\pmod 4$, cần phải xét thêm trường hợp $N=\pm 4$. [Phần dưới đây](#trường-hợp-chuẩn-bằng-4) sẽ thảo luận về phương pháp tìm đơn vị.
 
 Để hiểu cấu trúc nghiệm của phương trình Pell tổng quát, cần bắt đầu từ [đẳng thức Brahmagupta](https://en.wikipedia.org/wiki/Brahmagupta%27s_identity):
 
@@ -77,7 +77,7 @@ Thảo luận ở trên chỉ mới giả sử sự tồn tại của nghiệm c
     Phương trình Pell $x^2-Dy^2=1$ luôn tồn tại nghiệm nguyên khác $(\pm 1,0)$.
 
 ??? note "Chứng minh"
-    Trước hết, [Định lý Dirichlet](./continued-fraction.md#xap-xi-so-thuc-bang-gian-phan) chỉ ra rằng tồn tại vô số cặp số nguyên dương $(x,y)$ sao cho
+    Trước hết, [Định lý Dirichlet](./continued-fraction.md#xấp-xỉ-số-thực-bằng-giản-phân) chỉ ra rằng tồn tại vô số cặp số nguyên dương $(x,y)$ sao cho
     
     $$
     \left|\dfrac{x}{y}-\sqrt{D}\right| \le \dfrac{1}{y^2}
@@ -146,13 +146,13 @@ $$
 \omega=\dfrac{P_0+\sqrt{D}}{Q_0}
 $$
 
-có thể tìm được thông qua [công thức truy hồi](./continued-fraction.md#so-vo-ty-bac-hai) sau:
+có thể tìm được thông qua [công thức truy hồi](./continued-fraction.md#số-vô-tỷ-bậc-hai) sau:
 
 $$
 a_k = \left\lfloor\dfrac{P_k+\sqrt{D}}{Q_k}\right\rfloor,\ P_{k+1} = a_kQ_k - P_k,\ Q_{k+1} = \dfrac{D-P_{k+1}^2}{Q_k}.
 $$
 
-Tiếp theo, tử số và mẫu số $A_k$ và $B_k$ của giản phân thứ $k$ của $\omega$ được cho bởi [công thức truy hồi](./continued-fraction.md#quan-he-truy-hoi) sau:
+Tiếp theo, tử số và mẫu số $A_k$ và $B_k$ của giản phân thứ $k$ của $\omega$ được cho bởi [công thức truy hồi](./continued-fraction.md#quan-hệ-truy-hồi) sau:
 
 $$
 A_k = a_kA_{k-1} + A_{k-2},\ B_k = a_kB_{k-1} + B_{k-2}
@@ -160,7 +160,7 @@ $$
 
 với $A_{-1} = 1$, $A_{-2}=0$, $B_{-1}=0$, $B_{-2}=1$.
 
-Tính đúng đắn của các công thức này đã được chứng minh trong bài viết về liên phân số. Ở đó cũng đã chỉ ra rằng, vì số vô tỷ bậc hai là [liên phân số tuần hoàn](./continued-fraction.md#so-vo-ty-bac-hai), nên bộ ba $(P_k,Q_k,a_k)$ cuối cùng sẽ đi vào chu kỳ, thuật toán luôn có thể dừng sau hữu hạn bước. Giả sử độ dài nhỏ nhất của chu kỳ là $\ell$, và vị trí bắt đầu sớm nhất của chu kỳ là $k_0$, thì biểu diễn liên phân số của số vô tỷ bậc hai có thể viết thành
+Tính đúng đắn của các công thức này đã được chứng minh trong bài viết về liên phân số. Ở đó cũng đã chỉ ra rằng, vì số vô tỷ bậc hai là [liên phân số tuần hoàn](./continued-fraction.md#số-vô-tỷ-bậc-hai), nên bộ ba $(P_k,Q_k,a_k)$ cuối cùng sẽ đi vào chu kỳ, thuật toán luôn có thể dừng sau hữu hạn bước. Giả sử độ dài nhỏ nhất của chu kỳ là $\ell$, và vị trí bắt đầu sớm nhất của chu kỳ là $k_0$, thì biểu diễn liên phân số của số vô tỷ bậc hai có thể viết thành
 
 $$
 \omega=[a_0,\cdots,a_{k_0-1},\overline{a_{k_0},\cdots,a_{k_0+\ell-1}}].
@@ -209,7 +209,7 @@ $$
     \end{aligned}
     $$
     
-    Bước cuối cùng sử dụng [công thức hiệu](./continued-fraction.md#danh-gia-sai-so) của giản phân. Điều này chứng minh được kết luận thứ nhất.
+    Bước cuối cùng sử dụng [công thức hiệu](./continued-fraction.md#đánh-giá-sai-số) của giản phân. Điều này chứng minh được kết luận thứ nhất.
     
     Để chứng minh kết luận thứ hai, thay biểu thức của $G_k$ vào kết luận thứ nhất, ta có
     
@@ -233,7 +233,7 @@ Kết luận này cung cấp một phương pháp để tìm nghiệm của phư
 
 Để giải phương trình Pell $x^2-Dy^2=1$, chỉ cần chạy thuật toán PQa cho $(P_0,Q_0,D)=(0,1,D)$ cho đến khi xuất hiện $(-1)^kQ_k=1$, khi đó $(A_{k-1},B_{k-1})$ chính là một nghiệm của phương trình Pell (vì $G_{k-1}$ lúc này chính là $A_{k-1}$). Tất nhiên, đối với phương trình Pell, ta có thể mô tả quá trình này một cách chính xác hơn.
 
-Trước hết, nghiệm chắc chắn xuất hiện ở cuối chu kỳ. Quá trình trên tương đương với việc khai triển liên phân số cho $\sqrt{D}$. Về điều này, đã có [kết luận](./continued-fraction.md#lien-phan-so-tuan-hoan-don):
+Trước hết, nghiệm chắc chắn xuất hiện ở cuối chu kỳ. Quá trình trên tương đương với việc khai triển liên phân số cho $\sqrt{D}$. Về điều này, đã có [kết luận](./continued-fraction.md#liên-phân-số-tuần-hoàn-đơn):
 
 $$
 \sqrt{D} = [\lfloor\sqrt{D}\rfloor,\overline{a_1,\cdots,a_{\ell-1},2\lfloor\sqrt{D}\rfloor}].
@@ -253,15 +253,15 @@ Tiếp theo cần chỉ ra rằng nghiệm vừa thu được này chắc chắn
     \left|\dfrac{x}{y}-\sqrt{D}\right| = \dfrac{N}{y(x+y\sqrt{D})}<\dfrac{N}{2y^2\sqrt{D}}<\dfrac{1}{2y^2}.
     $$
     
-    Theo [tiêu chuẩn nhận biết Legendre](./continued-fraction.md#tieu-chuan-nhan-biet-gian-phan), $\dfrac{x}{y}$ là một giản phân của $\sqrt{D}$.
+    Theo [tiêu chuẩn nhận biết Legendre](./continued-fraction.md#tiêu-chuẩn-nhận-biết-giản-phân), $\dfrac{x}{y}$ là một giản phân của $\sqrt{D}$.
     
-    Khi $N<0$, $x>y\sqrt{D}$ không còn đúng nữa. Vì vậy, chuyển sang xét nghiệm của phương trình $y^2-\dfrac{1}{D}x^2=-\dfrac{N}{D}$. Vì $\dfrac{|N|}{D}<\sqrt{\dfrac{1}{D}}$, nên lập luận trên vẫn đúng. Điều này cho thấy $\dfrac{y}{x}$ là một giản phân của $\dfrac{1}{\sqrt{D}}$. Theo [định lý nghịch đảo](./continued-fraction.md#quan-he-truy-hoi), $\dfrac{x}{y}$ cũng là một giản phân của $\sqrt{D}$.
+    Khi $N<0$, $x>y\sqrt{D}$ không còn đúng nữa. Vì vậy, chuyển sang xét nghiệm của phương trình $y^2-\dfrac{1}{D}x^2=-\dfrac{N}{D}$. Vì $\dfrac{|N|}{D}<\sqrt{\dfrac{1}{D}}$, nên lập luận trên vẫn đúng. Điều này cho thấy $\dfrac{y}{x}$ là một giản phân của $\dfrac{1}{\sqrt{D}}$. Theo [định lý nghịch đảo](./continued-fraction.md#quan-hệ-truy-hồi), $\dfrac{x}{y}$ cũng là một giản phân của $\sqrt{D}$.
 
 ???+ note "Định lý"
     Trong quá trình chạy thuật toán PQa ở trên cho $(P_0,Q_0,D)=(0,1,D)$, $Q_k=1$ tất yếu suy ra $\ell\mid k$.
 
 ??? note "Chứng minh"
-    Trong biểu diễn liên phân số của $\sqrt{D}$, ngoại trừ phần dư thứ $0$, tất cả các phần dư khác đều là [liên phân số tuần hoàn đơn](./continued-fraction.md#lien-phan-so-tuan-hoan-don). Giả sử $Q_k=1$. Theo kết luận của Galois, tất yếu có phần dư $\omega_k=P_k+\sqrt{D}>1$, và liên hợp của nó $-1<P_k-\sqrt{D}<0$, điều này cho thấy $P_k=\lfloor\sqrt{D}\rfloor$. Do đó, phần dư $\omega_k$ bằng $\omega_\ell$. Nhưng sự lặp lại của phần dư đồng nghĩa với sự tuần hoàn của liên phân số, nếu $k$ không phải là bội nguyên của $\ell$, sẽ mâu thuẫn với việc $\ell$ là chu kỳ dương nhỏ nhất. Vì vậy, tất yếu có $\ell\mid k$.
+    Trong biểu diễn liên phân số của $\sqrt{D}$, ngoại trừ phần dư thứ $0$, tất cả các phần dư khác đều là [liên phân số tuần hoàn đơn](./continued-fraction.md#liên-phân-số-tuần-hoàn-đơn). Giả sử $Q_k=1$. Theo kết luận của Galois, tất yếu có phần dư $\omega_k=P_k+\sqrt{D}>1$, và liên hợp của nó $-1<P_k-\sqrt{D}<0$, điều này cho thấy $P_k=\lfloor\sqrt{D}\rfloor$. Do đó, phần dư $\omega_k$ bằng $\omega_\ell$. Nhưng sự lặp lại của phần dư đồng nghĩa với sự tuần hoàn của liên phân số, nếu $k$ không phải là bội nguyên của $\ell$, sẽ mâu thuẫn với việc $\ell$ là chu kỳ dương nhỏ nhất. Vì vậy, tất yếu có $\ell\mid k$.
 
 Tổng hợp thảo luận của phần này ta thấy rằng, chỉ cần khai triển liên phân số cho $\sqrt{D}$, tức là chạy thuật toán PQa bắt đầu từ $(P_0,Q_0,D)=(0,1,D)$, khi lần đầu tiên thu được $Q_\ell=1$, ta đã đến cuối chu kỳ đầu tiên. Lúc này, nếu $\ell$ là số chẵn, thì $(A_{\ell-1},B_{\ell-1})$ là nghiệm cơ bản của phương trình Pell; ngược lại, $(A_{2\ell-1},B_{2\ell-1})$ là nghiệm cơ bản của phương trình Pell. Đối với trường hợp độ dài chu kỳ $\ell$ là số lẻ, không cần thiết phải chạy tiếp thuật toán PQa đến gấp đôi chu kỳ, vì ngay sau đây ta sẽ chỉ ra rằng $A_{2\ell-1}+B_{2\ell-1}\sqrt{D}=(A_{\ell-1}+B_{\ell-1}\sqrt{D})^2$, do đó có thể tính trực tiếp nghiệm cơ bản của phương trình Pell từ $(A_{\ell-1},B_{\ell-1})$. Tất cả các nghiệm khác của phương trình Pell đều có thể tính thông qua nghiệm cơ bản của nó.
 
@@ -378,7 +378,7 @@ Tính đúng đắn của thuật toán này phụ thuộc vào các sự thật
     \left|\dfrac{(x+y)/2}{y}-\dfrac{1+\sqrt{D}}{2}\right| = \dfrac{2}{y(x+y\sqrt{D})}<\dfrac{1}{2y^2}.
     $$
     
-    Theo [tiêu chuẩn nhận biết Legendre](./continued-fraction.md#tieu-chuan-nhan-biet-gian-phan), $\dfrac{(x+y)/2}{y}$ là một giản phân của $\dfrac{1+\sqrt{D}}{2}$.
+    Theo [tiêu chuẩn nhận biết Legendre](./continued-fraction.md#tiêu-chuẩn-nhận-biết-giản-phân), $\dfrac{(x+y)/2}{y}$ là một giản phân của $\dfrac{1+\sqrt{D}}{2}$.
     
     Nếu $(x,y)$ là nghiệm của phương trình $x^2-Dy^2=-4$, thì để thiết lập bất đẳng thức trên, chỉ cần chứng minh $4y<x+y\sqrt{D}$. Điều này đúng ít nhất cho mọi trường hợp ngoại trừ $D=5,13$. Đối với trường hợp $D=5,13$, thay $x=\sqrt{Dy^2-4}$ vào bất đẳng thức đó ta thấy nó tương đương với $2(\sqrt{D}-2)y^2>1$. Ngoại trừ $(D,y)=(5,1)$, bất đẳng thức này đúng với mọi $D=5,13$ và mọi số nguyên dương $y$. Việc còn lại là kiểm chứng trường hợp $(D,y)=(5,1)$, lúc này nghiệm của phương trình $x^2-5y^2=-4$ là $(x,y)=(1,1)$, cần kiểm chứng $\dfrac{1}{1}$ là giản phân của $\dfrac{1+\sqrt{5}}{2}=[\overline{1}]$, và điều này hiển nhiên đúng.
 
@@ -392,7 +392,7 @@ Tính đúng đắn của thuật toán này phụ thuộc vào các sự thật
     trong đó, $\ell$ là độ dài chu kỳ, và $a_k=a_{\ell-k}$ đúng với mọi $1\le k<\ell$.
 
 ??? note "Chứng minh"
-    Vì $\lfloor\omega\rfloor-1+\omega>1$, và liên hợp của nó bằng $\lfloor\omega\rfloor - \omega$, nằm giữa $-1$ và $0$, nên theo [kết luận của Galois](./continued-fraction.md#lien-phan-so-tuan-hoan-don), $\lfloor\omega\rfloor-1+\omega$ là liên phân số tuần hoàn đơn, có thể viết thành
+    Vì $\lfloor\omega\rfloor-1+\omega>1$, và liên hợp của nó bằng $\lfloor\omega\rfloor - \omega$, nằm giữa $-1$ và $0$, nên theo [kết luận của Galois](./continued-fraction.md#liên-phân-số-tuần-hoàn-đơn), $\lfloor\omega\rfloor-1+\omega$ là liên phân số tuần hoàn đơn, có thể viết thành
     
     $$
     \lfloor\omega\rfloor-1+\omega = [\overline{2\lfloor\omega\rfloor-1,a_1,\cdots,a_{\ell-1}}].
@@ -416,7 +416,7 @@ Tính đúng đắn của thuật toán này phụ thuộc vào các sự thật
     Giả sử $D\equiv 1\pmod 4$. Trong quá trình chạy thuật toán PQa ở trên cho $(P_0,Q_0,D)=(1,2,D)$, $Q_k=2$ tất yếu suy ra $\ell\mid k$.
 
 ??? note "Chứng minh"
-    Trong biểu diễn liên phân số của $\dfrac{1+\sqrt{D}}{2}$, ngoại trừ phần dư thứ $0$, tất cả các phần dư khác đều là [liên phân số tuần hoàn đơn](./continued-fraction.md#lien-phan-so-tuan-hoan-don). Giả sử $Q_k=2$. Theo kết luận của Galois, tất yếu có liên hợp của phần dư $\omega_k=\dfrac{P_k+\sqrt{D}}{2}$ thỏa mãn $-1<\dfrac{P_k-\sqrt{D}}{2}<0$, tức là $\sqrt{D}-2<P_k<\sqrt{D}$. Vì trong thuật toán PQa luôn có $Q_k\mid P_k^2-D$ (xem [chứng minh tính đúng đắn của thuật toán](./continued-fraction.md#so-vo-ty-bac-hai)), nên $P_k$ chắc chắn là số lẻ, điều này cho thấy $P_k$ nhận giá trị duy nhất, tức là $P_k=P_0+2(\lfloor\omega\rfloor-1)$, nói cách khác phần dư $\omega_k=\omega_\ell$. Nhưng sự lặp lại của phần dư đồng nghĩa với sự tuần hoàn của liên phân số, nếu $k$ không phải là bội nguyên của $\ell$, sẽ mâu thuẫn với việc $\ell$ là chu kỳ dương nhỏ nhất. Vì vậy, tất yếu có $\ell\mid k$.
+    Trong biểu diễn liên phân số của $\dfrac{1+\sqrt{D}}{2}$, ngoại trừ phần dư thứ $0$, tất cả các phần dư khác đều là [liên phân số tuần hoàn đơn](./continued-fraction.md#liên-phân-số-tuần-hoàn-đơn). Giả sử $Q_k=2$. Theo kết luận của Galois, tất yếu có liên hợp của phần dư $\omega_k=\dfrac{P_k+\sqrt{D}}{2}$ thỏa mãn $-1<\dfrac{P_k-\sqrt{D}}{2}<0$, tức là $\sqrt{D}-2<P_k<\sqrt{D}$. Vì trong thuật toán PQa luôn có $Q_k\mid P_k^2-D$ (xem [chứng minh tính đúng đắn của thuật toán](./continued-fraction.md#số-vô-tỷ-bậc-hai)), nên $P_k$ chắc chắn là số lẻ, điều này cho thấy $P_k$ nhận giá trị duy nhất, tức là $P_k=P_0+2(\lfloor\omega\rfloor-1)$, nói cách khác phần dư $\omega_k=\omega_\ell$. Nhưng sự lặp lại của phần dư đồng nghĩa với sự tuần hoàn của liên phân số, nếu $k$ không phải là bội nguyên của $\ell$, sẽ mâu thuẫn với việc $\ell$ là chu kỳ dương nhỏ nhất. Vì vậy, tất yếu có $\ell\mid k$.
 
 ???+ note "Định lý"
     Giả sử nghiệm nguyên dương nhỏ nhất của phương trình $x^2-Dy^2=\pm 4$ là $(x_1,y_1)$. Khi đó, toàn bộ nghiệm của nó là
@@ -606,13 +606,13 @@ Tính đúng đắn của thuật toán này được đảm bảo bởi định
     \dfrac{P\zeta+R}{Q\zeta+S} = \dfrac{(x+P_0y)\sqrt{D}+(P_0x+Dy)}{(x+y\sqrt{D})Q_0} = \dfrac{P_0+\sqrt{D}}{Q_0} = \omega.
     $$
     
-    Dưới đây cần chứng minh $\dfrac{P}{Q}$ là một giản phân của $\omega$. Giả sử $\dfrac{P}{Q}$ có [khai triển liên phân số](./continued-fraction.md#lien-phan-so-don-gian)
+    Dưới đây cần chứng minh $\dfrac{P}{Q}$ là một giản phân của $\omega$. Giả sử $\dfrac{P}{Q}$ có [khai triển liên phân số](./continued-fraction.md#liên-phân-số-đơn-giản)
     
     $$
     \dfrac{P}{Q} = [a_0,a_1,\cdots,a_k]
     $$
     
-    với $PS-QR = (-1)^{k-1}$. Nếu đặt $\dfrac{p_k}{q_k}$ là giản phân thứ $k$ của nó, thì $(p_k,q_k)=(P,Q)$, và theo [công thức hiệu của giản phân](./continued-fraction.md#danh-gia-sai-so), ta có $p_kq_{k-1}-q_kp_{k-1}=(-1)^{k-1}$. Điều này cho thấy
+    với $PS-QR = (-1)^{k-1}$. Nếu đặt $\dfrac{p_k}{q_k}$ là giản phân thứ $k$ của nó, thì $(p_k,q_k)=(P,Q)$, và theo [công thức hiệu của giản phân](./continued-fraction.md#đánh-giá-sai-số), ta có $p_kq_{k-1}-q_kp_{k-1}=(-1)^{k-1}$. Điều này cho thấy
     
     $$
     p_k(S-q_{k-1}) = q_k(R-p_{k-1}).

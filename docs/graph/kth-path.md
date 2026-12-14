@@ -1,11 +1,11 @@
-Kiến thức tiên quyết: [Thuật toán Dijkstra](./shortest-path.md#dijkstra-算法), [Thuật toán A\*](../search/astar.md), [Heap hợp nhất bền bỉ](../ds/persistent-heap.md)
+Kiến thức tiên quyết: [Thuật toán Dijkstra](./shortest-path.md#thuật-toán-dijkstra), [Thuật toán A\*](../search/astar.md), [Heap hợp nhất bền bỉ](../ds/persistent-heap.md)
 
 ## Mô tả bài toán
 
 Cho một đồ thị có hướng gồm $n$ đỉnh và $m$ cạnh, hãy tìm độ dài của đường đi ngắn thứ $k$ trong số tất cả các đường đi khác nhau từ $s$ đến $t$.
 
 ???+ info "«Đường đi»"
-    «Đường đi» được đề cập trong bài viết này cho phép đi qua cùng một cạnh hoặc cùng một đỉnh nhiều lần, do đó tên gọi chính xác phải là «[hành trình](./concept.md#路径)» (walk) chứ không phải «đường đi» (path). Bài toán được thảo luận trong bài viết này nói một cách chặt chẽ cũng là bài toán **hành trình ngắn thứ $k$** ($k$ shortest walk). Tuy nhiên, bài viết vẫn sử dụng tên gọi «đường đi» theo thói quen, còn đối với đường đi không tự cắt thì gọi là «đường đi đơn».
+    «Đường đi» được đề cập trong bài viết này cho phép đi qua cùng một cạnh hoặc cùng một đỉnh nhiều lần, do đó tên gọi chính xác phải là «[hành trình](./concept.md#đường-đi)» (walk) chứ không phải «đường đi» (path). Bài toán được thảo luận trong bài viết này nói một cách chặt chẽ cũng là bài toán **hành trình ngắn thứ $k$** ($k$ shortest walk). Tuy nhiên, bài viết vẫn sử dụng tên gọi «đường đi» theo thói quen, còn đối với đường đi không tự cắt thì gọi là «đường đi đơn».
 
 ## Thuật toán A\*
 

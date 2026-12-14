@@ -2,7 +2,7 @@ author: Early0v0
 
 ## Kiến thức nền tảng
 
--   [Hàm nhân tính](./basic.md#积性函数)
+-   [Hàm nhân tính](./basic.md#hàm-nhân-tính)
 
 ## Định nghĩa
 

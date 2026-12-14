@@ -100,7 +100,7 @@ Tích chập Dirichlet có một loạt các tính chất đại số.
     
     Công thức này có thể dùng để tính đệ quy giá trị của $g(n)$. Do đó, nghịch đảo $g$ tồn tại khi và chỉ khi $f(1)\neq 0$.
 
-Nói theo ngôn ngữ của đại số trừu tượng, các tính chất đại số này cho thấy tập hợp tất cả các hàm số học dưới phép cộng (từng điểm) và phép tích chập Dirichlet tạo thành một [vành giao hoán](../algebra/basic.md#环), và tập hợp tất cả các phần tử khả nghịch của nó chính là những hàm nhận giá trị khác không tại $n=1$. Vành này được gọi là **vành Dirichlet** (Dirichlet ring).
+Nói theo ngôn ngữ của đại số trừu tượng, các tính chất đại số này cho thấy tập hợp tất cả các hàm số học dưới phép cộng (từng điểm) và phép tích chập Dirichlet tạo thành một [vành giao hoán](../algebra/basic.md#vành), và tập hợp tất cả các phần tử khả nghịch của nó chính là những hàm nhận giá trị khác không tại $n=1$. Vành này được gọi là **vành Dirichlet** (Dirichlet ring).
 
 Hàm nhân tính là một lớp hàm số học đặc biệt. Nó đóng đối với cả phép tích chập Dirichlet và nghịch đảo Dirichlet.
 
@@ -142,7 +142,7 @@ Hàm nhân tính là một lớp hàm số học đặc biệt. Nó đóng đố
     
     Trong đó, dấu bằng thứ hai đã sử dụng giả thiết quy nạp, tức là với $\ell_1\ell_2 < n_1n_2$ và $\ell_1\perp\ell_2$, điều kiện $g(\ell_1\ell_2)=g(\ell_1)g(\ell_2)$ đúng.
 
-Nói theo ngôn ngữ của đại số trừu tượng, tập hợp tất cả các hàm nhân tính dưới phép tích chập Dirichlet tạo thành một [nhóm con](../algebra/group-theory.md#子群) của nhóm nhân của vành Dirichlet.
+Nói theo ngôn ngữ của đại số trừu tượng, tập hợp tất cả các hàm nhân tính dưới phép tích chập Dirichlet tạo thành một [nhóm con](../algebra/group-theory.md#nhóm-con) của nhóm nhân của vành Dirichlet.
 
 Đặc biệt hơn nữa là hàm nhân tính hoàn toàn.
 
@@ -151,7 +151,7 @@ Nói theo ngôn ngữ của đại số trừu tượng, tập hợp tất cả 
     
     1.  Tính phân phối: $(\alpha f)\ast(\alpha g) = \alpha\cdot(f\ast g)$.
     2.  Nghịch đảo: $(\alpha f)^{-1}=\alpha f^{-1}$, miễn là $f^{-1}$ tồn tại.
-    3.  Hàm nhân tính $f$ là hàm nhân tính hoàn toàn khi và chỉ khi $f^{-1}=\mu f$, trong đó $\mu$ là [hàm Möbius](./mobius.md#莫比乌斯函数).
+    3.  Hàm nhân tính $f$ là hàm nhân tính hoàn toàn khi và chỉ khi $f^{-1}=\mu f$, trong đó $\mu$ là [hàm Möbius](./mobius.md#hàm-möbius).
 
 ??? note "Chứng minh"
     Đối với ý thứ nhất, kiểm chứng trực tiếp ta có
@@ -206,7 +206,7 @@ Nói theo ngôn ngữ của đại số trừu tượng, tập hợp tất cả 
     
     Vậy bước quy nạp đúng. Mệnh đề ban đầu được chứng minh.
 
-Nói theo ngôn ngữ của đại số trừu tượng, nếu $\alpha$ là hàm nhân tính hoàn toàn, ánh xạ $f\mapsto \alpha f$ là một [tự đồng cấu](../algebra/ring-theory.md#理想) của vành Dirichlet.
+Nói theo ngôn ngữ của đại số trừu tượng, nếu $\alpha$ là hàm nhân tính hoàn toàn, ánh xạ $f\mapsto \alpha f$ là một [tự đồng cấu](../algebra/ring-theory.md#i-đê-an) của vành Dirichlet.
 
 ## Hàm sinh Dirichlet
 
@@ -239,7 +239,7 @@ Sử dụng sự tương ứng giữa tích chập Dirichlet và phép nhân hà
 
 ### Tích Euler
 
-Tính chất đặc biệt của hàm nhân tính cũng được thể hiện trên hàm sinh Dirichlet. Do số nguyên có [định lý phân tích duy nhất](./basic.md#算术基本定理), hàm sinh $F(s)$ của hàm nhân tính $f(n)$ có thể viết dưới dạng sau:
+Tính chất đặc biệt của hàm nhân tính cũng được thể hiện trên hàm sinh Dirichlet. Do số nguyên có [định lý phân tích duy nhất](./basic.md#định-lý-cơ-bản-của-số-học), hàm sinh $F(s)$ của hàm nhân tính $f(n)$ có thể viết dưới dạng sau:
 
 $$
 \begin{aligned}
@@ -364,7 +364,7 @@ Hàm sinh Dirichlet có thể dùng để biểu diễn hàm số học dưới 
 
 Chẳng hạn trong quá trình Sàng Đỗ Giáo (Du Jiao Sieve), để tính tổng tiền tố (Prefix Sum) của hàm số học $f$, ta cần tìm một hàm số học $g$ khác sao cho cả $f\ast g$ và $g$ đều có thể tính tổng tiền tố một cách nhanh chóng. Ta có thể dùng hàm sinh Dirichlet để suy ra quá trình này.
 
-Lấy bài tập ví dụ trong mục Sàng Đỗ Giáo [Luogu P3768 简单的数学题](../number-theory/hyperbola.md#例题) làm ví dụ, ta cần xây dựng hàm số học $g(n)$ thỏa mãn điều kiện trên cho $f(n)=n^2\varphi(n)$. Vì $f$ là hàm nhân tính, hàm sinh Dirichlet của nó là
+Lấy bài tập ví dụ trong mục Sàng Đỗ Giáo [Luogu P3768 简单的数学题](../number-theory/hyperbola.md#bài-tập-ví-dụ) làm ví dụ, ta cần xây dựng hàm số học $g(n)$ thỏa mãn điều kiện trên cho $f(n)=n^2\varphi(n)$. Vì $f$ là hàm nhân tính, hàm sinh Dirichlet của nó là
 
 $$
 F(s) = \prod_{p\in\mathbf P}\left(1 + \sum_{k=1}^{\infty}\dfrac{p^{3k-1}(p-1)}{p^{ks}}\right) = \prod_{p\in\mathbf P}\dfrac{1-p^{2-s}}{1-p^{3-s}} = \dfrac{\zeta(s-3)}{\zeta(s-2)}.
@@ -425,7 +425,7 @@ $$
 \sum_{p\in\mathbf P,~p\le n}\sum_{k=1}^{\infty}\left\lfloor\dfrac{n}{p^k}\right\rfloor \le \sum_{p\in\mathbf P,~p\le n}\dfrac{n}{p-1} \le \sum_{p\in\mathbf P,~p\le n}\dfrac{2n}{p} \in O(n\log\log n).
 $$
 
-Việc đánh giá độ phức tạp ở bước cuối cùng giống với chứng minh độ phức tạp của [Sàng Eratosthenes](./sieve.md#埃拉托斯特尼筛法). Do đó, độ phức tạp thời gian của thuật toán này là $O(n\log\log n)$.
+Việc đánh giá độ phức tạp ở bước cuối cùng giống với chứng minh độ phức tạp của [Sàng Eratosthenes](./sieve.md#sàng-eratosthenes). Do đó, độ phức tạp thời gian của thuật toán này là $O(n\log\log n)$.
 
 Cài đặt tham khảo như sau:
 
@@ -434,11 +434,11 @@ Cài đặt tham khảo như sau:
     --8<-- "docs/math/code/dirichlet/dirichlet-2.cpp:core"
     ```
 
-Đặc biệt, khi hàm nhân tính $g$ là hàm nhân tính hoàn toàn hoặc nghịch đảo Dirichlet của nó, ví dụ khi $g = 1$ hoặc $g = \mu$, thuật toán có thể được đơn giản hóa hơn nữa. Lúc này, việc tính tích chập Dirichlet $h = f\ast g$ có thể áp dụng thuật toán [tổng tiền tố / mảng hiệu Dirichlet (Dirichlet Prefix Sum / Difference)](./mobius.md#dirichlet-前缀和) với hằng số nhỏ hơn, nhưng độ phức tạp thời gian của thuật toán vẫn là $O(n\log\log n)$.
+Đặc biệt, khi hàm nhân tính $g$ là hàm nhân tính hoàn toàn hoặc nghịch đảo Dirichlet của nó, ví dụ khi $g = 1$ hoặc $g = \mu$, thuật toán có thể được đơn giản hóa hơn nữa. Lúc này, việc tính tích chập Dirichlet $h = f\ast g$ có thể áp dụng thuật toán [tổng tiền tố / mảng hiệu Dirichlet (Dirichlet Prefix Sum / Difference)](./mobius.md#tổng-tiền-tố-dirichlet) với hằng số nhỏ hơn, nhưng độ phức tạp thời gian của thuật toán vẫn là $O(n\log\log n)$.
 
 ### Trường hợp kết quả là hàm nhân tính
 
-Cuối cùng, xét trường hợp $h$ là hàm nhân tính. Đặc biệt, khi $f,g$ đều là hàm nhân tính thì $h=f \ast g$ là hàm nhân tính. Để tính $h$, ta chỉ cần xác định giá trị của nó tại các lũy thừa của số nguyên tố, sau đó có thể tính trong thời gian $O(n)$ thông qua [Sàng tuyến tính](./sieve.md#线性筛法). Còn đối với giá trị $h(p^e)$ tại lũy thừa số nguyên tố $p^e$, chỉ cần tính trực tiếp bằng vét cạn:
+Cuối cùng, xét trường hợp $h$ là hàm nhân tính. Đặc biệt, khi $f,g$ đều là hàm nhân tính thì $h=f \ast g$ là hàm nhân tính. Để tính $h$, ta chỉ cần xác định giá trị của nó tại các lũy thừa của số nguyên tố, sau đó có thể tính trong thời gian $O(n)$ thông qua [Sàng tuyến tính](./sieve.md#sàng-tuyến-tính). Còn đối với giá trị $h(p^e)$ tại lũy thừa số nguyên tố $p^e$, chỉ cần tính trực tiếp bằng vét cạn:
 
 $$
 h(p^e) = \sum_{i=0}^e f(p^i)g(p^{e-i}).

@@ -173,7 +173,7 @@ Dưới góc nhìn tọa độ cực, phép nhân và phép chia số phức tr�
     \mathrm{e}^{\mathrm{i}x}=\cos x+\mathrm{i}\sin x
     $$
     
-    Sau khi bổ sung định nghĩa của [hàm số mũ phức và hàm lượng giác phức](#指数函数与三角函数), công thức này có thể mở rộng cho mọi số phức.
+    Sau khi bổ sung định nghĩa của [hàm số mũ phức và hàm lượng giác phức](#hàm-số-mũ-và-hàm-lượng-giác), công thức này có thể mở rộng cho mọi số phức.
 
 ### Hàm số mũ và hàm lượng giác
 
@@ -200,7 +200,7 @@ $$
 \sin z=\frac{\exp (\mathrm{i}z)-\exp (-\mathrm{i}z)}{2\mathrm{i}}
 $$
 
-Nếu lấy $z\in\mathbf{R}$, thì theo [Công thức Euler](#欧拉公式) ta có:
+Nếu lấy $z\in\mathbf{R}$, thì theo [Công thức Euler](#công-thức-euler) ta có:
 
 $$
 \cos z=\operatorname{Re}\left(\mathrm{e}^{\mathrm{i}z}\right)
@@ -284,7 +284,7 @@ Ngoài ra, như một hệ quả đơn giản của những phân tích này, ta
 ???+ note "Định lý"
     Khi $k$ duyệt qua các ước của $n$, tất cả các căn nguyên thủy bậc $k$ của đơn vị tạo thành một phân hoạch của các căn bậc $n$ của đơn vị. Hơn nữa, với $\ell\perp n$, ánh xạ $x\mapsto x^\ell$ cho một song ánh giữa các căn bậc $n$ của đơn vị và bảo toàn phân hoạch nói trên: nó ánh xạ các căn nguyên thủy bậc $k\mid n$ của đơn vị vẫn vào các căn nguyên thủy bậc $k$ của đơn vị.
 
-Mặc dù căn nguyên thủy của đơn vị có nhiều lựa chọn, nhưng vì nghiệm đầu tiên $\omega_n$ có dạng đơn giản nhất nên trong lập trình thi đấu $\omega_n$ vẫn được dùng phổ biến nhất. Đối với một số tình huống, để nâng cao hiệu suất tính toán, cũng có thể cân nhắc dùng [căn nguyên thủy của đơn vị](./number-theory/residue.md#单位根) theo một modulo nào đó để thay thế cho $\omega_n$ trong trường số phức.
+Mặc dù căn nguyên thủy của đơn vị có nhiều lựa chọn, nhưng vì nghiệm đầu tiên $\omega_n$ có dạng đơn giản nhất nên trong lập trình thi đấu $\omega_n$ vẫn được dùng phổ biến nhất. Đối với một số tình huống, để nâng cao hiệu suất tính toán, cũng có thể cân nhắc dùng [căn nguyên thủy của đơn vị](./number-theory/residue.md#căn-đơn-vị) theo một modulo nào đó để thay thế cho $\omega_n$ trong trường số phức.
 
 ## Số phức trong ngôn ngữ lập trình
 

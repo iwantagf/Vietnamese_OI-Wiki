@@ -29,7 +29,7 @@ Tổng quát, **thông tin đoạn** là một hàm $\varphi:\mathcal I\rightarr
 
 Những tính chất này đảm bảo rằng, khi cần truy vấn thông tin tương ứng với đoạn $I$, chỉ cần tìm được một tập hợp các nút sao cho các đoạn tương ứng của chúng tạo thành một phân hoạch của $I$, ta có thể gộp thông tin lưu trữ tại các nút đó để thu được thông tin của đoạn $I$.
 
-Thông tin đoạn có thể gộp được, phép gộp thỏa mãn tính kết hợp và có phần tử đơn vị. Những tính chất này đồng nghĩa với việc không gian thông tin $M$ cùng với phép gộp thông tin $\circ$ tạo thành một [vị nhóm (monoid)](../math/algebra/basic.md#群).[^monoid]
+Thông tin đoạn có thể gộp được, phép gộp thỏa mãn tính kết hợp và có phần tử đơn vị. Những tính chất này đồng nghĩa với việc không gian thông tin $M$ cùng với phép gộp thông tin $\circ$ tạo thành một [vị nhóm (monoid)](../math/algebra/basic.md#nhóm).[^monoid]
 
 ???+ info "Quy ước"
     Khi đưa ra cài đặt tham khảo cho các thao tác trên cây phân đoạn, bài viết này giả sử phần tử của không gian thông tin $M$ được lưu trong cấu trúc `Info`, hàm tạo mặc định của nó trả về phần tử đơn vị, và nó nạp chồng toán tử cộng để thực hiện thao tác gộp thông tin.
@@ -115,7 +115,7 @@ Trước hết xét thao tác truy vấn điểm. Trong cây phân đoạn, các
     --8<-- "docs/ds/code/seg/seg-recursive.cpp:point-get"
     ```
 
-Thao tác cập nhật điểm tương tự. Cũng đi từ trên xuống dưới để tìm nút lá cần truy cập, sau đó sửa đổi nút lá đó. Cuối cùng, khi quay lui (backtrack), cần cập nhật tương ứng thông tin của tất cả các nút tổ tiên của nút lá đó. Đó là thao tác cập nhật điểm. Vì mọi cập nhật điểm đều có thể xem như thay thế giá trị tại điểm đó, ở đây chỉ cung cấp cài đặt tham khảo cho việc thay đổi giá trị. Mục [Cập nhật đoạn và nhãn lười](#区间修改与懒惰标记) thảo luận về các thao tác cập nhật tổng quát hơn.
+Thao tác cập nhật điểm tương tự. Cũng đi từ trên xuống dưới để tìm nút lá cần truy cập, sau đó sửa đổi nút lá đó. Cuối cùng, khi quay lui (backtrack), cần cập nhật tương ứng thông tin của tất cả các nút tổ tiên của nút lá đó. Đó là thao tác cập nhật điểm. Vì mọi cập nhật điểm đều có thể xem như thay thế giá trị tại điểm đó, ở đây chỉ cung cấp cài đặt tham khảo cho việc thay đổi giá trị. Mục [Cập nhật đoạn và nhãn lười](#cập-nhật-đoạn-và-nhãn-lười) thảo luận về các thao tác cập nhật tổng quát hơn.
 
 ???+ example "Cài đặt tham khảo"
     ```cpp
@@ -180,7 +180,7 @@ Khi thực hiện thao tác cập nhật đoạn hoặc đẩy nhãn lười xu�
 2.  Thao tác cập nhật phải tương thích với phép gộp thông tin đoạn. Nói cách khác, nếu thông tin của một đoạn có thể thu được bằng cách gộp thông tin các đoạn con, thì kết quả sau khi thực hiện thao tác cập nhật lên đoạn đó cũng phải thu được bằng cách gộp kết quả sau khi thực hiện thao tác cập nhật lên từng đoạn con, tức là với mọi $m_1,m_2\in M$, luôn có $\pi(m_1\circ m_2) = \pi(m_1)\circ\pi(m_2)$.
 3.  Đặc biệt, quy định thông tin của đoạn rỗng sau khi cập nhật vẫn là thông tin của đoạn rỗng, tức là $\pi(e)=e$.[^endo]
 
-Điều này cho thấy thao tác cập nhật là một [tự đồng cấu (endomorphism)](../math/algebra/group-theory.md#群同态) trên vị nhóm $M$. Hơn nữa, xét tập hợp $\Pi$ gồm các thao tác cập nhật này, chỉ cần nó đóng đối với phép hợp ánh xạ, thì do phép hợp ánh xạ thỏa mãn tính kết hợp và ánh xạ đồng nhất là phần tử đơn vị, $\Pi$ cũng là một vị nhóm.
+Điều này cho thấy thao tác cập nhật là một [tự đồng cấu (endomorphism)](../math/algebra/group-theory.md#đồng-cấu-nhóm) trên vị nhóm $M$. Hơn nữa, xét tập hợp $\Pi$ gồm các thao tác cập nhật này, chỉ cần nó đóng đối với phép hợp ánh xạ, thì do phép hợp ánh xạ thỏa mãn tính kết hợp và ánh xạ đồng nhất là phần tử đơn vị, $\Pi$ cũng là một vị nhóm.
 
 ???+ info "Quy ước"
     Khi đưa ra cài đặt tham khảo cho các thao tác trên cây phân đoạn, bài viết này giả sử thao tác cập nhật được lưu trong cấu trúc `Transform`, hàm tạo mặc định trả về phép biến đổi đồng nhất, nó nạp chồng toán tử cộng để thực hiện phép hợp thao tác, và nạp chồng toán tử ngoặc tròn để cập nhật thông tin đoạn. Để tiện kiểm tra nhãn lười có rỗng hay không (tức không cập nhật), còn nạp chồng phép ép kiểu tường minh sang kiểu boolean.
@@ -517,7 +517,7 @@ Phần trước đã giới thiệu nguyên lý cơ bản của cây phân đo�
     -   Tính tổng đoạn con khác rỗng lớn nhất của đoạn $[x,y]$.
 
 ??? note "Lời giải"
-    Chỉ cần cài đặt cây phân đoạn hỗ trợ cập nhật điểm và truy vấn đoạn là được. [Phần trước](#区间信息) đã phân tích phương pháp duy trì tổng đoạn con khác rỗng lớn nhất. Trong bài toán này, phép gộp thông tin không còn thỏa mãn tính giao hoán, cần chú ý thứ tự gộp khi cài đặt.
+    Chỉ cần cài đặt cây phân đoạn hỗ trợ cập nhật điểm và truy vấn đoạn là được. [Phần trước](#thông-tin-đoạn) đã phân tích phương pháp duy trì tổng đoạn con khác rỗng lớn nhất. Trong bài toán này, phép gộp thông tin không còn thỏa mãn tính giao hoán, cần chú ý thứ tự gộp khi cài đặt.
     
     ```cpp
     --8<-- "docs/ds/code/seg/seg-1.cpp"
@@ -555,7 +555,7 @@ Phần trước đã giới thiệu nguyên lý cơ bản của cây phân đo�
     Tính diện tích hợp của $n$ hình chữ nhật có bốn cạnh song song với các trục tọa độ.
 
 ??? note "Lời giải"
-    Đây là một bài mẫu về [Đường quét (Sweep Line)](../geometry/scanning.md#二维矩形面积并问题). Chi tiết về cách dùng đường quét để chuyển đổi bài toán vui lòng tham khảo trang được dẫn, ở đây chỉ thảo luận về cấu trúc dữ liệu sau khi chuyển đổi. Sau khi chuyển đổi, ta cần duy trì một cấu trúc hỗ trợ tăng giảm số tầng phủ trên đoạn: mỗi thao tác cộng thêm $1$ hoặc trừ đi $1$ vào số tầng phủ của một đoạn, mỗi truy vấn tính tổng độ dài các vị trí có số tầng phủ ít nhất bằng $1$.
+    Đây là một bài mẫu về [Đường quét (Sweep Line)](../geometry/scanning.md#bài-toán-hợp-diện-tích-hình-chữ-nhật-2d). Chi tiết về cách dùng đường quét để chuyển đổi bài toán vui lòng tham khảo trang được dẫn, ở đây chỉ thảo luận về cấu trúc dữ liệu sau khi chuyển đổi. Sau khi chuyển đổi, ta cần duy trì một cấu trúc hỗ trợ tăng giảm số tầng phủ trên đoạn: mỗi thao tác cộng thêm $1$ hoặc trừ đi $1$ vào số tầng phủ của một đoạn, mỗi truy vấn tính tổng độ dài các vị trí có số tầng phủ ít nhất bằng $1$.
     
     Xét việc dùng cây phân đoạn để cài đặt các thao tác đoạn này. Một ý tưởng tự nhiên là mỗi nút duy trì số tầng phủ của đoạn đó và tổng độ dài có số tầng phủ ít nhất bằng $1$. Tuy nhiên, một khi toàn bộ đoạn bị phủ, tình trạng phủ riêng lẻ của các đoạn con bị mất khỏi tổng độ dài, sau này khi gỡ bỏ lớp phủ này sẽ không thể khôi phục lại được. Cách giải quyết là tách riêng hai loại thông tin: số tầng phủ chỉ tính các thao tác phủ vừa khít toàn bộ đoạn đó, còn tổng độ dài chỉ thống kê độ dài phủ được ghi ở các nút hậu duệ. Khi đó, độ dài thực tế bị phủ của đoạn này là: bằng độ dài đoạn nếu số tầng phủ lớn hơn $0$, ngược lại bằng tổng độ dài đã ghi. Khi gộp, cộng độ dài thực tế tính được từ hai nút con lại sẽ ra tổng độ dài của nút hiện tại. Như vậy, số tầng phủ sẽ không thể đẩy xuống được nữa, vì mỗi lần thêm và gỡ một lần phủ đều rơi vào cùng một nhóm nút, chỉ khi giữ số tầng ở nguyên vị trí ban đầu thì chúng mới triệt tiêu lẫn nhau được. Đây chính là nhãn vĩnh viễn.
     

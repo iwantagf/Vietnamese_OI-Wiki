@@ -206,7 +206,7 @@ Mã nguồn sắp xếp:
     ```
 
 ???+ warning "Chi tiết nhỏ"
-    Nếu sử dụng `sort` để so sánh hai struct, không được xuất hiện trường hợp $a < b$ và $b < a$ đồng thời đúng, nếu không sẽ bị lỗi thực thi (Runtime Error), xem chi tiết tại [Các lỗi thường gặp](../contest/common-mistakes.md#会导致-re).
+    Nếu sử dụng `sort` để so sánh hai struct, không được xuất hiện trường hợp $a < b$ và $b < a$ đồng thời đúng, nếu không sẽ bị lỗi thực thi (Runtime Error), xem chi tiết tại [Các lỗi thường gặp](../contest/common-mistakes.md#lỗi-dẫn-đến-re-lỗi-thực-thi).
 
 Đối với phiên bản viết gọn, nếu không có trường hợp đặc biệt `r == x.r`, khi l thuộc cùng một khối lẻ và r bằng nhau, sẽ xảy ra vấn đề trong chi tiết nhỏ ở trên (hãy tự mô phỏng bằng tay); đối với phiên bản viết thông thường, nếu viết thành nhỏ hơn (lớn hơn) hoặc bằng, thì cũng sẽ xảy ra vấn đề tương tự.
 

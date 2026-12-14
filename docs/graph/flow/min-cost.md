@@ -32,7 +32,7 @@ Tóm lại, thuật toán SSP có thể tìm đúng luồng cực đại chi ph�
 
 ### Độ phức tạp thời gian
 
-Nếu sử dụng [thuật toán Bellman–Ford](../shortest-path.md#bellmanford-算法) để tìm đường đi ngắn nhất, độ phức tạp thời gian mỗi lần tìm đường tăng luồng là $O(nm)$. Đặt luồng cực đại của mạng đó là $f$, thì độ phức tạp thời gian trong trường hợp xấu nhất là $O(nmf)$. Thực tế, thuật toán SSP có [thời gian giả đa thức](../../misc/cc-basic.md#pseudo-polynomial-time-伪多项式时间).
+Nếu sử dụng [thuật toán Bellman–Ford](../shortest-path.md#thuật-toán-bellmanford) để tìm đường đi ngắn nhất, độ phức tạp thời gian mỗi lần tìm đường tăng luồng là $O(nm)$. Đặt luồng cực đại của mạng đó là $f$, thì độ phức tạp thời gian trong trường hợp xấu nhất là $O(nmf)$. Thực tế, thuật toán SSP có [thời gian giả đa thức](../../misc/cc-basic.md#pseudo-polynomial-time-thời-gian-giả-đa-thức).
 
 ???+ note "Tại sao thuật toán SSP có thời gian giả đa thức?"
     Độ phức tạp thời gian của thuật toán SSP có cận trên là $O(nmf)$, đây là một đa thức theo miền giá trị, nên nó có thời gian giả đa thức.
@@ -174,7 +174,7 @@ Chỉ cần thay thế quá trình tìm đường tăng luồng trong thuật to
 
 Độ phức tạp thời gian tìm đường đi ngắn nhất bằng Bellman–Ford là $O(nm)$, dù trên đồ thị thưa hay đồ thị dày đều kém hơn thuật toán Dijkstra[^note2]. Tuy nhiên trên mạng tồn tại các cạnh có chi phí đơn vị âm, do đó không thể sử dụng trực tiếp thuật toán Dijkstra.
 
-Ý tưởng của thuật toán Primal-Dual tương tự như [thuật toán đường đi ngắn nhất mọi cặp đỉnh Johnson](../shortest-path.md#johnson-全源最短路径算法): đặt cho mỗi đỉnh một thế năng, biến chi phí của tất cả các cạnh trên mạng (sau đây gọi tắt là trọng số cạnh) thành giá trị không âm, rồi dùng thuật toán Dijkstra để tìm đường tăng luồng có chi phí đơn vị nhỏ nhất trên mạng.
+Ý tưởng của thuật toán Primal-Dual tương tự như [thuật toán đường đi ngắn nhất mọi cặp đỉnh Johnson](../shortest-path.md#thuật-toán-tìm-đường-đi-ngắn-nhất-mọi-cặp-đỉnh-johnson): đặt cho mỗi đỉnh một thế năng, biến chi phí của tất cả các cạnh trên mạng (sau đây gọi tắt là trọng số cạnh) thành giá trị không âm, rồi dùng thuật toán Dijkstra để tìm đường tăng luồng có chi phí đơn vị nhỏ nhất trên mạng.
 
 Đầu tiên chạy thuật toán đường đi ngắn nhất một lần để tìm khoảng cách ngắn nhất từ đỉnh nguồn đến mỗi đỉnh (cũng là thế năng ban đầu của đỉnh đó) $h_i$. Tiếp theo, giống như thuật toán Johnson, đối với một cạnh từ $u$ đến $v$ có chi phí đơn vị là $w$, ta đặt lại trọng số cạnh của nó thành $w+h_u-h_v$.
 

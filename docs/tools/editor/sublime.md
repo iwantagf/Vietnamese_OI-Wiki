@@ -107,7 +107,7 @@ Nếu muốn ST khởi động ở chế độ lệnh (Command Mode), bạn có 
 "vintage_start_in_command_mode": true,
 ```
 
-Bạn cũng có thể thiết lập phím vào chế độ lệnh thành bất kỳ phím nào thông qua phần thiết lập phím tắt (chi tiết xem tại [Thiết lập phím tắt](#thiet-lap-phim-tat)).
+Bạn cũng có thể thiết lập phím vào chế độ lệnh thành bất kỳ phím nào thông qua phần thiết lập phím tắt (chi tiết xem tại [Thiết lập phím tắt](#thiết-lập-phím-tắt)).
 
 #### Khác biệt so với Vi
 

@@ -12,7 +12,7 @@ Một phương pháp đệ quy để phân tích biểu thức là xem biểu th
 
 ![](./images/bet.svg)
 
-Thực hiện [Duyệt cây](../graph/tree-basic.md#树的遍历) trên cây biểu thức có thể thu được các loại biểu thức khác nhau. Biểu thức số học được chia thành ba loại: biểu thức tiền tố, biểu thức trung tố và biểu thức hậu tố. Biểu thức trung tố là dạng biểu thức thường dùng nhất trong đời sống hằng ngày; biểu thức hậu tố là dạng biểu thức mà máy tính dễ hiểu.
+Thực hiện [Duyệt cây](../graph/tree-basic.md#duyệt-cây) trên cây biểu thức có thể thu được các loại biểu thức khác nhau. Biểu thức số học được chia thành ba loại: biểu thức tiền tố, biểu thức trung tố và biểu thức hậu tố. Biểu thức trung tố là dạng biểu thức thường dùng nhất trong đời sống hằng ngày; biểu thức hậu tố là dạng biểu thức mà máy tính dễ hiểu.
 
 -   Duyệt tiền tự tương ứng với biểu thức tiền tố (ký pháp Ba Lan)
 -   Duyệt trung tự tương ứng với biểu thức trung tố

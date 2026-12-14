@@ -14,7 +14,7 @@ Việc xây dựng một Cây phân đoạn tĩnh như vậy cần $O(n\log{n})$
 
 Khi xử lý các thông tin có chi phí gộp đắt đỏ như phép nhân ma trận, sử dụng Cat Tree có thể giảm độ phức tạp mỗi lần truy vấn từ $O(k^3 \log n)$ xuống $O(k^3)$.
 
-Lưu ý rằng, đối với bài toán truy vấn cơ sở tuyến tính (linear basis) trên đoạn tĩnh, mặc dù Cat Tree có thể tối ưu độ phức tạp so với cơ sở tuyến tính trên đoạn cài đặt bằng Cây phân đoạn thông thường, nhưng vẫn có một cách làm tối ưu hơn về cả thời gian lẫn không gian: [Cơ sở tuyến tính tiền tố](../math/linear-algebra/basis.md#拓展前缀线性基). Hơn nữa, Cây phân đoạn thông thường có thể xử lý bài toán cơ sở tuyến tính trên đoạn động, còn đối với truy vấn cơ sở tuyến tính trên đoạn tĩnh, Cat Tree không chỉ cài đặt phức tạp hơn, không phải lời giải tối ưu, mà về mặt chức năng cũng không có gì khác biệt.
+Lưu ý rằng, đối với bài toán truy vấn cơ sở tuyến tính (linear basis) trên đoạn tĩnh, mặc dù Cat Tree có thể tối ưu độ phức tạp so với cơ sở tuyến tính trên đoạn cài đặt bằng Cây phân đoạn thông thường, nhưng vẫn có một cách làm tối ưu hơn về cả thời gian lẫn không gian: [Cơ sở tuyến tính tiền tố](../math/linear-algebra/basis.md#mở-rộng-cơ-sở-tuyến-tính-tiền-tố). Hơn nữa, Cây phân đoạn thông thường có thể xử lý bài toán cơ sở tuyến tính trên đoạn động, còn đối với truy vấn cơ sở tuyến tính trên đoạn tĩnh, Cat Tree không chỉ cài đặt phức tạp hơn, không phải lời giải tối ưu, mà về mặt chức năng cũng không có gì khác biệt.
 
 ## Nguyên lý
 

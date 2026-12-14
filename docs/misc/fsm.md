@@ -1,6 +1,6 @@
 author: CCXXXI, countercurrent-time, Enter-tainer, FFjet, H-J-Granger, Ir1d, mgt, NachtgeistW, orzAtalod, ouuan, SukkaW
 
-Kiến thức tiên quyết: [Ngôn ngữ và bài toán quyết định](./cc-basic.md#问题)
+Kiến thức tiên quyết: [Ngôn ngữ và bài toán quyết định](./cc-basic.md#bài-toán)
 
 **Ô-tô-mát hữu hạn trạng thái** (Finite State Machine, FSM, sau đây gọi tắt là ô-tô-mát) là lớp mô hình tính toán đơn giản nhất, thể hiện ở việc khả năng biểu diễn và tài nguyên của nó đều cực kỳ hạn chế. Ô-tô-mát được ứng dụng rộng rãi trong OI và khoa học máy tính, tư tưởng của nó xuất hiện trong rất nhiều thuật toán xử lý xâu, vì vậy nên hoàn thành việc học ô-tô-mát trước khi học một số thuật toán xâu ([KMP](../string/kmp.md), [AC Automaton](../string/ac-automaton.md), [SAM](../string/sam.md)).
 

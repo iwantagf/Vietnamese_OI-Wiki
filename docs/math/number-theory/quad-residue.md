@@ -35,7 +35,7 @@ Khi modulo là số nguyên tố lẻ, ta có định lý sau:
     2.  $a$ là phi thặng dư bậc hai của $p$ khi và chỉ khi $a^{\frac{p-1}{2}}\equiv -1 \pmod p$.
 
 ??? note "Chứng minh"
-    Trước hết, theo [Định lý nhỏ Fermat](./fermat.md#费马小定理), ta có $a^{p-1}\equiv 1\pmod p$, do đó
+    Trước hết, theo [Định lý nhỏ Fermat](./fermat.md#định-lý-nhỏ-fermat), ta có $a^{p-1}\equiv 1\pmod p$, do đó
     
     $$
     \left(a^{\frac{p-1}{2}}+1\right)\left(a^{\frac{p-1}{2}}-1\right)\equiv 0\pmod p,
@@ -58,7 +58,7 @@ Khi modulo là số nguyên tố lẻ, ta có định lý sau:
     \end{aligned}
     $$
     
-    Theo [Định lý 5 về phương trình đồng dư](./congruence-equation.md#素数模同余方程), $a$ là thặng dư bậc hai modulo $p$ khi và chỉ khi $a^{(p-1)/2}\equiv 1\pmod p$. Suy ra $a$ là phi thặng dư bậc hai modulo $p$ khi và chỉ khi $a^{(p-1)/2}\equiv -1\pmod p$.
+    Theo [Định lý 5 về phương trình đồng dư](./congruence-equation.md#phương-trình-đồng-dư-modulo-số-nguyên-tố), $a$ là thặng dư bậc hai modulo $p$ khi và chỉ khi $a^{(p-1)/2}\equiv 1\pmod p$. Suy ra $a$ là phi thặng dư bậc hai modulo $p$ khi và chỉ khi $a^{(p-1)/2}\equiv -1\pmod p$.
 
 Dựa trên Tiêu chuẩn Euler, ta có thể rút ra hệ quả sau:
 
@@ -68,7 +68,7 @@ Dựa trên Tiêu chuẩn Euler, ta có thể rút ra hệ quả sau:
 ??? note "Chứng minh"
     Theo Tiêu chuẩn Euler, xét $a^{\frac{p-1}{2}}\equiv 1\pmod p.$
     
-    Lưu ý rằng $\dfrac{p-1}{2}\mid (p-1)$, theo [Định lý 6 về phương trình đồng dư](./congruence-equation.md#素数模同余方程), phương trình $a^{\frac{p-1}{2}}\equiv 1\pmod p$ có $\dfrac{p-1}{2}$ nghiệm. Do đó theo modulo $p$, số lượng thặng dư bậc hai và phi thặng dư bậc hai đều bằng $\dfrac{p-1}{2}$.
+    Lưu ý rằng $\dfrac{p-1}{2}\mid (p-1)$, theo [Định lý 6 về phương trình đồng dư](./congruence-equation.md#phương-trình-đồng-dư-modulo-số-nguyên-tố), phương trình $a^{\frac{p-1}{2}}\equiv 1\pmod p$ có $\dfrac{p-1}{2}$ nghiệm. Do đó theo modulo $p$, số lượng thặng dư bậc hai và phi thặng dư bậc hai đều bằng $\dfrac{p-1}{2}$.
 
 ## Ký hiệu Legendre
 
@@ -116,7 +116,7 @@ Bảng dưới đây là giá trị của một số ký hiệu Legendre
 
 2.  $a_1\equiv a_2\pmod p\implies \left(\dfrac{a_1}{p}\right)=\left(\dfrac{a_2}{p}\right).$
 
-3.  ([Tính nhân tính hoàn toàn](./basic.md#积性函数)) Với mọi số nguyên $a_1,a_2$,
+3.  ([Tính nhân tính hoàn toàn](./basic.md#hàm-nhân-tính)) Với mọi số nguyên $a_1,a_2$,
 
     $$
     \left(\frac{a_1a_2}{p}\right)=\left(\frac{a_1}{p}\right)\left(\frac{a_2}{p}\right).
@@ -136,7 +136,7 @@ Bảng dưới đây là giá trị của một số ký hiệu Legendre
     $$
 
 ??? note "Chứng minh"
-    1.  Dễ dàng suy ra từ [Định nghĩa ký hiệu Legendre](#legendre-符号) và [Tiêu chuẩn Euler](#euler-判别法).
+    1.  Dễ dàng suy ra từ [Định nghĩa ký hiệu Legendre](#ký-hiệu-legendre) và [Tiêu chuẩn Euler](#tiêu-chuẩn-euler).
     2.  Lưu ý rằng
     
         $$
@@ -159,9 +159,9 @@ Bảng dưới đây là giá trị của một số ký hiệu Legendre
         $$
         \left(\frac{a_1a_2}{p}\right)=\left(\frac{a_1}{p}\right)\left(\frac{a_2}{p}\right).
         $$
-    4.  Xem [Luật tương hỗ bậc hai](#二次互反律).
+    4.  Xem [Luật tương hỗ bậc hai](#luật-tương-hỗ-bậc-hai).
 
-Dựa trên các tính chất trên, nếu với mọi số nguyên tố lẻ $p$ và $q$, giá trị của $\left(\dfrac{p}{q}\right)$ đều có thể tính được, thì ta có thể tính được giá trị của ký hiệu Legendre trong mọi trường hợp hợp lệ. Tiếp theo, ta có một định lý tuyệt đẹp, thiết lập mối liên hệ khéo léo giữa $\left(\dfrac{p}{q}\right)$ và $\left(\dfrac{q}{p}\right)$, giúp ta hoàn thành việc tính toán theo ý tưởng tương tự như [Thuật toán Euclid](./gcd.md#欧几里得算法).
+Dựa trên các tính chất trên, nếu với mọi số nguyên tố lẻ $p$ và $q$, giá trị của $\left(\dfrac{p}{q}\right)$ đều có thể tính được, thì ta có thể tính được giá trị của ký hiệu Legendre trong mọi trường hợp hợp lệ. Tiếp theo, ta có một định lý tuyệt đẹp, thiết lập mối liên hệ khéo léo giữa $\left(\dfrac{p}{q}\right)$ và $\left(\dfrac{q}{p}\right)$, giúp ta hoàn thành việc tính toán theo ý tưởng tương tự như [Thuật toán Euclid](./gcd.md#thuật-toán-euclid).
 
 ### Luật tương hỗ bậc hai
 
@@ -200,7 +200,7 @@ Có rất nhiều cách chứng minh[^ref5]. Một cách chứng minh dựa trê
     n^{\frac{p-1}{2}}\equiv(-1)^{\mu}\pmod{p}.
     $$
     
-    Từ đó, theo [Tính chất 1](#性质) của ký hiệu Legendre ta có điều phải chứng minh.
+    Từ đó, theo [Tính chất 1](#tính-chất) của ký hiệu Legendre ta có điều phải chứng minh.
 
 ??? tip "Mở rộng"
     Bổ đề Gauss có thể được mở rộng như sau[^ref7]:
@@ -291,7 +291,7 @@ Từ luật tương hỗ bậc hai, ta có thể nghĩ ra một cách rất tự
     \left(\frac{a}{m}\right):=\prod_{i=1}^k\left(\frac{a}{p_i}\right)^{\alpha_i}.
     $$
     
-    Trong đó $\left(\frac{a}{p_i}\right)$ ở vế phải là [Ký hiệu Legendre](#legendre-符号). Ngoài ra, với mọi số nguyên $a$, ta có $\left(\dfrac{a}{1}\right)=1.$
+    Trong đó $\left(\frac{a}{p_i}\right)$ ở vế phải là [Ký hiệu Legendre](#ký-hiệu-legendre). Ngoài ra, với mọi số nguyên $a$, ta có $\left(\dfrac{a}{1}\right)=1.$
 
 ???+ warning "Cảnh báo"
     Ta thường không phân biệt ký hiệu Legendre và ký hiệu Jacobi, vì nhờ tính nhân tính hoàn toàn nên ký hiệu Jacobi có các tính chất giống hệt ký hiệu Legendre, do đó cách tính hai ký hiệu này là nhất quán với nhau. Tuy nhiên có một điểm cần lưu ý: khi $m$ **không phải là số nguyên tố lẻ**, giá trị của $\left(\dfrac{a}{m}\right)$ **không liên quan** đến việc $a$ có phải là thặng dư bậc hai modulo $m$ hay không; nhưng nếu $\left(\dfrac{a}{m}\right)=-1$, điều đó có nghĩa là $m$ có ít nhất một (thực tế là số lẻ) ước nguyên tố $p$ sao cho $a$ là phi thặng dư bậc hai modulo $p$, do đó lúc này $a$ chắc chắn là phi thặng dư bậc hai modulo $m$.
@@ -300,7 +300,7 @@ Ta còn có thể mở rộng modulo thành **số nguyên** bất kỳ (chỉ c
 
 ## Khai căn bậc hai theo modulo
 
-Mục này trình bày các thuật toán khai căn bậc hai theo modulo. Đặc biệt, mục này chủ yếu giới thiệu trường hợp modulo nguyên tố. Đối với trường hợp modulo tổng quát, có thể tham khảo thảo luận tại [Khai căn bậc cao theo modulo](./residue.md#模意义下开方).
+Mục này trình bày các thuật toán khai căn bậc hai theo modulo. Đặc biệt, mục này chủ yếu giới thiệu trường hợp modulo nguyên tố. Đối với trường hợp modulo tổng quát, có thể tham khảo thảo luận tại [Khai căn bậc cao theo modulo](./residue.md#khai-căn-theo-modulo).
 
 ### Thuật toán cho các trường hợp đặc biệt
 
@@ -349,7 +349,7 @@ Thuật toán Cipolla dùng để giải phương trình đồng dư $y^2\equiv 
 Mục này xét các phép toán trong $\mathbf{F}_p\lbrack x\rbrack /(x^2-g)$, với $g \in \mathbf{F}_p$.
 
 ??? note "Phương pháp tính toán"
-    Độc giả chưa quen với [Vành đa thức](../algebra/ring-theory.md#多项式环) có thể hiểu đơn giản rằng các phần tử của tập hợp này đều có dạng $a_0+a_1x$ với $a_0,a_1\in\mathbf F_p$, và tuân theo các quy tắc phép toán sau:
+    Độc giả chưa quen với [Vành đa thức](../algebra/ring-theory.md#vành-đa-thức) có thể hiểu đơn giản rằng các phần tử của tập hợp này đều có dạng $a_0+a_1x$ với $a_0,a_1\in\mathbf F_p$, và tuân theo các quy tắc phép toán sau:
     
     $$
     \begin{aligned}

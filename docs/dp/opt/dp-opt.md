@@ -26,9 +26,9 @@ Trong đó, mỗi $f(i,\cdot)$ là một mảng hoặc một đối tượng ph�
 
 ### Tối ưu hóa DP bằng mảng cộng dồn
 
-Trang liên quan: [Mảng cộng dồn (Prefix Sum)](../../basic/prefix-sum.md#前缀和)
+Trang liên quan: [Mảng cộng dồn (Prefix Sum)](../../basic/prefix-sum.md#mảng-cộng-dồn-prefix-sum)
 
-Nếu việc tính toán trạng thái hiện tại phụ thuộc vào tổng đoạn con của các trạng thái trước đó, thì ta có thể duy trì mảng cộng dồn (Prefix Sum) để tăng tốc độ tính toán. Trong đó, một lớp bài toán liên quan đến mảng cộng dồn nhiều chiều còn được gọi là [SOS DP](../../basic/prefix-sum.md#特例子集和-dp).
+Nếu việc tính toán trạng thái hiện tại phụ thuộc vào tổng đoạn con của các trạng thái trước đó, thì ta có thể duy trì mảng cộng dồn (Prefix Sum) để tăng tốc độ tính toán. Trong đó, một lớp bài toán liên quan đến mảng cộng dồn nhiều chiều còn được gọi là [SOS DP](../../basic/prefix-sum.md#trường-hợp-đặc-biệt-quy-hoạch-động-tổng-tập-con-sos-dp).
 
 Bài tập:
 
@@ -55,14 +55,14 @@ Bài tập:
 
 ### Tối ưu hóa DP bằng CDQ
 
-Trang chính: [Tối ưu hóa DP bằng CDQ](../../misc/cdq-divide.md#cdq-分治优化-1d1d-动态规划的转移)
+Trang chính: [Tối ưu hóa DP bằng CDQ](../../misc/cdq-divide.md#chia-để-trị-cdq-tối-ưu-hóa-chuyển-trạng-thái-quy-hoạch-động-1d1d)
 
 Tương tự như phần trước, ta xem toàn bộ quá trình DP như một chuỗi các thao tác truy vấn và cập nhật. Đối với một số bài toán, việc tính toán tuần tự có độ phức tạp quá cao; ta có thể xử lý ngoại tuyến (offline) toàn bộ quá trình truy vấn và cập nhật, sử dụng chia để trị CDQ để tăng tốc độ tính toán.
 
 Tối ưu hóa DP bằng CDQ cũng thường gặp trong các dạng bài toán sau:
 
--   [Tối ưu hóa DP bằng bao lồi dựa trên CDQ](./slope.md#二分cdq平衡树优化-dp)
--   [Tối ưu hóa DP có tính đơn điệu điểm quyết định bằng chia để trị](./quadrangle.md#分治)
+-   [Tối ưu hóa DP bằng bao lồi dựa trên CDQ](./slope.md#tối-ưu-hóa-dp-bằng-tìm-kiếm-nhị-phân--cdq--cây-cân-bằng)
+-   [Tối ưu hóa DP có tính đơn điệu điểm quyết định bằng chia để trị](./quadrangle.md#chia-để-trị)
 
 ### Tối ưu hóa DP bằng nâng nhị phân
 
@@ -132,7 +132,7 @@ $$
 f(n) = F^n(f(0))
 $$
 
-nhằm thu được đáp án cuối cùng. Do thao tác đơn lẻ $F$ thường có thể viết dưới dạng ma trận, nên phương pháp tối ưu này thường được gọi là tối ưu hóa DP bằng lũy thừa nhanh ma trận. Thực tế, bất kỳ phép biến đổi nào thỏa mãn tính chất kết hợp (tức là bất kỳ phần tử nào trong một [vị nhóm (Monoid)](../../math/algebra/basic.md#群)) đều có thể áp dụng phương pháp này để tăng tốc.
+nhằm thu được đáp án cuối cùng. Do thao tác đơn lẻ $F$ thường có thể viết dưới dạng ma trận, nên phương pháp tối ưu này thường được gọi là tối ưu hóa DP bằng lũy thừa nhanh ma trận. Thực tế, bất kỳ phép biến đổi nào thỏa mãn tính chất kết hợp (tức là bất kỳ phần tử nào trong một [vị nhóm (Monoid)](../../math/algebra/basic.md#nhóm)) đều có thể áp dụng phương pháp này để tăng tốc.
 
 Bài tập:
 
@@ -154,7 +154,7 @@ Bài tập:
 
 ### Tối ưu hóa DP bằng nội suy Lagrange
 
-Trang liên quan: [Nội suy Lagrange](../../math/numerical/interp.md#lagrange-插值法)
+Trang liên quan: [Nội suy Lagrange](../../math/numerical/interp.md#phương-pháp-nội-suy-lagrange)
 
 Hàm trạng thái $f(i,j)$ của một số bài toán DP là một hàm đa thức bậc $k$ theo $j$. Khi đó, ta có thể tính trực tiếp giá trị của nó tại $k+1$ điểm bằng cách vét cạn, rồi thông qua nội suy Lagrange để tìm ra biểu thức của $f(i,\cdot)$, từ đó tối ưu phép chuyển trạng thái hoặc thậm chí thu được ngay đáp án.
 
@@ -170,7 +170,7 @@ Ngoài việc tối ưu phép chuyển trạng thái, ta còn có thể giảm �
 
 ### DP lồng DP và tối tiểu hóa DFA
 
-Trang chính: [DP lồng DP](../dp-of-dp.md), [Tối tiểu hóa DFA](../../misc/fsm.md#dfa-最小化)
+Trang chính: [DP lồng DP](../dp-of-dp.md), [Tối tiểu hóa DFA](../../misc/fsm.md#tối-thiểu-hóa-dfa)
 
 Hàm trạng thái của một số bài toán DP có thể viết dưới dạng $f(i,x)$, nhưng phép chuyển trạng thái của bản thân $x$ lại khá phức tạp, thậm chí có thể phụ thuộc vào một bài toán DP khác. Đối với dạng bài toán này, trước tiên ta có thể xây dựng automat cho phép chuyển của trạng thái $x$, dùng tối tiểu hóa DFA để giảm số lượng trạng thái, sau đó mới thực hiện DP ở tầng ngoài.
 

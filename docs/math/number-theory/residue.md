@@ -49,7 +49,7 @@ Trường hợp modulo lũy thừa số nguyên tố lẻ tương đối đơn g
     g^{ky} \equiv g^{\operatorname{ind}_g a}\pmod m.
     $$
     
-    Trong đó, $\operatorname{ind}_g a$ là logarit rời rạc. Theo [tính chất của cấp](./primitive-root.md#幂的循环结构) và $\delta_m(g)=\varphi(m)$, điều này tương đương với phương trình đồng dư
+    Trong đó, $\operatorname{ind}_g a$ là logarit rời rạc. Theo [tính chất của cấp](./primitive-root.md#cấu-trúc-tuần-hoàn-của-lũy-thừa) và $\delta_m(g)=\varphi(m)$, điều này tương đương với phương trình đồng dư
     
     $$
     ky \equiv \operatorname{ind}_g a \pmod{\varphi(m)}.
@@ -61,15 +61,15 @@ Trường hợp modulo lũy thừa số nguyên tố lẻ tương đối đơn g
     y \equiv y_0 + id' \pmod{\varphi(m)},~0\le y_0 < d',~i=0,1,\cdots,d-1.
     $$
     
-    Từ đó, ta gần như thu được toàn bộ nội dung của định lý; điều duy nhất cần giải thích thêm là điều kiện kiểm tra $a^{d'} \equiv 1 \pmod m$. Theo [tính chất 3 của cấp](./primitive-root.md#幂的循环结构), ta có
+    Từ đó, ta gần như thu được toàn bộ nội dung của định lý; điều duy nhất cần giải thích thêm là điều kiện kiểm tra $a^{d'} \equiv 1 \pmod m$. Theo [tính chất 3 của cấp](./primitive-root.md#cấu-trúc-tuần-hoàn-của-lũy-thừa), ta có
     
     $$
     \delta_m(a) = \delta_m(g^{\operatorname{ind}_g a}) = \dfrac{\varphi(m)}{\gcd(\varphi(m),\operatorname{ind}_g a)}.
     $$
     
-    Mặt khác, phương trình có nghiệm khi và chỉ khi $d\mid \operatorname{ind}_g a$, tức là $\delta_m(a)\mid d'$. Theo [tính chất 2 của cấp](./primitive-root.md#幂的循环结构), điều này tương đương với điều kiện kiểm tra nói trên.
+    Mặt khác, phương trình có nghiệm khi và chỉ khi $d\mid \operatorname{ind}_g a$, tức là $\delta_m(a)\mid d'$. Theo [tính chất 2 của cấp](./primitive-root.md#cấu-trúc-tuần-hoàn-của-lũy-thừa), điều này tương đương với điều kiện kiểm tra nói trên.
 
-Trường hợp modulo là lũy thừa của $2$ khá đặc biệt. Để xử lý trường hợp này, cần dùng đến một [kết luận](./primitive-root.md#递推公式) về cấu trúc hệ thặng dư thu gọn modulo $2^e$: mọi số lẻ $a$ đều đồng dư duy nhất với một số nguyên có dạng $(-1)^s5^r\bmod 2^e$, trong đó $s\in\{0,1\}$ và $0\le r < 2^{e-2}$. Nhờ kết quả này, ta thu được định lý sau:
+Trường hợp modulo là lũy thừa của $2$ khá đặc biệt. Để xử lý trường hợp này, cần dùng đến một [kết luận](./primitive-root.md#công-thức-truy-hồi) về cấu trúc hệ thặng dư thu gọn modulo $2^e$: mọi số lẻ $a$ đều đồng dư duy nhất với một số nguyên có dạng $(-1)^s5^r\bmod 2^e$, trong đó $s\in\{0,1\}$ và $0\le r < 2^{e-2}$. Nhờ kết quả này, ta thu được định lý sau:
 
 ???+ note "Định lý"
     Cho số nguyên $k\ge 2$, số lẻ $a$ và số nguyên dương $m=2^e$ với $e \ge 2$. Khi đó, nếu $k$ lẻ, ta có:
@@ -116,18 +116,18 @@ Trường hợp modulo là lũy thừa của $2$ khá đặc biệt. Để xử 
     
         Kết hợp cả hai ta thu được nghiệm tổng quát của phương trình ban đầu.
 
-Như vậy bài toán kiểm tra thặng dư bậc $k$ dưới các modulo khác nhau đã được giải quyết hoàn toàn. Các nội dung như ký hiệu Legendre và luật thuận nghịch bậc hai trong thặng dư bậc hai cũng có thể được tổng quát hóa lên trường hợp thặng dư bậc cao, nhưng điều này không dễ dàng và cần sử dụng đến các khái niệm như [trường chia đường tròn](../algebra/field-theory.md#分圆域). Trong lý thuyết số đại số, luật thuận nghịch bậc hai cuối cùng có thể được tổng quát hóa thành [luật thuận nghịch Artin](https://en.wikipedia.org/wiki/Artin_reciprocity).
+Như vậy bài toán kiểm tra thặng dư bậc $k$ dưới các modulo khác nhau đã được giải quyết hoàn toàn. Các nội dung như ký hiệu Legendre và luật thuận nghịch bậc hai trong thặng dư bậc hai cũng có thể được tổng quát hóa lên trường hợp thặng dư bậc cao, nhưng điều này không dễ dàng và cần sử dụng đến các khái niệm như [trường chia đường tròn](../algebra/field-theory.md#trường-chia-đường-tròn). Trong lý thuyết số đại số, luật thuận nghịch bậc hai cuối cùng có thể được tổng quát hóa thành [luật thuận nghịch Artin](https://en.wikipedia.org/wiki/Artin_reciprocity).
 
 ## Căn đơn vị
 
-Là một trường hợp đặc biệt của căn bậc $k$, mục này thảo luận về khái niệm căn đơn vị bậc $k$ (và căn đơn vị nguyên thủy bậc $k$). Có thể xem nó như sự tương ứng trong hệ thặng dư thu gọn $\mathbf Z_m^*$ modulo $m$ của khái niệm [căn đơn vị](../complex.md#单位根) bậc $k$ trên trường số phức $\mathbf C$. Khi modulo $m$ phù hợp, việc dùng căn đơn vị nguyên thủy bậc $k$ modulo $m$ thay cho nghiệm phức $\omega_k$ có thể tăng tốc tính toán.
+Là một trường hợp đặc biệt của căn bậc $k$, mục này thảo luận về khái niệm căn đơn vị bậc $k$ (và căn đơn vị nguyên thủy bậc $k$). Có thể xem nó như sự tương ứng trong hệ thặng dư thu gọn $\mathbf Z_m^*$ modulo $m$ của khái niệm [căn đơn vị](../complex.md#căn-đơn-vị) bậc $k$ trên trường số phức $\mathbf C$. Khi modulo $m$ phù hợp, việc dùng căn đơn vị nguyên thủy bậc $k$ modulo $m$ thay cho nghiệm phức $\omega_k$ có thể tăng tốc tính toán.
 
 Tương tự trường hợp trường số phức, ta có định nghĩa sau:
 
 ???+ abstract "Căn đơn vị bậc $k$ modulo $m$"
     Đối với modulo $m$, căn bậc $k$ của phần tử $1$ được gọi là **căn đơn vị bậc $k$ modulo $m$** ($k$-th root of unity modulo $m$). Đặc biệt, nếu $x$ là một căn đơn vị bậc $k$ modulo $m$ và nó không phải là căn đơn vị bậc $k' < k$ nào modulo $m$, thì $x$ còn được gọi là **căn đơn vị nguyên thủy bậc $k$ modulo $m$** ($k$-th primitive root of unity modulo $m$).
 
-So sánh với [định nghĩa căn nguyên thủy](./primitive-root.md#原根), ta thấy căn nguyên thủy $g$ chính là căn đơn vị nguyên thủy bậc $\varphi(m)$ modulo $m$, trong đó $\varphi(m)$ là [hàm Euler](./euler-totient.md).
+So sánh với [định nghĩa căn nguyên thủy](./primitive-root.md#căn-nguyên-thủy), ta thấy căn nguyên thủy $g$ chính là căn đơn vị nguyên thủy bậc $\varphi(m)$ modulo $m$, trong đó $\varphi(m)$ là [hàm Euler](./euler-totient.md).
 
 Khi căn đơn vị nguyên thủy bậc $k$ modulo $m$ tồn tại, tính chất đại số của nó giống với căn đơn vị nguyên thủy phức bậc $k$ là $\omega_k$, nên có thể thay thế $\omega_k$ để thực hiện nhiều phép tính khác nhau. Ví dụ, áp dụng nó vào [Biến đổi Fourier nhanh (FFT)](../poly/fft.md) sẽ thu được [Biến đổi số học nhanh (NTT)](../poly/ntt.md) trên trường hữu hạn[^fnnt].
 
@@ -136,9 +136,9 @@ Khi căn đơn vị nguyên thủy bậc $k$ modulo $m$ tồn tại, tính chấ
 Trong trường số phức, căn đơn vị (nguyên thủy) bậc bất kỳ đều tồn tại. Tuy nhiên, căn đơn vị (nguyên thủy) trong lý thuyết số thì không phải lúc nào cũng như vậy.
 
 ???+ note "Tính chất"
-    Đối với modulo $m$, gọi $\lambda(m)$ là [hàm Carmichael](./primitive-root.md#carmichael-函数) của nó, ta có:
+    Đối với modulo $m$, gọi $\lambda(m)$ là [hàm Carmichael](./primitive-root.md#hàm-carmichael) của nó, ta có:
     
-    1.  Mọi số nguyên $a$ nguyên tố cùng nhau với $m$ đều là căn đơn vị nguyên thủy bậc $\delta_m(a)$ modulo $m$, trong đó $\delta_m(a)$ là [cấp](./primitive-root.md#阶) của $a$ modulo $m$.
+    1.  Mọi số nguyên $a$ nguyên tố cùng nhau với $m$ đều là căn đơn vị nguyên thủy bậc $\delta_m(a)$ modulo $m$, trong đó $\delta_m(a)$ là [cấp](./primitive-root.md#bậc) của $a$ modulo $m$.
     2.  Phần tử $a$ là căn đơn vị bậc $k$ modulo $m$, và $k'$ là bội bất kỳ của $k$, thì $a$ cũng là căn đơn vị bậc $k'$ modulo $m$.
     3.  Phần tử $a$ là căn đơn vị (nguyên thủy) bậc $k$ modulo $m$, thì phần tử $a^{\ell}$ là căn đơn vị (tương ứng, nguyên thủy) bậc $\dfrac{k}{\gcd(k,\ell)}$ modulo $m$.
     4.  Khi $k'$ duyệt qua các ước của $k$, tất cả các căn đơn vị nguyên thủy bậc $k'$ modulo $m$ tạo thành một phân hoạch của tập các căn đơn vị bậc $k$ modulo $m$. Hơn nữa, với $\ell\perp k$, ánh xạ $x\mapsto x^\ell$ tạo ra một song ánh giữa các căn đơn vị bậc $k$, đồng thời bảo toàn phân hoạch nói trên: nó ánh xạ căn đơn vị nguyên thủy bậc $k'\mid k$ thành căn đơn vị nguyên thủy bậc $k'$.
@@ -148,7 +148,7 @@ Trong trường số phức, căn đơn vị (nguyên thủy) bậc bất kỳ �
 ??? note "Chứng minh"
     Theo định nghĩa của cấp, mọi số nguyên $a$ nguyên tố cùng nhau với $m$ đều là căn đơn vị nguyên thủy bậc $\delta_m(a)$ modulo $m$, trong đó $\delta_m(a)$ là cấp của $a$ modulo $m$. Ngược lại, nếu $a$ là căn đơn vị bậc $k$ modulo $m$, thì $\gcd(a^k,m)=1$, suy ra $\gcd(a,m)=1$. Do đó, $a$ là căn đơn vị (nguyên thủy) modulo $m$ khi và chỉ khi $a$ nguyên tố cùng nhau với $m$. Đây chính là tính chất 1.
     
-    Kiểm tra trực tiếp theo định nghĩa thấy rằng miễn là $k\mid k'$, từ $a^k\equiv 1\pmod m$ có thể suy ra $a^{k'}\equiv 1\pmod m$, đây chính là tính chất 2. Theo [tính chất của cấp](./primitive-root.md#幂的循环结构), ta có
+    Kiểm tra trực tiếp theo định nghĩa thấy rằng miễn là $k\mid k'$, từ $a^k\equiv 1\pmod m$ có thể suy ra $a^{k'}\equiv 1\pmod m$, đây chính là tính chất 2. Theo [tính chất của cấp](./primitive-root.md#cấu-trúc-tuần-hoàn-của-lũy-thừa), ta có
     
     $$
     \delta_m(a^\ell) = \dfrac{\delta_m(a)}{\gcd(\delta_m(a),\ell)}.
@@ -172,7 +172,7 @@ Trong trường số phức, căn đơn vị (nguyên thủy) bậc bất kỳ �
     
     Do đó, $a^{k'}$ là căn đơn vị nguyên thủy bậc $k$. Mặt khác, theo định nghĩa của hàm Carmichael, cấp của mọi $x\perp m$ đều là ước của $\lambda(m)$. Từ đó thu được tính chất 5.
     
-    Gần như lặp lại chứng minh của [định lý kiểm tra căn nguyên thủy](./primitive-root.md#原根判定定理), ta có thể thu được tính chất 6. Phương pháp kiểm tra này thực chất là đang kiểm chứng $\delta_m(a)=k$.
+    Gần như lặp lại chứng minh của [định lý kiểm tra căn nguyên thủy](./primitive-root.md#định-lý-kiểm-tra-căn-nguyên-thủy), ta có thể thu được tính chất 6. Phương pháp kiểm tra này thực chất là đang kiểm chứng $\delta_m(a)=k$.
 
 Từ các tính chất này có thể thấy, so với trường hợp tồn tại căn nguyên thủy, $\lambda$-căn nguyên thủy modulo $m$ đóng vai trò nền tảng tương tự. Điểm khác với căn nguyên thủy là các lũy thừa của $\lambda$-căn nguyên thủy không thể dùng để sinh ra toàn bộ căn đơn vị modulo $m$. Dù vậy, vì mật độ của $\lambda$-căn nguyên thủy không hề thấp[^lambda-density], nếu thực sự cần tìm một căn đơn vị nguyên thủy bậc $k$, ta có thể tìm ngẫu nhiên một $\lambda$-căn nguyên thủy trước, rồi thông qua phép tính lũy thừa để thu được một căn đơn vị nguyên thủy bậc $k$.
 
@@ -218,15 +218,15 @@ Việc dùng căn đơn vị bậc $k$ để sinh ra toàn bộ các căn bậc 
     
     có nghiệm. Lấy lũy thừa cơ số $g$ cho điều kiện này, ta được $a^x\equiv b\pmod{m}$, tức là $b$ có thể biểu diễn dưới dạng lũy thừa của $a$.
 
-Định lý này chỉ ra rằng khi căn nguyên thủy tồn tại, tập hợp tất cả căn đơn vị bậc $k$ thể hiện cấu trúc của một [nhóm cyclic](../algebra/group-theory.md#循环群), và căn đơn vị nguyên thủy bậc $k$ chính là phần tử sinh của nhóm cyclic đó. Phần sau sẽ cho thấy thuật toán Tonelli–Shanks đã tận dụng chính điểm này để tăng tốc phần tính logarit rời rạc trong phép khai căn.
+Định lý này chỉ ra rằng khi căn nguyên thủy tồn tại, tập hợp tất cả căn đơn vị bậc $k$ thể hiện cấu trúc của một [nhóm cyclic](../algebra/group-theory.md#nhóm-cyclic), và căn đơn vị nguyên thủy bậc $k$ chính là phần tử sinh của nhóm cyclic đó. Phần sau sẽ cho thấy thuật toán Tonelli–Shanks đã tận dụng chính điểm này để tăng tốc phần tính logarit rời rạc trong phép khai căn.
 
 ## Khai căn theo modulo
 
-Cuối cùng, bài viết này thảo luận về cách tìm căn bậc $k$. Với trường hợp $k=2$, có [rất nhiều thuật toán hiệu quả](./quad-residue.md#模意义下开平方) để thực hiện phép khai căn bậc hai theo modulo. Tuy nhiên, với $k$ tổng quát, chưa có thuật toán thời gian đa thức nào được biết đến. Mục này sẽ giới thiệu hai thuật toán phổ biến, lần lượt có thể tìm một căn bậc $k$ trong thời gian $O(m^{1/2})$ và $O(m^{1/4+\varepsilon})$. Nhờ Định lý thặng dư Trung Hoa luôn có thể quy bài toán về trường hợp modulo lũy thừa số nguyên tố, do đó mục này chủ yếu thảo luận cách giải cho trường hợp modulo lũy thừa số nguyên tố.
+Cuối cùng, bài viết này thảo luận về cách tìm căn bậc $k$. Với trường hợp $k=2$, có [rất nhiều thuật toán hiệu quả](./quad-residue.md#khai-căn-bậc-hai-theo-modulo) để thực hiện phép khai căn bậc hai theo modulo. Tuy nhiên, với $k$ tổng quát, chưa có thuật toán thời gian đa thức nào được biết đến. Mục này sẽ giới thiệu hai thuật toán phổ biến, lần lượt có thể tìm một căn bậc $k$ trong thời gian $O(m^{1/2})$ và $O(m^{1/4+\varepsilon})$. Nhờ Định lý thặng dư Trung Hoa luôn có thể quy bài toán về trường hợp modulo lũy thừa số nguyên tố, do đó mục này chủ yếu thảo luận cách giải cho trường hợp modulo lũy thừa số nguyên tố.
 
 ### Thuật toán ngây thơ
 
-[Phân tích](#tinh-chat) về tính chất của thặng dư bậc $k$ ở phần trước thực chất đã chỉ ra một phương pháp giải căn bậc $k$ dưới modulo lũy thừa số nguyên tố. Nói chính xác, phần trước giải quyết trường hợp số bị khai căn $a$ và modulo $m$ nguyên tố cùng nhau. Quy trình thuật toán được tóm tắt như sau:
+[Phân tích](#tính-chất) về tính chất của thặng dư bậc $k$ ở phần trước thực chất đã chỉ ra một phương pháp giải căn bậc $k$ dưới modulo lũy thừa số nguyên tố. Nói chính xác, phần trước giải quyết trường hợp số bị khai căn $a$ và modulo $m$ nguyên tố cùng nhau. Quy trình thuật toán được tóm tắt như sau:
 
 -   Khi $m=p^e$ là lũy thừa số nguyên tố lẻ, gọi $g$ là một căn nguyên thủy modulo $m$. Khi đó, phương trình $x^k\equiv a\pmod m$ có thể chuyển về phương trình đồng dư tuyến tính
 
@@ -234,7 +234,7 @@ Cuối cùng, bài viết này thảo luận về cách tìm căn bậc $k$. V�
     ky \equiv \operatorname{ind}_g a \pmod{\varphi(m)}.
     $$
 
-    Trong đó, $\operatorname{ind}_g a$ có thể tìm bằng [thuật toán BSGS](./discrete-logarithm.md#大步小步算法), còn toàn bộ nghiệm của [phương trình đồng dư tuyến tính](./linear-equation.md) có thể tìm dễ dàng. Từ đó thu được tất cả các căn bậc $k$ của $a$ là $x\equiv g^y\pmod m$.
+    Trong đó, $\operatorname{ind}_g a$ có thể tìm bằng [thuật toán BSGS](./discrete-logarithm.md#thuật-toán-bước-lớn-bước-nhỏ-baby-step-giant-step), còn toàn bộ nghiệm của [phương trình đồng dư tuyến tính](./linear-equation.md) có thể tìm dễ dàng. Từ đó thu được tất cả các căn bậc $k$ của $a$ là $x\equiv g^y\pmod m$.
 
     Ngoài ra, còn có một hướng tiếp cận tương tự khác. Cũng đặt $x\equiv g^y\pmod m$, ta có thể biến đổi thành
 
@@ -274,7 +274,7 @@ Cài đặt tham khảo tìm căn bậc $k$ theo modulo nguyên tố như sau: (
 
 ### Thuật toán Tonelli–Shanks cải tiến
 
-Bằng cách tổng quát hóa phù hợp [thuật toán Tonelli–Shanks](./quad-residue.md#tonellishanks-算法) dùng cho khai căn bậc hai theo modulo, ta có thể giải quyết phép khai căn dưới modulo lũy thừa số nguyên tố. Một cách tổng quát hóa khá trực tiếp là thuật toán Adleman–Manders–Miller[^amm], nhưng độ phức tạp của nó vẫn chưa đủ tốt[^amm-comp]. Mục này giới thiệu thuật toán Tonelli–Shanks cải tiến do sugarknri, Min\_25, 37zigen và những người khác đề xuất. Nó có thể tìm một căn bậc $k$ trong thời gian $O(m^{1/4+\varepsilon})$.
+Bằng cách tổng quát hóa phù hợp [thuật toán Tonelli–Shanks](./quad-residue.md#thuật-toán-tonellishanks) dùng cho khai căn bậc hai theo modulo, ta có thể giải quyết phép khai căn dưới modulo lũy thừa số nguyên tố. Một cách tổng quát hóa khá trực tiếp là thuật toán Adleman–Manders–Miller[^amm], nhưng độ phức tạp của nó vẫn chưa đủ tốt[^amm-comp]. Mục này giới thiệu thuật toán Tonelli–Shanks cải tiến do sugarknri, Min\_25, 37zigen và những người khác đề xuất. Nó có thể tìm một căn bậc $k$ trong thời gian $O(m^{1/4+\varepsilon})$.
 
 Ý tưởng cốt lõi của thuật toán Tonelli–Shanks là đưa việc giải logarit rời rạc vào trong nhóm có cấp $2^e$, từ đó giảm độ phức tạp thời gian. Tương tự, đối với logarit rời rạc trong nhóm có cấp lũy thừa số nguyên tố $p^e$ bất kỳ, ta cũng có thể giải khá hiệu quả, nhưng độ phức tạp của thuật toán là $\Omega\left(\sqrt{p}\right)$. Thuật toán Adleman–Manders–Miller tách việc giải căn bậc $k$ thành nhiều bài toán tính logarit rời rạc trong các nhóm cấp lũy thừa số nguyên tố, nhưng bị giới hạn bởi kích thước ước nguyên tố lớn nhất $p_\text{max}(k)$ của $k$, nên độ phức tạp thuật toán vẫn là $\Omega\left(\sqrt{p_\text{max}(k)}\right)$. Thuật toán trong mục này cải tiến thêm quy trình đó, tránh việc phải tính logarit rời rạc đối với các ước nguyên tố lớn, từ đó khống chế được độ phức tạp tổng thể xuống còn $O(m^{1/4+\varepsilon})$.
 
@@ -300,7 +300,7 @@ $$
 x^d\equiv x^{k\ell} \equiv a^{\ell} =: b \pmod{m}.
 $$
 
-Dấu đồng dư ngoài cùng bên trái sử dụng [Định lý Euler](./fermat.md#欧拉定理) và quan hệ đồng dư sau: ($c\in\mathbf Z$)
+Dấu đồng dư ngoài cùng bên trái sử dụng [Định lý Euler](./fermat.md#định-lý-euler) và quan hệ đồng dư sau: ($c\in\mathbf Z$)
 
 $$
 k\ell = d\left(\frac{k}{d}\ell\right) = d\left(c\dfrac{\varphi(m)}{d}+1\right) \equiv d \pmod{\varphi(m)}.
@@ -362,7 +362,7 @@ Khi $B=\sqrt{(s-e)p}$, tổng độ phức tạp thời gian đạt cực tiểu
 
 Trước tiên xét việc tính một căn bậc $p^e$ đơn lẻ. Tìm phi thặng dư bậc $p$ chỉ cần kiểm tra kỳ vọng $O(1)$ số, tổng độ phức tạp thời gian là $O(\log m)$. Tính các giá trị $s,r,\zeta,\eta,b^{qr}$ mỗi thứ chỉ cần thời gian $O(\log m)$. Khi tính $h$, mỗi chữ số cần tính lũy thừa trong thời gian $O(\log m)$, tổng cộng có $(s-e)$ chữ số, do đó tổng độ phức tạp thời gian là $O((s-e)\log m)$. Phần trước đã chỉ ra rằng tổng thời gian cho phần tiền xử lý và $(s-e)$ lần truy vấn logarit rời rạc là $O\left(\sqrt{(s-e)p}\right)$. Vì $s-e\in O(\log m)$ nên độ phức tạp thời gian để tính một căn bậc $p^e$ đơn lẻ là $O(p^{1/2+\varepsilon})$. Đặc biệt, khi $s=e$, độ phức tạp thời gian có thể giảm tiếp xuống còn $O(\log m)$.
 
-Tiếp theo, có thể xét tổng độ phức tạp thời gian của thuật toán. Độ phức tạp thời gian tính $\varphi(m),d,\ell$ đều là $O(\log m)$. Ngay sau đó cần phân tích thừa số nguyên tố $d=\prod_p{p^e}$; bước này sử dụng [thuật toán Pollard Rho](./pollard-rho.md#pollard-rho-算法) có thể hoàn thành trong thời gian $O(m^{1/4})$. Cuối cùng, tổng độ phức tạp thời gian khi lần lượt tìm căn bậc $p^e$ là
+Tiếp theo, có thể xét tổng độ phức tạp thời gian của thuật toán. Độ phức tạp thời gian tính $\varphi(m),d,\ell$ đều là $O(\log m)$. Ngay sau đó cần phân tích thừa số nguyên tố $d=\prod_p{p^e}$; bước này sử dụng [thuật toán Pollard Rho](./pollard-rho.md#thuật-toán-pollard-rho) có thể hoàn thành trong thời gian $O(m^{1/4})$. Cuối cùng, tổng độ phức tạp thời gian khi lần lượt tìm căn bậc $p^e$ là
 
 $$
 O\left(\sum_{e < s}p^{1/2+\varepsilon}\right).
@@ -432,7 +432,7 @@ Cài đặt tham khảo tìm toàn bộ căn bậc $k$ dưới một modulo bấ
 
 [^fnnt]: Thực ra, modulo $m$ không nhất thiết phải là số nguyên tố. Miễn là $a$ là căn đơn vị nguyên thủy bậc $k=2^e$ modulo $m$, nó có thể dùng cho biến đổi số học nhanh modulo $m$. Tuy nhiên, do giá trị $2^e$ cần xử lý thường khá lớn, điều này có nghĩa là mọi ước nguyên tố trong $m$ đều có dạng $c2^e+1$. Vì vậy, bản thân từng ước nguyên tố đã rất lớn, còn modulo $m$ thường sẽ lớn hơn nữa, do đó trường hợp modulo tổng quát không phổ biến bằng trường hợp modulo nguyên tố.
 
-[^lambda-density]: Theo [các kết luận liên quan đến số lượng căn nguyên thủy](./primitive-root.md#原根个数), số lượng $\lambda$-căn nguyên thủy đúng bằng $\varphi(\lambda(m))$, trong đó $\varphi(\cdot)$ và $\lambda(\cdot)$ lần lượt là hàm Euler và hàm Carmichael. Vì đối với hầu hết mọi số nguyên $m$, đều có $\lambda(m)/m = \exp(-(1+o(1))\log\log m\log\log\log m)$, và tồn tại $C > 0$ sao cho với mọi số nguyên $m > 2$, đều có $\varphi(m)/m \ge C / \log\log m$, nên đối với hầu hết mọi số nguyên $m$, đều có $\varphi(\lambda(m))/m = \exp(-(1+o(1))\log\log m\log\log\log m)$. Trong đó, $o(1)$ ở hệ số phần mũ đã hấp thụ đóng góp của thừa số $\varphi(\lambda(m))/\lambda(m)$. Do đó, $\lambda$-căn nguyên thủy có thể được tìm thấy trong kỳ vọng $\exp((1+o(1))\log\log m\log\log\log m)$ lần thử. Về ước lượng của hàm Euler, có thể tham khảo bài báo Rosser, J. Barkley, and Lowell Schoenfeld. "Approximate formulas for some functions of prime numbers." Illinois Journal of Mathematics 6, no. 1 (1962): 64-94. Về ước lượng của hàm Carmichael, có thể tham khảo bài báo Erdos, Paul, Carl Pomerance, and Eric Schmutz. "Carmichael’s lambda function." Acta Arith 58, no. 4 (1991): 363-385.
+[^lambda-density]: Theo [các kết luận liên quan đến số lượng căn nguyên thủy](./primitive-root.md#số-lượng-căn-nguyên-thủy), số lượng $\lambda$-căn nguyên thủy đúng bằng $\varphi(\lambda(m))$, trong đó $\varphi(\cdot)$ và $\lambda(\cdot)$ lần lượt là hàm Euler và hàm Carmichael. Vì đối với hầu hết mọi số nguyên $m$, đều có $\lambda(m)/m = \exp(-(1+o(1))\log\log m\log\log\log m)$, và tồn tại $C > 0$ sao cho với mọi số nguyên $m > 2$, đều có $\varphi(m)/m \ge C / \log\log m$, nên đối với hầu hết mọi số nguyên $m$, đều có $\varphi(\lambda(m))/m = \exp(-(1+o(1))\log\log m\log\log\log m)$. Trong đó, $o(1)$ ở hệ số phần mũ đã hấp thụ đóng góp của thừa số $\varphi(\lambda(m))/\lambda(m)$. Do đó, $\lambda$-căn nguyên thủy có thể được tìm thấy trong kỳ vọng $\exp((1+o(1))\log\log m\log\log\log m)$ lần thử. Về ước lượng của hàm Euler, có thể tham khảo bài báo Rosser, J. Barkley, and Lowell Schoenfeld. "Approximate formulas for some functions of prime numbers." Illinois Journal of Mathematics 6, no. 1 (1962): 64-94. Về ước lượng của hàm Carmichael, có thể tham khảo bài báo Erdos, Paul, Carl Pomerance, and Eric Schmutz. "Carmichael’s lambda function." Acta Arith 58, no. 4 (1991): 363-385.
 
 [^amm]: Bài báo gốc xem tại Adleman, Leonard, Kenneth Manders, and Gary Miller. "On taking roots in finite fields." In 18th Annual Symposium on Foundations of Computer Science (sfcs 1977), pp. 175-178. IEEE Computer Society, 1977. Một phần giới thiệu dễ đọc hơn có thể xem tại Cao, Zhengjun, Qian Sha, and Xiao Fan. "Adleman-Manders-Miller root extraction method revisited." In International Conference on Information Security and Cryptology, pp. 77-85. Berlin, Heidelberg: Springer Berlin Heidelberg, 2011.
 

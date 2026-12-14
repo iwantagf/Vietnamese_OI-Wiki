@@ -4,7 +4,7 @@ author: Ir1d, ouuan, qinggniq, i-Yirannn, minghu6
 
 ### Tập ký tự
 
-Một **tập ký tự** $\Sigma$ là một tập hợp được thiết lập quan hệ [toàn thứ tự](../math/order-theory.md#偏序集), nói cách khác, hai phần tử bất kỳ khác nhau $\alpha$ và $\beta$ trong $\Sigma$ đều có thể so sánh lớn nhỏ, hoặc $\alpha<\beta$, hoặc $\beta<\alpha$. Các phần tử trong tập ký tự $\Sigma$ được gọi là ký tự.
+Một **tập ký tự** $\Sigma$ là một tập hợp được thiết lập quan hệ [toàn thứ tự](../math/order-theory.md#tập-sắp-thứ-tự-bộ-phận), nói cách khác, hai phần tử bất kỳ khác nhau $\alpha$ và $\beta$ trong $\Sigma$ đều có thể so sánh lớn nhỏ, hoặc $\alpha<\beta$, hoặc $\beta<\alpha$. Các phần tử trong tập ký tự $\Sigma$ được gọi là ký tự.
 
 ### Xâu ký tự
 

@@ -152,7 +152,7 @@ Chúng ta có thể sử dụng kiến thức về [Thao tác bit](../bit.md) đ
 
 Ngoài ra, `vector<bool>` và `bitset<>` còn giúp tối ưu hằng số cho chương trình; sàng Eratosthenes với độ phức tạp thời gian $O(n \log \log n)$ sau khi tối ưu bằng `bitset<>` hoặc `vector<bool>` thậm chí có hiệu năng vượt qua sàng Euler có độ phức tạp thời gian $O(n)$.
 
-Xem thêm [bitset: Kết hợp với sàng Eratosthenes](../../lang/csl/bitset.md#与埃氏筛结合).
+Xem thêm [bitset: Kết hợp với sàng Eratosthenes](../../lang/csl/bitset.md#kết-hợp-với-sàng-eratosthenes).
 
 #### Sàng phân khối
 
@@ -548,7 +548,7 @@ $f_i$ biểu thị tổng các ước của $i$, $g_i$ biểu thị tổng $p^0+
 
 ## Hàm nhân tính tổng quát
 
-Nếu một [hàm nhân tính](./basic.md#积性函数) $f$ thỏa mãn: với mọi số nguyên tố $p$ và số nguyên dương $k$, có thể tính $f(p^k)$ trong thời gian đa thức bậc thấp theo $k$, thì có thể sàng ra các giá trị $f(1),f(2),\dots,f(n)$ trong thời gian $O(n)$.
+Nếu một [hàm nhân tính](./basic.md#hàm-nhân-tính) $f$ thỏa mãn: với mọi số nguyên tố $p$ và số nguyên dương $k$, có thể tính $f(p^k)$ trong thời gian đa thức bậc thấp theo $k$, thì có thể sàng ra các giá trị $f(1),f(2),\dots,f(n)$ trong thời gian $O(n)$.
 
 Giả sử phân tích thừa số nguyên tố của hợp số $n$ là $\prod_{i=1}^k p_i^{\alpha_i}$, trong đó $p_1<p_2<\dots<p_k$ là các số nguyên tố, trong sàng tuyến tính ta lưu $g_n=p_1^{\alpha_1}$; nếu $n$ bị sàng bởi $x\cdot p$ ($p$ là số nguyên tố), thì $g$ thỏa mãn công thức truy hồi sau:
 

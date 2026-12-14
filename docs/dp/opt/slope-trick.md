@@ -217,7 +217,7 @@ $$
 ??? example "Giải thích hình minh họa"
     Như minh họa trong hình, để tìm tích chập cận dưới $h$ của $f$ và $g$, ta có thể coi mỗi điểm trên đồ thị của $f$ (đường nét đứt màu đỏ ở hình thứ ba) như gốc tọa độ, và vẽ đồ thị của $g$ (đường nét đứt màu xanh ở hình thứ ba) trong hệ tọa độ tương ứng. Khi gốc tọa độ di chuyển dọc theo đồ thị của $f$, đường bao quỹ đạo di chuyển của đồ thị (epigraph) của $g$ (tức bao lồi dưới) chính là đồ thị của $h$. Có thể thấy, mỗi đoạn độ dốc của $h$ đều hoặc là một đoạn độ dốc của $f$, hoặc là một đoạn độ dốc của $g$: chúng chỉ được sắp xếp lại theo thứ tự độ lớn của độ dốc. Trong quá trình này, vai trò của $f$ và $g$ có thể hoán đổi cho nhau, tức là cho đồ thị của $f$ di chuyển dọc theo đồ thị của $g$ thì kết quả thu được vẫn nhất quán.
 
-Về mặt trực quan hình học, $\operatorname{epi}h$ chính là [Tổng Minkowski](../../geometry/convex-hull.md#闵可夫斯基和) của $\operatorname{epi}f$ và $\operatorname{epi}g$. Nếu $f$ và $g$ đều là hàm tuyến tính từng khúc, thì $h$ cũng là hàm tuyến tính từng khúc, và các đoạn độ dốc của nó có thể xem như kết quả của việc gộp (rồi sắp xếp lại) các đoạn độ dốc của $f$ và $g$.
+Về mặt trực quan hình học, $\operatorname{epi}h$ chính là [Tổng Minkowski](../../geometry/convex-hull.md#tổng-minkowski) của $\operatorname{epi}f$ và $\operatorname{epi}g$. Nếu $f$ và $g$ đều là hàm tuyến tính từng khúc, thì $h$ cũng là hàm tuyến tính từng khúc, và các đoạn độ dốc của nó có thể xem như kết quả của việc gộp (rồi sắp xếp lại) các đoạn độ dốc của $f$ và $g$.
 
 ??? note "Chứng minh"
     Giả sử $f,g$ đều là hàm lồi, $h$ là tích chập cận dưới của chúng. Giả sử $x_1<x_2$ và $\alpha\in(0,1)$. Theo định nghĩa tích chập cận dưới, với mọi $\varepsilon>0$, tồn tại $y_i,z_i\in\mathbf R$ sao cho $y_i+z_i=x_i$ và
@@ -407,7 +407,7 @@ Bài tập mẫu:
     1.  Dịch chuyển toàn bộ các đoạn độ dốc âm sang trái $h$ đơn vị, dịch chuyển toàn bộ các đoạn độ dốc dương sang phải $h$ đơn vị;
     2.  Chèn hai lần giá trị $a_i$.
     
-    Rõ ràng, đối với bài toán này, việc duy trì riêng các đoạn độ dốc âm và dương sẽ thuận tiện hơn. Vì các thao tác chủ yếu tập trung quanh đoạn có độ dốc bằng không, nên ta nghĩ đến việc sử dụng [Hai heap đối đỉnh](../../ds/binary-heap.md#对顶堆), tức là lần lượt dùng max-heap và min-heap để duy trì các điểm gãy của đoạn độ dốc âm và đoạn độ dốc dương. Thao tác tịnh tiến toàn bộ các điểm gãy được thực hiện bằng đánh dấu lười (lazy tag). Thao tác bước hai cần chèn một giá trị $a_i$ vào mỗi heap; hơn nữa, sau khi chèn xong, đỉnh của max-heap chưa chắc vẫn nhỏ hơn hoặc bằng đỉnh của min-heap. Lúc này, chỉ cần hoán đổi hai đỉnh heap cho đến khi quan hệ thứ tự giữa hai đỉnh được thỏa mãn.
+    Rõ ràng, đối với bài toán này, việc duy trì riêng các đoạn độ dốc âm và dương sẽ thuận tiện hơn. Vì các thao tác chủ yếu tập trung quanh đoạn có độ dốc bằng không, nên ta nghĩ đến việc sử dụng [Hai heap đối đỉnh](../../ds/binary-heap.md#cặp-heap-đối-đỉnh), tức là lần lượt dùng max-heap và min-heap để duy trì các điểm gãy của đoạn độ dốc âm và đoạn độ dốc dương. Thao tác tịnh tiến toàn bộ các điểm gãy được thực hiện bằng đánh dấu lười (lazy tag). Thao tác bước hai cần chèn một giá trị $a_i$ vào mỗi heap; hơn nữa, sau khi chèn xong, đỉnh của max-heap chưa chắc vẫn nhỏ hơn hoặc bằng đỉnh của min-heap. Lúc này, chỉ cần hoán đổi hai đỉnh heap cho đến khi quan hệ thứ tự giữa hai đỉnh được thỏa mãn.
     
     Cuối cùng, xét cách cập nhật giá trị nhỏ nhất trong quá trình thao tác. Vì thao tác tịnh tiến ở bước đầu không làm thay đổi giá trị nhỏ nhất, nên chỉ cần xét thao tác hoán đổi đỉnh heap. Giả sử $\xi_{-1}>\xi_1$, khi hoán đổi đỉnh heap $\xi_{-1}$ và $\xi_1$, hàm số chuyển từ
     
@@ -439,7 +439,7 @@ Bài tập mẫu:
 
 ## Duy trì độ dốc
 
-Còn có một số bài toán mà việc duy trì độ dốc sẽ thuận tiện hơn. Loại bài toán này thường cũng có thể giải bằng tư tưởng [Tham lam quay lui](../../basic/greedy.md#后悔解法) hoặc mô phỏng luồng chi phí cực tiểu. Trong mô hình luồng chi phí cực tiểu, chi phí nhỏ nhất thường là hàm lồi của lưu lượng luồng, điều này cung cấp cơ sở cho việc sử dụng Slope Trick.
+Còn có một số bài toán mà việc duy trì độ dốc sẽ thuận tiện hơn. Loại bài toán này thường cũng có thể giải bằng tư tưởng [Tham lam quay lui](../../basic/greedy.md#cách-giải-tham-lam-hối-hận-regret-greedy) hoặc mô phỏng luồng chi phí cực tiểu. Trong mô hình luồng chi phí cực tiểu, chi phí nhỏ nhất thường là hàm lồi của lưu lượng luồng, điều này cung cấp cơ sở cho việc sử dụng Slope Trick.
 
 ### Bài tập ví dụ: Bài toán giao dịch cổ phiếu
 
@@ -477,7 +477,7 @@ Còn có một số bài toán mà việc duy trì độ dốc sẽ thuận ti�
     
     Còn cần duy trì giá trị $f_i(0)$. Vì giá trị của hàm thu được sau bước một tại $x=-1$ chính là $f_{i-1}(0)+p_i$, nên giá trị của nó tại $x=0$ chính bằng giá trị này cộng với đỉnh heap sắp bị pop ra — nó chính là độ dốc của hàm trên đoạn $[-1,0]$. Vì việc cắt bỏ không làm thay đổi giá trị của hàm tại $x=0$, nên đây chính là $f_i(0)$.
     
-    So sánh cài đặt thuật toán này với mã nguồn của [Dãy tăng với chi phí nhỏ nhất](#bai-tap-vi-du-day-tang-voi-chi-phi-nho-nhat) ở trên, có thể thấy thuật toán này tương đương với việc tìm chi phí nhỏ nhất để biến giá cổ phiếu thành một dãy không tăng.
+    So sánh cài đặt thuật toán này với mã nguồn của [Dãy tăng với chi phí nhỏ nhất](#bài-tập-ví-dụ-dãy-tăng-với-chi-phí-nhỏ-nhất) ở trên, có thể thấy thuật toán này tương đương với việc tìm chi phí nhỏ nhất để biến giá cổ phiếu thành một dãy không tăng.
     
     Độ phức tạp thời gian là $O(n\log n)$.
     

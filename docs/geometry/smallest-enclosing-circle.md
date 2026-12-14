@@ -74,7 +74,7 @@ Tiếp theo ta xét phần chính của thuật toán Welzl. Ta xáo trộn ng�
 
 Các thao tác hình học tính toán trong thuật toán Welzl khá cơ bản, chủ yếu gồm ba loại: kiểm tra vị trí tương đối giữa điểm và đường tròn, đường tròn nhận hai điểm làm đường kính, và đường tròn ngoại tiếp qua ba điểm. Hai thao tác đầu ta xin lược qua, chỉ tập trung vào thao tác thứ ba.
 
-Cho ba điểm không thẳng hàng $A=(x_A,y_A), B=(x_B,y_B), C=(x_C,y_C)$, tâm đường tròn ngoại tiếp của chúng là giao điểm của hai đường trung trực của đoạn thẳng $AB$ và $AC$, có thể tính bằng phương pháp trong [Tìm giao điểm của hai đường thẳng](./2d.md#求两条直线的交点).
+Cho ba điểm không thẳng hàng $A=(x_A,y_A), B=(x_B,y_B), C=(x_C,y_C)$, tâm đường tròn ngoại tiếp của chúng là giao điểm của hai đường trung trực của đoạn thẳng $AB$ và $AC$, có thể tính bằng phương pháp trong [Tìm giao điểm của hai đường thẳng](./2d.md#tìm-giao-điểm-của-hai-đường-thẳng).
 
 Ta cũng có thể lập hệ phương trình để giải trực tiếp. Đặt tâm đường tròn ngoại tiếp $O=(x,y)$, khi đó
 

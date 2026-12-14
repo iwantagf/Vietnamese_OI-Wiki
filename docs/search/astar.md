@@ -14,7 +14,7 @@ Khi tìm kiếm, mỗi lần thuật toán A\* lấy ra từ hàng đợi ưu ti
 
 ## Tính chất
 
-Do giá trị thực tế của $h^*(x)$ chưa được biết trong quá trình tìm kiếm, ta cần sử dụng một hàm $h(x)$ dễ tính toán làm ước lượng cho nó. Độ phức tạp thực tế của tìm kiếm A\* phụ thuộc vào tính chất của hàm ước lượng $h(x)$ này. Dễ hình dung rằng, nếu $h\equiv h^*$, nghĩa là ước lượng hoàn toàn chính xác, thì quá trình tìm kiếm sẽ đi theo đúng đường đi ngắn nhất. Ngược lại, nếu $h\equiv 0$, thuật toán A\* sẽ suy biến thành [thuật toán Dijkstra](./../graph/shortest-path.md#dijkstra-算法); khi $h\equiv 0$ và trọng số cạnh đều bằng $1$, đó chính là [BFS](./bfs.md).
+Do giá trị thực tế của $h^*(x)$ chưa được biết trong quá trình tìm kiếm, ta cần sử dụng một hàm $h(x)$ dễ tính toán làm ước lượng cho nó. Độ phức tạp thực tế của tìm kiếm A\* phụ thuộc vào tính chất của hàm ước lượng $h(x)$ này. Dễ hình dung rằng, nếu $h\equiv h^*$, nghĩa là ước lượng hoàn toàn chính xác, thì quá trình tìm kiếm sẽ đi theo đúng đường đi ngắn nhất. Ngược lại, nếu $h\equiv 0$, thuật toán A\* sẽ suy biến thành [thuật toán Dijkstra](./../graph/shortest-path.md#thuật-toán-dijkstra); khi $h\equiv 0$ và trọng số cạnh đều bằng $1$, đó chính là [BFS](./bfs.md).
 
 Giả sử đồ thị không có cạnh trọng số âm. Nếu ước lượng $h(x)$ không bao giờ vượt quá khoảng cách thực tế $h^*(x)$, tức là $0\le h\le h^*$, thì thuật toán A\* chắc chắn sẽ tìm được nghiệm tối ưu. Hàm ước lượng $h(x)$ thỏa mãn điều kiện này được gọi là **khả chấp** (admissible). Theo thảo luận ở trên, $h$ càng gần $h^*$ thì hiệu suất của thuật toán A\* tương ứng càng cao. Nói chung, trong trường hợp tệ nhất, thuật toán sẽ duyệt qua tất cả các đỉnh thỏa mãn
 

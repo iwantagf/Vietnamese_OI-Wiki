@@ -60,7 +60,7 @@ std::cout << "Hello World!" << std::endl;
 `std::cout` là lệnh xuất dữ liệu. Có thể bạn đã thấy một số chương trình C++ viết trực tiếp là `cout`.
 
 ??? note "Về tiền tố std::"
-    Về vấn đề tiền tố `std::` này, vui lòng xem ghi chú "std là gì?" ở cuối [mục này](basic.md#cin-与-cout).
+    Về vấn đề tiền tố `std::` này, vui lòng xem ghi chú "std là gì?" ở cuối [mục này](basic.md#cin-và-cout).
 
 Dấu `<<` ở giữa biểu thị dòng chảy một cách rất trực quan, thực chất nó biểu thị dữ liệu xuất ra "chảy" như thế nào. Ý nghĩa của dòng mã này là trước tiên đẩy `"Hello World!"` vào luồng xuất, sau đó đẩy tiếp `std::endl` vào luồng xuất.
 
@@ -135,13 +135,13 @@ int a = 0, b = 0, c = 0;
 #### Bài tập đơn giản
 
 1.  Viết lại đoạn mã một lần, nộp lên OJ và đạt AC.
-2.  Tham khảo thêm cú pháp nhập xuất tại [mục này](basic.md#scanf-与-printf), và thử tìm hiểu về xuất dữ liệu có định dạng trong C++.
+2.  Tham khảo thêm cú pháp nhập xuất tại [mục này](basic.md#scanf-và-printf), và thử tìm hiểu về xuất dữ liệu có định dạng trong C++.
 
 ### Lời kết và bước tiếp theo
 
 Được rồi, đến đây bạn đã nắm được một số kiến thức cơ bản nhất, phần còn lại là tìm các cú pháp tương ứng và những đặc điểm khác biệt giữa Pascal và C++.
 
-Tuy nhiên trước đó, rất khuyến khích bạn xem trước mục [Phạm vi biến: Biến toàn cục và biến cục bộ](#变量作用域全局变量与局部变量).
+Tuy nhiên trước đó, rất khuyến khích bạn xem trước mục [Phạm vi biến: Biến toàn cục và biến cục bộ](#phạm-vi-biến-biến-toàn-cục-và-biến-cục-bộ).
 
 Hãy tận dụng tốt phím <kbd>Alt</kbd>+<kbd>←</kbd> và <kbd>Alt</kbd>+<kbd>→</kbd> để quay lại và chuyển tiếp.
 
@@ -387,7 +387,7 @@ Mảng kiểu C có liên hệ mật thiết với con trỏ nên ở đây khô
 
 ### Phạm vi biến: Biến toàn cục và biến cục bộ
 
-C++ gần như có thể khai báo biến ở **bất kỳ đâu**. Vui lòng tham khảo [Phạm vi biến](var.md#变量作用域).
+C++ gần như có thể khai báo biến ở **bất kỳ đâu**. Vui lòng tham khảo [Phạm vi biến](var.md#phạm-vi-của-biến).
 
 Khi viết thủ tục/hàm trong Pascal, rất dễ quên khai báo biến cục bộ `i` hoặc `j`, mà thông thường chương trình chính lại có vòng lặp, nên phần lớn trường hợp `i` và `j` là biến toàn cục; lúc này việc thao tác với `i` trong thủ tục/hàm cực kỳ dễ gây lỗi. Tai hại hơn là nếu quên khai báo biến cục bộ loại này, trình biên dịch không hề báo lỗi và chương trình vẫn chạy được. (Rất nhiều bug khó tìm xuất phát từ đây.)
 

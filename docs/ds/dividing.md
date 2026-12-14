@@ -4,7 +4,7 @@ author: Xarfa
 
 Cây phân hoạch là một cấu trúc dữ liệu dùng để giải quyết bài toán tìm phần tử lớn thứ $K$ trên đoạn, có hằng số và độ khó tiếp cận thấp hơn nhiều so với Cây phân đoạn bền bỉ (Persistent Segment Tree). Đồng thời, cây phân hoạch gắn liền với bài toán «lớn thứ $K$», nên đây là một cấu trúc dữ liệu dựa trên sắp xếp.
 
-Kiến thức nền tảng: [Cây phân đoạn bền bỉ](persistent-seg.md#主席树)
+Kiến thức nền tảng: [Cây phân đoạn bền bỉ](persistent-seg.md#cây-chủ-tịch)
 
 ## Quá trình
 

@@ -167,7 +167,7 @@ Vấn đề nằm ở chỗ sử dụng cấu trúc dữ liệu nào để lưu 
 
 #### Lưu trữ trực tiếp
 
-Cách đơn giản nhất tất nhiên là lưu trực tiếp từng phần tử $t$ trong hệ đại diện lớp kề $T$. Một hoán vị đơn lẻ được lưu dưới dạng [ký hiệu một dòng](../permutation.md#单行记号) cần không gian đúng bằng $n$, nên độ phức tạp không gian để lưu hệ đại diện lớp kề theo cách này là $O(|T|n)$. Ưu điểm của cách làm này là độ phức tạp thời gian để truy cập một phần tử đại diện lớp kề đơn lẻ là $O(1)$, đổi lại độ phức tạp thời gian để tính toán các phần tử đại diện lớp kề này lần đầu là $O(|T|n)$.
+Cách đơn giản nhất tất nhiên là lưu trực tiếp từng phần tử $t$ trong hệ đại diện lớp kề $T$. Một hoán vị đơn lẻ được lưu dưới dạng [ký hiệu một dòng](../permutation.md#ký-hiệu-một-dòng) cần không gian đúng bằng $n$, nên độ phức tạp không gian để lưu hệ đại diện lớp kề theo cách này là $O(|T|n)$. Ưu điểm của cách làm này là độ phức tạp thời gian để truy cập một phần tử đại diện lớp kề đơn lẻ là $O(1)$, đổi lại độ phức tạp thời gian để tính toán các phần tử đại diện lớp kề này lần đầu là $O(|T|n)$.
 
 #### Cây Schreier
 

@@ -114,9 +114,9 @@ Ngoài những tính chất này ra, tập hợp $D(n)$ còn có tính chất đ
     \left\lfloor\dfrac{m}{i}\right\rfloor = \left\lfloor\dfrac{\lfloor n/k\rfloor}{i}\right\rfloor = \left\lfloor\dfrac{n}{ki}\right\rfloor \in D(n),
     $$
     
-    nên $D(m)\subseteq D(n)$. Trong đó, dấu bằng thứ hai đã sử dụng tính chất về phân thức lồng nhau của [hàm phần nguyên](./basic.md#取整函数).
+    nên $D(m)\subseteq D(n)$. Trong đó, dấu bằng thứ hai đã sử dụng tính chất về phân thức lồng nhau của [hàm phần nguyên](./basic.md#hàm-làm-tròn).
 
-Như đã đề cập ở trên, $D(n)$ vừa là tập hợp giá trị của $\left\lfloor\dfrac{n}{i}\right\rfloor$ trong mỗi khối, vừa là tập hợp đầu mút phải của mỗi khối. Điều này có nghĩa là nếu cần áp dụng đệ quy chia khối số học (tức là giá trị của hàm tại $n$ phụ thuộc vào giá trị của nó tại $m\in D(n)\setminus\{n\}$), thì trong suốt quá trình tính toán, tập hợp các giá trị và tập hợp các đầu mút phải liên quan thực chất đều là $D(n)$. Một ví dụ điển hình là [Sàng Đỗ Giáo](./hyperbola.md#杜教筛).
+Như đã đề cập ở trên, $D(n)$ vừa là tập hợp giá trị của $\left\lfloor\dfrac{n}{i}\right\rfloor$ trong mỗi khối, vừa là tập hợp đầu mút phải của mỗi khối. Điều này có nghĩa là nếu cần áp dụng đệ quy chia khối số học (tức là giá trị của hàm tại $n$ phụ thuộc vào giá trị của nó tại $m\in D(n)\setminus\{n\}$), thì trong suốt quá trình tính toán, tập hợp các giá trị và tập hợp các đầu mút phải liên quan thực chất đều là $D(n)$. Một ví dụ điển hình là [Sàng Đỗ Giáo](./hyperbola.md#sàng-dujiao).
 
 ## Quy trình
 

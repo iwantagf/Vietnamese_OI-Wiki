@@ -126,7 +126,7 @@ Nếu lấy độ lớn của hai giá trị nhập vào $n$ và $m$ làm kích 
 
 ### DFS
 
-Khi thực hiện [DFS](../graph/dfs.md) trên một [đồ thị liên thông](../graph/concept.md#连通) gồm $n$ đỉnh $m$ cạnh được lưu trữ bằng danh sách kề, vì mỗi nút và mỗi cạnh đều chỉ được thăm một số lần hằng số, độ phức tạp là $\Theta(n+m)$.
+Khi thực hiện [DFS](../graph/dfs.md) trên một [đồ thị liên thông](../graph/concept.md#tính-liên-thông) gồm $n$ đỉnh $m$ cạnh được lưu trữ bằng danh sách kề, vì mỗi nút và mỗi cạnh đều chỉ được thăm một số lần hằng số, độ phức tạp là $\Theta(n+m)$.
 
 ## Đại lượng nào là hằng số
 

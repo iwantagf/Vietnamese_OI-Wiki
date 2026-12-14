@@ -190,7 +190,7 @@ Hàm `fib0` được bổ nghĩa `constexpr` sử dụng tham số hằng tại 
 Đồng thời có thể thấy trong mã hợp ngữ, `v0` không có đoạn mã khởi tạo; trong phần mã gọi `cout` để xuất `v0`, giá trị của `v0` đã được thay thế bằng kết quả tính toán cuối cùng, chứng tỏ giá trị biến đã được tính sẵn ở thời điểm biên dịch và phép tính lúc chạy đã được tối ưu hóa bỏ đi.
 Trong khi đó, việc khởi tạo `v1` vẫn là lời gọi đệ quy `fib1` thông thường.
 
-Vì vậy `constexpr` có thể thay thế các hằng số định nghĩa bằng macro, tránh được [rủi ro của định nghĩa macro](./basic.md#define-命令).
+Vì vậy `constexpr` có thể thay thế các hằng số định nghĩa bằng macro, tránh được [rủi ro của định nghĩa macro](./basic.md#lệnh-define).
 
 Trong các bài toán thuật toán, có thể dùng `constexpr` để lưu các biến có kích thước dữ liệu nhỏ nhằm loại bỏ chi phí tính toán tương ứng khi chạy. Đặc biệt phổ biến trong kỹ thuật "[lập bảng (tính trước)](../contest/dictionary.md)", sử dụng các container như mảng được bổ nghĩa `constexpr` để lưu đáp án.
 

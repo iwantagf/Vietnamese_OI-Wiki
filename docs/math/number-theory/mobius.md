@@ -1,6 +1,6 @@
 author: hydingsy, hyp1231, ranwen, 383494
 
-Kiến thức tiên quyết: [Chia khối số học](./sqrt-decomposition.md), [Tích chập Dirichlet](./dirichlet.md#dirichlet-卷积)
+Kiến thức tiên quyết: [Chia khối số học](./sqrt-decomposition.md), [Tích chập Dirichlet](./dirichlet.md#tích-chập-dirichlet)
 
 Nghịch đảo Möbius là một nội dung quan trọng trong lý thuyết số. Đối với một số hàm $f(n)$, nếu khó tính trực tiếp giá trị của nó, nhưng lại dễ tính tổng theo bội hoặc tổng theo ước $g(n)$, thì có thể thông qua nghịch đảo Möbius để đơn giản hóa phép tính và tìm được giá trị của $f(n)$.
 
@@ -41,7 +41,7 @@ Theo định nghĩa, dễ dàng kiểm chứng rằng hàm Möbius $\mu(n)$ là 
     trong đó $[\cdot]$ là dấu ngoặc Iverson.
 
 ??? note "Chứng minh"
-    Đặt $n=\prod_{i=1}^kp_i^{e_i}$, gọi $n' = \prod_{i=1}^kp_i$. Theo [Định lý nhị thức](../combinatorics/combination.md#二项式定理), ta có
+    Đặt $n=\prod_{i=1}^kp_i^{e_i}$, gọi $n' = \prod_{i=1}^kp_i$. Theo [Định lý nhị thức](../combinatorics/combination.md#định-lý-nhị-thức), ta có
     
     $$
     \sum_{d\mid n}\mu(d) = \sum_{d\mid n'}\mu(d) = \sum_{i=0}^k\binom{k}{i}(-1)^i = (1 + (-1))^k = [k = 0] = [n = 1].
@@ -72,7 +72,7 @@ Nếu cần tính giá trị của hàm Möbius $\mu(n)$ cho một giá trị $n
         --8<-- "docs/math/code/mobius/mobius-func-1.py:core"
         ```
 
-Nếu cần tiền xử lý giá trị $\mu(n)$ cho $n$ số nguyên dương đầu tiên, có thể tận dụng tính chất hàm nhân tính của nó để tính trong thời gian $O(n)$ thông qua [sàng tuyến tính](./sieve.md#筛法求莫比乌斯函数).
+Nếu cần tiền xử lý giá trị $\mu(n)$ cho $n$ số nguyên dương đầu tiên, có thể tận dụng tính chất hàm nhân tính của nó để tính trong thời gian $O(n)$ thông qua [sàng tuyến tính](./sieve.md#sàng-hàm-möbius).
 
 ???+ example "Cài đặt tham khảo"
     === "C++"
@@ -201,7 +201,7 @@ Ngoài dạng cơ bản nêu trên, nghịch đảo Möbius còn có một số 
     
     Cách biến đổi này hoàn toàn đối ngẫu với dạng cơ bản.
 
-Thứ hai, nghịch đảo Möbius không chỉ giới hạn ở phép cộng, trên thực tế nó đúng với phép toán trong bất kỳ [nhóm Abel](../algebra/basic.md#群) nào. Ví dụ, nó có dạng phép nhân như sau:
+Thứ hai, nghịch đảo Möbius không chỉ giới hạn ở phép cộng, trên thực tế nó đúng với phép toán trong bất kỳ [nhóm Abel](../algebra/basic.md#nhóm) nào. Ví dụ, nó có dạng phép nhân như sau:
 
 ???+ note "Mở rộng 2"
     Cho $f(n),g(n)$ là hai hàm số học. Khi đó, ta có
@@ -226,7 +226,7 @@ Thứ hai, nghịch đảo Möbius không chỉ giới hạn ở phép cộng, t
     
     Trong đó, $a\uparrow b = a^b$ là ký hiệu mũi tên Knuth. Đối chiếu với chứng minh dạng cơ bản, có thể thấy điểm khác biệt duy nhất là phép cộng được thay bằng phép nhân, và phép nhân được thay bằng phép lũy thừa.
 
-Nhìn từ góc độ tích chập Dirichlet, nghịch đảo Möbius chỉ sử dụng tính chất "hàm Möbius là nghịch đảo Dirichlet của hàm hằng". Dễ hình dung rằng quan hệ tương tự như nghịch đảo Möbius cũng đúng với [nghịch đảo Dirichlet](./dirichlet.md#dirichlet-卷积) tổng quát.
+Nhìn từ góc độ tích chập Dirichlet, nghịch đảo Möbius chỉ sử dụng tính chất "hàm Möbius là nghịch đảo Dirichlet của hàm hằng". Dễ hình dung rằng quan hệ tương tự như nghịch đảo Möbius cũng đúng với [nghịch đảo Dirichlet](./dirichlet.md#tích-chập-dirichlet) tổng quát.
 
 ???+ note "Mở rộng 3"
     Cho $f(n),g(n),\alpha(n)$ đều là các hàm số học, và $\alpha^{-1}(n)$ là nghịch đảo Dirichlet của $\alpha(n)$, tức là
@@ -265,7 +265,7 @@ Nhìn từ góc độ tích chập Dirichlet, nghịch đảo Möbius chỉ sử
     $$
 
 ??? note "Chứng minh"
-    Từ [tính chất](./dirichlet.md#性质) của tích chập Dirichlet, ta biết rằng với hàm hoàn toàn nhân tính $t(n)$, nghịch đảo Dirichlet của nó chính là $\mu(n)t(n)$.
+    Từ [tính chất](./dirichlet.md#tính-chất) của tích chập Dirichlet, ta biết rằng với hàm hoàn toàn nhân tính $t(n)$, nghịch đảo Dirichlet của nó chính là $\mu(n)t(n)$.
 
 Cuối cùng, nghịch đảo Möbius còn có thể mở rộng ra các hàm nhận giá trị phức trên $[1,+\infty)$, chứ không chỉ giới hạn ở hàm số học. Nghịch đảo Möbius dạng cơ bản có thể xem là trường hợp đặc biệt khi hàm nhận giá trị phức lấy giá trị $0$ tại mọi điểm không phải số nguyên.
 
@@ -323,7 +323,7 @@ $$
 
 Ở vế trái, giá trị của $f(n)$ là tổng giá trị của $g$ tại tất cả các ước của $n$. Nếu hiểu $a\mid b$ như việc $a$ đứng trước $b$, thì $f(n)$ có thể được hiểu là mảng cộng dồn (tổng tiền tố) của $g(n)$ theo một nghĩa nào đó. Do đó, trong giới lập trình thi đấu Trung Quốc, quá trình tính $\{f(k)\}_{k=1}^n$ từ $\{g(k)\}_{k=1}^n$ còn được gọi là **Tổng tiền tố Dirichlet** (Dirichlet Prefix Sum), và quá trình ngược lại tương ứng được gọi là Sai phân Dirichlet (Dirichlet Difference). Các phương pháp này thường xuất hiện trong các tình huống cần tiền xử lý giá trị của một hàm số học tại $N$ điểm đầu tiên.
 
-Tiếp theo, ta bàn về cách tính tổng tiền tố Dirichlet. Nếu coi mỗi số nguyên tố là một chiều, thì đây là một dạng tổng tiền tố nhiều chiều. Nhớ lại [thuật toán tổng tiền tố theo từng chiều](../../basic/prefix-sum.md#逐维前缀和) cho tổng tiền tố nhiều chiều: duyệt lần lượt qua tất cả các chiều, và cộng dồn giá trị của mỗi vị trí vào vị trí kế tiếp của nó trên chiều đó. Đối với hàm số học, điều này tương đương với việc duyệt tất cả các số nguyên tố $p$ từ nhỏ đến lớn, và cộng dồn giá trị hàm tại $n$ vào $np$. Thứ tự duyệt này nhất quán với [Sàng Eratosthenes](./sieve.md#埃拉托斯特尼筛法). Vì vậy, thuật toán này có thể tính tổng tiền tố Dirichlet của dãy độ dài $n$ trong thời gian $O(n\log\log n)$. Tương tự, sử dụng sai phân theo từng chiều có thể tính sai phân Dirichlet của dãy trong cùng độ phức tạp thời gian.
+Tiếp theo, ta bàn về cách tính tổng tiền tố Dirichlet. Nếu coi mỗi số nguyên tố là một chiều, thì đây là một dạng tổng tiền tố nhiều chiều. Nhớ lại [thuật toán tổng tiền tố theo từng chiều](../../basic/prefix-sum.md#mảng-cộng-dồn-theo-từng-chiều) cho tổng tiền tố nhiều chiều: duyệt lần lượt qua tất cả các chiều, và cộng dồn giá trị của mỗi vị trí vào vị trí kế tiếp của nó trên chiều đó. Đối với hàm số học, điều này tương đương với việc duyệt tất cả các số nguyên tố $p$ từ nhỏ đến lớn, và cộng dồn giá trị hàm tại $n$ vào $np$. Thứ tự duyệt này nhất quán với [Sàng Eratosthenes](./sieve.md#sàng-eratosthenes). Vì vậy, thuật toán này có thể tính tổng tiền tố Dirichlet của dãy độ dài $n$ trong thời gian $O(n\log\log n)$. Tương tự, sử dụng sai phân theo từng chiều có thể tính sai phân Dirichlet của dãy trong cùng độ phức tạp thời gian.
 
 ???+ example "Cài đặt tham khảo"
     === "Tổng tiền tố Dirichlet"
@@ -397,7 +397,7 @@ Phần này thông qua các bài tập ví dụ để minh họa phương pháp 
     --8<-- "docs/math/code/mobius/mobius_1.cpp"
     ```
 
-Hai bài tập ví dụ tiếp theo minh họa phương pháp xử lý bằng cách duyệt ước chung, đồng thời sử dụng [sàng](./sieve.md#一般的积性函数) để tính giá trị của hàm nhân tính tổng quát.
+Hai bài tập ví dụ tiếp theo minh họa phương pháp xử lý bằng cách duyệt ước chung, đồng thời sử dụng [sàng](./sieve.md#hàm-nhân-tính-tổng-quát) để tính giá trị của hàm nhân tính tổng quát.
 
 ???+ example "[SPOJ LCMSUM](https://www.spoj.com/problems/LCMSUM/)"
     Có $T$ bộ test. Với mỗi bộ test, tính giá trị:
@@ -594,7 +594,7 @@ Hai bài tập ví dụ tiếp theo minh họa phương pháp xử lý bằng c�
     \sum_{i=1}^{\lfloor n/k\rfloor}i[d\mid i] = d\sum_{i=1}^{\lfloor\lfloor n/k\rfloor/d\rfloor}i = dG\left(\left\lfloor\dfrac{\lfloor n/k\rfloor}{d}\right\rfloor\right) = dG\left(\left\lfloor\dfrac{n}{kd}\right\rfloor\right).
     $$
     
-    Trong đó, $G(n)=\dfrac{1}{2}n(n+1)$ là tổng cấp số cộng, dấu bằng cuối cùng sử dụng tính chất của [hàm phần nguyên dưới](./basic.md#取整函数). Tương tự một cách đối xứng cho tổng còn lại. Thay ngược lại vào biểu thức trước đó, ta có
+    Trong đó, $G(n)=\dfrac{1}{2}n(n+1)$ là tổng cấp số cộng, dấu bằng cuối cùng sử dụng tính chất của [hàm phần nguyên dưới](./basic.md#hàm-làm-tròn). Tương tự một cách đối xứng cho tổng còn lại. Thay ngược lại vào biểu thức trước đó, ta có
     
     $$
     f(n,m) = \sum_k k\sum_{d}\mu(d)d^2G\left(\left\lfloor\dfrac{n}{kd}\right\rfloor\right)G\left(\left\lfloor\dfrac{m}{kd}\right\rfloor\right).
@@ -743,7 +743,7 @@ Bài tập ví dụ cuối cùng minh họa cách áp dụng phiên bản phép 
     g(n) = \prod_k\prod_d\prod_{i=1}^{\lfloor n/k\rfloor}\prod_{j=1}^{\lfloor n/k\rfloor}k\uparrow(\mu(d)[d\mid i][d\mid j]).
     $$
     
-    Tiếp tục đưa thừa số ra ngoài (tức đặt $i=di'$, $j=dj'$), và áp dụng tính chất của [hàm phần nguyên dưới](./basic.md#取整函数), ta thu được:
+    Tiếp tục đưa thừa số ra ngoài (tức đặt $i=di'$, $j=dj'$), và áp dụng tính chất của [hàm phần nguyên dưới](./basic.md#hàm-làm-tròn), ta thu được:
     
     $$
     g(n) = \prod_k\prod_d\prod_{i=1}^{\lfloor n/(kd)\rfloor}\prod_{j=1}^{\lfloor n/(kd)\rfloor}k\uparrow\mu(d).
@@ -770,7 +770,7 @@ Bài tập ví dụ cuối cùng minh họa cách áp dụng phiên bản phép 
     F(n) = \prod_{d\mid n}\left(\dfrac{n}{d}\right)\uparrow\mu(d).
     $$
     
-    Dễ thấy đây là nghịch đảo Möbius dạng tích của $\tilde F(n)=n$. Ngay cả khi không biết biểu thức của nó, cũng có thể áp dụng phương pháp [Sai phân Dirichlet](#dirichlet-前缀和) để tiền xử lý trong thời gian $O(n\log\log n)$. Tất nhiên, do dạng của $\tilde F(n)$ rất đơn giản, biểu thức của $F(n)$ có thể tính trực tiếp:
+    Dễ thấy đây là nghịch đảo Möbius dạng tích của $\tilde F(n)=n$. Ngay cả khi không biết biểu thức của nó, cũng có thể áp dụng phương pháp [Sai phân Dirichlet](#tổng-tiền-tố-dirichlet) để tiền xử lý trong thời gian $O(n\log\log n)$. Tất nhiên, do dạng của $\tilde F(n)$ rất đơn giản, biểu thức của $F(n)$ có thể tính trực tiếp:
     
     $$
     F(n) = 
@@ -780,7 +780,7 @@ Bài tập ví dụ cuối cùng minh họa cách áp dụng phiên bản phép 
     \end{cases}
     $$
     
-    [Hàm von Mangoldt](#莫比乌斯反演) chính là logarit tự nhiên của nó. Sau khi có giá trị của $F(n)$, áp dụng trực tiếp chia khối số học phiên bản phép nhân là có thể tính được giá trị của $g(n)$ trong thời gian $O(\sqrt{n})$, từ đó tính được giá trị của $f(n)$. Tổng độ phức tạp thời gian là $O(n)$.
+    [Hàm von Mangoldt](#nghịch-đảo-möbius) chính là logarit tự nhiên của nó. Sau khi có giá trị của $F(n)$, áp dụng trực tiếp chia khối số học phiên bản phép nhân là có thể tính được giá trị của $g(n)$ trong thời gian $O(\sqrt{n})$, từ đó tính được giá trị của $f(n)$. Tổng độ phức tạp thời gian là $O(n)$.
     
     Điều đáng chú ý là khi tính toán liên quan đến phép nhân, thường cần dùng đến [Định lý Euler](./fermat.md), do đó modulo dùng để lấy dư ở phần số mũ không giống với modulo mà đề bài cho.
 
@@ -805,7 +805,7 @@ Bài tập ví dụ cuối cùng minh họa cách áp dụng phiên bản phép 
     \end{aligned}
     $$
     
-    Trong đó, $\Lambda(n)$ là [hàm von Mangoldt](#莫比乌斯反演). Lấy lũy thừa kết quả biến đổi này, ta thu được kết quả của Lời giải 1.
+    Trong đó, $\Lambda(n)$ là [hàm von Mangoldt](#nghịch-đảo-möbius). Lấy lũy thừa kết quả biến đổi này, ta thu được kết quả của Lời giải 1.
 
 ??? note "Code tham khảo"
     ```cpp

@@ -29,7 +29,7 @@ Giá trị tính toán của `op` tuân theo quy tắc ưu tiên cộng trừ nh
 
 ### Ép kiểu trong phép toán số học
 
-Đối với toán tử số học hai ngôi, nếu hai toán hạng có cùng kiểu dữ liệu thì không xảy ra [ép kiểu](./var.md#类型转换), kết quả mang kiểu dữ liệu đó; ngược lại sẽ thực hiện ép kiểu để cả hai cùng kiểu, quy tắc xem tại [ép kiểu](./var.md#类型转换).
+Đối với toán tử số học hai ngôi, nếu hai toán hạng có cùng kiểu dữ liệu thì không xảy ra [ép kiểu](./var.md#chuyển-đổi-kiểu), kết quả mang kiểu dữ liệu đó; ngược lại sẽ thực hiện ép kiểu để cả hai cùng kiểu, quy tắc xem tại [ép kiểu](./var.md#chuyển-đổi-kiểu).
 
 Ví dụ, với một biến kiểu số nguyên (`int`) $x$ và một biến kiểu số thực dấu phẩy động độ chính xác kép (`double`) $y$:
 
@@ -41,7 +41,7 @@ Ví dụ, với một biến kiểu số nguyên (`int`) $x$ và một biến ki
 
 ## Toán tử thao tác bit
 
-Xem thêm: [Phép toán bit](../math/bit.md#位运算).
+Xem thêm: [Phép toán bit](../math/bit.md#phép-toán-bit).
 
 | Toán tử | Chức năng |
 | --------- | ---- |
@@ -52,7 +52,7 @@ Xem thêm: [Phép toán bit](../math/bit.md#位运算).
 | `<<` | Dịch trái theo từng bit |
 | `>>` | Dịch phải theo từng bit |
 
-Ý nghĩa của các thao tác bit vui lòng tham khảo trang [Thao tác bit](../math/bit.md). Lưu ý rằng độ ưu tiên của các toán tử bit thấp hơn toán tử số học (ngoại trừ phép phủ định bit), còn AND, OR và XOR theo bit có độ ưu tiên thấp hơn toán tử so sánh (chi tiết xem tại [Bảng tổng hợp độ ưu tiên toán tử C++](#c-运算符优先级总表)), vì vậy cần chú ý khi sử dụng và thêm dấu ngoặc đơn khi cần thiết.
+Ý nghĩa của các thao tác bit vui lòng tham khảo trang [Thao tác bit](../math/bit.md). Lưu ý rằng độ ưu tiên của các toán tử bit thấp hơn toán tử số học (ngoại trừ phép phủ định bit), còn AND, OR và XOR theo bit có độ ưu tiên thấp hơn toán tử so sánh (chi tiết xem tại [Bảng tổng hợp độ ưu tiên toán tử C++](#bảng-tổng-hợp-độ-ưu-tiên-toán-tử-c)), vì vậy cần chú ý khi sử dụng và thêm dấu ngoặc đơn khi cần thiết.
 
 Trong phép dịch bit, nếu xảy ra các trường hợp sau thì hành vi là không xác định (undefined behavior):
 
@@ -253,10 +253,10 @@ Lưu ý, bảng trên không liệt kê các toán tử như `const_cast`, `stat
 
 ## Tài liệu tham khảo và chú thích
 
-[^note1]: Trước C++20, nếu giá trị gốc là kiểu có dấu và kết quả sau khi dịch có thể chứa được trong phiên bản không dấu của kiểu gốc, thì kết quả đó được [ép kiểu](../lang/var.md#类型转换) sang giá trị có dấu tương ứng, nếu không hành vi là không xác định; còn phép dịch trái số không dấu sẽ loại bỏ các bit bị dịch ra ngoài kiểu kết quả. Từ C++20 trở đi, quy định `a << b` là giá trị của $a\cdot 2^b$ theo modulo $2^N$ ($N$ là độ rộng bit của kiểu kết quả), tức là dù số có dấu hay không dấu, dịch trái đều trực tiếp loại bỏ các bit bị dịch ra ngoài kiểu kết quả (tức là [dịch trái số học / dịch trái logic](../math/bit.md#移位)).
+[^note1]: Trước C++20, nếu giá trị gốc là kiểu có dấu và kết quả sau khi dịch có thể chứa được trong phiên bản không dấu của kiểu gốc, thì kết quả đó được [ép kiểu](../lang/var.md#chuyển-đổi-kiểu) sang giá trị có dấu tương ứng, nếu không hành vi là không xác định; còn phép dịch trái số không dấu sẽ loại bỏ các bit bị dịch ra ngoài kiểu kết quả. Từ C++20 trở đi, quy định `a << b` là giá trị của $a\cdot 2^b$ theo modulo $2^N$ ($N$ là độ rộng bit của kiểu kết quả), tức là dù số có dấu hay không dấu, dịch trái đều trực tiếp loại bỏ các bit bị dịch ra ngoài kiểu kết quả (tức là [dịch trái số học / dịch trái logic](../math/bit.md#dịch-bit)).
 
 [^note2]: Trước C++20. Hành vi từ C++20 trở đi xem tại [^note1].
 
-[^note3]: Tức là [dịch phải logic](../math/bit.md#移位).
+[^note3]: Tức là [dịch phải logic](../math/bit.md#dịch-bit).
 
-[^note4]: Tức là [dịch phải số học](../math/bit.md#移位). Trước C++20, phép dịch phải số có dấu phụ thuộc vào trình biên dịch (implementation-defined); trong đa số trình biên dịch đều dùng dịch phải số học. Từ C++20 trở đi, quy định `a >> b` là $\lfloor a/2^b\rfloor$, do đó phép dịch phải số có dấu là dịch phải số học.
+[^note4]: Tức là [dịch phải số học](../math/bit.md#dịch-bit). Trước C++20, phép dịch phải số có dấu phụ thuộc vào trình biên dịch (implementation-defined); trong đa số trình biên dịch đều dùng dịch phải số học. Từ C++20 trở đi, quy định `a >> b` là $\lfloor a/2^b\rfloor$, do đó phép dịch phải số có dấu là dịch phải số học.

@@ -54,7 +54,7 @@ $$
 
 ## Ví dụ
 
-### [Nghịch đảo đa thức](./elementary-func.md#多项式求逆)
+### [Nghịch đảo đa thức](./elementary-func.md#nghịch-đảo-đa-thức)
 
 Đặt hàm đã cho là $h\left(x\right)$, ta có:
 
@@ -77,7 +77,7 @@ $$
 T\left(n\right)=T\left(\frac{n}{2}\right)+O\left(n\log{n}\right)=O\left(n\log{n}\right)
 $$
 
-### [Căn bậc hai đa thức](./elementary-func.md#多项式开方)
+### [Căn bậc hai đa thức](./elementary-func.md#khai-căn-đa-thức)
 
 Đặt hàm đã cho là $h\left(x\right)$, ta có:
 
@@ -100,7 +100,7 @@ $$
 T\left(n\right)=T\left(\frac{n}{2}\right)+O\left(n\log{n}\right)=O\left(n\log{n}\right)
 $$
 
-### [Hàm mũ đa thức](./elementary-func.md#多项式对数函数--指数函数)
+### [Hàm mũ đa thức](./elementary-func.md#hàm-logarit--hàm-mũ-đa-thức)
 
 Đặt hàm đã cho là $h\left(x\right)$, ta có:
 
@@ -219,7 +219,7 @@ Mục này mở rộng phần trước, dùng ngôn ngữ đại số trừu tư
 ### Chứng minh sự tồn tại nghiệm
 
 ???+ note "Bổ đề 1"
-    Cho [miền nguyên](../algebra/ring-theory.md#整环) $R$ có đa thức hoặc [chuỗi lũy thừa hình thức](../algebra/ring-theory.md#形式幂级数环) $f(X) = \sum_{i\geq 0}a_iX^i$ và $r,p\in R$ sao cho $f(r)\in Rp$ (tức $r$ là nghiệm của $f(X)$ theo modulo $p$) và $f'(r)\in R$ khả nghịch theo modulo $p$. Ở đây $f'(X) := \sum_{i\geq 0}(i+1)a_{i+1}X^i$ là **đạo hàm hình thức** của $f(X)$. Khi đó $f\left(r-\dfrac{f(r)}{f'(r)}\right) \equiv 0\pmod {p^2}$.
+    Cho [miền nguyên](../algebra/ring-theory.md#miền-nguyên) $R$ có đa thức hoặc [chuỗi lũy thừa hình thức](../algebra/ring-theory.md#vành-chuỗi-lũy-thừa-hình-thức) $f(X) = \sum_{i\geq 0}a_iX^i$ và $r,p\in R$ sao cho $f(r)\in Rp$ (tức $r$ là nghiệm của $f(X)$ theo modulo $p$) và $f'(r)\in R$ khả nghịch theo modulo $p$. Ở đây $f'(X) := \sum_{i\geq 0}(i+1)a_{i+1}X^i$ là **đạo hàm hình thức** của $f(X)$. Khi đó $f\left(r-\dfrac{f(r)}{f'(r)}\right) \equiv 0\pmod {p^2}$.
 
 ??? note "Chứng minh"
     Với mọi $s\in R$,
@@ -251,7 +251,7 @@ Còn điều kiện ban đầu của phương pháp nhân đôi chỉ cần có 
 ### Chứng minh thu được toàn bộ nghiệm
 
 ???+ note "Bổ đề 2"
-    Nếu $R$ là [UFD](../algebra/ring-theory.md#唯一分解整环), $f,r,p$ định nghĩa như Bổ đề 1. Khi đó giá trị $r-\dfrac{f(r)}{f'(r)}$ do Bổ đề 1 đưa ra là giá trị $x$ duy nhất theo modulo $p^{2}$ thỏa mãn hai điều kiện sau:
+    Nếu $R$ là [UFD](../algebra/ring-theory.md#miền-phân-tích-duy-nhất), $f,r,p$ định nghĩa như Bổ đề 1. Khi đó giá trị $r-\dfrac{f(r)}{f'(r)}$ do Bổ đề 1 đưa ra là giá trị $x$ duy nhất theo modulo $p^{2}$ thỏa mãn hai điều kiện sau:
     
     -   $f(x)\in Rp^{2}$
     -   $x-r\in Rp$

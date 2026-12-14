@@ -61,7 +61,7 @@
     
     Điều này chứng minh được sự tồn tại của $x,y$ sao cho $ax+by=d$. Từ phân tích ở trên, mệnh đề ban đầu đã được chứng minh.
 
-Ở đây, chứng minh về sự tồn tại mang tính kiến thiết, đồng thời cung cấp một phương pháp tính các hệ số đó. Phương pháp tính này chính là [Thuật toán Euclid mở rộng](./gcd.md#扩展欧几里得算法).
+Ở đây, chứng minh về sự tồn tại mang tính kiến thiết, đồng thời cung cấp một phương pháp tính các hệ số đó. Phương pháp tính này chính là [Thuật toán Euclid mở rộng](./gcd.md#thuật-toán-euclid-mở-rộng).
 
 Xét trường hợp đặc biệt của định lý Bézout khi $\gcd(a,b)=1$, ta thu được hệ quả sau:
 
@@ -296,7 +296,7 @@ $$
 \sum_{i=0}^{\lfloor k / a_1 \rfloor} \left(\left\lfloor\dfrac{k-ia_1}{a_2}\right\rfloor+1\right).
 $$
 
-Đây là bài toán đếm điểm nguyên dưới đường thẳng kinh điển, có thể giải trong thời gian $O(\log\min\{a_1,a_2,k\})$ bằng [Thuật toán tựa Euclid](./euclidean.md#类欧几里得算法).
+Đây là bài toán đếm điểm nguyên dưới đường thẳng kinh điển, có thể giải trong thời gian $O(\log\min\{a_1,a_2,k\})$ bằng [Thuật toán tựa Euclid](./euclidean.md#thuật-toán-tựa-euclid).
 
 ### Bài tập
 

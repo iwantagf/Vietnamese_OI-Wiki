@@ -8,7 +8,7 @@ strict: false
 # Repository
 repo_name: 'iwantagf/Vietnamese_OI-Wiki'
 repo_url: 'https://github.com/iwantagf/Vietnamese_OI-Wiki'
-edit_uri: 'edit/master/docs/'
+edit_uri: 'edit/main/docs/'
 
 # Copyright
 copyright: 'Copyright &copy; 2016 - 2026 OI Wiki Team | Bản dịch tiếng Việt'
@@ -176,15 +176,15 @@ nav:
     - Tổng quan Quy hoạch động: dp/index.md
     - Cơ bản về Quy hoạch động: dp/basic.md
     - Đệ quy có nhớ: dp/memo.md
-    - DP cái túi (Knapsack):
-      - DP cái túi cơ bản: dp/knapsack/basic.md
-      - DP cái túi nâng cao: dp/knapsack/advanced.md
+    - DP ba lô (Knapsack):
+      - DP ba lô cơ bản: dp/knapsack/basic.md
+      - DP ba lô nâng cao: dp/knapsack/advanced.md
     - DP trên đoạn: dp/interval.md
     - DP trên DAG: dp/dag.md
     - DP trên cây: dp/tree.md
     - DP trạng thái (Bitmask DP): dp/state.md
     - DP chữ số (Digit DP): dp/number.md
-    - DP đường viền (Plug DP): dp/plug.md
+    - DP đường bao (Plug DP): dp/plug.md
     - DP đếm: dp/count.md
     - DP động (Dynamic DP): dp/dynamic.md
     - DP xác suất: dp/probability.md

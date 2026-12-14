@@ -2,7 +2,7 @@ author: cutekibry, woruo27, tinjyu, 2008verser, Backl1ght, billchenchina, Enter-
 
 Kiến thức tiên quyết: [Giới thiệu Lý thuyết trò chơi](./intro.md)
 
-Bài viết này thảo luận về [Trò chơi tổ hợp công bằng](./intro.md#公平组合博弈).
+Bài viết này thảo luận về [Trò chơi tổ hợp công bằng](./intro.md#trò-chơi-tổ-hợp-công-bằng).
 
 Trong các trò chơi tổ hợp công bằng, cơ bản nhất và quan trọng nhất là trò chơi Nim thông thường. Định lý Sprague–Grundy chỉ ra rằng mọi trò chơi tổ hợp công bằng theo quy tắc thông thường đều tương đương với một trò chơi Nim một đống. Từ đó, có thể phát triển khái niệm hàm Sprague–Grundy và số Nim, chúng mô tả hoàn toàn một trò chơi tổ hợp công bằng theo quy tắc thông thường. Do đó, bài viết này trước tiên thiết lập các kết luận của trò chơi Nim thông thường và lý thuyết Sprague–Grundy. Tiếp theo, bài viết thảo luận về một số trò chơi tổ hợp công bằng thường gặp trong lập trình thi đấu.
 
@@ -56,7 +56,7 @@ Thông qua bổ đề dưới đây, ta có thể quy nạp để đánh dấu t
 
 Trong mọi trò chơi tổ hợp công bằng, đồ thị trò chơi đều là đồ thị có hướng không chu trình. Do đó, bằng ba tính chất này, sau khi dựng được đồ thị trò chơi, ta có thể tính được mỗi trạng thái là trạng thái tất thắng hay trạng thái tất bại trong thời gian $O(|V|+|E|)$. Trong đó, $|V|$ là số lượng trạng thái của đồ thị trò chơi, $|E|$ là số cạnh, tức là tổng số lượng hành động có thể thực hiện ở tất cả các trạng thái.
 
-Bổ đề này có thể mở rộng cho trò chơi ngược và trường hợp đồ thị có hướng có thể có chu trình. Thảo luận chi tiết xem tại mục [Trò chơi trên đồ thị có hướng](#有向图游戏).
+Bổ đề này có thể mở rộng cho trò chơi ngược và trường hợp đồ thị có hướng có thể có chu trình. Thảo luận chi tiết xem tại mục [Trò chơi trên đồ thị có hướng](#trò-chơi-trên-đồ-thị-có-hướng).
 
 ### Tổng Nim
 
@@ -67,7 +67,7 @@ Bằng cách vẽ đồ thị trò chơi, ta có thể tìm ra một thế cờ 
 ???+ abstract "Tổng Nim"
     **Tổng Nim** (Nim sum) của các số tự nhiên $a_1,a_2,\cdots,a_n$ được định nghĩa là $a_1\oplus a_2\oplus\cdots\oplus a_n$.
 
-Tổng Nim chính là [phép toán XOR](../bit.md#位运算).
+Tổng Nim chính là [phép toán XOR](../bit.md#phép-toán-bit).
 
 ???+ note "Định lý"
     Trong trò chơi Nim, trạng thái $(a_1,a_2,\cdots,a_n)$ là trạng thái tất bại $\mathcal P$ khi và chỉ khi Tổng Nim
@@ -89,7 +89,7 @@ Từ đó, có thể phán đoán một trạng thái của trò chơi Nim có p
 
 ## Lý thuyết Sprague–Grundy
 
-Lý thuyết Sprague–Grundy chỉ ra rằng mọi trò chơi tổ hợp công bằng theo quy tắc thông thường đều tương đương với một trò chơi Nim một đống. Kịch bản ứng dụng chủ yếu của kết luận này là trường hợp trò chơi bao gồm nhiều trò chơi con độc lập với nhau. Lúc này, ta có thể tính Tổng Nim của các giá trị hàm SG của các trò chơi con để phán đoán trạng thái trò chơi. Nếu bản thân trò chơi không có cấu trúc như vậy, thì việc phán đoán trạng thái tất thắng và trạng thái tất bại chỉ cần áp dụng bổ đề ở mục [Đồ thị trò chơi](#博弈图和状态) phía trên.
+Lý thuyết Sprague–Grundy chỉ ra rằng mọi trò chơi tổ hợp công bằng theo quy tắc thông thường đều tương đương với một trò chơi Nim một đống. Kịch bản ứng dụng chủ yếu của kết luận này là trường hợp trò chơi bao gồm nhiều trò chơi con độc lập với nhau. Lúc này, ta có thể tính Tổng Nim của các giá trị hàm SG của các trò chơi con để phán đoán trạng thái trò chơi. Nếu bản thân trò chơi không có cấu trúc như vậy, thì việc phán đoán trạng thái tất thắng và trạng thái tất bại chỉ cần áp dụng bổ đề ở mục [Đồ thị trò chơi](#đồ-thị-trò-chơi-và-trạng-thái) phía trên.
 
 ### Ký hiệu trò chơi
 
@@ -154,7 +154,7 @@ Gợi ý từ quan sát này là có thể nghiên cứu tính chất của mộ
 ???+ abstract "Quan hệ tương đương của trò chơi"
     Nếu với mọi trò chơi $H$, trò chơi $G_1+H$ và $G_2+H$ đều cùng ở trạng thái tất bại hoặc cùng ở trạng thái tất thắng, thì ta nói trò chơi $G_1$ và $G_2$ **tương đương** (equivalent), ký hiệu là $G_1\approx G_2$.
 
-Dễ dàng kiểm chứng rằng $\approx$ được định nghĩa như vậy thực sự là một [quan hệ tương đương](../order-theory.md#二元关系) trên toàn bộ các trò chơi công bằng.
+Dễ dàng kiểm chứng rằng $\approx$ được định nghĩa như vậy thực sự là một [quan hệ tương đương](../order-theory.md#quan-hệ-hai-ngôi) trên toàn bộ các trò chơi công bằng.
 
 ### Hàm Sprague–Grundy
 
@@ -289,7 +289,7 @@ Mọi trò chơi công bằng đều tương ứng duy nhất với một số N
     - Tổng Nim $a\oplus b=\operatorname{mex}(\{a'\oplus b:a'<a,~a'\in\mathbf N\}\cup\{a\oplus b':b'<b,~b'\in\mathbf N\})$,
     - Tích Nim $a\otimes b=\operatorname{mex}(\{(a'\otimes b)\oplus(a\otimes b')\oplus(a'\otimes b'):a'<a,~b'<b,~a',b'\in\mathbf N\})$.
 
-Toàn bộ các số Nim dưới phép toán $\oplus$ và $\otimes$ tạo thành một [trường](../algebra/basic.md#域) có đặc số $2$. Hơn nữa, các phép toán này cùng với các phép toán nghịch đảo của chúng là đóng đối với $2^{2^n}$ số Nim đầu tiên; điều này tạo thành một dãy các [trường hữu hạn](../algebra/field-theory.md#有限域) $\mathbf F_{2^{2^n}}$ có kích thước $2^{2^n}$.
+Toàn bộ các số Nim dưới phép toán $\oplus$ và $\otimes$ tạo thành một [trường](../algebra/basic.md#trường) có đặc số $2$. Hơn nữa, các phép toán này cùng với các phép toán nghịch đảo của chúng là đóng đối với $2^{2^n}$ số Nim đầu tiên; điều này tạo thành một dãy các [trường hữu hạn](../algebra/field-theory.md#trường-hữu-hạn) $\mathbf F_{2^{2^n}}$ có kích thước $2^{2^n}$.
 
 ## Các trò chơi công bằng thường gặp
 
@@ -373,7 +373,7 @@ Về trò chơi này, có kết luận sau:
     Khi trò chơi bắt đầu, người đi trước tất bại khi và chỉ khi số lượng viên sỏi $n$ là [số Fibonacci](../combinatorics/fibonacci.md).
 
 ??? note "Chứng minh"
-    Gọi $q$ là hạn mức (quota) số lượng viên sỏi có thể lấy đi ở thế cờ hiện tại. Khi đó, ở lượt đầu tiên, $q=n-1$; còn ở các lượt sau, $q$ bằng hai lần số lượng viên sỏi đã lấy đi ở lần trước (của đối thủ). Xét [mã hóa Fibonacci](../combinatorics/fibonacci.md#斐波那契编码) của số lượng viên sỏi còn lại $n$, tức là phân tích $n$ một cách duy nhất thành tổng của một dãy các số Fibonacci dương không kề nhau. Điều cần chứng minh là trạng thái hiện tại là trạng thái tất thắng khi và chỉ khi $q$ lớn hơn hoặc bằng số Fibonacci nhỏ nhất trong phân tích của $n$.
+    Gọi $q$ là hạn mức (quota) số lượng viên sỏi có thể lấy đi ở thế cờ hiện tại. Khi đó, ở lượt đầu tiên, $q=n-1$; còn ở các lượt sau, $q$ bằng hai lần số lượng viên sỏi đã lấy đi ở lần trước (của đối thủ). Xét [mã hóa Fibonacci](../combinatorics/fibonacci.md#mã-hóa-fibonacci) của số lượng viên sỏi còn lại $n$, tức là phân tích $n$ một cách duy nhất thành tổng của một dãy các số Fibonacci dương không kề nhau. Điều cần chứng minh là trạng thái hiện tại là trạng thái tất thắng khi và chỉ khi $q$ lớn hơn hoặc bằng số Fibonacci nhỏ nhất trong phân tích của $n$.
     
     Chiến lược tất thắng là: nếu có thể, lấy hết toàn bộ số sỏi còn lại; nếu không, lấy đi số Fibonacci nhỏ nhất trong phân tích. Do trong phân tích, số Fibonacci nhỏ thứ hai chắc chắn lớn hơn nghiêm ngặt hai lần số Fibonacci nhỏ nhất, nên hễ ở lượt hiện tại đang ở trạng thái tất thắng mà không thể lấy hết toàn bộ số sỏi, thì đối thủ ở lượt tiếp theo cũng không thể lấy hết được số Fibonacci nhỏ thứ hai (tức là số Fibonacci nhỏ nhất ở lượt tiếp theo), đối thủ chắc chắn rơi vào trạng thái tất bại.
     
@@ -458,7 +458,7 @@ Mặc dù các loại trò chơi lật đồng xu rất đa dạng, nhưng hư�
     
     Từ đó, phần dưới đây chỉ cần thiết lập tính tương đương giữa trò chơi $G'$ và trò chơi $G$ là có thể chứng minh công thức trong định lý.
     
-    Điều cần giải thích là đối với thế cờ $G'$ của trò chơi mới và thế cờ $G$ của trò chơi lật đồng xu, hễ các vị trí có số sỏi lẻ trong $G'$ trùng với các vị trí có đồng xu ngửa trong $G$, thì $G'$ và $G$ tương đương. Theo Bổ đề 2 của mục [Hàm Sprague–Grundy](#spraguegrundy-函数), điều này tương đương với việc chứng minh thế cờ $G+G'$ là trạng thái tất bại. Chiến lược chiến thắng của người đi sau rất đơn giản: nếu người đi trước chọn lấy đi một viên sỏi tại $s$ và tại đó có nhiều hơn một viên sỏi, thì người đi sau trực tiếp bắt chước hành động của người đi trước; ngược lại, người đi sau chọn cùng $s$ và $T\in f(s)$ như người đi trước, nhưng chọn trò chơi con khác với người đi trước, tức là người đi trước lấy sỏi thì người đi sau lật đồng xu, người đi trước lật đồng xu thì người đi sau lấy sỏi. Bất kể người đi trước thao tác thế nào, người đi sau đều có thể tiếp tục thao tác, và đảm bảo trong thế cờ còn lại, các vị trí có số sỏi lẻ trùng với các vị trí có đồng xu ngửa. Như vậy, trò chơi chắc chắn kết thúc khi người đi trước không còn thao tác hợp lệ, do đó, người đi trước tất bại. Định lý từ đó được chứng minh.
+    Điều cần giải thích là đối với thế cờ $G'$ của trò chơi mới và thế cờ $G$ của trò chơi lật đồng xu, hễ các vị trí có số sỏi lẻ trong $G'$ trùng với các vị trí có đồng xu ngửa trong $G$, thì $G'$ và $G$ tương đương. Theo Bổ đề 2 của mục [Hàm Sprague–Grundy](#hàm-spraguegrundy), điều này tương đương với việc chứng minh thế cờ $G+G'$ là trạng thái tất bại. Chiến lược chiến thắng của người đi sau rất đơn giản: nếu người đi trước chọn lấy đi một viên sỏi tại $s$ và tại đó có nhiều hơn một viên sỏi, thì người đi sau trực tiếp bắt chước hành động của người đi trước; ngược lại, người đi sau chọn cùng $s$ và $T\in f(s)$ như người đi trước, nhưng chọn trò chơi con khác với người đi trước, tức là người đi trước lấy sỏi thì người đi sau lật đồng xu, người đi trước lật đồng xu thì người đi sau lấy sỏi. Bất kể người đi trước thao tác thế nào, người đi sau đều có thể tiếp tục thao tác, và đảm bảo trong thế cờ còn lại, các vị trí có số sỏi lẻ trùng với các vị trí có đồng xu ngửa. Như vậy, trò chơi chắc chắn kết thúc khi người đi trước không còn thao tác hợp lệ, do đó, người đi trước tất bại. Định lý từ đó được chứng minh.
 
 Sử dụng kết luận này, để phán đoán một thế cờ có tất thắng hay không, chỉ cần tính giá trị hàm SG của các thế cờ cơ bản tương ứng với tất cả các đồng xu đang ngửa trong đó, rồi tính Tổng Nim là được. Giá trị hàm SG của các thế cờ cơ bản này cũng không khó tính, vì các thế cờ kế tiếp của chúng đã được cho bởi ánh xạ $f$, và giá trị SG của các thế cờ kế tiếp có thể được tính bằng quy nạp:
 
@@ -487,14 +487,14 @@ Về trò chơi này, có kết luận sau:
     
     Ngược lại, giả sử tồn tại cặp ghép cực đại $M$ sao cho $v$ là đỉnh chưa được ghép. Do $M$ không chứa đỉnh $v$, nó cũng là một cặp ghép cực đại của đồ thị phần dư $G'$; do đó, bất kỳ cặp ghép cực đại $N$ nào của $G'$ đều là một cặp ghép cực đại không chứa đỉnh $v$ của $G$. Đỉnh $u$ kề với đỉnh $v$ chắc chắn là đỉnh được ghép của $N$; nếu không, ta có thể thêm cạnh $(u,v)$ vào $N$ để thu được một cặp ghép lớn hơn của $G$. Điều này chứng tỏ $u$ là đỉnh thiết yếu trong cặp ghép cực đại của $G'$. Vì vậy, bất kể người đi trước chọn thế nào, người đi sau đều ở trong trạng thái tất thắng.
 
-Thuật toán tìm các đỉnh thiết yếu trong cặp ghép cực đại của đồ thị hai phía xem tại [trang Cặp ghép cực đại trên đồ thị hai phía](../../graph/graph-matching/bigraph-match.md#最大匹配关键点).
+Thuật toán tìm các đỉnh thiết yếu trong cặp ghép cực đại của đồ thị hai phía xem tại [trang Cặp ghép cực đại trên đồ thị hai phía](../../graph/graph-matching/bigraph-match.md#đỉnh-quan-trọng-trong-cặp-ghép-cực-đại).
 
 Ngoài ra, trò chơi trên đồ thị hai phía còn có một biến thể:
 
 ???+ abstract "Biến thể của trò chơi trên đồ thị hai phía"
     Cho $G=(V,E)$ là một đồ thị vô hướng, và trên mỗi đỉnh của đồ thị đều đặt một viên sỏi. Hai người chơi luân phiên hành động lấy sỏi. Khi bắt đầu trò chơi, người đi trước có thể lấy đi một viên sỏi bất kỳ; trong các lượt tiếp theo, đỉnh mà mỗi người chơi lấy sỏi bắt buộc phải kề với đỉnh mà đối phương đã lấy sỏi ở lượt trước. Người chơi đầu tiên không thể lấy sỏi sẽ thua trò chơi.
 
-Hiển nhiên, biến thể này tương đương với việc trong trò chơi trên đồ thị hai phía nêu trên, để người đi trước chọn thế cờ ban đầu, sau đó bắt đầu trò chơi trên đồ thị hai phía từ người đi sau. Do đó, trong biến thể này, người đi trước tất bại khi và chỉ khi mọi đỉnh đều là đỉnh thiết yếu trong cặp ghép cực đại, tức là đồ thị $G$ tồn tại [cặp ghép hoàn hảo](../../graph/graph-matching/graph-match.md#定义).
+Hiển nhiên, biến thể này tương đương với việc trong trò chơi trên đồ thị hai phía nêu trên, để người đi trước chọn thế cờ ban đầu, sau đó bắt đầu trò chơi trên đồ thị hai phía từ người đi sau. Do đó, trong biến thể này, người đi trước tất bại khi và chỉ khi mọi đỉnh đều là đỉnh thiết yếu trong cặp ghép cực đại, tức là đồ thị $G$ tồn tại [cặp ghép hoàn hảo](../../graph/graph-matching/graph-match.md#định-nghĩa).
 
 ## Trò chơi Nim ngược
 
@@ -524,7 +524,7 @@ Về trò chơi này, có kết luận sau:
 
 Các trò chơi tổ hợp công bằng được thảo luận trong bài viết này yêu cầu cùng một thế cờ không thể xuất hiện hai lần, và cũng không có khả năng hòa. Do đó, đồ thị trò chơi tương ứng luôn là đồ thị có hướng không chu trình. Mục này nới lỏng hạn chế đó, thảo luận cách phán đoán từng trạng thái trên một đồ thị có hướng tổng quát là tất thắng cho người đi trước, tất bại cho người đi trước hay hòa.
 
-Quy tắc của trò chơi trên đồ thị có hướng về cơ bản giống với các trò chơi tổ hợp công bằng khác: xuất phát từ trạng thái ban đầu, luân phiên di chuyển một bước dọc theo cạnh của đồ thị có hướng, cho đến khi hết đường đi. Tùy theo trò chơi tuân theo quy tắc thông thường hay quy tắc ngược, người chơi không thể di chuyển lần lượt là người thua hoặc người thắng. Trong trò chơi như vậy, tình huống thắng thua của mỗi trạng thái có tổng cộng ba khả năng: tất thắng cho người đi trước, tất bại cho người đi trước, hòa. Trong thế hòa, trò chơi không bao giờ kết thúc. Mặc dù phức tạp hơn một chút, nhưng [Bổ đề](#博弈图和状态) về trạng thái tất bại và trạng thái tất thắng vẫn đúng, và các trạng thái còn lại chính là trạng thái hòa:
+Quy tắc của trò chơi trên đồ thị có hướng về cơ bản giống với các trò chơi tổ hợp công bằng khác: xuất phát từ trạng thái ban đầu, luân phiên di chuyển một bước dọc theo cạnh của đồ thị có hướng, cho đến khi hết đường đi. Tùy theo trò chơi tuân theo quy tắc thông thường hay quy tắc ngược, người chơi không thể di chuyển lần lượt là người thua hoặc người thắng. Trong trò chơi như vậy, tình huống thắng thua của mỗi trạng thái có tổng cộng ba khả năng: tất thắng cho người đi trước, tất bại cho người đi trước, hòa. Trong thế hòa, trò chơi không bao giờ kết thúc. Mặc dù phức tạp hơn một chút, nhưng [Bổ đề](#đồ-thị-trò-chơi-và-trạng-thái) về trạng thái tất bại và trạng thái tất thắng vẫn đúng, và các trạng thái còn lại chính là trạng thái hòa:
 
 - Nếu một trạng thái có trạng thái kế tiếp, thì nó tất thắng cho người đi trước khi và chỉ khi một trong các trạng thái kế tiếp là trạng thái tất bại;
 - Nếu một trạng thái có trạng thái kế tiếp, thì nó tất bại cho người đi trước khi và chỉ khi tất cả các trạng thái kế tiếp đều là trạng thái tất thắng;
@@ -624,7 +624,7 @@ Mục này thảo luận một số bài tập ví dụ điển hình.
     Có $n$ đống sỏi, đống thứ $i$ có $a_i$ viên. Hai người chơi luân phiên lấy sỏi, mỗi lần chỉ có thể chọn một trong hai đống ở ngoài cùng bên trái hoặc ngoài cùng bên phải để lấy đi một số lượng viên sỏi tùy ý, nhưng không được phép không lấy. Người lấy được viên sỏi cuối cùng sẽ thắng. Hỏi người đi trước có tất thắng hay không.
 
 ??? note "Lời giải"
-    Do trong bài này không tồn tại các trò chơi con độc lập với nhau, nên về nguyên tắc bài này chỉ sử dụng [bổ đề phán đoán trạng thái tất bại và tất thắng](#博弈图和状态). Bắt đầu phân tích từ những trường hợp đơn giản nhất. Khi $n\le 2$, đó chính là trò chơi Nim. Khi $n \ge 3$, bài toán trở nên phức tạp. Tuy nhiên, do các đống sỏi có thể thao tác chỉ có thể là hai đống ở hai đầu, không mất tính tổng quát đặt số lượng sỏi trong chúng lần lượt là $x$ và $y$. Sâu hơn nữa, đặt $f(x,y)$ là hàm chỉ thị trạng thái tất thắng cho người đi trước, tức là khi người đi trước tất thắng thì $f(x,y)=1$, ngược lại $f(x,y)=0$. Dễ dàng nhận thấy giá trị của $f(x,y)$ thỏa mãn quan hệ truy hồi: $f(x,y)=0$ khi và chỉ khi với mọi $s < x$ và $t < y$ đều có $f(x,t)=f(s,y)=1$. Điểm bắt đầu truy hồi là khi $x=0$ hoặc $y=0$, lúc này, trò chơi chỉ còn ít hơn $n$ đống sỏi, cần xét tiếp số lượng các đống sỏi ở giữa. Vì vậy, tạm thời giả sử $f(x,0)$ và $f(0,y)$ đã biết, xét xem làm thế nào để suy ra tất cả các giá trị $f(x,y)$ từ giá trị của chúng. Điều này không khó. Xét ma trận vô hạn có tập chỉ số là $\mathbf N\times\mathbf N$, việc tìm $f(x,y)$ tương đương với việc điền $0$ và $1$ vào trong đó, điều kiện cần thỏa mãn là mỗi hàng và mỗi cột có tối đa một số $0$, và nếu các vị trí trước đó trong cùng hàng và cùng cột đều chưa từng xuất hiện số $0$, thì vị trí đó chắc chắn là $0$. Vị trí của số $0$ trong mỗi hàng thực chất định nghĩa một hàm từ chỉ số hàng $x$ đến chỉ số cột $y$. Sau khi thử đơn giản vài ví dụ (tức lập bảng), có thể phát hiện ra rằng nếu đặt $x_0$ là $x$ duy nhất sao cho $f(x,0)=0$, và đặt $y_0$ là $y$ duy nhất sao cho $f(0,y)=0$, thì với bất kỳ số nguyên dương $x$ nào, giá trị $y$ sao cho $f(x,y)=0$ là
+    Do trong bài này không tồn tại các trò chơi con độc lập với nhau, nên về nguyên tắc bài này chỉ sử dụng [bổ đề phán đoán trạng thái tất bại và tất thắng](#đồ-thị-trò-chơi-và-trạng-thái). Bắt đầu phân tích từ những trường hợp đơn giản nhất. Khi $n\le 2$, đó chính là trò chơi Nim. Khi $n \ge 3$, bài toán trở nên phức tạp. Tuy nhiên, do các đống sỏi có thể thao tác chỉ có thể là hai đống ở hai đầu, không mất tính tổng quát đặt số lượng sỏi trong chúng lần lượt là $x$ và $y$. Sâu hơn nữa, đặt $f(x,y)$ là hàm chỉ thị trạng thái tất thắng cho người đi trước, tức là khi người đi trước tất thắng thì $f(x,y)=1$, ngược lại $f(x,y)=0$. Dễ dàng nhận thấy giá trị của $f(x,y)$ thỏa mãn quan hệ truy hồi: $f(x,y)=0$ khi và chỉ khi với mọi $s < x$ và $t < y$ đều có $f(x,t)=f(s,y)=1$. Điểm bắt đầu truy hồi là khi $x=0$ hoặc $y=0$, lúc này, trò chơi chỉ còn ít hơn $n$ đống sỏi, cần xét tiếp số lượng các đống sỏi ở giữa. Vì vậy, tạm thời giả sử $f(x,0)$ và $f(0,y)$ đã biết, xét xem làm thế nào để suy ra tất cả các giá trị $f(x,y)$ từ giá trị của chúng. Điều này không khó. Xét ma trận vô hạn có tập chỉ số là $\mathbf N\times\mathbf N$, việc tìm $f(x,y)$ tương đương với việc điền $0$ và $1$ vào trong đó, điều kiện cần thỏa mãn là mỗi hàng và mỗi cột có tối đa một số $0$, và nếu các vị trí trước đó trong cùng hàng và cùng cột đều chưa từng xuất hiện số $0$, thì vị trí đó chắc chắn là $0$. Vị trí của số $0$ trong mỗi hàng thực chất định nghĩa một hàm từ chỉ số hàng $x$ đến chỉ số cột $y$. Sau khi thử đơn giản vài ví dụ (tức lập bảng), có thể phát hiện ra rằng nếu đặt $x_0$ là $x$ duy nhất sao cho $f(x,0)=0$, và đặt $y_0$ là $y$ duy nhất sao cho $f(0,y)=0$, thì với bất kỳ số nguyên dương $x$ nào, giá trị $y$ sao cho $f(x,y)=0$ là
     
     $$
     y = \begin{cases}

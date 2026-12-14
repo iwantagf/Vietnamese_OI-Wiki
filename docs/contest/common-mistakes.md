@@ -169,7 +169,7 @@ Trình biên dịch không thể phát hiện những lỗi này; bạn chỉ c�
         ```
 
 -   Lỗi tính toán khi cài đặt Hash mà không dùng `unsigned`.
-    -   Phép dịch phải trên số âm sẽ điền bit 1 vào bit cao nhất. Xem thêm: [Toán tử bit](../lang/op.md#位操作符).
+    -   Phép dịch phải trên số âm sẽ điền bit 1 vào bit cao nhất. Xem thêm: [Toán tử bit](../lang/op.md#toán-tử-thao-tác-bit).
 
 -   Không xóa hoặc không chú thích lại các câu lệnh in ra để debug.
 
@@ -226,7 +226,7 @@ Trình biên dịch không thể phát hiện những lỗi này; bạn chỉ c�
 ???+ warning "Cảnh báo"
     Trong các kỳ thi chính thức, ban tổ chức sẽ cố gắng đảm bảo môi trường làm bài của thí sinh giống với môi trường chấm bài cuối cùng.
     
-    Nội dung mục này chỉ áp dụng cho các kỳ thi thử, v.v., và chúng tôi cũng khuyến nghị người ra đề cố gắng để dữ liệu tuân theo [Định dạng dữ liệu](problemsetting.md#数据的格式).
+    Nội dung mục này chỉ áp dụng cho các kỳ thi thử, v.v., và chúng tôi cũng khuyến nghị người ra đề cố gắng để dữ liệu tuân theo [Định dạng dữ liệu](problemsetting.md#định-dạng-của-dữ-liệu).
 
 Các hệ điều hành khác nhau sử dụng các ký hiệu khác nhau để đánh dấu xuống dòng; dưới đây là ký tự xuống dòng của một số hệ thống phổ biến:
 

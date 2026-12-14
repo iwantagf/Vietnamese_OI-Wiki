@@ -36,9 +36,9 @@ Nhóm xuất hiện rất phổ biến. Nói một cách dễ hiểu, mọi phé
 
 ???+ example "Ví dụ về nhóm"
     -   **Nhóm đối xứng** (symmetric group): Tập hợp tất cả các [hoán vị](../permutation.md) trên tập $M$, tức là các song ánh từ $M$ vào chính $M$, tạo thành nhóm $S_M$ dưới phép hợp ánh xạ. Phần tử đơn vị là phép biến đổi đồng nhất, phần tử nghịch đảo là ánh xạ ngược (song ánh chắc chắn tồn tại ánh xạ ngược). Nếu tập $M$ hữu hạn và có kích thước $n$, người ta thường ký hiệu là $S_n$, gọi là nhóm đối xứng bậc $n$.
-    -   Nhóm đối xứng không gian (symmetry group): Đối với một hình hình học, toàn bộ các phép biến đổi có thể làm nó trùng khít với chính nó cũng tạo thành một nhóm dưới phép hợp ánh xạ. Điều này mô tả tính đối xứng không gian của hình hình học đó. Các ví dụ cụ thể có thể tham khảo [Các nhóm đối xứng không gian thường gặp](../combinatorics/polya.md#常见空间对称群).
+    -   Nhóm đối xứng không gian (symmetry group): Đối với một hình hình học, toàn bộ các phép biến đổi có thể làm nó trùng khít với chính nó cũng tạo thành một nhóm dưới phép hợp ánh xạ. Điều này mô tả tính đối xứng không gian của hình hình học đó. Các ví dụ cụ thể có thể tham khảo [Các nhóm đối xứng không gian thường gặp](../combinatorics/polya.md#các-nhóm-đối-xứng-không-gian-thường-gặp).
     -   Nhóm cộng các số nguyên: Tập số nguyên $\mathbf Z$ dưới phép cộng $+$ tạo thành nhóm $(\mathbf Z,+)$. Phần tử đơn vị là $0$, phần tử nghịch đảo là số đối.
-    -   Nhóm nhân các số nguyên modulo $n$ (multiplicative group of integers modulo $n$): Với một modulo $n$, tất cả các [lớp đồng dư](../number-theory/basic.md#同余类与剩余系) tương ứng với các số nguyên nguyên tố cùng nhau với $n$ tạo thành nhóm $((\mathbf Z/n\mathbf Z)^\times,\times)$ dưới phép nhân. Phần tử đơn vị là $\bar 1$, phần tử nghịch đảo chính là [nghịch đảo modulo](../number-theory/inverse.md) $n$ (lớp đồng dư tương ứng), sự tồn tại của nó được đảm bảo bởi [Định lý Bézout](../number-theory/bezouts.md). Phân tích cấu trúc cụ thể tham khảo [Nhóm nhân các số nguyên modulo $n$](./ring-theory.md#应用整数同余类的乘法群).
+    -   Nhóm nhân các số nguyên modulo $n$ (multiplicative group of integers modulo $n$): Với một modulo $n$, tất cả các [lớp đồng dư](../number-theory/basic.md#lớp-đồng-dư-và-hệ-thặng-dư) tương ứng với các số nguyên nguyên tố cùng nhau với $n$ tạo thành nhóm $((\mathbf Z/n\mathbf Z)^\times,\times)$ dưới phép nhân. Phần tử đơn vị là $\bar 1$, phần tử nghịch đảo chính là [nghịch đảo modulo](../number-theory/inverse.md) $n$ (lớp đồng dư tương ứng), sự tồn tại của nó được đảm bảo bởi [Định lý Bézout](../number-theory/bezouts.md). Phân tích cấu trúc cụ thể tham khảo [Nhóm nhân các số nguyên modulo $n$](./ring-theory.md#ứng-dụng-nhóm-nhân-các-lớp-đồng-dư-số-nguyên).
     -   Nhóm tuyến tính tổng quát (general linear group): Toàn bộ các ma trận vuông khả nghịch kích thước $n$ trên trường số $F$ tạo thành nhóm $GL_n(F)$ dưới phép nhân ma trận. Phần tử đơn vị là ma trận đơn vị, phần tử nghịch đảo là ma trận nghịch đảo.
 
 Để hiểu rõ hơn định nghĩa của nhóm, hãy thử đối chiếu với một vài ví dụ không phải là nhóm.
@@ -133,7 +133,7 @@ Một số ví dụ đơn giản nhất về vành như sau.
 ???+ example "Ví dụ về vành"
     -   Vành không (zero ring): Tập $\{0\}$ dưới phép cộng $+$ và phép nhân $\times$ thông thường tạo thành một vành, gọi là vành không. Đây là vành duy nhất chỉ có một phần tử, và cũng là vành duy nhất có phần tử đơn vị phép cộng bằng phần tử đơn vị phép nhân.
     -   Vành số nguyên: Tập số nguyên $\mathbf Z$ cùng với phép cộng $+$ và phép nhân $\times$ được định nghĩa thông thường trên đó tạo thành vành $(\mathbf Z,+,\times)$. Thực tế, đây là một miền nguyên, nhưng không phải là vành chia.
-    -   Vành đa thức: Với một vành $R$, có thể định nghĩa trên đó [vành đa thức](./ring-theory.md#多项式环) $R[x]$. Nếu $R$ là miền nguyên thì vành đa thức này chắc chắn là miền nguyên.
+    -   Vành đa thức: Với một vành $R$, có thể định nghĩa trên đó [vành đa thức](./ring-theory.md#vành-đa-thức) $R[x]$. Nếu $R$ là miền nguyên thì vành đa thức này chắc chắn là miền nguyên.
     -   Quaternion: Tương tự số phức, có thể xét tập hợp $\mathbf H=\{a+b\mathrm{i}+c\mathrm{j}+d\mathrm{k}:a,b,c,d\in\mathbf R\}$ và định nghĩa phép cộng, phép nhân trên đó; ở đây, phép nhân của $\mathrm{i},\mathrm{j},\mathrm{k}$ thỏa mãn
     
         $$
@@ -260,7 +260,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
 -   Dummit, D.S. and Foote, R.M. (2004) Abstract Algebra. 3rd Edition, John Wiley & Sons, Inc.
 -   [Tropical semiring - Wikipedia](https://en.wikipedia.org/wiki/Tropical_semiring)
 
-[^oi-wiki-not-wikipedia]: Bởi vì [OI Wiki không phải là bách khoa toàn thư](../../intro/what-oi-wiki-is-not.md#oi-wiki-不是百科全书).
+[^oi-wiki-not-wikipedia]: Bởi vì [OI Wiki không phải là bách khoa toàn thư](../../intro/what-oi-wiki-is-not.md#oi-wiki-không-phải-là-bách-khoa-toàn-thư).
 
 [^ring-wiki]: [Ring（mathematics）- Wikipedia](https://en.wikipedia.org/wiki/Ring_%28mathematics%29)
 
