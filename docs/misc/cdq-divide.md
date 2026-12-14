@@ -1,248 +1,248 @@
-本页面将介绍 CDQ 分治．
+Trang này giới thiệu về chia để trị CDQ.
 
-## 简介
+## Giới thiệu
 
-CDQ 分治是一种思想而不是具体的算法，与 [动态规划](../dp/index.md) 类似．目前这个思想的拓展十分广泛，依原理与写法的不同，大致分为三类：
+Chia để trị CDQ là một tư tưởng chứ không phải là một thuật toán cụ thể, tương tự như [Quy hoạch động (DP)](../dp/index.md). Hiện nay, tư tưởng này được mở rộng rất rộng rãi; tùy theo nguyên lý và cách cài đặt khác nhau, có thể chia đại khái thành ba loại:
 
--   解决和点对有关的问题．
--   1D 动态规划的优化与转移．
--   通过 CDQ 分治，将一些动态问题转化为静态问题．
+-   Giải quyết các bài toán liên quan đến cặp điểm.
+-   Tối ưu hóa và chuyển trạng thái cho Quy hoạch động (DP) 1D.
+-   Thông qua chia để trị CDQ, chuyển một số bài toán động thành bài toán tĩnh.
 
-CDQ 分治的思想最早由 IOI2008 金牌得主陈丹琦在高中时整理并总结，它也因此得名．[^ref1]
+Tư tưởng chia để trị CDQ được Trần Đan Kỳ (Chen Danqi), người giành huy chương vàng IOI2008, tổng hợp và đúc kết từ thời trung học, và phương pháp này cũng được đặt theo tên của cô.[^ref1]
 
-## 解决和点对有关的问题
+## Giải quyết các bài toán liên quan đến cặp điểm
 
-这类问题多数类似于「给定一个长度为 $n$ 的序列，统计有一些特性的点对 $(i,j)$ 的数量」或「给定一个长度为 $n$ 的序列，找到一对点 $(i,j)$ 使得一些函数的值最大」．
+Đa số các bài toán dạng này tương tự như "Cho một dãy độ dài $n$, đếm số lượng cặp điểm $(i,j)$ thỏa mãn một số tính chất nhất định" hoặc "Cho một dãy độ dài $n$, tìm một cặp điểm $(i,j)$ sao cho giá trị của một hàm nào đó là lớn nhất".
 
-CDQ 分治解决这类问题的算法流程如下：
+Quy trình thuật toán chia để trị CDQ để giải quyết dạng bài toán này như sau:
 
-1.  找到这个序列的中点 $mid$；
+1.  Tìm trung điểm $mid$ của dãy;
 
-2.  将所有点对 $(i,j)$ 划分为 3 类：
+2.  Chia tất cả các cặp điểm $(i,j)$ thành 3 loại:
 
-    1.  $1 \leq i \leq mid,1 \leq j \leq mid$ 的点对；
-    2.  $1  \leq i \leq mid ,mid+1 \leq j \leq n$ 的点对；
-    3.  $mid+1 \leq  i \leq n,mid+1 \leq j \leq n$ 的点对．
+    1.  Các cặp điểm $1 \leq i \leq mid, 1 \leq j \leq mid$;
+    2.  Các cặp điểm $1 \leq i \leq mid, mid+1 \leq j \leq n$;
+    3.  Các cặp điểm $mid+1 \leq i \leq n, mid+1 \leq j \leq n$.
 
-3.  将 $(1,n)$ 这个序列拆成两个序列 $(1,mid)$ 和 $(mid+1,n)$．此时第一类点对和第三类点对都在这两个序列之中；
+3.  Tách dãy $(1,n)$ thành hai dãy $(1,mid)$ và $(mid+1,n)$. Khi đó, các cặp điểm loại thứ nhất và loại thứ ba đều nằm trong hai dãy này;
 
-4.  递归地处理这两类点对；
+4.  Xử lý đệ quy hai loại cặp điểm này;
 
-5.  设法处理第二类点对．
+5.  Tìm cách xử lý các cặp điểm loại thứ hai.
 
-可以看到 CDQ 分治的思想就是递归地把点对分给左右两个区间．
+Có thể thấy tư tưởng của chia để trị CDQ là đệ quy phân chia các cặp điểm cho hai đoạn trái và phải.
 
-在实际应用时，我们通常使用一个函数 `solve(l,r)` 处理 $l \leq i \leq r,l \leq j \leq r$ 的点对．上述算法流程中的递归部分用 `solve(l,mid)` 与 `solve(mid+1,r)` 实现．剩下的第二类点对则需要额外设计算法解决．
+Trong ứng dụng thực tế, ta thường sử dụng một hàm `solve(l,r)` để xử lý các cặp điểm $l \leq i \leq r, l \leq j \leq r$. Phần đệ quy trong quy trình thuật toán trên được thực hiện bằng `solve(l,mid)` và `solve(mid+1,r)`. Các cặp điểm loại thứ hai còn lại cần thiết kế thêm thuật toán riêng để giải quyết.
 
-### 例题
+### Bài tập ví dụ
 
-???+ example "[三维偏序](https://www.luogu.com.cn/problem/P3810)"
-    给定一个序列，每个点有 $a_i,b_i,c_i$ 三个属性，试求：这个序列里有多少个点对 $(i,j)$ 满足 $a_j \leq a_i$ 且 $b_j \leq b_i$ 且 $c_j \leq c_i$ 且 $j \ne i$．
+???+ example "[Thứ tự bộ ba (3D Partial Order)](https://www.luogu.com.cn/problem/P3810)"
+    Cho một dãy, mỗi điểm có ba thuộc tính $a_i,b_i,c_i$. Hãy tìm: trong dãy này có bao nhiêu cặp điểm $(i,j)$ thỏa mãn $a_j \leq a_i$, $b_j \leq b_i$, $c_j \leq c_i$ và $j \ne i$.
 
-??? note "解题思路"
-    三维偏序是 CDQ 分治的经典问题．
+??? note "Hướng dẫn giải"
+    Thứ tự bộ ba là bài toán kinh điển của chia để trị CDQ.
     
-    题目要求统计序列里点对的个数，那试一下用 CDQ 分治．
+    Đề bài yêu cầu đếm số lượng cặp điểm trong dãy, vậy hãy thử dùng chia để trị CDQ.
     
-    首先将序列按 $a$ 排序．
+    Trước tiên, sắp xếp dãy theo $a$.
     
-    假设我们现在写好了 `solve(l,r)`，并且通过递归搞定了 `solve(l,mid)` 和 `solve(mid+1,r)`．现在我们要做的，就是统计满足 $l \leq i \leq mid$，$mid+1 \leq j \leq r$ 的点对 $(i,j)$ 中，有多少个点对还满足 $a_{i} \leq a_{j}$，$b_{i} \leq b_{j}$，$c_{i} \leq c_{j}$ 的限制条件．
+    Giả sử hiện tại ta đã viết xong `solve(l,r)`, và đã xử lý xong `solve(l,mid)` và `solve(mid+1,r)` thông qua đệ quy. Việc ta cần làm bây giờ là đếm trong số các cặp điểm $(i,j)$ thỏa mãn $l \leq i \leq mid$, $mid+1 \leq j \leq r$, có bao nhiêu cặp điểm còn thỏa mãn các điều kiện ràng buộc $a_{i} \leq a_{j}$, $b_{i} \leq b_{j}$, $c_{i} \leq c_{j}$.
     
-    稍微思考一下就会发现，那个 $a_{i} \leq a_{j}$ 的限制条件没啥用了：既然 $i$ 不大于 $mid$，$j$ 比 $mid$ 大，那 $i$ 肯定比 $j$ 要小；已经将序列按 $a$ 排序，就一定有 $a_{i} \leq a_{j}$．现在还剩下两个限制条件：$b_{i} \leq b_{j}$ 与 $c_{i} \leq c_{j}$．根据这个限制条件我们就可以枚举 $j$, 求出有多少个满足条件的 $i$．
+    Suy nghĩ một chút sẽ thấy điều kiện $a_{i} \leq a_{j}$ không còn tác dụng gì nữa: vì $i$ không lớn hơn $mid$, còn $j$ lớn hơn $mid$, nên $i$ chắc chắn nhỏ hơn $j$; do đã sắp xếp dãy theo $a$, nên chắc chắn có $a_{i} \leq a_{j}$. Bây giờ chỉ còn lại hai điều kiện ràng buộc: $b_{i} \leq b_{j}$ và $c_{i} \leq c_{j}$. Dựa vào điều kiện này, ta có thể duyệt từng $j$ và tìm xem có bao nhiêu $i$ thỏa mãn điều kiện.
     
-    为便于枚举，将 $(l,mid)$ 和 $(mid+1,r)$ 中的所有点按 $b$ 值从小到大排序．之后依次枚举每个 $j$, 把所有 $b_{i} \leq b_{j}$ 的点 $i$ 插入某种数据结构（这里我们选择 [树状数组](../ds/fenwick.md)）．此时查询树状数组中 $c$ 值小于等于 $c_{j}$ 的点数，就得到能与点 $j$ 合法匹配的 $i$ 的个数．
+    Để thuận tiện cho việc duyệt, sắp xếp tất cả các điểm trong $(l,mid)$ và $(mid+1,r)$ theo giá trị $b$ từ nhỏ đến lớn. Sau đó lần lượt duyệt từng $j$, chèn tất cả các điểm $i$ có $b_{i} \leq b_{j}$ vào một cấu trúc dữ liệu nào đó (ở đây ta chọn [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md)). Lúc này, truy vấn số điểm trong cây chỉ số nhị phân có giá trị $c$ nhỏ hơn hoặc bằng $c_{j}$ sẽ thu được số lượng $i$ có thể ghép cặp hợp lệ với điểm $j$.
     
-    当我们插入一个 $c$ 值等于 $x$ 的点时，我们就令树状数组的 $x$ 这个位置单点加一，而查询树状数组里有多少个点小于等于 $x$ 的操作实际上就是在求 [前缀和](../basic/prefix-sum.md)，只要我们事先对于所有的 $c$ 值做了 [离散化](../misc/discrete.md)，我们的复杂度就是对的．
+    Khi chèn một điểm có giá trị $c$ bằng $x$, ta cộng $1$ vào vị trí $x$ của cây chỉ số nhị phân; còn thao tác truy vấn xem trong cây chỉ số nhị phân có bao nhiêu điểm nhỏ hơn hoặc bằng $x$ thực chất chính là tính [Mảng cộng dồn (Prefix Sum)](../basic/prefix-sum.md). Chỉ cần ta thực hiện [rời rạc hóa](../misc/discrete.md) cho tất cả các giá trị $c$ từ trước, độ phức tạp của ta sẽ chính xác.
     
-    对于每一个 $j$，我们都需要将所有 $b_{i} \leq b_{j}$ 的点 $i$ 插入树状数组中．由于所有的 $i$ 和 $j$ 都已事先按照 $b$ 值排好序，这样只要用双指针在树状数组里插入点，则对树状数组的插入操作就能从 $O(n^2)$ 次降到 $O(n)$ 次．
+    Với mỗi $j$, ta đều cần chèn tất cả các điểm $i$ có $b_{i} \leq b_{j}$ vào cây chỉ số nhị phân. Vì tất cả $i$ và $j$ đều đã được sắp xếp theo giá trị $b$ từ trước, nên chỉ cần dùng kỹ thuật hai con trỏ để chèn điểm vào cây chỉ số nhị phân, số lần thao tác chèn vào cây chỉ số nhị phân có thể giảm từ $O(n^2)$ xuống còn $O(n)$.
     
-    通过这样一个算法流程，我们就用 $O(n\log n)$ 的时间处理完了关于第二类点对的信息了．此时算法的时间复杂度是 $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+O(n\log n)=O(n\log^2n)$．
+    Thông qua quy trình thuật toán như vậy, ta đã xử lý xong thông tin về các cặp điểm loại thứ hai trong thời gian $O(n\log n)$. Lúc này, độ phức tạp thời gian của thuật toán là $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+O(n\log n)=O(n\log^2n)$.
 
-??? note "示例代码"
+??? note "Code mẫu"
     ```cpp
     --8<-- "docs/misc/code/cdq-divide/cdq-divide_1.cpp"
     ```
 
-???+ example "[CQOI2011 动态逆序对](https://www.luogu.com.cn/problem/P3157)"
-    对于序列 $a$，它的逆序对数定义为集合 $\{(i,j)| i < j \wedge a_i > a_j \}$ 中的元素个数．
+???+ example "[CQOI2011 Cặp nghịch thế động](https://www.luogu.com.cn/problem/P3157)"
+    Với dãy $a$, số cặp nghịch thế của nó được định nghĩa là số phần tử trong tập hợp $\{(i,j)| i < j \wedge a_i > a_j \}$.
     
-    现在给出 $1\sim n$ 的一个排列，按照某种顺序依次删除 $m$ 个元素，你的任务是在每次删除一个元素之前统计整个序列的逆序对数．
+    Hiện tại cho một hoán vị từ $1\sim n$, lần lượt xóa $m$ phần tử theo một thứ tự nào đó. Nhiệm vụ của bạn là thống kê số cặp nghịch thế của toàn bộ dãy trước mỗi lần xóa một phần tử.
 
-??? note "示例代码"
+??? note "Code mẫu"
     ```cpp
     --8<-- "docs/misc/code/cdq-divide/cdq-divide_2.cpp"
     ```
 
-## CDQ 分治优化 1D/1D 动态规划的转移
+## Chia để trị CDQ tối ưu hóa chuyển trạng thái Quy hoạch động 1D/1D
 
-相关内容：[CDQ 分治优化 DP](../dp/opt/dp-opt.md#cdq-分治优化-dp)
+Nội dung liên quan: [Tối ưu hóa DP bằng chia để trị CDQ](../dp/opt/dp-opt.md#cdq-分治优化-dp)
 
-1D/1D 动态规划指的是一类特定的 DP 问题，该类题目的特征是 DP 数组是一维的，转移是 $O(n)$ 的．如果条件良好，有时可以通过 CDQ 分治来把它们的时间复杂度由 $O(n^2)$ 降至 $O(n\log^2n)$．
+Quy hoạch động 1D/1D chỉ một lớp bài toán DP cụ thể, đặc trưng của dạng bài này là mảng DP có một chiều và bước chuyển trạng thái là $O(n)$. Nếu điều kiện thuận lợi, đôi khi có thể thông qua chia để trị CDQ để giảm độ phức tạp thời gian của chúng từ $O(n^2)$ xuống $O(n\log^2n)$.
 
-例如，给定一个序列，每个元素有两个属性 $a$，$b$．我们希望计算一个 DP 式子的值，它的转移方程如下：
+Ví dụ, cho một dãy, mỗi phần tử có hai thuộc tính $a$, $b$. Ta muốn tính giá trị của một biểu thức DP có công thức chuyển trạng thái như sau:
 
 $dp_{i}=1+ \max_{j=1}^{i-1}dp_{j}[a_{j} < a_{i}][b_{j} < b_{i}]$
 
-这是一个二维最长上升子序列的 DP 方程，即只有 $j < i,a_{j} < a_{i},b_{j} < b_{i}$ 的点 $j$ 可以更新点 $i$ 的 DP 值．
+Đây là phương trình DP của bài toán dãy con tăng dài nhất hai chiều, tức là chỉ những điểm $j$ thỏa mãn $j < i, a_{j} < a_{i}, b_{j} < b_{i}$ mới có thể cập nhật giá trị DP cho điểm $i$.
 
-直接转移显然是 $O(n^2)$ 的．以下是使用 CDQ 分治优化转移过程的讲解．
+Chuyển trạng thái trực tiếp hiển nhiên mất $O(n^2)$. Dưới đây là phần giảng giải về cách sử dụng chia để trị CDQ để tối ưu hóa quá trình chuyển trạng thái.
 
-我们发现 $dp_{j}$ 转移到 $dp_{i}$ 这种转移关系也是一种点对间的关系，所以我们用类似 CDQ 分治处理点对关系的方式来处理它．
+Ta nhận thấy quan hệ chuyển trạng thái từ $dp_{j}$ sang $dp_{i}$ cũng là một dạng quan hệ giữa các cặp điểm, vì vậy ta xử lý nó theo cách tương tự như chia để trị CDQ xử lý quan hệ cặp điểm.
 
-这个转移过程相对来讲比较套路．假设现在正在处理的区间是 $(l,r)$，算法流程大致如下：
+Quá trình chuyển trạng thái này tương đối theo khuôn mẫu. Giả sử đoạn đang xử lý hiện tại là $(l,r)$, quy trình thuật toán đại khái như sau:
 
-1.  如果 $l=r$，说明 $dp_{r}$ 值的 $\max$ 部分已经被计算好了，直接令 $dp_{r} \gets dp_{r} + 1$ 然后返回即可；
-2.  递归使用 `solve(l,mid)`；
-3.  处理所有 $l \leq j \leq mid$，$mid+1 \leq i \leq r$ 的转移关系；
-4.  递归使用 `solve(mid+1,r)`．
+1.  Nếu $l=r$, điều này có nghĩa là phần $\max$ của giá trị $dp_{r}$ đã được tính xong, chỉ cần gán trực tiếp $dp_{r} \gets dp_{r} + 1$ rồi trả về;
+2.  Gọi đệ quy `solve(l,mid)`;
+3.  Xử lý tất cả các quan hệ chuyển trạng thái với $l \leq j \leq mid$, $mid+1 \leq i \leq r$;
+4.  Gọi đệ quy `solve(mid+1,r)`.
 
-第三步的做法与 CDQ 分治求三维偏序差不多．处理 $l \leq j \leq mid$，$mid+1 \leq i \leq r$ 的转移关系时，我们会发现已经不用管 $j < i$ 这个限制条件了．因此，我们依然先将所有的点 $i$ 和点 $j$ 按 $a$ 值排序，然后用双指针将 $j$ 点插入到树状数组里，最后查一下前缀最大值更新一下 $dp_{i}$ 就可以了．
+Cách làm ở bước thứ ba gần giống với chia để trị CDQ tìm thứ tự bộ ba. Khi xử lý các quan hệ chuyển trạng thái $l \leq j \leq mid$, $mid+1 \leq i \leq r$, ta sẽ thấy không cần phải quan tâm đến điều kiện ràng buộc $j < i$ nữa. Do đó, ta vẫn sắp xếp tất cả các điểm $i$ và điểm $j$ theo giá trị $a$, sau đó dùng hai con trỏ chèn các điểm $j$ vào cây chỉ số nhị phân, cuối cùng truy vấn giá trị lớn nhất trên tiền tố để cập nhật $dp_{i}$ là được.
 
-### 转移过程的正确性证明
+### Chứng minh tính đúng đắn của quá trình chuyển trạng thái
 
-该 CDQ 写法和处理点对间关系的 CDQ 写法最大的不同就是处理 $l \leq j \leq mid$，$mid+1 \leq i \leq r$ 的点对这一部分．处理点对间关系的 CDQ 写法中，这一部分放到哪里都是可以的．但是，用 CDQ 分治优化 DP 时，这个流程却必须夹在 $solve(l,mid)$,$solve(mid+1,r)$ 的中间．原因是 DP 的转移是 **有序的**，它必须满足两个条件，否则就是不对的：
+Điểm khác biệt lớn nhất giữa cách viết CDQ này và cách viết CDQ xử lý quan hệ giữa các cặp điểm chính là phần xử lý các cặp điểm $l \leq j \leq mid$, $mid+1 \leq i \leq r$. Trong cách viết CDQ xử lý quan hệ giữa các cặp điểm, phần này đặt ở đâu cũng được. Tuy nhiên, khi dùng chia để trị CDQ để tối ưu hóa DP, quy trình này bắt buộc phải kẹp ở giữa `solve(l,mid)` và `solve(mid+1,r)`. Nguyên nhân là do việc chuyển trạng thái của DP có **thứ tự**, nó bắt buộc phải thỏa mãn hai điều kiện, nếu không sẽ sai:
 
-1.  用来计算 $dp_{i}$ 的所有 $dp_{j}$ 值都必须是已经计算完毕的，不能存在「半成品」；
+1.  Tất cả các giá trị $dp_{j}$ dùng để tính $dp_{i}$ đều phải là đã tính toán hoàn tất, không thể tồn tại "bán thành phẩm";
 
-2.  用来计算 $dp_{i}$ 的所有 $dp_{j}$ 值都必须能更新到 $dp_{i}$，不能存在没有更新到的 $dp_{j}$ 值．
+2.  Tất cả các giá trị $dp_{j}$ dùng để tính $dp_{i}$ đều phải cập nhật được vào $dp_{i}$, không thể tồn tại giá trị $dp_{j}$ nào chưa cập nhật tới.
 
-上述两个条件可能在 $O(n^2)$ 暴力算法中是相当容易满足的，但是使用 CDQ 分治后，转移顺序很显然已经乱掉了，所以有必要考察转移的正确性．
+Hai điều kiện trên có thể rất dễ thỏa mãn trong thuật toán vét cạn $O(n^2)$, nhưng sau khi dùng chia để trị CDQ, thứ tự chuyển trạng thái hiển nhiên đã bị xáo trộn, vì vậy cần phải xem xét tính đúng đắn của việc chuyển trạng thái.
 
-CDQ 分治的递归树如下所示．
+Cây đệ quy của chia để trị CDQ được minh họa như dưới đây.
 
-![CDQ 分治的递归树](./images/cdq-divide.svg)
+![Cây đệ quy của chia để trị CDQ](./images/cdq-divide.svg)
 
-执行刚才的算法流程时，以 $8$ 这个点为例，它的 DP 值是在 `solve(1,8)`、`solve(5,8)`、`solve(7,8)` 这 3 个函数中更新完成的，而三次用来更新它的点分别是 $(1,4)$、$(5,6)$、$(7,7)$ 这三个不相交的区间；又以 $5$ 这个点为例，它的 DP 值是在 `solve(1,8)` 函数中解决的，更新它的区间是 $(1,4)$．仔细观察就会发现，一个 $i$ 点的 DP 值被更新了 $\log$ 次，而且，更新它的区间刚好是 $(1,i-1)$ 在线段树上被拆分出来的 $\log$ 个区间．因此，我们的确保证了所有合法的 $j$ 都更新过点 $i$，满足第 2 个条件．
+Khi thực thi quy trình thuật toán vừa rồi, lấy điểm $8$ làm ví dụ, giá trị DP của nó được cập nhật hoàn tất trong 3 hàm là `solve(1,8)`, `solve(5,8)`, `solve(7,8)`, và các điểm dùng để cập nhật cho nó trong ba lần đó lần lượt nằm trong ba đoạn rời nhau là $(1,4)$, $(5,6)$, $(7,7)$; lại lấy điểm $5$ làm ví dụ, giá trị DP của nó được giải quyết trong hàm `solve(1,8)`, và đoạn cập nhật cho nó là $(1,4)$. Quan sát kỹ sẽ thấy giá trị DP của một điểm $i$ được cập nhật $\log$ lần, hơn nữa các đoạn cập nhật cho nó chính xác là $\log$ đoạn được tách ra của $(1,i-1)$ trên Cây phân đoạn (Segment Tree). Do đó, ta thực sự đảm bảo rằng mọi $j$ hợp lệ đều đã cập nhật cho điểm $i$, thỏa mãn điều kiện thứ 2.
 
-接着分析我们算法的执行流程：
+Tiếp theo, phân tích luồng thực thi thuật toán của chúng ta:
 
-1.  第一个结束的函数是 `solve(1,1)`．此时我们发现 $dp_{1}$ 的值已经计算完毕了；
-2.  第一个执行转移过程的函数是 `solve(1,2)`．此时我们发现 $dp_{2}$ 的值已经被转移好了；
-3.  第二个结束的函数是 `solve(2,2)`．此时我们发现 $dp_{2}$ 的值已经计算完毕了；
-4.  接下来 `solve(1,2)` 结束，$(1,2)$ 这段区间的 $dp$ 值均被计算好；
-5.  下一个执行转移流程的函数是 `solve(1,4)`．这次转移结束之后我们发现 $dp_{3}$ 的值已经被转移好了；
-6.  接下来结束的函数是 `solve(3,3)`．我们会发现 $dp_{3}$ 的 dp 值被计算好了；
-7.  接下来执行的转移是 `solve(3,4)`．此时 $dp_{4}$ 在 `solve(1,4)` 中被 $(1,2)$ 转移了一次，这次又被 $(3,3)$ 转移了，因此 $dp_{4}$ 的值也被转移好了；
-8.  `solve(4,4)` 结束，$dp_{4}$ 的值计算完毕；
-9.  `solve(3,4)` 结束，$(3,4)$ 的值计算完毕；
-10. `solve(1,4)` 结束，$(1,4)$ 的值计算完毕．
-11. ……
+1.  Hàm kết thúc đầu tiên là `solve(1,1)`. Lúc này ta thấy giá trị $dp_{1}$ đã được tính toán hoàn tất;
+2.  Hàm đầu tiên thực thi quá trình chuyển trạng thái là `solve(1,2)`. Lúc này ta thấy giá trị $dp_{2}$ đã được chuyển trạng thái xong;
+3.  Hàm kết thúc thứ hai là `solve(2,2)`. Lúc này ta thấy giá trị $dp_{2}$ đã được tính toán hoàn tất;
+4.  Tiếp theo `solve(1,2)` kết thúc, các giá trị $dp$ trên đoạn $(1,2)$ đều đã được tính xong;
+5.  Hàm tiếp theo thực thi quy trình chuyển trạng thái là `solve(1,4)`. Sau khi lần chuyển trạng thái này kết thúc, ta thấy giá trị $dp_{3}$ đã được chuyển trạng thái xong;
+6.  Hàm kết thúc tiếp theo là `solve(3,3)`. Ta sẽ thấy giá trị dp của $dp_{3}$ đã được tính xong;
+7.  Bước chuyển trạng thái thực thi tiếp theo là `solve(3,4)`. Lúc này $dp_{4}$ đã được chuyển trạng thái một lần bởi $(1,2)$ trong `solve(1,4)`, lần này lại được chuyển trạng thái bởi $(3,3)$, do đó giá trị của $dp_{4}$ cũng đã được chuyển trạng thái xong;
+8.  `solve(4,4)` kết thúc, giá trị $dp_{4}$ được tính toán hoàn tất;
+9.  `solve(3,4)` kết thúc, giá trị của $(3,4)$ được tính toán hoàn tất;
+10. `solve(1,4)` kết thúc, giá trị của $(1,4)$ được tính toán hoàn tất.
+11. ......
 
-通过模拟函数流程，我们发现一件事：每次 `solve(l,r)` 结束时，$(l,r)$ 区间的 DP 值会被全部计算好．由于我们每次执行转移函数时，`solve(l,mid)` 已经结束，因此我们每一次执行的转移过程都是合法的，满足第 1 个条件．
+Thông qua việc mô phỏng luồng hàm, ta phát hiện ra một điều: mỗi khi `solve(l,r)` kết thúc, các giá trị DP của đoạn $(l,r)$ sẽ được tính toán xong toàn bộ. Vì mỗi lần ta thực thi hàm chuyển trạng thái, `solve(l,mid)` đã kết thúc rồi, nên mọi quá trình chuyển trạng thái mà ta thực thi đều hợp lệ, thỏa mãn điều kiện thứ 1.
 
-由刚才的过程可见，如果将 CDQ 分治的递归树看成一棵线段树，那么 CDQ 分治就是这个线段树的 **中序遍历函数**，这相当于按顺序处理所有 DP 值，只是拆开了转移顺序，因此算法正确．
+Từ quá trình vừa rồi có thể thấy, nếu coi cây đệ quy của chia để trị CDQ như một Cây phân đoạn, thì chia để trị CDQ chính là **hàm duyệt trung thứ tự (in-order traversal)** của Cây phân đoạn này, điều này tương đương với việc xử lý tất cả các giá trị DP theo thứ tự, chỉ là tách rời thứ tự chuyển trạng thái ra, do đó thuật toán đúng.
 
-### 例题
+### Bài tập ví dụ
 
-???+ example "[SDOI2011 拦截导弹](https://www.luogu.com.cn/problem/P2487)"
-    某国为了防御敌国的导弹袭击，发展出一种导弹拦截系统．但是这种导弹拦截系统有一个缺陷：虽然它的第一发炮弹能够到达任意的高度、并且能够拦截任意速度的导弹，但是以后每一发炮弹都不能高于前一发的高度，其拦截的导弹的飞行速度也不能大于前一发．某天，雷达捕捉到敌国的导弹来袭．由于该系统还在试用阶段，所以只有一套系统，因此有可能不能拦截所有的导弹．
+???+ example "[SDOI2011 Đánh chặn tên lửa](https://www.luogu.com.cn/problem/P2487)"
+    Để phòng thủ trước các cuộc tấn công bằng tên lửa của nước địch, một quốc gia đã phát triển một hệ thống đánh chặn tên lửa. Tuy nhiên, hệ thống đánh chặn tên lửa này có một nhược điểm: mặc dù quả đạn pháo đầu tiên của nó có thể đạt đến độ cao bất kỳ và có thể đánh chặn tên lửa có vận tốc bất kỳ, nhưng mỗi quả đạn pháo sau đó không thể cao hơn độ cao của quả trước, và vận tốc bay của tên lửa mà nó đánh chặn cũng không thể lớn hơn quả trước. Một ngày nọ, radar phát hiện tên lửa của quân địch bay tới. Vì hệ thống này vẫn đang trong giai đoạn thử nghiệm nên chỉ có một bộ hệ thống duy nhất, do đó có khả năng không thể đánh chặn hết tất cả các tên lửa.
     
-    在不能拦截所有的导弹的情况下，我们当然要选择使国家损失最小、也就是拦截导弹的数量最多的方案．但是拦截导弹数量最多的方案有可能有多个，如果有多个最优方案，那么我们会随机选取一个作为最终的拦截导弹行动蓝图．
+    Trong trường hợp không thể đánh chặn hết tất cả các tên lửa, đương nhiên chúng ta phải chọn phương án giảm thiểu tổn thất cho quốc gia nhất, tức là phương án đánh chặn được nhiều tên lửa nhất. Tuy nhiên, có thể có nhiều phương án đánh chặn được nhiều tên lửa nhất; nếu có nhiều phương án tối ưu, chúng ta sẽ chọn ngẫu nhiên một phương án làm kế hoạch hành động đánh chặn tên lửa cuối cùng.
     
-    我方间谍已经获取了所有敌军导弹的高度和速度，你的任务是计算出在执行上述决策时，每枚导弹被拦截掉的概率．
+    Tình báo của ta đã thu thập được độ cao và vận tốc của tất cả các tên lửa quân địch, nhiệm vụ của bạn là tính xác suất mỗi quả tên lửa bị đánh chặn khi thực hiện quyết định nêu trên.
 
-??? note "示例代码"
+??? note "Code mẫu"
     ```cpp
     --8<-- "docs/misc/code/cdq-divide/cdq-divide_3.cpp"
     ```
 
-## 将动态问题转化为静态问题
+## Chuyển bài toán động thành bài toán tĩnh
 
-前两种情况使用 CDQ 分治的目的是将序列折半之后递归处理点对间的关系，来获得良好的复杂度．不过在本节中，折半的不是一般的序列，而是时间序列．
+Mục đích của việc sử dụng chia để trị CDQ trong hai trường hợp đầu là chia đôi dãy rồi xử lý đệ quy quan hệ giữa các cặp điểm để đạt được độ phức tạp tốt. Tuy nhiên trong phần này, thứ được chia đôi không phải là một dãy thông thường, mà là dãy thời gian.
 
-它适用于一些「需要支持做 xxx 修改然后做 xxx 询问」的数据结构题．该类题目有两个特点：
+Nó áp dụng cho một số bài toán cấu trúc dữ liệu "cần hỗ trợ thực hiện sửa đổi xxx rồi thực hiện truy vấn xxx". Dạng bài toán này có hai đặc điểm:
 
--   如果把询问 [离线](offline.md)，所有操作会按照时间自然地排成一个序列．
--   每一个修改均与之后的询问操作息息相关．而这样的「修改 - 询问」关系一共会有 $O(n^2)$ 对．
+-   Nếu đưa các truy vấn vào [xử lý ngoại tuyến (Offline)](offline.md), tất cả các thao tác sẽ tự nhiên xếp thành một dãy theo thời gian.
+-   Mỗi thao tác sửa đổi đều liên quan mật thiết đến các thao tác truy vấn sau đó. Và số lượng quan hệ "sửa đổi - truy vấn" như vậy có tổng cộng $O(n^2)$ cặp.
 
-我们可以用 CDQ 分治处理这个操作序列中修改和询问之间的关系．
+Ta có thể dùng chia để trị CDQ để xử lý quan hệ giữa sửa đổi và truy vấn trong dãy thao tác này.
 
-与处理点对关系的 CDQ 分治类似，假设正在分治的序列是 $(l,r)$, 我们先递归地处理 $(l,mid)$ 和 $(mid+1,r)$ 之间的修改 - 询问关系，再处理所有 $l \leq i \leq mid$，$mid+1 \leq j \leq r$ 的修改 - 询问关系，其中 $i$ 是一个修改，$j$ 是一个询问．
+Tương tự như chia để trị CDQ xử lý quan hệ cặp điểm, giả sử dãy đang chia để trị là $(l,r)$, trước tiên ta xử lý đệ quy các quan hệ sửa đổi - truy vấn trong $(l,mid)$ và $(mid+1,r)$, sau đó xử lý tất cả các quan hệ sửa đổi - truy vấn với $l \leq i \leq mid$, $mid+1 \leq j \leq r$, trong đó $i$ là một thao tác sửa đổi và $j$ là một thao tác truy vấn.
 
-注意，如果各个修改之间 **独立**，我们无需处理 $l \leq i \leq mid$ 和 $mid+1 \leq j \leq r$，以及 `solve(l,mid)` 和 `solve(mid+1,r)` 之间的时序关系（比如普通的加减法问题）．但是如果各个修改之间并不独立（比如说赋值操作），做完这个修改后，序列长什么样可能依赖于之前的序列．此时处理所有跨越 mid 的修改 - 询问关系的步骤就必须放在 `solve(l,mid)` 和 `solve(mid+1,r)` 之间．理由和 CDQ 分治优化 1D/1D 动态规划的原因是一样的：按照中序遍历序进行分治才能保证每一个修改都是严格按照时间顺序执行的．
+Lưu ý rằng, nếu các thao tác sửa đổi **độc lập** với nhau, ta không cần xử lý thứ tự thời gian giữa phần $l \leq i \leq mid, mid+1 \leq j \leq r$ với `solve(l,mid)` và `solve(mid+1,r)` (ví dụ như bài toán cộng trừ thông thường). Nhưng nếu các thao tác sửa đổi không độc lập với nhau (ví dụ như thao tác gán giá trị), hình dạng của dãy sau khi thực hiện sửa đổi này có thể phụ thuộc vào dãy trước đó. Lúc này, bước xử lý tất cả các quan hệ sửa đổi - truy vấn vượt qua $mid$ bắt buộc phải đặt giữa `solve(l,mid)` và `solve(mid+1,r)`. Lý do cũng giống như nguyên nhân chia để trị CDQ tối ưu hóa Quy hoạch động 1D/1D: thực hiện chia để trị theo thứ tự duyệt trung thứ tự mới có thể đảm bảo mỗi thao tác sửa đổi đều được thực thi nghiêm ngặt theo đúng trình tự thời gian.
 
-### 例题
+### Bài tập ví dụ
 
-???+ example "矩形加矩形求和"
-    维护一个二维数组，支持在一个矩形区域内加一个数字，每次询问一个矩形区域的和．
+???+ example "Cộng trên hình chữ nhật, tính tổng trên hình chữ nhật"
+    Duy trì một mảng hai chiều, hỗ trợ cộng thêm một số vào bên trong một vùng hình chữ nhật, và mỗi lần truy vấn tổng của một vùng hình chữ nhật.
 
-??? note "解题思路"
-    对于这个问题的无修版本，即「给定一个二维数组，多次询问一个矩形区域的和」，有一个扫描线配合线段树的经典做法．具体的做法是先将每个矩形拆成插入和删除两个操作，接着将每个询问拆成二维前缀和相减的形式，最后离线．然而，原题目是带修改的，不能直接使用这种做法．
+??? note "Hướng dẫn giải"
+    Đối với phiên bản không có sửa đổi của bài toán này, tức là "Cho một mảng hai chiều, nhiều lần truy vấn tổng của một vùng hình chữ nhật", có một cách làm kinh điển là kết hợp Đường quét (Sweep Line) với Cây phân đoạn (Segment Tree). Cách làm cụ thể là trước tiên tách mỗi hình chữ nhật thành hai thao tác chèn và xóa, tiếp theo tách mỗi truy vấn thành dạng hiệu của các mảng cộng dồn hai chiều, cuối cùng xử lý ngoại tuyến. Tuy nhiên, bài toán gốc có kèm theo sửa đổi nên không thể sử dụng trực tiếp cách làm này.
     
-    尝试对其使用 CDQ 分治．我们将所有的询问和修改操作全部离线．这些操作形成了一个序列，并且有 $O(N^2)$ 对修改 - 询问的关系．依然使用 CDQ 分治的一般流程，将所有的关系分成三类，在这一层分治过程当中只处理跨越 $mid$ 的修改 - 询问关系，剩下的修改 - 询问关系递归解决．
+    Thử sử dụng chia để trị CDQ cho bài toán này. Ta đưa toàn bộ các thao tác truy vấn và sửa đổi về xử lý ngoại tuyến. Các thao tác này tạo thành một dãy và có $O(N^2)$ cặp quan hệ sửa đổi - truy vấn. Vẫn sử dụng quy trình chung của chia để trị CDQ, chia tất cả các quan hệ thành ba loại, trong tầng chia để trị này chỉ xử lý các quan hệ sửa đổi - truy vấn vượt qua $mid$, các quan hệ sửa đổi - truy vấn còn lại giải quyết bằng đệ quy.
     
-    我们发现，所有的修改在询问之前就已完成．这时，原问题等价于「平面上有静态的一些矩形，不停地询问一个矩形区域的和」．
+    Ta nhận thấy, tất cả các sửa đổi đều đã hoàn thành trước khi truy vấn diễn ra. Lúc này, bài toán gốc tương đương với "Trên mặt phẳng có một số hình chữ nhật tĩnh, liên tục truy vấn tổng của một vùng hình chữ nhật".
     
-    使用一个扫描线在 $O(n\log n)$ 的时间内处理好所有跨越 $mid$ 的修改 - 询问关系，剩下的事情就是递归地分治左右两侧的修改 - 询问关系了．
+    Sử dụng một Đường quét (Sweep Line) để xử lý xong tất cả các quan hệ sửa đổi - truy vấn vượt qua $mid$ trong thời gian $O(n\log n)$, việc còn lại là đệ quy chia để trị các quan hệ sửa đổi - truy vấn ở hai bên trái và phải.
     
-    在这样实现的 CDQ 分治中，同一个询问被处理了 $O(\log n)$ 次．不过没有关系，因为每次贡献这个询问的修改是互不相交的．全套流程的时间复杂度为 $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+ O(n\log n)=O(n\log^2n)$．
+    Trong chia để trị CDQ được cài đặt như vậy, cùng một truy vấn được xử lý $O(\log n)$ lần. Tuy nhiên không sao cả, vì các sửa đổi đóng góp vào truy vấn này ở mỗi lần đều rời nhau. Độ phức tạp thời gian của toàn bộ quy trình là $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+ O(n\log n)=O(n\log^2n)$.
     
-    观察上述的算法流程，我们发现一开始我们只能解决静态的矩形加矩形求和问题，但只是简单地使用 CDQ 分治后，我们就可以离线地解决一个动态的矩形加矩形求和问题了．将动态问题转化为静态问题的精髓就在于 CDQ 分治每次仅仅处理跨越某一个点的修改和询问关系，这样我们就只需考虑「所有询问都在修改之后」这个简单的问题了．也正是因为这一点，CDQ 分治被称为「动态问题转化为静态问题的工具」．
+    Quan sát quy trình thuật toán trên, ta thấy ban đầu ta chỉ có thể giải quyết bài toán cộng và tính tổng hình chữ nhật dạng tĩnh, nhưng chỉ cần sử dụng chia để trị CDQ một cách đơn giản, ta đã có thể giải quyết ngoại tuyến bài toán cộng và tính tổng hình chữ nhật dạng động. Tinh túy của việc chuyển bài toán động thành bài toán tĩnh nằm ở chỗ chia để trị CDQ mỗi lần chỉ xử lý quan hệ sửa đổi và truy vấn vượt qua một điểm nào đó, nhờ vậy ta chỉ cần xét bài toán đơn giản là "tất cả các truy vấn đều nằm sau các sửa đổi". Cũng chính vì điểm này mà chia để trị CDQ được gọi là "công cụ chuyển bài toán động thành bài toán tĩnh".
 
-???+ example "[\[Ynoi2016\] 镜中的昆虫](https://www.luogu.com.cn/problem/P4690)"
-    维护一个长为 $n$ 的序列 $a_i$，有 $m$ 次操作．
+???+ example "[\[Ynoi2016\] Côn trùng trong gương](https://www.luogu.com.cn/problem/P4690)"
+    Duy trì một dãy $a_i$ có độ dài $n$, có $m$ thao tác.
     
-    1.  将区间 $[l,r]$ 的值修改为 $x$；
-    2.  询问区间 $[l,r]$ 出现了多少种不同的数，也就是说同一个数出现多次只算一个．
+    1.  Sửa đổi giá trị trong đoạn $[l,r]$ thành $x$;
+    2.  Truy vấn xem trong đoạn $[l,r]$ xuất hiện bao nhiêu số khác nhau, nghĩa là cùng một số xuất hiện nhiều lần chỉ tính là một.
     
-    一句话题意：区间赋值区间数颜色．
+    Tóm tắt đề bài trong một câu: Gán giá trị trên đoạn, đếm số màu khác nhau trên đoạn.
 
-??? note "解题思路"
-    维护一下每个位置左侧第一个同色点的位置，记为 $pre_{i}$，此时区间数颜色就被转化为了一个经典的二维数点问题．
+??? note "Hướng dẫn giải"
+    Duy trì vị trí của điểm cùng màu đầu tiên bên trái mỗi vị trí, ký hiệu là $pre_{i}$; lúc này bài toán đếm số màu trên đoạn được chuyển thành bài toán đếm điểm hai chiều kinh điển.
     
-    将连续的一段颜色看成一个点，可以证明 $pre$ 的变化量是 $O(n+m)$ 的，即单次操作仅仅引起 $O(1)$ 的 $pre$ 值变化，那么我们可以用 CDQ 分治来解决动态的单点加矩形求和问题．
+    Coi một đoạn màu liên tiếp như một điểm, có thể chứng minh lượng thay đổi của $pre$ là $O(n+m)$, tức là một thao tác đơn lẻ chỉ gây ra $O(1)$ thay đổi giá trị $pre$, vậy ta có thể dùng chia để trị CDQ để giải quyết bài toán cộng điểm đơn, tính tổng hình chữ nhật động.
     
-    $pre$ 数组的具体变化可以用 `std::set` 处理．这个用 set 维护连续区间的技巧也称为 [old driver tree](./odt.md)．
+    Sự thay đổi cụ thể của mảng $pre$ có thể được xử lý bằng `std::set`. Kỹ thuật dùng set để duy trì các đoạn liên tiếp này cũng được gọi là [old driver tree](./odt.md).
 
-??? note "示例代码"
+??? note "Code mẫu"
     ```cpp
     --8<-- "docs/misc/code/cdq-divide/cdq-divide_4.cpp"
     ```
 
-???+ example "[\[HNOI2010\] 城市建设](https://www.luogu.com.cn/problem/P3206)"
-    PS 国是一个拥有诸多城市的大国．国王 Louis 为城市的交通建设可谓绞尽脑汁．Louis 可以在某些城市之间修建道路，在不同的城市之间修建道路需要不同的花费．
+???+ example "[\[HNOI2010\] Xây dựng thành phố](https://www.luogu.com.cn/problem/P3206)"
+    Nước PS là một quốc gia rộng lớn với rất nhiều thành phố. Quốc vương Louis đã phải vắt óc suy nghĩ cho việc xây dựng giao thông giữa các thành phố. Louis có thể xây dựng đường giữa một số thành phố nhất định, và việc xây dựng đường giữa các thành phố khác nhau đòi hỏi chi phí khác nhau.
     
-    Louis 希望建造最少的道路使得国内所有的城市连通．但是由于某些因素，城市之间修建道路需要的花费会随着时间而改变．Louis 会不断得到某道路的修建代价改变的消息．他希望每得到一条消息后能立即知道使城市连通的最小花费总和．Louis 决定求助于你来完成这个任务．
+    Louis muốn xây dựng ít đường nhất để làm cho tất cả các thành phố trong nước liên thông với nhau. Tuy nhiên, do một số yếu tố, chi phí cần thiết để xây dựng đường giữa các thành phố sẽ thay đổi theo thời gian. Louis sẽ liên tục nhận được tin tức về sự thay đổi chi phí xây dựng của một con đường nào đó. Ông muốn ngay sau khi nhận được mỗi tin tức, có thể biết ngay tổng chi phí nhỏ nhất để làm cho các thành phố liên thông. Louis quyết định nhờ bạn giúp đỡ để hoàn thành nhiệm vụ này.
     
-    一句话题意：给定一张图支持动态的修改边权，要求在每次修改边权之后输出这张图的最小生成树的最小代价和．
+    Tóm tắt đề bài trong một câu: Cho một đồ thị hỗ trợ sửa đổi động trọng số cạnh, yêu cầu sau mỗi lần sửa đổi trọng số cạnh, xuất ra tổng trọng số nhỏ nhất của Cây khung nhỏ nhất (MST) của đồ thị này.
 
-??? note "解题思路"
-    事实上，有一个线段树分治套 lct 的做法可以解决这个问题，但是这个实现方式的常数过大，可能需要精妙的卡常技巧才可以通过本题，因此不妨考虑 CDQ 分治来解决这个问题．
+??? note "Hướng dẫn giải"
+    Thực tế, có một cách làm kết hợp chia để trị trên Cây phân đoạn với LCT có thể giải quyết bài toán này, nhưng hằng số thời gian của cách cài đặt này quá lớn, có thể cần các kỹ thuật tối ưu hằng số tinh vi mới vượt qua được bài này, do đó có thể cân nhắc dùng chia để trị CDQ để giải quyết.
     
-    和一般的 CDQ 分治解决的问题不同，此时使用 CDQ 分治时并没有修改和询问的关系来让我们进行分治，因为无法单独考虑「修改一个边对整张图的最小生成树有什么贡献」．传统的 CDQ 分治思路似乎不是很好使．
+    Khác với các bài toán mà chia để trị CDQ thông thường giải quyết, lúc này khi sử dụng chia để trị CDQ không có quan hệ sửa đổi và truy vấn để ta thực hiện chia để trị, vì không thể xét riêng lẻ xem "việc sửa đổi một cạnh đóng góp gì cho Cây khung nhỏ nhất của toàn bộ đồ thị". Tư tưởng chia để trị CDQ truyền thống dường như không dễ áp dụng.
     
-    由刚才的例题可见，CDQ 分治和线段树有着特殊联系：CDQ 分治隐式地建了一棵线段树（因为 CDQ 分治的递归树就是一棵线段树）．通常的 CDQ 是考虑线段树左右儿子之间的联系．而这道题需要考虑父亲和孩子之间的关系；换言之，我们处理 `solve(l,r)` 这段区间时，如果可以想办法使图的规模变成和区间长度相关的一个变量，就可以解决这个问题了．
+    Từ bài tập ví dụ vừa rồi có thể thấy, chia để trị CDQ và Cây phân đoạn có mối liên hệ đặc biệt: chia để trị CDQ ngầm xây dựng một Cây phân đoạn (vì cây đệ quy của chia để trị CDQ chính là một Cây phân đoạn). CDQ thông thường là xét mối liên hệ giữa con trái và con phải của Cây phân đoạn. Còn bài toán này cần xét mối quan hệ giữa cha và con; nói cách khác, khi ta xử lý đoạn `solve(l,r)`, nếu có thể tìm cách làm cho quy mô của đồ thị trở thành một biến liên quan đến độ dài đoạn, thì có thể giải quyết được bài toán này.
     
-    那么具体来讲如何设计算法呢？
+    Vậy cụ thể thiết kế thuật toán như thế nào?
     
-    假设我们正在构造 $(l,r)$ 这段区间的最小生成树边集，并且我们已知它父亲最小生成树的边集．我们将在 $(l,r)$ 这段区间中发生变化的边分别赋予 $+ \infty$ 和 $-\infty$ 的边权，并各跑一遍 kruskal，求出在最小生成树里的那些边．
+    Giả sử ta đang xây dựng tập cạnh cho Cây khung nhỏ nhất của đoạn $(l,r)$, và ta đã biết tập cạnh Cây khung nhỏ nhất của nút cha nó. Ta sẽ gán cho các cạnh có sự thay đổi trong đoạn $(l,r)$ trọng số lần lượt là $+ \infty$ và $-\infty$, rồi chạy Kruskal một lần cho mỗi trường hợp để tìm ra những cạnh nằm trong Cây khung nhỏ nhất.
     
-    对于一条边来讲：
+    Đối với một cạnh:
     
-    -   如果最小生成树里所有被修改的边权都被赋成了 $+\infty$，而它未出现在树中，则证明它不可能出现在 $(l,r)$ 这些询问的最小生成树当中．所以我们仅仅在 $(l,r)$ 的边集中加入最小生成树的树边．
-    -   如果最小生成树里所有被修改的边权都被赋成了 $-\infty$，而它出现在树中，则证明它一定会出现在 $(l,r)$ 这段区间的最小生成树当中．这样我们就可以使用并查集将这些边对应的点缩起来，并且将答案加上这些边的边权．
+    -   Nếu tất cả các trọng số cạnh bị sửa đổi trong Cây khung nhỏ nhất đều được gán thành $+\infty$, mà cạnh đó không xuất hiện trong cây, thì chứng tỏ nó không thể nào xuất hiện trong Cây khung nhỏ nhất của các truy vấn trong $(l,r)$. Vì vậy ta chỉ thêm các cạnh của Cây khung nhỏ nhất này vào tập cạnh của $(l,r)$.
+    -   Nếu tất cả các trọng số cạnh bị sửa đổi trong Cây khung nhỏ nhất đều được gán thành $-\infty$, mà cạnh đó xuất hiện trong cây, thì chứng tỏ nó chắc chắn sẽ xuất hiện trong Cây khung nhỏ nhất của đoạn $(l,r)$. Như vậy ta có thể dùng DSU (Disjoint Set Union) để gộp các đỉnh tương ứng của những cạnh này lại, đồng thời cộng trọng số của các cạnh này vào đáp án.
     
-    这样我们就将 $(l,r)$ 这段区间的边集构造出来了．用这些边求出来的最小生成树和直接求原图的最小生成树等价．
+    Như vậy ta đã xây dựng xong tập cạnh cho đoạn $(l,r)$. Cây khung nhỏ nhất tìm được từ các cạnh này tương đương với Cây khung nhỏ nhất tìm trực tiếp trên đồ thị gốc.
     
-    那么为什么我们的复杂度是对的呢？
+    Vậy tại sao độ phức tạp của chúng ta lại đúng?
     
-    首先，修改过的边一定会加进我们的边集，这些边的数目是 $O(len)$ 级别的．
+    Trước hết, các cạnh đã qua sửa đổi chắc chắn sẽ được thêm vào tập cạnh của chúng ta, số lượng các cạnh này ở mức $O(len)$.
     
-    接下来我们需要证明边集当中不会有过多的未被修改的边．我们只会加入所有边权取 $+\infty$ 最小生成树的树边，因此我们加入的边数目不会超过当前图的点数．
+    Tiếp theo ta cần chứng minh trong tập cạnh sẽ không có quá nhiều cạnh chưa bị sửa đổi. Ta chỉ thêm các cạnh thuộc Cây khung nhỏ nhất khi mọi trọng số cạnh bị sửa đổi lấy $+\infty$, do đó số cạnh ta thêm vào sẽ không vượt quá số đỉnh của đồ thị hiện tại.
     
-    现在我们只需证明每递归一层图的点数是 $O(len)$ 级别的，就可以说明图的边数是 $O(len)$ 级别的了．
+    Bây giờ ta chỉ cần chứng minh số đỉnh của đồ thị ở mỗi tầng đệ quy là ở mức $O(len)$, thì có thể chứng minh được số cạnh của đồ thị cũng ở mức $O(len)$.
     
-    证明点数是 $O(len)$ 级别就变得十分简单了．我们每次向下递归时缩掉的边是在 $-\infty$ 生成树中出现的未被修改边，反过来想就是，我们割掉了出现在 $-\infty$ 生成树当中的所有的被修改边．显然我们最多割掉 $len$ 条边，整张图最多分裂成 $O(len)$ 个连通块，这样新图点数就是 $O(len)$ 级别的了．所以我们就证明了每次我们用来跑 kruskal 的图都是 $O(len)$ 级别的了，从而每一层的时间复杂度都是 $O(n\log n)$ 了．
+    Việc chứng minh số đỉnh ở mức $O(len)$ trở nên vô cùng đơn giản. Các cạnh mà ta gộp lại mỗi lần đệ quy xuống dưới là các cạnh chưa bị sửa đổi xuất hiện trong cây khung $-\infty$; nghĩ ngược lại chính là ta đã cắt bỏ tất cả các cạnh bị sửa đổi xuất hiện trong cây khung $-\infty$. Hiển nhiên ta cắt bỏ tối đa $len$ cạnh, cả đồ thị bị tách thành tối đa $O(len)$ thành phần liên thông, như vậy số đỉnh của đồ thị mới sẽ ở mức $O(len)$. Do đó ta đã chứng minh được mỗi lần ta dùng đồ thị để chạy Kruskal thì đồ thị đều có kích thước ở mức $O(len)$, từ đó độ phức tạp thời gian ở mỗi tầng đều là $O(n\log n)$.
     
-    时间复杂度是 $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+ O(n\log n)=O(n\log^2n)$．
+    Độ phức tạp thời gian là $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+ O(n\log n)=O(n\log^2n)$.
     
-    代码实现上可能会有一些难度．需要注意的是并查集不能使用路径压缩，否则就不支持回退操作了．缩点时也不必真的执行缩点操作，而是每一层的 kruskal 都在上一层的并查集里直接做就可以了．
+    Việc cài đặt code có thể có một chút độ khó. Cần lưu ý là DSU không được sử dụng nén đường đi (path compression), nếu không sẽ không hỗ trợ thao tác hoàn tác (rollback). Khi gộp đỉnh cũng không cần thực sự thực hiện thao tác gộp đỉnh, mà thuật toán Kruskal ở mỗi tầng chỉ cần làm trực tiếp trên DSU của tầng trước đó là được.
 
-??? note "示例代码"
+??? note "Code mẫu"
     ```cpp
     --8<-- "docs/misc/code/cdq-divide/cdq-divide_5.cpp"
     ```
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
-[^ref1]: [从《Cash》谈一类分治算法的应用](https://www.cs.princeton.edu/~danqic/papers/divide-and-conquer.pdf)
+[^ref1]: [Từ bài toán 《Cash》 bàn về ứng dụng của một lớp thuật toán chia để trị](https://www.cs.princeton.edu/~danqic/papers/divide-and-conquer.pdf)

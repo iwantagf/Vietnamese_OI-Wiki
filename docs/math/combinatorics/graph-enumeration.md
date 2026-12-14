@@ -1,23 +1,23 @@
-在组合数学中，图论计数（Graph Enumeration）是研究满足特定性质的图的计数问题的分支．[生成函数](../poly/intro.md)、[波利亚计数定理](./polya.md) 与 [符号化方法](../poly/symbolic-method.md#%E9%9B%86%E5%90%88%E7%9A%84-cycle-%E6%9E%84%E9%80%A0) 和 [OEIS](https://oeis.org/) 是解决这类问题时最重要的数学工具．图论计数可分为有标号和无标号两大类问题，大多数情况下[^1]有标号版本的问题都比其对应的无标号问题更加简单，因此我们将先考察有标号问题的计数．
+Trong toán học tổ hợp, đếm đồ thị (Graph Enumeration) là một nhánh nghiên cứu các bài toán đếm số lượng đồ thị thỏa mãn những tính chất nhất định. [Hàm sinh](../poly/intro.md), [Định lý đếm Pólya](./polya.md), [Phương pháp ký hiệu](../poly/symbolic-method.md#%E9%9B%86%E5%90%88%E7%9A%84-cycle-%E6%9E%84%E9%80%A0) và [OEIS](https://oeis.org/) là những công cụ toán học quan trọng nhất khi giải quyết lớp bài toán này. Đếm đồ thị có thể được chia thành hai nhóm bài toán lớn: đồ thị có nhãn và đồ thị không nhãn. Trong đa số trường hợp[^1], phiên bản có nhãn đơn giản hơn phiên bản không nhãn tương ứng, vì vậy chúng ta sẽ khảo sát bài toán đếm có nhãn trước.
 
-[^1]: 也许无标号二叉树是一个反例，在结构简单的情况下，对应的置换群是恒等群（Identity Group），此时有标号版本可以直接通过乘以 $n!$ 得到．
+[^1]: Có lẽ cây nhị phân không nhãn là một phản ví dụ; trong trường hợp cấu trúc đơn giản, nhóm hoán vị tương ứng là nhóm đơn vị (Identity Group), khi đó phiên bản có nhãn có thể thu được trực tiếp bằng cách nhân thêm $n!$.
 
-## 有标号树
+## Cây có nhãn
 
-即 Cayley 公式，参见 [Prüfer 序列](../../graph/prufer.md) 一文，我们也可以使用 [Kirchhoff 矩阵树定理](../../graph/matrix-tree.md) 或 [生成函数](../poly/intro.md#生成函数) 和 [拉格朗日定理](https://codeforces.com/blog/entry/104184) 得到这一结果．
+Đó chính là công thức Cayley, xem bài viết [Dãy Prüfer](../../graph/prufer.md); chúng ta cũng có thể sử dụng [Định lý ma trận cây Kirchhoff](../../graph/matrix-tree.md) hoặc [Hàm sinh](../poly/intro.md#生成函数) và [Định lý Lagrange](https://codeforces.com/blog/entry/104184) để thu được kết quả này.
 
-### 习题
+### Bài tập
 
 -   [Hihocoder 1047. Random Tree](https://vjudge.net/problem/HihoCoder-1047)
 
-## 有标号连通图
+## Đồ thị liên thông có nhãn
 
-### 例题「POJ 1737」Connected Graph
+### Bài tập ví dụ「POJ 1737」Connected Graph
 
-???+ note "例题 [「POJ 1737」Connected Graph](http://poj.org/problem?id=1737)"
-    题目大意：求有 $n$ 个结点的有标号连通图的方案数（$n \leq 50$）．
+???+ note "Bài tập ví dụ [「POJ 1737」Connected Graph](http://poj.org/problem?id=1737)"
+    Tóm tắt đề bài: Tính số lượng đồ thị liên thông có nhãn gồm $n$ đỉnh ($n \leq 50$).
 
-这类问题最早出现于楼教主的男人八题系列中，我们设 $g_n$ 为 $n$ 个点有标号图的方案数，$c_n$ 为待求序列．$n$ 个点的图至多有 $\binom{n}{2}$ 条边，每条边根据其出现与否有两种状态，每种状态之间独立，因而有 $g_n = 2^{\binom{n}{2}}$．我们固定其中一个节点，枚举其所在连通块的大小，那么还需要从剩下的 $n-1$ 个节点中选择 $i-1$ 个节点组成一个连通块．连通块之外的节点可以任意连边，因而有如下递推关系：
+Dạng bài toán này xuất hiện sớm nhất trong chuỗi "8 bài toán của Lâu giáo chủ" (男人八题). Đặt $g_n$ là số lượng đồ thị có nhãn gồm $n$ đỉnh, và $c_n$ là dãy cần tìm. Một đồ thị $n$ đỉnh có tối đa $\binom{n}{2}$ cạnh, mỗi cạnh có hai trạng thái là xuất hiện hoặc không xuất hiện, các trạng thái này độc lập với nhau, do đó $g_n = 2^{\binom{n}{2}}$. Ta cố định một đỉnh trong số đó, duyệt kích thước thành phần liên thông chứa nó; khi đó cần chọn thêm $i-1$ đỉnh từ $n-1$ đỉnh còn lại để tạo thành một thành phần liên thông. Các đỉnh ngoài thành phần liên thông này có thể nối cạnh tùy ý, từ đó có hệ thức truy hồi sau:
 
 $$
 \begin{align}
@@ -26,22 +26,22 @@ c_n &= g_n - \sum_{i=1}^{n-1} \binom{n-1}{i-1} c_i g_{n-i}
 \end{align}
 $$
 
-移项得到 $c_n$ 序列的 $O(n^2)$ 递推公式，可以通过此题．
+Chuyển vế ta thu được công thức truy hồi $O(n^2)$ cho dãy $c_n$, đủ để vượt qua bài toán này.
 
-### 例题「集训队作业 2013」城市规划
+### Bài tập ví dụ「Bài tập đội tuyển 2013」Quy hoạch đô thị
 
-???+ note "例题 [「集训队作业 2013」城市规划](https://www.luogu.com.cn/problem/P4841)"
-    题目大意：求有 $n$ 个结点的有标号连通图的方案数（$n \leq 130000$）．
+???+ note "Bài tập ví dụ [「集训队作业 2013」城市规划](https://www.luogu.com.cn/problem/P4841)"
+    Tóm tắt đề bài: Tính số lượng đồ thị liên thông có nhãn gồm $n$ đỉnh ($n \leq 130000$).
 
-对于数据范围更大的序列问题，往往我们需要构造这些序列的生成函数，以使用高效的多项式算法．
+Đối với các bài toán dãy số có giới hạn dữ liệu lớn hơn, ta thường cần xây dựng hàm sinh của các dãy này để áp dụng các thuật toán đa thức hiệu quả.
 
-#### 方法一：分治 FFT
+#### Phương pháp 1: Chia để trị FFT
 
-上述递推式可看作自卷积，因而可以用分治 FFT 计算，复杂度 $O(n\log^2n)$．
+Hệ thức truy hồi trên có thể xem như phép tự tích chập (self-convolution), do đó có thể tính bằng Chia để trị FFT với độ phức tạp $O(n\log^2n)$.
 
-#### 方法二：多项式求逆
+#### Phương pháp 2: Nghịch đảo đa thức
 
-展开上述递推式中的组合数，并变形：
+Khai triển số tổ hợp trong hệ thức truy hồi trên và biến đổi:
 
 $$
 \begin{align}
@@ -50,7 +50,7 @@ $$
 \end{align}
 $$
 
-构造多项式：
+Xây dựng các đa thức:
 
 $$
 \begin{align}
@@ -60,11 +60,11 @@ H(x) &= \sum_{n=1} \frac{g_n}{(n-1)!} x^n
 \end{align}
 $$
 
-代换进上式得到 $CG = H$，使用 [多项式求逆](../poly/elementary-func.md#%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%B1%82%E9%80%86) 后再卷积解出 $C(x)$ 即可．
+Thay vào đẳng thức trên ta được $CG = H$, sử dụng [Nghịch đảo đa thức](../poly/elementary-func.md#%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%B1%82%E9%80%86) rồi nhân chập để giải ra $C(x)$.
 
-#### 方法三：多项式 exp
+#### Phương pháp 3: Đa thức exp
 
-另一种做法是使用 [EGF 中多项式 exp 的组合意义](../poly/egf.md#egf-%E4%B8%AD%E5%A4%9A%E9%A1%B9%E5%BC%8F-exp-%E7%9A%84%E7%BB%84%E5%90%88%E6%84%8F%E4%B9%89)，我们设有标号连通图和简单图序列的 EGF 分别为 $C(x)$ 和 $G(x)$，那么它们将有下列关系：
+Một cách làm khác là sử dụng [ý nghĩa tổ hợp của đa thức exp trong EGF](../poly/egf.md#egf-%E4%B8%AD%E5%A4%9A%E9%A1%B9%E5%BC%8F-exp-%E7%9A%84%E7%BB%84%E5%90%88%E6%84%8F%E4%B9%89). Gọi EGF của dãy đồ thị liên thông có nhãn và đồ thị đơn lần lượt là $C(x)$ và $G(x)$, khi đó chúng có quan hệ sau:
 
 $$
 \begin{align}
@@ -73,24 +73,24 @@ C(x) &= \ln(G(x))
 \end{align}
 $$
 
-使用 [多项式 ln](../poly/elementary-func.md#多项式对数函数--指数函数) 解出 $C(x)$ 即可．
+Sử dụng [Logarit đa thức](../poly/elementary-func.md#多项式对数函数--指数函数) để giải ra $C(x)$.
 
-## 有标号欧拉图、二分图
+## Đồ thị Euler và đồ thị hai phía có nhãn
 
-### 例题「SPOJ KPGRAPHS」Counting Graphs
+### Bài tập ví dụ「SPOJ KPGRAPHS」Counting Graphs
 
-???+ note "例题 [「SPOJ KPGRAPHS」Counting Graphs](http://www.spoj.com/problems/KPGRAPHS/)"
-    题目大意：求有 $n$ 个结点的分别满足下列性质的有标号图的方案数（$n \leq 1000$）．
+???+ note "Bài tập ví dụ [「SPOJ KPGRAPHS」Counting Graphs](http://www.spoj.com/problems/KPGRAPHS/)"
+    Tóm tắt đề bài: Tính số lượng đồ thị có nhãn gồm $n$ đỉnh thỏa mãn lần lượt các tính chất sau ($n \leq 1000$).
     
-    -   连通图 [A001187](https://oeis.org/A001187)．
-    -   欧拉图 [A033678](https://oeis.org/A033678)．
-    -   二分图 [A047864](https://oeis.org/A047864)．
+    -   Đồ thị liên thông [A001187](https://oeis.org/A001187).
+    -   Đồ thị Euler [A033678](https://oeis.org/A033678).
+    -   Đồ thị hai phía [A047864](https://oeis.org/A047864).
 
-本题限制代码长度，因而无法直接使用多项式模板，但生成函数依然可以帮助我们分析．
+Bài này giới hạn độ dài mã nguồn nên không thể dùng trực tiếp template đa thức, nhưng hàm sinh vẫn có thể giúp ta phân tích.
 
-之前的例题已经解决了连通图问题，下面考虑欧拉图．注意到上述对连通图计数的几种方法，均可推广到满足任意性质的有标号连通图．例如我们可以将连通图递推公式中的 $g_n$，从任意图替换成满足顶点度数均为偶数的图，此时得到的 $c_n$ 即为欧拉图．
+Các ví dụ trước đã giải quyết bài toán đồ thị liên thông, dưới đây ta xét đồ thị Euler. Nhận thấy rằng các phương pháp đếm đồ thị liên thông nêu trên đều có thể tổng quát hóa cho đồ thị liên thông có nhãn thỏa mãn một tính chất bất kỳ. Chẳng hạn, ta có thể thay thế $g_n$ trong công thức truy hồi đồ thị liên thông từ đồ thị tùy ý sang đồ thị thỏa mãn bậc mọi đỉnh đều chẵn; khi đó $c_n$ thu được chính là số đồ thị Euler.
 
-我们将 POJ 1737 的递推过程封装成连通化函数，
+Ta đóng gói quá trình truy hồi của POJ 1737 thành hàm liên thông hóa:
 
 ```cpp
 void ln(Int C[], Int G[]) {
@@ -102,7 +102,7 @@ void ln(Int C[], Int G[]) {
 }
 ```
 
-前两问即可轻松解决：
+Hai câu hỏi đầu tiên có thể giải quyết dễ dàng:
 
 ```cpp
 for (int i = 1; i <= n; ++i) G[i] = pow(2, binom[i][2]);
@@ -111,7 +111,7 @@ for (int i = 1; i <= n; ++i) G[i] = pow(2, binom[i - 1][2]);
 ln(E, G);
 ```
 
-注意到这里的连通化递推过程其实等价于对其 EGF 求多项式 ln，同理我们也可以写出逆连通化函数，它等价于对其 EGF 求多项式 exp．
+Lưu ý rằng quá trình truy hồi liên thông hóa ở đây thực chất tương đương với việc lấy đa thức $\ln$ của EGF; tương tự ta cũng có thể viết hàm nghịch đảo liên thông hóa, tương đương với việc lấy đa thức $\exp$ của EGF.
 
 ```cpp
 void exp(Int G[], Int C[]) {
@@ -123,21 +123,21 @@ void exp(Int G[], Int C[]) {
 }
 ```
 
-下面讨论有标号二分图计数，
+Dưới đây ta thảo luận về việc đếm đồ thị hai phía có nhãn.
 
-我们设 $b_n$ 表示 $n$ 个结点的二分图方案数，$g_n$ 表示 $n$ 个结点对结点进行 $2$ 染色，满足相同颜色的结点之间不存在边的图的方案数．枚举其中一种颜色结点的数量，有[^2]：
+Đặt $b_n$ là số lượng đồ thị hai phía gồm $n$ đỉnh, $g_n$ là số cách tô $2$ màu cho $n$ đỉnh sao cho không có cạnh nào nối giữa hai đỉnh cùng màu. Duyệt số lượng đỉnh của một trong hai màu, ta có[^2]:
 
 $$
 g_n = \sum_{i=0}^{n} \binom{n}{i}2^{i(n-i)}
 $$
 
-[^2]: [粉兔的 blog](https://www.luogu.com.cn/blog/PinkRabbit/solution-sp4420) 告诉我们，这个序列也可以使用 [Chirp Z-Transform](../poly/czt.md) 优化．
+[^2]: [Blog của PinkRabbit](https://www.luogu.com.cn/blog/PinkRabbit/solution-sp4420) cho chúng ta biết dãy này cũng có thể tối ưu bằng [Chirp Z-Transform](../poly/czt.md).
 
-接下来我们用两种不同的方法建立 $g_n$ 与 $b_n$ 之间的关系．
+Tiếp theo ta dùng hai phương pháp khác nhau để thiết lập mối liên hệ giữa $g_n$ và $b_n$.
 
-#### 方法一：算两次
+#### Phương pháp 1: Đếm bằng hai cách
 
-我们设 $c_{n, k}$ 表示有 k 个连通分量的二分图方案数，那么不难得到如下关系：
+Đặt $c_{n, k}$ là số lượng đồ thị hai phía có $k$ thành phần liên thông, khi đó không khó để thu được quan hệ sau:
 
 $$
 \begin{align}
@@ -146,7 +146,7 @@ g_n &= \sum_{i=1}^{n} c_{n, i} 2^i
 \end{align}
 $$
 
-比较两种 $g_n$ 的表达式，展开得：
+So sánh hai biểu thức của $g_n$ và khai triển ra ta được:
 
 $$
 \begin{align}
@@ -155,16 +155,16 @@ c_{n, k} &= \sum_{i=1}^{n-1} \binom{n-1}{i-1} c_{i, 1}c_{n-i,k-1}
 \end{align}
 $$
 
-不难得到 $b_n$ 的递推关系，复杂度 $O(n^3)$，进一步使用容斥原理，可以优化到 $O(n^2)$ 通过本题．
+Không khó để thu được hệ thức truy hồi của $b_n$ với độ phức tạp $O(n^3)$; áp dụng thêm nguyên lý bao hàm - loại trừ có thể tối ưu xuống $O(n^2)$ để vượt qua bài toán này.
 
-#### 方法二：连通化递推
+#### Phương pháp 2: Truy hồi liên thông hóa
 
-方法二和方法三均使用连通二分图 $b1_n$  [A001832](https://oeis.org/A001832) 来建立 $g_n$ 与 $b_n$ 之间的桥梁．
+Cả phương pháp 2 và phương pháp 3 đều sử dụng số lượng đồ thị hai phía liên thông $b1_n$ ([A001832](https://oeis.org/A001832)) làm cầu nối giữa $g_n$ và $b_n$.
 
-注意到对于每个连通二分图，我们恰好有两种不同的染色方法，对应到两组不同的连通 2 染色图，
-因而对 $g_n$ 进行连通化，得到的序列恰好是 $b1_n$ 的两倍，而 $b_n$ 则由 $b1_n$ 进行逆连通化得到．
+Nhận thấy với mỗi đồ thị hai phía liên thông, ta có đúng hai cách tô màu khác nhau, tương ứng với hai bộ đồ thị tô $2$ màu liên thông khác nhau.
+Do đó, khi liên thông hóa $g_n$, dãy thu được đúng bằng hai lần $b1_n$, còn $b_n$ thu được bằng cách nghịch đảo liên thông hóa từ $b1_n$.
 
-因此：
+Vì vậy:
 
 ```cpp
 for (int i = 1; i <= n; ++i) {
@@ -176,13 +176,13 @@ for (int i = 1; i <= n; ++i) B1[i] /= 2;
 exp(B, B1);
 ```
 
-两种递推的复杂度均为 $O(n^2)$，可以通过本题．
+Cả hai bước truy hồi đều có độ phức tạp $O(n^2)$, đủ để vượt qua bài toán này.
 
-#### 方法三：多项式 exp
+#### Phương pháp 3: Đa thức exp
 
-我们注意到也可以使用 EGF 理解上面的递推过程．
+Ta nhận thấy cũng có thể dùng EGF để hiểu quá trình truy hồi trên.
 
-设 $G(x)$ 为 $g_n$ 的 EGF，$B1(x)$ 为 $b1_n$ 的 EGF，$B(x)$ 为 $b_n$ 的 EGF，应用做法二的方法，我们有：
+Đặt $G(x)$ là EGF của $g_n$, $B1(x)$ là EGF của $b1_n$, $B(x)$ là EGF của $b_n$. Áp dụng cách làm của phương pháp 2, ta có:
 
 $$
 \begin{align}
@@ -193,8 +193,8 @@ B(x) &= \exp(B1(x))  \\
 \end{align}
 $$
 
-对等式两边分别求导并比较系数，可以得到易于编码的递推公式，从而通过此题．
-注意到做法二与做法三本质相同，且一般情况下做法三可以得到更优的时间复杂度．
+Lấy đạo hàm hai vế của đẳng thức rồi so sánh hệ số, ta thu được công thức truy hồi dễ cài đặt để vượt qua bài toán này.
+Lưu ý rằng phương pháp 2 và phương pháp 3 về bản chất là giống nhau, và thông thường phương pháp 3 cho độ phức tạp thời gian tốt hơn.
 
 $$
 \begin{align}
@@ -203,12 +203,12 @@ B_n^2 &= G  \\
 \end{align}
 $$
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     --8<-- "docs/math/code/combinatorics/graph-enumeration/graph-enumeration_1.cpp"
     ```
 
-### 习题
+### Bài tập
 
 -   [UOJ Goodbye Jihai D. 新年的追逐战](https://uoj.ac/contest/50/problem/498)
 -   [BZOJ 3864. 大朋友和多叉树](https://hydro.ac/p/bzoj-P3864)
@@ -226,11 +226,11 @@ $$
 -   [Luogu U152448. 有标号强连通图计数](https://www.luogu.com.cn/problem/U152448)
 -   [Project Euler 434. Rigid graphs](https://projecteuler.net/problem=434)
 
-## Riddell's Formula
+## Công thức Riddell
 
-上述关于 EGF 的 exp 的用法，有时又称作 Riddell's formula for labeled graphs，生成函数的 [欧拉变换](../poly/symbolic-method.md#%E9%9B%86%E5%90%88%E7%9A%84-multiset-%E6%9E%84%E9%80%A0)，有时也称为 Riddell's formula for unlabeled graphs，后者最早出现在欧拉对分拆数的研究中，除了解决图论计数问题之外，也在完全背包问题中出现．
+Cách dùng $\exp$ trên EGF như trên đôi khi được gọi là công thức Riddell cho đồ thị có nhãn (Riddell's formula for labeled graphs), còn [biến đổi Euler](../poly/symbolic-method.md#%E9%9B%86%E5%90%88%E7%9A%84-multiset-%E6%9E%84%E9%80%A0) của hàm sinh đôi khi được gọi là công thức Riddell cho đồ thị không nhãn (Riddell's formula for unlabeled graphs). Khái niệm sau xuất hiện sớm nhất trong nghiên cứu của Euler về số phân hoạch; ngoài việc giải quyết các bài toán đếm đồ thị, nó còn xuất hiện trong bài toán cái túi không giới hạn (Unbounded Knapsack).
 
-对于给定序列 $a_i$，和对应的 OGF $A(x)$，定义 $A(x)$ 的欧拉变换为：
+Với dãy số $a_i$ cho trước và OGF tương ứng $A(x)$, định nghĩa biến đổi Euler của $A(x)$ là:
 
 $$
 \begin{align}
@@ -239,102 +239,102 @@ $$
 \end{align}
 $$
 
-设 $\mathcal{E}(A(x))$ 的各项系数为 $b_i$，定义辅助数组 $c_i = \sum_{d|i} d a_d$，则有递推公式
+Đặt các hệ số của $\mathcal{E}(A(x))$ là $b_i$, định nghĩa mảng phụ trợ $c_i = \sum_{d|i} d a_d$, khi đó ta có công thức truy hồi:
 
 $$
 n b_n = c_n + \sum_{i=1}^{n-1} c_i b_{n-i}
 $$
 
-## 无标号树
+## Cây không nhãn
 
-### 例题「SPOJ PT07D」Let us count 1 2 3
+### Bài tập ví dụ「SPOJ PT07D」Let us count 1 2 3
 
-???+ note "例题 [「SPOJ PT07D」Let us count 1 2 3](https://www.spoj.com/problems/PT07D/)"
-    题目大意：求有 n 个结点的分别满足下列性质的树的方案数．
+???+ note "Bài tập ví dụ [「SPOJ PT07D」Let us count 1 2 3](https://www.spoj.com/problems/PT07D/)"
+    Tóm tắt đề bài: Tính số lượng cây gồm $n$ đỉnh thỏa mãn lần lượt các tính chất sau.
     
-    -   有标号有根树 [A000169](https://oeis.org/A000169)．
-    -   有标号无根树 [A000272](https://oeis.org/A000272)．
-    -   无标号有根树 [A000081](https://oeis.org/A000081)．
-    -   无标号无根树 [A000055](https://oeis.org/A000055)．
+    -   Cây có gốc có nhãn [A000169](https://oeis.org/A000169).
+    -   Cây không gốc có nhãn [A000272](https://oeis.org/A000272).
+    -   Cây có gốc không nhãn [A000081](https://oeis.org/A000081).
+    -   Cây không gốc không nhãn [A000055](https://oeis.org/A000055).
 
-#### 有根树
+#### Cây có gốc
 
-有标号情况已在前文中解决，下面考察无标号有根树，设其 OGF 为 $F(x)$，应用欧拉变换，可得：
+Trường hợp có nhãn đã được giải quyết ở phần trước. Dưới đây ta xét cây có gốc không nhãn; gọi OGF của nó là $F(x)$, áp dụng biến đổi Euler ta thu được:
 
 $$
 F(x) = x\mathcal{E}(F(x))
 $$
 
-取出系数即可．
+Lấy hệ số là xong.
 
-#### 无根树
+#### Cây không gốc
 
-考虑容斥，我们从有根树的方案中减去根不是重心的方案，并讨论 $n$ 的奇偶性．
+Xét bao hàm - loại trừ: ta lấy số phương án cây có gốc trừ đi các phương án mà gốc không phải là trọng tâm (centroid), và biện luận theo tính chẵn lẻ của $n$.
 
-当 $n$ 是奇数时：
+Khi $n$ lẻ:
 
-必然存在一棵子树大小 $\geq \left\lceil \frac{n}{2}\right\rceil$，枚举这棵子树的大小有：
+Chắc chắn tồn tại một cây con có kích thước $\geq \left\lceil \frac{n}{2}\right\rceil$. Duyệt kích thước của cây con này ta có:
 
 $$
 g_n = f_n - \sum_{i=\left\lceil\frac{n}{2}\right\rceil}^{n-1} f_i f_{n-i}
 $$
 
-当 $n$ 是偶数时：
+Khi $n$ chẵn:
 
-注意到当有两个重心时，上面的过程只会减去一次，因此还需要减去
+Lưu ý rằng khi có hai trọng tâm, quá trình trên chỉ trừ đi một lần, do đó cần trừ thêm:
 
 $$
 g_n = f_n - \sum_{i=\frac{n}{2}+1}^{n-1} f_i f_{n-i} - \binom{f_{\frac{n}{2}}}{2}
 $$
 
-### 例题「Luogu P5900」无标号无根树计数
+### Bài tập ví dụ「Luogu P5900」Đếm cây không gốc không nhãn
 
-???+ note "例题 [「Luogu P5900」无标号无根树计数](https://www.luogu.com.cn/problem/P5900)"
-    题目大意：求有 n 个结点的无标号无根树的方案数（$n \leq 200000$）．
+???+ note "Bài tập ví dụ [「Luogu P5900」无标号无根树计数](https://www.luogu.com.cn/problem/P5900)"
+    Tóm tắt đề bài: Tính số lượng cây không gốc không nhãn gồm $n$ đỉnh ($n \leq 200000$).
 
-对于数据范围更大的情况，做法同理，欧拉变换后使用多项式模板即可．
+Đối với trường hợp giới hạn dữ liệu lớn hơn, cách làm tương tự: sau khi biến đổi Euler thì sử dụng template đa thức.
 
-## 无标号简单图
+## Đồ thị đơn không nhãn
 
-### 例题「SGU 282. Isomorphism」Isomorphism
+### Bài tập ví dụ「SGU 282. Isomorphism」Isomorphism
 
-???+ note "例题 [「SGU 282. Isomorphism」Isomorphism](https://codeforces.com/problemsets/acmsguru/problem/99999/282)"
-    题目大意：求有 n 个结点的无标号完全图的边进行 m 染色的方案数．
+???+ note "Bài tập ví dụ [「SGU 282. Isomorphism」Isomorphism](https://codeforces.com/problemsets/acmsguru/problem/99999/282)"
+    Tóm tắt đề bài: Tính số cách tô $m$ màu cho các cạnh của đồ thị đầy đủ không nhãn gồm $n$ đỉnh.
 
-注意到当 m = 2 时，所求对象就是无标号简单图 [A000088](https://oeis.org/A000088)，考察波利亚计数定理，
+Nhận thấy khi $m = 2$, đối tượng cần tìm chính là đồ thị đơn không nhãn ([A000088](https://oeis.org/A000088)). Xét định lý đếm Pólya:
 
 $$
 \frac{1}{|G|}\sum_{g\in G} m^{c(g)}
 $$
 
-本题中置换群 $G$ 为顶点的 $n$ 阶对称群生成的边集置换群，但暴力做法的枚举量为 $O(n!)$，无法通过此题．
+Trong bài toán này, nhóm hoán vị $G$ là nhóm hoán vị trên tập cạnh được sinh bởi nhóm đối xứng bậc $n$ trên tập đỉnh, nhưng cách làm vét cạn có số lượng phép duyệt là $O(n!)$, không thể vượt qua bài toán này.
 
-考虑按置换的循环结构分类，每种循环结构对应一种数的分拆，我们用 dfs() 生成分拆，那么问题即转化为求每一种分拆 $p$ 所对应的置换数目 $w(p)$ 和每一类置换中的循环个数 $c(p)$，答案为
+Xét cách phân loại theo cấu trúc chu trình của hoán vị: mỗi cấu trúc chu trình tương ứng với một phân hoạch của số $n$. Ta dùng `dfs()` để sinh các phân hoạch; khi đó bài toán quy về tìm số lượng hoán vị $w(p)$ tương ứng với mỗi phân hoạch $p$ và số lượng chu trình $c(p)$ trong mỗi lớp hoán vị đó. Đáp án là:
 
 $$
 \frac{1}{|G|} \sum_{p \in P} w(p) m^{c(p)}
 $$
 
-考虑 $w(p)$，每一个分拆对应一个循环排列，同时同一种大小的分拆之间的顺序无关，因而我们有：
+Xét $w(p)$: mỗi phần tử của phân hoạch tương ứng với một hoán vị vòng tròn, đồng thời thứ tự giữa các phần bằng nhau trong phân hoạch không ảnh hưởng, do đó ta có:
 
 $$
 w(p) = \frac{n!}{\prod_{i}(p_i)\prod_{i}(q_i!)} 
 $$
 
-这里 $q_i$ 表示大小为 $i$ 的分拆在 $p$ 中出现的次数．
+Ở đây $q_i$ biểu thị số lần phần kích thước $i$ xuất hiện trong phân hoạch $p$.
 
-考虑 $c(p)$，$p$ 所影响的点集的循环即为 $|p|$，但题目考察的是边染色，所以还需要考察点置换所生成的边置换，
+Xét $c(p)$: số chu trình trên tập đỉnh bị tác động bởi $p$ chính là $|p|$, nhưng đề bài xét tô màu cạnh, nên ta cần khảo sát hoán vị cạnh được sinh bởi hoán vị đỉnh.
 
-如果一条边关联的顶点处在同一个循环内，设该循环大小为 $p_i$，那么边所生成的循环数恰好为 $\left\lfloor \frac{p_i}{2} \right\rfloor$．
+Nếu hai đầu mút của một cạnh nằm trong cùng một chu trình, gọi kích thước chu trình đó là $p_i$, thì số chu trình do cạnh đó sinh ra đúng bằng $\left\lfloor \frac{p_i}{2} \right\rfloor$.
 
-如果一条边关联的顶点处在两个不同的循环中，设分别为 $p_i$,$p_j$，每个循环节的长度均为 $\operatorname{lcm}(p_i,p_j)$，因而边所生成的循环数恰好为 $\frac{p_i p_j}{\operatorname{lcm}(p_i,p_j)} = \gcd(p_i, p_j)$．
+Nếu hai đầu mút của một cạnh nằm trong hai chu trình khác nhau, gọi kích thước lần lượt là $p_i, p_j$, độ dài mỗi chu trình đều bằng $\operatorname{lcm}(p_i, p_j)$, do đó số chu trình do cạnh đó sinh ra đúng bằng $\frac{p_i p_j}{\operatorname{lcm}(p_i, p_j)} = \gcd(p_i, p_j)$.
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     --8<-- "docs/math/code/combinatorics/graph-enumeration/graph-enumeration_2.cpp"
     ```
 
-## 习题
+## Bài tập
 
 -   [CodeForces 438 E. The Child and Binary Tree](https://codeforces.com/problemset/problem/438/E)
 -   [Luogu P5448. \[THUPC2018\] 好图计数](https://www.luogu.com.cn/problem/P5448)
@@ -349,10 +349,10 @@ $$
 -   [Luogu P7592. 数树（2021 CoE-II E）](https://www.luogu.com.cn/problem/P7592)
 -   [Luogu P5206. \[WC2019\] 数树](https://www.luogu.com.cn/problem/P5206)
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
-1.  [WC2015, 顾昱洲营员交流资料 Graphical Enumeration](https://github.com/lychees/ACM-Training/blob/master/Note/%E5%86%AC%E4%BB%A4%E8%90%A5/2015/%E9%A1%BE%E6%98%B1%E6%B4%B2%E8%90%A5%E5%91%98%E4%BA%A4%E6%B5%81%E8%B5%84%E6%96%99%20Graphical%20Enumeration.pdf)
-2.  [WC2019, 生成函数，多项式算法与图的计数](https://github.com/lychees/ACM-Training/tree/master/Note/%E5%86%AC%E4%BB%A4%E8%90%A5/2019/d4)
+1.  [WC2015, Tài liệu giao lưu trại viên Cố Dục Châu (顾昱洲): Graphical Enumeration](https://github.com/lychees/ACM-Training/blob/master/Note/%E5%86%AC%E4%BB%A4%E8%90%A5/2015/%E9%A1%BE%E6%98%B1%E6%B4%B2%E8%90%A5%E5%91%98%E4%BA%A4%E6%B5%81%E8%B5%84%E6%96%99%20Graphical%20Enumeration.pdf)
+2.  [WC2019, Hàm sinh, thuật toán đa thức và đếm đồ thị](https://github.com/lychees/ACM-Training/tree/master/Note/%E5%86%AC%E4%BB%A4%E8%90%A5/2019/d4)
 3.  [Counting labeled graphs - Algorithms for Competitive Programming](https://cp-algorithms.com/combinatorics/counting_labeled_graphs.html)
 4.  [Graphical Enumeration Paperback, Frank Harary, Edgar M. Palmer](https://github.com/lychees/ACM-Training/blob/master/Note/Book/)
 5.  [The encyclopedia of integer sequences, N. J. A. Sloane, Simon Plouffe](https://github.com/lychees/ACM-Training/blob/master/Note/Book/The%20encyclopedia%20of%20integer%20sequences%20\(N.%20J.A.%20Sloane%2C%20Simon%20Plouffe\).pdf)

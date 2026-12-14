@@ -1,65 +1,65 @@
 author: mwsht, sshwy, ouuan, Ir1d, Henry-ZHR, hsfzLZH1
 
-## 引入
+## Giới thiệu
 
-悬线法的适用范围是单调栈的子集．具体来说，悬线法可以应用于满足以下条件的题目：
+Phạm vi áp dụng của phương pháp đường treo là một tập con của ngăn xếp đơn điệu. Cụ thể, phương pháp đường treo có thể được áp dụng cho các bài toán thỏa mãn các điều kiện sau:
 
--   需要在扫描序列时维护单调的信息；
--   可以使用单调栈解决；
--   不需要在单调栈上二分．
+-   Cần duy trì thông tin đơn điệu khi quét dãy;
+-   Có thể giải quyết bằng ngăn xếp đơn điệu;
+-   Không cần tìm kiếm nhị phân trên ngăn xếp đơn điệu.
 
-看起来悬线法可以被替代，用处不大，但是悬线法概念比单调栈简单，更适合初学 OI 的选手理解并解决最大子矩阵等问题．
+Thoạt nhìn phương pháp đường treo có vẻ có thể bị thay thế và không quá hữu ích, nhưng khái niệm của phương pháp đường treo đơn giản hơn ngăn xếp đơn điệu, phù hợp hơn cho các bạn mới học OI tiếp cận và giải quyết các bài toán như hình chữ nhật con lớn nhất.
 
-## 例题
+## Bài tập ví dụ
 
 ???+ note "[SPOJ HISTOGRA - Largest Rectangle in a Histogram](https://www.spoj.com/problems/HISTOGRA)"
-    大意：在一条水平线上有 $n$ 个宽为 $1$ 的矩形，求包含于这些矩形的最大子矩形面积．
+    Tóm tắt đề: Trên một đường nằm ngang có $n$ hình chữ nhật có chiều rộng là $1$, hãy tìm diện tích hình chữ nhật con lớn nhất nằm bên trong các hình chữ nhật này.
 
-悬线，就是一条竖线，这条竖线有初始位置和高度两个性质，只要上端点不超过当前位置的矩形高度，就可以左右移动．
+Đường treo (hoverline) là một đoạn thẳng đứng có hai thuộc tính là vị trí ban đầu và chiều cao; miễn là đầu trên của nó không vượt quá chiều cao của hình chữ nhật tại vị trí hiện tại, nó có thể di chuyển sang trái hoặc sang phải.
 
-将一条悬线左右移动，保持其上端点不超过当前位置的矩形高度且不移出边界，求出左右两侧最远可达的位置，此时这条悬线扫过的面积就是包含这条悬线的尽可能大的矩形．容易发现，最大子矩形必定是包含一条初始位置为 $i$，高度为 $a_i$ 的悬线．枚举实现这个过程的时间复杂度为 $O(n ^ 2)$，但是我们可以用悬线法将其优化到 $O(n)$．
+Khi di chuyển một đường treo sang trái và phải, sao cho đầu trên của nó không vượt quá chiều cao hình chữ nhật tại vị trí hiện tại và không vượt ra ngoài biên, ta tìm được vị trí xa nhất có thể đạt tới ở cả hai phía trái và phải. Lúc này, diện tích mà đường treo quét qua chính là hình chữ nhật lớn nhất có thể chứa đường treo đó. Dễ thấy rằng hình chữ nhật con lớn nhất chắc chắn chứa một đường treo có vị trí ban đầu là $i$ và chiều cao là $a_i$. Độ phức tạp thời gian của quá trình này nếu duyệt thông thường là $O(n ^ 2)$, nhưng ta có thể dùng phương pháp đường treo để tối ưu xuống $O(n)$.
 
-我们考虑如何快速找到悬线可以到达的最左边的位置．
+Ta xem xét cách tìm nhanh vị trí xa nhất bên trái mà đường treo có thể đạt tới.
 
-### 过程
+### Quá trình
 
-定义 $l_i$ 为当前找到的 $i$ 位置的悬线能扩展到的最左边的位置，容易得到 $l_i$ 初始为 $i$，我们需要判断还能不能进一步往左扩展．
+Định nghĩa $l_i$ là vị trí xa nhất bên trái tìm được hiện tại mà đường treo tại vị trí $i$ có thể mở rộng tới. Dễ thấy ban đầu $l_i = i$, ta cần kiểm tra xem có thể tiếp tục mở rộng sang trái nữa hay không:
 
--   如果当前 $l_i = 1$，则已经扩展到了边界，不可以．
--   如果当前 $a_i > a_{l_i - 1}$，则从当前悬线扩展到的位置不能再往左扩展了．
--   如果当前 $a_i \le a_{l_i - 1}$，则从当前悬线还可以往左扩展，并且 $l_i - 1$ 位置的悬线能向左扩展到的位置，$i$ 位置的悬线一定也可以扩展到，于是我们将 $l_i$ 更新为 $l_{l_i - 1}$，并继续执行判断．
+-   Nếu hiện tại $l_i = 1$, tức là đã mở rộng tới biên, không thể tiếp tục.
+-   Nếu hiện tại $a_i > a_{l_i - 1}$, thì từ vị trí hiện tại mà đường treo đã mở rộng tới, không thể mở rộng sang trái thêm nữa.
+-   Nếu hiện tại $a_i \le a_{l_i - 1}$, thì đường treo hiện tại vẫn có thể mở rộng sang trái, hơn nữa những vị trí bên trái mà đường treo tại vị trí $l_i - 1$ có thể mở rộng tới, đường treo tại vị trí $i$ chắc chắn cũng có thể mở rộng tới. Do đó ta cập nhật $l_i$ thành $l_{l_i - 1}$ và tiếp tục thực hiện kiểm tra.
 
-通过摊还分析，可以证明每个 $l_i$ 最多会被其他的 $l_j$ 遍历到一次，因此时间复杂度为 $O(n)$．
+Thông qua phân tích khấu hao, có thể chứng minh mỗi $l_i$ chỉ bị các $l_j$ khác duyệt qua tối đa một lần, do đó độ phức tạp thời gian là $O(n)$.
 
-### 实现
+### Cài đặt
 
-??? note "参考代码"
+??? note "Mã tham khảo"
     ```cpp
     --8<-- "docs/misc/code/hoverline/hoverline_1.cpp"
     ```
 
-???+ note "[UVa1619 感觉不错 Feel Good](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=24&page=show_problem&problem=4494)"
-    对于一个长度为 $n$ 的数列，找出一个子区间，使子区间内的最小值与子区间内元素和的乘积最大，要求在满足舒适值最大的情况下最小化长度，最小化长度的情况下最小化左端点序号．
+???+ note "[UVa1619 Feel Good](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=24&page=show_problem&problem=4494)"
+    Cho một dãy số có độ dài $n$, hãy tìm một đoạn con sao cho tích của giá trị nhỏ nhất trong đoạn con và tổng các phần tử trong đoạn con là lớn nhất. Yêu cầu trong trường hợp đạt giá trị thoải mái lớn nhất thì cực tiểu hóa độ dài, và trong trường hợp độ dài nhỏ nhất thì cực tiểu hóa chỉ số đầu mút bên trái.
 
-本题中我们可以考虑枚举最小值，将每个位置的数 $a_i$ 当作最小值，并考虑从 $i$ 向左右扩展，找到满足 $\min\limits _ {j = l} ^ r a_j = a_i$ 的尽可能向左右扩展的区间 $[l, r]$．这样本题就被转化成了悬线法模型．
+Trong bài toán này, ta có thể duyệt giá trị nhỏ nhất: coi số $a_i$ tại mỗi vị trí là giá trị nhỏ nhất, rồi xét việc mở rộng từ $i$ sang trái và phải để tìm đoạn $[l, r]$ mở rộng tối đa về hai phía sao cho $\min\limits _ {j = l} ^ r a_j = a_i$. Như vậy bài toán đã được chuyển về mô hình phương pháp đường treo.
 
-??? note "参考代码"
+??? note "Mã tham khảo"
     ```cpp
     --8<-- "docs/misc/code/hoverline/hoverline_2.cpp"
     ```
 
-## 最大子矩形
+## Hình chữ nhật con lớn nhất
 
-???+ note "[P4147 玉蟾宫](https://www.luogu.com.cn/problem/P4147)"
-    给定一个 $n \times m$ 的包含 `'F'` 和 `'R'` 的矩阵，求其面积最大的子矩阵的面积 $\times 3$，使得这个子矩阵中的每一位的值都为 `'F'`．
+???+ note "[P4147 Ngọc Thiềm Cung](https://www.luogu.com.cn/problem/P4147)"
+    Cho một ma trận kích thước $n \times m$ gồm các ký tự `'F'` và `'R'`, hãy tìm diện tích $\times 3$ của hình chữ nhật con có diện tích lớn nhất sao cho mọi phần tử trong hình chữ nhật con này đều có giá trị là `'F'`.
 
-我们会发现本题的模型和第一题的模型很像．仔细分析，发现如果我们每次只考虑某一行的所有元素，将位置 $(x, y)$ 的元素尽可能向上扩展的距离作为该位置的悬线长度，那最大子矩阵一定是这些悬线向左右扩展得到的尽可能大的矩形中的一个．
+Ta sẽ thấy mô hình của bài toán này rất giống với mô hình của bài toán đầu tiên. Phân tích kỹ sẽ nhận ra rằng nếu mỗi lần ta chỉ xét tất cả các phần tử trên một hàng nào đó, lấy khoảng cách tối đa mà phần tử tại vị trí $(x, y)$ có thể mở rộng lên trên làm độ dài đường treo tại vị trí đó, thì hình chữ nhật con lớn nhất chắc chắn là một trong các hình chữ nhật lớn nhất thu được bằng cách mở rộng các đường treo này sang trái và phải.
 
-??? note "参考代码"
+??? note "Mã tham khảo"
     ```cpp
     --8<-- "docs/misc/code/hoverline/hoverline_3.cpp"
     ```
 
-## 习题
+## Bài tập luyện tập
 
--   [P1169「ZJOI2007」棋盘制作](https://www.luogu.com.cn/problem/P1169)
+-   [P1169「ZJOI2007」Chế tạo bàn cờ](https://www.luogu.com.cn/problem/P1169)

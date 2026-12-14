@@ -1,62 +1,62 @@
-本文讨论线性同余方程的求解．
+Bài viết này thảo luận về cách giải phương trình đồng dư tuyến tính.
 
-## 基本概念
+## Khái niệm cơ bản
 
-设 $a,b,n$ 为整数，$x$ 为未知数，那么，形如
+Cho $a,b,n$ là các số nguyên và $x$ là ẩn số, khi đó phương trình có dạng
 
 $$
 ax\equiv b\pmod n
 $$
 
-的方程称为 **线性同余方程**（linear congruence equation）．
+được gọi là **phương trình đồng dư tuyến tính** (linear congruence equation).
 
-求解线性同余方程，需要找到区间 $[0,n-1]$ 中 $x$ 的全部解．当然，将它们加减 $n$ 的任意倍数，依然是方程的解．在模 $n$ 的意义下，这些就是该方程的全部解．
+Để giải phương trình đồng dư tuyến tính, ta cần tìm tất cả các nghiệm $x$ trong đoạn $[0,n-1]$. Tất nhiên, khi cộng hoặc trừ chúng với một bội bất kỳ của $n$, kết quả vẫn là nghiệm của phương trình. Theo modulo $n$, đây chính là toàn bộ các nghiệm của phương trình đó.
 
-本文接下来介绍两种求解线性同余方程的思路，分别利用了逆元和不定方程．对于一般的情形，逆元和不定方程的求解都需要用到 [扩展欧几里得算法](./gcd.md#扩展欧几里得算法)，因此，这两种思路其实是一致的．
+Phần tiếp theo của bài viết sẽ giới thiệu hai hướng tiếp cận để giải phương trình đồng dư tuyến tính, lần lượt sử dụng nghịch đảo modulo và phương trình Diophantine (phương trình nghiệm nguyên). Trong trường hợp tổng quát, việc tìm nghịch đảo modulo và giải phương trình nghiệm nguyên đều cần sử dụng [Thuật toán Euclid mở rộng](./gcd.md#扩展欧几里得算法), do đó hai hướng tiếp cận này thực chất là nhất quán với nhau.
 
-## 用逆元求解
+## Giải bằng nghịch đảo modulo
 
-首先，考虑 $a$ 和 $n$ 互素的情形，即 $\gcd(a,n)=1$ 的情形．此时，可以计算 $a$ 的 [逆元](./inverse.md)  $a^{-1}$，并将方程两边同乘以 $a^{-1}$，这就得到方程的唯一解：
+Trước hết, xét trường hợp $a$ và $n$ nguyên tố cùng nhau, tức là $\gcd(a,n)=1$. Khi đó, ta có thể tính [nghịch đảo modulo](./inverse.md) $a^{-1}$ của $a$, rồi nhân cả hai vế của phương trình với $a^{-1}$ để thu được nghiệm duy nhất của phương trình:
 
 $$
 x \equiv ba^{-1} \pmod n.
 $$
 
-紧接着，考虑 $a$ 和 $n$ 不互素的情形，即 $\gcd(a,n)=d>1$ 的情形．此时，原方程不一定有解．例如，$2x\equiv 1\pmod 4$ 就没有解．因此，需要考虑两种情形：
+Tiếp theo, xét trường hợp $a$ và $n$ không nguyên tố cùng nhau, tức là $\gcd(a,n)=d>1$. Khi đó, phương trình ban đầu không nhất thiết có nghiệm. Ví dụ, $2x\equiv 1\pmod 4$ vô nghiệm. Vì vậy, cần xem xét hai trường hợp:
 
--   当 $d$ 不能整除 $b$ 时，方程无解．对于任意的 $x$，方程左侧 $ax$ 都是 $d$ 的倍数，但是方程右侧 $b$ 不是 $d$ 的倍数．因此，它们不可能相差 $n$ 的倍数，因为 $n$ 的倍数也一定是 $d$ 的倍数．所以，方程无解．
+-   Khi $d$ không chia hết $b$, phương trình vô nghiệm. Với mọi $x$, vế trái $ax$ luôn là bội của $d$, nhưng vế phải $b$ lại không phải là bội của $d$. Do đó, hiệu của chúng không thể là bội của $n$, vì mọi bội của $n$ cũng chắc chắn là bội của $d$. Vậy phương trình vô nghiệm.
 
--   当 $d$ 可以整除 $b$ 时，可以将方程的参数 $a,b,n$ 都同除以 $d$，得到一个新的方程：
+-   Khi $d$ chia hết $b$, ta có thể chia cả ba tham số $a,b,n$ của phương trình cho $d$ để thu được một phương trình mới:
 
     $$
     a'x \equiv b'\pmod{n'}.
     $$
 
-    其中，$\gcd(a',n')=1$，也就是说，$a'$ 和 $n'$ 互素．这种情形已经在前文解决，所以，可以通过求解逆元得到方程的最小非负整数解 $x'$．
+    Trong đó, $\gcd(a',n')=1$, tức là $a'$ và $n'$ nguyên tố cùng nhau. Trường hợp này đã được giải quyết ở trên, nên ta có thể tìm nghịch đảo modulo để thu được nghiệm nguyên không âm nhỏ nhất $x'$ của phương trình.
 
-    显然，$x'$ 也是原方程的一个解．但这并非原方程唯一的解．由于转化后的方程的全体解为
+    Hiển nhiên, $x'$ cũng là một nghiệm của phương trình ban đầu. Tuy nhiên, đây không phải là nghiệm duy nhất của phương trình ban đầu. Vì tập hợp toàn bộ nghiệm của phương trình sau khi biến đổi là
 
     $$
     \{x' + kn' : k\in\mathbf Z\}.
     $$
 
-    这些解中落在区间 $[0,n-1]$ 的那些，就是原方程在区间 $[0,n-1]$ 中的全部解：
+    Những nghiệm nằm trong đoạn $[0,n-1]$ trong số đó chính là toàn bộ các nghiệm của phương trình ban đầu trong đoạn $[0,n-1]$:
 
     $$
     x \equiv (x' + kn')\pmod{n},\quad k = 0, 1, \cdots, d-1.
     $$
 
-总结这两种情形，线性同余方程的 **解的数量** 等于 $d=\gcd(a,n)$ 或 $0$．
+Tổng kết cả hai trường hợp, **số lượng nghiệm** của phương trình đồng dư tuyến tính bằng $d=\gcd(a,n)$ hoặc $0$.
 
-## 用不定方程求解
+## Giải bằng phương trình Diophantine
 
-线性同余方程等价于关于 $x,y$ 的 [二元一次不定方程](./bezouts.md#两个变量的情形)：
+Phương trình đồng dư tuyến tính tương đương với [phương trình Diophantine tuyến tính hai ẩn](./bezouts.md#两个变量的情形) theo $x,y$:
 
 $$
 ax + ny = b.
 $$
 
-利用所引页面的讨论，方程有解当且仅当 $\gcd(a,n)\mid b$，而且该方程的通解是
+Dựa theo thảo luận ở trang được dẫn chiếu, phương trình có nghiệm khi và chỉ khi $\gcd(a,n)\mid b$, và nghiệm tổng quát của phương trình là
 
 $$
 \begin{aligned}
@@ -65,21 +65,21 @@ y &= y_0 - t\dfrac{a}{d},
 \end{aligned}
 $$
 
-其中，$d=\gcd(a,n)$ 是它们的最大公约数，$t$ 是任意整数．
+trong đó $d=\gcd(a,n)$ là ước chung lớn nhất của chúng và $t$ là một số nguyên bất kỳ.
 
-进而，线性同余方程的通解就是
+Từ đó, nghiệm tổng quát của phương trình đồng dư tuyến tính chính là
 
 $$
 x \equiv \left(x_0+t\dfrac{n}{d}\right)\pmod{n},\quad t\in\mathbf Z.
 $$
 
-将 $x_0$ 对 $n/d$ 取模就得到同余方程的最小（非负）整数解，也就是上文的 $x'$．
+Lấy $x_0$ chia lấy dư cho $n/d$ sẽ thu được nghiệm nguyên (không âm) nhỏ nhất của phương trình đồng dư, cũng chính là $x'$ ở trên.
 
-## 参考实现
+## Cài đặt tham khảo
 
-本节提供的参考实现可以得到同余方程的最小非负整数解．如果解不存在，则输出 $-1$．
+Cài đặt tham khảo được cung cấp trong phần này có thể tìm ra nghiệm nguyên không âm nhỏ nhất của phương trình đồng dư. Nếu không tồn tại nghiệm, chương trình sẽ in ra $-1$.
 
-???+ example "参考实现"
+???+ example "Cài đặt tham khảo"
     === "C++"
         ```cpp
         --8<-- "docs/math/code/linear-equation/linear-equation.cpp:core"
@@ -90,8 +90,8 @@ $$
         --8<-- "docs/math/code/linear-equation/linear-equation.py:core"
         ```
 
-## 习题
+## Bài tập
 
--   [「NOIP2012」同余方程](https://loj.ac/problem/2605)
+-   [「NOIP2012」Phương trình đồng dư](https://loj.ac/problem/2605)
 
-**本页面主要译自博文 [Модульное линейное уравнение первого порядка](http://e-maxx.ru/algo/diofant_1_equation) 与其英文翻译版 [Linear Congruence Equation](https://cp-algorithms.com/algebra/linear_congruence_equation.html)．其中俄文版版权协议为 Public Domain + Leave a Link；英文版版权协议为 CC-BY-SA 4.0．内容有改动．**
+**Trang này chủ yếu được dịch từ bài viết [Модульное линейное уравнение первого порядка](http://e-maxx.ru/algo/diofant_1_equation) và bản dịch tiếng Anh [Linear Congruence Equation](https://cp-algorithms.com/algebra/linear_congruence_equation.html). Trong đó, bản tiếng Nga có giấy phép Public Domain + Leave a Link; bản tiếng Anh có giấy phép CC-BY-SA 4.0. Nội dung có chỉnh sửa.**

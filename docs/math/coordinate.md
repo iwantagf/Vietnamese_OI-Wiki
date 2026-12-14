@@ -1,106 +1,106 @@
 author: Ir1d, HeRaNO, Chrogeek, abc1763613206, mxdyzmx
 
-## 角的定义
+## Định nghĩa góc
 
-在小学或初中已经学习过角的 **静态定义**：具有公共端点的两条射线组成的图形叫做角．
+Ở tiểu học hoặc trung học cơ sở, chúng ta đã học **định nghĩa tĩnh** của góc: hình tạo bởi hai tia có chung điểm gốc được gọi là góc.
 
-但是该定义将角度限制在了 $[0, 360^\circ]$，这给深入研究带来了一定的困难，还有其他的问题无法解释清，比如：旋转 $720^\circ$ 是什么意思？
+Tuy nhiên, định nghĩa này giới hạn số đo góc trong đoạn $[0, 360^\circ]$, điều này gây ra một số khó khăn nhất định cho việc nghiên cứu sâu hơn, và còn những vấn đề khác không thể giải thích rõ ràng, chẳng hạn: xoay $720^\circ$ có nghĩa là gì?
 
-在高中数学，讲了角的 **动态定义**：平面内一条射线绕其端点从一个位置旋转到另一个位置形成的图形叫做角．
+Trong toán học trung học phổ thông, ta được học **định nghĩa động** của góc: hình được tạo thành khi một tia trong mặt phẳng quay quanh điểm gốc của nó từ một vị trí này sang một vị trí khác được gọi là góc.
 
-开始的位置称为 **始边**，结束的位置称为 **终边**．并规定：
+Vị trí ban đầu gọi là **cạnh đầu** (tia đầu), vị trí kết thúc gọi là **cạnh cuối** (tia cuối). Và quy ước:
 
--   按 **逆时针** 方向旋转形成的角叫做 **正角**，其角度为正；
--   按 **顺时针** 方向旋转形成的角叫做 **负角**，其角度为负；
--   终边相对于始边没有做任何旋转的角叫做 **零角**，其角度为 $0^\circ$．
+-   Góc tạo thành khi quay theo chiều **ngược chiều kim đồng hồ** gọi là **góc dương**, số đo góc mang dấu dương;
+-   Góc tạo thành khi quay theo chiều **cùng chiều kim đồng hồ** gọi là **góc âm**, số đo góc mang dấu âm;
+-   Góc mà cạnh cuối không thực hiện bất kỳ phép quay nào so với cạnh đầu gọi là **góc không**, số đo góc là $0^\circ$.
 
-这样就把角的概念推向了 **任意角**．
+Như vậy, khái niệm góc đã được mở rộng thành **góc bất kỳ**.
 
-???+ note "注意"
-    零角始边和终边重合，但始边和终边重合的角并不都是零角，如以 $360^\circ$ 为倍数的角．
+???+ note "Lưu ý"
+    Góc không có cạnh đầu và cạnh cuối trùng nhau, nhưng không phải mọi góc có cạnh đầu và cạnh cuối trùng nhau đều là góc không, chẳng hạn như các góc là bội của $360^\circ$.
 
-## 弧度制
+## Hệ đơn vị radian
 
-实际应用中经常有角度到各种参数的转换，而使用弧度制描述角可以减少系数的使用．所以接下来，介绍 **弧度制**：
+Trong thực tế thường xuyên có việc chuyển đổi từ góc sang các tham số khác nhau, và việc sử dụng đơn vị radian để mô tả góc giúp giảm bớt việc sử dụng các hệ số. Vì vậy tiếp theo, chúng ta sẽ giới thiệu **hệ đơn vị radian**:
 
-把长度等于半径长的弧所对的圆心角称为 $1$ 弧度的角，用符号 $\text{rad}$ 表示，读作：弧度．
+Góc ở tâm chắn cung có độ dài bằng bán kính đường tròn được gọi là góc có số đo $1$ radian, ký hiệu là $\text{rad}$, đọc là: radian.
 
-根据前面的规定，正角的弧度为正，负角的弧度为负，零角的弧度为 $0$，如果半径为 $r$ 的圆的圆心角 $\alpha$ 所对弧长为 $l$，则：
+Theo quy ước trước đó, số đo radian của góc dương là dương, của góc âm là âm, của góc không là $0$. Nếu góc ở tâm $\alpha$ của đường tròn bán kính $r$ chắn cung có độ dài $l$, thì:
 
 $$
 |\alpha|=\dfrac{l}{r}
 $$
 
-利用这个公式还可以写出弧长和扇形面积公式，在此略过．
+Sử dụng công thức này còn có thể viết được công thức độ dài cung và diện tích hình quạt, ở đây xin lược bỏ.
 
-于是，$360^\circ$ 角的弧度为 $2\pi$，根据这一对应关系，可以在角度制和弧度制之间换算：
+Do đó, góc $360^\circ$ có số đo radian là $2\pi$. Dựa vào mối tương ứng này, ta có thể chuyển đổi giữa hệ độ và hệ radian:
 
 $$
 k \operatorname{rad} = \frac{\pi}{180^\circ} n^\circ
 $$
 
-考虑一个角，将其终边再旋转一周，甚至多周，始边位置不动，那么终边位置永远是相同的，称这些角为终边位置相同的角．
+Xét một góc, giữ nguyên vị trí cạnh đầu và quay cạnh cuối thêm một vòng, thậm chí nhiều vòng nữa, thì vị trí cạnh cuối luôn giống nhau; ta gọi những góc này là các góc có cùng vị trí cạnh cuối.
 
-与角 $\alpha$ 终边位置相同的角的集合很容易得出，为 $\{\varphi \mid \varphi = \alpha + 2k\pi, k \in \mathbf{Z}\}$．
+Tập hợp các góc có cùng vị trí cạnh cuối với góc $\alpha$ có thể dễ dàng suy ra là $\{\varphi \mid \varphi = \alpha + 2k\pi, k \in \mathbf{Z}\}$.
 
-可以理解为：给这个角的边不停加转一圈，终边位置不变．
+Có thể hiểu là: cho cạnh của góc đó quay thêm hết vòng này đến vòng khác, vị trí cạnh cuối vẫn không thay đổi.
 
-???+ note "$\pi$ 和 $\tau$ 两个数学常数"
-    目前西方数学界有一些观点认为，「真正的圆周率」应为 $2\pi$，将这个值记为希腊字母 $\tau$．新圆周率的支持者们选择在 6 月 28 日庆祝「真正的」圆周率日．
+???+ note "Hai hằng số toán học $\pi$ và $\tau$"
+    Hiện nay trong giới toán học phương Tây có một số quan điểm cho rằng «số Pi thực sự» phải là $2\pi$, và ký hiệu giá trị này bằng chữ cái Hy Lạp $\tau$. Những người ủng hộ hằng số mới này chọn ngày 28 tháng 6 để kỷ niệm ngày số Pi «thực sự».
     
-    比如，在弧度制下，一个周角是 $2\pi$，直接对 $2\pi$ 进行等分可以得到周角的等分．又例如，在复变函数中频繁出现 $2\pi$ 的组合，等等．
+    Chẳng hạn, trong hệ radian, một góc đầy là $2\pi$, chia đều trực tiếp $2\pi$ sẽ thu được các phần bằng nhau của góc đầy. Hoặc ví dụ khác, trong hàm biến phức thường xuyên xuất hiện tổ hợp $2\pi$, v.v.
     
-    为了迎合中国各地区约定俗成的习惯，在 **OI Wiki**，采用参数 $\pi$ 表示圆周率．
+    Để phù hợp với thói quen quy ước chung ở các khu vực Trung Quốc, trên **OI Wiki**, chúng tôi sử dụng tham số $\pi$ để biểu thị số Pi.
 
-???+ note "编程中圆周率的习惯写法"
-    在 C/C++ 语言中，一般取 $\pi$ 为 `acos(-1)`，只有这个值是最接近 $\pi$ 的浮点数．使用 `acos(-1)` 或者 `4 * atan(1)` 写出来的 $\pi$ 是 $3.14159265358979310000$．
+???+ note "Cách viết số $\pi$ thông dụng trong lập trình"
+    Trong ngôn ngữ C/C++, thông thường lấy $\pi$ là `acos(-1)`, chỉ có giá trị này mới là số thực dấu phẩy động gần $\pi$ nhất. Giá trị $\pi$ viết bằng `acos(-1)` hoặc `4 * atan(1)` là $3.14159265358979310000$.
     
-    采用其他值，例如 `acos(-1.0/2.0)`，`acos(1.0/2.0)`，`asin(1.0/2.0)` 等等，写出来的 $\pi$ 是 $3.14159265358979360000$，这就不是最接近 $\pi$ 的浮点数了．
+    Sử dụng các giá trị khác, ví dụ như `acos(-1.0/2.0)`, `acos(1.0/2.0)`, `asin(1.0/2.0)`, v.v., sẽ cho ra $\pi$ là $3.14159265358979360000$, đây không phải là số thực dấu phẩy động gần $\pi$ nhất.
     
-    如果你背得下来，也可以直接写 $3.1415926535897932$．
+    Nếu bạn nhớ được, cũng có thể viết trực tiếp là $3.1415926535897932$.
 
-## 平面直角坐标系
+## Hệ tọa độ vuông góc phẳng
 
-在同一个平面上互相垂直且有公共原点的两条数轴构成平面直角坐标系（Rectangular Coordinates）．
+Hai trục số vuông góc với nhau và có chung gốc tọa độ trên cùng một mặt phẳng tạo thành hệ tọa độ vuông góc phẳng (Rectangular Coordinates).
 
-通常，两条数轴分别置于水平位置与垂直位置，取向右与向上的方向分别为两条数轴的正方向．水平的数轴叫做 $x$ 轴（x-axis）或横轴，垂直的数轴叫做 $y$ 轴（y-axis）或纵轴，$x$ 轴 $y$ 轴统称为坐标轴，它们的公共原点 $O$ 称为平面直角坐标系的原点（origin），以点 $O$ 为原点的平面直角坐标系记作平面直角坐标系 $xOy$．
+Thông thường, hai trục số được đặt lần lượt ở vị trí nằm ngang và vị trí thẳng đứng, lấy hướng sang phải và hướng lên trên làm chiều dương của hai trục số. Trục số nằm ngang gọi là trục $x$ (x-axis) hay trục hoành, trục số thẳng đứng gọi là trục $y$ (y-axis) hay trục tung, trục $x$ và trục $y$ gọi chung là các trục tọa độ, gốc chung $O$ của chúng gọi là gốc tọa độ (origin) của hệ tọa độ vuông góc phẳng, hệ tọa độ vuông góc phẳng có gốc tại điểm $O$ được ký hiệu là hệ tọa độ vuông góc phẳng $xOy$.
 
-$x$ 轴 $y$ 轴将坐标平面分成了四个象限（quadrant），右上方的部分叫做第一象限，其他三个部分按逆时针方向依次叫做第二象限、第三象限和第四象限．象限以数轴为界，横轴、纵轴上的点及原点不在任何一个象限内．一般情况下，$x$ 轴 $y$ 轴取相同的单位长度，但在特殊的情况下，也可以取不同的单位长度．
+Trục $x$ và trục $y$ chia mặt phẳng tọa độ thành bốn góc phần tư (quadrant): phần phía trên bên phải gọi là góc phần tư thứ nhất, ba phần còn lại theo chiều ngược chiều kim đồng hồ lần lượt gọi là góc phần tư thứ hai, góc phần tư thứ ba và góc phần tư thứ tư. Các góc phần tư lấy các trục số làm ranh giới, những điểm nằm trên trục hoành, trục tung và gốc tọa độ không thuộc bất kỳ góc phần tư nào. Thông thường, trục $x$ và trục $y$ lấy cùng một đơn vị độ dài, nhưng trong những trường hợp đặc biệt, cũng có thể lấy các đơn vị độ dài khác nhau.
 
-### 平面直角坐标系下位置的描述
+### Biểu diễn vị trí trong hệ tọa độ vuông góc phẳng
 
-在平面直角坐标系中，对于平面上的任意一点，都有唯一的一个有序数对（即点的坐标（coordinates））与它对应；反过来，对于任意一个有序数对，都有平面上唯一的一点与它对应．
+Trong hệ tọa độ vuông góc phẳng, đối với một điểm bất kỳ trên mặt phẳng, luôn có duy nhất một cặp số có thứ tự (tức tọa độ (coordinates) của điểm đó) tương ứng với nó; ngược lại, đối với một cặp số có thứ tự bất kỳ, luôn có duy nhất một điểm trên mặt phẳng tương ứng với nó.
 
-对于平面内任意一点 $C$，过点 $C$ 分别向 $x$ 轴、$y$ 轴作垂线，垂足在 $x$ 轴、$y$ 轴上的对应点 $a, b$ 分别叫做点 $C$ 的横坐标、纵坐标，有序数对（ordered pair）$(a, b)$ 叫做点 $C$ 的直角坐标．一个点在不同的象限或坐标轴上，其坐标都不一样．
+Đối với một điểm $C$ bất kỳ trong mặt phẳng, từ điểm $C$ lần lượt hạ các đường vuông góc xuống trục $x$ và trục $y$; các điểm tương ứng $a, b$ của chân đường vuông góc trên trục $x$ và trục $y$ lần lượt được gọi là hoành độ và tung độ của điểm $C$, cặp số có thứ tự (ordered pair) $(a, b)$ được gọi là tọa độ vuông góc của điểm $C$. Một điểm nằm ở các góc phần tư khác nhau hoặc trên các trục tọa độ khác nhau sẽ có tọa độ khác nhau.
 
-## 平面极坐标系
+## Hệ tọa độ cực phẳng
 
-考虑实际情况，比如航海，说「点 $B$ 在点 $A$ 的北偏东 $30^\circ$ 方向上，距离为 $100$ 米」，而不是「以 $A$ 为原点建立平面直角坐标系，$B(50,50\sqrt 3)$」．
+Xét tình huống thực tế, chẳng hạn trong hàng hải, người ta nói «điểm $B$ nằm ở hướng $30^\circ$ lệch đông so với hướng bắc của điểm $A$, khoảng cách là $100$ mét», chứ không nói «lấy $A$ làm gốc dựng hệ tọa độ vuông góc phẳng, $B(50,50\sqrt 3)$».
 
-这样：
+Như vậy:
 
-1.  在平面上选一定点 $O$，称为 **极点**；
-2.  自极点引出一条射线 $Ox$，称为 **极轴**；
-3.  选择一个单位长度（在数学问题中通常为 $1$），一个角度单位（通常为弧度）及其正方向（通常为逆时针方向）；
+1.  Chọn một điểm cố định $O$ trên mặt phẳng, gọi là **gốc cực**;
+2.  Từ gốc cực kẻ một tia $Ox$, gọi là **trục cực**;
+3.  Chọn một đơn vị độ dài (trong các bài toán toán học thường là $1$), một đơn vị đo góc (thường là radian) và chiều dương của nó (thường là chiều ngược chiều kim đồng hồ);
 
-就建立了 **极坐标系**．
+Ta đã thiết lập được **hệ tọa độ cực**.
 
-### 极坐标系下位置的描述
+### Biểu diễn vị trí trong hệ tọa độ cực
 
-设 $A$ 为平面上一点．
+Giả sử $A$ là một điểm trên mặt phẳng.
 
--   极点 $O$ 与 $A$ 之间的距离 $|OA|$ 称为 **极径**，记为 $\rho$；
--   以极轴为始边，$OA$ 为终边的角 $\angle xOA$ 称为 **极角**，记为 $\varphi$；
+-   Khoảng cách $|OA|$ giữa gốc cực $O$ và $A$ gọi là **bán kính cực**, ký hiệu là $\rho$;
+-   Góc $\angle xOA$ có cạnh đầu là trục cực và cạnh cuối là $OA$ gọi là **góc cực**, ký hiệu là $\varphi$;
 
-那么有序数对 $(\rho,\varphi)$ 即为 $A$ 的 **极坐标**．
+Khi đó cặp số có thứ tự $(\rho,\varphi)$ chính là **tọa độ cực** của $A$.
 
-由终边相同的角的定义可知，$(\rho,\varphi)$ 与 $(\rho,\varphi + 2k\pi)\ (k\in \mathbf{Z})$ 其实表示的是一样的点．特别地，极点的极坐标为 $(0,\varphi)\ (\varphi \in \mathbf{R})$，于是平面内的点的极坐标表示有无数多种．
+Theo định nghĩa về các góc có cùng vị trí cạnh cuối, $(\rho,\varphi)$ và $(\rho,\varphi + 2k\pi)\ (k\in \mathbf{Z})$ thực chất biểu diễn cùng một điểm. Đặc biệt, tọa độ cực của gốc cực là $(0,\varphi)\ (\varphi \in \mathbf{R})$, do đó có vô số cách biểu diễn tọa độ cực cho các điểm trong mặt phẳng.
 
-如果规定 $\rho \ge 0,0 \le \varphi < 2\pi$，那么除极点外，其他平面内的点可以用唯一有序数对 $(\rho,\varphi)$ 表示，而极坐标 $(\rho,\varphi)$ 表示的点是唯一确定的．
+Nếu quy định $\rho \ge 0,0 \le \varphi < 2\pi$, thì ngoại trừ gốc cực, các điểm khác trong mặt phẳng đều có thể được biểu diễn bằng một cặp số có thứ tự $(\rho,\varphi)$ duy nhất, và điểm được biểu diễn bởi tọa độ cực $(\rho,\varphi)$ là xác định duy nhất.
 
-### 平面直角坐标系与极坐标系的相互转换
+### Chuyển đổi qua lại giữa hệ tọa độ vuông góc phẳng và hệ tọa độ cực
 
-当然，有时候研究极坐标系下的图形有些不方便．要想转到直角坐标系下研究，有互化公式．点 $A(\rho,\varphi)$ 的直角坐标 $(x,y)$ 可以如下表示：
+Tất nhiên, đôi khi việc nghiên cứu các hình trong hệ tọa độ cực có phần bất tiện. Để chuyển sang nghiên cứu trong hệ tọa độ vuông góc, ta có các công thức chuyển đổi qua lại. Tọa độ vuông góc $(x,y)$ của điểm $A(\rho,\varphi)$ có thể biểu diễn như sau:
 
 $$
 \begin{aligned}
@@ -109,7 +109,7 @@ y &= \rho \sin \varphi
 \end{aligned}
 $$
 
-进而可知：
+Từ đó suy ra:
 
 $$
 \begin{aligned}
@@ -118,9 +118,9 @@ $$
 \end{aligned}
 $$
 
-于是有 $\rho = \sqrt{x^2+y^2}$．
+Do đó ta có $\rho = \sqrt{x^2+y^2}$.
 
-但具有相同 $\dfrac{y}{x}$ 的 $\tan\varphi$ 有两个可能的 $\varphi$ 的值，此时还需要根据 $x, y$ 的值来确定方向．具体地，定义函数：
+Nhưng với cùng một giá trị $\dfrac{y}{x}$, $\tan\varphi$ có hai giá trị $\varphi$ khả dĩ, lúc này còn cần dựa vào giá trị của $x, y$ để xác định hướng. Cụ thể, định nghĩa hàm:
 
 $$
 \operatorname{atan2}(y, x) = \begin{cases}
@@ -133,66 +133,66 @@ $$
 \end{cases}
 $$
 
-则 $\varphi = \operatorname{atan2}(y, x)$．注意上述函数的值域为 $(-\pi, \pi]$．
+Thì $\varphi = \operatorname{atan2}(y, x)$. Lưu ý rằng miền giá trị của hàm trên là $(-\pi, \pi]$.
 
-在 C/C++ 语言的 `<math.h>` 或 `<cmath>` 库里定义了 [该函数](https://zh.cppreference.com/w/cpp/numeric/math/atan2)，调用 `atan2(y, x)` 即可．
+Trong thư viện `<math.h>` hoặc `<cmath>` của ngôn ngữ C/C++ đã định nghĩa sẵn [hàm này](https://zh.cppreference.com/w/cpp/numeric/math/atan2), chỉ cần gọi `atan2(y, x)` là được.
 
-## 空间直角坐标系
+## Hệ tọa độ vuông góc trong không gian
 
-使用如下方法建立空间直角坐标系：
+Sử dụng phương pháp sau để thiết lập hệ tọa độ vuông góc trong không gian:
 
-1.  在空间内选定一点 $O$；
-2.  过点 $O$ 作三条互相垂直的数轴 $\overrightarrow{Ox}, \overrightarrow{Oy}, \overrightarrow{Oz}$，分别称作 $x$ 轴（横轴），$y$ 轴（纵轴），$z$ 轴（竖轴），统称为坐标轴；它们的正方向符合右手规则，即以右手握住 $z$ 轴，当右手的四个手指从 $x$ 轴的正向转向 $y$ 轴正向时，大拇指的指向就是 $z$ 轴的正向；
-3.  设定各轴上的长度单位，通常都设为 $1$．
+1.  Chọn một điểm cố định $O$ trong không gian;
+2.  Qua điểm $O$ dựng ba trục số đôi một vuông góc $\overrightarrow{Ox}, \overrightarrow{Oy}, \overrightarrow{Oz}$, lần lượt gọi là trục $x$ (trục hoành), trục $y$ (trục tung), trục $z$ (trục cao), gọi chung là các trục tọa độ; chiều dương của chúng tuân theo quy tắc bàn tay phải, tức là dùng tay phải nắm lấy trục $z$, khi bốn ngón tay phải hướng từ chiều dương của trục $x$ sang chiều dương của trục $y$ thì ngón tay cái chỉ theo chiều dương của trục $z$;
+3.  Thiết lập đơn vị độ dài trên mỗi trục, thông thường đều đặt là $1$.
 
-这样就构成了一个空间直角坐标系，称为空间直角坐标系 $O-xyz$．定点 $O$ 称为该坐标系的原点．
+Như vậy đã tạo thành một hệ tọa độ vuông góc trong không gian, gọi là hệ tọa độ vuông góc trong không gian $O-xyz$. Điểm cố định $O$ gọi là gốc tọa độ của hệ tọa độ này.
 
-任意两条坐标轴确定一个平面，这样可确定三个互相垂直的平面，统称为坐标面．其中 $x$ 轴与 $y$ 轴所确定的坐标面称为 $xOy$ 面，类似地有 $yOz$ 面和 $zOx$ 面．三个坐标面把空间分成八个部分，每一部分称为一个卦限．
+Hai trục tọa độ bất kỳ xác định một mặt phẳng, như vậy có thể xác định được ba mặt phẳng đôi một vuông góc, gọi chung là các mặt phẳng tọa độ. Trong đó mặt phẳng tọa độ xác định bởi trục $x$ và trục $y$ gọi là mặt phẳng $xOy$, tương tự có mặt phẳng $yOz$ và mặt phẳng $zOx$. Ba mặt phẳng tọa độ chia không gian thành tám phần, mỗi phần gọi là một góc phần tám (octant).
 
-### 空间直角坐标系下位置的描述
+### Biểu diễn vị trí trong hệ tọa độ vuông góc trong không gian
 
-取定空间直角坐标系 $O-xyz$ 后，就可以建立空间的点与三元组之间的一一对应关系．
+Sau khi xác định hệ tọa độ vuông góc trong không gian $O-xyz$, ta có thể thiết lập sự tương ứng một-một giữa các điểm trong không gian và các bộ ba số.
 
-设点 $M$ 为空间的一点，过点 $M$ 分别作垂直于 $x$ 轴、$y$ 轴和 $z$ 轴的平面．设三个平面与 $x$ 轴、$y$ 轴和 $z$ 轴的交点依次为 $P, Q, R$，点 $P, Q, R$ 分别称为点 $M$ 在 $x$ 轴、$y$ 轴和 $z$ 轴上的投影．又设点 $P, Q, R$ 在 $x$ 轴、$y$ 轴和 $z$ 轴上的坐标依次为 $x, y, z$，于是点 $M$ 确定了一个三元组 $(x, y, z)$．
+Giả sử $M$ là một điểm trong không gian, qua điểm $M$ lần lượt dựng các mặt phẳng vuông góc với trục $x$, trục $y$ và trục $z$. Giả sử giao điểm của ba mặt phẳng này với trục $x$, trục $y$ và trục $z$ lần lượt là $P, Q, R$, các điểm $P, Q, R$ lần lượt được gọi là hình chiếu của điểm $M$ lên trục $x$, trục $y$ và trục $z$. Lại giả sử tọa độ của các điểm $P, Q, R$ trên trục $x$, trục $y$ và trục $z$ lần lượt là $x, y, z$, khi đó điểm $M$ xác định một bộ ba $(x, y, z)$.
 
-反之，如果给定一个三元组 $(x, y, z)$，可以在 $x$ 轴上取坐标为 $x$ 的点 $P$，在 $y$ 轴上取坐标为 $y$ 的点 $Q$，在 $z$ 轴上取坐标为 $z$ 的点 $R$，然后过点 $P, Q, R$ 分别作垂直于 $x$ 轴、$y$ 轴和 $z$ 轴的三个平面，它们相交于空间的一点 $M$，点 $M$ 就是由三元组 $(x, y, z)$ 所确定的点．
+Ngược lại, nếu cho trước một bộ ba $(x, y, z)$, ta có thể lấy điểm $P$ có tọa độ $x$ trên trục $x$, lấy điểm $Q$ có tọa độ $y$ trên trục $y$, lấy điểm $R$ có tọa độ $z$ trên trục $z$, sau đó qua các điểm $P, Q, R$ lần lượt dựng ba mặt phẳng vuông góc với trục $x$, trục $y$ và trục $z$; chúng giao nhau tại một điểm $M$ trong không gian, điểm $M$ chính là điểm được xác định bởi bộ ba $(x, y, z)$.
 
-这样一来，空间的点 $M$ 与三元组 $(x, y, z)$ 之间就建立了一一对应的关系．把三元组 $(x, y, z)$ 称为点 $M$ 的坐标，记作 $M(x, y, z)$，其中 $x$ 称为横坐标、$y$ 称为纵坐标、$z$ 称为竖坐标．
+Như vậy, giữa điểm $M$ trong không gian và bộ ba $(x, y, z)$ đã thiết lập được mối quan hệ tương ứng một-một. Bộ ba $(x, y, z)$ được gọi là tọa độ của điểm $M$, ký hiệu là $M(x, y, z)$, trong đó $x$ gọi là hoành độ, $y$ gọi là tung độ, $z$ gọi là cao độ.
 
-## 空间柱坐标系
+## Hệ tọa độ trụ trong không gian
 
-空间柱坐标系将极坐标系扩展到三维：在平面极坐标系中，过极点 $O$ 添加垂直于该平面、方向朝上的 $z$ 轴．
+Hệ tọa độ trụ trong không gian mở rộng hệ tọa độ cực lên ba chiều: trong hệ tọa độ cực phẳng, qua gốc cực $O$ thêm một trục $z$ vuông góc với mặt phẳng đó và hướng lên trên.
 
-为了找到由柱坐标 $(\rho, \varphi, z)$ 所描述的点，可以首先在极坐标系下处理 $\rho$ 和 $\varphi$，然后根据 $z$ 坐标沿着 $z$ 轴「向上」或「向下」移动．
+Để tìm điểm được mô tả bởi tọa độ trụ $(\rho, \varphi, z)$, trước tiên có thể xử lý $\rho$ và $\varphi$ trong hệ tọa độ cực, sau đó di chuyển «lên trên» hoặc «xuống dưới» dọc theo trục $z$ dựa theo tọa độ $z$.
 
-### 柱坐标系与空间直角坐标系的相互转换
+### Chuyển đổi qua lại giữa hệ tọa độ trụ và hệ tọa độ vuông góc trong không gian
 
-两坐标系下 $z$ 的值是相同的．
+Giá trị của $z$ trong hai hệ tọa độ là giống nhau.
 
-$(x,y)$ 与 $(\rho, \varphi)$ 的相互转换参见上文 [平面直角坐标系与极坐标系的相互转换](#平面直角坐标系与极坐标系的相互转换)．
+Việc chuyển đổi qua lại giữa $(x,y)$ và $(\rho, \varphi)$ xem ở phần trên [Chuyển đổi qua lại giữa hệ tọa độ vuông góc phẳng và hệ tọa độ cực](#chuyển-đổi-qua-lại-giữa-hệ-tọa-độ-vuông-góc-phẳng-và-hệ-tọa-độ-cực).
 
-## 空间球坐标系
+## Hệ tọa độ cầu trong không gian
 
-球坐标可以通过以下方法确定：
+Tọa độ cầu có thể được xác định thông qua phương pháp sau:
 
-1.  站在原点，面向水平极轴的方向；垂直轴的指向是从脚指向头部；
-2.  手臂向上，指向垂直极轴方向；
-3.  逆时针旋转角度 $\varphi$；
-4.  将手臂向下旋转角度 $\vartheta$，手臂指向 $\varphi$ 和 $\vartheta$ 指定的方向；
-5.  沿着该方向从原点移位距离 $r$．
+1.  Đứng tại gốc tọa độ, quay mặt về hướng của trục cực nằm ngang; chiều của trục thẳng đứng là từ chân hướng lên đầu;
+2.  Giơ cánh tay lên trên, hướng theo chiều trục cực thẳng đứng;
+3.  Quay ngược chiều kim đồng hồ một góc $\varphi$;
+4.  Hạ cánh tay xuống một góc $\vartheta$, cánh tay chỉ theo hướng được xác định bởi $\varphi$ và $\vartheta$;
+5.  Di chuyển một khoảng cách $r$ từ gốc tọa độ theo hướng đó.
 
-这样即可到达球坐标 $(r,\vartheta,\varphi)$ 所描述的点．其中 $\vartheta$ 称为 **天顶角**，$\varphi$ 称为 **方位角**．
+Như vậy có thể đi đến điểm được mô tả bởi tọa độ cầu $(r,\vartheta,\varphi)$. Trong đó $\vartheta$ gọi là **góc thiên đỉnh**, $\varphi$ gọi là **góc phương vị**.
 
 ???+ warning "Warning"
-    由于诸多原因，有的地方使用 $\phi$ 表示天顶角，用 $\theta$ 表示方位角．阅读文章遇到球坐标系时请务必注意这一点．
+    Vì nhiều lý do, một số tài liệu dùng $\phi$ để biểu thị góc thiên đỉnh và dùng $\theta$ để biểu thị góc phương vị. Khi đọc các bài viết gặp hệ tọa độ cầu xin hãy đặc biệt lưu ý điểm này.
     
-    同时，在写文章时，如果用到了球坐标系，建议提前声明清楚使用什么符号表示天顶角和方位角．
+    Đồng thời, khi viết bài, nếu có sử dụng đến hệ tọa độ cầu, khuyến nghị khai báo rõ từ trước ký hiệu nào được dùng để biểu thị góc thiên đỉnh và góc phương vị.
 
-### 柱坐标系与球坐标系的相互转换
+### Chuyển đổi qua lại giữa hệ tọa độ trụ và hệ tọa độ cầu
 
-两坐标系下 $\varphi$ 的值是相同的．
+Giá trị của $\varphi$ trong hai hệ tọa độ là giống nhau.
 
-从柱坐标系到球坐标系：
+Từ hệ tọa độ trụ sang hệ tọa độ cầu:
 
 $$
 \begin{aligned}
@@ -205,9 +205,9 @@ r &= \sqrt{\rho^2 + z^2} \\
 \end{aligned}
 $$
 
-注意对于柱坐标系下的点 $(0,0,0)$，其球坐标的 $\vartheta$ 不明确．
+Lưu ý rằng đối với điểm $(0,0,0)$ trong hệ tọa độ trụ, giá trị $\vartheta$ trong tọa độ cầu của nó là không xác định.
 
-从球坐标系到柱坐标系：
+Từ hệ tọa độ cầu sang hệ tọa độ trụ:
 
 $$
 \begin{aligned}
@@ -216,11 +216,11 @@ z &= r \cos \vartheta
 \end{aligned}
 $$
 
-### 空间直角坐标系与球坐标系的相互转换
+### Chuyển đổi qua lại giữa hệ tọa độ vuông góc trong không gian và hệ tọa độ cầu
 
-可以结合上文 [平面直角坐标系与极坐标系的相互转换](#平面直角坐标系与极坐标系的相互转换) 和上文 [柱坐标系与球坐标系的相互转换](#柱坐标系与球坐标系的相互转换) 一起使用，或直接使用下面的公式：
+Có thể kết hợp sử dụng phần [Chuyển đổi qua lại giữa hệ tọa độ vuông góc phẳng và hệ tọa độ cực](#chuyển-đổi-qua-lại-giữa-hệ-tọa-độ-vuông-góc-phẳng-và-hệ-tọa-độ-cực) và phần [Chuyển đổi qua lại giữa hệ tọa độ trụ và hệ tọa độ cầu](#chuyển-đổi-qua-lại-giữa-hệ-tọa-độ-trụ-và-hệ-tọa-độ-cầu) ở trên, hoặc sử dụng trực tiếp các công thức dưới đây:
 
-从空间直角坐标系到球坐标系：
+Từ hệ tọa độ vuông góc trong không gian sang hệ tọa độ cầu:
 
 $$
 \begin{aligned}
@@ -230,11 +230,11 @@ r &= \sqrt{x^2 + y^2 + z^2} \\
 \end{aligned}
 $$
 
-其中 $\operatorname{atan2}$ 的定义见 [平面直角坐标系与极坐标系的相互转换](#平面直角坐标系与极坐标系的相互转换)．
+Trong đó định nghĩa của $\operatorname{atan2}$ xem tại [Chuyển đổi qua lại giữa hệ tọa độ vuông góc phẳng và hệ tọa độ cực](#chuyển-đổi-qua-lại-giữa-hệ-tọa-độ-vuông-góc-phẳng-và-hệ-tọa-độ-cực).
 
-注意对于空间直角坐标系下的点 $(0,0,0)$，其球坐标的 $\vartheta$ 和 $\varphi$ 取值不明确．
+Lưu ý rằng đối với điểm $(0,0,0)$ trong hệ tọa độ vuông góc trong không gian, giá trị $\vartheta$ và $\varphi$ trong tọa độ cầu của nó là không xác định.
 
-从球坐标系到空间直角坐标系：
+Từ hệ tọa độ cầu sang hệ tọa độ vuông góc trong không gian:
 
 $$
 \begin{aligned}

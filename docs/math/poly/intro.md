@@ -1,50 +1,50 @@
-## 多项式与生成函数
+## Đa thức và Hàm sinh
 
-操纵 有限项/无限项 的多项式是 OI 数学中，尤其是生成函数中的重要内容．
+Việc thao tác với đa thức hữu hạn hạng / vô hạn hạng là một nội dung quan trọng trong toán học OI, đặc biệt là trong hàm sinh.
 
-以 [快速傅里叶变换](./fft.md) 为基石的多项式算法赋予了算法竞赛选手直接操纵生成函数的能力．
+Các thuật toán đa thức dựa trên nền tảng [Biến đổi Fourier nhanh (FFT)](./fft.md) đã mang lại cho thí sinh lập trình thi đấu khả năng thao tác trực tiếp với hàm sinh.
 
-## 基本概念
+## Khái niệm cơ bản
 
-对于求和式 $\sum a_nx^n$，如果是有限项相加，称为多项式，记作 $f(x)=\sum_{n=0}^m a_nx^n$．
+Đối với tổng $\sum a_nx^n$, nếu là tổng của hữu hạn số hạng thì được gọi là đa thức, ký hiệu là $f(x)=\sum_{n=0}^m a_nx^n$.
 
-可列项相加的求和式称为级数．在和式 $\sum_{n=0}^\infty a_nx^n$ 中，每项均为非负整数次幂函数乘常数系数，这种形式的级数称为幂级数．
+Tổng của một dãy đếm được các số hạng được gọi là chuỗi. Trong tổng $\sum_{n=0}^\infty a_nx^n$, mỗi số hạng đều là hàm lũy thừa với số mũ nguyên không âm nhân với hệ số hằng số; chuỗi có dạng này được gọi là chuỗi lũy thừa.
 
-研究多项式算术时先考虑较简单的多项式，幂级数概念仅用于方便理解．到了数学分析中会进一步研究幂级数的敛散性．
+Khi nghiên cứu số học đa thức, ta xét các đa thức đơn giản hơn trước, còn khái niệm chuỗi lũy thừa chỉ dùng để thuận tiện cho việc hiểu. Trong giải tích toán học sẽ nghiên cứu sâu hơn về tính hội tụ và phân kỳ của chuỗi lũy thừa.
 
-环、域及其衍生结构的一般定义详见 [抽象代数基本概念](../algebra/basic.md)．
+Định nghĩa tổng quát về vành, trường và các cấu trúc dẫn xuất xem chi tiết tại [Khái niệm cơ bản về Đại số trừu tượng](../algebra/basic.md).
 
-对于一般环 $R$，定义 $R$ 上的 **多项式环**（polynomial ring）$R[x]$．
+Đối với vành tổng quát $R$, định nghĩa **vành đa thức** (polynomial ring) trên $R$ là $R[x]$.
 
-每个元素 $f$ 称为 $R$ 上的 **多项式**（polynomial），可表示为
+Mỗi phần tử $f$ được gọi là một **đa thức** (polynomial) trên $R$, có thể biểu diễn dưới dạng
 
 $$
 f=\left<f_0,f_1,f_2,\cdots,f_n\right>\quad(f_0,f_1,f_2,\cdots,f_n\in R)
 $$
 
-换言之，我们将多项式直接定义为系数序列．也可以表示为
+Nói cách khác, ta định nghĩa trực tiếp đa thức là một dãy hệ số. Cũng có thể biểu diễn là
 
 $$
 f(x)=f_0+f_1x+f_2x^2+\cdots+f_nx^n
 $$
 
-此处我们认为 $x$ 只是一个 **形式符号**，一个对系数位置的标识符．
+Ở đây ta coi $x$ chỉ là một **ký hiệu hình thức**, một định danh cho vị trí của hệ số.
 
-如果我们还允许无穷项的存在，即
+Nếu ta cho phép sự tồn tại của vô hạn số hạng, tức là
 
 $$
 f(x)=f_0+f_1x+f_2x^2+\cdots
 $$
 
-则可得到 **形式幂级数环**（formal power series ring）$R[[x]]$，其中的每个元素 $f$ 称为 **形式幂级数**（formal power series），以下简称幂级数．
+thì thu được **vành chuỗi lũy thừa hình thức** (formal power series ring) $R[[x]]$, trong đó mỗi phần tử $f$ được gọi là một **chuỗi lũy thừa hình thức** (formal power series), sau đây gọi tắt là chuỗi lũy thừa.
 
-### 多项式的次数
+### Bậc của đa thức
 
-对于一个多项式 $f(x)$，称其最高次项的次数为该多项式的 **次数（degree）**，记作 $\operatorname{deg}{f}$．
+Đối với một đa thức $f(x)$, bậc của số hạng có bậc cao nhất được gọi là **bậc (degree)** của đa thức đó, ký hiệu là $\operatorname{deg}{f}$.
 
-### 多项式的乘法
+### Phép nhân đa thức
 
-最核心的操作是两个多项式的乘法，即给定多项式 $f(x)$ 和 $g(x)$：
+Thao tác cốt lõi nhất là phép nhân hai đa thức, tức là cho hai đa thức $f(x)$ và $g(x)$:
 
 $$
 \begin{alignedat}{3}
@@ -53,93 +53,93 @@ g(x)&=b_0+b_1x+\dots+b_mx^m\quad \quad &(2)
 \end{alignedat}
 $$
 
-要计算多项式 $Q(x)=f(x)\cdot g(x)$：
+Cần tính đa thức $Q(x)=f(x)\cdot g(x)$:
 
 $$
 \boxed {Q(x) = \sum \limits_ {i = 0} ^ n \sum \limits_ {j = 0 } ^ m a_i b_j x ^ {i + j}} = c_0 + c_1 x + \dots + c_ {n + m} x ^ {n + m}
 $$
 
-多项式或幂级数的乘法，满足结合律，关于加法满足分配律．若 $R$ 为交换环或幺环，乘法相应的有交换律和单位元．
+Phép nhân đa thức hoặc chuỗi lũy thừa thỏa mãn tính kết hợp và tính phân phối đối với phép cộng. Nếu $R$ là vành giao hoán hoặc vành có đơn vị, phép nhân tương ứng có tính giao hoán và phần tử đơn vị.
 
-若 $R$ 上存在 $2^n$ 次单位根，[快速傅里叶变换](./fft.md) 允许我们在 $O(n2^n)$ 而不是 $O(2^{2n})$ 的时间内计算两个 $2^n$ 次多项式的乘积．
+Nếu trên $R$ tồn tại căn đơn vị bậc $2^n$, [Biến đổi Fourier nhanh (FFT)](./fft.md) cho phép ta tính tích của hai đa thức bậc $2^n$ trong thời gian $O(n2^n)$ thay vì $O(2^{2n})$.
 
-### 复合
+### Phép hợp
 
-定义 $R[[x]]$ 中元素 $f$ 的乘方为
+Định nghĩa lũy thừa của phần tử $f$ trong $R[[x]]$ là
 
 $$
 f^1=f,f^k=f^{k-1}\times f
 $$
 
-在此基础上，定义 $R[[x]]$ 中元素 $f,g$ 的复合为
+Trên cơ sở đó, định nghĩa phép hợp của hai phần tử $f,g$ trong $R[[x]]$ là
 
 $$
 (f\circ g)(x)=f(g(x))=f_0+\sum_{k=1}^{+\infty}f_kg^k(x)
 $$
 
-我们规定 $f\circ g$ 存在当且仅当 $f$ 为有限项或 $g_0=0$，这样就不涉及 $R$ 上的极限了．
+Ta quy ước $f\circ g$ tồn tại khi và chỉ khi $f$ có hữu hạn số hạng hoặc $g_0=0$, như vậy sẽ không liên quan đến giới hạn trên $R$.
 
-$\circ$ 满足结合律（$(f\circ g)\circ h$ 和 $f\circ (g\circ h)$ 均存在时），不满足交换律．$R$ 为幺环时 $\circ$ 存在单位元 $1\times x$．
+Phép toán $\circ$ thỏa mãn tính kết hợp (khi cả $(f\circ g)\circ h$ và $f\circ (g\circ h)$ đều tồn tại), không thỏa mãn tính giao hoán. Khi $R$ là vành có đơn vị, $\circ$ có phần tử đơn vị là $1\times x$.
 
-多项式复合（与复合逆）有 $\Theta(n\log^2 n)$ 的做法，其由 Yasunori Kinoshita 与李白天于 2024 年提出，详见 [形式幂级数复合 | 复合逆](./comp-rev.md)．
+Phép hợp đa thức (và nghịch đảo hợp) có cách làm trong $\Theta(n\log^2 n)$, được đề xuất bởi Yasunori Kinoshita và Lý Bạch Thiên (Baitian Li) vào năm 2024, xem chi tiết tại [Hợp và nghịch đảo hợp của chuỗi lũy thừa hình thức](./comp-rev.md).
 
-### 导数
+### Đạo hàm
 
-尽管一般环甚至未必存在极限，  
-我们依然可以定义形式幂级数的 **形式导数**（formal derivative）为
+Mặc dù vành tổng quát thậm chí chưa chắc tồn tại giới hạn,  
+ta vẫn có thể định nghĩa **đạo hàm hình thức** (formal derivative) của chuỗi lũy thừa hình thức là
 
 $$
 \left(\sum_{k=0}^{+\infty}f_kx^k\right)'=\sum_{k=1}^{+\infty}kf_kx^{k-1}
 $$
 
-其中
+trong đó
 
 $$
-kf_k=\underbrace{f_k+f_k+\cdots+f_k}_{k \text{个} f_k}
+kf_k=\underbrace{f_k+f_k+\cdots+f_k}_{k \text{ số hạng } f_k}
 $$
 
-基本求导法则——加法法则、乘法法则、链式法则（复合允许的情况下）依然是正确的．
+Các quy tắc đạo hàm cơ bản — quy tắc cộng, quy tắc nhân, quy tắc dây chuyền (trong trường hợp phép hợp cho phép) — vẫn đúng.
 
-如果 $R$ 上允许作除法，同样可以类似定义形式幂级数的 **形式不定积分**（formal indefinite integral）．
+Nếu trên $R$ cho phép thực hiện phép chia, ta cũng có thể định nghĩa tương tự **nguyên hàm hình thức** (formal indefinite integral) của chuỗi lũy thừa hình thức.
 
-### 乘法逆元
+### Nghịch đảo nhân
 
-根据例子
+Theo ví dụ
 
 $$
 \dfrac{1}{1-x}=1+x+x^2+\cdots
 $$
 
-可以知道，多项式的倒数是能展开为无穷级数的．存在倒数，当且仅当常数项不为 $0$，并且倒数也满足常数项不为 $0$．
+có thể thấy rằng nghịch đảo của đa thức có thể khai triển thành chuỗi vô hạn. Nghịch đảo tồn tại khi và chỉ khi hệ số tự do khác $0$, và nghịch đảo cũng thỏa mãn hệ số tự do khác $0$.
 
-因此定义：对于形式幂级数 $f$，若 $f_0\not=0$，其 **乘法逆元**（multiplicative inversion）$f^{-1}$ 为另一形式幂级数，满足
+Do đó ta định nghĩa: đối với chuỗi lũy thừa hình thức $f$, nếu $f_0\not=0$, **nghịch đảo nhân** (multiplicative inversion) $f^{-1}$ của nó là một chuỗi lũy thừa hình thức khác thỏa mãn
 
 $$
 f\times f^{-1}=f^{-1}\times f=1
 $$
 
-用形式幂级数乘法定义展开该式，可得 $f^{-1}$ 系数的递推式
+Khai triển đẳng thức này theo định nghĩa phép nhân chuỗi lũy thừa hình thức, ta thu được công thức truy hồi của các hệ số $f^{-1}$:
 
 $$
 f^{-1}_0=\dfrac{1}{f_0},f^{-1}_n=\dfrac{-1}{f_0}\sum_{k=0}^{n-1}f^{-1}_kf_{n-k}
 $$
 
-直接用递推式计算前 $n$ 项是 $O(n^2)$ 的，[运用 FFT](./elementary-func.md#多项式求逆) 可得到 $O(n\log n)$ 的算法．
+Tính trực tiếp $n$ số hạng đầu bằng công thức truy hồi mất $O(n^2)$; [Áp dụng FFT](./elementary-func.md#多项式求逆) có thể thu được thuật toán $O(n\log n)$.
 
-???+ note "注"
-    容易发现，$f(x)$ 的倒数就是 $\frac{1}{f(x)}$ 的无穷项麦克劳林展开（在 $x=0$ 处的无穷项泰勒展开）．
+???+ note "Ghi chú"
+    Dễ thấy rằng nghịch đảo của $f(x)$ chính là khai triển Maclaurin vô hạn hạng của $\frac{1}{f(x)}$ (khai triển Taylor vô hạn hạng tại $x=0$).
 
-### 常见的幂级数展开式
+### Các khai triển chuỗi lũy thừa thường gặp
 
-在数学分析中，在某点处或某区间上若干阶可导的一元函数可以在相应范围作多项式展开，一般统称为泰勒展开，如果在 $0$ 处展开，也称为麦克劳林展开．
+Trong giải tích toán học, một hàm một biến khả vi đến một cấp nào đó tại một điểm hoặc trên một khoảng có thể được khai triển thành đa thức trong phạm vi tương ứng, thường gọi chung là khai triển Taylor; nếu khai triển tại $0$ thì còn gọi là khai triển Maclaurin.
 
-如果无穷阶可导，则可以作幂级数展开．最常见的还是在 $0$ 处展开．
+Nếu khả vi vô hạn cấp, có thể thực hiện khai triển chuỗi lũy thừa. Phổ biến nhất vẫn là khai triển tại $0$.
 
-在复变函数中，一些函数在奇点上虽不能作泰勒展开，但可以作洛朗展开．
+Trong hàm biến phức, một số hàm tuy không thể khai triển Taylor tại điểm kỳ dị, nhưng có thể khai triển Laurent.
 
-下列等式只在幂级数收敛时成立，在不收敛时不成立．这里只写出展开式，不讨论收敛域．
+Các đẳng thức dưới đây chỉ đúng khi chuỗi lũy thừa hội tụ, và không đúng khi không hội tụ. Ở đây chỉ viết ra công thức khai triển, không bàn về miền hội tụ.
 
-基本的展开式有以下两个，指数函数和幂函数：
+Hai khai triển cơ bản là hàm mũ và hàm lũy thừa:
 
 $$
 \mathrm{e}^x=1+x+\frac{1}{2!}x^2+\ldots+\frac{1}{n!}x^n+\ldots
@@ -149,7 +149,7 @@ $$
 (1+x)^a=1+ax+\frac{a(a-1)}{2!}x^2+\ldots+\frac{a(a-1)\ldots(a-n+1)}{n!}x^n+\ldots
 $$
 
-更多的展开式经常由上述两个变形得到．比如正余弦函数由指数函数代入复数得到：
+Nhiều khai triển khác thường thu được từ hai biến đổi trên. Chẳng hạn, hàm sin và cos thu được bằng cách thay số phức vào hàm mũ:
 
 $$
 \cos x=1-\frac{1}{2!}x^2+\frac{1}{4!}x^4+\ldots+\frac{(-1)^n}{(2n)!}x^{2n}+\ldots
@@ -159,7 +159,7 @@ $$
 \sin x=x-\frac{1}{3!}x^3+\frac{1}{5!}x^5+\ldots+\frac{(-1)^n}{(2n+1)!}x^{2n+1}+\ldots
 $$
 
-对数和反正切、反正弦函数由积分得到：
+Các hàm logarit, arctan và arcsin thu được bằng cách lấy tích phân:
 
 $$
 \frac{1}{1+x}=1-x+x^2+\ldots+{(-1)}^n x^n+\ldots
@@ -189,33 +189,33 @@ $$
 \arcsin x=x+\frac{1}{6}x^3+\frac{3}{40}x^5+\ldots+\frac{(2n)!}{{(n!)}^2(2n+1)4^n} x^{2n+1}+\ldots
 $$
 
-### 复合逆
+### Nghịch đảo hợp
 
-**复合逆**（compound inversion）即反函数概念在形式幂级数环上的推广．
+**Nghịch đảo hợp** (compound inversion) là sự mở rộng của khái niệm hàm ngược trên vành chuỗi lũy thừa hình thức.
 
-对于满足 $f_0=0$ 且 $f_1\not=0$ 的形式幂级数 $f$，其复合逆为满足 $g(f(x))=f(g(x))=x$ 的形式幂级数 $g$．由拉格朗日反演可得对于任意整数 $n,k$ 有
+Đối với chuỗi lũy thừa hình thức $f$ thỏa mãn $f_0=0$ và $f_1\not=0$, nghịch đảo hợp của nó là chuỗi lũy thừa hình thức $g$ thỏa mãn $g(f(x))=f(g(x))=x$. Theo định lý đảo ngược Lagrange, với mọi số nguyên $n,k$ ta có
 
 $$
 n[x^n]f^k=k[x^{n-k}]\left(\dfrac{x}{g}\right)^n
 $$
 
-其中 $[x^k]f(x)$ 表示 $f(x)$ 在 $x^k$ 处的系数．
+trong đó $[x^k]f(x)$ biểu thị hệ số của $x^k$ trong $f(x)$.
 
-### 多项式整除
+### Phép chia hết đa thức
 
-对于多项式 $f(x)$ 和多项式 $g(x)$，如果存在一个多项式 $h(x)$，使得：
+Đối với đa thức $f(x)$ và đa thức $g(x)$, nếu tồn tại một đa thức $h(x)$ sao cho:
 
 $$
 f(x)=g(x)h(x)
 $$
 
-则多项式 $g(x)$ 整除多项式 $f(x)$．
+thì đa thức $g(x)$ chia hết đa thức $f(x)$.
 
-显而易见，多项式 $g(x)$ 整除多项式 $f(x)$，当且仅当 $g(x)$ 的根全部为 $f(x)$ 的根，并且在 $g(x)$ 中的重数不超过在 $f(x)$ 中的相应重数．
+Hiển nhiên, đa thức $g(x)$ chia hết đa thức $f(x)$ khi và chỉ khi toàn bộ nghiệm của $g(x)$ đều là nghiệm của $f(x)$, và bội của mỗi nghiệm trong $g(x)$ không vượt quá bội tương ứng trong $f(x)$.
 
-### 多项式的余数和商
+### Thương và số dư của đa thức
 
-对于多项式 $f(x), g(x)$，存在 **唯一** 的 $Q(x), R(x)$ 满足：
+Đối với các đa thức $f(x), g(x)$, tồn tại **duy nhất** $Q(x), R(x)$ thỏa mãn:
 
 $$
 \begin{aligned}
@@ -224,143 +224,143 @@ $$
 \end{aligned}
 $$
 
-当 $\operatorname{deg}{f} \ge \operatorname{deg}{g}$ 时有 $\operatorname{deg}{Q} = \operatorname{deg}{f} - \operatorname{deg}{g}$，否则有 $Q(x) = 0$．我们称 $Q(x)$ 为 $g(x)$ 除 $f(x)$ 的 **商（quotient）**，$R(x)$ 为 $g(x)$ 除 $f(x)$ 的 **余数（remainder）**．
+Khi $\operatorname{deg}{f} \ge \operatorname{deg}{g}$ thì $\operatorname{deg}{Q} = \operatorname{deg}{f} - \operatorname{deg}{g}$, ngược lại thì $Q(x) = 0$. Ta gọi $Q(x)$ là **thương (quotient)** khi chia $f(x)$ cho $g(x)$, và $R(x)$ là **số dư (remainder)** khi chia $f(x)$ cho $g(x)$.
 
-## 模多项式
+## Modulo đa thức
 
-模多项式是多项式环的商环，由多项式环除以同余的等价关系得到．
+Modulo đa thức là vành thương của vành đa thức, thu được bằng cách chia vành đa thức cho quan hệ tương đương đồng dư.
 
-在上文提到的带余除法中，多项式 $f(x)$ 与它的余式 $R(x)$ 在模多项式 $g(x)$ 的意义下同余．
+Trong phép chia có dư được đề cập ở trên, đa thức $f(x)$ đồng dư với đa thức dư $R(x)$ của nó theo modulo đa thức $g(x)$.
 
 $$
 f(x) \equiv R(x) \pmod{g(x)}
 $$
 
-这个同余式也意味着，对于多项式 $g(x)$ 的任意一个根 $x_0$，代入 $f(x)$ 和 $R(x)$ 中，得到的点值相同．即：
+Đẳng thức đồng dư này cũng có nghĩa là đối với bất kỳ nghiệm $x_0$ nào của đa thức $g(x)$, khi thay vào $f(x)$ và $R(x)$ sẽ thu được giá trị điểm giống nhau. Tức là:
 
 $$
 f(x_0)=R(x_0)
 $$
 
-并且，如果根 $x_0$ 在多项式 $g(x)$ 中的重数是 $k$，即 $(x-x_0)^k$ 整除 $g(x)$，则对任意大于等于 $0$ 小于 $k$ 的整数 $t$，有：
+Hơn nữa, nếu nghiệm $x_0$ trong đa thức $g(x)$ có bội là $k$, tức là $(x-x_0)^k$ chia hết $g(x)$, thì với mọi số nguyên $t$ lớn hơn hoặc bằng $0$ và nhỏ hơn $k$, ta có:
 
 $$
 f^{t}(x_0)=R^{t}(x_0)
 $$
 
-这里的记号表示 $t$ 阶导数．
+Ký hiệu ở đây biểu thị đạo hàm cấp $t$.
 
-模多项式同余可以应用于幂级数．一个无限项的幂级数，可以在模具体的多项式情形下，和一个有限项的多项式同余．例如：
+Đồng dư modulo đa thức có thể áp dụng cho chuỗi lũy thừa. Một chuỗi lũy thừa vô hạn hạng có thể đồng dư với một đa thức hữu hạn hạng trong trường hợp modulo một đa thức cụ thể. Ví dụ:
 
 $$
 1+x+x^2+x^3+\ldots \equiv 1+x+\ldots+x^{n-1} \pmod{x^n}
 $$
 
-显然剩余的所有项都被 $x^n$ 整除，因此模 $x^n$ 的操作等价于「截断」，将无穷项的幂级数截断到前 $n$ 项，直接将更高位的信息丢失．
+Hiển nhiên tất cả các số hạng còn lại đều chia hết cho $x^n$, do đó phép toán modulo $x^n$ tương đương với "cắt cụt" (truncation), cắt chuỗi lũy thừa vô hạn hạng về $n$ số hạng đầu tiên và loại bỏ trực tiếp thông tin ở các bậc cao hơn.
 
-某些情况下，也可以模其他多项式，下文将作说明．
+Trong một số trường hợp, cũng có thể modulo các đa thức khác, sẽ được giải thích bên dưới.
 
-### 多项式的多点求值和插值
+### Tính giá trị đa điểm và nội suy đa thức
 
-**多项式的多点求值（multi-point evaluation）** 即给出一个多项式 $f(x)$ 和 $n$ 个点 $x_{1}, x_{2}, \dots, x_{n}$，求
+**Tính giá trị đa điểm của đa thức (multi-point evaluation)** tức là cho một đa thức $f(x)$ và $n$ điểm $x_{1}, x_{2}, \dots, x_{n}$, tính
 
 $$
 f(x_{1}), f(x_{2}), \dots, f(x_{n})
 $$
 
-**多项式的插值（interpolation）** 即给出 $n+1$ 个点
+**Nội suy đa thức (interpolation)** tức là cho $n+1$ điểm
 
 $$
 (x_{0}, y_{0}), (x_{1}, y_{1}), \dots, (x_{n}, y_{n})
 $$
 
-求一个 $n$ 次多项式 $f(x)$ 使得这 $n+1$ 个点都在 $f(x)$ 上．
+tìm một đa thức $f(x)$ bậc $n$ sao cho $n+1$ điểm này đều nằm trên $f(x)$.
 
-这两种操作的实质就是将多项式在 **系数表示** 和 **点值表示** 间转化．多点求值将多项式的系数表示转为点值表示，插值将多项式的点值表示转为系数表示．
+Bản chất của hai thao tác này là chuyển đổi đa thức giữa **biểu diễn hệ số** và **biểu diễn giá trị điểm**. Tính giá trị đa điểm chuyển biểu diễn hệ số của đa thức sang biểu diễn giá trị điểm, còn nội suy chuyển biểu diễn giá trị điểm của đa thức sang biểu diễn hệ số.
 
-???+ note "注"
-    按照幂级数的观点看，多点求值相当于将无穷项的信息「压缩」到有限个点值表示，因此丢失了一些信息，而插值相当于还原到相应次数的系数表示．
+???+ note "Ghi chú"
+    Xét theo quan điểm chuỗi lũy thừa, tính giá trị đa điểm tương đương với việc "nén" thông tin của vô hạn số hạng vào biểu diễn gồm hữu hạn giá trị điểm, do đó làm mất một số thông tin, còn nội suy tương đương với việc khôi phục về biểu diễn hệ số có bậc tương ứng.
     
-    编程常见的求值与插值，例如离散傅里叶变换（及其逆变换）等等，选择的 $n+1$ 个点重数均为 $1$，即两两不同，免去求导的麻烦．
+    Các phép tính giá trị và nội suy thường gặp trong lập trình, chẳng hạn như Biến đổi Fourier rời rạc (và biến đổi ngược của nó), chọn $n+1$ điểm đều có bội là $1$, tức là đôi một khác nhau, để tránh phiền phức của việc lấy đạo hàm.
     
-    这种「压缩」只保证了在 $n+1$ 个点上的一致．根据上文对模多项式同余的解释，如果幂级数 $f(x)$ 经过在 $x_0$ 到 $x_n$ 点处求值再插值，得到多项式 $R(x)$，则作多项式：
+    Việc "nén" này chỉ đảm bảo sự trùng khớp tại $n+1$ điểm. Theo giải thích về đồng dư modulo đa thức ở trên, nếu chuỗi lũy thừa $f(x)$ sau khi tính giá trị tại các điểm từ $x_0$ đến $x_n$ rồi nội suy lại được đa thức $R(x)$, thì xét đa thức:
     
     $$
     g(x)=(x-x_0)\ldots(x-x_n)
     $$
     
-    就有：
+    ta có:
     
     $$
     f(x) \equiv R(x) \pmod{g(x)}
     $$
     
-    由于 $R(x)$ 的次数严格小于 $g(x)$，所以利用求值与插值求出的 $R(x)$ 就是余式．因此在这种情况下，如果幂级数在根处可以求值，就可以模多项式．一个反例例如：
+    Vì bậc của $R(x)$ nhỏ hơn hẳn bậc của $g(x)$, nên $R(x)$ tìm được bằng tính giá trị và nội suy chính là đa thức dư. Do đó trong trường hợp này, nếu chuỗi lũy thừa có thể tính giá trị tại các nghiệm thì có thể lấy modulo đa thức. Một phản ví dụ là:
     
     $$
     \frac{1}{1-x}=1+x+x^2+x^3+\ldots
     $$
     
-    在 $x=1$ 处不可求值，因此级数 $1+x+x^2+x^3+\ldots$ 不能模多项式 $x-1$．
+    không thể tính giá trị tại $x=1$, vì vậy chuỗi $1+x+x^2+x^3+\ldots$ không thể lấy modulo đa thức $x-1$.
     
-    由于幂级数的任意阶导数，在 $0$ 处的值总是存在，因此模 $x^n$ 始终可以计算，与上文「截断」的意义一致．离散傅里叶变换（及其逆变换）相当于模多项式 $x^n-1$．
+    Vì đạo hàm mọi cấp của chuỗi lũy thừa luôn tồn tại giá trị tại $0$, nên luôn có thể tính modulo $x^n$, khớp với ý nghĩa "cắt cụt" ở trên. Biến đổi Fourier rời rạc (và biến đổi ngược của nó) tương đương với modulo đa thức $x^n-1$.
 
-### 因式分解和欧几里得
+### Phân tích nhân tử và thuật toán Euclid
 
-初等数论中的许多结论可以推广到多项式上．
+Nhiều kết luận trong số học sơ cấp có thể mở rộng sang đa thức.
 
-复数域上，由代数基本定理可得，对于 $n$ 次多项式 $f$，方程
+Trên trường số phức, theo Định lý cơ bản của đại số, đối với đa thức $f$ bậc $n$, phương trình
 
 $$
 f(x)=0
 $$
 
-有且仅有 $n$ 个解（重根按重数计）．
+có đúng $n$ nghiệm (nghiệm bội tính theo số bội).
 
-于是 $f(x)$ 在复数域内可唯一因式分解为如下形式
+Khi đó $f(x)$ trong trường số phức có thể phân tích nhân tử duy nhất dưới dạng sau
 
 $$
 a(x-x_1)^{c_1}(x-x_2)^{c_2}\cdots(x-x_m)^{c_m}
 $$
 
 $$
-c_1+c_2+\cdots+c_m=n,x_1,x_2,\cdots,x_m \text{ 互不相同}
+c_1+c_2+\cdots+c_m=n,x_1,x_2,\cdots,x_m \text{ đôi một khác nhau}
 $$
 
-此时类比正整数的最大公因数，可得多项式的 [**最大公因式**](../number-theory/gcd.md)  
-（greatest common divisor, gcd）．其可用欧几里得算法求解
+Lúc này, tương tự như ước chung lớn nhất của số nguyên dương, ta có [**Ước chung lớn nhất**](../number-theory/gcd.md)  
+(greatest common divisor, gcd) của đa thức. Có thể giải bằng thuật toán Euclid
 
 $$
 \gcd(f,0)=f,\gcd(f,g)=\gcd(g,f\bmod g)
 $$
 
-该性质可以推广到较为一般的情况：
+Tính chất này có thể mở rộng ra trường hợp tổng quát hơn:
 
-> 对于任意域 $P$ 上的多项式环 $P[x]$，  
-> 多项式均可唯一因式分解，且可用欧几里得算法计算最大公因式．
-> 需要注意的是，对于一般环上的多项式，该结论未必成立．
+> Đối với vành đa thức $P[x]$ trên bất kỳ trường $P$ nào,  
+> đa thức đều có thể phân tích nhân tử duy nhất và có thể dùng thuật toán Euclid để tính ước chung lớn nhất.
+> Cần lưu ý rằng, đối với đa thức trên vành tổng quát, kết luận này chưa chắc đã đúng.
 
-欧几里得算法成立时，可用扩展欧几里得给出不定方程
+Khi thuật toán Euclid đúng, có thể dùng thuật toán Euclid mở rộng để đưa ra một nghiệm riêng $(P(x),Q(x))$ của phương trình vô định
 
 $$
 f(x)P(x)+g(x)Q(x)=\gcd(f(x),g(x))
 $$
 
-的一组特解 $(P(x),Q(x))$，并用 [裴蜀定理](../number-theory/bezouts.md) 判断不定方程
+và dùng [Định lý Bézout](../number-theory/bezouts.md) để xét tính giải được của phương trình vô định
 
 $$
 f(x)P(x)+g(x)Q(x)=h(x)
 $$
 
-的可解性．
+.
 
-[HALF-GCD](https://loj.ac/p/172) 允许我们在 $O(n\log^2 n)$ 时间内计算多项式欧几里得．
+[HALF-GCD](https://loj.ac/p/172) cho phép chúng ta tính thuật toán Euclid cho đa thức trong thời gian $O(n\log^2 n)$.
 
-### 模多项式的乘法逆元
+### Nghịch đảo nhân theo modulo đa thức
 
-在模多项式 $h(x)$ 意义下，幂级数 $f(x)$ 有时存在逆元．逆元就是幂级数 $f(x)$ 的倒数模多项式 $h(x)$ 得到的余式．
+Theo nghĩa modulo đa thức $h(x)$, chuỗi lũy thừa $f(x)$ đôi khi tồn tại nghịch đảo. Nghịch đảo chính là đa thức dư thu được khi lấy nghịch đảo của chuỗi lũy thừa $f(x)$ modulo đa thức $h(x)$.
 
-这个定义也等价于，对于多项式 $f(x)$，若存在 $g(x)$ 满足：
+Định nghĩa này cũng tương đương với: đối với đa thức $f(x)$, nếu tồn tại $g(x)$ thỏa mãn:
 
 $$
 \begin{aligned}
@@ -368,41 +368,41 @@ $$
 \end{aligned}
 $$
 
-则称 $g(x)$ 为 $f(x)$ 在模 $h(x)$ 意义下的 **逆元（inverse element）**．当多项式欧几里得允许时，逆元存在当且仅当 $\gcd(f,h)=1$．
+thì $g(x)$ được gọi là **nghịch đảo (inverse element)** của $f(x)$ theo modulo $h(x)$. Khi thuật toán Euclid cho đa thức áp dụng được, nghịch đảo tồn tại khi và chỉ khi $\gcd(f,h)=1$.
 
-模多项式 $h(x)$ 意义下逆元总是唯一的．如果多项式 $f(x)$ 的次数也小于 $h(x)$，则得到的 $g(x)$ 与 $f(x)$ 互为逆元．
+Nghịch đảo theo modulo đa thức $h(x)$ luôn là duy nhất. Nếu bậc của đa thức $f(x)$ cũng nhỏ hơn $h(x)$, thì $g(x)$ thu được và $f(x)$ là nghịch đảo của nhau.
 
-考虑「截断」的概念，一般把模 $x^n$ 意义下的逆元记作 $f^{-1}(x)$，也是后文默认使用的逆元概念．如果不加说明，逆元的模就是指 $x^n$．
+Xét khái niệm "cắt cụt", người ta thường ký hiệu nghịch đảo theo modulo $x^n$ là $f^{-1}(x)$, đây cũng là khái niệm nghịch đảo được mặc định sử dụng ở phần sau. Nếu không nói gì thêm, modulo của nghịch đảo chính là $x^n$.
 
-???+ note "注"
-    一个问题是，可不可以用各种插值变换，直接求解「逆元」，比如计算：
+???+ note "Ghi chú"
+    Một câu hỏi đặt ra là liệu có thể dùng các phép biến đổi nội suy để giải trực tiếp "nghịch đảo" hay không, chẳng hạn như tính:
     
     $$
     IDFT\left(\frac{DFT(1)}{DFT(f(x))}\right)
     $$
     
-    答案是否定的，不可以这样做．根据上文的解释，这里利用离散傅里叶变换（及其逆变换）直接求出的逆元是模多项式 $x^n-1$ 的逆元，不是通常的模多项式 $x^n$ 的逆元．并且，由于原多项式在各点值处可能为 $0$，这个求解未必可以进行．
+    Câu trả lời là không, không thể làm như vậy. Theo giải thích ở trên, nghịch đảo tính trực tiếp bằng Biến đổi Fourier rời rạc (và biến đổi ngược của nó) ở đây là nghịch đảo theo modulo đa thức $x^n-1$, không phải nghịch đảo theo modulo đa thức $x^n$ thông thường. Hơn nữa, vì đa thức ban đầu có thể bằng $0$ tại các điểm giá trị, nên việc giải này chưa chắc đã thực hiện được.
 
-## 生成函数
+## Hàm sinh
 
-生成函数（generating function），又称母函数，是一种形式幂级数，其每一项的系数可以提供关于这个序列的信息．
+Hàm sinh (generating function), còn gọi là hàm mẹ, là một loại chuỗi lũy thừa hình thức mà hệ số của mỗi số hạng cung cấp thông tin về dãy số tương ứng.
 
-生成函数有许多不同的种类，但大多可以表示为单一的形式：
+Có nhiều loại hàm sinh khác nhau, nhưng phần lớn đều có thể biểu diễn dưới một dạng duy nhất:
 
 $$
 F(x)=\sum_n a_nk_n(x)
 $$
 
-其中 $k_n(x)$ 称为核函数．不同的核函数会导出不同的生成函数，拥有不同的性质．举个例子：
+trong đó $k_n(x)$ được gọi là hàm nhân (kernel function). Các hàm nhân khác nhau sẽ dẫn đến các hàm sinh khác nhau và có các tính chất khác nhau. Ví dụ:
 
-1.  普通生成函数：$k_n(x)=x^n$．
-2.  指数生成函数：$k_n(x)=\dfrac{x^n}{n!}$．
-3.  [狄利克雷生成函数](../number-theory/dirichlet.md#dirichlet-生成函数)：$k_n(x)=\dfrac{1}{n^x}$．
+1.  Hàm sinh thường: $k_n(x)=x^n$.
+2.  Hàm sinh mũ: $k_n(x)=\dfrac{x^n}{n!}$.
+3.  [Hàm sinh Dirichlet](../number-theory/dirichlet.md#dirichlet-生成函数): $k_n(x)=\dfrac{1}{n^x}$.
 
-## 参考资料与拓展阅读
+## Tài liệu tham khảo và đọc thêm
 
 -   [**Picks's Blog**](https://picks.logdown.com)
 -   [**Miskcoo's Space**](https://blog.miskcoo.com)
 -   [**Polynomial ring - Wikipedia**](https://en.wikipedia.org/wiki/Polynomial_ring)
 -   [**Formal power series - Wikipedia**](https://en.wikipedia.org/wiki/Formal_power_series#The_ring_of_formal_power_series)
--   《信息学竞赛中的生成函数计算理论框架》
+-   《信息学竞赛中的生成函数计算理论框架》 (Khung lý thuyết tính toán hàm sinh trong các kỳ thi Tin học)

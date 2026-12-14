@@ -11,11 +11,11 @@ struct myrand {
     this->x = 0;
   }
 
-  // 生成随机序列的下一个随机数
+  // Sinh số ngẫu nhiên tiếp theo trong dãy ngẫu nhiên
   int next() { return x = ((long long)A * x + C) % M; }
 };
 
-myrand rnd(3, 5, 97);  // 初始化一个随机数生成器
+myrand rnd(3, 5, 97);  // Khởi tạo một bộ sinh số ngẫu nhiên
 
 int main() {
   int x = rnd.next();

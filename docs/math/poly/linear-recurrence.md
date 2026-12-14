@@ -1,30 +1,30 @@
-## 简介
+## Giới thiệu
 
-常系数齐次线性递推数列（又称为 C-finite 或 C-recursive 数列）是常见的一类基础的递推数列．
+Dãy truy hồi tuyến tính thuần nhất hệ số hằng (còn gọi là dãy C-finite hoặc C-recursive) là một lớp dãy truy hồi cơ bản và phổ biến.
 
-对于数列 $\left(a_j\right)_{j\geq 0}$ 和其递推式
+Đối với dãy $\left(a_j\right)_{j\geq 0}$ và công thức truy hồi của nó
 
 $$
 a_n=\sum_{j=1}^{d}c_ja_{n-j},\qquad (n\geq d)
 $$
 
-其中 $c_j$ 不全为零，我们的目标是在给出初值 $a_0,\dots ,a_{d-1}$ 和递推式中的 $c_1,\dots ,c_d$ 后求出 $a_k$．如果 $k\gg d$，我们想要更快速的算法．
+Trong đó các $c_j$ không đồng thời bằng không, mục tiêu của chúng ta là tính $a_k$ khi biết các giá trị ban đầu $a_0,\dots ,a_{d-1}$ và các hệ số $c_1,\dots ,c_d$ trong công thức truy hồi. Nếu $k\gg d$, chúng ta mong muốn có một thuật toán nhanh hơn.
 
-这里 $\left(a_j\right)_{j\geq 0}$ 称为 $d$ 阶的常系数齐次线性递推数列．
+Ở đây $\left(a_j\right)_{j\geq 0}$ được gọi là dãy truy hồi tuyến tính thuần nhất hệ số hằng bậc $d$.
 
-### Fiduccia 算法
+### Thuật toán Fiduccia
 
-Fiduccia 算法使用多项式取模和快速幂来计算 $a_k$，时间为 $O(\mathsf{M}(d)\log k)$，其中 $O(\mathsf{M}(d))$ 表示两个次数为 $O(d)$ 的多项式相乘的时间．
+Thuật toán Fiduccia sử dụng phép chia lấy dư đa thức và lũy thừa nhanh để tính $a_k$ trong thời gian $O(\mathsf{M}(d)\log k)$, trong đó $O(\mathsf{M}(d))$ biểu thị thời gian nhân hai đa thức bậc $O(d)$.
 
-**算法**：构造多项式 $\Gamma(x):=x^d-\sum_{j=0}^{d-1}c_{d-j}x^j$ 和 $A(x):=\sum_{j=0}^{d-1}a_jx^j$，那么
+**Thuật toán**: Xây dựng đa thức $\Gamma(x):=x^d-\sum_{j=0}^{d-1}c_{d-j}x^j$ và $A(x):=\sum_{j=0}^{d-1}a_jx^j$, khi đó
 
 $$
 a_k=\left\langle x^k\bmod{\Gamma(x)},A(x)\right\rangle
 $$
 
-其中定义 $\left\langle \left(\sum_{j=0}^{n-1}f_jx^j\right),\left(\sum_{j=0}^{n-1}g_jx^j\right) \right\rangle :=\sum_{j=0}^{n-1}f_jg_j$ 为内积．
+trong đó ta định nghĩa tích vô hướng là $\left\langle \left(\sum_{j=0}^{n-1}f_jx^j\right),\left(\sum_{j=0}^{n-1}g_jx^j\right) \right\rangle :=\sum_{j=0}^{n-1}f_jg_j$.
 
-**证明**：我们定义 $\Gamma(x)$ 的友矩阵为
+**Chứng minh**: Ta định nghĩa ma trận đồng hành (companion matrix) của $\Gamma(x)$ là
 
 $$
 C_\Gamma:=
@@ -36,13 +36,13 @@ C_\Gamma:=
 \end{bmatrix}
 $$
 
-我们定义多项式 $b(x):=\sum_{j=0}^{d-1}b_jx^j$ 和
+Ta định nghĩa đa thức $b(x):=\sum_{j=0}^{d-1}b_jx^j$ và
 
 $$
 B_b:=\begin{bmatrix}b_0&b_1&\cdots &b_{d-1}\end{bmatrix}^{\intercal}
 $$
 
-观察到
+Quan sát thấy
 
 $$
 \underbrace{\begin{bmatrix}
@@ -65,7 +65,7 @@ b_{d-2}+c_1b_{d-1}
 \end{bmatrix}} _ {B_{xb\bmod{\Gamma}}}
 $$
 
-且
+và
 
 $$
 \begin{aligned}
@@ -76,7 +76,7 @@ C_\Gamma&=\begin{bmatrix}B_{x\bmod{\Gamma}}&B_{x^2\bmod{\Gamma}}&\cdots &B_{x^d\
 \end{aligned}
 $$
 
-我们将这个递推用矩阵表示有
+Biểu diễn phép truy hồi này dưới dạng ma trận, ta có
 
 $$
 \begin{bmatrix}
@@ -98,19 +98,19 @@ a_{d-1}
 \end{bmatrix}
 $$
 
-可知 $\left(\left(C_\Gamma\right)^{k}\right)^{\intercal}$ 的第一行为 $B_{x^k\bmod{\Gamma}}$，根据矩阵乘法的定义得证．
+Suy ra hàng đầu tiên của $\left(\left(C_\Gamma\right)^{k}\right)^{\intercal}$ là $B_{x^k\bmod{\Gamma}}$, theo định nghĩa phép nhân ma trận ta có điều phải chứng minh.
 
-### 表示为有理函数
+### Biểu diễn dưới dạng hàm hữu tỷ
 
-对于上述数列 $\left(a_j\right)_{j\geq 0}$ 一定存在有理函数
+Đối với dãy $\left(a_j\right)_{j\geq 0}$ nêu trên, luôn tồn tại hàm hữu tỷ
 
 $$
 \frac{P(x)}{Q(x)}=\sum_{j\geq 0}a_jx^j
 $$
 
-且 $Q(x)=x^d\Gamma\left(x^{-1}\right)$，$\deg{P}<d$．我们称其为「**有理函数**」是因为 $P(x),Q(x)$ 是「**多项式**」．
+với $Q(x)=x^d\Gamma\left(x^{-1}\right)$ và $\deg{P}<d$. Ta gọi nó là "**hàm hữu tỷ**" vì $P(x),Q(x)$ là các "**đa thức**".
 
-**证明**：对于 $P(x)=\sum_{j=0}^{d-1}p_jx^j$ 和 $Q(x):=\sum_{j=0}^{d}q_jx^j$ 考虑 $\dfrac{P(x)}{Q(x)}=\sum_{j\geq 0}\tilde{q}_jx^j$ 的系数定义，这几乎就是形式幂级数「**除法**」的定义，
+**Chứng minh**: Với $P(x)=\sum_{j=0}^{d-1}p_jx^j$ và $Q(x):=\sum_{j=0}^{d}q_jx^j$, xét định nghĩa hệ số của $\dfrac{P(x)}{Q(x)}=\sum_{j\geq 0}\tilde{q}_jx^j$, đây gần như chính là định nghĩa "**phép chia**" chuỗi lũy thừa hình thức,
 
 $$
 \tilde{q}_N=
@@ -121,73 +121,73 @@ p_0q_0^{-1},&\text{ if }N=0, \\
 \end{cases}
 $$
 
-我们只需要令
+Ta chỉ cần đặt
 
 $$
 P(x)=\left(\left(\sum_{j\geq 0}a_jx^j\right)\cdot x^d\Gamma\left(x^{-1}\right)\right)\bmod{x^d}
 $$
 
-那么根据 $\tilde{q}_N$ 的定义，必然有 $\dfrac{P(x)}{Q(x)}=\sum_{j\geq 0}a_jx^j$．
+khi đó theo định nghĩa của $\tilde{q}_N$, tất yếu có $\dfrac{P(x)}{Q(x)}=\sum_{j\geq 0}a_jx^j$.
 
-### Bostan–Mori 算法
+### Thuật toán Bostan–Mori
 
-#### 计算单项
+#### Tính một số hạng đơn lẻ
 
-我们的目标仍然是给出上述多项式 $P(x),Q(x)$，求算 $\left\lbrack x^k\right\rbrack\dfrac{P(x)}{Q(x)}$．
+Mục tiêu của chúng ta vẫn là cho trước hai đa thức $P(x),Q(x)$ nêu trên và tính $\left\lbrack x^k\right\rbrack\dfrac{P(x)}{Q(x)}$.
 
-Bostan–Mori 算法基于 Graeffe 迭代，对于上述多项式 $P(x),Q(x)$ 有
+Thuật toán Bostan–Mori dựa trên phép lặp Graeffe; đối với hai đa thức $P(x),Q(x)$ nêu trên, ta có
 
 $$
 \frac{P(x)}{Q(x)}=\frac{P(x)Q(-x)}{Q(x)Q(-x)}=\frac{U_0(x^2)+xU_1(x^2)}{V(x^2)}
 $$
 
-因为分母 $V(x^2)$ 是偶函数，所以子问题只需考虑其中的一侧
+Vì mẫu thức $V(x^2)$ là hàm chẵn nên bài toán con chỉ cần xét một phía tương ứng
 
 $$
 \left\lbrack x^k\right\rbrack\dfrac{P(x)}{Q(x)}=\left\lbrack x^{\left\lfloor k/2\right\rfloor}\right\rbrack \frac{U_{k\bmod{2}}(x)}{V(x)}
 $$
 
-我们付出两次多项式乘法的代价使得问题至少减少为原先的一半，而当 $k=0$ 时显然有 $\left\lbrack x^0\right\rbrack \dfrac{P(x)}{Q(x)}=\dfrac{P(0)}{Q(0)}$，时间复杂度同上．
+Ta trả chi phí hai lần nhân đa thức để giảm kích thước bài toán đi ít nhất một nửa, còn khi $k=0$ thì hiển nhiên có $\left\lbrack x^0\right\rbrack \dfrac{P(x)}{Q(x)}=\dfrac{P(0)}{Q(0)}$; độ phức tạp thời gian tương tự như trên.
 
-#### 计算连续若干项
+#### Tính một đoạn các số hạng liên tiếp
 
-目标是给出上述多项式 $P(x),Q(x)$，求算 $\left\lbrack x^{\left\lbrack L,R\right)}\right\rbrack\dfrac{P(x)}{Q(x)}$．下面的计算中我们只需考虑对答案「**有影响**」的系数，这是 Bostan–Mori 算法的关键．
+Mục tiêu là cho trước các đa thức $P(x),Q(x)$ nêu trên và tính $\left\lbrack x^{\left\lbrack L,R\right)}\right\rbrack\dfrac{P(x)}{Q(x)}$. Trong các phép tính dưới đây, ta chỉ cần xét những hệ số "**có ảnh hưởng**" đến đáp án — đây chính là điểm mấu chốt của thuật toán Bostan–Mori.
 
-我们不妨假设 $\deg{P}<\deg{Q}$，否则我们也可以通过一次带余除法使问题回到这种情况．
+Ta có thể giả sử $\deg{P}<\deg{Q}$, nếu không ta cũng có thể đưa bài toán về trường hợp này bằng một phép chia đa thức có dư.
 
-我们先考虑更简单的问题：
+Trước tiên, ta xét bài toán đơn giản hơn:
 
 $$
 \left\lbrack x^{\left\lbrack L,R\right)}\right\rbrack\frac{1}{Q(x)}=\left\lbrack x^{\left\lbrack L,R\right)}\right\rbrack\frac{1}{Q(x)Q(-x)}\cdot Q(-x)
 $$
 
-我们需要求出 $\left\lbrack x^{\left\lbrack L-\deg{Q},R\right)}\right\rbrack\dfrac{1}{Q(x)Q(-x)}$ 然后作一次乘法并取出 $x^L,\dots ,x^{R-1}$ 的系数．令 $V(x^2)=Q(x)Q(-x)$ 那么我们只需求出
+Ta cần tính $\left\lbrack x^{\left\lbrack L-\deg{Q},R\right)}\right\rbrack\dfrac{1}{Q(x)Q(-x)}$ rồi thực hiện một phép nhân và lấy ra các hệ số của $x^L,\dots ,x^{R-1}$. Đặt $V(x^2)=Q(x)Q(-x)$ thì ta chỉ cần tính
 
 $$
 \left\lbrack x^{\left\lbrack \left\lceil\frac{L-\deg{Q}}{2}\right\rceil,\left\lceil\frac{R}{2}\right\rceil\right)}\right\rbrack\frac{1}{V(x)}
 $$
 
-就可以还原出 $\left\lbrack x^{\left\lbrack L-\deg{Q},R\right)}\right\rbrack\dfrac{1}{Q(x)Q(-x)}$．进而我们只需求出 $\left\lbrack x^{\left\lbrack L-\deg{P},R\right)}\right\rbrack\dfrac{1}{Q(x)}$ 再和 $P(x)$ 作一次乘法即可求出 $\left\lbrack x^{\left\lbrack L,R\right)}\right\rbrack\dfrac{P(x)}{Q(x)}$．
+là có thể khôi phục được $\left\lbrack x^{\left\lbrack L-\deg{Q},R\right)}\right\rbrack\dfrac{1}{Q(x)Q(-x)}$. Tiếp theo, ta chỉ cần tính $\left\lbrack x^{\left\lbrack L-\deg{P},R\right)}\right\rbrack\dfrac{1}{Q(x)}$ rồi nhân với $P(x)$ một lần là thu được $\left\lbrack x^{\left\lbrack L,R\right)}\right\rbrack\dfrac{P(x)}{Q(x)}$.
 
-上面的算法虽然已经可以工作，但是每一次的递归的时间复杂度与 $R-L$ 相关，我们希望能至少在递归求算时摆脱 $R-L$，更具体的，我们先考虑求算 $\left\lbrack x^{\left\lbrack L,L+\deg Q+1\right)}\right\rbrack \dfrac{1}{Q(x)}$，考虑
+Thuật toán trên tuy đã hoạt động được, nhưng độ phức tạp thời gian của mỗi bước đệ quy lại phụ thuộc vào $R-L$. Ta mong muốn ít nhất trong quá trình tính đệ quy có thể thoát khỏi sự phụ thuộc vào $R-L$; cụ thể hơn, trước hết ta xét việc tính $\left\lbrack x^{\left\lbrack L,L+\deg Q+1\right)}\right\rbrack \dfrac{1}{Q(x)}$. Xét
 
 $$
 \left\lbrack x^{\left\lbrack L,L+\deg Q+1\right)}\right\rbrack \frac{1}{Q(x)}=\left\lbrack x^{\left\lbrack L,L+\deg Q+1\right)}\right\rbrack \dfrac{1}{Q(x)Q(-x)}\cdot Q(-x)
 $$
 
-我们需要求出
+Ta cần tính
 
 $$
 \left\lbrack x^{\left\lbrack L-\deg Q,L+\deg Q+1\right)}\right\rbrack \dfrac{1}{Q(x)Q(-x)}
 $$
 
-那么对 $V(x^2)=Q(x)Q(-x)$，我们只需求出
+Khi đó với $V(x^2)=Q(x)Q(-x)$, ta chỉ cần tính
 
 $$
 \left\lbrack x^{\left\lbrack \lceil (L-\deg Q)/2 \rceil,\lceil (L+\deg Q+1)/2 \rceil\right)}\right\rbrack \frac{1}{V(x)}
 $$
 
-这是因为
+Điều này là do
 
 $$
 \left\lbrack x^{k}\right\rbrack\dfrac{1}{Q(x)Q(-x)}=
@@ -197,7 +197,7 @@ $$
 \end{cases}
 $$
 
-我们知道 $L+\deg Q$ 和 $L-\deg Q$ 的奇偶性是一样的，所以
+Ta biết $L+\deg Q$ và $L-\deg Q$ có cùng tính chẵn lẻ, do đó
 
 $$
 \left\lceil \frac{L+\deg Q+1}{2}\right\rceil -\left\lceil \frac{L-\deg Q}{2}\right\rceil =
@@ -207,7 +207,7 @@ $$
 \end{cases}
 $$
 
-这样我们可以写出伪代码
+Nhờ vậy ta có thể viết mã giả
 
 $$
 \begin{array}{ll}
@@ -224,32 +224,32 @@ $$
 \end{array}
 $$
 
-但是只有这个算法还不够，我们需要重新找到一个有理函数并求算更多系数．
+Tuy nhiên chỉ riêng thuật toán này vẫn chưa đủ, ta cần tìm lại một hàm hữu tỷ mới để tính thêm nhiều hệ số hơn.
 
-#### 找到新的有理函数表示
+#### Tìm biểu diễn hàm hữu tỷ mới
 
-我们知道 $Q(x)$ 本身和 $Q(x)^{-1}$ 的一部分连续的系数比如 $\left\lbrack x^{\left\lbrack L,L+\deg Q\right)}\right\rbrack Q(x)^{-1}$ 和 $L\geq 0$，我们希望求出 $\left\lbrack x^{\left\lbrack L+\deg Q,L+2\deg Q\right)}\right\rbrack Q(x)^{-1}$，这等价于我们要求某个 $P(x)$ 且 $\deg P< \deg Q$ 使得 $\dfrac{P(x)}{Q(x)}$ 的前 $\deg Q$ 项与 $\left\lbrack x^{\left\lbrack L,L+\deg Q\right)}\right\rbrack Q(x)^{-1}$ 相同．简单来说：递推关系（有理函数的分母）是不变的，我们所做的只是更换初值（有理函数的分子）．
+Khi biết bản thân $Q(x)$ và một đoạn các hệ số liên tiếp của $Q(x)^{-1}$ chẳng hạn như $\left\lbrack x^{\left\lbrack L,L+\deg Q\right)}\right\rbrack Q(x)^{-1}$ với $L\geq 0$, ta muốn tính $\left\lbrack x^{\left\lbrack L+\deg Q,L+2\deg Q\right)}\right\rbrack Q(x)^{-1}$. Điều này tương đương với việc tìm một đa thức $P(x)$ có $\deg P< \deg Q$ sao cho $\deg Q$ số hạng đầu tiên của $\dfrac{P(x)}{Q(x)}$ trùng với $\left\lbrack x^{\left\lbrack L,L+\deg Q\right)}\right\rbrack Q(x)^{-1}$. Nói đơn giản: quan hệ truy hồi (mẫu thức của hàm hữu tỷ) không đổi, việc ta làm chỉ là thay đổi giá trị ban đầu (tử thức của hàm hữu tỷ).
 
-具体的，考虑
+Cụ thể, xét
 
 $$
 \frac{P(x)}{Q(x)}=\sum_{j\geq 0}a_jx^j
 $$
 
-我们现在希望将递推前进 $n$ 项，那么就是
+Bây giờ ta muốn đẩy dãy truy hồi tiến lên $n$ số hạng, khi đó ta có
 
 $$
 \sum_{j\geq n}a_jx^{j-n}=\frac{P(x)}{Q(x)x^n}-\frac{Q(x)\sum_{j=0}^{n-1}a_jx^j}{Q(x)x^n}
 $$
 
-我们先用一次 $\operatorname{Slice-Coefficients}(Q,L-\deg{P})$ 计算出 $\left\lbrack x^{\left\lbrack L-\deg{P},L-\deg{P}+\deg{Q}+1\right)}\right\rbrack Q(x)^{-1}$，然后我们扩展合并出 $\left\lbrack x^{\left\lbrack L-\deg{P},L+\deg{Q}\right)}\right\rbrack Q(x)^{-1}$，再重新计算一个分子使得
+Trước tiên ta gọi $\operatorname{Slice-Coefficients}(Q,L-\deg{P})$ một lần để tính $\left\lbrack x^{\left\lbrack L-\deg{P},L-\deg{P}+\deg{Q}+1\right)}\right\rbrack Q(x)^{-1}$, sau đó mở rộng và gộp lại để thu được $\left\lbrack x^{\left\lbrack L-\deg{P},L+\deg{Q}\right)}\right\rbrack Q(x)^{-1}$, rồi tính lại một tử thức mới sao cho
 
 $$
 \frac{\widetilde{P}(x)}{Q(x)}=\sum_{j\geq 0}\left(\left\lbrack x^{L+j}\right\rbrack \frac{P(x)}{Q(x)}\right)x^j
 $$
 
-最后我们使用形式幂级数的除法计算出 $\left\lbrack x^{\left\lbrack 0,R-L\right)}\right\rbrack\dfrac{\widetilde{P}(x)}{Q(x)}$，时间为 $O(\mathsf{M}(d)\log L+\mathsf{M}(R-L))$．
+Cuối cùng, ta sử dụng phép chia chuỗi lũy thừa hình thức để tính $\left\lbrack x^{\left\lbrack 0,R-L\right)}\right\rbrack\dfrac{\widetilde{P}(x)}{Q(x)}$ với thời gian $O(\mathsf{M}(d)\log L+\mathsf{M}(R-L))$.
 
-## 参考文献
+## Tài liệu tham khảo
 
 1.  Alin Bostan, Ryuhei Mori.[A Simple and Fast Algorithm for Computing the $N$-th Term of a Linearly Recurrent Sequence](https://arxiv.org/abs/2008.08822).

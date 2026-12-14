@@ -1,73 +1,73 @@
 author: cutekibry, woruo27, Backl1ght, c-forrest
 
-**博弈论**（game theory）是经济学的一个分支，主要研究具有竞争或对抗性质的个体，在特定规则下所产生的各种行为．博弈论关注博弈中个体的预期行为与实际行为，并研究其最优策略．
+**Lý thuyết trò chơi** (game theory) là một nhánh của kinh tế học, chủ yếu nghiên cứu các hành vi phát sinh của những cá thể có tính cạnh tranh hoặc đối kháng dưới các quy tắc nhất định. Lý thuyết trò chơi quan tâm đến hành vi kỳ vọng và hành vi thực tế của các cá thể trong trò chơi, đồng thời nghiên cứu chiến lược tối ưu của họ.
 
-通俗地讲，博弈论主要研究游戏中多位玩家如何选择策略．
+Nói một cách dễ hiểu, lý thuyết trò chơi chủ yếu nghiên cứu cách nhiều người chơi lựa chọn chiến lược trong một trò chơi.
 
-## 基础概念
+## Các khái niệm cơ bản
 
-本节将简要介绍博弈论中的一些常见概念．
+Phần này sẽ giới thiệu ngắn gọn một số khái niệm phổ biến trong lý thuyết trò chơi.
 
-### 合作/非合作博弈
+### Trò chơi hợp tác / không hợp tác
 
-**合作博弈**（cooperative game）是指参与者可以结成联盟、相互合作的博弈．在这类博弈中，个体的不合作行为往往会受到某种外部机制的惩罚．与之相对，**非合作博弈**（noncooperative game）中并不存在这样的机制，因此，参与者要么无法结成联盟，要么只能依赖可信的威胁机制维持合作．
+**Trò chơi hợp tác** (cooperative game) là trò chơi mà các bên tham gia có thể kết thành liên minh và hợp tác với nhau. Trong loại trò chơi này, hành vi không hợp tác của cá nhân thường sẽ phải chịu hình phạt từ một cơ chế bên ngoài nào đó. Ngược lại, trong **trò chơi không hợp tác** (noncooperative game) không tồn tại cơ chế như vậy; do đó, các bên tham gia hoặc là không thể kết thành liên minh, hoặc chỉ có thể dựa vào các cơ chế đe dọa đáng tin cậy để duy trì sự hợp tác.
 
-相比合作博弈，非合作博弈的研究更为系统和成熟．本文讨论的所有博弈均为非合作博弈．
+So với trò chơi hợp tác, trò chơi không hợp tác được nghiên cứu một cách hệ thống và hoàn thiện hơn. Tất cả các trò chơi được thảo luận trong bài viết này đều là trò chơi không hợp tác.
 
-### 对称/非对称博弈
+### Trò chơi đối xứng / bất đối xứng
 
-在 **对称博弈**（symmetric game）中，不同参与者在做出相同行为时获得的收益是相同的，也就是说，收益只取决于行为本身，而与行为者的身份无关．不满足这一条件的博弈称为 **非对称博弈**（asymmetric game）．
+Trong **trò chơi đối xứng** (symmetric game), khi các người chơi khác nhau thực hiện cùng một hành động thì lợi ích thu được là giống nhau; nói cách khác, lợi ích chỉ phụ thuộc vào bản thân hành động chứ không phụ thuộc vào danh tính của người thực hiện hành động. Trò chơi không thỏa mãn điều kiện này được gọi là **trò chơi bất đối xứng** (asymmetric game).
 
-### 零和/非零和博弈
+### Trò chơi có tổng bằng không / tổng khác không
 
-主页面：[零和博弈](./zero-sum-game.md)
+Trang chính: [Trò chơi có tổng bằng không](./zero-sum-game.md)
 
-**零和博弈**（zero-sum game）指的是无论各方采取何种行为，所有参与者的收益总和始终为零．通常讨论的零和博弈涉及两名参与者，此时，一方的收益必然是另一方的损失．相对地，**非零和博弈**（non-zero-sum game）允许多方共赢或共输，包括 **正和博弈**（positive-sum game）和 **负和博弈**（negative-sum game）等．
+**Trò chơi có tổng bằng không** (zero-sum game) chỉ việc bất kể các bên thực hiện hành động nào, tổng lợi ích của tất cả các bên tham gia luôn bằng không. Thông thường, trò chơi có tổng bằng không được thảo luận liên quan đến hai người chơi; khi đó, lợi ích của một bên tất yếu là tổn thất của bên kia. Ngược lại, **trò chơi có tổng khác không** (non-zero-sum game) cho phép nhiều bên cùng thắng hoặc cùng thua, bao gồm **trò chơi có tổng dương** (positive-sum game) và **trò chơi có tổng âm** (negative-sum game), v.v.
 
-### 同时/序贯博弈
+### Trò chơi đồng thời / tuần tự
 
-在 **同时博弈**（simultaneous game）中，所有参与者在不知道他人选择的前提下同时做出决策．例如剪刀石头布就是一个典型的同时博弈．这类博弈常用收益矩阵表示，并通常不涉及时间的概念．
+Trong **trò chơi đồng thời** (simultaneous game), tất cả người chơi đều đưa ra quyết định cùng một lúc mà không biết trước lựa chọn của người khác. Ví dụ, oẳn tù tì là một trò chơi đồng thời điển hình. Loại trò chơi này thường được biểu diễn bằng ma trận lợi ích và thường không đề cập đến khái niệm thời gian.
 
-与此相对的是 **序贯博弈**（sequential game），即参与者依次行动．注意，后行动者至少能够观察到部分先行动者的行为，否则先后顺序将毫无意义．序贯博弈通常借助博弈树来刻画．
+Ngược lại là **trò chơi tuần tự** (sequential game), tức là các người chơi hành động lần lượt. Lưu ý rằng người hành động sau ít nhất phải quan sát được một phần hành động của người hành động trước, nếu không thứ tự trước sau sẽ trở nên vô nghĩa. Trò chơi tuần tự thường được mô tả thông qua cây trò chơi.
 
-### 完美/不完美信息博弈
+### Trò chơi thông tin hoàn hảo / không hoàn hảo
 
-**完美信息**（perfect information）指参与者在任意时刻做出决策时，完全了解此前所有事件的发生情况，包括游戏初始状态．例如象棋、围棋等属于完美信息博弈；而麻将、扑克则是不完美信息博弈，因为玩家无法获知他人的手牌．完美信息通常用于描述序贯博弈；由于在同时博弈中玩家彼此无法得知对方即将采取的行动，因此通常认为同时博弈不是完美信息博弈．
+**Thông tin hoàn hảo** (perfect information) nghĩa là tại bất kỳ thời điểm nào khi đưa ra quyết định, người chơi đều nắm rõ hoàn toàn diễn biến của tất cả các sự kiện xảy ra trước đó, bao gồm cả trạng thái ban đầu của trò chơi. Ví dụ, cờ tướng, cờ vây, v.v. thuộc loại trò chơi thông tin hoàn hảo; còn mạt chược, bài poker là trò chơi thông tin không hoàn hảo, vì người chơi không thể biết được bài trên tay của người khác. Thông tin hoàn hảo thường dùng để mô tả trò chơi tuần tự; do trong trò chơi đồng thời các người chơi không thể biết trước hành động mà đối phương sắp thực hiện, nên thông thường trò chơi đồng thời không được coi là trò chơi thông tin hoàn hảo.
 
-### 完全/不完全信息博弈
+### Trò chơi thông tin đầy đủ / không đầy đủ
 
-**完全信息**（complete information）是指所有参与者对博弈结构本身（包括各方可选决策和最终收益）有完全了解，且这些信息为公共知识（common knowledge）．与之相对的是不完全信息博弈，其中某些博弈要素（如对手的可选决策或收益函数）对参与者来说是未知的．
+**Thông tin đầy đủ** (complete information) nghĩa là tất cả người chơi đều hiểu biết hoàn toàn về bản thân cấu trúc trò chơi (bao gồm các lựa chọn quyết định của các bên và lợi ích cuối cùng), và những thông tin này là tri thức chung (common knowledge). Ngược lại là trò chơi thông tin không đầy đủ, trong đó một số yếu tố của trò chơi (như các lựa chọn quyết định của đối thủ hoặc hàm lợi ích) là không rõ đối với người chơi.
 
-值得注意的是，「完全信息」和「完美信息」是两个独立概念，互不包含．例如，麻将是一种完全信息但不完美信息的博弈，因其规则和收益是公开的，但牌面信息并不透明；而某些具有隐藏目标、但行为全程公开的游戏，则属于完美信息但不完全信息的博弈．
+Điều đáng lưu ý là "thông tin đầy đủ" và "thông tin hoàn hảo" là hai khái niệm độc lập, không bao hàm lẫn nhau. Ví dụ, mạt chược là một trò chơi thông tin đầy đủ nhưng thông tin không hoàn hảo, vì luật chơi và phần thưởng được công khai, nhưng thông tin về các quân bài thì không minh bạch; trong khi một số trò chơi có mục tiêu ẩn nhưng mọi hành động đều công khai hoàn toàn thì thuộc loại trò chơi thông tin hoàn hảo nhưng thông tin không đầy đủ.
 
-## 组合博弈论
+## Lý thuyết trò chơi tổ hợp
 
-在算法竞赛中，最常见的博弈类型是 **组合博弈**（combinatorial game）．该术语通常指那些因状态数量巨大而难以求解的博弈．正因为一般的组合博弈相当复杂，组合博弈论主要关注以下类型：两人轮流行动的、完美信息、无随机因素的博弈．象棋、围棋等都是典型的组合博弈．
+Trong lập trình thi đấu, loại trò chơi phổ biến nhất là **trò chơi tổ hợp** (combinatorial game). Thuật ngữ này thường dùng để chỉ những trò chơi khó giải do số lượng trạng thái quá lớn. Chính vì trò chơi tổ hợp nói chung khá phức tạp, lý thuyết trò chơi tổ hợp chủ yếu tập trung vào loại sau: trò chơi hai người thay phiên nhau hành động, thông tin hoàn hảo và không có yếu tố ngẫu nhiên. Cờ tướng, cờ vây, v.v. đều là những trò chơi tổ hợp điển hình.
 
-### 公平组合博弈
+### Trò chơi tổ hợp công bằng
 
-主页面：[公平组合博弈](./impartial-game.md)
+Trang chính: [Trò chơi tổ hợp công bằng](./impartial-game.md)
 
-**公平博弈**（impartial game）指满足如下条件的组合博弈：
+**Trò chơi công bằng** (impartial game) là trò chơi tổ hợp thỏa mãn các điều kiện sau:
 
--   在任意确定状态下，所有参与者可选择的行动完全相同，仅取决于当前状态，与身份无关；
--   博弈中的同一个状态不可能多次抵达，博弈以参与者无法行动为结束，且博弈一定会在有限步后以非平局结束．
+-   Ở bất kỳ trạng thái xác định nào, các hành động mà mọi người chơi có thể lựa chọn là hoàn toàn giống nhau, chỉ phụ thuộc vào trạng thái hiện tại, không phụ thuộc vào danh tính người chơi;
+-   Cùng một trạng thái trong trò chơi không thể đạt tới nhiều lần, trò chơi kết thúc khi người chơi không thể hành động nữa, và trò chơi chắc chắn sẽ kết thúc sau hữu hạn bước mà không có kết quả hòa.
 
-公平博弈总是对称博弈．
+Trò chơi công bằng luôn là trò chơi đối xứng.
 
-### 非公平组合博弈
+### Trò chơi tổ hợp không công bằng
 
-主页面：[非公平组合博弈](./partizan-game.md)
+Trang chính: [Trò chơi tổ hợp không công bằng](./partizan-game.md)
 
-与公平博弈相对的概念是 **非公平博弈**（partizan game），即参与者在某一状态下可采取的行动依赖其身份．大多数棋类游戏（如国际象棋、中国象棋、围棋、五子棋等）都是非公平博弈，因为参与者只能操作自己的棋子．
+Khái niệm đối lập với trò chơi công bằng là **trò chơi không công bằng** (partizan game), tức là các hành động mà người chơi có thể thực hiện tại một trạng thái phụ thuộc vào danh tính của họ. Phần lớn các trò chơi cờ (như cờ vua, cờ tướng, cờ vây, cờ caro, v.v.) đều là trò chơi không công bằng, vì người chơi chỉ có thể điều khiển quân cờ của mình.
 
-### 正常/反常博弈
+### Trò chơi thông thường / đảo ngược
 
-组合博弈中，通常的胜利者是博弈结束前，最后一名采取行动的参与者．这称为 **正常博弈**（normal game）．与之相对应的是 **反常博弈**（misère game），即博弈结束前，最后一名采取行动的参与者是失败者．
+Trong trò chơi tổ hợp, người chiến thắng thông thường là người chơi cuối cùng thực hiện hành động trước khi trò chơi kết thúc. Điều này được gọi là **trò chơi thông thường** (normal game). Ngược lại là **trò chơi đảo ngược** (misère game), tức là trước khi trò chơi kết thúc, người chơi cuối cùng thực hiện hành động lại là người thua cuộc.
 
-公平和非公平组合博弈都可以是正常或反常博弈．
+Cả trò chơi tổ hợp công bằng và không công bằng đều có thể là trò chơi thông thường hoặc trò chơi đảo ngược.
 
-## 参考资料
+## Tài liệu tham khảo
 
 -   [Game theory - Wikipedia](https://en.wikipedia.org/wiki/Game_theory)
 -   [Combinatorial game theory - Wikipedia](https://en.wikipedia.org/wiki/Combinatorial_game_theory)

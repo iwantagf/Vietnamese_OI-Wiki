@@ -1,21 +1,21 @@
-本文介绍线性代数中一个非常重要的内容——矩阵（Matrix），主要讲解矩阵的性质、运算，以及矩阵乘法的一些应用．
+Bài viết này giới thiệu một nội dung rất quan trọng trong đại số tuyến tính —— Ma trận (Matrix), chủ yếu trình bày các tính chất, phép toán của ma trận cũng như một số ứng dụng của phép nhân ma trận.
 
-## 向量与矩阵
+## Vectơ và Ma trận
 
-在线性代数中，向量分为列向量和行向量．
+Trong đại số tuyến tính, vectơ được chia thành vectơ cột và vectơ hàng.
 
 ???+ warning "Warning"
-    在中国台湾地区关于「列」与「行」的翻译，恰好与中国大陆地区相反．在 **OI Wiki** 按照中国大陆地区的习惯，采用列（column）与行（row）的翻译．
+    Tại Đài Loan (Trung Quốc), cách dịch hai khái niệm「列」và「行」hoàn toàn ngược lại so với Trung Quốc đại lục. Trong **OI Wiki**, theo thói quen của Trung Quốc đại lục, sử dụng cách dịch cột (column) và hàng (row).
 
-线性代数的主要研究对象是列向量，约定使用粗体小写字母表示列向量．线性代数大量使用向量与矩阵，手写时若不引起混淆，可以省略字母上方的向量记号．
+Đối tượng nghiên cứu chính của đại số tuyến tính là vectơ cột, quy ước sử dụng chữ cái viết thường in đậm để biểu diễn vectơ cột. Đại số tuyến tính sử dụng rất nhiều vectơ và ma trận; khi viết tay, nếu không gây nhầm lẫn, có thể lược bỏ ký hiệu vectơ phía trên chữ cái.
 
-向量也是特殊的矩阵．如果想要表示行向量，需要在粗体小写字母右上方写转置记号．行向量在线性代数中一般表示方程．
+Vectơ cũng là một dạng ma trận đặc biệt. Nếu muốn biểu diễn vectơ hàng, cần viết thêm ký hiệu chuyển vị ở góc trên bên phải chữ cái viết thường in đậm. Vectơ hàng trong đại số tuyến tính thường dùng để biểu diễn phương trình.
 
-## 引入
+## Giới thiệu
 
-矩阵的引入来自于线性方程组．与向量类似，矩阵体现了一种对数据「打包处理」的思想．
+Sự ra đời của ma trận bắt nguồn từ hệ phương trình tuyến tính. Tương tự như vectơ, ma trận thể hiện tư tưởng "đóng gói xử lý" dữ liệu.
 
-例如，将线性方程组：
+Ví dụ, xét hệ phương trình tuyến tính:
 
 $$
 \begin{equation}
@@ -27,7 +27,7 @@ $$
 \end{equation}
 $$
 
-一般用圆括号或方括号表示矩阵．将上述系数抽出来，写成矩阵乘法的形式：
+Thông thường ta dùng dấu ngoặc tròn hoặc ngoặc vuông để biểu diễn ma trận. Tách các hệ số trên ra và viết dưới dạng phép nhân ma trận:
 
 $$
 \begin{equation}
@@ -43,116 +43,116 @@ $$
 \end{equation}
 $$
 
-简记为：
+Viết gọn thành:
 
 $$
 Ax=b
 $$
 
-即未知数列向量 x，左乘一个矩阵 A，得到列向量 b．这个式子可以认为是线性代数的基本形式．
+Tức là lấy ma trận A nhân bên trái vào vectơ cột ẩn x, thu được vectơ cột b. Biểu thức này có thể xem là dạng cơ bản của đại số tuyến tính.
 
-线性代数主要研究的运算模型是内积．内积是先相乘再相加，是行向量左乘列向量，得到一个数的过程．
+Mô hình phép toán chủ yếu được nghiên cứu trong đại số tuyến tính là tích vô hướng. Tích vô hướng là quá trình nhân trước rồi cộng sau, là phép nhân bên trái một vectơ hàng với một vectơ cột để thu được một số.
 
-矩阵乘法是内积的拓展．从左边矩阵取一行、右边矩阵取一列，求内积，即得乘积矩阵的对应元素，口诀「左行右列」．
+Phép nhân ma trận là sự mở rộng của tích vô hướng. Lấy một hàng từ ma trận bên trái, một cột từ ma trận bên phải, tính tích vô hướng, ta sẽ thu được phần tử tương ứng trong ma trận tích, theo khẩu quyết "hàng trái, cột phải".
 
-当研究对象是右边的列向量时，矩阵乘法相当于对列向量进行左乘．在左乘的观点下，矩阵就是对列向量的变换，将矩阵乘法中右边矩阵的每一个列向量进行变换，对应地得到结果矩阵中每一个列向量．
+Khi đối tượng nghiên cứu là các vectơ cột ở bên phải, phép nhân ma trận tương đương với việc nhân bên trái vào vectơ cột. Dưới góc nhìn nhân trái, ma trận chính là phép biến đổi đối với vectơ cột: biến đổi từng vectơ cột của ma trận bên phải trong phép nhân ma trận, tương ứng thu được từng vectơ cột trong ma trận kết quả.
 
-矩阵可以对一个列向量进行变换，也可以对一组列向量进行「打包」变换，甚至可以对整个空间——即全体列向量进行变换．当我们将矩阵视为对整个空间的变换时，矩阵也就脱离了空间，成为了纯粹变换的存在．
+Ma trận có thể biến đổi một vectơ cột, cũng có thể biến đổi "đóng gói" một nhóm vectơ cột, thậm chí có thể biến đổi toàn bộ không gian —— tức là toàn thể các vectơ cột. Khi ta coi ma trận như phép biến đổi trên toàn bộ không gian, ma trận cũng tách rời khỏi không gian và trở thành một thực thể biến đổi thuần túy.
 
-## 定义
+## Định nghĩa
 
-对于矩阵 $A$，主对角线是指 $A_{i,i}$ 的元素．
+Đối với ma trận $A$, đường chéo chính chỉ các phần tử $A_{i,i}$.
 
-一般用 $I$ 来表示单位矩阵，就是主对角线上为 1，其余位置为 0．
+Thông thường dùng $I$ để biểu diễn ma trận đơn vị, tức là trên đường chéo chính bằng 1, các vị trí còn lại bằng 0.
 
-### 同型矩阵
+### Ma trận cùng kích thước
 
-两个矩阵，行数与列数对应相同，称为同型矩阵．
+Hai ma trận có số hàng và số cột tương ứng bằng nhau được gọi là hai ma trận cùng kích thước (cùng dạng).
 
-### 方阵
+### Ma trận vuông
 
-行数等于列数的矩阵称为方阵．方阵是一种特殊的矩阵．对于「$n$ 阶矩阵」的习惯表述，实际上讲的是 $n$ 阶方阵．阶数相同的方阵为同型矩阵．
+Ma trận có số hàng bằng số cột được gọi là ma trận vuông. Ma trận vuông là một loại ma trận đặc biệt. Cách gọi quen thuộc "ma trận cấp $n$" thực chất là nói đến ma trận vuông cấp $n$. Các ma trận vuông có cùng cấp là các ma trận cùng kích thước.
 
-研究方程组、向量组、矩阵的秩时，使用一般的矩阵．研究特征值和特征向量、二次型时，使用方阵．
+Khi nghiên cứu hệ phương trình, hệ vectơ, hạng của ma trận, ta sử dụng ma trận tổng quát. Khi nghiên cứu giá trị riêng, vectơ riêng và dạng toàn phương, ta sử dụng ma trận vuông.
 
-#### 主对角线
+#### Đường chéo chính
 
-方阵中行数等于列数的元素构成主对角线．
+Các phần tử trong ma trận vuông có chỉ số hàng bằng chỉ số cột tạo thành đường chéo chính.
 
-#### 对称矩阵
+#### Ma trận đối xứng
 
-如果方阵的元素关于主对角线对称，即对于任意的 $i$ 和 $j$，$i$ 行 $j$ 列的元素与 $j$ 行 $i$ 列的元素相等，则将方阵称为对称矩阵．
+Nếu các phần tử của ma trận vuông đối xứng qua đường chéo chính, tức là với mọi $i$ và $j$, phần tử ở hàng $i$ cột $j$ bằng phần tử ở hàng $j$ cột $i$, thì ma trận vuông đó được gọi là ma trận đối xứng.
 
-#### 对角矩阵
+#### Ma trận đường chéo
 
-主对角线之外的元素均为 $0$ 的方阵称为对角矩阵，一般记作：
+Ma trận vuông có tất cả các phần tử ngoài đường chéo chính đều bằng $0$ được gọi là ma trận đường chéo, thường ký hiệu là:
 
 $$
 \operatorname{diag}\{\lambda_1,\cdots,\lambda_n\}
 $$
 
-式中的 $\lambda_1,\cdots,\lambda_n$ 是主对角线上的元素．
+Trong công thức, $\lambda_1,\cdots,\lambda_n$ là các phần tử trên đường chéo chính.
 
-对角矩阵是对称矩阵．
+Ma trận đường chéo là ma trận đối xứng.
 
-如果对角矩阵的元素均为 $1$，称为单位矩阵，记为 $I$．只要乘法可以进行，无论形状，任何矩阵乘单位矩阵仍然保持不变．
+Nếu tất cả các phần tử trên đường chéo của ma trận đường chéo đều bằng $1$, nó được gọi là ma trận đơn vị, ký hiệu là $I$. Miễn là phép nhân thực hiện được, bất kể hình dạng nào, mọi ma trận nhân với ma trận đơn vị vẫn giữ nguyên không đổi.
 
-#### 三角矩阵
+#### Ma trận tam giác
 
-如果方阵主对角线左下方的元素均为 $0$，称为上三角矩阵．如果方阵主对角线右上方的元素均为 $0$，称为下三角矩阵．
+Nếu tất cả các phần tử phía dưới bên trái đường chéo chính của ma trận vuông đều bằng $0$, nó được gọi là ma trận tam giác trên. Nếu tất cả các phần tử phía trên bên phải đường chéo chính của ma trận vuông đều bằng $0$, nó được gọi là ma trận tam giác dưới.
 
-两个上（下）三角矩阵的乘积仍然是上（下）三角矩阵．如果对角线元素均非 $0$，则上（下）三角矩阵可逆，逆也是上（下）三角矩阵．
+Tích của hai ma trận tam giác trên (dưới) vẫn là ma trận tam giác trên (dưới). Nếu tất cả các phần tử trên đường chéo đều khác $0$, thì ma trận tam giác trên (dưới) khả nghịch, và ma trận nghịch đảo cũng là ma trận tam giác trên (dưới).
 
-#### 单位三角矩阵
+#### Ma trận tam giác đơn vị
 
-如果上三角矩阵 $A$ 的对角线全为 $1$，则称 $A$ 是单位上三角矩阵．如果下三角矩阵 $A$ 的对角线全为 $1$，则称 $A$ 是单位下三角矩阵．
+Nếu tất cả các phần tử trên đường chéo chính của ma trận tam giác trên $A$ đều bằng $1$, thì $A$ được gọi là ma trận tam giác trên đơn vị. Nếu tất cả các phần tử trên đường chéo chính của ma trận tam giác dưới $A$ đều bằng $1$, thì $A$ được gọi là ma trận tam giác dưới đơn vị.
 
-两个单位上（下）三角矩阵的乘积仍然是单位上（下）三角矩阵，单位上（下）三角矩阵的逆也是单位上（下）三角矩阵．
+Tích của hai ma trận tam giác trên (dưới) đơn vị vẫn là ma trận tam giác trên (dưới) đơn vị, và nghịch đảo của ma trận tam giác trên (dưới) đơn vị cũng là ma trận tam giác trên (dưới) đơn vị.
 
-## 运算
+## Các phép toán
 
-### 矩阵的线性运算
+### Các phép toán tuyến tính trên ma trận
 
-矩阵的线性运算分为加减法与数乘，均逐元素计算．只有同型矩阵之间可以对应相加减．
+Các phép toán tuyến tính của ma trận gồm phép cộng, trừ và phép nhân với một số, đều được tính theo từng phần tử. Chỉ các ma trận cùng kích thước mới có thể cộng trừ tương ứng với nhau.
 
-### 矩阵的转置
+### Chuyển vị ma trận
 
-矩阵的转置，就是在矩阵的右上角写上转置「T」记号，表示将矩阵的行与列互换．
+Chuyển vị của ma trận là viết ký hiệu chuyển vị "T" ở góc trên bên phải ma trận, biểu thị việc đổi chỗ hàng và cột của ma trận đó.
 
-对称矩阵转置前后保持不变．
+Ma trận đối xứng giữ nguyên không đổi trước và sau khi chuyển vị.
 
-### 矩阵乘法
+### Nhân ma trận
 
-矩阵的乘法是向量内积的推广．
+Phép nhân ma trận là sự mở rộng của tích vô hướng vectơ.
 
-矩阵相乘只有在第一个矩阵的列数和第二个矩阵的行数相同时才有意义．
+Phép nhân hai ma trận chỉ có nghĩa khi số cột của ma trận thứ nhất bằng số hàng của ma trận thứ hai.
 
-设 $A$ 为 $P \times M$ 的矩阵，$B$ 为 $M \times Q$ 的矩阵，设矩阵 $C$ 为矩阵 $A$ 与 $B$ 的乘积，
+Giả sử $A$ là ma trận cỡ $P \times M$, $B$ là ma trận cỡ $M \times Q$, đặt ma trận $C$ là tích của ma trận $A$ và $B$,
 
-其中矩阵 $C$ 中的第 $i$ 行第 $j$ 列元素可以表示为：
+trong đó phần tử ở hàng thứ $i$, cột thứ $j$ của ma trận $C$ có thể được biểu diễn là:
 
 $$
 C_{i,j} = \sum_{k=1}^MA_{i,k}B_{k,j}
 $$
 
-在矩阵乘法中，结果 $C$ 矩阵的第 $i$ 行第 $j$ 列的数，就是由矩阵 $A$ 第 $i$ 行 $M$ 个数与矩阵 $B$ 第 $j$ 列 $M$ 个数分别 **相乘再相加** 得到的．这里的 **相乘再相加**，就是向量的内积．乘积矩阵中第 $i$ 行第 $j$ 列的数恰好是乘数矩阵 $A$ 第 $i$ 个行向量与乘数矩阵 $B$ 第 $j$ 个列向量的内积，口诀为 **左行右列**．
+Trong phép nhân ma trận, số ở hàng thứ $i$, cột thứ $j$ của ma trận kết quả $C$ chính là kết quả từ việc **nhân tương ứng rồi cộng lại** $M$ số ở hàng $i$ của ma trận $A$ và $M$ số ở cột $j$ của ma trận $B$. Việc **nhân rồi cộng lại** ở đây chính là tích vô hướng của vectơ. Số ở hàng $i$ cột $j$ trong ma trận tích chính xác là tích vô hướng của vectơ hàng thứ $i$ của ma trận $A$ và vectơ cột thứ $j$ của ma trận $B$, khẩu quyết là **hàng trái, cột phải**.
 
-线性代数研究的向量多为列向量，根据这样的对矩阵乘法的定义方法，经常研究对列向量左乘一个矩阵的左乘运算，同时也可以在这里看出「打包处理」的思想，同时处理很多个向量内积．
+Các vectơ được nghiên cứu trong đại số tuyến tính phần lớn là vectơ cột; theo cách định nghĩa phép nhân ma trận như vậy, người ta thường nghiên cứu phép nhân bên trái một ma trận vào vectơ cột, đồng thời cũng có thể thấy ở đây tư tưởng "đóng gói xử lý", xử lý cùng lúc rất nhiều tích vô hướng vectơ.
 
-矩阵乘法满足结合律，不满足一般的交换律．
+Phép nhân ma trận thỏa mãn tính chất kết hợp, nhưng nói chung không thỏa mãn tính chất giao hoán.
 
-利用结合律，矩阵乘法可以利用 [快速幂](../binary-exponentiation.md) 的思想来优化．
+Nhờ tính chất kết hợp, phép nhân ma trận có thể sử dụng tư tưởng [Lũy thừa nhanh](../binary-exponentiation.md) để tối ưu hóa.
 
-在比赛中，由于线性递推式可以表示成矩阵乘法的形式，也常用矩阵快速幂求线性递推数列的某一项．
+Trong các kỳ thi, do công thức truy hồi tuyến tính có thể biểu diễn dưới dạng phép nhân ma trận, người ta cũng thường dùng lũy thừa nhanh ma trận để tính một số hạng nào đó của dãy truy hồi tuyến tính.
 
-#### 优化
+#### Tối ưu hóa
 
-首先对于比较小的矩阵，可以考虑直接手动展开循环以减小常数．
+Trước hết, đối với các ma trận tương đối nhỏ, có thể cân nhắc trải vòng lặp (loop unrolling) thủ công trực tiếp để giảm hằng số.
 
-可以重新排列循环以提高空间局部性，这样的优化不会改变矩阵乘法的时间复杂度，但是会得到常数级别的提升．
+Có thể sắp xếp lại thứ tự các vòng lặp để tăng tính cục bộ không gian (spatial locality); tối ưu hóa này không làm thay đổi độ phức tạp thời gian của phép nhân ma trận, nhưng sẽ cải thiện đáng kể về mặt hằng số.
 
 ```cpp
-// 以下文的参考代码为例
+// Lấy code tham khảo bên dưới làm ví dụ
 mat operator*(const mat& T) const {
   mat res;
   for (int i = 0; i < sz; ++i)
@@ -164,7 +164,7 @@ mat operator*(const mat& T) const {
   return res;
 }
 
-// 不如
+// Không bằng
 mat operator*(const mat& T) const {
   mat res;
   int r;
@@ -178,19 +178,19 @@ mat operator*(const mat& T) const {
 }
 ```
 
-### 方阵的逆
+### Nghịch đảo của ma trận vuông
 
-方阵 $A$ 的逆矩阵 $P$ 是使得 $A \times P = I$ 的矩阵．
+Ma trận nghịch đảo $P$ của ma trận vuông $A$ là ma trận sao cho $A \times P = I$.
 
-逆矩阵不一定存在．如果存在，可以用 [高斯消元](../numerical/gauss.md) 求解．
+Ma trận nghịch đảo không nhất thiết phải tồn tại. Nếu tồn tại, có thể dùng [Khử Gauss](../numerical/gauss.md) để giải.
 
-### 方阵的行列式
+### Định thức của ma trận vuông
 
-行列式是方阵的一种运算．
+Định thức là một phép toán trên ma trận vuông.
 
-## 参考代码
+## Code tham khảo
 
-一般可以用二维数组模拟矩阵．
+Thông thường có thể dùng mảng hai chiều để mô phỏng ma trận.
 
 ```cpp
 struct mat {
@@ -243,15 +243,15 @@ struct mat {
 };
 ```
 
-## 看待线性方程组的两种视角
+## Hai góc nhìn về hệ phương trình tuyến tính
 
-看待矩阵 A，或者变换 A，有两种视角．
+Khi nhìn nhận ma trận A, hay phép biến đổi A, có hai góc nhìn.
 
-第一种观点：按行看，观察 A 的每一行．这样一来把 A 看作方程组．于是就有了消元法解方程的过程．
+Góc nhìn thứ nhất: nhìn theo hàng, quan sát từng hàng của A. Khi đó ta coi A là một hệ phương trình. Từ đó có quá trình giải phương trình bằng phương pháp khử.
 
-第二种观点：按列看，观察 A 的每一列．A 本身也是由列向量构成的．此时相当于把变换 A 本身看成了列向量组，而 x 是未知数系数，思考 A 当中的这组列向量能不能配上未知数，凑出列向量 b．
+Góc nhìn thứ hai: nhìn theo cột, quan sát từng cột của A. Bản thân A cũng được tạo thành từ các vectơ cột. Lúc này tương đương với việc coi bản thân phép biến đổi A là một hệ vectơ cột, còn x là các hệ số ẩn, suy nghĩ xem nhóm vectơ cột trong A có thể ghép với các ẩn số để tạo ra vectơ cột b hay không.
 
-例如，文章开头的例子变为：
+Ví dụ, ví dụ ở đầu bài viết trở thành:
 
 $$
 \begin{equation}
@@ -267,19 +267,19 @@ $$
 \end{equation}
 $$
 
-解方程就变成了判断：能否调整三个系数 x，使给定的三个基向量凑出结果向量．
+Việc giải phương trình trở thành bài toán xét xem: liệu có thể điều chỉnh ba hệ số x để ba vectơ cơ sở đã cho tổ hợp thành vectơ kết quả hay không.
 
-按列看比按行看更新颖．在按列看的视角下，可以研究线性无关与线性相关．
+Nhìn theo cột mới mẻ hơn nhìn theo hàng. Dưới góc nhìn theo cột, ta có thể nghiên cứu tính độc lập tuyến tính và phụ thuộc tuyến tính.
 
-## 矩阵乘法的应用
+## Ứng dụng của phép nhân ma trận
 
-### 矩阵加速递推
+### Tăng tốc truy hồi bằng ma trận
 
-以 [斐波那契数列（Fibonacci Sequence）](../combinatorics/fibonacci.md) 为例．在斐波那契数列当中，$F_1 = F_2 = 1$，$F_i = F_{i - 1} + F_{i - 2}(i \geq 3)$．
+Lấy [Dãy Fibonacci (Fibonacci Sequence)](../combinatorics/fibonacci.md) làm ví dụ. Trong dãy Fibonacci, $F_1 = F_2 = 1$, $F_i = F_{i - 1} + F_{i - 2}(i \geq 3)$.
 
-如果有一道题目让你求斐波那契数列第 $n$ 项的值，最简单的方法莫过于直接递推了．但是如果 $n$ 的范围达到了 $10^{18}$ 级别，递推就不行了，此时我们可以考虑矩阵加速递推．
+Nếu có một bài toán yêu cầu bạn tìm giá trị số hạng thứ $n$ của dãy Fibonacci, cách đơn giản nhất chính là tính truy hồi trực tiếp. Nhưng nếu giới hạn của $n$ đạt đến mức $10^{18}$, tính truy hồi trực tiếp sẽ không khả thi; lúc này ta có thể cân nhắc tăng tốc truy hồi bằng ma trận.
 
-根据斐波那契数列 [递推公式的矩阵形式](../combinatorics/fibonacci.md#矩阵形式):
+Theo [dạng ma trận của công thức truy hồi](../combinatorics/fibonacci.md#矩阵形式) dãy Fibonacci:
 
 $$
 \begin{bmatrix}
@@ -292,14 +292,14 @@ $$
 \end{bmatrix}
 $$
 
-定义初始矩阵 $\text{ans} = \begin{bmatrix}F_2 & F_1\end{bmatrix} = \begin{bmatrix}1 & 1\end{bmatrix}, \text{base} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}$．那么，$F_n$ 就等于 $\text{ans} \text{base}^{n-2}$ 这个矩阵的第一行第一列元素，也就是 $\begin{bmatrix}1 & 1\end{bmatrix} \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}^{n-2}$ 的第一行第一列元素．
+Định nghĩa ma trận khởi tạo $\text{ans} = \begin{bmatrix}F_2 & F_1\end{bmatrix} = \begin{bmatrix}1 & 1\end{bmatrix}, \text{base} = \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}$. Khi đó, $F_n$ sẽ bằng phần tử ở hàng thứ nhất, cột thứ nhất của ma trận $\text{ans} \text{base}^{n-2}$, tức là phần tử ở hàng thứ nhất, cột thứ nhất của $\begin{bmatrix}1 & 1\end{bmatrix} \begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}^{n-2}$.
 
-???+ warning "注意"
-    矩阵乘法不满足交换律，所以一定不能写成 $\begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}^{n-2} \begin{bmatrix}1 & 1\end{bmatrix}$ 的第一行第一列元素．另外，对于 $n \leq 2$ 的情况，直接输出 $1$ 即可，不需要执行矩阵快速幂．
+???+ warning "Lưu ý"
+    Phép nhân ma trận không thỏa mãn tính chất giao hoán, nên tuyệt đối không được viết thành phần tử hàng thứ nhất cột thứ nhất của $\begin{bmatrix} 1 & 1 \\ 1 & 0 \end{bmatrix}^{n-2} \begin{bmatrix}1 & 1\end{bmatrix}$. Ngoài ra, đối với trường hợp $n \leq 2$, chỉ cần in ra trực tiếp $1$ là được, không cần thực hiện lũy thừa nhanh ma trận.
 
-为什么要乘上 $\text{base}$ 矩阵的 $n-2$ 次方而不是 $n$ 次方呢？因为 $F_1, F_2$ 无需矩阵乘法就能求得，也就是说，只做一次乘法就已求出 $F_3$．如果还不是很理解为什么幂是 $n-2$，建议手算一下．
+Tại sao phải nhân với lũy thừa bậc $n-2$ của ma trận $\text{base}$ chứ không phải bậc $n$? Bởi vì $F_1, F_2$ có thể thu được mà không cần nhân ma trận, nói cách khác, chỉ cần thực hiện một lần nhân là đã tính được $F_3$. Nếu vẫn chưa hiểu rõ tại sao số mũ là $n-2$, bạn nên thử tính tay một lượt.
 
-下面是求斐波那契数列第 $n$ 项对 $10^9+7$ 取模的示例代码（核心部分）．
+Dưới đây là code mẫu (phần cốt lõi) để tìm số hạng thứ $n$ của dãy Fibonacci lấy phần dư cho $10^9+7$.
 
 ```cpp
 constexpr int mod = 1000000007;
@@ -341,7 +341,7 @@ int main() {
 }
 ```
 
-这是一个稍微复杂一些的例子．
+Đây là một ví dụ phức tạp hơn một chút.
 
 $$
 \begin{gathered}
@@ -350,17 +350,17 @@ f_{n} = 7f_{n-1}+6f_{n-2}+5n+4\times 3^n
 \end{gathered}
 $$
 
-我们发现，$f_n$ 和 $f_{n-1}, f_{n-2}, n$ 有关，于是考虑构造一个矩阵描述状态．
+Ta nhận thấy $f_n$ có liên quan đến $f_{n-1}, f_{n-2}, n$, do đó ta nghĩ đến việc xây dựng một ma trận để mô tả trạng thái.
 
-但是发现如果矩阵仅有这三个元素 $\begin{bmatrix}f_n& f_{n-1}& n\end{bmatrix}$ 是难以构造出转移方程的，因为乘方运算和 $+1$ 无法用矩阵描述．
+Tuy nhiên, nếu ma trận chỉ có ba phần tử $\begin{bmatrix}f_n& f_{n-1}& n\end{bmatrix}$ thì rất khó để xây dựng phương trình chuyển trạng thái, bởi vì phép lũy thừa và $+1$ không thể biểu diễn trực tiếp bằng ma trận đó.
 
-于是考虑构造一个更大的矩阵．
+Vì vậy ta nghĩ đến việc xây dựng một ma trận lớn hơn.
 
 $$
 \begin{bmatrix}f_n& f_{n-1}& n& 3^n & 1\end{bmatrix}
 $$
 
-我们希望构造一个递推矩阵可以转移到
+Ta mong muốn xây dựng một ma trận truy hồi có thể chuyển sang
 
 $$
 \begin{bmatrix}
@@ -368,7 +368,7 @@ f_{n+1}& f_{n}& n+1& 3^{n+1} & 1
 \end{bmatrix}
 $$
 
-转移矩阵即为
+Ma trận chuyển trạng thái chính là
 
 $$
 \begin{bmatrix}
@@ -380,38 +380,38 @@ $$
 \end{bmatrix}
 $$
 
-### 矩阵表达修改
+### Biểu diễn phép sửa đổi bằng ma trận
 
-???+ note "[「THUSCH 2017」大魔法师](https://loj.ac/p/2980)"
-    大魔法师小 L 制作了 $n$ 个魔力水晶球，每个水晶球有水、火、土三个属性的能量值．小 L 把这 $n$ 个水晶球在地上从前向后排成一行，然后开始今天的魔法表演．
+???+ note "[「THUSCH 2017」Đại Pháp Sư](https://loj.ac/p/2980)"
+    Đại pháp sư tiểu L chế tạo $n$ quả cầu pha lê ma lực, mỗi quả cầu pha lê có giá trị năng lượng thuộc ba thuộc tính Thủy, Hỏa, Thổ. Tiểu L xếp $n$ quả cầu pha lê này thành một hàng trên mặt đất từ trước ra sau, rồi bắt đầu buổi biểu diễn phép thuật hôm nay.
     
-    我们用 $A_i,\ B_i,\ C_i$ 分别表示从前向后第 $i$ 个水晶球（下标从 $1$ 开始）的水、火、土的能量值．
+    Ta dùng $A_i,\ B_i,\ C_i$ lần lượt để biểu diễn giá trị năng lượng Thủy, Hỏa, Thổ của quả cầu pha lê thứ $i$ tính từ trước ra sau (chỉ số bắt đầu từ $1$).
     
-    小 L 计划施展 $m$ 次魔法．每次，他会选择一个区间 $[l, r]$，然后施展以下 $3$ 大类、$7$ 种魔法之一：
+    Tiểu L dự định thi triển phép thuật $m$ lần. Mỗi lần, anh ấy sẽ chọn một đoạn $[l, r]$, sau đó thi triển một trong $3$ nhóm lớn, $7$ loại phép thuật sau đây:
     
-    1.  魔力激发：令区间里每个水晶球中 **特定属性** 的能量爆发，从而使另一个 **特定属性** 的能量增强．具体来说，有以下三种可能的表现形式：
+    1.  Kích phát ma lực: Làm bùng phát năng lượng của **một thuộc tính cụ thể** trong mỗi quả cầu pha lê thuộc đoạn, từ đó làm tăng cường năng lượng của **một thuộc tính cụ thể** khác. Cụ thể, có ba dạng biểu hiện sau:
     
-        -   火元素激发水元素能量：令 $A_i = A_i + B_i$．
-        -   土元素激发火元素能量：令 $B_i = B_i + C_i$．
-        -   水元素激发土元素能量：令 $C_i = C_i + A_i$．
+        -   Nguyên tố Hỏa kích phát năng lượng nguyên tố Thủy: gán $A_i = A_i + B_i$.
+        -   Nguyên tố Thổ kích phát năng lượng nguyên tố Hỏa: gán $B_i = B_i + C_i$.
+        -   Nguyên tố Thủy kích phát năng lượng nguyên tố Thổ: gán $C_i = C_i + A_i$.
     
-            **需要注意的是，增强一种属性的能量并不会改变另一种属性的能量，例如 $A_i = A_i + B_i$ 并不会使 $B_i$ 增加或减少．**
-    2.  魔力增强：小 L 挥舞法杖，消耗自身 $v$ 点法力值，来改变区间里每个水晶球的 **特定属性** 的能量．具体来说，有以下三种可能的表现形式：
+            **Cần lưu ý rằng việc tăng cường năng lượng của một thuộc tính sẽ không làm thay đổi năng lượng của thuộc tính khác, ví dụ $A_i = A_i + B_i$ sẽ không làm $B_i$ tăng lên hay giảm đi.**
+    2.  Cường hóa ma lực: Tiểu L vung đũa phép, tiêu hao $v$ điểm ma lực của bản thân để thay đổi năng lượng của **một thuộc tính cụ thể** trong mỗi quả cầu pha lê thuộc đoạn. Cụ thể, có ba dạng biểu hiện sau:
     
-        -   火元素能量定值增强：令 $A_i = A_i + v$．
-        -   水元素能量翻倍增强：令 $B_i=B_i \cdot v$．
-        -   土元素能量吸收融合：令 $C_i = v$．
-    3.  魔力释放：小 L 将区间里所有水晶球的能量聚集在一起，融合成一个新的水晶球，然后送给场外观众．生成的水晶球每种属性的能量值等于区间内所有水晶球对应能量值的代数和．**需要注意的是，魔力释放的过程不会真正改变区间内水晶球的能量**．
+        -   Cường hóa năng lượng nguyên tố Hỏa theo giá trị cố định: gán $A_i = A_i + v$.
+        -   Cường hóa nhân bội năng lượng nguyên tố Thủy: gán $B_i=B_i \cdot v$.
+        -   Hấp thụ dung hợp năng lượng nguyên tố Thổ: gán $C_i = v$.
+    3.  Giải phóng ma lực: Tiểu L tập hợp năng lượng của tất cả các quả cầu pha lê trong đoạn lại, dung hợp thành một quả cầu pha lê mới, rồi tặng cho khán giả ngoài sân khấu. Giá trị năng lượng mỗi thuộc tính của quả cầu pha lê được tạo ra bằng tổng đại số giá trị năng lượng tương ứng của tất cả các quả cầu pha lê trong đoạn. **Cần lưu ý rằng quá trình giải phóng ma lực sẽ không thực sự làm thay đổi năng lượng của các quả cầu pha lê trong đoạn**.
     
-    值得一提的是，小 L 制造和融合的水晶球的原材料都是定制版的 OI 工厂水晶，所以这些水晶球有一个能量阈值 $998244353$．当水晶球中某种属性的能量值大于等于这个阈值时，能量值会自动对阈值取模，从而避免水晶球爆炸．
+    Đáng nói là nguyên liệu để tiểu L chế tạo và dung hợp quả cầu pha lê đều là pha lê phiên bản đặt riêng của nhà máy OI, nên các quả cầu pha lê này có một ngưỡng năng lượng là $998244353$. Khi giá trị năng lượng của một thuộc tính nào đó trong quả cầu pha lê lớn hơn hoặc bằng ngưỡng này, giá trị năng lượng sẽ tự động lấy phần dư theo ngưỡng đó để tránh quả cầu pha lê phát nổ.
     
-    小 W 为小 L（唯一的）观众，围观了整个表演，并且收到了小 L 在表演中融合的每个水晶球．小 W 想知道，这些水晶球蕴涵的三种属性的能量值分别是多少．
+    Tiểu W là khán giả (duy nhất) của tiểu L, đã xem toàn bộ buổi biểu diễn và nhận được từng quả cầu pha lê mà tiểu L dung hợp trong suốt buổi diễn. Tiểu W muốn biết giá trị năng lượng của ba thuộc tính chứa trong các quả cầu pha lê này lần lượt là bao nhiêu.
 
-由于矩阵的结合律和分配律成立，单点修改可以自然地推广到区间，即推出矩阵后直接用线段树维护区间矩阵乘积即可．
+Do phép nhân ma trận có tính chất kết hợp và phân phối, việc sửa đổi trên một điểm có thể mở rộng một cách tự nhiên ra cả đoạn, tức là sau khi suy ra ma trận, ta có thể trực tiếp dùng Cây phân đoạn (Segment Tree) để duy trì tích ma trận trên đoạn.
 
-下面将举几个例子．
+Dưới đây là một vài ví dụ.
 
-$A_i = A_i + v$ 的转移
+Phép chuyển của $A_i = A_i + v$
 
 $$
 \begin{bmatrix}
@@ -428,7 +428,7 @@ A+v & B & C & 1\\
 \end{bmatrix}
 $$
 
-$B_i=B_i \cdot v$ 的转移
+Phép chuyển của $B_i=B_i \cdot v$
 
 $$
 \begin{bmatrix}
@@ -445,18 +445,18 @@ A & B \cdot v & C & 1\\
 \end{bmatrix}
 $$
 
-???+ note "[「LibreOJ 6208」树上询问](https://loj.ac/p/6208)"
-    有一棵 $n$ 节点的树，根为 $1$ 号节点．每个节点有两个权值 $k_i, t_i$，初始值均为 $0$．
+???+ note "[「LibreOJ 6208」Truy vấn trên cây](https://loj.ac/p/6208)"
+    Cho một cây có $n$ đỉnh, gốc là đỉnh $1$. Mỗi đỉnh có hai trọng số $k_i, t_i$, giá trị ban đầu đều là $0$.
     
-    给出三种操作：
+    Cho ba loại thao tác:
     
-    1.  $\operatorname{Add}( x , d )$ 操作：将 $x$ 到根的路径上所有点的 $k_i\leftarrow k_i + d$
-    2.  $\operatorname{Mul}( x , d )$ 操作：将 $x$ 到根的路径上所有点的 $t_i\leftarrow t_i + d \times k_i$
-    3.  $\operatorname{Query}( x )$ 操作：询问点 $x$ 的权值 $t_x$
+    1.  Thao tác $\operatorname{Add}( x , d )$: cập nhật tất cả các đỉnh trên đường đi từ $x$ đến gốc theo $k_i\leftarrow k_i + d$
+    2.  Thao tác $\operatorname{Mul}( x , d )$: cập nhật tất cả các đỉnh trên đường đi từ $x$ đến gốc theo $t_i\leftarrow t_i + d \times k_i$
+    3.  Thao tác $\operatorname{Query}( x )$: hỏi trọng số $t_x$ của đỉnh $x$
     
         $n,~m \leq 100000, ~-10 \leq d \leq 10$
 
-若直接思考，下放操作和维护信息并不是很好想．但是矩阵可以轻松地表达．
+Nếu suy nghĩ trực tiếp, việc đẩy thẻ (lazy propagation) và duy trì thông tin không dễ nghĩ ra. Nhưng ma trận có thể biểu diễn điều này một cách dễ dàng.
 
 $$
 \begin{aligned}
@@ -479,83 +479,83 @@ d & 0 & 1
 \end{aligned}
 $$
 
-### 定长路径统计
+### Đếm số đường đi có độ dài cố định
 
-???+ note "问题描述"
-    给一个 $n$ 阶有向图，每条边的边权均为 $1$，然后给一个整数 $k$，你的任务是对于所有点对 $(u,v)$ 求出从 $u$ 到 $v$ 长度为 $k$ 的路径的数量（不一定是简单路径，即路径上的点或者边可能走多次）．
+???+ note "Mô tả bài toán"
+    Cho một đồ thị có hướng bậc $n$, trọng số mỗi cạnh đều là $1$, sau đó cho một số nguyên $k$. Nhiệm vụ của bạn là với mọi cặp đỉnh $(u,v)$, hãy tìm số lượng đường đi từ $u$ đến $v$ có độ dài bằng $k$ (không nhất thiết là đường đi đơn, tức là các đỉnh hoặc cạnh trên đường đi có thể đi qua nhiều lần).
 
-我们用邻接矩阵 $G$（对于图中的边 $(u\to v)$，令 $G[u,v]=1$，其余为 $0$ 的矩阵；如果有重边，则设 $G[u,v]$ 为重边的数量）表示这个有向图．下述算法同样适用于图有自环的情况．
+Ta dùng ma trận kề $G$ (đối với cạnh $(u\to v)$ trong đồ thị, gán $G[u,v]=1$, các vị trí còn lại bằng $0$; nếu có đa cạnh thì đặt $G[u,v]$ là số lượng đa cạnh) để biểu diễn đồ thị có hướng này. Thuật toán dưới đây cũng áp dụng được cho trường hợp đồ thị có khuyên (self-loop).
 
-显然，该邻接矩阵对应 $k=1$ 时的答案．
+Rõ ràng, ma trận kề này tương ứng với đáp án khi $k=1$.
 
-假设我们知道长度为 $k$ 的路径条数构成的矩阵，记为矩阵 $C_k$，我们想求 $C_{k+1}$．显然有 DP 转移方程
+Giả sử ta đã biết ma trận tạo bởi số lượng đường đi có độ dài $k$, ký hiệu là ma trận $C_k$, và ta muốn tìm $C_{k+1}$. Rõ ràng ta có phương trình chuyển trạng thái DP:
 
 $$
 C_{k+1}[i,j] = \sum_{p = 1}^{n} C_k[i,p] \cdot G[p,j]
 $$
 
-我们可以把它看作矩阵乘法的运算，于是上述转移可以描述为
+Ta có thể coi nó như phép toán nhân ma trận, từ đó phép chuyển trên có thể được mô tả là:
 
 $$
 C_{k+1} = C_k \cdot G
 $$
 
-那么把这个递推式展开可以得到
+Khai triển công thức truy hồi này, ta thu được:
 
 $$
-C_k = \underbrace{G \cdot G \cdots G}_{k \text{ 次}} = G^k
+C_k = \underbrace{G \cdot G \cdots G}_{k \text{ lần}} = G^k
 $$
 
-要计算这个矩阵幂，我们可以使用快速幂（二进制取幂）的思想，在 $O(n^3 \log k)$ 的复杂度内计算结果．
+Để tính lũy thừa ma trận này, ta có thể sử dụng tư tưởng lũy thừa nhanh (lũy thừa nhị phân) để tính kết quả trong độ phức tạp $O(n^3 \log k)$.
 
-### 定长最短路
+### Đường đi ngắn nhất có độ dài cố định
 
-???+ note "问题描述"
-    给你一个 $n$ 阶加权有向图和一个整数 $k$．对于每个点对 $(u,v)$ 找到从 $u$ 到 $v$ 的恰好包含 $k$ 条边的最短路的长度．（不一定是简单路径，即路径上的点或者边可能走多次）
+???+ note "Mô tả bài toán"
+    Cho bạn một đồ thị có hướng có trọng số gồm $n$ đỉnh và một số nguyên $k$. Với mỗi cặp đỉnh $(u,v)$, hãy tìm độ dài đường đi ngắn nhất từ $u$ đến $v$ chứa đúng $k$ cạnh. (Không nhất thiết là đường đi đơn, tức là các đỉnh hoặc cạnh trên đường đi có thể đi qua nhiều lần)
 
-我们仍构造这个图的邻接矩阵 $G$，$G[i,j]$ 表示从 $i$ 到 $j$ 的边权．如果 $i,j$ 两点之间没有边，那么 $G[i,j]=\infty$．（有重边的情况取边权的最小值）
+Ta vẫn xây dựng ma trận kề $G$ của đồ thị này, trong đó $G[i,j]$ biểu thị trọng số cạnh từ $i$ đến $j$. Nếu giữa hai đỉnh $i,j$ không có cạnh nối thì $G[i,j]=\infty$. (Trong trường hợp có đa cạnh thì lấy giá trị nhỏ nhất của trọng số cạnh)
 
-显然上述矩阵对应 $k=1$ 时问题的答案．我们仍假设我们知道 $k$ 的答案，记为矩阵 $L_k$．现在我们想求 $k+1$ 的答案．显然有转移方程
+Rõ ràng ma trận trên tương ứng với đáp án của bài toán khi $k=1$. Ta vẫn giả sử đã biết đáp án cho $k$, ký hiệu là ma trận $L_k$. Bây giờ ta muốn tìm đáp án cho $k+1$. Rõ ràng ta có phương trình chuyển:
 
 $$
 L_{k+1}[i,j] = \min_{1\le p \le n} \left\{L_k[i,p] + G[p,j]\right\}
 $$
 
-事实上我们可以类比矩阵乘法，你发现上述转移只是把矩阵乘法的乘积求和变成相加取最小值，于是我们定义这个运算为 $\odot$，即
+Thực tế, ta có thể liên hệ tương tự với phép nhân ma trận: bạn sẽ thấy phép chuyển trên chỉ là đổi phép tính "nhân rồi cộng tổng" trong nhân ma trận thành "cộng rồi lấy giá trị nhỏ nhất", do đó ta định nghĩa phép toán này là $\odot$, tức là:
 
 $$
 A \odot B = C~~\Longleftrightarrow~~C[i,j]=\min_{1\le p \le n}\left\{A[i,p] + B[p,j]\right\}
 $$
 
-于是得到
+Từ đó thu được:
 
 $$
 L_{k+1} = L_k \odot G
 $$
 
-展开递推式得到
+Khai triển công thức truy hồi thu được:
 
 $$
-L_k = \underbrace{G \odot \ldots \odot G}_{k\text{ 次}} = G^{\odot k}
+L_k = \underbrace{G \odot \ldots \odot G}_{k\text{ lần}} = G^{\odot k}
 $$
 
-我们仍然可以用矩阵快速幂的方法计算上式，因为它显然是具有结合律的．时间复杂度 $O(n^3 \log k)$．
+Ta vẫn có thể dùng phương pháp lũy thừa nhanh ma trận để tính biểu thức trên, vì rõ ràng nó có tính chất kết hợp. Độ phức tạp thời gian là $O(n^3 \log k)$.
 
-### 限长路径计数/最短路
+### Đếm đường đi / Đường đi ngắn nhất có độ dài giới hạn
 
-上述算法只适用于边数固定的情况，改进后也可处理边数小于等于 $k$ 的情况．具体地，考虑以下问题：
+Các thuật toán trên chỉ áp dụng cho trường hợp số cạnh cố định; sau khi cải tiến cũng có thể xử lý trường hợp số cạnh nhỏ hơn hoặc bằng $k$. Cụ thể, xét bài toán sau:
 
-???+ note "问题描述"
-    给一个 $n$ 阶有向图，边权为 $1$，然后给一个整数 $k$，你的任务是对于每个点对 $(u,v)$ 找到从 $u$ 到 $v$ 长度小于等于 $k$ 的路径的数量（不一定是简单路径，即路径上的点或者边可能走多次）．
+???+ note "Mô tả bài toán"
+    Cho một đồ thị có hướng bậc $n$, trọng số cạnh là $1$, sau đó cho một số nguyên $k$. Nhiệm vụ của bạn là với mọi cặp đỉnh $(u,v)$, hãy tìm số lượng đường đi từ $u$ đến $v$ có độ dài nhỏ hơn hoặc bằng $k$ (không nhất thiết là đường đi đơn, tức là các đỉnh hoặc cạnh trên đường đi có thể đi qua nhiều lần).
 
-我们对于每个点 $v$，建立一个虚点 $v'$ 用于记录答案，并在图中加入 $(v,v')$ 和 $(v',v')$ 这两条边．那么对于点对 $(u,v)$，从 $u$ 到 $v$ 边数小于等于 $k$ 的路径的数量，就和从 $u$ 到 $v'$ 边数恰好等于 $k+1$ 的路径的数量相等，这是因为对于任意一条边数为 $m(m \le k)$ 的路径 $(p_0=u)\to p_1\to p_2 \to \dots \to p_{m-1} \to (p_m=v)$，都存在一条边数为 $k+1$ 的路径 $(p_0=u)\to p_1 \to p_2 \to \dots \to p_{m-1} \to (p_m=v) \to v'  \to \dots \to v'$ 与之一一对应．
+Với mỗi đỉnh $v$, ta tạo thêm một đỉnh ảo $v'$ để ghi nhận đáp án, và thêm vào đồ thị hai cạnh $(v,v')$ và $(v',v')$. Khi đó, đối với cặp đỉnh $(u,v)$, số lượng đường đi từ $u$ đến $v$ có số cạnh nhỏ hơn hoặc bằng $k$ sẽ bằng với số lượng đường đi từ $u$ đến $v'$ có số cạnh đúng bằng $k+1$. Điều này là do với bất kỳ đường đi nào có số cạnh $m(m \le k)$ là $(p_0=u)\to p_1\to p_2 \to \dots \to p_{m-1} \to (p_m=v)$, đều tồn tại duy nhất một đường đi có số cạnh bằng $k+1$ là $(p_0=u)\to p_1 \to p_2 \to \dots \to p_{m-1} \to (p_m=v) \to v'  \to \dots \to v'$ tương ứng một-một với nó.
 
-对于求边数小于等于 $k$ 的最短路，只需对每个点加一个边权为 $0$ 的自环即可．
+Đối với bài toán tìm đường đi ngắn nhất có số cạnh nhỏ hơn hoặc bằng $k$, chỉ cần thêm cho mỗi đỉnh một khuyên (self-loop) có trọng số bằng $0$ là được.
 
-## 习题
+## Bài tập
 
--   [洛谷 P1962 斐波那契数列](https://www.luogu.com.cn/problem/P1962)，即上面的例题，同题 POJ3070
--   [洛谷 P1349 广义斐波那契数列](https://www.luogu.com.cn/problem/P1349)，$\text{base}$ 矩阵需要变化一下
--   [洛谷 P1939【模板】矩阵加速（数列）](https://www.luogu.com.cn/problem/P1939)，$\text{base}$ 矩阵变成了 $3 \times 3$ 的矩阵，推导过程与上面差不多．
+-   [Luogu P1962 Dãy Fibonacci](https://www.luogu.com.cn/problem/P1962), chính là bài tập ví dụ ở trên, cùng đề với POJ3070
+-   [Luogu P1349 Dãy Fibonacci tổng quát](https://www.luogu.com.cn/problem/P1349), ma trận $\text{base}$ cần thay đổi một chút
+-   [Luogu P1939【Mẫu】Tăng tốc ma trận (Dãy số)](https://www.luogu.com.cn/problem/P1939), ma trận $\text{base}$ trở thành ma trận $3 \times 3$, quá trình suy luận tương tự như trên.
 
-**本页面部分内容译自博文 [Кратчайшие пути фиксированной длины, количества путей фиксированной длины](http://e-maxx.ru/algo/fixed_length_paths) 与其英文翻译版 [Number of paths of fixed length/Shortest paths of fixed length](https://cp-algorithms.com/graph/fixed_length_paths.html)．其中俄文版版权协议为 Public Domain + Leave a Link；英文版版权协议为 CC-BY-SA 4.0．**
+**Một phần nội dung của trang này được dịch từ bài viết [Кратчайшие пути фиксированной длины, количества путей фиксированной длины](http://e-maxx.ru/algo/fixed_length_paths) và bản dịch tiếng Anh của nó [Number of paths of fixed length/Shortest paths of fixed length](https://cp-algorithms.com/graph/fixed_length_paths.html). Trong đó bản tiếng Nga có giấy phép bản quyền là Public Domain + Leave a Link; bản tiếng Anh có giấy phép bản quyền là CC-BY-SA 4.0.**

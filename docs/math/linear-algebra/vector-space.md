@@ -1,381 +1,381 @@
 author: codewasp942, Tiphereth-A
 
-线性空间是 $d$ 维欧氏空间（$0\leq d\leq 3$）等的推广，相关概念的关系可参照 [欧氏空间与线性空间的关系](#欧氏空间与线性空间的关系)．
+Không gian tuyến tính là sự mở rộng của không gian Euclid $d$ chiều ($0\leq d\leq 3$), v.v.; mối liên hệ giữa các khái niệm liên quan có thể tham khảo tại [Mối quan hệ giữa không gian Euclid và không gian tuyến tính](#欧氏空间与线性空间的关系).
 
-前置知识：阿贝尔群、域．
+Kiến thức tiên quyết: Nhóm Abel, Trường.
 
-通俗地讲，一个集合关于某运算封闭，满足结合律、单位元与逆元则构成群．如果还满足交换律，则构成阿贝尔群．
+Nói một cách nôm na, một tập hợp đóng đối với một phép toán, thỏa mãn tính kết hợp, có phần tử đơn vị và phần tử nghịch đảo thì tạo thành một nhóm. Nếu thỏa mãn thêm tính giao hoán, nó tạo thành một nhóm Abel.
 
-如果一个集合关于四则运算封闭，则构成域．相关定义详见 [抽象代数基本概念](../algebra/basic.md#域)．
+Nếu một tập hợp đóng đối với bốn phép toán số học cơ bản, nó tạo thành một trường. Định nghĩa chi tiết xem tại [Các khái niệm cơ bản của đại số trừu tượng](../algebra/basic.md#域).
 
-## 定义
+## Định nghĩa
 
-线性空间（向量空间）是线性代数的基本概念与重要研究对象．线性空间是由向量集合 $V$、域 $\Bbb{P}$、加法运算 $+$ 和标量乘法（数乘）组成的模类代数结构．
+Không gian tuyến tính (hay không gian vectơ) là khái niệm cơ bản và đối tượng nghiên cứu quan trọng của đại số tuyến tính. Không gian tuyến tính là một cấu trúc đại số dạng mô-đun gồm tập hợp các vectơ $V$, trường $\Bbb{P}$, phép cộng $+$ và phép nhân vô hướng.
 
-具体来说，设 $(V,+)$ 是一个阿贝尔群，$\Bbb{P}$ 是一个域．
+Cụ thể, giả sử $(V,+)$ là một nhóm Abel và $\Bbb{P}$ là một trường.
 
-定义 $\Bbb{P}$ 中的数与 $V$ 中元素的一种代数运算，称为 **数乘**：$\cdot:\Bbb{P}\times V\mapsto V$，记为 $p\cdot v$ 或 $pv$，其中 $p$ 在域 $\Bbb{P}$ 中，$v$ 在阿贝尔群 $V$ 中．要求该数乘运算是封闭的，运算结果始终有意义，也在群 $V$ 中．
+Định nghĩa một phép toán đại số giữa các số trong $\Bbb{P}$ và các phần tử trong $V$, gọi là **phép nhân vô hướng**: $\cdot:\Bbb{P}\times V\mapsto V$, ký hiệu là $p\cdot v$ hoặc $pv$, trong đó $p$ thuộc trường $\Bbb{P}$ và $v$ thuộc nhóm Abel $V$. Yêu cầu phép nhân vô hướng này phải đóng, kết quả phép toán luôn có nghĩa và cũng nằm trong nhóm $V$.
 
-且满足以下条件：
+Đồng thời thỏa mãn các điều kiện sau:
 
-1.  **数乘对向量加法分配律**：对于 $\mathbf u,\mathbf v\in V,a\in \Bbb{P}$，$a(\mathbf u+\mathbf v)=a\mathbf u+a\mathbf v$
-2.  **数乘对标量加法分配律**：对于 $a,b\in \Bbb{P},\mathbf u\in V$，$(a+b)\mathbf u=a\mathbf u+b\mathbf u$
-3.  **数乘结合律（一致于域乘法）**：对于 $a,b\in \Bbb{P},\mathbf u\in V$，$a(b\mathbf u)=(ab)\mathbf u$
-4.  **标量乘法单位元**：令 $1\in \Bbb{P}$ 是 $\Bbb{P}$ 的乘法单位元，则对于 $u\in V$，$1\mathbf u=\mathbf u$
+1.  **Tính phân phối của phép nhân vô hướng đối với phép cộng vectơ**: Với mọi $\mathbf u,\mathbf v\in V,a\in \Bbb{P}$, $a(\mathbf u+\mathbf v)=a\mathbf u+a\mathbf v$
+2.  **Tính phân phối của phép nhân vô hướng đối với phép cộng vô hướng**: Với mọi $a,b\in \Bbb{P},\mathbf u\in V$, $(a+b)\mathbf u=a\mathbf u+b\mathbf u$
+3.  **Tính kết hợp của phép nhân vô hướng (nhất quán với phép nhân trên trường)**: Với mọi $a,b\in \Bbb{P},\mathbf u\in V$, $a(b\mathbf u)=(ab)\mathbf u$
+4.  **Phần tử đơn vị của phép nhân vô hướng**: Gọi $1\in \Bbb{P}$ là phần tử đơn vị nhân của $\Bbb{P}$, thì với mọi $u\in V$, $1\mathbf u=\mathbf u$
 
-则称代数系统 $(V,+,\cdot,\mathbb{P})$ 是 $V$ 关于 $+,\cdot$ 构成 $\Bbb{P}$ 上的一个 **线性空间**，$\Bbb{P}$ 为线性空间的 **基域**，$V$ 中元素称为 **向量**，$\Bbb{P}$ 中元素称为 **标量**．当域 $\Bbb{P}$ 为实数域时，称为实线性空间．当域 $\Bbb{P}$ 为复数域时，称为复线性空间．
+Khi đó hệ đại số $(V,+,\cdot,\mathbb{P})$ được gọi là một **không gian tuyến tính** trên $\Bbb{P}$ của $V$ đối với $+,\cdot$; $\Bbb{P}$ là **trường cơ sở** của không gian tuyến tính, phần tử trong $V$ gọi là **vectơ**, phần tử trong $\Bbb{P}$ gọi là **vô hướng**. Khi trường $\Bbb{P}$ là trường số thực, ta gọi là không gian tuyến tính thực. Khi trường $\Bbb{P}$ là trường số phức, ta gọi là không gian tuyến tính phức.
 
-不管是一列数还是箭头，或是别的什么东西，只要满足上述公理，都可以认为是向量，也就都可以利用线性代数的理论来研究．
+Bất kể là một dãy số, một mũi tên, hay bất cứ thứ gì khác, chỉ cần thỏa mãn các tiên đề trên thì đều có thể coi là vectơ, và đều có thể sử dụng lý thuyết đại số tuyến tính để nghiên cứu.
 
-称加法群中的零元为零向量，记作 $\mathbf 0$ 或 $\mathbf\theta$．
+Phần tử không trong nhóm cộng được gọi là vectơ không, ký hiệu là $\mathbf 0$ hoặc $\mathbf\theta$.
 
-原阿贝尔群中向量的加减法，与线性空间新定义的数乘，统称为 **线性运算**．
+Phép cộng trừ vectơ trong nhóm Abel ban đầu và phép nhân vô hướng mới định nghĩa trong không gian tuyến tính được gọi chung là **các phép toán tuyến tính**.
 
-???+ note "Note"
-    为行文方便，下文中：
+???+ note "Lưu ý"
+    Để thuận tiện trình bày, trong phần sau:
     
-    1.  对 $V$ 中的元素不做加粗处理．
-    2.  将满足线性空间定义的代数系统 $(V,+,\cdot,\mathbb{P})$ 也称为线性空间．
+    1.  Các phần tử trong $V$ sẽ không được in đậm.
+    2.  Hệ đại số $(V,+,\cdot,\mathbb{P})$ thỏa mãn định nghĩa không gian tuyến tính cũng được gọi là không gian tuyến tính.
     
-    请注意区分．
+    Xin lưu ý phân biệt.
 
-### 直观理解
+### Cách hiểu trực quan
 
-不是很严谨地说，标量乘法对应着一种「**缩放**」，基域 $\Bbb{P}$ 中的元素就代表着缩放的「**比例**」，向量加法对应「**叠加**」．同时，$\Bbb{P}$ 中的元素还代表着向量的「**坐标**」的取值范围．
+Nói một cách không quá chặt chẽ, phép nhân vô hướng tương ứng với một sự "**co giãn**", các phần tử trong trường cơ sở $\Bbb{P}$ đại diện cho "**tỉ lệ**" co giãn, còn phép cộng vectơ tương ứng với sự "**chồng chất**". Đồng thời, các phần tử trong $\Bbb{P}$ cũng đại diện cho phạm vi giá trị "**tọa độ**" của vectơ.
 
-条件 1-4 描述的是「缩放」与「叠加」的关联．可以结合二维平面上的箭头来理解．
+Các điều kiện 1–4 mô tả mối liên hệ giữa "co giãn" và "chồng chất". Có thể liên hệ với các mũi tên trên mặt phẳng hai chiều để dễ hình dung.
 
-### 简单性质
+### Các tính chất đơn giản
 
-???+ note "Note"
-    以下性质可在群论等中找到．
+???+ note "Lưu ý"
+    Các tính chất dưới đây có thể tìm thấy trong lý thuyết nhóm, v.v.
 
-对线性空间 $(V,+,\cdot,\Bbb{P})$,
+Đối với không gian tuyến tính $(V,+,\cdot,\Bbb{P})$,
 
-1.  $\theta$ 唯一
-2.  $\forall\alpha\in V$,$-\alpha$ 唯一
-3.  $\exists 0\in\mathbb{P}$,$\forall\alpha\in V$, 有 $0\alpha=\theta$
-4.  $\forall k\in\mathbb{P}$, 有 $k\theta=\theta$
+1.  $\theta$ là duy nhất
+2.  $\forall\alpha\in V$, $-\alpha$ là duy nhất
+3.  $\exists 0\in\mathbb{P}$, $\forall\alpha\in V$, có $0\alpha=\theta$
+4.  $\forall k\in\mathbb{P}$, có $k\theta=\theta$
 5.  $(-1)\alpha=-\alpha,~\forall\alpha\in V$
-6.  无零因子：$\forall\alpha\in V,k\in\mathbb{P}$, 有 $k\alpha=\theta\implies k=0\lor\alpha=\theta$
-7.  加法的消去律：$\forall\alpha,\beta,\gamma\in V$, 有 $\alpha+\beta=\alpha+\gamma\implies\beta=\gamma$
+6.  Không có ước của không: $\forall\alpha\in V,k\in\mathbb{P}$, có $k\alpha=\theta\implies k=0\lor\alpha=\theta$
+7.  Luật giản ước của phép cộng: $\forall\alpha,\beta,\gamma\in V$, có $\alpha+\beta=\alpha+\gamma\implies\beta=\gamma$
 
-    > 实际上，加法的消去律是阿贝尔群的性质．
+    > Thực chất, luật giản ước của phép cộng là tính chất của nhóm Abel.
 
-### 例子
+### Ví dụ
 
-1.  $\Bbb{P}^n$ 关于数域 $\Bbb{P}$ 上的加法和乘法构成 $\Bbb{P}$ 上的一个线性空间．例如 $\Bbb{P}$ 可以是 $\Bbb{R}$,$\Bbb{C}$,$\Bbb{Z}_p$（$p$ 为素数）等．
-2.  数域 $\Bbb{P}$ 上的 $n\times m$ 阶矩阵 $\Bbb{P}^{n\times m}$ 关于矩阵的加法和数乘构成 $\Bbb{P}$ 上的一个线性空间．
-3.  数域 $\Bbb{P}$ 上的一元多项式环 $\Bbb{P}[x]$ 关于多项式的加法和数乘构成 $\Bbb{P}$ 上的一个线性空间．
-4.  区间 $[a,b]$ 上的全体连续函数（记作 $C[a,b]$）关于「函数加法」和「值与连续函数的数乘」构成值域上的一个线性空间．
+1.  $\Bbb{P}^n$ đối với phép cộng và phép nhân trên trường số $\Bbb{P}$ tạo thành một không gian tuyến tính trên $\Bbb{P}$. Ví dụ $\Bbb{P}$ có thể là $\Bbb{R}$, $\Bbb{C}$, $\Bbb{Z}_p$ ($p$ là số nguyên tố), v.v.
+2.  Tập các ma trận cỡ $n\times m$ trên trường số $\Bbb{P}$, ký hiệu $\Bbb{P}^{n\times m}$, đối với phép cộng ma trận và phép nhân vô hướng tạo thành một không gian tuyến tính trên $\Bbb{P}$.
+3.  Vành đa thức một biến trên trường số $\Bbb{P}$, ký hiệu $\Bbb{P}[x]$, đối với phép cộng đa thức và phép nhân vô hướng tạo thành một không gian tuyến tính trên $\Bbb{P}$.
+4.  Tập hợp tất cả các hàm số liên tục trên đoạn $[a,b]$ (ký hiệu là $C[a,b]$) đối với "phép cộng hàm số" và "phép nhân vô hướng giữa giá trị và hàm liên tục" tạo thành một không gian tuyến tính trên trường giá trị.
 
-## 相关概念
+## Các khái niệm liên quan
 
-### 线性相关、线性无关
+### Phụ thuộc tuyến tính, độc lập tuyến tính
 
-对线性空间 $(V,+,\cdot,\Bbb{P})$：
+Đối với không gian tuyến tính $(V,+,\cdot,\Bbb{P})$:
 
-1.  称 $a_1,a_2,\dots,a_n\in V$ 为 $V$ 的一个 **向量组**．
-2.  对于 $k_1,k_2,\dots,k_n\in\Bbb{P}$, 称 $\sum_{i=1}^nk_ia_i$ 为向量组 $a_1,a_2,\dots,a_n$ 的一个 **线性组合**．
-3.  若向量 $\beta\in V$ 可以表示为向量组 $a_1,a_2,\dots,a_n$ 的一个线性组合，则称 $\beta$ 能被向量组 $a_1,a_2,\dots,a_n$  **线性表出**．
-4.  对于 $k_1,k_2,\dots,k_n\in\Bbb{P}$, 若向量组 $a_1,a_2,\dots,a_n$ 满足 $\sum_{i=1}^nk_ia_i=\theta\iff k_i=0, i=1,2,\dots,n$, 则称向量组 $a_1,a_2,\dots,a_n$  **线性无关**，否则称向量组 $a_1,a_2,\dots,a_n$  **线性相关**．
+1.  Gọi $a_1,a_2,\dots,a_n\in V$ là một **hệ vectơ** của $V$.
+2.  Với $k_1,k_2,\dots,k_n\in\Bbb{P}$, gọi $\sum_{i=1}^nk_ia_i$ là một **tổ hợp tuyến tính** của hệ vectơ $a_1,a_2,\dots,a_n$.
+3.  Nếu vectơ $\beta\in V$ có thể biểu diễn dưới dạng một tổ hợp tuyến tính của hệ vectơ $a_1,a_2,\dots,a_n$, thì ta nói $\beta$ có thể **biểu thị tuyến tính** qua hệ vectơ $a_1,a_2,\dots,a_n$.
+4.  Với $k_1,k_2,\dots,k_n\in\Bbb{P}$, nếu hệ vectơ $a_1,a_2,\dots,a_n$ thỏa mãn $\sum_{i=1}^nk_ia_i=\theta\iff k_i=0, i=1,2,\dots,n$, thì hệ vectơ $a_1,a_2,\dots,a_n$ được gọi là **độc lập tuyến tính**, ngược lại gọi là **phụ thuộc tuyến tính**.
 
-规定零向量与任意向量线性相关．
+Quy ước vectơ không phụ thuộc tuyến tính với mọi vectơ.
 
-线性表示或线性相关的式子，可以写成矩阵乘法的形式：
+Biểu thức biểu thị tuyến tính hoặc phụ thuộc tuyến tính có thể viết dưới dạng phép nhân ma trận:
 
 $$
 \beta=k_1a_1+k_2a_2+\cdots+k_ra_r=(a_1,a_2,\cdots,a_r)\begin{pmatrix} k_1 \\ k_2 \\ \vdots \\ k_r \end{pmatrix}
 $$
 
-根据习惯，把向量 $a$ 按顺序并排写在左边；把标量 $k$ 按顺序竖着写在右边，构成一个「列向量」．
+Theo thói quen, ta viết các vectơ $a$ xếp hàng ngang theo thứ tự ở bên trái; viết các vô hướng $k$ xếp dọc theo thứ tự ở bên phải, tạo thành một "vectơ cột".
 
-注意：这里标量构成的「列向量」只是方便的形式记号，不在空间 $V$ 中，与左边的向量有着本质的区别．左边的向量如果恰好是列向量，并排拼起来就可以形式上构成一个「矩阵」，上述乘积恰好是矩阵中常见的「矩阵左乘列向量」的形式．
+Lưu ý: "Vectơ cột" tạo bởi các vô hướng ở đây chỉ là ký hiệu hình thức cho tiện, không nằm trong không gian $V$, và khác biệt về bản chất so với các vectơ bên trái. Nếu các vectơ bên trái tình cờ cũng là vectơ cột, thì khi ghép ngang lại có thể tạo thành một "ma trận" về mặt hình thức, và tích trên chính là dạng "ma trận nhân với vectơ cột ở bên phải" thường thấy.
 
-下文指出，这里的线性表示也等价于，向量 $\beta$ 落在矩阵 $(a_1,a_2\cdots,a_r)$ 的像空间里．
+Phần dưới sẽ chỉ ra rằng biểu thị tuyến tính ở đây cũng tương đương với việc vectơ $\beta$ nằm trong không gian ảnh của ma trận $(a_1,a_2\cdots,a_r)$.
 
-根据下文中的定义，零向量一定会落在像空间里．如果用线性变换的观点看，线性相关等价于变换后多个向量变换到零向量，而线性无关等价于只有零向量本身变换到零向量．
+Theo định nghĩa ở phần dưới, vectơ không chắc chắn nằm trong không gian ảnh. Nếu nhìn theo quan điểm biến đổi tuyến tính, phụ thuộc tuyến tính tương đương với việc sau phép biến đổi có nhiều vectơ bị biến thành vectơ không, còn độc lập tuyến tính tương đương với việc chỉ có chính vectơ không bị biến thành vectơ không.
 
-#### 性质
+#### Tính chất
 
-对线性空间 $(V,+,\cdot,\Bbb{P})$,
+Đối với không gian tuyến tính $(V,+,\cdot,\Bbb{P})$,
 
-1.  若向量组的一部分线性相关，则向量组线性相关．若向量组线性无关，则其任意非空部分均线性无关．简记为：**「大无关、小无关」；「小相关、大相关」**．
-2.  含 $\theta$ 的向量组线性相关．
-3.  向量组线性相关当且仅当向量组的某个向量可以由其余向量线性表出．
-4.  若向量 $\beta$ 可被向量组 $a_1,a_2,\dots,a_n$ 线性表出，则表出方式唯一当且仅当向量组 $a_1,a_2,\dots,a_n$ 线性无关．
-5.  若向量组 $a_1,a_2,\dots,a_n$ 线性无关，则向量 $\beta$ 可被向量组 $a_1,a_2,\dots,a_n$ 线性表出当且仅当向量组 $a_1,a_2,\dots,a_n,\beta$ 线性相关．
+1.  Nếu một phần của hệ vectơ phụ thuộc tuyến tính, thì cả hệ vectơ đó phụ thuộc tuyến tính. Nếu một hệ vectơ độc lập tuyến tính, thì mọi phần khác rỗng của nó đều độc lập tuyến tính. Ghi nhớ ngắn gọn là: **"Hệ lớn độc lập thì hệ nhỏ độc lập"; "Hệ nhỏ phụ thuộc thì hệ lớn phụ thuộc"**.
+2.  Hệ vectơ có chứa $\theta$ thì phụ thuộc tuyến tính.
+3.  Hệ vectơ phụ thuộc tuyến tính khi và chỉ khi có ít nhất một vectơ trong hệ biểu thị tuyến tính được qua các vectơ còn lại.
+4.  Nếu vectơ $\beta$ biểu thị tuyến tính được qua hệ vectơ $a_1,a_2,\dots,a_n$, thì cách biểu thị đó là duy nhất khi và chỉ khi hệ vectơ $a_1,a_2,\dots,a_n$ độc lập tuyến tính.
+5.  Nếu hệ vectơ $a_1,a_2,\dots,a_n$ độc lập tuyến tính, thì vectơ $\beta$ biểu thị tuyến tính được qua hệ vectơ $a_1,a_2,\dots,a_n$ khi và chỉ khi hệ vectơ $a_1,a_2,\dots,a_n,\beta$ phụ thuộc tuyến tính.
 
-### 极大线性无关组、秩
+### Hệ độc lập tuyến tính cực đại, Hạng
 
-线性相关可以理解为「多余」，说明向量组内部有的向量可以被其他向量表出，可以删去．删完多余向量后，剩下的就是极大线性无关组．
+Phụ thuộc tuyến tính có thể hiểu là "dư thừa", nghĩa là trong nội bộ hệ vectơ có những vectơ có thể biểu thị qua các vectơ khác và có thể xóa đi. Sau khi xóa hết các vectơ dư thừa, phần còn lại chính là hệ độc lập tuyến tính cực đại.
 
-对线性空间 $(V,+,\cdot,\Bbb{P})$：
+Đối với không gian tuyến tính $(V,+,\cdot,\Bbb{P})$:
 
-1.  对于向量组 $b_1,b_2,\dots,b_m$, 令 $\{a_1,a_2,\dots,a_n\}\subseteq\{b_1,b_2,\dots,b_m\}$, 若有：
+1.  Với hệ vectơ $b_1,b_2,\dots,b_m$, đặt $\{a_1,a_2,\dots,a_n\}\subseteq\{b_1,b_2,\dots,b_m\}$, nếu có:
 
-    -   向量组 $a_1,a_2,\dots,a_n$ 线性无关．
-    -   $\forall\beta\in\{b_1,b_2,\dots,b_m\}\setminus\{a_1,a_2,\dots,a_n\}$, 向量组 $a_1,a_2,\dots,a_n,\beta$ 线性相关．
+    -   Hệ vectơ $a_1,a_2,\dots,a_n$ độc lập tuyến tính.
+    -   $\forall\beta\in\{b_1,b_2,\dots,b_m\}\setminus\{a_1,a_2,\dots,a_n\}$, hệ vectơ $a_1,a_2,\dots,a_n,\beta$ phụ thuộc tuyến tính.
 
-    则称向量组 $a_1,a_2,\dots,a_n$ 为向量组 $b_1,b_2,\dots,b_m$ 中的一个 **极大线性无关组**．类似地，可定义线性空间 $V$ 的极大线性无关组．
+    Thì hệ vectơ $a_1,a_2,\dots,a_n$ được gọi là một **hệ độc lập tuyến tính cực đại** trong hệ vectơ $b_1,b_2,\dots,b_m$. Tương tự, có thể định nghĩa hệ độc lập tuyến tính cực đại của không gian tuyến tính $V$.
 
-    规定向量组 $\theta,\theta,\dots,\theta$ 的极大线性无关组为空集，于是全 $0$ 矩阵对应的向量组的极大线性无关组为空集．
+    Quy ước hệ độc lập tuyến tính cực đại của hệ vectơ $\theta,\theta,\dots,\theta$ là tập rỗng, do đó hệ độc lập tuyến tính cực đại của hệ vectơ tương ứng với ma trận toàn $0$ là tập rỗng.
 
-    从向量组删向量的删法不唯一，因此极大线性无关组也不唯一．习惯上从左到右按顺序删．
+    Cách xóa vectơ khỏi hệ vectơ không duy nhất, do đó hệ độc lập tuyến tính cực đại cũng không duy nhất. Thông thường ta xóa theo thứ tự từ trái sang phải.
 
-    很巧的是，按顺序删，留下的向量，恰好就是「按行看」观点里面，高斯消元法剩下的行最简形矩阵中，元素 $1$ 所在的列．
+    Rất khéo léo là, nếu xóa theo thứ tự, các vectơ giữ lại chính xác là các cột chứa phần tử $1$ trong ma trận bậc thang rút gọn theo hàng còn lại sau phép khử Gauss (theo góc nhìn "nhìn theo hàng").
 
-    称向量组 $b_1,b_2,\dots,b_m$ 的极大线性无关组的大小为向量组的 **秩**，记作 $\operatorname{rank}\{b_1,b_2,\dots,b_m\}$, 规定 $\operatorname{rank}\{\theta,\theta,\dots,\theta\}=0$．
+    Số lượng phần tử của hệ độc lập tuyến tính cực đại của hệ vectơ $b_1,b_2,\dots,b_m$ được gọi là **hạng** của hệ vectơ, ký hiệu là $\operatorname{rank}\{b_1,b_2,\dots,b_m\}$, quy ước $\operatorname{rank}\{\theta,\theta,\dots,\theta\}=0$.
 
-    于是，向量组的秩的定义与矩阵的秩的定义完全一致．
+    Như vậy, định nghĩa hạng của hệ vectơ hoàn toàn nhất quán với định nghĩa hạng của ma trận.
 
-2.  若向量组 $a_1,a_2,\dots,a_n$ 能线性表出向量组 $b_1,b_2,\dots,b_m$ 中的所有向量，称向量组 $b_1,b_2,\dots,b_m$ 能被向量组 $a_1,a_2,\dots,a_n$ 线性表出．
+2.  Nếu hệ vectơ $a_1,a_2,\dots,a_n$ có thể biểu thị tuyến tính tất cả các vectơ trong hệ vectơ $b_1,b_2,\dots,b_m$, ta nói hệ vectơ $b_1,b_2,\dots,b_m$ có thể **biểu thị tuyến tính** qua hệ vectơ $a_1,a_2,\dots,a_n$.
 
-3.  若向量组 $a_1,a_2,\dots,a_n$ 能被向量组 $b_1,b_2,\dots,b_m$ 线性表出，且向量组 $b_1,b_2,\dots,b_m$ 能被向量组 $a_1,a_2,\dots,a_n$ 线性表出，则称两向量组 **等价**，记作 $\{a_1,a_2,\dots,a_n\}\cong\{b_1,b_2,\dots,b_m\}$．
+3.  Nếu hệ vectơ $a_1,a_2,\dots,a_n$ biểu thị tuyến tính được qua hệ vectơ $b_1,b_2,\dots,b_m$, và hệ vectơ $b_1,b_2,\dots,b_m$ cũng biểu thị tuyến tính được qua hệ vectơ $a_1,a_2,\dots,a_n$, thì ta nói hai hệ vectơ **tương đương**, ký hiệu là $\{a_1,a_2,\dots,a_n\}\cong\{b_1,b_2,\dots,b_m\}$.
 
-    向量组的 **等价** 就是向量组张成的空间相同．张成空间相同的向量组相互等价，张成空间不同的向量组不等价．
+    Sự **tương đương** của hai hệ vectơ chính là không gian sinh bởi hai hệ vectơ đó giống nhau. Hai hệ vectơ có không gian sinh giống nhau thì tương đương nhau, có không gian sinh khác nhau thì không tương đương.
 
-    向量组等价比矩阵等价条件更强，不仅要求秩相同，还要求空间完全一样．因此，把两个矩阵 **横向** 拼在一起，秩不能发生变化．
+    Tương đương hệ vectơ là điều kiện mạnh hơn tương đương ma trận: không chỉ yêu cầu hạng bằng nhau, mà còn yêu cầu không gian hoàn toàn giống nhau. Do đó, khi ghép hai ma trận lại **theo chiều ngang**, hạng không được thay đổi.
 
-    矩阵等价仅要求秩相同，因此矩阵等价表示前一个矩阵或空间，可以通过可逆变换，到达后一个矩阵或空间．
+    Tương đương ma trận chỉ yêu cầu hạng bằng nhau, do đó tương đương ma trận biểu thị rằng ma trận hoặc không gian trước có thể đi đến ma trận hoặc không gian sau thông qua các phép biến đổi khả nghịch.
 
-#### 性质
+#### Tính chất
 
-对线性空间 $(V,+,\cdot,\Bbb{P})$,
+Đối với không gian tuyến tính $(V,+,\cdot,\Bbb{P})$,
 
-1.  设向量组 $a_1,a_2,\dots,a_n$ 能被向量组 $b_1,b_2,\dots,b_m$ 线性表出．
-    -   若 $n>m$, 则向量组 $a_1,a_2,\dots,a_n$ 线性相关．
-    -   若向量组 $a_1,a_2,\dots,a_n$ 线性无关，则 $n\leq m$．
+1.  Giả sử hệ vectơ $a_1,a_2,\dots,a_n$ biểu thị tuyến tính được qua hệ vectơ $b_1,b_2,\dots,b_m$.
+    -   Nếu $n>m$, thì hệ vectơ $a_1,a_2,\dots,a_n$ phụ thuộc tuyến tính.
+    -   Nếu hệ vectơ $a_1,a_2,\dots,a_n$ độc lập tuyến tính, thì $n\leq m$.
 
-2.  等价的线性无关向量组的大小相等．
+2.  Các hệ vectơ độc lập tuyến tính tương đương nhau thì có kích thước bằng nhau.
 
-    向量组的任意极大线性无关组的大小均相等．
+    Mọi hệ độc lập tuyến tính cực đại của một hệ vectơ đều có kích thước bằng nhau.
 
-3.  向量组线性无关当且仅当其秩等于其大小．
+3.  Hệ vectơ độc lập tuyến tính khi và chỉ khi hạng của nó bằng kích thước của nó.
 
-4.  若向量组 $a_1,a_2,\dots,a_n$ 能被向量组 $b_1,b_2,\dots,b_m$ 线性表出，则 $\operatorname{rank}\{a_1,a_2,\dots,a_n\}\leq\operatorname{rank}\{b_1,b_2,\dots,b_m\}$．
+4.  Nếu hệ vectơ $a_1,a_2,\dots,a_n$ biểu thị tuyến tính được qua hệ vectơ $b_1,b_2,\dots,b_m$, thì $\operatorname{rank}\{a_1,a_2,\dots,a_n\}\leq\operatorname{rank}\{b_1,b_2,\dots,b_m\}$.
 
-5.  等价的向量组的秩相等．
+5.  Các hệ vectơ tương đương nhau thì có hạng bằng nhau.
 
-### 线性包
+### Bao tuyến tính
 
-对于线性空间 $(V,+,\cdot,\Bbb{P})$ 中的向量组 $a_1,a_2,\dots,a_n$，$\left\{v=\sum_{i=1}^nk_ia_i:k_i\in\Bbb{P},i=1,2,\dots,n\right\}$ 也构成一个线性空间，称为由向量组 $a_1,a_2,\dots,a_n$  **张成** 的线性空间（或 **线性包**），记作 $\operatorname{span}\{a_1,a_2,\dots,a_n\}$．
+Đối với hệ vectơ $a_1,a_2,\dots,a_n$ trong không gian tuyến tính $(V,+,\cdot,\Bbb{P})$, tập hợp $\left\{v=\sum_{i=1}^nk_ia_i:k_i\in\Bbb{P},i=1,2,\dots,n\right\}$ cũng tạo thành một không gian tuyến tính, gọi là không gian tuyến tính **sinh bởi** hệ vectơ $a_1,a_2,\dots,a_n$ (hay **bao tuyến tính**), ký hiệu là $\operatorname{span}\{a_1,a_2,\dots,a_n\}$.
 
-这里的 $n$ 个向量 $a$ 不一定线性无关．
+$n$ vectơ $a$ ở đây không nhất thiết phải độc lập tuyến tính.
 
-### 线性子空间
+### Không gian con tuyến tính
 
-对线性空间 $(V,+,\cdot,\Bbb{P})$, 若代数系统 $(V_1,+,\cdot,\Bbb{P})$ 满足：
+Đối với không gian tuyến tính $(V,+,\cdot,\Bbb{P})$, nếu hệ đại số $(V_1,+,\cdot,\Bbb{P})$ thỏa mãn:
 
 1.  $\varnothing\ne V_1$
 2.  $V_1\subseteq V$
-3.  $V_1$ 关于 $+,\cdot$ 构成 $\mathbb{P}$ 上的线性空间
+3.  $V_1$ tạo thành một không gian tuyến tính trên $\mathbb{P}$ đối với $+,\cdot$
 
-则称 $V_1$ 为 $V$ 的线性子空间，简称子空间，记作 $V_1\leq V$．
+Thì $V_1$ được gọi là một không gian con tuyến tính của $V$, gọi tắt là không gian con, ký hiệu là $V_1\leq V$.
 
-任何空间 $V$ 都有两个 **平凡子空间**：它本身 $V$ 与零子空间．零子空间只含零向量，不含有线性无关的向量．
+Mọi không gian $V$ đều có hai **không gian con tầm thường**: chính bản thân $V$ và không gian con không. Không gian con không chỉ chứa vectơ không và không chứa vectơ độc lập tuyến tính nào.
 
-若第 2 条中的 $\subseteq$ 换为 $\subset$, 则称 $V_1$ 为 $V$ 的线性真子空间，记作 $V_1<V$．
+Nếu thay $\subseteq$ ở điều kiện 2 bằng $\subset$, thì $V_1$ được gọi là không gian con tuyến tính thực sự của $V$, ký hiệu là $V_1<V$.
 
-不难证明：线性空间 $V$ 的非空子集 $V_1$ 是其线性子空间当且仅当线性运算在 $V_1$ 上封闭，即：
+Không khó để chứng minh: tập con khác rỗng $V_1$ của không gian tuyến tính $V$ là không gian con tuyến tính của nó khi và chỉ khi các phép toán tuyến tính đóng trên $V_1$, tức là:
 
-1.  $\forall u,v\in V_1$,$u+v\in V_1$
-2.  $\forall v\in V_1$,$\forall k\in \Bbb{P}$,$kv\in V_1$
+1.  $\forall u,v\in V_1$, $u+v\in V_1$
+2.  $\forall v\in V_1$, $\forall k\in \Bbb{P}$, $kv\in V_1$
 
-### 交、和与直和、直积
+### Giao, tổng, tổng trực tiếp và tích trực tiếp
 
-对线性空间 $(V_1,+,\cdot,\Bbb{P})$ 与 $(V_2,+,\cdot,\Bbb{P})$：
+Đối với hai không gian tuyến tính $(V_1,+,\cdot,\Bbb{P})$ và $(V_2,+,\cdot,\Bbb{P})$:
 
-1.  不难验证：加法和数乘在 $V_1\cap V_2$ 上封闭，故可称 $V_1\cap V_2$ 为线性空间 $V_1$ 和 $V_2$ 的 **交**．
+1.  Không khó để kiểm chứng: phép cộng và phép nhân vô hướng đóng trên $V_1\cap V_2$, do đó có thể gọi $V_1\cap V_2$ là **giao** của hai không gian tuyến tính $V_1$ và $V_2$.
 
-    类似地，可定义多个线性空间的交 $\bigcap_{i=1}^m V_i$．
+    Tương tự, có thể định nghĩa giao của nhiều không gian tuyến tính $\bigcap_{i=1}^m V_i$.
 
-2.  若线性空间 $V$ 满足 $V=\{u+v|u\in V_1,v\in V_2\}$, 则称 $V$ 为线性空间 $V_1$ 和 $V_2$ 的 **和**，记为 $V=V_1+V_2$．
+2.  Nếu không gian tuyến tính $V$ thỏa mãn $V=\{u+v|u\in V_1,v\in V_2\}$, thì $V$ được gọi là **tổng** của hai không gian tuyến tính $V_1$ và $V_2$, ký hiệu là $V=V_1+V_2$.
 
-    可以验证：$V_1+V_2$ 是包含 $V_1\cup V_2$ 的最小子空间．
+    Có thể kiểm chứng: $V_1+V_2$ là không gian con nhỏ nhất chứa $V_1\cup V_2$.
 
-    类似地，可定义多个线性空间的和 $\sum_{i=1}^m V_i$．
+    Tương tự, có thể định nghĩa tổng của nhiều không gian tuyến tính $\sum_{i=1}^m V_i$.
 
-3.  设 $V=V_1+V_2$, 若线性空间 $V$ 中的任意元素 $v$, 均只能找到唯一一组向量 $v_1,v_2$ 满足 $v=v_1+v_2$, 则称 $V$ 为线性空间 $V_1$ 和 $V_2$ 的 **直和**(direct sum)，记为 $V_1\oplus V_2$．
+3.  Giả sử $V=V_1+V_2$, nếu với mọi phần tử $v$ trong không gian tuyến tính $V$, chỉ có thể tìm được duy nhất một cặp vectơ $v_1,v_2$ thỏa mãn $v=v_1+v_2$, thì $V$ được gọi là **tổng trực tiếp** (direct sum) của hai không gian tuyến tính $V_1$ và $V_2$, ký hiệu là $V_1\oplus V_2$.
 
-    类似地，可定义多个线性空间的直和 $\bigoplus_{i=1}^m V_i$．
+    Tương tự, có thể định nghĩa tổng trực tiếp của nhiều không gian tuyến tính $\bigoplus_{i=1}^m V_i$.
 
-4.  $V_1$ 与 $V_2$ 的 **直积**  $V_1\times V_2$ 定义为二者的笛卡儿积关于如下的加法和数乘构成 $\Bbb{P}$ 上的线性空间：
+4.  **Tích trực tiếp** $V_1\times V_2$ của $V_1$ và $V_2$ được định nghĩa là tích Descartes của hai tập hợp tạo thành một không gian tuyến tính trên $\Bbb{P}$ đối với phép cộng và phép nhân vô hướng sau:
 
     1.  $+:(V_1\times V_2)\times(V_1\times V_2)\mapsto V_1\times V_2; ((u_1,v_1),(u_2,v_2))\to (u_1+u_2,v_1+v_2)$
     2.  $\cdot:\Bbb{P}\times(V_1\times V_2)\mapsto V_1\times V_2; (k,(u,v))\to (ku,kv)$
 
-    类似地，可定义多个线性空间的直积 $\prod_{i=1}^m V_i$．
+    Tương tự, có thể định nghĩa tích trực tiếp của nhiều không gian tuyến tính $\prod_{i=1}^m V_i$.
 
-#### 例子
+#### Ví dụ
 
-对于线性空间 $V=\Bbb{R}^3$，设线性空间：
+Đối với không gian tuyến tính $V=\Bbb{R}^3$, đặt các không gian tuyến tính:
 
 -   $V_1:=\{(x,0,0)|x\in\Bbb{R}\}$
 -   $V_2:=\{(x,y,0)|x,y\in\Bbb{R}\}$
 -   $V_3:=\{(0,y,z)|y,z\in\Bbb{R}\}$
 -   $V_4:=\{(x,0,z)|x,z\in\Bbb{R}\}$
 
-则
+Khi đó
 
-1.  $V_1<V_2<V$,$V_3<V$
+1.  $V_1<V_2<V$, $V_3<V$
 2.  $V_2=V_1+V_2$
 3.  $V=V_1\oplus V_3=V_2+V_3$
 4.  $V_2+V_3\leq V$
 
-#### 性质
+#### Tính chất
 
-1.  令 $V_1,V_2,V_3$ 是关于 $\Bbb{P}$ 的线性空间，和集合的交一样，线性空间的交适用如下法则：
-    1.  交换律：$V_1\cap V_2=V_2\cap V_1$
-    2.  结合律：$V_1\cap(V_2\cap V_3)=(V_1\cap V_2)\cap V_3$
-2.  令 $V_1,V_2,V_3$ 是关于 $\Bbb{P}$ 的线性空间，类似于集合的并，线性空间的和适用如下法则：
-    1.  交换律：$V_1+V_2=V_2+V_1$
-    2.  结合律：$V_1+(V_2+V_3)=(V_1+V_2)+V_3$
-3.  令 $V_1,V_2,V_3$ 是关于 $\Bbb{P}$ 的线性空间，线性空间的交与和有如下关系：
+1.  Gọi $V_1,V_2,V_3$ là các không gian tuyến tính trên $\Bbb{P}$. Giống như giao của các tập hợp, giao của các không gian tuyến tính tuân theo các quy tắc sau:
+    1.  Tính giao hoán: $V_1\cap V_2=V_2\cap V_1$
+    2.  Tính kết hợp: $V_1\cap(V_2\cap V_3)=(V_1\cap V_2)\cap V_3$
+2.  Gọi $V_1,V_2,V_3$ là các không gian tuyến tính trên $\Bbb{P}$. Tương tự hợp của các tập hợp, tổng của các không gian tuyến tính tuân theo các quy tắc sau:
+    1.  Tính giao hoán: $V_1+V_2=V_2+V_1$
+    2.  Tính kết hợp: $V_1+(V_2+V_3)=(V_1+V_2)+V_3$
+3.  Gọi $V_1,V_2,V_3$ là các không gian tuyến tính trên $\Bbb{P}$. Giao và tổng của các không gian tuyến tính có mối quan hệ sau:
     1.  $V_1\cap (V_2+V_3)\supseteq (V_1\cap V_2)+(V_1\cap V_3)$
     2.  $V_1+(V_2\cap V_3)\subseteq (V_1+V_2)\cap (V_1+V_3)$
 4.  $\operatorname{span}\{a_1,a_2,\dots,a_n\}+\operatorname{span}\{b_1,b_2,\dots,b_m\}=\operatorname{span}\{a_1,a_2,\dots,a_n,b_1,b_2,\dots,b_m\}$
-5.  令 $V_1,V_2$ 是关于 $\Bbb{P}$ 的线性空间，则下列诸款等价：
+5.  Gọi $V_1,V_2$ là các không gian tuyến tính trên $\Bbb{P}$, khi đó các mệnh đề sau tương đương:
 
     1.  $V_1+V_2=V_1\oplus V_2$
 
-    2.  $\exists \beta\in V_1+V_2$, 使得拆分为 $V_1$ 和 $V_2$ 中的向量和的方式唯一（任意 $\to$ 存在）
+    2.  $\exists \beta\in V_1+V_2$, sao cho cách phân tích thành tổng hai vectơ trong $V_1$ và $V_2$ là duy nhất (với mọi $\to$ tồn tại)
 
-    3.  $\theta$ 拆分为 $V_1$ 和 $V_2$ 中向量的和的方式唯一
+    3.  Cách phân tích $\theta$ thành tổng các vectơ trong $V_1$ và $V_2$ là duy nhất
 
     4.  $V_1\cap V_2=\{\theta\}$
 
-    ???+ note "证明"
-        $1\implies 2$：由定义立得．
+    ???+ note "Chứng minh"
+        $1\implies 2$: Suy trực tiếp từ định nghĩa.
         
-        $2 \implies 3$：
+        $2 \implies 3$:
         
-        令 $\beta=\beta_1+\beta_2$, 其中 $\beta_1\in V_1, \beta_2\in V_2$, 若 $\theta=\alpha_1+\alpha_2$,$\theta\ne\alpha_1\in V_1,\alpha_2\in V_2$, 则 $\beta=\beta+\theta=(\beta_1+\alpha_1)+(\beta_2+\alpha_2)$．
+        Đặt $\beta=\beta_1+\beta_2$, với $\beta_1\in V_1, \beta_2\in V_2$. Nếu $\theta=\alpha_1+\alpha_2$, $\theta\ne\alpha_1\in V_1,\alpha_2\in V_2$, thì $\beta=\beta+\theta=(\beta_1+\alpha_1)+(\beta_2+\alpha_2)$.
         
-        而 $\beta_1\ne\beta_1+\alpha_1$, 与条件矛盾．
+        Mà $\beta_1\ne\beta_1+\alpha_1$, mâu thuẫn với giả thiết.
         
-        $3 \implies 4$：
+        $3 \implies 4$:
         
-        在 $V_1$ 和 $V_2$ 中取一非零向量 $\alpha$, 则 $\theta=\alpha+(-\alpha)=(-\alpha)+\alpha$, 这与条件矛盾．
+        Nếu trong $V_1$ và $V_2$ lấy một vectơ khác không $\alpha$, thì $\theta=\alpha+(-\alpha)=(-\alpha)+\alpha$, điều này mâu thuẫn với giả thiết.
         
-        $4 \implies 1$：
+        $4 \implies 1$:
         
-        若 $V_1+V_2$ 不是直和，则存在 $\beta\in V_1+V_2$ 使得 $\beta=\beta_1+\beta_2=\gamma_1+\gamma_2$, 其中 $\beta_1,\gamma_1\in V_1,\beta_2,\gamma_2\in V_2$ 且 $\beta_1\ne\gamma_1$．
+        Nếu $V_1+V_2$ không phải tổng trực tiếp, thì tồn tại $\beta\in V_1+V_2$ sao cho $\beta=\beta_1+\beta_2=\gamma_1+\gamma_2$, với $\beta_1,\gamma_1\in V_1,\beta_2,\gamma_2\in V_2$ và $\beta_1\ne\gamma_1$.
         
-        进而 $\theta\ne\beta_1-\gamma_1=\gamma_2-\beta_2\in V_1\cap V_2$, 与条件矛盾．
+        Suy ra $\theta\ne\beta_1-\gamma_1=\gamma_2-\beta_2\in V_1\cap V_2$, mâu thuẫn với giả thiết.
 
-### 同构
+### Đẳng cấu
 
-设 $V,V'$ 均为域 $\Bbb{P}$ 上的线性空间，若存在双射 $\sigma:V\mapsto V'$ 且保持加法与数乘，即 $\forall u,v\in V$,$\forall k\in\Bbb{P}$ 满足：
+Giả sử $V,V'$ đều là các không gian tuyến tính trên trường $\Bbb{P}$. Nếu tồn tại song ánh $\sigma:V\mapsto V'$ bảo toàn phép cộng và phép nhân vô hướng, tức là $\forall u,v\in V$, $\forall k\in\Bbb{P}$ thỏa mãn:
 
 1.  $\sigma(u+v)=\sigma(u)+\sigma(v)$
 2.  $\sigma(ku)=k\sigma(u)$
 
-则称 $\sigma$ 是 $V$ 到 $V'$ 的 **同构映射**，此时称 $V$ 与 $V'$ **同构**，记为 $V\cong V'$．
+Thì $\sigma$ được gọi là **ánh xạ đẳng cấu** từ $V$ vào $V'$, lúc này ta nói $V$ và $V'$ **đẳng cấu** với nhau, ký hiệu là $V\cong V'$.
 
-???+ note "Note"
-    若 $\sigma$ 是单射，则可定义 **单同态**；若 $\sigma$ 是满射，则可定义 **满同态**．
+???+ note "Lưu ý"
+    Nếu $\sigma$ là đơn ánh, có thể định nghĩa **đơn cấu**; nếu $\sigma$ là toàn ánh, có thể định nghĩa **toàn cấu**.
 
-#### 性质
+#### Tính chất
 
-1.  域 $\Bbb{P}$ 上的两线性空间同构当且仅当其维数相等．（维数的定义参见 [线性基](./basis.md)．）
-2.  （1 的推论）域 $\Bbb{P}$ 上的 $n$ 维线性空间与线性空间 $\Bbb{P}^n$ 同构．
+1.  Hai không gian tuyến tính trên trường $\Bbb{P}$ đẳng cấu với nhau khi và chỉ khi số chiều của chúng bằng nhau. (Định nghĩa số chiều xem tại [Cơ sở tuyến tính](./basis.md).)
+2.  (Hệ quả của 1) Không gian tuyến tính $n$ chiều trên trường $\Bbb{P}$ đẳng cấu với không gian tuyến tính $\Bbb{P}^n$.
 
-    ???+ note "Note"
-        本性质说明我们基本上可以将坐标和向量等同看待．
+    ???+ note "Lưu ý"
+        Tính chất này cho thấy về cơ bản chúng ta có thể coi tọa độ và vectơ là như nhau.
 
-## 欧氏空间与线性空间的关系
+## Mối quan hệ giữa không gian Euclid và không gian tuyến tính
 
-以我们最熟悉的三维欧氏空间为例，其部分相关概念在线性空间中的对应关系如下表：
+Lấy không gian Euclid ba chiều quen thuộc nhất làm ví dụ, sự tương ứng của một số khái niệm liên quan trong không gian tuyến tính được thể hiện trong bảng sau:
 
-| 三维欧氏空间    | 线性空间             |
-| --------------- | -------------------- |
-| 向量            | 向量                 |
-| 垂直            | 正交（即内积为 $0$） |
-| 三向量共线/共面 | $k$ 个向量线性相关   |
-| 三向量不共面    | $k$ 个向量线性无关   |
-| 基向量          | [线性基](./basis.md) |
-| 空间的维数      | 空间的维数           |
+| Không gian Euclid ba chiều | Không gian tuyến tính            |
+| -------------------------- | -------------------------------- |
+| Vectơ                      | Vectơ                            |
+| Vuông góc                  | Trực giao (tức tích vô hướng $=0$) |
+| Ba vectơ cộng tuyến/đồng phẳng | $k$ vectơ phụ thuộc tuyến tính |
+| Ba vectơ không đồng phẳng  | $k$ vectơ độc lập tuyến tính     |
+| Vectơ cơ sở                | [Cơ sở tuyến tính](./basis.md)   |
+| Số chiều của không gian    | Số chiều của không gian          |
 
-## 应用
+## Ứng dụng
 
-从本节开始主要讲述对于线性方程组「按列看」的观点．
+Từ mục này trở đi chủ yếu trình bày góc nhìn "nhìn theo cột" đối với hệ phương trình tuyến tính.
 
-矩阵 $A$ 本身也是由列向量构成的．把 $A$ 本身看成了列向量组，而 $x$ 是未知数系数，思考 $A$ 当中的这组列向量能不能配上未知数，凑出列向量 $b$．此时列向量 $x$ 是完全未知的．
+Bản thân ma trận $A$ cũng được cấu thành từ các vectơ cột. Coi bản thân $A$ như một hệ vectơ cột, còn $x$ là các hệ số ẩn, ta suy nghĩ xem liệu hệ vectơ cột trong $A$ có thể kết hợp với các ẩn số để ghép ra vectơ cột $b$ hay không. Lúc này vectơ cột $x$ hoàn toàn chưa biết.
 
-此时研究的等式 $Ax=b$ 整理为：
+Phương trình $Ax=b$ đang xét lúc này được viết lại thành:
 
 $$
 \alpha_1 x_1 +\alpha_2 x_2 +\cdots+\alpha_n x_n=b 
 $$
 
-这时，矩阵乘法中，位于左边的矩阵 $A$ 可以看作向量组，即一组列向量．这组列向量作为一组基，张成一个空间，探讨列向量 $b$ 是否落在这个空间里．
+Khi đó, trong phép nhân ma trận, ma trận $A$ nằm bên trái có thể coi là một hệ vectơ, tức một tập các vectơ cột. Hệ vectơ cột này đóng vai trò như một hệ sinh, sinh ra một không gian, và ta khảo sát xem vectơ cột $b$ có nằm trong không gian này hay không.
 
-### 按列看待线性方程组的解
+### Nhìn nghiệm của hệ phương trình tuyến tính theo cột
 
-秩是极大线性无关组中向量的个数，代表了「约束」．那么其余的向量将赋予解的自由度，即允许在其他方向赋予冗余的向量．
+Hạng là số lượng vectơ trong hệ độc lập tuyến tính cực đại, đại diện cho "ràng buộc". Vậy các vectơ còn lại sẽ mang lại bậc tự do cho nghiệm, tức là cho phép gán các vectơ dư thừa theo các hướng khác.
 
-如果记 $n$ 是矩阵 $A$ 的列数，即含有的列向量个数，记 $r(A)$ 为矩阵 A 的秩，则有自由度 $S$：
+Nếu ký hiệu $n$ là số cột của ma trận $A$, tức số lượng vectơ cột chứa trong nó, ký hiệu $r(A)$ là hạng của ma trận $A$, thì ta có bậc tự do $S$:
 
 $$
 S=n-r(A)
 $$
 
-方程组的全体解也构成向量组，自由度 $S$ 就是 $Ax=0$ 解向量组的秩，即下文核空间的维数．
+Tập tất cả các nghiệm của hệ phương trình cũng tạo thành một hệ vectơ, bậc tự do $S$ chính là hạng của hệ vectơ nghiệm của $Ax=0$, tức số chiều của không gian hạch được đề cập bên dưới.
 
-### 方程组的同解
+### Hệ phương trình tương đương
 
-两个方程组的公共解定义为两组解的交集．
+Nghiệm chung của hai hệ phương trình được định nghĩa là giao của hai tập nghiệm.
 
-方程组的 **同解** 就是方程组的解的集合相等．解的集合相等的方程组同解，解的集合不相等的方程组不同解．
+Hai hệ phương trình **tương đương** (đồng nghiệm) nghĩa là tập nghiệm của hai hệ phương trình bằng nhau. Các hệ phương trình có tập nghiệm bằng nhau thì tương đương, có tập nghiệm không bằng nhau thì không tương đương.
 
-方程组同解也比矩阵等价条件强，不仅要求秩相等，还要求把两个矩阵 **纵向** 拼在一起之后，秩仍然不改变．
+Điều kiện để hai hệ phương trình tương đương cũng mạnh hơn điều kiện tương đương ma trận: không chỉ yêu cầu hạng bằng nhau, mà còn yêu cầu sau khi ghép hai ma trận lại **theo chiều dọc**, hạng vẫn không thay đổi.
 
-这里与向量组等价对比，向量组等价要求矩阵横向拼接，秩不改变．因此，有如下关系：
+Đối chiếu với tương đương hệ vectơ ở đây: tương đương hệ vectơ yêu cầu ghép ma trận theo chiều ngang mà hạng không đổi. Do đó, có mối quan hệ sau:
 
-矩阵等价，不一定有对应的向量组等价或者方程组同解，但是若有向量组等价或者方程组同解，必然有对应的矩阵等价（秩相同）．
+Hai ma trận tương đương thì chưa chắc các hệ vectơ tương ứng đã tương đương hoặc các hệ phương trình tương ứng đã tương đương, nhưng nếu có tương đương hệ vectơ hoặc tương đương hệ phương trình thì chắc chắn các ma trận tương ứng phải tương đương (hạng bằng nhau).
 
-如果矩阵对应的向量组等价，那么将矩阵转置后，对应的方程组同解，反之亦然．
+Nếu các hệ vectơ tương ứng của hai ma trận tương đương nhau, thì sau khi chuyển vị ma trận, các hệ phương trình tương ứng sẽ tương đương nhau, và ngược lại.
 
-### 矩阵的核空间与像空间
+### Không gian hạch và không gian ảnh của ma trận
 
-这部分的核空间与像空间是站在线性空间的角度上叙述的．
+Không gian hạch và không gian ảnh trong phần này được trình bày dưới góc độ không gian tuyến tính.
 
-对于矩阵 $A$，令 $W$ 为方程 $Ax=0$ 的全体解 $x$ 构成的集合，则 $W$ 是一个线性空间，$W$ 的标量域与 $A$ 的元素所在的域相同．
+Đối với ma trận $A$, gọi $W$ là tập hợp tất cả các nghiệm $x$ của phương trình $Ax=0$, thì $W$ là một không gian tuyến tính, với trường vô hướng của $W$ trùng với trường chứa các phần tử của $A$.
 
-称此时的 $W$ 为矩阵 $A$ 的 **核空间**，记作 $N(A)$．
+Lúc này $W$ được gọi là **không gian hạch** (hạt nhân) của ma trận $A$, ký hiệu là $N(A)$.
 
-矩阵 $A$ 的核空间 $N(A)$ 就是方程 $Ax=0$ 的 **解空间**．根据后文基的定义，该方程的 **基础解系** 就是核空间的基．
+Không gian hạch $N(A)$ của ma trận $A$ chính là **không gian nghiệm** của phương trình $Ax=0$. Theo định nghĩa cơ sở ở phần sau, **hệ nghiệm cơ bản** của phương trình này chính là cơ sở của không gian hạch.
 
-如果矩阵 $A$ 是可逆矩阵，则 $A$ 的核空间 $N(A)$ 只含零向量．
+Nếu ma trận $A$ là ma trận khả nghịch, thì không gian hạch $N(A)$ của $A$ chỉ chứa vectơ không.
 
-对于矩阵 $A$，它的 $n$ 个列为向量 $\alpha$，称 $n$ 个列向量 $\alpha$ 张成的空间为 $A$ 的 **像空间**，或者记作 **列空间**，记作：
+Đối với ma trận $A$, $n$ cột của nó là các vectơ $\alpha$; không gian sinh bởi $n$ vectơ cột $\alpha$ được gọi là **không gian ảnh** của $A$, hoặc gọi là **không gian cột**, ký hiệu là:
 
 $$
 R(A)=\operatorname{span}\{\alpha_1,\alpha_2,\cdots,\alpha_n\}
 $$
 
-根据后文维数的定义，像空间的维数等于矩阵 $A$ 的秩．
+Theo định nghĩa số chiều ở phần sau, số chiều của không gian ảnh bằng hạng của ma trận $A$.
 
-由定义，对于像空间 $R(A)$ 中的每一个元素 $y$，均有相应的表示：
+Từ định nghĩa, với mỗi phần tử $y$ trong không gian ảnh $R(A)$, đều có biểu diễn tương ứng:
 
 $$
 y=k_1\alpha_1+k_2\alpha_2+\cdots+k_n\alpha_n=(\alpha_1,\alpha_2,\cdots,\alpha_n)\begin{pmatrix}k_1\\k_2\\\vdots\\k_n\end{pmatrix}=A\begin{pmatrix}k_1\\k_2\\\vdots\\k_n\end{pmatrix}
 $$
 
-因此像空间 $R(A)$ 就是对于任意向量 $x$，$Ax$ 的 **值域**．
+Do đó không gian ảnh $R(A)$ chính là **miền giá trị** của $Ax$ với mọi vectơ $x$.
 
-同理可以定义 $A$ 的 **行空间**，即 $A$ 的转置的值域 $R(A^T)$．
+Tương tự có thể định nghĩa **không gian hàng** của $A$, tức miền giá trị của chuyển vị của $A$, ký hiệu $R(A^T)$.
 
-由于矩阵的行秩等于列秩，行空间的维数也为矩阵的秩，因此转置改变像空间，而不改变像空间的维数．
+Do hạng hàng của ma trận bằng hạng cột, số chiều của không gian hàng cũng bằng hạng của ma trận, do đó phép chuyển vị làm thay đổi không gian ảnh, nhưng không làm thay đổi số chiều của không gian ảnh.
 
-在这里可以与前文建立对应关系：
+Tại đây ta có thể thiết lập mối tương ứng với phần trước:
 
-向量组等价，等价于对应矩阵的像空间 $R(A)$ 相同．
+Hai hệ vectơ tương đương nhau tương đương với việc không gian ảnh $R(A)$ của các ma trận tương ứng giống nhau.
 
-方程组同解，等价于对应矩阵的行空间 $R(A^T)$ 相同．
+Hai hệ phương trình tương đương nhau tương đương với việc không gian hàng $R(A^T)$ của các ma trận tương ứng giống nhau.
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
-1.  丘维声，高等代数（下）．清华大学出版社．
+1.  Khâu Duy Thanh (丘维声), *Đại số cao cấp (Quyển hạ)* (高等代数（下）). Nhà xuất bản Đại học Thanh Hoa.
 2.  [Vector space](https://en.wikipedia.org/w/index.php?title=Vector_space&oldid=1108546097).*Wikipedia, The Free Encyclopedia*.

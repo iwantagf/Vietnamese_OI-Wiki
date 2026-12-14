@@ -1,12 +1,12 @@
 author: H-J-Granger, ranwen, abc1763613206, Ahacad, Allenyou1126, AndrewWayne, AngelKitty, AtomAlpaca, Backl1ght, billchenchina, c-forrest, CCXXXI, Cheuring, Chrogeek, ChungZH, countercurrent-time, DepletedPrism, Early0v0, EarthMessenger, Enter-tainer, F1shAndCat, GavinZhengOI, Gesrua, Great-designer, greyqz, Haohu Shen, henryrabbit, heroming, hly1204, Ir1d, isdanni, jiang1997, kenlig, Lewy Zeng, lucifer1004, Menci, muoshuosha, NachtgeistW, needtocalmdown, opsiff, ouuan, ouuan, partychicken, schtonn, Sshwy, sshwy, StudyingFather, SukkaW, Taoran-01, Tiphereth-A, TrisolarisHD, untitledunrevised, Xeonacid, YouXam, Yukimaikoriya
 
-前置知识：[复数](../complex.md)．
+Kiến thức tiên quyết: [Số phức](../complex.md).
 
-本文将介绍一种算法，它支持在 $O(n\log n)$ 的时间内计算两个 $n$ 次多项式的乘法，比朴素的 $O(n^2)$ 算法更高效．由于两个整数的乘法也可以当作多项式乘法，因此这个算法也可以加速大整数乘法．
+Bài viết này sẽ giới thiệu một thuật toán hỗ trợ tính tích của hai đa thức bậc $n$ trong thời gian $O(n\log n)$, hiệu quả hơn so với thuật toán ngây thơ $O(n^2)$. Vì phép nhân hai số nguyên cũng có thể được xem như phép nhân đa thức, thuật toán này cũng có thể tăng tốc phép nhân số nguyên lớn.
 
-## 引入
+## Giới thiệu
 
-我们现在引入两个多项式 $A$ 和 $B$：
+Xét hai đa thức $A$ và $B$:
 
 $$
 \begin{aligned}
@@ -15,7 +15,7 @@ B ={}& 7x^2 + 2x + 1 \\
 \end{aligned}
 $$
 
-两个多项式相乘的积 $C = A \times B$，我们可以在 $O(n^2)$ 的时间复杂度中解得（这里 $n$ 为 $A$ 或者 $B$ 多项式的次数）：
+Tích của hai đa thức $C = A \times B$ có thể được tính trong độ phức tạp thời gian $O(n^2)$ (ở đây $n$ là bậc của đa thức $A$ hoặc $B$):
 
 $$
 \begin{aligned}
@@ -24,105 +24,105 @@ C ={}& A \times B \\
 \end{aligned}
 $$
 
-很明显，多项式 $C$ 的系数 $c_i$ 满足 $c_i = \sum_{j = 0}^i a_j b_{i - j}$．在这种朴素算法中，计算每一项的时间复杂度都为 $O(n)$，一共有 $O(n)$ 项，那么时间复杂度为 $O(n^2)$．
+Rõ ràng, hệ số $c_i$ của đa thức $C$ thỏa mãn $c_i = \sum_{j = 0}^i a_j b_{i - j}$. Trong thuật toán ngây thơ này, độ phức tạp thời gian để tính mỗi số hạng là $O(n)$, có tổng cộng $O(n)$ số hạng, nên độ phức tạp thời gian là $O(n^2)$.
 
-能否降低时间复杂度？使用快速傅里叶变换，可以将其降至 $O(n \log n)$．
+Liệu có thể giảm độ phức tạp thời gian xuống không? Sử dụng Biến đổi Fourier nhanh (FFT), ta có thể giảm xuống còn $O(n \log n)$.
 
-## 傅里叶变换
+## Biến đổi Fourier
 
-傅里叶变换（Fourier Transform）是一种分析信号的方法，它可分析信号的成分，也可用这些成分合成信号．许多波形可作为信号的成分，傅里叶变换用正弦波作为信号的成分．
+Biến đổi Fourier (Fourier Transform) là một phương pháp phân tích tín hiệu, có thể phân tích các thành phần của tín hiệu và cũng có thể tổng hợp tín hiệu từ các thành phần này. Nhiều dạng sóng có thể làm thành phần của tín hiệu; biến đổi Fourier sử dụng sóng sin làm thành phần của tín hiệu.
 
-设 $f(t)$ 是关于时间 $t$ 的函数，则傅里叶变换可以检测频率 $\omega$ 的周期在 $f(t)$ 出现的程度：
+Giả sử $f(t)$ là một hàm theo thời gian $t$, thì biến đổi Fourier có thể phát hiện mức độ xuất hiện của chu kỳ với tần số $\omega$ trong $f(t)$:
 
 $$
 F(\omega)=\mathbb{F}[f(t)]=\int_{-\infty}^{\infty}f(t)\mathrm{e}^{-\mathrm{i}{\omega}t}dt
 $$
 
-它的逆变换是
+Biến đổi ngược của nó là
 
 $$
 f(t)=\mathbb{F}^{-1}[F(\omega)]=\frac{1}{2\pi}\int_{-\infty}^{\infty}F(\omega)\mathrm{e}^{\mathrm{i}{\omega}t}d\omega
 $$
 
-逆变换的形式与正变换非常类似，分母 $2\pi$ 恰好是指数函数的周期．
+Dạng của biến đổi ngược rất giống với biến đổi thuận, mẫu số $2\pi$ chính là chu kỳ của hàm mũ.
 
-傅里叶变换相当于将时域的函数与周期为 $2\pi$ 的复指数函数进行连续的内积．逆变换仍旧为一个内积．
+Biến đổi Fourier tương đương với việc lấy tích vô hướng liên tục giữa hàm trong miền thời gian với hàm mũ phức có chu kỳ $2\pi$. Biến đổi ngược cũng vẫn là một tích vô hướng.
 
-傅里叶变换有相应的卷积定理，可以将时域的卷积转化为频域的乘积，也可以将频域的卷积转化为时域的乘积．
+Biến đổi Fourier có định lý tích chập tương ứng, có thể chuyển tích chập trong miền thời gian thành tích trong miền tần số, và cũng có thể chuyển tích chập trong miền tần số thành tích trong miền thời gian.
 
-## 离散傅里叶变换
+## Biến đổi Fourier rời rạc
 
-**离散傅里叶变换**（Discrete Fourier transform，DFT）是傅里叶变换在时域和频域上都呈离散的形式，将信号的时域采样变换为其 DTFT（discrete-time Fourier transform）的频域采样．
+**Biến đổi Fourier rời rạc** (Discrete Fourier transform, DFT) là dạng rời rạc của biến đổi Fourier trên cả miền thời gian và miền tần số, biến đổi các mẫu trong miền thời gian của tín hiệu thành các mẫu trong miền tần số của DTFT (discrete-time Fourier transform).
 
-傅里叶变换是积分形式的连续的函数内积，离散傅里叶变换是求和形式的内积．
+Biến đổi Fourier là tích vô hướng hàm liên tục dạng tích phân, còn biến đổi Fourier rời rạc là tích vô hướng dạng tổng.
 
-设 $\{x_n\}_{n=0}^{N-1}$ 是某一满足有限性条件的序列，它的离散傅里叶变换（DFT）为：
+Giả sử $\{x_n\}_{n=0}^{N-1}$ là một dãy thỏa mãn điều kiện hữu hạn, biến đổi Fourier rời rạc (DFT) của nó là:
 
 $$
 X_k=\sum_{n=0}^{N-1}x_n\mathrm{e}^{-\mathrm{i}\frac{2\pi}{N}kn}
 $$
 
-其中 $\mathrm{e}$ 是自然对数的底数，$i$ 是虚数单位．通常以符号 $\mathcal {F}$ 表示这一变换，即
+Trong đó $\mathrm{e}$ là cơ số của logarit tự nhiên, $i$ là đơn vị ảo. Thường ký hiệu phép biến đổi này bằng $\mathcal {F}$, tức là
 
 $$
 \hat{x}=\mathcal{F}x
 $$
 
-类似于积分形式，它的 **逆离散傅里叶变换**（IDFT）为：
+Tương tự dạng tích phân, **biến đổi Fourier rời rạc ngược** (IDFT) của nó là:
 
 $$
 x_n=\frac{1}{N}\sum_{k=0}^{N-1}X_k\mathrm{e}^{\mathrm{i}\frac{2\pi}{N}kn}
 $$
 
-可以记为：
+Có thể ký hiệu là:
 
 $$
 x=\mathcal{F}^{-1}\hat{x}
 $$
 
-实际上，DFT 和 IDFT 变换式中和式前面的归一化系数并不重要．在上面的定义中，DFT 和 IDFT 前的系数分别为 $1$ 和 $\frac {1}{N}$．有时我们会将这两个系数都改 $\frac{1}{{\sqrt{N}}}$．
+Thực tế, hệ số chuẩn hóa đứng trước dấu tổng trong công thức biến đổi DFT và IDFT không quá quan trọng. Trong định nghĩa trên, hệ số trước DFT và IDFT lần lượt là $1$ và $\frac {1}{N}$. Đôi khi người ta đổi cả hai hệ số này thành $\frac{1}{{\sqrt{N}}}$.
 
-离散傅里叶变换仍旧是时域到频域的变换．由于求和形式的特殊性，可以有其他的解释方法．
+Biến đổi Fourier rời rạc vẫn là phép biến đổi từ miền thời gian sang miền tần số. Nhờ tính chất đặc biệt của dạng tổng, ta có thể có cách giải thích khác.
 
-如果把序列 $x_n$ 看作多项式 $f(x)$ 的 $x^n$ 项系数，则计算得到的 $X_k$ 恰好是多项式 $f(x)$ 代入单位根 $\mathrm{e}^{\frac{-2\pi \mathrm{i}k}{N}}$ 的点值 $f(\mathrm{e}^{\frac{-2\pi \mathrm{i}k}{N}})$．
+Nếu xem dãy $x_n$ là hệ số của số hạng $x^n$ trong đa thức $f(x)$, thì $X_k$ tính được chính là giá trị của đa thức $f(x)$ khi thay căn đơn vị $\mathrm{e}^{\frac{-2\pi \mathrm{i}k}{N}}$ vào, tức là $f(\mathrm{e}^{\frac{-2\pi \mathrm{i}k}{N}})$.
 
-这便构成了卷积定理的另一种解释办法，即对多项式作特殊求值．离散傅里叶变换恰好是在单位根处求多项式的值．
+Điều này tạo nên một cách giải thích khác cho định lý tích chập, tức là tính giá trị đa thức tại các điểm đặc biệt. Biến đổi Fourier rời rạc chính là việc tính giá trị của đa thức tại các căn đơn vị.
 
-例如计算：
+Ví dụ, tính:
 
 $$
 \dbinom{n}{3}+\dbinom{n}{7}+\dbinom{n}{11}+\dbinom{n}{15}+\ldots
 $$
 
-定义函数 $f(x)$ 为：
+Định nghĩa hàm $f(x)$ là:
 
 $$
 f(x)={(1+x)}^n=\dbinom{n}{0}x^0+\dbinom{n}{1}x^1+\dbinom{n}{2}x^2+\dbinom{n}{3}x^3+\ldots
 $$
 
-然后可以发现，代入四次单位根 $f(\mathrm{i})$ 得到这样的序列：
+Sau đó có thể nhận thấy, thay căn bậc bốn của đơn vị $f(\mathrm{i})$ vào sẽ thu được dãy sau:
 
 $$
 f(\mathrm{i})={(1+\mathrm{i})}^n=\dbinom{n}{0}+\dbinom{n}{1}\mathrm{i}-\dbinom{n}{2}-\dbinom{n}{3}\mathrm{i}+\ldots
 $$
 
-于是下面的求和恰好可以把其余各项消掉：
+Khi đó tổng dưới đây vừa khéo triệt tiêu các số hạng còn lại:
 
 $$
 f(1)+\mathrm{i}f(\mathrm{i})-f(-1)-\mathrm{i}f(-\mathrm{i})=4\dbinom{n}{3}+4\dbinom{n}{7}+4\dbinom{n}{11}+4\dbinom{n}{15}+\ldots
 $$
 
-因此这道数学题的答案为：
+Do đó đáp án của bài toán này là:
 
 $$
 \dbinom{n}{3}+\dbinom{n}{7}+\dbinom{n}{11}+\dbinom{n}{15}+\ldots=\frac{2^n+\mathrm{i}(1+\mathrm{i})^n-\mathrm{i}(1-\mathrm{i})^n}{4}
 $$
 
-这道数学题在单位根处求值，恰好构成离散傅里叶变换．
+Việc tính giá trị tại các căn đơn vị trong bài toán này chính là một phép biến đổi Fourier rời rạc.
 
-### 矩阵公式
+### Công thức ma trận
 
-由于离散傅里叶变换是一个 **线性** 算子，所以可以用矩阵乘法描述．在矩阵表示法中，离散傅里叶变换表示如下：
+Vì biến đổi Fourier rời rạc là một toán tử **tuyến tính**, nên có thể mô tả bằng phép nhân ma trận. Trong biểu diễn ma trận, biến đổi Fourier rời rạc được biểu diễn như sau:
 
 $$
 \begin{bmatrix}
@@ -149,25 +149,25 @@ $$
 \end{bmatrix}
 $$
 
-其中 $\alpha = \mathrm{e}^{-\mathrm{i}\frac{2\pi}{N}}$．
+Trong đó $\alpha = \mathrm{e}^{-\mathrm{i}\frac{2\pi}{N}}$.
 
-## 快速傅里叶变换
+## Biến đổi Fourier nhanh
 
-FFT 是一种高效实现 DFT 的算法，称为快速傅里叶变换（Fast Fourier Transform，FFT）．它对傅里叶变换的理论并没有新的发现，但是对于在计算机系统或者说数字系统中应用离散傅里叶变换，可以说是进了一大步．快速数论变换（NTT）是快速傅里叶变换（FFT）在数论基础上的实现．
+FFT là một thuật toán cài đặt DFT hiệu quả, gọi là Biến đổi Fourier nhanh (Fast Fourier Transform, FFT). Nó không có phát hiện mới về lý thuyết biến đổi Fourier, nhưng đối với việc ứng dụng biến đổi Fourier rời rạc trong hệ thống máy tính hay hệ thống số thì có thể nói là một bước tiến lớn. Biến đổi số học nhanh (NTT) là bản cài đặt của biến đổi Fourier nhanh (FFT) trên nền tảng lý thuyết số.
 
-在 1965 年，Cooley 和 Tukey 发表了快速傅里叶变换算法．事实上 FFT 早在这之前就被发现过了，但是在当时现代计算机并未问世，人们没有意识到 FFT 的重要性．一些调查者认为 FFT 是由 Runge 和 König 在 1924 年发现的．但事实上高斯早在 1805 年就发明了这个算法，但一直没有发表．
+Năm 1965, Cooley và Tukey công bố thuật toán biến đổi Fourier nhanh. Thực chất FFT đã được phát hiện từ trước đó, nhưng khi ấy máy tính hiện đại chưa ra đời nên mọi người chưa nhận thức được tầm quan trọng của FFT. Một số nhà nghiên cứu cho rằng FFT được Runge và König phát hiện vào năm 1924. Nhưng thực ra Gauss đã phát minh ra thuật toán này từ năm 1805, chỉ là chưa từng công bố.
 
-### 分治法实现
+### Cài đặt bằng chia để trị
 
-FFT 算法的基本思想是分治．它通过分治求 DFT，即 $x=\omega_n^k$ 时 $f(x)$ 的值．基 - 2 FFT 的分治思想体现在将多项式分为奇次项和偶次项处理．
+Ý tưởng cơ bản của thuật toán FFT là chia để trị. Nó dùng chia để trị để tính DFT, tức giá trị của $f(x)$ khi $x=\omega_n^k$. Tư tưởng chia để trị của FFT cơ số 2 thể hiện ở việc tách đa thức thành các số hạng bậc lẻ và các số hạng bậc chẵn để xử lý.
 
-举个例子，对于一共 $8$ 项的多项式：
+Ví dụ, với đa thức có tổng cộng $8$ số hạng:
 
 $$
 f(x) = a_0 + a_1x + a_2x^2+a_3x^3+a_4x^4+a_5x^5+a_6x^6+a_7x^7
 $$
 
-按照次数的奇偶来分成两组，然后右边提出来一个 $x$：
+Chia thành hai nhóm theo tính chẵn lẻ của bậc, rồi đặt nhân tử chung $x$ ở vế phải:
 
 $$
 \begin{aligned}
@@ -176,7 +176,7 @@ f(x) &= (a_0+a_2x^2+a_4x^4+a_6x^6) + (a_1x+a_3x^3+a_5x^5+a_7x^7)\\
 \end{aligned}
 $$
 
-分别用奇偶次次项数建立新的函数：
+Lần lượt tạo các hàm mới từ các số hạng bậc chẵn và bậc lẻ:
 
 $$
 \begin{aligned}
@@ -185,13 +185,13 @@ H(x) &= a_1+a_3x+a_5x^2+a_7x^3
 \end{aligned}
 $$
 
-那么原来的 $f(x)$ 用新函数表示为：
+Khi đó $f(x)$ ban đầu được biểu diễn qua hai hàm mới là:
 
 $$
 f(x)=G\left(x^2\right) + x  \times  H\left(x^2\right)
 $$
 
-利用偶数次单位根的性质 $\omega^i_n = -\omega^{i + n/2}_n$，和 $G\left(x^2\right)$ 和 $H\left(x^2\right)$ 是偶函数，我们知道在复平面上 $\omega^i_n$ 和 $\omega^{i+n/2}_n$ 的 $G(x^2)$ 的 $H(x^2)$ 对应的值相同．得到：
+Sử dụng tính chất của căn đơn vị bậc chẵn $\omega^i_n = -\omega^{i + n/2}_n$, cùng với việc $G\left(x^2\right)$ và $H\left(x^2\right)$ là hàm chẵn, ta biết trên mặt phẳng phức giá trị $G(x^2)$ và $H(x^2)$ tương ứng với $\omega^i_n$ và $\omega^{i+n/2}_n$ là giống nhau. Suy ra:
 
 $$
 \begin{aligned}
@@ -201,7 +201,7 @@ f(\omega_n^k) &= G((\omega_n^k)^2) + \omega_n^k  \times H((\omega_n^k)^2) \\
 \end{aligned}
 $$
 
-和：
+và:
 
 $$
 \begin{aligned}
@@ -211,19 +211,19 @@ f(\omega_n^{k+n/2}) &= G(\omega_n^{2k+n}) + \omega_n^{k+n/2}  \times H(\omega_n^
 \end{aligned}
 $$
 
-因此我们求出了 $G(\omega_{n/2}^k)$ 和 $H(\omega_{n/2}^k)$ 后，就可以同时求出 $f(\omega_n^k)$ 和 $f(\omega_n^{k+n/2})$．于是对 $G$ 和 $H$ 分别递归 DFT 即可．
+Vì vậy sau khi tính được $G(\omega_{n/2}^k)$ và $H(\omega_{n/2}^k)$, ta có thể tính đồng thời $f(\omega_n^k)$ và $f(\omega_n^{k+n/2})$. Do đó chỉ cần đệ quy tính DFT cho $G$ và $H$ là được.
 
-考虑到分治 DFT 能处理的多项式长度只能是 $2^m(m \in \mathbf{N}^ \ast )$，否则分治时左右不等长，右边就取不到系数了．所以要在第一次 DFT 之前就把序列向上补成长度为 $2^m(m \in \mathbf{N}^\ast )$（高次系数补 $0$）、最高项次数为 $2^m-1$ 的多项式．
+Lưu ý rằng độ dài đa thức mà DFT chia để trị có thể xử lý chỉ có thể là $2^m(m \in \mathbf{N}^ \ast )$, nếu không khi chia để trị hai bên sẽ không dài bằng nhau, bên phải sẽ không lấy được hệ số. Vì vậy trước lần DFT đầu tiên cần đệm thêm số $0$ vào các bậc cao để dãy có độ dài $2^m(m \in \mathbf{N}^\ast )$, thành đa thức có bậc cao nhất là $2^m-1$.
 
-因为要代入 $n$ 个不同值，所以我们代入 $\omega_n^0,\omega_n^1,\omega_n^2,\cdots, \omega_n^{n-1} (n=2^m(m \in \mathbf{N}^ \ast ))$ 一共 $2^m$ 个不同值．
+Vì cần thay $n$ giá trị khác nhau, nên ta thay $\omega_n^0,\omega_n^1,\omega_n^2,\cdots, \omega_n^{n-1} (n=2^m(m \in \mathbf{N}^ \ast ))$, tổng cộng $2^m$ giá trị khác nhau.
 
-代码实现方面，STL 提供了复数的模板，当然也可以手动实现．两者区别在于，使用 STL 的 `complex` 可以调用 `exp` 函数求出 $\omega_n$．但事实上使用欧拉公式得到的虚数来求 $\omega_n$ 也是等价的．
+Về mặt cài đặt code, STL cung cấp template số phức, tất nhiên cũng có thể tự cài đặt thủ công. Điểm khác biệt là dùng `complex` của STL có thể gọi hàm `exp` để tính $\omega_n$. Nhưng thực tế dùng số ảo thu được từ công thức Euler để tính $\omega_n$ cũng tương đương.
 
-以上就是 FFT 算法中 DFT 的介绍，它将一个多项式从系数表示法变成了点值表示法．
+Trên đây là giới thiệu về DFT trong thuật toán FFT, nó chuyển một đa thức từ dạng biểu diễn hệ số sang dạng biểu diễn giá trị tại điểm.
 
-值的注意的是，因为是单位复根，所以说我们需要令 $n$ 项式的高位补为零，使得 $n = 2 ^ k, k \in \mathbf{N}^ \ast$．
+Cần lưu ý rằng, vì sử dụng căn phức của đơn vị, ta cần đệm $0$ vào các bậc cao của đa thức $n$ số hạng sao cho $n = 2 ^ k, k \in \mathbf{N}^ \ast$.
 
-???+ note "递归版 FFT"
+???+ note "FFT bản đệ quy"
     ```cpp
     #include <cmath>
     #include <complex>
@@ -236,11 +236,11 @@ $$
     Comp tmp[MAX_N];
     
     // rev=1, DFT; rev=-1, IDFT
-    // 应用完本函数后需要注意归一化系数的处理
+    // Sau khi gọi hàm này cần chú ý xử lý hệ số chuẩn hóa
     void DFT(Comp* f, int n, int rev) {
       if (n == 1) return;
       for (int i = 0; i < n; ++i) tmp[i] = f[i];
-      // 偶数放左边，奇数放右边
+      // Chẵn đặt bên trái, lẻ đặt bên phải
       for (int i = 0; i < n; ++i) {
         if (i & 1)
           f[n / 2 + i / 2] = tmp[i];
@@ -248,11 +248,11 @@ $$
           f[i / 2] = tmp[i];
       }
       Comp *g = f, *h = f + n / 2;
-      // 递归 DFT
+      // Đệ quy DFT
       DFT(g, n / 2, rev), DFT(h, n / 2, rev);
-      // cur 是当前单位复根，对于 k = 0 而言，它对应的单位复根 omega^0_n = 1．
-      // step 是两个单位复根的差，即满足 omega^k_n = step*omega^{k-1}_n，
-      // 定义等价于 exp(I*(-2*M_PI/n*rev))
+      // cur là căn phức của đơn vị hiện tại, với k = 0 thì căn đơn vị tương ứng là omega^0_n = 1.
+      // step là bước nhảy giữa hai căn đơn vị, tức thỏa mãn omega^k_n = step*omega^{k-1}_n,
+      // định nghĩa tương đương với exp(I*(-2*M_PI/n*rev))
       Comp cur(1, 0), step(cos(2 * M_PI / n), sin(-2 * M_PI * rev / n));
       for (int k = 0; k < n / 2;
            ++k) {  // F(omega^k_n) = G(omega^k_{n/2}) + omega^k_n*H(omega^k_{n/2})
@@ -265,47 +265,47 @@ $$
     }
     ```
 
-时间复杂度 $O(n\log n)$．
+Độ phức tạp thời gian $O(n\log n)$.
 
-### 倍增法实现
+### Cài đặt bằng phương pháp nhân đôi
 
-这个算法还可以从「分治」的角度继续优化．对于基 - 2 FFT，我们每一次都会把整个多项式的奇数次项和偶数次项系数分开，一直分到只剩下一个系数．但这个递归过程需要更多内存．因此，我们可以先「模仿递归」把这些系数在原数组中「拆分」，再通过「倍增」合并算出的值．
+Thuật toán này còn có thể tối ưu tiếp từ góc độ "chia để trị". Đối với FFT cơ số 2, mỗi lần ta đều tách hệ số bậc lẻ và bậc chẵn của toàn bộ đa thức ra, tách mãi cho đến khi chỉ còn lại một hệ số. Nhưng quá trình đệ quy này cần nhiều bộ nhớ hơn. Vì vậy, ta có thể "mô phỏng đệ quy" để "tách" các hệ số này ngay trên mảng gốc, rồi thông qua "nhân đôi" (gấp đôi kích thước từng bước) để gộp các giá trị đã tính.
 
-对于「拆分」，可以使用位逆序置换实现．
+Đối với việc "tách", có thể thực hiện bằng hoán vị đảo bit.
 
-「合并」使用蝶形运算优化，只需 $O(1)$ 的额外空间．
+Việc "gộp" sử dụng tối ưu hóa phép biến đổi cánh bướm, chỉ cần $O(1)$ không gian phụ.
 
-#### 位逆序置换
+#### Hoán vị đảo bit
 
-以 $8$ 项多项式为例，模拟拆分的过程：
+Lấy đa thức $8$ số hạng làm ví dụ, mô phỏng quá trình tách:
 
--   初始序列为 $\{x_0, x_1, x_2, x_3, x_4, x_5, x_6, x_7\}$
--   一次二分之后 $\{x_0, x_2, x_4, x_6\},\{x_1, x_3, x_5, x_7 \}$
--   两次二分之后 $\{x_0,x_4\} \{x_2, x_6\},\{x_1, x_5\},\{x_3, x_7 \}$
--   三次二分之后 $\{x_0\}\{x_4\}\{x_2\}\{x_6\}\{x_1\}\{x_5\}\{x_3\}\{x_7 \}$
+-   Dãy ban đầu là $\{x_0, x_1, x_2, x_3, x_4, x_5, x_6, x_7\}$
+-   Sau một lần chia đôi: $\{x_0, x_2, x_4, x_6\},\{x_1, x_3, x_5, x_7 \}$
+-   Sau hai lần chia đôi: $\{x_0,x_4\} \{x_2, x_6\},\{x_1, x_5\},\{x_3, x_7 \}$
+-   Sau ba lần chia đôi: $\{x_0\}\{x_4\}\{x_2\}\{x_6\}\{x_1\}\{x_5\}\{x_3\}\{x_7 \}$
 
-规律：其实就是原来的那个序列，每个数用二进制表示，然后把二进制翻转对称一下，就是最终那个位置的下标．比如 $x_1$ 是 001，翻转是 100，也就是 4，而且最后那个位置确实是 4．我们称这个变换为位逆序置换（bit-reversal permutation），证明留给读者自证．
+Quy luật: thực chất là dãy ban đầu, mỗi số biểu diễn dưới dạng nhị phân, rồi lật ngược đối xứng các bit nhị phân đó lại, sẽ ra chỉ số ở vị trí cuối cùng. Ví dụ $x_1$ là 001, lật ngược là 100, tức là 4, và vị trí cuối cùng đúng là 4. Ta gọi phép biến đổi này là hoán vị đảo bit (bit-reversal permutation), phần chứng minh xin dành cho bạn đọc tự chứng minh.
 
-根据它的定义，我们可以在 $O(n)$ 的时间内求出每个数变换后的结果：
+Theo định nghĩa của nó, ta có thể tính kết quả sau biến đổi của mỗi số trong thời gian $O(n)$:
 
-???+ note "位逆序置换实现（$O(n)$）"
+???+ note "Cài đặt hoán vị đảo bit ($O(n)$)"
     ```cpp
     /*
-     * 进行 FFT 和 IFFT 前的反置变换
-     * 位置 i 和 i 的二进制反转后的位置互换
-     * len 必须为 2 的幂
+     * Phép biến đổi đảo vị trí trước khi thực hiện FFT và IFFT
+     * Hoán đổi vị trí i và vị trí đảo bit nhị phân của i
+     * len phải là lũy thừa của 2
      */
     void change(Complex y[], int len) {
-      // 一开始 i 是 0...01，而 j 是 10...0，在二进制下相反对称．
-      // 之后 i 逐渐加一，而 j 依然维持着和 i 相反对称，一直到 i = 1...11．
+      // Ban đầu i là 0...01, còn j là 10...0, đối xứng ngược nhau trong hệ nhị phân.
+      // Sau đó i tăng dần từng 1, còn j vẫn duy trì đối xứng ngược với i, cho đến khi i = 1...11.
       for (int i = 1, j = len / 2, k; i < len - 1; i++) {
-        // 交换互为小标反转的元素，i < j 保证交换一次
+        // Hoán đổi hai phần tử có chỉ số là đảo bit của nhau, i < j đảm bảo chỉ hoán đổi một lần
         if (i < j) swap(y[i], y[j]);
-        // i 做正常的 + 1，j 做反转类型的 + 1，始终保持 i 和 j 是反转的．
-        // 这里 k 代表了 0 出现的最高位．j 先减去高位的全为 1 的数字，
-        // 直到遇到了 0，之后再加上即可．
-        // 考虑 j 中比特位的翻转次数，最高位将会翻转 n 次，
-        // 第二高位将会翻转 n/2 次，以此类推，所以时间复杂度为：
+        // i cộng 1 bình thường, j cộng 1 kiểu đảo ngược, luôn giữ i và j là đảo bit của nhau.
+        // Ở đây k đại diện cho bit cao nhất có giá trị 0. j trừ đi các bit cao toàn 1 trước,
+        // cho đến khi gặp bit 0, rồi cộng thêm vào là được.
+        // Xét số lần lật bit trong j, bit cao nhất sẽ lật n lần,
+        // bit cao thứ hai sẽ lật n/2 lần, cứ thế tiếp tục, nên độ phức tạp thời gian là:
         // T(n) = n + n/2 + n/4 + ... = O(n)
         k = len / 2;
         while (j >= k) {
@@ -317,36 +317,36 @@ $$
     }
     ```
 
-位逆序置换也可以 $O(n)$ 从小到大递推实现，设 $len=2^k$，其中 $k$ 表示二进制数的长度，设 $R(x)$ 表示长度为 $k$ 的二进制数 $x$ 翻转后的数（高位补 $0$）．我们要求的是 $R(0),R(1),\cdots,R(n-1)$．
+Hoán vị đảo bit cũng có thể cài đặt quy hoạch động / truy hồi từ nhỏ đến lớn trong $O(n)$. Giả sử $len=2^k$, trong đó $k$ biểu thị độ dài số nhị phân, đặt $R(x)$ là số thu được sau khi đảo bit số nhị phân $x$ độ dài $k$ (các bit cao điền thêm $0$). Ta cần tìm $R(0),R(1),\cdots,R(n-1)$.
 
-首先 $R(0)=0$．
+Trước hết $R(0)=0$.
 
-我们从小到大求 $R(x)$．因此在求 $R(x)$ 时，$R\left(\left\lfloor \dfrac{x}{2} \right\rfloor\right)$ 的值是已知的．因此我们把 $x$ 右移一位（除以 $2$），然后翻转，再右移一位，就得到了 $x$  **除了（二进制）个位** 之外其它位的翻转结果．
+Ta tính $R(x)$ từ nhỏ đến lớn. Do đó khi tính $R(x)$, giá trị của $R\left(\left\lfloor \dfrac{x}{2} \right\rfloor\right)$ đã biết. Vì vậy ta dịch phải $x$ một bit (chia cho $2$), rồi đảo bit, rồi dịch phải thêm một bit nữa, sẽ thu được kết quả đảo của các bit khác **ngoại trừ bit hàng đơn vị (nhị phân)** của $x$.
 
-考虑个位的翻转结果：如果个位是 $0$，翻转之后最高位就是 $0$．如果个位是 $1$，则翻转后最高位是 $1$，因此还要加上 $\dfrac{len}{2}=2^{k-1}$．综上
+Xét kết quả đảo của bit hàng đơn vị: nếu bit hàng đơn vị là $0$, sau khi đảo bit cao nhất sẽ là $0$. Nếu bit hàng đơn vị là $1$, thì sau khi đảo bit cao nhất là $1$, do đó cần cộng thêm $\dfrac{len}{2}=2^{k-1}$. Tóm lại:
 
 $$
 R(x)=\left\lfloor \frac{R\left(\left\lfloor \frac{x}{2} \right\rfloor\right)}{2} \right\rfloor + (x\bmod 2)\times \frac{len}{2}
 $$
 
-举个例子：设 $k=5$，$len=(100000)_2$．为了翻转 $(11001)_2$：
+Ví dụ: giả sử $k=5$, $len=(100000)_2$. Để đảo $(11001)_2$:
 
-1.  考虑 $(1100)_2$，我们知道 $R((1100)_2)=R((01100)_2)=(00110)_2$，再右移一位就得到了 $(00011)_2$．
-2.  考虑个位，如果是 $1$，它就要翻转到数的最高位，即翻转数加上 $(10000)_2=2^{k-1}$，如果是 $0$ 则不用更改．
+1.  Xét $(1100)_2$, ta biết $R((1100)_2)=R((01100)_2)=(00110)_2$, dịch phải thêm một bit sẽ được $(00011)_2$.
+2.  Xét bit hàng đơn vị, nếu là $1$, nó sẽ đảo lên bit cao nhất của số, tức cộng thêm $(10000)_2=2^{k-1}$ vào số đã đảo; nếu là $0$ thì không cần thay đổi.
 
-???+ note "位逆序置换实现（$O(n)$）"
+???+ note "Cài đặt hoán vị đảo bit ($O(n)$)"
     ```cpp
-    // 同样需要保证 len 是 2 的幂
-    // 记 rev[i] 为 i 翻转后的值
+    // Cũng cần đảm bảo len là lũy thừa của 2
+    // Gọi rev[i] là giá trị của i sau khi đảo bit
     void change(Complex y[], int len) {
       for (int i = 0; i < len; ++i) {
         rev[i] = rev[i >> 1] >> 1;
-        if (i & 1) {  // 如果最后一位是 1，则翻转成 len/2
+        if (i & 1) {  // Nếu bit cuối cùng là 1, đảo thành len/2
           rev[i] |= len >> 1;
         }
       }
       for (int i = 0; i < len; ++i) {
-        if (i < rev[i]) {  // 保证每对数只翻转一次
+        if (i < rev[i]) {  // Đảm bảo mỗi cặp số chỉ hoán đổi một lần
           swap(y[i], y[rev[i]]);
         }
       }
@@ -354,9 +354,9 @@ $$
     }
     ```
 
-#### 蝶形运算优化
+#### Tối ưu hóa phép biến đổi cánh bướm
 
-已知 $G(\omega_{n/2}^k)$ 和 $H(\omega_{n/2}^k)$ 后，需要使用下面两个式子求出 $f(\omega_n^k)$ 和 $f(\omega_n^{k+n/2})$：
+Sau khi đã biết $G(\omega_{n/2}^k)$ và $H(\omega_{n/2}^k)$, ta cần dùng hai công thức dưới đây để tính $f(\omega_n^k)$ và $f(\omega_n^{k+n/2})$:
 
 $$
 \begin{aligned}
@@ -365,27 +365,27 @@ $$
 \end{aligned}
 $$
 
-使用位逆序置换后，对于给定的 $n, k$：
+Sau khi dùng hoán vị đảo bit, với $n, k$ cho trước:
 
--   $G(\omega_{n/2}^k)$ 的值存储在数组下标为 $k$ 的位置，$H(\omega_{n/2}^k)$ 的值存储在数组下标为 $k + \dfrac{n}{2}$ 的位置．
--   $f(\omega_n^k)$ 的值将存储在数组下标为 $k$ 的位置，$f(\omega_n^{k+n/2})$ 的值将存储在数组下标为 $k + \dfrac{n}{2}$ 的位置．
+-   Giá trị của $G(\omega_{n/2}^k)$ được lưu ở vị trí chỉ số $k$ trong mảng, giá trị của $H(\omega_{n/2}^k)$ được lưu ở vị trí chỉ số $k + \dfrac{n}{2}$ trong mảng.
+-   Giá trị của $f(\omega_n^k)$ sẽ được lưu ở vị trí chỉ số $k$ trong mảng, giá trị của $f(\omega_n^{k+n/2})$ sẽ được lưu ở vị trí chỉ số $k + \dfrac{n}{2}$ trong mảng.
 
-因此可以直接在数组下标为 $k$ 和 $k + \frac{n}{2}$ 的位置覆写，无需额外数组保存值．此方法即称为 **蝶形运算**，或更准确的，基 - 2 蝶形运算．
+Do đó có thể ghi đè trực tiếp tại hai vị trí chỉ số $k$ và $k + \frac{n}{2}$ của mảng mà không cần mảng phụ để lưu giá trị. Phương pháp này gọi là **phép biến đổi cánh bướm** (butterfly operation), hay chính xác hơn là phép biến đổi cánh bướm cơ số 2.
 
-再详细说明一下如何借助蝶形运算完成所有段长度为 $\frac{n}{2}$ 的合并操作：
+Giải thích chi tiết hơn cách thực hiện thao tác gộp tất cả các đoạn có độ dài $\frac{n}{2}$ nhờ phép biến đổi cánh bướm:
 
-1.  令段长度为 $s = \frac{n}{2}$；
-2.  同时枚举序列 $\{G(\omega_{n/2}^k)\}$ 的左端点 $l_g = 0, 2s, 4s, \cdots, N-2s$ 和序列 $\{H(\omega_{n/2}^k)\}$ 的左端点 $l_h = s, 3s, 5s, \cdots, N-s$；
-3.  合并两个段时，枚举 $k = 0, 1, 2, \cdots, s-1$，此时 $G(\omega_{n/2}^k)$ 存储在数组下标为 $l_g + k$ 的位置，$H(\omega_{n/2}^k)$ 存储在数组下标为 $l_h + k$ 的位置；
-4.  使用蝶形运算求出 $f(\omega_n^k)$ 和 $f(\omega_n^{k+n/2})$，然后直接在原位置覆写．
+1.  Đặt độ dài đoạn là $s = \frac{n}{2}$;
+2.  Đồng thời duyệt điểm đầu trái $l_g = 0, 2s, 4s, \cdots, N-2s$ của dãy $\{G(\omega_{n/2}^k)\}$ và điểm đầu trái $l_h = s, 3s, 5s, \cdots, N-s$ của dãy $\{H(\omega_{n/2}^k)\}$;
+3.  Khi gộp hai đoạn, duyệt $k = 0, 1, 2, \cdots, s-1$, lúc này $G(\omega_{n/2}^k)$ được lưu ở vị trí chỉ số $l_g + k$ trong mảng, $H(\omega_{n/2}^k)$ được lưu ở vị trí chỉ số $l_h + k$ trong mảng;
+4.  Dùng phép biến đổi cánh bướm tính $f(\omega_n^k)$ và $f(\omega_n^{k+n/2})$, rồi ghi đè trực tiếp tại chỗ.
 
-## 快速傅里叶逆变换
+## Biến đổi Fourier nhanh ngược
 
-傅里叶逆变换可以用傅里叶变换表示．对此我们有两种理解方式．
+Biến đổi Fourier ngược có thể được biểu diễn bằng biến đổi Fourier. Ta có hai cách hiểu về điều này.
 
-### 线性代数角度
+### Góc độ đại số tuyến tính
 
-IDFT（傅里叶反变换）的作用，是把目标多项式的点值形式转换成系数形式．而 DFT 本身是个线性变换，可以理解为将目标多项式当作向量，左乘一个矩阵得到变换后的向量，以模拟把单位复根代入多项式的过程：
+Tác dụng của IDFT (biến đổi Fourier ngược) là chuyển dạng biểu diễn giá trị tại điểm của đa thức mục tiêu về dạng biểu diễn hệ số. Bản thân DFT là một phép biến đổi tuyến tính, có thể hiểu là xem đa thức mục tiêu như một vector, nhân bên trái với một ma trận để thu được vector sau biến đổi, nhằm mô phỏng quá trình thay các căn phức của đơn vị vào đa thức:
 
 $$
 \begin{bmatrix}y_0 \\ y_1 \\ y_2 \\ y_3 \\ \vdots \\ y_{n-1} \end{bmatrix}
@@ -399,41 +399,41 @@ $$
 \begin{bmatrix} a_0 \\ a_1 \\ a_2 \\ a_3 \\ \vdots \\ a_{n-1} \end{bmatrix}
 $$
 
-现在我们已经得到最左边的结果了，中间的 $x$ 值在目标多项式的点值表示中也是一一对应的，所以，根据矩阵的基础知识，我们只要在式子两边左乘中间那个大矩阵的逆矩阵就行了．
+Hiện tại ta đã có kết quả ở ngoài cùng bên trái, các giá trị $x$ ở giữa trong biểu diễn giá trị tại điểm của đa thức mục tiêu cũng tương ứng một-một, nên theo kiến thức cơ bản về ma trận, ta chỉ cần nhân bên trái hai vế của đẳng thức với ma trận nghịch đảo của ma trận lớn ở giữa là được.
 
-由于这个矩阵的元素非常特殊，它的逆矩阵也有特殊的性质，就是每一项 **取倒数**，再 **除以变换的长度 $n$**，就能得到它的逆矩阵．
+Vì các phần tử của ma trận này rất đặc biệt, ma trận nghịch đảo của nó cũng có tính chất đặc biệt, đó là **lấy nghịch đảo** từng phần tử, rồi **chia cho độ dài biến đổi $n$**, thì sẽ thu được ma trận nghịch đảo của nó.
 
-注意：傅里叶变换的长度，并不是多项式的长度，变换的长度应比乘积多项式的长度长．待相乘的多项式不够长，需要在高次项处补 $0$．
+Chú ý: độ dài của biến đổi Fourier không phải là độ dài của đa thức, độ dài biến đổi phải lớn hơn độ dài của đa thức tích. Các đa thức cần nhân nếu chưa đủ dài thì cần đệm $0$ ở các số hạng bậc cao.
 
-为了使计算的结果为原来的倒数，根据欧拉公式，可以得到
+Để kết quả tính toán bằng nghịch đảo ban đầu, theo công thức Euler, ta có thể thu được
 
 $$
 \frac{1}{\omega_k}=\omega_k^{-1}=\mathrm{e}^{-\frac{2\pi \mathrm{i}}{k}}=\cos\left(\frac{2\pi}{k}\right)+\mathrm{i} \sin\left(-\frac{2\pi}{k}\right)
 $$
 
-因此我们可以尝试着把单位根 $\omega_k$ 取成 $\mathrm{e}^{-\frac{2\pi \mathrm{i}}{k}}$，这样我们的计算结果就会变成原来的倒数，之后唯一多的操作就只有再 **除以它的长度 $n$**，而其它的操作过程与 DFT 是完全相同的．我们可以定义一个函数，在里面加一个参数 $1$ 或者是 $-1$，然后把它乘到 $\pi$ 上．传入 $1$ 就是 DFT，传入 $-1$ 就是 IDFT．
+Do đó ta có thể thử chọn căn đơn vị $\omega_k$ thành $\mathrm{e}^{-\frac{2\pi \mathrm{i}}{k}}$, như vậy kết quả tính toán của ta sẽ trở thành nghịch đảo ban đầu, sau đó thao tác duy nhất cần làm thêm chỉ là **chia cho độ dài $n$ của nó**, còn các bước thao tác khác hoàn toàn giống hệt DFT. Ta có thể định nghĩa một hàm, thêm vào một tham số $1$ hoặc $-1$, rồi nhân nó vào $\pi$. Truyền vào $1$ là DFT, truyền vào $-1$ là IDFT.
 
-### 单位复根周期性
+### Tính tuần hoàn của căn phức đơn vị
 
-利用单位复根的周期性同样可以理解 IDFT 与 DFT 之间的关系．
+Sử dụng tính tuần hoàn của căn phức đơn vị cũng có thể hiểu được mối quan hệ giữa IDFT và DFT.
 
-考虑原本的多项式是 $f(x)=a_0+a_1x+a_2x^2+\cdots+a_{n-1}x^{n-1}=\sum_{i=0}^{n-1}a_ix^i$．而 IDFT 就是把你的点值表示还原为系数表示．
+Xét đa thức ban đầu là $f(x)=a_0+a_1x+a_2x^2+\cdots+a_{n-1}x^{n-1}=\sum_{i=0}^{n-1}a_ix^i$. Còn IDFT chính là khôi phục biểu diễn giá trị tại điểm của bạn về biểu diễn hệ số.
 
-考虑 **构造法**．我们已知 $y_i=f\left( \omega_n^i \right),i\in\{0,1,\cdots,n-1\}$，求 $\{a_0,a_1,\cdots,a_{n-1}\}$．构造多项式如下
+Xét **phương pháp kiến thiết**. Ta đã biết $y_i=f\left( \omega_n^i \right),i\in\{0,1,\cdots,n-1\}$, cần tìm $\{a_0,a_1,\cdots,a_{n-1}\}$. Kiến thiết đa thức như sau
 
 $$
 A(x)=\sum_{i=0}^{n-1}y_ix^i
 $$
 
-相当于把 $\{y_0,y_1,y_2,\cdots,y_{n-1}\}$ 当做多项式 $A$ 的系数表示法．
+Tương đương với việc xem $\{y_0,y_1,y_2,\cdots,y_{n-1}\}$ như dạng biểu diễn hệ số của đa thức $A$.
 
-这时我们有两种推导方式，这对应了两种实现方法．
+Lúc này ta có hai cách suy diễn, tương ứng với hai phương pháp cài đặt.
 
-#### 方法一
+#### Phương pháp 1
 
-设 $b_i=\omega_n^{-i}$，则多项式 $A$ 在 $x=b_0,b_1,\cdots,b_{n-1}$ 处的点值表示法为 $\left\{ A(b_0),A(b_1),\cdots,A(b_{n-1}) \right\}$．
+Đặt $b_i=\omega_n^{-i}$, thì dạng biểu diễn giá trị tại điểm của đa thức $A$ tại $x=b_0,b_1,\cdots,b_{n-1}$ là $\left\{ A(b_0),A(b_1),\cdots,A(b_{n-1}) \right\}$.
 
-对 $A(x)$ 的定义式做一下变换，可以将 $A(b_k)$ 表示为
+Biến đổi biểu thức định nghĩa của $A(x)$ một chút, ta có thể biểu diễn $A(b_k)$ thành
 
 $$
 \begin{aligned}
@@ -442,11 +442,11 @@ A(b_k)&=\sum_{i=0}^{n-1}f(\omega_n^i)\omega_n^{-ik}=\sum_{i=0}^{n-1}\omega_n^{-i
 \end{aligned}
 $$
 
-记 $S\left(\omega_n^a\right)=\sum_{i=0}^{n-1}\left(\omega_n^a\right)^i$．
+Ký hiệu $S\left(\omega_n^a\right)=\sum_{i=0}^{n-1}\left(\omega_n^a\right)^i$.
 
-当 $a=0 \pmod{n}$ 时，$S\left(\omega_n^a\right)=n$．
+Khi $a=0 \pmod{n}$, $S\left(\omega_n^a\right)=n$.
 
-当 $a\neq 0 \pmod{n}$ 时，我们错位相减
+Khi $a\neq 0 \pmod{n}$, ta dùng phương pháp nhân lệch pha rồi trừ (tổng cấp số nhân)
 
 $$
 \begin{aligned}
@@ -456,7 +456,7 @@ S\left(\omega_n^a\right)&=\frac{\left(\omega_n^a\right)^n-\left(\omega_n^a\right
 \end{aligned}
 $$
 
-也就是说
+Nói cách khác
 
 $$
 S\left(\omega_n^a\right)=
@@ -466,13 +466,13 @@ n,&a=0\\
 \end{cases}
 $$
 
-那么代回原式
+Thay ngược lại biểu thức ban đầu
 
 $$
 A(b_k)=\sum_{j=0}^{n-1}a_jS\left(\omega_n^{j-k}\right)=a_k\cdot n
 $$
 
-也就是说给定点 $b_i=\omega_n^{-i}$，则 $A$ 的点值表示法为
+Nghĩa là với các điểm cho trước $b_i=\omega_n^{-i}$, thì biểu diễn giá trị tại điểm của $A$ là
 
 $$
 \begin{aligned}
@@ -481,56 +481,56 @@ $$
 \end{aligned}
 $$
 
-综上所述，我们取单位根为其倒数，对 $\{y_0,y_1,y_2,\cdots,y_{n-1}\}$ 跑一遍 FFT，然后除以 $n$ 即可得到 $f(x)$ 的系数表示．
+Tóm lại, ta lấy căn đơn vị là nghịch đảo của nó, chạy FFT một lượt trên $\{y_0,y_1,y_2,\cdots,y_{n-1}\}$, sau đó chia cho $n$ là thu được biểu diễn hệ số của $f(x)$.
 
-#### 方法二
+#### Phương pháp 2
 
-我们直接将 $\omega_n^i$ 代入 $A(x)$．
+Ta thay trực tiếp $\omega_n^i$ vào $A(x)$.
 
-推导的过程与方法一大同小异，最终我们得到 $A(\omega_n^k) = \sum_{j=0}^{n-1}a_jS\left(\omega_n^{j+k}\right)$．
+Quá trình suy diễn tương tự như phương pháp 1, cuối cùng ta thu được $A(\omega_n^k) = \sum_{j=0}^{n-1}a_jS\left(\omega_n^{j+k}\right)$.
 
-当且仅当 $j+k=0 \pmod{n}$ 时有 $S\left(\omega_n^{j+k}\right) = n$，否则为 $0$．因此 $A(\omega_n^k) = a_{(n-k)\bmod n}\cdot n$．
+Khi và chỉ khi $j+k=0 \pmod{n}$ thì có $S\left(\omega_n^{j+k}\right) = n$, nếu không thì bằng $0$. Do đó $A(\omega_n^k) = a_{(n-k)\bmod n}\cdot n$.
 
-这意味着我们将 $\{y_0,y_1,y_2,\cdots,y_{n-1}\}$ 做 DFT 变换后除以 $n$，再反转后 $n - 1$ 个元素，同样可以还原 $f(x)$ 的系数表示．
+Điều này có nghĩa là sau khi biến đổi DFT cho $\{y_0,y_1,y_2,\cdots,y_{n-1}\}$ rồi chia cho $n$, sau đó đảo ngược $n - 1$ phần tử phía sau, ta cũng có thể khôi phục biểu diễn hệ số của $f(x)$.
 
-### 代码实现
+### Cài đặt code
 
-所以我们 FFT 函数可以集 DFT 和 IDFT 于一身．代码实现如下：
+Do đó hàm FFT của chúng ta có thể gộp cả DFT và IDFT làm một. Cài đặt code như sau:
 
-???+ note "非递归版 FFT（对应方法一）"
+???+ note "FFT bản không đệ quy (tương ứng phương pháp 1)"
     ```cpp
     /*
-     * 做 FFT
-     * len 必须是 2^k 形式
-     * on == 1 时是 DFT，on == -1 时是 IDFT
+     * Thực hiện FFT
+     * len phải có dạng 2^k
+     * on == 1 là DFT, on == -1 là IDFT
      */
     void fft(Complex y[], int len, int on) {
-      // 位逆序置换
+      // Hoán vị đảo bit
       change(y, len);
-      // 模拟合并过程，一开始，从长度为一合并到长度为二，一直合并到长度为 len．
+      // Mô phỏng quá trình gộp, ban đầu gộp từ độ dài 1 thành độ dài 2, gộp mãi đến độ dài len.
       for (int h = 2; h <= len; h <<= 1) {
-        // wn：当前单位复根的间隔：w^1_h
+        // wn: khoảng cách của căn phức đơn vị hiện tại: w^1_h
         Complex wn(cos(2 * PI / h), sin(on * 2 * PI / h));
-        // 合并，共 len / h 次．
+        // Gộp, tổng cộng len / h lần.
         for (int j = 0; j < len; j += h) {
-          // 计算当前单位复根，一开始是 1 = w^0_n，之后是以 wn 为间隔递增： w^1_n
+          // Tính căn phức đơn vị hiện tại, ban đầu là 1 = w^0_n, sau đó tăng theo bước wn: w^1_n
           // ...
           Complex w(1, 0);
           for (int k = j; k < j + h / 2; k++) {
-            // 左侧部分和右侧是子问题的解
+            // Phần bên trái và bên phải là lời giải của bài toán con
             Complex u = y[k];
             Complex t = w * y[k + h / 2];
-            // 这就是把两部分分治的结果加起来
+            // Đây chính là cộng kết quả chia để trị của hai phần lại
             y[k] = u + t;
             y[k + h / 2] = u - t;
-            // 后半个 「step」 中的ω一定和 「前半个」 中的成相反数
-            // 「红圈」上的点转一整圈「转回来」，转半圈正好转成相反数
-            // 一个数相反数的平方与这个数自身的平方相等
+            // omega trong nửa sau của "step" chắc chắn đối nhau với omega trong "nửa đầu"
+            // Điểm trên "vòng tròn đỏ" quay đủ một vòng thì "quay lại", quay nửa vòng vừa đúng thành số đối
+            // Bình phương của số đối của một số bằng bình phương của chính số đó
             w = w * wn;
           }
         }
       }
-      // 如果是 IDFT，它的逆矩阵的每一个元素不只是原元素取倒数，还要除以长度 len．
+      // Nếu là IDFT, mỗi phần tử của ma trận nghịch đảo không chỉ lấy nghịch đảo của phần tử gốc mà còn phải chia cho độ dài len.
       if (on == -1) {
         for (int i = 0; i < len; i++) {
           y[i].x /= len;
@@ -540,27 +540,27 @@ $$
     }
     ```
 
-???+ note "非递归版 FFT（对应方法二）"
+???+ note "FFT bản không đệ quy (tương ứng phương pháp 2)"
     ```cpp
     /*
-     * 做 FFT
-     * len 必须是 2^k 形式
-     * on == 1 时是 DFT，on == -1 时是 IDFT
+     * Thực hiện FFT
+     * len phải có dạng 2^k
+     * on == 1 là DFT, on == -1 là IDFT
      */
     void fft(Complex y[], int len, int on) {
       change(y, len);
-      for (int h = 2; h <= len; h <<= 1) {             // 模拟合并过程
-        Complex wn(cos(2 * PI / h), sin(2 * PI / h));  // 计算当前单位复根
+      for (int h = 2; h <= len; h <<= 1) {             // Mô phỏng quá trình gộp
+        Complex wn(cos(2 * PI / h), sin(2 * PI / h));  // Tính căn phức đơn vị hiện tại
         for (int j = 0; j < len; j += h) {
-          Complex w(1, 0);  // 计算当前单位复根
+          Complex w(1, 0);  // Tính căn phức đơn vị hiện tại
           for (int k = j; k < j + h / 2; k++) {
             Complex u = y[k];
             Complex t = w * y[k + h / 2];
-            y[k] = u + t;  // 这就是把两部分分治的结果加起来
+            y[k] = u + t;  // Đây chính là cộng kết quả chia để trị của hai phần lại
             y[k + h / 2] = u - t;
-            // 后半个 「step」 中的ω一定和 「前半个」 中的成相反数
-            // 「红圈」上的点转一整圈「转回来」，转半圈正好转成相反数
-            // 一个数相反数的平方与这个数自身的平方相等
+            // omega trong nửa sau của "step" chắc chắn đối nhau với omega trong "nửa đầu"
+            // Điểm trên "vòng tròn đỏ" quay đủ một vòng thì "quay lại", quay nửa vòng vừa đúng thành số đối
+            // Bình phương của số đối của một số bằng bình phương của chính số đó
             w = w * wn;
           }
         }
@@ -575,11 +575,11 @@ $$
     }
     ```
 
-??? note "FFT 模板（[HDU 1402 - A * B Problem Plus](http://acm.hdu.edu.cn/showproblem.php?pid=1402)）"
+??? note "Template FFT ([HDU 1402 - A * B Problem Plus](http://acm.hdu.edu.cn/showproblem.php?pid=1402))"
     ```cpp
     --8<-- "docs/math/code/poly/fft/fft_3.cpp"
     ```
 
-## 参考文献
+## Tài liệu tham khảo
 
-1.  [桃酱的算法笔记](https://zhuanlan.zhihu.com/p/41867199).
+1.  [Ghi chú thuật toán của Đào Tương (桃酱的算法笔记)](https://zhuanlan.zhihu.com/p/41867199).

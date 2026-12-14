@@ -1,50 +1,50 @@
-## 定义
+## Định nghĩa
 
-最大公约数即为 Greatest Common Divisor，常缩写为 gcd．
+Ước chung lớn nhất chính là Greatest Common Divisor, thường được viết tắt là gcd.
 
-一组整数的公约数，是指同时是这组数中每一个数的约数的数．$\pm 1$ 是任意一组整数的公约数．
+Ước chung của một tập hợp các số nguyên là số đồng thời là ước của mỗi số trong tập hợp đó. $\pm 1$ là ước chung của bất kỳ tập hợp số nguyên nào.
 
-一组整数的最大公约数，是指所有公约数里面最大的一个．
+Ước chung lớn nhất của một tập hợp các số nguyên là số lớn nhất trong tất cả các ước chung.
 
-对不全为 $0$ 的整数 $a,b$，将其最大公约数记为 $\gcd(a,b)$，不引起歧义时可简写为 $(a,b)$．
+Đối với các số nguyên $a,b$ không đồng thời bằng $0$, ước chung lớn nhất của chúng được ký hiệu là $\gcd(a,b)$, và khi không gây nhầm lẫn có thể viết gọn là $(a,b)$.
 
-对不全为 $0$ 的整数 $a_1,\dots,a_n$，将其最大公约数记为 $\gcd(a_1,\dots,a_n)$，不引起歧义时可简写为 $(a_1,\dots,a_n)$．
+Đối với các số nguyên $a_1,\dots,a_n$ không đồng thời bằng $0$, ước chung lớn nhất của chúng được ký hiệu là $\gcd(a_1,\dots,a_n)$, và khi không gây nhầm lẫn có thể viết gọn là $(a_1,\dots,a_n)$.
 
-最大公约数与最小公倍数的性质见 [数论基础](./basic.md#最大公约数与最小公倍数)．
+Các tính chất của ước chung lớn nhất và bội chung nhỏ nhất xem tại [Cơ sở lý thuyết số](./basic.md#最大公约数与最小公倍数).
 
-那么如何求最大公约数呢？我们先考虑两个数的情况．
+Vậy làm thế nào để tìm ước chung lớn nhất? Trước tiên ta xét trường hợp hai số.
 
-### 欧几里得算法
+### Thuật toán Euclid
 
-#### 过程
+#### Quá trình
 
-如果我们已知两个数 $a$ 和 $b$，如何求出二者的最大公约数呢？
+Nếu ta đã biết hai số $a$ và $b$, làm thế nào để tìm ước chung lớn nhất của cả hai?
 
-不妨设 $a > b$．
+Không mất tính tổng quát, giả sử $a > b$.
 
-我们发现如果 $b$ 是 $a$ 的约数，那么 $b$ 就是二者的最大公约数．
-下面讨论不能整除的情况，即 $a = b \times q + r$，其中 $r < b$．
+Ta thấy nếu $b$ là ước của $a$, thì $b$ chính là ước chung lớn nhất của hai số.
+Dưới đây xét trường hợp không chia hết, tức là $a = b \times q + r$, trong đó $r < b$.
 
-我们通过证明可以得到 $\gcd(a,b)=\gcd(b,a \bmod b)$，过程如下：
+Thông qua chứng minh ta có thể thu được $\gcd(a,b)=\gcd(b,a \bmod b)$, quá trình như sau:
 
-???+ note "证明"
-    设 $a=bk+c$，显然有 $c=a \bmod b$．设 $d \mid a,~d \mid b$，则 $c=a-bk, \frac{c}{d}=\frac{a}{d}-\frac{b}{d}k$．
+???+ note "Chứng minh"
+    Đặt $a=bk+c$, hiển nhiên có $c=a \bmod b$. Giả sử $d \mid a,~d \mid b$, thì $c=a-bk, \frac{c}{d}=\frac{a}{d}-\frac{b}{d}k$.
     
-    由右边的式子可知 $\frac{c}{d}$ 为整数，即 $d \mid c$，所以对于 $a,b$ 的公约数，它也会是 $b,a \bmod b$ 的公约数．
+    Từ biểu thức bên phải có thể thấy $\frac{c}{d}$ là số nguyên, tức $d \mid c$, do đó với mọi ước chung của $a,b$, nó cũng sẽ là ước chung của $b,a \bmod b$.
     
-    反过来也需要证明：
+    Chiều ngược lại cũng cần chứng minh:
     
-    设 $d \mid b,~d\mid (a \bmod b)$，我们还是可以像之前一样得到以下式子 $\frac{a\bmod b}{d}=\frac{a}{d}-\frac{b}{d}k,~\frac{a\bmod b}{d}+\frac{b}{d}k=\frac{a}{d}$．
+    Giả sử $d \mid b,~d\mid (a \bmod b)$, ta vẫn có thể thu được biểu thức như trước: $\frac{a\bmod b}{d}=\frac{a}{d}-\frac{b}{d}k,~\frac{a\bmod b}{d}+\frac{b}{d}k=\frac{a}{d}$.
     
-    因为左边式子显然为整数，所以 $\frac{a}{d}$ 也为整数，即 $d \mid a$，所以 $b,a\bmod b$ 的公约数也是 $a,b$ 的公约数．
+    Vì biểu thức bên trái hiển nhiên là số nguyên, nên $\frac{a}{d}$ cũng là số nguyên, tức $d \mid a$, do đó ước chung của $b,a\bmod b$ cũng là ước chung của $a,b$.
     
-    既然两式公约数都是相同的，那么最大公约数也会相同．
+    Vì tập ước chung của hai vế là giống nhau, nên ước chung lớn nhất cũng sẽ giống nhau.
     
-    所以得到式子 $\gcd(a,b)=\gcd(b,a\bmod b)$
+    Do đó ta có công thức $\gcd(a,b)=\gcd(b,a\bmod b)$.
 
-既然得到了 $\gcd(a, b) = \gcd(b, r)$，这里两个数的大小是不会增大的，那么我们也就得到了关于两个数的最大公约数的一个递归求法．
+Khi đã có $\gcd(a, b) = \gcd(b, r)$, ở đây độ lớn của hai số không tăng lên, vậy là ta đã có một cách tính đệ quy cho ước chung lớn nhất của hai số.
 
-#### 实现
+#### Cài đặt
 
 === "C++"
     ```cpp
@@ -80,9 +80,9 @@
         return gcd(b, a % b)
     ```
 
-递归至 `b == 0`（即上一步的 `a % b == 0`）时返回值即可．
+Đệ quy đến khi `b == 0` (tức `a % b == 0` ở bước trước đó) thì trả về giá trị là được.
 
-根据上述递归求法，我们也可以写出一个迭代求法：
+Dựa vào cách tính đệ quy trên, ta cũng có thể viết cách tính lặp:
 
 === "C++"
     ```cpp
@@ -116,81 +116,81 @@
         return a
     ```
 
-上述算法都可称作欧几里得算法（Euclidean algorithm）．
+Các thuật toán trên đều được gọi là thuật toán Euclid (Euclidean algorithm).
 
-另外，对于 C++17，我们可以使用 [`<numeric>`](https://en.cppreference.com/w/cpp/header/numeric) 头中的 [`std::gcd`](https://en.cppreference.com/w/cpp/numeric/gcd) 与 [`std::lcm`](https://en.cppreference.com/w/cpp/numeric/lcm) 来求最大公约数和最小公倍数．
+Ngoài ra, với C++17, ta có thể sử dụng [`std::gcd`](https://en.cppreference.com/w/cpp/numeric/gcd) và [`std::lcm`](https://en.cppreference.com/w/cpp/numeric/lcm) trong thư viện [`<numeric>`](https://en.cppreference.com/w/cpp/header/numeric) để tìm ước chung lớn nhất và bội chung nhỏ nhất.
 
-???+ warning "注意"
-    在部分编译器中，C++14 中可以用 `std::__gcd(a,b)` 函数来求最大公约数，但是其仅作为 `std::rotate` 的私有辅助函数．[^1]使用该函数可能会导致预期之外的问题，故一般情况下不推荐使用．
+???+ warning "Lưu ý"
+    Ở một số trình biên dịch, trong C++14 có thể dùng hàm `std::__gcd(a,b)` để tìm ước chung lớn nhất, nhưng nó chỉ đóng vai trò là hàm phụ trợ riêng tư của `std::rotate`.[^1] Việc sử dụng hàm này có thể dẫn đến những vấn đề ngoài ý muốn, nên thông thường không khuyến khích dùng.
 
-如果两个数 $a$ 和 $b$ 满足 $\gcd(a, b) = 1$，我们称 $a$ 和 $b$ 互质．
+Nếu hai số $a$ và $b$ thỏa mãn $\gcd(a, b) = 1$, ta nói $a$ và $b$ nguyên tố cùng nhau.
 
-#### 性质
+#### Tính chất
 
-欧几里得算法的时间效率如何呢？下面我们证明，在输入为两个长为 $n$ 的二进制整数时，欧几里得算法的时间复杂度为 $O(n)$．（换句话说，在默认 $a, b$ 同阶的情况下，时间复杂度为 $O(\log\max(a, b))$．）
+Hiệu quả thời gian của thuật toán Euclid như thế nào? Dưới đây ta chứng minh rằng, khi đầu vào là hai số nguyên nhị phân có độ dài $n$, độ phức tạp thời gian của thuật toán Euclid là $O(n)$. (Nói cách khác, trong trường hợp mặc định $a, b$ cùng bậc, độ phức tạp thời gian là $O(\log\max(a, b))$.)
 
-???+ note "证明"
-    求 $\gcd(a,b)$ 时，会遇到两种情况：
+???+ note "Chứng minh"
+    Khi tìm $\gcd(a,b)$, ta sẽ gặp hai trường hợp:
     
-    -   $a < b$，这时候 $\gcd(a,b)=\gcd(b,a)$；
-    -   $a \geq b$，这时候 $\gcd(a,b)=\gcd(b,a \bmod b)$，而对 $a$ 取模会让 $a$ 至少折半．这意味着这一过程最多发生 $O(\log a) = O(n)$ 次．
+    -   $a < b$, khi đó $\gcd(a,b)=\gcd(b,a)$;
+    -   $a \geq b$, khi đó $\gcd(a,b)=\gcd(b,a \bmod b)$, mà việc lấy modulo cho $a$ sẽ làm $a$ giảm đi ít nhất một nửa. Điều này có nghĩa là quá trình này xảy ra tối đa $O(\log a) = O(n)$ lần.
     
-    第一种情况发生后一定会发生第二种情况，因此第一种情况的发生次数一定 **不多于** 第二种情况的发生次数．
+    Sau khi trường hợp thứ nhất xảy ra thì chắc chắn sẽ xảy ra trường hợp thứ hai, do đó số lần xảy ra trường hợp thứ nhất chắc chắn **không nhiều hơn** số lần xảy ra trường hợp thứ hai.
     
-    从而我们最多递归 $O(n)$ 次就可以得出结果．
+    Từ đó ta chỉ cần đệ quy tối đa $O(n)$ lần là có thể ra được kết quả.
 
-事实上，假如我们试着用欧几里得算法去求 [斐波那契数列](../combinatorics/fibonacci.md) 相邻两项的最大公约数，会让该算法达到最坏复杂度．
+Thực tế, nếu ta thử dùng thuật toán Euclid để tìm ước chung lớn nhất của hai số hạng liên tiếp trong [Dãy Fibonacci](../combinatorics/fibonacci.md), thuật toán sẽ rơi vào độ phức tạp xấu nhất.
 
-### 更相减损术
+### Thuật toán trừ dần (Cánh tương giảm tổn thuật)
 
-大整数取模的时间复杂度较高，而加减法时间复杂度较低．针对大整数，我们可以用加减代替乘除求出最大公约数．
+Phép lấy modulo với số nguyên lớn có độ phức tạp thời gian cao, trong khi phép cộng trừ có độ phức tạp thời gian thấp. Đối với số nguyên lớn, ta có thể dùng phép cộng trừ thay cho phép nhân chia để tìm ước chung lớn nhất.
 
-#### 过程
+#### Quá trình
 
-已知两数 $a$ 和 $b$，求 $\gcd(a,b)$．
+Biết hai số $a$ và $b$, tìm $\gcd(a,b)$.
 
-不妨设 $a \ge b$，若 $a = b$，则 $\gcd(a,b)=a=b$．
-否则，$\forall d\mid a, d\mid b$，可以证明 $d\mid a-b$．
+Không mất tính tổng quát, giả sử $a \ge b$, nếu $a = b$, thì $\gcd(a,b)=a=b$.
+Ngược lại, $\forall d\mid a, d\mid b$, có thể chứng minh $d\mid a-b$.
 
-因此，$a$ 和 $b$ 的 **所有** 公因数都是 $a-b$ 和 $b$ 的公因数，$\gcd(a,b) = \gcd(a-b, b)$．
+Do đó, **tất cả** các ước chung của $a$ và $b$ đều là ước chung của $a-b$ và $b$, $\gcd(a,b) = \gcd(a-b, b)$.
 
-#### Stein 算法的优化
+#### Tối ưu hóa của thuật toán Stein
 
-如果 $a\gg b$，更相减损术的 $O(n)$ 复杂度将会达到最坏情况．
+Nếu $a\gg b$, độ phức tạp $O(n)$ của thuật toán trừ dần sẽ rơi vào trường hợp xấu nhất.
 
-考虑一个优化，若 $2\mid a,2\mid b$，$\gcd(a,b) = 2\gcd\left(\dfrac a2, \dfrac b2\right)$．
+Xét một phép tối ưu: nếu $2\mid a,2\mid b$, thì $\gcd(a,b) = 2\gcd\left(\dfrac a2, \dfrac b2\right)$.
 
-否则，若 $2\mid a$（$2\mid b$ 同理），因为 $2\mid b$ 的情况已经讨论过了，所以 $2 \nmid b$．因此 $\gcd(a,b)=\gcd\left(\dfrac a2,b\right)$．
+Ngược lại, nếu $2\mid a$ ($2\mid b$ tương tự), vì trường hợp $2\mid b$ đã được xét trước đó, nên $2 \nmid b$. Do đó $\gcd(a,b)=\gcd\left(\dfrac a2,b\right)$.
 
-优化后的算法（即 Stein 算法）时间复杂度是 $O(\log n)$．
+Độ phức tạp thời gian của thuật toán sau khi tối ưu (tức thuật toán Stein) là $O(\log n)$.
 
-???+ note "证明"
-    若 $2\mid a$ 或 $2\mid b$，每次递归至少会将 $a,b$ 之一减半．
+???+ note "Chứng minh"
+    Nếu $2\mid a$ hoặc $2\mid b$, mỗi lần đệ quy sẽ giảm ít nhất một trong hai số $a,b$ đi một nửa.
     
-    否则，$2\mid a-b$，回到了上一种情况．
+    Ngược lại, $2\mid a-b$, quay trở lại trường hợp trên.
     
-    算法最多递归 $O(\log n)$ 次．
+    Thuật toán đệ quy tối đa $O(\log n)$ lần.
 
-#### 实现
+#### Cài đặt
 
-高精度模板见 [高精度计算](../bignum.md)．
+Mẫu code số lớn xem tại [Tính toán số lớn](../bignum.md).
 
-高精度运算需实现：减法、大小比较、左移、右移（可用低精乘除代替）、二进制末位 0 的个数（可以通过判断奇偶暴力计算）．
+Các phép toán số lớn cần cài đặt: phép trừ, so sánh lớn nhỏ, dịch trái, dịch phải (có thể thay bằng nhân chia với số thường), đếm số chữ số 0 ở cuối trong hệ nhị phân (có thể tính trực tiếp bằng cách kiểm tra tính chẵn lẻ).
 
 ??? note "C++"
     ```cpp
     Big gcd(Big a, Big b) {
       if (a == 0) return b;
       if (b == 0) return a;
-      // 记录a和b的公因数2出现次数，countr_zero表示二进制末位0的个数
+      // Ghi lại số lần xuất hiện thừa số chung 2 của a và b, countr_zero biểu thị số chữ số 0 ở cuối trong hệ nhị phân
       int atimes = countr_zero(a);
       int btimes = countr_zero(b);
       int mintimes = min(atimes, btimes);
       a >>= atimes;
       for (;;) {
-        // a和b公因数中的2已经计算过了，后面不可能出现a为偶数的情况
+        // Thừa số chung 2 của a và b đã được tính rồi, về sau không thể xảy ra trường hợp a là số chẵn
         b >>= btimes;
-        // 确保 a<=b
+        // Đảm bảo a<=b
         if (a > b) swap(a, b);
         b -= a;
         if (b == 0) break;
@@ -200,12 +200,12 @@
     }
     ```
 
-上述代码参考了 [libstdc++](https://github.com/gcc-mirror/gcc/blob/1667962ae755db27965778b8c8c684c6c0c4da21/libstdc%2B%2B-v3/include/std/numeric#L173) 和 [MSVC](https://github.com/microsoft/STL/blob/9aca22477df4eed3222b4974746ee79129eb44e7/stl/inc/numeric#L591) 对 C++17 `std::gcd` 的实现．在 `unsigned int` 和 `unsigned long long` 的数据范围下，如果可以以极快的速度计算 `countr_zero`，则 Stein 算法比欧几里得算法来得快，但反之则可能比欧几里得算法慢．
+Đoạn code trên tham khảo cách cài đặt `std::gcd` trong C++17 của [libstdc++](https://github.com/gcc-mirror/gcc/blob/1667962ae755db27965778b8c8c684c6c0c4da21/libstdc%2B%2B-v3/include/std/numeric#L173) và [MSVC](https://github.com/microsoft/STL/blob/9aca22477df4eed3222b4974746ee79129eb44e7/stl/inc/numeric#L591). Trong phạm vi dữ liệu `unsigned int` và `unsigned long long`, nếu có thể tính `countr_zero` với tốc độ cực nhanh, thì thuật toán Stein sẽ nhanh hơn thuật toán Euclid, nhưng ngược lại thì có thể chậm hơn thuật toán Euclid.
 
-???+ note "关于 countr_zero"
-    1.  gcc 有 [内建函数](../bit.md#gcc-内建函数) `__builtin_ctz`（32 位）或 `__builtin_ctzll`（64 位）可替换上述代码的 `countr_zero`；
-    2.  从 C++20 开始，头文件 `<bit>` 包含了 [`std::countr_zero`](https://en.cppreference.com/w/cpp/numeric/countr_zero)；
-    3.  如果不使用不在标准库的函数，又无法使用 C++20 标准，下面的代码是一种在 Word-RAM with multiplication 模型下经过预处理后 $O(1)$ 的实现：
+???+ note "Về countr_zero"
+    1.  gcc có [hàm tích hợp sẵn (Built-in)](../bit.md#gcc-内建函数) `__builtin_ctz` (32 bit) hoặc `__builtin_ctzll` (64 bit) có thể thay thế cho `countr_zero` trong đoạn code trên;
+    2.  Bắt đầu từ C++20, tệp tiêu đề `<bit>` đã bao gồm [`std::countr_zero`](https://en.cppreference.com/w/cpp/numeric/countr_zero);
+    3.  Nếu không dùng các hàm không nằm trong thư viện chuẩn, và cũng không thể dùng chuẩn C++20, đoạn code dưới đây là một cách cài đặt đạt $O(1)$ sau khi tiền xử lý trong mô hình Word-RAM with multiplication:
     
     ```cpp
     constexpr int loghash[64] = {0,  32, 48, 56, 60, 62, 63, 31, 47, 55, 59, 61, 30,
@@ -219,15 +219,15 @@
     }
     ```
     
-    而对于高精度运算，如果实现方法类似 `bitset`，则搭配上述对 `countr_zero` 的实现可以在 `O(n / w)` 的时间复杂度下完成．但如果不便按二进制位拆分，则只能暴力判断最大的 $2$ 的幂因子，时间复杂度取决于实现．比如：
+    Còn đối với phép toán số lớn, nếu cách cài đặt tương tự `bitset`, thì kết hợp với cách cài đặt `countr_zero` ở trên có thể hoàn thành trong độ phức tạp thời gian `O(n / w)`. Nhưng nếu không tiện tách theo từng bit nhị phân, thì chỉ có thể kiểm tra trực tiếp lũy thừa lớn nhất của $2$ là ước, độ phức tạp thời gian tùy thuộc vào cách cài đặt. Ví dụ:
     
     ```cpp
-    // 以小端序实现的二进制 Big，要求能枚举每一个元素
+    // Số nhị phân Big cài đặt theo thứ tự little-endian, yêu cầu có thể duyệt qua từng phần tử
     int countr_zero(Big a) {
       int ans = 0;
       for (auto x : a) {
         if (x != 0) {
-          ans += 32;  // 每一位数据类型的位长
+          ans += 32;  // Độ dài bit của mỗi kiểu dữ liệu thành phần
         } else {
           return ans + countr_zero(x);
         }
@@ -235,7 +235,7 @@
       return ans;
     }
     
-    // 暴力计算，如需使用建议直接写进 gcd 加快常数
+    // Tính trực tiếp, nếu cần dùng nên viết thẳng vào trong gcd để tăng tốc hằng số
     int countr_zero(Big a) {
       int ans = 0;
       while ((a & 1) == 0) {
@@ -246,75 +246,75 @@
     }
     ```
 
-更多关于 `gcd` 实现上快慢的讨论可阅读 [Fastest way to compute the greatest common divisor](https://lemire.me/blog/2013/12/26/fastest-way-to-compute-the-greatest-common-divisor/)．
+Để thảo luận thêm về tốc độ cài đặt của `gcd`, có thể đọc thêm tại [Fastest way to compute the greatest common divisor](https://lemire.me/blog/2013/12/26/fastest-way-to-compute-the-greatest-common-divisor/).
 
-### 多个数的最大公约数
+### Ước chung lớn nhất của nhiều số
 
-那怎么求多个数的最大公约数呢？显然答案一定是每个数的约数，那么也一定是每相邻两个数的约数．用归纳法可以证明，每次取出两个数求出答案后再放回去，不会影响最终答案．
+Vậy làm thế nào để tìm ước chung lớn nhất của nhiều số? Hiển nhiên đáp án chắc chắn là ước của mỗi số, vậy thì cũng chắc chắn là ước của mỗi hai số liên tiếp. Dùng quy nạp có thể chứng minh, mỗi lần lấy ra hai số tìm đáp án rồi đặt lại vào, sẽ không làm ảnh hưởng đến đáp án cuối cùng.
 
-## 最小公倍数
+## Bội chung nhỏ nhất
 
-接下来我们介绍如何求解最小公倍数（Least Common Multiple, LCM）．
+Tiếp theo chúng ta sẽ giới thiệu cách tìm bội chung nhỏ nhất (Least Common Multiple, LCM).
 
-### 定义
+### Định nghĩa
 
-一组整数的公倍数，是指同时是这组数中每一个数的倍数的数．0 是任意一组整数的公倍数．
+Bội chung của một tập hợp các số nguyên là số đồng thời là bội của mỗi số trong tập hợp đó. 0 là bội chung của bất kỳ tập hợp số nguyên nào.
 
-一组整数的最小公倍数，是指所有正的公倍数里面，最小的一个数．
+Bội chung nhỏ nhất của một tập hợp các số nguyên là số nhỏ nhất trong tất cả các bội chung dương.
 
-对整数 $a,b$，将其最小公倍数记为 $\operatorname{lcm}(a,b)$，不引起歧义时可简写为 $[a,b]$．
+Đối với các số nguyên $a,b$, bội chung nhỏ nhất của chúng được ký hiệu là $\operatorname{lcm}(a,b)$, và khi không gây nhầm lẫn có thể viết gọn là $[a,b]$.
 
-对整数 $a_1,\dots,a_n$，将其最小公倍数记为 $\operatorname{lcm}(a_1,\dots,a_n)$，不引起歧义时可简写为 $[a_1,\dots,a_n]$．
+Đối với các số nguyên $a_1,\dots,a_n$, bội chung nhỏ nhất của chúng được ký hiệu là $\operatorname{lcm}(a_1,\dots,a_n)$, và khi không gây nhầm lẫn có thể viết gọn là $[a_1,\dots,a_n]$.
 
-### 两个数
+### Hai số
 
-设 $a = p_1^{k_{a_1}}p_2^{k_{a_2}} \cdots p_s^{k_{a_s}}$，$b = p_1^{k_{b_1}}p_2^{k_{b_2}} \cdots p_s^{k_{b_s}}$
+Đặt $a = p_1^{k_{a_1}}p_2^{k_{a_2}} \cdots p_s^{k_{a_s}}$, $b = p_1^{k_{b_1}}p_2^{k_{b_2}} \cdots p_s^{k_{b_s}}$
 
-我们发现，对于 $a$ 和 $b$ 的情况，二者的最大公约数等于
+Ta thấy, đối với trường hợp của $a$ và $b$, ước chung lớn nhất của hai số bằng
 
 $p_1^{\min(k_{a_1}, k_{b_1})}p_2^{\min(k_{a_2}, k_{b_2})} \cdots p_s^{\min(k_{a_s}, k_{b_s})}$
 
-最小公倍数等于
+Bội chung nhỏ nhất bằng
 
 $p_1^{\max(k_{a_1}, k_{b_1})}p_2^{\max(k_{a_2}, k_{b_2})} \cdots p_s^{\max(k_{a_s}, k_{b_s})}$
 
-由于 $k_a + k_b = \max(k_a, k_b) + \min(k_a, k_b)$
+Do $k_a + k_b = \max(k_a, k_b) + \min(k_a, k_b)$
 
-所以得到结论是 $\gcd(a, b) \times \operatorname{lcm}(a, b) = a \times b$
+Nên kết luận thu được là $\gcd(a, b) \times \operatorname{lcm}(a, b) = a \times b$
 
-要求两个数的最小公倍数，先求出最大公约数即可．
+Để tìm bội chung nhỏ nhất của hai số, chỉ cần tìm ước chung lớn nhất trước là được.
 
-### 多个数
+### Nhiều số
 
-可以发现，当我们求出两个数的 $\gcd$ 时，求最小公倍数是 $O(1)$ 的复杂度．那么对于多个数，我们其实没有必要求一个共同的最大公约数再去处理，最直接的方法就是，当我们算出两个数的 $\gcd$，或许在求多个数的 $\gcd$ 时候，我们将它放入序列对后面的数继续求解，那么，我们转换一下，直接将最小公倍数放入序列即可．
+Có thể thấy, khi ta đã tìm được $\gcd$ của hai số, việc tìm bội chung nhỏ nhất có độ phức tạp là $O(1)$. Vậy đối với nhiều số, ta thực sự không cần phải tìm một ước chung lớn nhất chung rồi mới xử lý; cách trực tiếp nhất là, giống như khi tính $\gcd$ của hai số hay $\gcd$ của nhiều số ta đưa nó vào dãy để tiếp tục tính với các số sau, thì ta chuyển đổi tương tự, trực tiếp đưa bội chung nhỏ nhất vào dãy là được.
 
-## 扩展欧几里得算法
+## Thuật toán Euclid mở rộng
 
-扩展欧几里得算法（Extended Euclidean algorithm, EXGCD），常用于求 $ax+by=\gcd(a,b)$ 的一组可行解．
+Thuật toán Euclid mở rộng (Extended Euclidean algorithm, EXGCD) thường được dùng để tìm một bộ nghiệm khả thi cho phương trình $ax+by=\gcd(a,b)$.
 
-### 过程
+### Quá trình
 
-设
+Đặt
 
 $ax_1+by_1=\gcd(a,b)$
 
 $bx_2+(a\bmod b)y_2=\gcd(b,a\bmod b)$
 
-由欧几里得定理可知：$\gcd(a,b)=\gcd(b,a\bmod b)$
+Theo định lý Euclid ta biết: $\gcd(a,b)=\gcd(b,a\bmod b)$
 
-所以 $ax_1+by_1=bx_2+(a\bmod b)y_2$
+Nên $ax_1+by_1=bx_2+(a\bmod b)y_2$
 
-又因为 $a\bmod b=a-(\lfloor\frac{a}{b}\rfloor\times b)$
+Lại vì $a\bmod b=a-(\lfloor\frac{a}{b}\rfloor\times b)$
 
-所以 $ax_1+by_1=bx_2+(a-(\lfloor\frac{a}{b}\rfloor\times b))y_2$
+Nên $ax_1+by_1=bx_2+(a-(\lfloor\frac{a}{b}\rfloor\times b))y_2$
 
 $ax_1+by_1=ay_2+bx_2-\lfloor\frac{a}{b}\rfloor\times by_2=ay_2+b(x_2-\lfloor\frac{a}{b}\rfloor y_2)$
 
-因为 $a=a,b=b$，所以 $x_1=y_2,y_1=x_2-\lfloor\frac{a}{b}\rfloor y_2$
+Vì $a=a,b=b$, nên $x_1=y_2,y_1=x_2-\lfloor\frac{a}{b}\rfloor y_2$
 
-将 $x_2,y_2$ 不断代入递归求解直至 $b$ 为 $0$ 递归 $x=1,y=0$ 回去求解．
+Liên tục thay $x_2,y_2$ để đệ quy giải cho đến khi $b$ bằng $0$ thì trả về $x=1,y=0$ rồi tính ngược lại.
 
-### 实现
+### Cài đặt
 
 === "C++"
     ```cpp
@@ -341,27 +341,27 @@ $ax_1+by_1=ay_2+bx_2-\lfloor\frac{a}{b}\rfloor\times by_2=ay_2+b(x_2-\lfloor\fra
         return d, y, x - (a // b) * y
     ```
 
-函数返回的值为 $\gcd$，在这个过程中计算 $x,y$ 即可．
+Giá trị trả về của hàm là $\gcd$, trong quá trình này tính toán $x,y$ là được.
 
-### 值域分析
+### Phân tích miền giá trị
 
-$ax+by=\gcd(a,b)$ 的解有无数个，显然其中有的解会爆 long long．  
-万幸的是，若 $b\not= 0$，扩展欧几里得算法求出的可行解必有 $|x|\le b,|y|\le a$．  
-下面给出这一性质的证明．
+Phương trình $ax+by=\gcd(a,b)$ có vô số nghiệm, hiển nhiên trong đó có những nghiệm sẽ bị tràn `long long`.  
+May mắn là, nếu $b\not= 0$, nghiệm khả thi mà thuật toán Euclid mở rộng tìm được chắc chắn thỏa mãn $|x|\le b,|y|\le a$.  
+Dưới đây là chứng minh cho tính chất này.
 
-??? note "证明"
-    -   $\gcd(a,b)=b$ 时，$a\bmod b=0$，必在下一层终止递归．  
-        得到 $x_1=0,y_1=1$，显然 $a,b\ge 1\ge |x_1|,|y_1|$．
-    -   $\gcd(a,b)\not= b$ 时，设 $|x_2|\le (a\bmod b),|y_2|\le b$．  
-        因为 $x_1=y_2,y_1=x_2-{\left\lfloor\dfrac{a}{b}\right\rfloor}y_2$   
-        所以 $|x_1|=|y_2|\le b,|y_1|\le|x_2|+|{\left\lfloor\dfrac{a}{b}\right\rfloor}y_2|\le (a\bmod b)+{\left\lfloor\dfrac{a}{b}\right\rfloor}|y_2|$  
+??? note "Chứng minh"
+    -   Khi $\gcd(a,b)=b$, $a\bmod b=0$, chắc chắn sẽ kết thúc đệ quy ở tầng tiếp theo.  
+        Thu được $x_1=0,y_1=1$, hiển nhiên $a,b\ge 1\ge |x_1|,|y_1|$.
+    -   Khi $\gcd(a,b)\not= b$, giả sử $|x_2|\le (a\bmod b),|y_2|\le b$.  
+        Vì $x_1=y_2,y_1=x_2-{\left\lfloor\dfrac{a}{b}\right\rfloor}y_2$   
+        Nên $|x_1|=|y_2|\le b,|y_1|\le|x_2|+|{\left\lfloor\dfrac{a}{b}\right\rfloor}y_2|\le (a\bmod b)+{\left\lfloor\dfrac{a}{b}\right\rfloor}|y_2|$  
         $\le a-{\left\lfloor\dfrac{a}{b}\right\rfloor}b+{\left\lfloor\dfrac{a}{b}\right\rfloor}|y_2|\le a-{\left\lfloor\dfrac{a}{b}\right\rfloor}(b-|y_2|)$   
         $a\bmod b=a-{\left\lfloor\dfrac{a}{b}\right\rfloor}b\le a-{\left\lfloor\dfrac{a}{b}\right\rfloor}(b-|y_2|)\le a$   
-        因此 $|x_1|\le b,|y_1|\le a$ 成立．
+        Do đó $|x_1|\le b,|y_1|\le a$ đúng.
 
-### 迭代法编写扩展欧几里得算法
+### Viết thuật toán Euclid mở rộng bằng phương pháp lặp
 
-首先，当 $x = 1$，$y = 0$，$x_1 = 0$，$y_1 = 1$ 时，显然有：
+Trước hết, khi $x = 1$, $y = 0$, $x_1 = 0$, $y_1 = 1$, hiển nhiên có:
 
 $$
 \begin{cases}
@@ -370,15 +370,15 @@ $$
 \end{cases}
 $$
 
-成立．
+đúng.
 
-已知 $a\bmod b = a - (\lfloor \frac{a}{b} \rfloor \times b)$，下面令 $q = \lfloor \frac{a}{b} \rfloor$．参考迭代法求 gcd，每一轮的迭代过程可以表示为：
+Đã biết $a\bmod b = a - (\lfloor \frac{a}{b} \rfloor \times b)$, dưới đây đặt $q = \lfloor \frac{a}{b} \rfloor$. Tham khảo phương pháp lặp tìm gcd, quá trình lặp ở mỗi vòng có thể biểu diễn là:
 
 $$
 (a, b) \rightarrow (b, a - qb)
 $$
 
-将迭代过程中的 $a$ 替换为 $ax + by = a$，$b$ 替换为 $ax_1 + by_1 = b$，可以得到：
+Thay $a$ trong quá trình lặp bằng $ax + by = a$, $b$ bằng $ax_1 + by_1 = b$, ta có thể thu được:
 
 $$
 \begin{aligned}
@@ -393,9 +393,9 @@ $$
 \end{aligned}
 $$
 
-据此可得到求 exgcd 的迭代算法．
+Dựa vào đây có thể thu được thuật toán lặp để tìm exgcd.
 
-因为迭代的方法避免了递归，所以代码运行速度将比递归代码快一点．
+Vì phương pháp lặp tránh được đệ quy, nên tốc độ chạy code sẽ nhanh hơn một chút so với code đệ quy.
 
 ```cpp
 int gcd(int a, int b, int& x, int& y) {
@@ -411,13 +411,13 @@ int gcd(int a, int b, int& x, int& y) {
 }
 ```
 
-如果你仔细观察 $a_1$ 和 $b_1$，你会发现，它们在迭代版本的欧几里得算法中取值完全相同，并且以下公式无论何时（在 while 循环之前和每次迭代结束时）都是成立的：$x \cdot a +y \cdot b =a_1$ 和 $x_1 \cdot a +y_1 \cdot b= b_1$．因此，该算法肯定能正确计算出 $\gcd$．
+Nếu bạn quan sát kỹ $a_1$ và $b_1$, bạn sẽ thấy chúng nhận giá trị hoàn toàn giống nhau trong phiên bản lặp của thuật toán Euclid, và các công thức sau luôn đúng ở mọi thời điểm (trước vòng lặp while và khi kết thúc mỗi lần lặp): $x \cdot a +y \cdot b =a_1$ và $x_1 \cdot a +y_1 \cdot b= b_1$. Do đó, thuật toán này chắc chắn tính đúng $\gcd$.
 
-最后我们知道 $a_1$ 就是要求的 $\gcd$，有 $x \cdot a +y \cdot b = g$．
+Cuối cùng ta biết $a_1$ chính là $\gcd$ cần tìm, có $x \cdot a +y \cdot b = g$.
 
-#### 矩阵的解释
+#### Giải thích bằng ma trận
 
-对于正整数 $a$ 和 $b$ 的一次辗转相除即 $\gcd(a,b)=\gcd(b,a\bmod b)$ 使用矩阵表示如
+Đối với một bước chia lấy dư của hai số nguyên dương $a$ và $b$, tức $\gcd(a,b)=\gcd(b,a\bmod b)$, khi biểu diễn bằng ma trận sẽ như sau
 
 $$
 \begin{bmatrix}
@@ -432,9 +432,9 @@ a\\b
 \end{bmatrix}
 $$
 
-其中向下取整符号 $\lfloor c\rfloor$ 表示不大于 $c$ 的最大整数．我们定义变换 $\begin{bmatrix}a\\b\end{bmatrix}\mapsto \begin{bmatrix}0&1\\1&-\lfloor a/b\rfloor\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}$．
+Trong đó ký hiệu làm tròn xuống $\lfloor c\rfloor$ biểu thị số nguyên lớn nhất không vượt quá $c$. Ta định nghĩa phép biến đổi $\begin{bmatrix}a\\b\end{bmatrix}\mapsto \begin{bmatrix}0&1\\1&-\lfloor a/b\rfloor\end{bmatrix}\begin{bmatrix}a\\b\end{bmatrix}$.
 
-易发现欧几里得算法即不停应用该变换，有
+Dễ thấy thuật toán Euclid chính là việc áp dụng liên tục phép biến đổi đó, ta có
 
 $$
 \begin{bmatrix}
@@ -455,7 +455,7 @@ a\\b
 \end{bmatrix}
 $$
 
-令
+Đặt
 
 $$
 \begin{bmatrix}
@@ -471,7 +471,7 @@ x_1&x_2\\x_3&x_4
 \end{bmatrix}
 $$
 
-那么
+Thì
 
 $$
 \begin{bmatrix}
@@ -486,7 +486,7 @@ a\\b
 \end{bmatrix}
 $$
 
-满足 $a\cdot x_1+b\cdot x_2=\gcd(a,b)$ 即扩展欧几里得算法，注意在最后乘了一个单位矩阵不会影响结果，提示我们可以在开始时维护一个 $2\times 2$ 的单位矩阵编写更简洁的迭代方法如
+Thỏa mãn $a\cdot x_1+b\cdot x_2=\gcd(a,b)$ chính là thuật toán Euclid mở rộng, chú ý việc nhân thêm một ma trận đơn vị ở cuối không làm ảnh hưởng đến kết quả, gợi ý cho ta có thể duy trì một ma trận đơn vị $2\times 2$ ngay từ đầu để viết phương pháp lặp ngắn gọn hơn như sau
 
 ```cpp
 int exgcd(int a, int b, int &x, int &y) {
@@ -501,14 +501,14 @@ int exgcd(int a, int b, int &x, int &y) {
 }
 ```
 
-这种表述相较于递归更简单．
+Cách biểu diễn này đơn giản hơn so với đệ quy.
 
-## 应用
+## Ứng dụng
 
 -   [10104 - Euclid Problem](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1045)
 -   [GYM - (J) once upon a time](http://codeforces.com/gym/100963)
 -   [UVa - 12775 - Gift Dilemma](https://uva.onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=4628)
 
-## 参考资料与链接
+## Tài liệu tham khảo và liên kết
 
 [^1]: [libstdc++: std Namespace Reference](https://gcc.gnu.org/onlinedocs/libstdc++/libstdc++-html-USERS-4.4/a00978.html#a2686a128df5a576cb53a1ed5f674607)

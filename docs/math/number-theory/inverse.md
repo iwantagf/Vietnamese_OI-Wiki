@@ -1,23 +1,23 @@
-本文介绍模意义下乘法运算的逆元，并讨论它的常见求解方法．
+Bài viết này giới thiệu về nghịch đảo của phép nhân theo modulo và thảo luận các phương pháp phổ biến để tính nó.
 
-## 基本概念
+## Khái niệm cơ bản
 
-非零实数 $a\in\mathbf R$ 的乘法逆元就是它的倒数 $a^{-1}$．类似地，数论中也可以定义一个整数 $a$ 在模 $m$ 意义下的逆元 $a^{-1}\bmod m$，或简单地记作 $a^{-1}$．这就是 **模逆元**（modular multiplicative inverse），也称作 **数论倒数**．
+Nghịch đảo nhân của một số thực khác không $a\in\mathbf R$ chính là số nghịch đảo $a^{-1}$ của nó. Tương tự, trong lý thuyết số, ta cũng có thể định nghĩa nghịch đảo của một số nguyên $a$ theo modulo $m$, ký hiệu là $a^{-1}\bmod m$, hoặc viết gọn là $a^{-1}$. Đây chính là **nghịch đảo modulo** (modular multiplicative inverse), còn gọi là **nghịch đảo số học**.
 
-???+ abstract "逆元"
-    对于整数 $a$ 和正整数 $m$，如果存在 $b$ 使得 $ab\equiv 1\pmod m$，就称 $b$ 是 $a$ 在模 $m$ 意义下的 **逆元**（inverse）．
+???+ abstract "Nghịch đảo modulo"
+    Với số nguyên $a$ và số nguyên dương $m$, nếu tồn tại $b$ sao cho $ab\equiv 1\pmod m$, thì $b$ được gọi là **nghịch đảo** (inverse) của $a$ theo modulo $m$.
 
-这相当于说，$b$ 是线性同余方程 $ax\equiv 1\pmod m$ 的解．根据 [线性同余方程](./linear-equation.md) 的性质可知，当且仅当 $\gcd(a,m)=1$，即 $a,m$ 互素时，逆元 $a^{-1}\bmod m$ 存在，且在模 $m$ 的意义下是唯一的．
+Điều này tương đương với việc $b$ là nghiệm của phương trình đồng dư tuyến tính $ax\equiv 1\pmod m$. Theo tính chất của [Phương trình đồng dư tuyến tính](./linear-equation.md), nghịch đảo $a^{-1}\bmod m$ tồn tại khi và chỉ khi $\gcd(a,m)=1$, tức là $a$ và $m$ nguyên tố cùng nhau, và khi đó nghịch đảo này là duy nhất theo modulo $m$.
 
-## 单个逆元的求法
+## Cách tìm một nghịch đảo đơn lẻ
 
-利用扩展欧几里得算法或快速幂法，可以在 $O(\log m)$ 时间内求出单个整数的逆元．
+Bằng thuật toán Euclid mở rộng hoặc lũy thừa nhanh, ta có thể tìm nghịch đảo của một số nguyên đơn lẻ trong thời gian $O(\log m)$.
 
-### 扩展欧几里得算法
+### Thuật toán Euclid mở rộng
 
-求解逆元，就相当于求解线性同余方程．因此，可以使用 [扩展欧几里得算法](./gcd.md#扩展欧几里得算法) 在 $O(\log\min\{a,m\})$ 时间内求解逆元．同时，由于逆元对应的线性方程比较特殊，可以适当地简化相应的步骤．
+Việc tìm nghịch đảo tương đương với giải phương trình đồng dư tuyến tính. Do đó, ta có thể sử dụng [Thuật toán Euclid mở rộng](./gcd.md#扩展欧几里得算法) để tìm nghịch đảo trong thời gian $O(\log\min\{a,m\})$. Đồng thời, vì phương trình tuyến tính tương ứng với nghịch đảo có dạng khá đặc biệt nên ta có thể đơn giản hóa các bước thực hiện một cách thích hợp.
 
-???+ example "参考实现"
+???+ example "Cài đặt tham khảo"
     === "C++"
         ```cpp
         --8<-- "docs/math/code/inverse/inverse-1.cpp:core"
@@ -28,19 +28,19 @@
         --8<-- "docs/math/code/inverse/inverse-1.py:core"
         ```
 
-这一算法适用于所有逆元存在的情形．
+Thuật toán này áp dụng cho mọi trường hợp tồn tại nghịch đảo.
 
-### 快速幂法
+### Phương pháp lũy thừa nhanh
 
-这一方法主要适用于模数是素数 $p$ 的情形．此时，由 [费马小定理](./fermat.md#费马小定理) 可知对于任意 $a\perp p$ 都有
+Phương pháp này chủ yếu áp dụng cho trường hợp modulo là số nguyên tố $p$. Khi đó, theo [Định lý nhỏ Fermat](./fermat.md#费马小定理), với mọi $a\perp p$ ta đều có
 
 $$
 a\cdot a^{p-2} = a^{p-1} \equiv 1 \pmod p.
 $$
 
-根据逆元的唯一性可知，逆元 $a^{-1}\bmod p$ 就等于 $a^{p-2}\bmod p$，因此可以直接使用 [快速幂](../binary-exponentiation.md) 在 $O(\log p)$ 时间内计算：
+Theo tính duy nhất của nghịch đảo, nghịch đảo $a^{-1}\bmod p$ chính bằng $a^{p-2}\bmod p$, vì vậy có thể dùng trực tiếp [Lũy thừa nhanh](../binary-exponentiation.md) để tính trong thời gian $O(\log p)$:
 
-???+ example "参考实现"
+???+ example "Cài đặt tham khảo"
     === "C++"
         ```cpp
         --8<-- "docs/math/code/inverse/inverse-2.cpp:core"
@@ -51,33 +51,33 @@ $$
         --8<-- "docs/math/code/inverse/inverse-2.py:core"
         ```
 
-当然，理论上，这一方法可以利用 [欧拉定理](./fermat.md#欧拉定理) 推广到一般的模数 $m$ 的情形，即利用 $a^{\varphi(m)-1}\bmod m$ 计算逆元．但是，单次求解 [欧拉函数](./euler-totient.md) $\varphi(m)$ 并不容易，因此该算法在一般情况下效率不高．
+Tất nhiên, về mặt lý thuyết, phương pháp này có thể được mở rộng cho modulo $m$ tổng quát nhờ [Định lý Euler](./fermat.md#欧拉定理), tức là dùng $a^{\varphi(m)-1}\bmod m$ để tính nghịch đảo. Tuy nhiên, việc tính đơn lẻ [hàm Euler](./euler-totient.md) $\varphi(m)$ không hề dễ dàng, nên thuật toán này thường không hiệu quả trong trường hợp tổng quát.
 
-## 多个逆元的求法
+## Cách tìm nhiều nghịch đảo
 
-有些场景下，需要快速处理出多个整数 $a_1,a_2,\cdots,a_n$ 在模 $m$ 意义下的逆元．此时，逐个求解逆元，总共需要 $O(n\log m)$ 的时间．实际上，如果将它们统一处理，就可以在 $O(n+\log m)$ 的时间内求出所有整数的逆元．
+Trong một số tình huống, ta cần tính nhanh nghịch đảo của nhiều số nguyên $a_1,a_2,\cdots,a_n$ theo modulo $m$. Khi đó, nếu tính từng số một thì tổng thời gian sẽ là $O(n\log m)$. Thực tế, nếu xử lý chúng cùng lúc, ta có thể tìm nghịch đảo của tất cả các số nguyên trong thời gian $O(n+\log m)$.
 
-考虑序列 $\{a_i\}$ 的前缀积：
+Xét tích tiền tố của dãy $\{a_i\}$:
 
 $$
 S_0 = 1,~ S_i = a_iS_{i-1},~ i=1,2,\cdots,n.
 $$
 
-只要每个 $a_i$ 都与 $m$ 互素，它们的乘积 $S_n$ 就与 $m$ 互素．因此，可以通过前文所述算法求出 $S_n^{-1}\bmod m$ 的值．因为乘积的逆元就是逆元的乘积，所以，从 $S_n^{-1}$ 出发，反向遍历序列就能求出每个 $S_i$ 的逆元：
+Miễn là mỗi $a_i$ đều nguyên tố cùng nhau với $m$, thì tích $S_n$ của chúng cũng nguyên tố cùng nhau với $m$. Do đó, ta có thể tính giá trị của $S_n^{-1}\bmod m$ bằng thuật toán đã nêu ở trên. Vì nghịch đảo của một tích bằng tích các nghịch đảo, xuất phát từ $S_n^{-1}$ và duyệt ngược dãy, ta có thể tính được nghịch đảo của từng $S_i$:
 
 $$
 S_{i-1}^{-1} = a_iS_i^{-1} \bmod m,~ i = n,n-1,\cdots,1.
 $$
 
-由此，单个 $a_i$ 的逆元可以通过下式计算：
+Từ đó, nghịch đảo của từng $a_i$ riêng lẻ có thể được tính theo công thức:
 
 $$
 a_i^{-1} = S_{i-1}S_i^{-1} \bmod m,~ i = 1,2,\cdots,n.
 $$
 
-参考实现如下：
+Cài đặt tham khảo như sau:
 
-???+ example "参考实现"
+???+ example "Cài đặt tham khảo"
     === "C++"
         ```cpp
         --8<-- "docs/math/code/inverse/inverse-3.cpp:core"
@@ -88,35 +88,35 @@ $$
         --8<-- "docs/math/code/inverse/inverse-3.py:core"
         ```
 
-算法中，只求了一次单个元素的逆元，因此总的时间复杂度是 $O(n+\log m)$ 的．
+Trong thuật toán này, ta chỉ tính nghịch đảo của một phần tử đơn lẻ đúng một lần, nên tổng độ phức tạp thời gian là $O(n+\log m)$.
 
-## 线性时间预处理逆元
+## Tiền xử lý nghịch đảo trong thời gian tuyến tính
 
-如果要预处理前 $n$ 个正整数在素数模 $p$ 下的逆元，还可以通过本节将要讨论的递推关系在 $O(n)$ 时间内计算．这一方法常用于组合数计算中前 $n$ 个正整数阶乘逆元的预处理．
+Nếu muốn tiền xử lý nghịch đảo của $n$ số nguyên dương đầu tiên theo modulo số nguyên tố $p$, ta còn có thể tính trong thời gian $O(n)$ thông qua hệ thức truy hồi sẽ được thảo luận trong mục này. Phương pháp này thường được dùng để tiền xử lý nghịch đảo giai thừa của $n$ số nguyên dương đầu tiên khi tính tổ hợp.
 
-对于 $1< i < p$ 的正整数 $i$，考察带余除法：
+Với số nguyên dương $i$ thỏa mãn $1< i < p$, xét phép chia có dư:
 
 $$
 p = \left\lfloor \dfrac{p}{i} \right\rfloor i + (p\bmod i).
 $$
 
-将该等式对素数 $p$ 取模，就得到
+Lấy modulo số nguyên tố $p$ cho cả hai vế của đẳng thức trên, ta thu được
 
 $$
 0 \equiv \left\lfloor \dfrac{p}{i} \right\rfloor i + (p\bmod i) \pmod p.
 $$
 
-将等式两边同时乘以 $i^{-1}(p\bmod i)^{-1}$ 就得到
+Nhân cả hai vế của đẳng thức với $i^{-1}(p\bmod i)^{-1}$, ta được
 
 $$
 i^{-1} \equiv - \left\lfloor \dfrac{p}{i} \right\rfloor (p\bmod i)^{-1} \pmod p.
 $$
 
-这就是用于线性时间递推求逆元的公式．由于 $p\bmod i < i$，这一公式将求解 $i^{-1}\bmod p$ 的问题转化为规模更小的问题 $(p\bmod i)^{-1}\bmod p$．因此，从 $1^{-1}\bmod p=1$ 开始，对每个 $i$ 顺次应用该公式，就可以在 $O(n)$ 时间内获得前 $n$ 个整数的逆元．
+Đây chính là công thức dùng để tính nghịch đảo bằng truy hồi trong thời gian tuyến tính. Vì $p\bmod i < i$, công thức này quy bài toán tìm $i^{-1}\bmod p$ về bài toán có kích thước nhỏ hơn là $(p\bmod i)^{-1}\bmod p$. Do đó, bắt đầu từ $1^{-1}\bmod p=1$, áp dụng lần lượt công thức này cho từng $i$, ta có thể thu được nghịch đảo của $n$ số nguyên đầu tiên trong thời gian $O(n)$.
 
-参考实现如下：
+Cài đặt tham khảo như sau:
 
-???+ example "参考实现"
+???+ example "Cài đặt tham khảo"
     === "C++"
         ```cpp
         --8<-- "docs/math/code/inverse/inverse-4.cpp:core"
@@ -127,20 +127,20 @@ $$
         --8<-- "docs/math/code/inverse/inverse-4.py:core"
         ```
 
-这一算法只适用于模数是素数的情形．对于模数 $m$ 不是素数的情形，无法保证递推公式中得到的 $m\bmod i$ 仍然与 $m$ 互素，因而递推所需要的 $(m\bmod i)^{-1}$ 可能并不存在．一个这样的例子是 $m=8,i=3$．此时，$m\bmod i = 2$，不存在模 $m$ 的逆元．
+Thuật toán này chỉ áp dụng cho trường hợp modulo là số nguyên tố. Với trường hợp modulo $m$ không phải là số nguyên tố, không thể đảm bảo $m\bmod i$ thu được trong công thức truy hồi vẫn nguyên tố cùng nhau với $m$, do đó $(m\bmod i)^{-1}$ cần thiết cho bước truy hồi có thể không tồn tại. Một ví dụ như vậy là $m=8,i=3$. Khi đó, $m\bmod i = 2$, không tồn tại nghịch đảo theo modulo $m$.
 
-另外，得到该递推公式后，一种自然的想法是直接递归求解任意一个数 $a$ 的逆元．每次递归时，都利用递推公式将它转化为更小的余数 $p\bmod a$ 的逆元，直到余数变为 $1$ 时停止．目前尚不清楚这样做的复杂度[^linear-recursion]，因此，推荐使用前文所述的常规方法求解．
+Ngoài ra, sau khi có công thức truy hồi này, một ý tưởng tự nhiên là dùng đệ quy để tính trực tiếp nghịch đảo của một số $a$ bất kỳ. Ở mỗi bước đệ quy, ta dùng công thức truy hồi để chuyển nó thành nghịch đảo của số dư nhỏ hơn $p\bmod a$, dừng lại khi số dư bằng $1$. Hiện vẫn chưa rõ độ phức tạp của cách làm này[^linear-recursion], vì vậy khuyến nghị nên dùng các phương pháp thông thường đã trình bày ở trên để giải quyết.
 
-## 习题
+## Bài tập
 
--   [LOJ 110 乘法逆元](https://loj.ac/problem/110)
--   [LOJ 161 乘法逆元 2](https://loj.ac/problem/161)
--   [LOJ 2605「NOIP2012」同余方程](https://loj.ac/problem/2605)
--   [Luogu P2054「AHOI2005」洗牌](https://www.luogu.com.cn/problem/P2054)
--   [LOJ 2034「SDOI2016」排列计数](https://loj.ac/problem/2034)
+-   [LOJ 110 乘法逆元 (Nghịch đảo nhân)](https://loj.ac/problem/110)
+-   [LOJ 161 乘法逆元 2 (Nghịch đảo nhân 2)](https://loj.ac/problem/161)
+-   [LOJ 2605「NOIP2012」同余方程 (Phương trình đồng dư)](https://loj.ac/problem/2605)
+-   [Luogu P2054「AHOI2005」洗牌 (Tráo bài)](https://www.luogu.com.cn/problem/P2054)
+-   [LOJ 2034「SDOI2016」排列计数 (Đếm hoán vị)](https://loj.ac/problem/2034)
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
 -   [Modular multiplicative inverse - Wikipedia](https://en.wikipedia.org/wiki/Modular_multiplicative_inverse)
 
-[^linear-recursion]: [riteme 在知乎上的回答](https://www.zhihu.com/question/59033693/answer/323292359) 中指出，这样做理论上已知的复杂度的上界是 $O(p^{1/3+\varepsilon})$，而在实际随机数据中的表现接近于 $O(\log p)$．
+[^linear-recursion]: [Câu trả lời của riteme trên Zhihu](https://www.zhihu.com/question/59033693/answer/323292359) chỉ ra rằng cận trên độ phức tạp đã biết về mặt lý thuyết của cách làm này là $O(p^{1/3+\varepsilon})$, còn hiệu năng thực tế trên dữ liệu ngẫu nhiên tiệm cận $O(\log p)$.

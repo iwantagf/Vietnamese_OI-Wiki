@@ -1,44 +1,44 @@
-## 多项式平移
+## Tịnh tiến đa thức
 
-多项式平移是简单情况的多项式复合变换，给出 $f(x)=\sum _ {i=0}^nf_ix^i$ 的系数和一个常数 $c$，求 $f(x+c)$ 的系数，即 $f(x)\mapsto f(x+c)$．
+Tịnh tiến đa thức là một trường hợp đơn giản của phép biến đổi hợp đa thức: cho các hệ số của $f(x)=\sum _ {i=0}^nf_ix^i$ và một hằng số $c$, hãy tìm các hệ số của $f(x+c)$, tức là $f(x)\mapsto f(x+c)$.
 
-### 分治法
+### Phương pháp chia để trị
 
-令
+Đặt
 
 $$
 f(x)=f_0(x)+x^{\left\lfloor n/2\right\rfloor}f_1(x)
 $$
 
-那么
+Khi đó
 
 $$
 f(x+c)=f_0(x+c)+(x+c)^{\left\lfloor n/2\right\rfloor}f_1(x+c)
 $$
 
-$(x+c)^{\left\lfloor n/2\right\rfloor}$ 的系数为二项式系数，那么
+Các hệ số của $(x+c)^{\left\lfloor n/2\right\rfloor}$ là các hệ số nhị thức, do đó
 
 $$
 T(n)=2T(n/2)+O(n\log n)=O(n\log^2 n)
 $$
 
-其中 $O(n\log n)$ 为多项式乘法的时间．
+trong đó $O(n\log n)$ là thời gian nhân hai đa thức.
 
-### Taylor 公式法
+### Phương pháp công thức Taylor
 
-对 $f(x)$ 在 $c$ 处应用 Taylor 公式，有
+Áp dụng công thức Taylor cho $f(x)$ tại $c$, ta có
 
 $$
 f(x)=f(c)+\frac{f'(c)}{1!}(x-c)+\frac{f''(c)}{2!}(x-c)^2+\cdots +\frac{f^{(n)}(c)}{n!}(x-c)^n
 $$
 
-那么
+Khi đó
 
 $$
 f(x+c)=f(c)+\frac{f'(c)}{1!}x+\frac{f''(c)}{2!}x^2+\cdots +\frac{f^{(n)}(c)}{n!}x^n
 $$
 
-观察到对于 $t\geq 0$ 有
+Nhận thấy rằng với mọi $t\geq 0$, ta có
 
 $$
 \begin{aligned}
@@ -48,7 +48,7 @@ t!\lbrack x^t\rbrack f(x+c)&=f^{(t)}(c)\\
 \end{aligned}
 $$
 
-令
+Đặt
 
 $$
 \begin{aligned}
@@ -57,7 +57,7 @@ B_0(x)&=\sum _ {i=0}^n\frac{c^i}{i!}x^i
 \end{aligned}
 $$
 
-那么
+Khi đó
 
 $$
 \begin{aligned}
@@ -67,9 +67,9 @@ $$
 \end{aligned}
 $$
 
-### 二项式定理法
+### Phương pháp định lý nhị thức
 
-考虑二项式定理 $\displaystyle (a+b)^n=\sum _ {i=0}^n\binom{n}{i}a^ib^{n-i}$ 那么
+Xét định lý nhị thức $\displaystyle (a+b)^n=\sum _ {i=0}^n\binom{n}{i}a^ib^{n-i}$, khi đó
 
 $$
 \begin{aligned}
@@ -80,16 +80,16 @@ f(x+c)&=\sum _ {i=0}^nf_i(x+c)^i\\
 \end{aligned}
 $$
 
-得到的结果与上述方法相同．
+Kết quả thu được giống với phương pháp trên.
 
-## 连续点值平移
+## Tịnh tiến giá trị tại các điểm liên tiếp
 
-???+ note "例题 [LOJ 166 拉格朗日插值 2](https://loj.ac/p/166)"
-    给出度数小于等于 $n$ 的多项式 $f$ 的连续点值 $f(0),f(1),\dots ,f(n)$，在模 $998244353$ 意义下计算 $f(c),f(c+1),\dots ,f(c+n)$，其中 $1\leq n\leq 10^5,n < m\leq 10^8$．
+???+ note "Bài tập ví dụ [LOJ 166 Nội suy Lagrange 2](https://loj.ac/p/166)"
+    Cho các giá trị tại các điểm liên tiếp $f(0),f(1),\dots ,f(n)$ của đa thức $f$ có bậc nhỏ hơn hoặc bằng $n$, hãy tính $f(c),f(c+1),\dots ,f(c+n)$ theo modulo $998244353$, với $1\leq n\leq 10^5,n < m\leq 10^8$.
 
-### Lagrange 插值公式法
+### Phương pháp công thức nội suy Lagrange
 
-考虑 [Lagrange 插值公式](../numerical/interp.md#lagrange-插值法)
+Xét [công thức nội suy Lagrange](../numerical/interp.md#lagrange-插值法)
 
 $$
 \begin{aligned}
@@ -99,7 +99,7 @@ f(x)&=\sum _ {0\leq i\leq n}f(i)\prod _ {0\leq j\leq n\,\land \,j\neq i}\frac{x-
 \end{aligned}
 $$
 
-上式虽然是卷积形式但不能保证分母上 $x-i\neq 0$，所以下面仅考虑 $c > n$ 的情况，其他情况（如系数在模素数意义下时须避免 $B_0(x)$ 系数的分母出现零）可以分类讨论解决，令
+Mặc dù biểu thức trên có dạng tích chập nhưng không đảm bảo mẫu số $x-i\neq 0$, do đó dưới đây chỉ xét trường hợp $c > n$; các trường hợp khác (chẳng hạn khi tính hệ số theo modulo số nguyên tố cần tránh mẫu số của hệ số $B_0(x)$ bằng $0$) có thể chia trường hợp để giải quyết. Đặt
 
 $$
 \begin{aligned}
@@ -108,7 +108,7 @@ B_0(x)&=\sum _ {i\geq 0}\frac{1}{c-n+i}x^i
 \end{aligned}
 $$
 
-那么对于 $t\geq 0$ 有
+Khi đó với mọi $t\geq 0$, ta có
 
 $$
 \begin{aligned}
@@ -118,84 +118,84 @@ $$
 \end{aligned}
 $$
 
-实现中取 $B_0(x)$ 需要的部分截断可求出更多点值，且可利用循环卷积．
+Khi cài đặt, lấy phần cắt cụt cần thiết của $B_0(x)$ có thể tính được nhiều giá trị điểm hơn, và có thể tận dụng tích chập vòng.
 
-对问题稍加修改，假设对于某个 $d$ 给出的点值为 $f(d),f(d+k),\dots ,f(d+nk)$，我们可以计算 $f(c+d),f(c+d+k),\dots ,f(c+d+nk)$，视作平移 $g(x)=f(d+kx)$ 的点值 $g(0),g(1),\dots ,g(n)$ 为 $g(c/k),g(c/k+1),\dots ,g(c/k+n)$．
+Thay đổi bài toán một chút: giả sử với một giá trị $d$ nào đó, ta được cho các giá trị điểm $f(d),f(d+k),\dots ,f(d+nk)$, ta có thể tính $f(c+d),f(c+d+k),\dots ,f(c+d+nk)$ bằng cách coi đó là phép tịnh tiến các giá trị $g(0),g(1),\dots ,g(n)$ của $g(x)=f(d+kx)$ thành $g(c/k),g(c/k+1),\dots ,g(c/k+n)$.
 
-Lagrange 插值公式也给出了通过维护一些前后缀积的线性计算单个点值的方法．
+Công thức nội suy Lagrange cũng cho ta một phương pháp tính một giá trị điểm đơn lẻ trong thời gian tuyến tính bằng cách duy trì một số tích tiền tố và hậu tố.
 
-## 应用
+## Ứng dụng
 
-### 同一行第一类无符号 Stirling 数
+### Số Stirling loại một không dấu trên cùng một hàng
 
-???+ note "例题 [P5408 第一类斯特林数·行](https://www.luogu.com.cn/problem/P5408)"
-    在模素数 $167772161$ 意义下求 $\displaystyle {n\brack 0},{n\brack 1},\dots ,{n\brack n}$，其中 $1\leq n< 262144$．
+???+ note "Bài tập ví dụ [P5408 Số Stirling loại một · Hàng](https://www.luogu.com.cn/problem/P5408)"
+    Tính $\displaystyle {n\brack 0},{n\brack 1},\dots ,{n\brack n}$ theo modulo số nguyên tố $167772161$, với $1\leq n< 262144$.
 
-考虑
+Xét
 
 $$
 x^{\overline{n}}=\sum _ {i=0}^n{n\brack i}x^i,\quad n\geq 0
 $$
 
-其中 $x^{\overline{n}}=x\cdot (x+1)\cdots (x+n-1)$ 为上升阶乘幂，令 $f_n(x)=x^{\overline{n}}$ 那么
+trong đó $x^{\overline{n}}=x\cdot (x+1)\cdots (x+n-1)$ là lũy thừa giai thừa tăng. Đặt $f_n(x)=x^{\overline{n}}$, khi đó
 
 $$
 f_{2n}(x)=x^{\overline{n}}\cdot (x+n)^{\overline{n}}=f_n(x)f_n(x+n)
 $$
 
-通过多项式平移可在 $O(n\log n)$ 求出 $f_n(x+n)$，问题的规模缩小为原先的一半，即求出 $f_n(x)$ 的系数，那么
+Thông qua tịnh tiến đa thức, ta có thể tìm được $f_n(x+n)$ trong $O(n\log n)$, giảm kích thước bài toán đi một nửa thành việc tìm các hệ số của $f_n(x)$, do đó
 
 $$
 T(n)=T(n/2)+O(n\log n)=O(n\log n)
 $$
 
-### 模素数意义下阶乘
+### Giai thừa theo modulo số nguyên tố
 
-???+ note "例题 [P5282【模板】快速阶乘算法](https://www.luogu.com.cn/problem/P5282)"
-    求 $n!\bmod p$，其中 $p$ 为素数且 $1\leq n< p\leq 2^{31}-1$．
+???+ note "Bài tập ví dụ [P5282 【Mẫu】Thuật toán giai thừa nhanh](https://www.luogu.com.cn/problem/P5282)"
+    Tính $n!\bmod p$, trong đó $p$ là số nguyên tố và $1\leq n< p\leq 2^{31}-1$.
 
-令 $v=\lfloor\sqrt{n}\rfloor$ 和 $g(x)=\prod _ {i=1}^v(x+i)$ 那么
+Đặt $v=\lfloor\sqrt{n}\rfloor$ và $g(x)=\prod _ {i=1}^v(x+i)$, khi đó
 
 $$
 n!\equiv \left(\prod _ {i=0}^{v-1}g(iv)\right)\cdot \prod _ {i=v^2+1}^n i\pmod{p}
 $$
 
-其中 $\prod _ {i=v^2+1}^n i$ 可在 $O(\sqrt{n})$ 时间计算，我们希望可以快速计算上式的前半部分．
+trong đó $\prod _ {i=v^2+1}^n i$ có thể tính trong thời gian $O(\sqrt{n})$, ta mong muốn có thể tính nhanh nửa đầu của biểu thức trên.
 
-#### 多项式多点求值
+#### Tính giá trị đa thức tại nhiều điểm
 
-$g(x)$ 系数的计算可用上述多项式平移算法在 $O(n\log n)$ 时间得到，但多点求值计算 $g(0),g(v),g(2v),\dots ,g(v^2-v)$ 需要 $O(\sqrt{n}\log ^2n)$ 时间．
+Việc tính các hệ số của $g(x)$ có thể thực hiện bằng thuật toán tịnh tiến đa thức ở trên trong thời gian $O(n\log n)$, nhưng việc tính giá trị tại nhiều điểm $g(0),g(v),g(2v),\dots ,g(v^2-v)$ cần thời gian $O(\sqrt{n}\log ^2n)$.
 
-#### 连续点值平移
+#### Tịnh tiến giá trị tại các điểm liên tiếp
 
-令 $g_d(x)=\prod _ {i=1}^d(x+i)$，我们可以用 $d+1$ 个点值 $g_d(0),g_d(v),\dots ,g_d(dv)$ 唯一确定这个次数为 $d$ 的多项式，又
+Đặt $g_d(x)=\prod _ {i=1}^d(x+i)$, ta có thể dùng $d+1$ giá trị điểm $g_d(0),g_d(v),\dots ,g_d(dv)$ để xác định duy nhất đa thức bậc $d$ này, lại có
 
 $$
 g _ {2d}(x)=g_d(x)g_d(x+d)
 $$
 
-所以只需 $2d+1$ 个点值可以唯一确定 $g _ {2d}(x)$，那么使用连续点值平移计算 $g_d((d+1)v),g_d((d+2)v),\dots ,g_d(2dv)$（即平移 $h(x)=g_d(vx)$ 的点值 $h(0),h(1),\dots ,h(d)$ 为 $h(d+1),h(d+2),\dots ,h(2d)$）和 $g_d(d),g_d(v+d),\dots ,g_d(2dv+d)$（即平移 $h(x)=g_d(vx)$ 的点值 $h(0),h(1),\dots ,h(d)$ 为 $h(d/v),h(d/v+1),h(d/v+2),\dots ,h(d/v+2d)$）后将这两者的对应点值相乘即得 $g _ {2d}(0),g _ {2d}(v),\dots ,g _ {2d}(2dv)$．
+Vì vậy chỉ cần $2d+1$ giá trị điểm là có thể xác định duy nhất $g _ {2d}(x)$. Do đó, sử dụng tịnh tiến giá trị tại các điểm liên tiếp để tính $g_d((d+1)v),g_d((d+2)v),\dots ,g_d(2dv)$ (tức là tịnh tiến các giá trị $h(0),h(1),\dots ,h(d)$ của $h(x)=g_d(vx)$ thành $h(d+1),h(d+2),\dots ,h(2d)$) và $g_d(d),g_d(v+d),\dots ,g_d(2dv+d)$ (tức là tịnh tiến các giá trị $h(0),h(1),\dots ,h(d)$ của $h(x)=g_d(vx)$ thành $h(d/v),h(d/v+1),h(d/v+2),\dots ,h(d/v+2d)$), sau đó nhân các giá trị điểm tương ứng của hai dãy này lại sẽ thu được $g _ {2d}(0),g _ {2d}(v),\dots ,g _ {2d}(2dv)$.
 
-由 $g_d(0),g_d(v),\dots ,g_d(dv)$ 计算 $g _ {d+1}(0),g _ {d+1}(v),\dots ,g _ {d+1}(dv),g _ {d+1}((d+1)v)$ 考虑
+Để tính $g _ {d+1}(0),g _ {d+1}(v),\dots ,g _ {d+1}(dv),g _ {d+1}((d+1)v)$ từ $g_d(0),g_d(v),\dots ,g_d(dv)$, xét
 
 $$
 g _ {d+1}(x)=(x+d+1)\cdot g_d(x)
 $$
 
-额外增加的一个点值使用线性时间的算法即可．那么在开始时维护 $g_1(0)=1,g_1(v)=v+1$ 后使用连续点值平移来倍增地维护这些点值，有
+Một giá trị điểm được thêm vào chỉ cần dùng thuật toán thời gian tuyến tính là được. Vậy ở bước đầu duy trì $g_1(0)=1,g_1(v)=v+1$, sau đó dùng tịnh tiến giá trị tại các điểm liên tiếp kết hợp nhân đôi để duy trì các giá trị điểm này, ta có
 
 $$
 T(n)=T(n/2)+O(n\log n)=O(n\log n)
 $$
 
-而我们只需要约 $\sqrt{n}$ 个点值，所以时间复杂度为 $O(\sqrt{n}\log n)$．
+Mà ta chỉ cần khoảng $\sqrt{n}$ giá trị điểm, nên độ phức tạp thời gian là $O(\sqrt{n}\log n)$.
 
-### 模素数意义下二项式系数前缀和
+### Tổng tiền tố hệ số nhị thức theo modulo số nguyên tố
 
-???+ note "例题 [LOJ 6386 组合数前缀和](https://loj.ac/p/6386)"
-    求 $\displaystyle \sum _ {i=0}^m\binom{n}{i}\bmod 998244353$，其中 $0\leq m\leq n\leq 9\times 10^8$．
+???+ note "Bài tập ví dụ [LOJ 6386 Tổng tiền tố số tổ hợp](https://loj.ac/p/6386)"
+    Tính $\displaystyle \sum _ {i=0}^m\binom{n}{i}\bmod 998244353$, với $0\leq m\leq n\leq 9\times 10^8$.
 
-考虑使用矩阵描述 $n!=n\cdot (n-1)!$ 这一步递推，我们有
+Xét việc sử dụng ma trận để mô tả bước truy hồi $n!=n\cdot (n-1)!$, ta có
 
 $$
 \begin{bmatrix}
@@ -210,7 +210,7 @@ n!
 \end{bmatrix}
 $$
 
-类似的可以将二项式系数前缀和的递推描述为
+Tương tự, có thể mô tả công thức truy hồi của tổng tiền tố hệ số nhị thức dưới dạng
 
 $$
 \begin{bmatrix}
@@ -227,7 +227,7 @@ $$
 \end{bmatrix}
 $$
 
-注意矩阵乘法的顺序，那么
+Chú ý thứ tự phép nhân ma trận, khi đó
 
 $$
 \begin{aligned}
@@ -258,7 +258,7 @@ n-i&0\\i+1&i+1
 \end{aligned}
 $$
 
-令 $v=\lfloor\sqrt{m}\rfloor$，考虑维护矩阵
+Đặt $v=\lfloor\sqrt{m}\rfloor$, xét việc duy trì các giá trị điểm của ma trận
 
 $$
 \begin{aligned}
@@ -276,7 +276,7 @@ g_d(x)&h_d(x)
 \end{aligned}
 $$
 
-的点值 $M _ d(0),M _ d(v),\dots ,M_d(dv)$ 即 $f_d(0),f_d(v),\dots ,f_d(dv)$、$h_d(0),\dots ,h_d(dv)$ 和 $g_d(0),\dots ,g_d(dv)$，又
+tại $M _ d(0),M _ d(v),\dots ,M_d(dv)$, tức là $f_d(0),f_d(v),\dots ,f_d(dv)$, $h_d(0),\dots ,h_d(dv)$ và $g_d(0),\dots ,g_d(dv)$, lại có
 
 $$
 \begin{aligned}
@@ -318,7 +318,7 @@ g_d(x+d)f_d(x)+h_d(x+d)g_d(x)&h_d(x+d)h_d(x)
 \end{aligned}
 $$
 
-且矩阵右下角元素恰为我们在阶乘算法中所维护的，那么
+Hơn nữa, phần tử ở góc dưới bên phải của ma trận chính là phần tử ta đã duy trì trong thuật toán giai thừa, do đó
 
 $$
 \begin{aligned}
@@ -345,14 +345,14 @@ g_v(0)&h_v(0)
 \end{aligned}
 $$
 
-可在 $O(\sqrt m\log m)$ 时间完成计算．
+Có thể hoàn thành việc tính toán trong thời gian $O(\sqrt m\log m)$.
 
-### 模素数意义下调和数
+### Số điều hòa theo modulo số nguyên tố
 
-???+ note "例题 [P5702 调和级数求和](https://www.luogu.com.cn/problem/P5702)"
-    求 $\sum _ {i=1}^ni^{-1}\bmod p$，其中 $p$ 为素数且 $1\leq n< p< 2^{30}$．
+???+ note "Bài tập ví dụ [P5702 Tính tổng chuỗi điều hòa](https://www.luogu.com.cn/problem/P5702)"
+    Tính $\sum _ {i=1}^ni^{-1}\bmod p$, trong đó $p$ là số nguyên tố và $1\leq n< p< 2^{30}$.
 
-记 $H_n=\sum _ {k=1}^nk^{-1}$，一步递推为
+Ký hiệu $H_n=\sum _ {k=1}^nk^{-1}$, công thức truy hồi một bước là
 
 $$
 \begin{bmatrix}
@@ -366,7 +366,7 @@ n!\\n!H_n
 \end{bmatrix}
 $$
 
-那么
+Khi đó
 
 $$
 \begin{bmatrix}
@@ -386,24 +386,24 @@ i+1&0\\1&i+1
 \end{bmatrix}
 $$
 
-在这里 $\displaystyle {n+1\brack 1}$ 和 $\displaystyle {n+1\brack 2}$ 为第一类无符号 Stirling 数．维护点值矩阵的方法同上．
+Ở đây $\displaystyle {n+1\brack 1}$ và $\displaystyle {n+1\brack 2}$ là các số Stirling loại một không dấu. Phương pháp duy trì ma trận giá trị điểm tương tự như trên.
 
-## 整式递推
+## Truy hồi hệ số đa thức
 
-对于更一般的情况，类似于上述快速阶乘算法的案例，我们期望得到一个怎么样的算法？
+Đối với trường hợp tổng quát hơn, tương tự như bài toán thuật toán giai thừa nhanh ở trên, chúng ta kỳ vọng sẽ thu được một thuật toán như thế nào?
 
-???+ note "例题 [P6115【模板】整式递推](https://www.luogu.com.cn/problem/P6115)"
-    现有数列 $a$ 满足 $\forall n\ge m,\sum_{k=0}^ma_{n-k}P_k(n)=0$，其中 $P_k$ 为不超过 $d$ 次的多项式．  
-    给定所有 $P_k$ 的系数，和 $a_0,a_1,\dots,a_{m-1}$，求 $a_n$．
-    对 $998244353$ 取模．$n\le6\times10^8$，$1\le m,d\le7$，时限 $7s$．
+???+ note "Bài tập ví dụ [P6115 【Mẫu】Truy hồi hệ số đa thức](https://www.luogu.com.cn/problem/P6115)"
+    Cho dãy số $a$ thỏa mãn $\forall n\ge m,\sum_{k=0}^ma_{n-k}P_k(n)=0$, trong đó $P_k$ là các đa thức có bậc không vượt quá $d$.  
+    Cho trước các hệ số của mọi $P_k$, và $a_0,a_1,\dots,a_{m-1}$, hãy tìm $a_n$.
+    Lấy modulo $998244353$. $n\le6\times10^8$, $1\le m,d\le7$, giới hạn thời gian $7s$.
 
-为了更系统地描述上述几道例题中构造矩阵的过程，我们引入 [$\lambda$ 矩阵](../linear-algebra/jordan.md#lambda-%E7%9F%A9%E9%98%B5) 的概念．
+Để mô tả một cách hệ thống hơn quá trình xây dựng ma trận trong các bài tập ví dụ trên, chúng ta đưa vào khái niệm [ma trận $\lambda$](../linear-algebra/jordan.md#lambda-%E7%9F%A9%E9%98%B5).
 
-为了实现整式递推，我们应当注意到快速阶乘算法过程中，我们维护的点值其实并不是 $n!$，而是 $\prod_{i=0}^{T-1}(aT+i)$，即 **一对点值之间的倍数关系**．
+Để cài đặt truy hồi hệ số đa thức, ta cần chú ý rằng trong quá trình của thuật toán giai thừa nhanh, các giá trị điểm ta duy trì thực chất không phải là $n!$, mà là $\prod_{i=0}^{T-1}(aT+i)$, tức là **mối quan hệ bội số giữa một cặp giá trị điểm**.
 
-由于整式递推阶数 $m$ 不止是 $1$ 了，我们就 **不能直接维护一对数之间的倍数关系了**；而是维护出 **一对 $m$ 维向量之间的线性变换**，即 $m\times m$ 的一个矩阵，**矩阵的每一项对应于某个多项式的一个点值**．
+Do bậc $m$ của truy hồi hệ số đa thức lớn hơn $1$, ta **không thể trực tiếp duy trì mối quan hệ bội số giữa một cặp số nữa**; thay vào đó, ta duy trì **phép biến đổi tuyến tính giữa một cặp vector $m$ chiều**, tức là một ma trận cỡ $m\times m$, **mỗi phần tử của ma trận tương ứng với một giá trị điểm của một đa thức nào đó**.
 
-容易发现，对于一般的整式递推远处系数求值问题，我们可以构造
+Dễ thấy rằng đối với bài toán tính hệ số ở xa của truy hồi hệ số đa thức tổng quát, ta có thể xây dựng
 
 $$
 -{\frac{1}{P_0(n)}}\begin{bmatrix}P_1(n)&P_2(n)&P_3(n)&\cdots&P_{m-1}(n)&P_m(n)\\-P_0(n)\\&-P_0(n)\\&&-P_0(n)\\&&&\ddots\\&&&&-P_0(n)\\\end{bmatrix}
@@ -411,7 +411,7 @@ $$
 =\begin{bmatrix}a_n\\a_{n-1}\\a_{n-2}\\\vdots\\a_{n-m+2}\\a_{n-m+1}\end{bmatrix}
 $$
 
-设
+Đặt
 
 $$
 B(\lambda)=\begin{bmatrix}
@@ -424,39 +424,39 @@ B(\lambda)=\begin{bmatrix}
 \end{bmatrix}
 $$
 
-我们先撇开前面的 $-\frac1{P_0(n)}$ 因子不论，我们现在要维护 $\prod_{i=0}^{T-1}B(aT+m+i)$ 这种形式的量，其中乘法自右往左．
+Tạm thời bỏ qua thừa số $-\frac1{P_0(n)}$ ở phía trước, bây giờ ta cần duy trì đại lượng có dạng $\prod_{i=0}^{T-1}B(aT+m+i)$, trong đó phép nhân thực hiện từ phải sang trái.
 
-容易发现 $B_T(\lambda)=\prod_{i=0}^{T-1}B(\lambda+i)$ 是一个各项次数不高于 $dT$ 的 $\lambda$ 矩阵，只用 $dT+1$ 个值即可维护．
+Dễ thấy $B_T(\lambda)=\prod_{i=0}^{T-1}B(\lambda+i)$ là một ma trận $\lambda$ có bậc của từng phần tử không vượt quá $dT$, chỉ cần dùng $dT+1$ giá trị là có thể duy trì được.
 
-于是我们维护出 $B_T(m)$，$B_T(m+T)$，$B_T(m+2T)$，$\dots$，$B_T(m+(dT-1)T)$，$B_T(m+dT^2)$ 这几个 $\lambda$ 矩阵的 **点值**，再仿照快速阶乘算法，暴力执行多项式点值平移和倍增即可．
+Do đó ta duy trì các **giá trị điểm** của các ma trận $\lambda$ là $B_T(m)$, $B_T(m+T)$, $B_T(m+2T)$, $\dots$, $B_T(m+(dT-1)T)$, $B_T(m+dT^2)$, rồi mô phỏng theo thuật toán giai thừa nhanh, thực hiện trực tiếp phép tịnh tiến giá trị điểm đa thức và nhân đôi là được.
 
-具体地，为了让 $t=\log_2T$ 抬高 $1$，我们这么干：
+Cụ thể, để nâng $t=\log_2T$ lên thêm $1$, ta thực hiện như sau:
 
-1.  在 $O(m^2dT\log(dT))$ 时间内获取 $B_T(m+dT^2)$，$B_T(m+(dT+1)T)$，$B_T(m+(dT+2)T)$，$\cdots$，$B_T(m+(2dT-1)T)$，$B_T(m+2dT^2)$．
-2.  在 $O(m^2dT\log(dT))$ 时间内获取 $B_T(m+2dT^2)$，$B_T(m+(2dT+1)T)$，$B_T(m+(2dT+2)T)$，$\cdots$，$B_T(m+(3dT-1)T)$，$B_T(m+3dT^2)$．
-3.  在 $O(m^2dT\log(dT))$ 时间内获取 $B_T(m+3dT^2)$，$B_T(m+(3dT+1)T)$，$B_T(m+(3dT+2)T)$，$\cdots$，$B_T(m+(4dT-1)T)$，$B_T(m+4dT^2)$，$B_T(m+(4dT+1)T)$．
-4.  计算 $B_{2T}(v)=B_{T}(v+T)B_{T}(v)$．
+1.  Trong thời gian $O(m^2dT\log(dT))$, lấy $B_T(m+dT^2)$, $B_T(m+(dT+1)T)$, $B_T(m+(dT+2)T)$, $\cdots$, $B_T(m+(2dT-1)T)$, $B_T(m+2dT^2)$.
+2.  Trong thời gian $O(m^2dT\log(dT))$, lấy $B_T(m+2dT^2)$, $B_T(m+(2dT+1)T)$, $B_T(m+(2dT+2)T)$, $\cdots$, $B_T(m+(3dT-1)T)$, $B_T(m+3dT^2)$.
+3.  Trong thời gian $O(m^2dT\log(dT))$, lấy $B_T(m+3dT^2)$, $B_T(m+(3dT+1)T)$, $B_T(m+(3dT+2)T)$, $\cdots$, $B_T(m+(4dT-1)T)$, $B_T(m+4dT^2)$, $B_T(m+(4dT+1)T)$.
+4.  Tính $B_{2T}(v)=B_{T}(v+T)B_{T}(v)$.
 
-我们每轮花费 $O(m^2dT\log(dT))$ 的复杂度进行平移；同时，我们每轮只用做 $\Theta(dT)$ 次矩阵乘法，复杂度可以认为是 $O(m^3dT)$．
+Mỗi vòng chúng ta tốn độ phức tạp $O(m^2dT\log(dT))$ để thực hiện tịnh tiến; đồng thời, mỗi vòng chỉ cần thực hiện $\Theta(dT)$ phép nhân ma trận, độ phức tạp có thể coi là $O(m^3dT)$.
 
-最后，我们只用做到 $T\ge\sqrt{n/d}$ 即可．
+Cuối cùng, ta chỉ cần làm đến $T\ge\sqrt{n/d}$ là được.
 
-之前的 $-\frac1{P_0(n)}$ 因子可以用类似的方法解决．
+Thừa số $-\frac1{P_0(n)}$ trước đó có thể giải quyết bằng phương pháp tương tự.
 
-这样，我们预处理的复杂度即为 $\Theta(\sqrt{nd}(m^3+m^2\log(nd)))$．
+Như vậy, độ phức tạp tiền xử lý của chúng ta là $\Theta(\sqrt{nd}(m^3+m^2\log(nd)))$.
 
-考虑查询，我们只用 $\Theta(n/T)$ 次向量与矩阵的乘法，以及 $O(T)$ 次暴力转移．
+Xét việc truy vấn, ta chỉ cần $\Theta(n/T)$ phép nhân vector với ma trận, cùng với $O(T)$ bước chuyển đổi trực tiếp.
 
-容易发现这部分计算并不是复杂度瓶颈．
+Dễ thấy phần tính toán này không phải là nút thắt về độ phức tạp.
 
-因此，该算法的总复杂度为 $\Theta(\sqrt{nd}(m^3+m^2\log(nd)))$．
+Do đó, tổng độ phức tạp của thuật toán này là $\Theta(\sqrt{nd}(m^3+m^2\log(nd)))$.
 
-编码时，可以用循环卷积减小 NTT 的常数．
+Khi lập trình, có thể sử dụng tích chập vòng để giảm hằng số của NTT.
 
-在实际应用时，我们往往是对一个已知的微分有限的 GF 提取其远处系数，从而 $m,d$ 均为常数，也即做到了 $\Theta(\sqrt n\log n)$ 的远处系数求值．
+Trong ứng dụng thực tế, ta thường trích xuất hệ số ở xa của một GF khả vi hữu hạn đã biết, khi đó $m,d$ đều là hằng số, tức là đạt được việc tính hệ số ở xa trong $\Theta(\sqrt n\log n)$.
 
-## 参考文献
+## Tài liệu tham khảo
 
 -   Alin Bostan, Pierrick Gaudry, and Eric Schost. Linear recurrences with polynomial coefficients and application to integer factorization and Cartier–Manin operator.
--   Min\_25 的博客
--   [ZZQ 的博客 - 阶乘模大质数](https://www.cnblogs.com/zzqsblog/p/8408691.html)
+-   Blog của Min\_25
+-   [Blog của ZZQ - Giai thừa modulo số nguyên tố lớn](https://www.cnblogs.com/zzqsblog/p/8408691.html)

@@ -1,22 +1,22 @@
-## 初等矩阵
+## Ma trận sơ cấp
 
-以下三类方阵称为初等矩阵．
+Ba loại ma trận vuông sau đây được gọi là ma trận sơ cấp.
 
-### 倍乘矩阵
+### Ma trận nhân
 
-倍乘矩阵是一种特殊的对角矩阵．
+Ma trận nhân là một loại ma trận đường chéo đặc biệt.
 
 $$
 D_i(k)=\operatorname{diag}\{1,\cdots,1,k,1,\cdots,1\}
 $$
 
-表示一个对角阵，主对角线上第 $i$ 个元素为 $k$，并且规定 $k$ 不能为 $0$，其余的元素全部为 $1$．
+biểu thị một ma trận đường chéo có phần tử thứ $i$ trên đường chéo chính là $k$, với quy định $k$ không thể bằng $0$, và tất cả các phần tử còn lại đều bằng $1$.
 
-特别地，当 $k$ 为 $1$ 时，$D_i(1)$ 就是单位阵 $I$．
+Đặc biệt, khi $k$ bằng $1$, $D_i(1)$ chính là ma trận đơn vị $I$.
 
-### 对换矩阵
+### Ma trận đổi chỗ
 
-对换矩阵是一种特殊的对称矩阵．
+Ma trận đổi chỗ là một loại ma trận đối xứng đặc biệt.
 
 $$
 P_{ij}=\begin{pmatrix}
@@ -28,13 +28,13 @@ I_{i-1} &  &  &  & \\
 \end{pmatrix}
 $$
 
-对换矩阵的元素全是 $1$ 和 $0$，主对角线上其余元素均为 $1$，仅有第 $i$ 个元素和第 $j$ 个元素为 $0$，而在第 $i$ 行第 $j$ 列、第 $j$ 行第 $i$ 列上的两个元素为 $1$．
+Các phần tử của ma trận đổi chỗ chỉ gồm $1$ và $0$. Trên đường chéo chính, các phần tử còn lại đều bằng $1$, chỉ có phần tử thứ $i$ và phần tử thứ $j$ bằng $0$, còn hai phần tử ở hàng $i$ cột $j$ và hàng $j$ cột $i$ bằng $1$.
 
-对换矩阵要求 $i$ 与 $j$ 不能相等．
+Ma trận đổi chỗ yêu cầu $i$ và $j$ không được bằng nhau.
 
-### 倍加矩阵
+### Ma trận cộng bội
 
-倍加矩阵是在单位阵 $I$ 的基础上，令第 $i$ 行第 $j$ 列为 $k$．
+Ma trận cộng bội được tạo ra từ ma trận đơn vị $I$ bằng cách đặt phần tử ở hàng $i$ cột $j$ bằng $k$.
 
 $$
 T_{ij}(k)=\begin{pmatrix}
@@ -48,13 +48,13 @@ T_{ij}(k)=\begin{pmatrix}
 \end{pmatrix}
 $$
 
-倍加矩阵要求 $i$ 与 $j$ 不能相等．如果 $k$ 为 $0$，则 $T_{ij}(0)$ 退化为单位阵 $I$．
+Ma trận cộng bội yêu cầu $i$ và $j$ không được bằng nhau. Nếu $k$ bằng $0$, thì $T_{ij}(0)$ suy biến thành ma trận đơn vị $I$.
 
-倍加矩阵是一种上三角矩阵或者下三角矩阵．
+Ma trận cộng bội là một loại ma trận tam giác trên hoặc ma trận tam giác dưới.
 
-### 初等矩阵的行列式
+### Định thức của ma trận sơ cấp
 
-三种初等矩阵具有行列式：
+Ba loại ma trận sơ cấp có định thức là:
 
 $$
 |D_i(k)|=k
@@ -68,125 +68,125 @@ $$
 |T_{ij}(k)|=1
 $$
 
-由于方阵乘法的行列式等于行列式的乘法，借助下文初等变换与矩阵乘法的等价性，初等矩阵的这个性质可以用于行列式的计算．
+Vì định thức của tích các ma trận vuông bằng tích các định thức, nên nhờ tính tương đương giữa phép biến đổi sơ cấp và phép nhân ma trận được trình bày dưới đây, tính chất này của ma trận sơ cấp có thể được dùng để tính định thức.
 
-## 初等变换
+## Phép biến đổi sơ cấp
 
-不仅限于方阵，对于一般的矩阵 $A$，可以进行初等行变换和初等列变换，统称为初等变换．
+Không chỉ giới hạn ở ma trận vuông, đối với một ma trận $A$ tổng quát, ta có thể thực hiện các phép biến đổi sơ cấp theo hàng và phép biến đổi sơ cấp theo cột, gọi chung là phép biến đổi sơ cấp.
 
-初等行变换与初等列变换一样，都有 3 种：倍乘（multiplication）、对换（switching）、倍加（addition）．这里先介绍初等行变换：
+Phép biến đổi sơ cấp theo hàng cũng giống như phép biến đổi sơ cấp theo cột, đều có 3 loại: nhân (multiplication), đổi chỗ (switching), cộng bội (addition). Dưới đây giới thiệu trước phép biến đổi sơ cấp theo hàng:
 
--   第 $i$ 行乘非零数 $k$：$B\mapsto D_i(k)B$．
--   第 $i$，$j$ 行互换：$B\mapsto P_{ij}B$．
--   第 $j$ 行乘 $k$ 加到第 $i$ 行：$B\mapsto T_{ij}(k)B$．
+-   Nhân hàng thứ $i$ với số khác không $k$: $B\mapsto D_i(k)B$.
+-   Đổi chỗ hàng thứ $i$ và hàng thứ $j$: $B\mapsto P_{ij}B$.
+-   Nhân hàng thứ $j$ với $k$ rồi cộng vào hàng thứ $i$: $B\mapsto T_{ij}(k)B$.
 
-将上述操作的行改为列，即得到初等列变换．
+Thay "hàng" trong các thao tác trên thành "cột", ta thu được phép biến đổi sơ cấp theo cột.
 
-在初等变换中，对换可以通过倍乘和倍加实现．显然，倍加不能通过倍乘和对换实现．借助行列式的知识，以及下文的初等变换与矩阵乘法的等价性，也能说明倍乘不能通过倍加和对换实现．
+Trong các phép biến đổi sơ cấp, phép đổi chỗ có thể được thực hiện thông qua phép nhân và phép cộng bội. Hiển nhiên, phép cộng bội không thể được thực hiện thông qua phép nhân và phép đổi chỗ. Nhờ kiến thức về định thức, cũng như tính tương đương giữa phép biến đổi sơ cấp và phép nhân ma trận ở phần sau, ta cũng có thể chứng minh phép nhân không thể được thực hiện thông qua phép cộng bội và phép đổi chỗ.
 
-因此，相较对换而言，倍乘和倍加是更为本质的操作．对换操作是为了在消元法中，保证消元的有序，而引入的辅助操作．
+Do đó, so với phép đổi chỗ, phép nhân và phép cộng bội là những thao tác bản chất hơn. Phép đổi chỗ là thao tác phụ trợ được đưa vào để đảm bảo thứ tự khử trong phương pháp khử.
 
-## 初等变换与矩阵乘法
+## Phép biến đổi sơ cấp và phép nhân ma trận
 
-可以发现，三类初等矩阵都是对单位阵 $I$ 作一次相应变换的结果．在后文的线性变换中指出，线性变换与矩阵之间有对应关系，与这里的关系类似．
+Có thể thấy, cả ba loại ma trận sơ cấp đều là kết quả của việc thực hiện một phép biến đổi tương ứng lên ma trận đơn vị $I$. Trong phần biến đổi tuyến tính ở sau sẽ chỉ ra rằng giữa biến đổi tuyến tính và ma trận có mối quan hệ tương ứng, tương tự như mối quan hệ ở đây.
 
-无论矩阵 $A$ 是否方阵，对矩阵 $A$ 进行初等行变换，等价于对矩阵 $A$ 左乘初等矩阵．对矩阵 $A$ 进行初等列变换，等价于对矩阵 $A$ 右乘初等矩阵．
+Bất kể ma trận $A$ có phải là ma trận vuông hay không, việc thực hiện phép biến đổi sơ cấp theo hàng lên ma trận $A$ tương đương với việc nhân bên trái ma trận $A$ với một ma trận sơ cấp. Việc thực hiện phép biến đổi sơ cấp theo cột lên ma trận $A$ tương đương với việc nhân bên phải ma trận $A$ với một ma trận sơ cấp.
 
-### 倍乘操作
+### Thao tác nhân
 
-左乘一个倍乘矩阵 $D_i(k)$，等价于将第 $i$ 行变为 $k$ 倍．右乘一个倍乘矩阵 $D_i(k)$，等价于将第 $i$ 列变为 $k$ 倍．
+Nhân bên trái với một ma trận nhân $D_i(k)$ tương đương với việc nhân hàng thứ $i$ lên $k$ lần. Nhân bên phải với một ma trận nhân $D_i(k)$ tương đương với việc nhân cột thứ $i$ lên $k$ lần.
 
-对角阵乘对角阵还是对角阵，对于对角阵的乘法，将主对角线上对应的元素相乘．由于单位阵是特殊的倍乘阵，而倍乘阵要求 $k$ 不为 $0$，可以看出，只要对角阵主对角线上的元素均非 $0$，就可以拆分为倍乘阵的乘积．
+Ma trận đường chéo nhân với ma trận đường chéo vẫn cho ra ma trận đường chéo; đối với phép nhân ma trận đường chéo, ta nhân các phần tử tương ứng trên đường chéo chính với nhau. Vì ma trận đơn vị là trường hợp đặc biệt của ma trận nhân, và ma trận nhân yêu cầu $k$ khác $0$, có thể thấy rằng chỉ cần mọi phần tử trên đường chéo chính của ma trận đường chéo đều khác $0$, thì nó có thể được tách thành tích của các ma trận nhân.
 
-对于一般的对角阵，无论元素是否为 $0$，也有相应的结论．左乘对角阵，等价于将对应的行变为原来的若干倍，倍数恰为对角阵主对角线上的相应元素．右乘对角阵，是对相应的列进行同样操作．
+Đối với ma trận đường chéo tổng quát, bất kể phần tử có bằng $0$ hay không, cũng có kết luận tương ứng. Nhân bên trái với ma trận đường chéo tương đương với việc nhân các hàng tương ứng lên một số lần, hệ số nhân chính là phần tử tương ứng trên đường chéo chính của ma trận đường chéo đó. Nhân bên phải với ma trận đường chéo sẽ thực hiện thao tác tương tự lên các cột tương ứng.
 
-由于倍乘矩阵 $D_i(k)$ 的行列式为 $k$，对方阵的行或列作倍乘后，其行列式变为原来的 $k$ 倍．对角阵的行列式为主对角线元素的乘积．
+Vì định thức của ma trận nhân $D_i(k)$ là $k$, sau khi thực hiện thao tác nhân lên hàng hoặc cột của một ma trận vuông, định thức của nó trở thành $k$ lần định thức ban đầu. Định thức của ma trận đường chéo bằng tích các phần tử trên đường chéo chính.
 
-倍乘矩阵的乘法可以交换，对角阵的乘法也可以交换，在乘法只有对角阵时，顺序可以任意排列．
+Phép nhân các ma trận nhân có tính giao hoán, phép nhân các ma trận đường chéo cũng có tính giao hoán; khi phép nhân chỉ gồm các ma trận đường chéo, thứ tự có thể sắp xếp tùy ý.
 
-单位阵对应的倍乘操作为保持矩阵 $A$ 不变，在实际应用中不进行这样的操作．
+Thao tác nhân tương ứng với ma trận đơn vị là giữ nguyên ma trận $A$ không đổi, trong ứng dụng thực tế không thực hiện thao tác như vậy.
 
-### 对换操作
+### Thao tác đổi chỗ
 
-左乘一个对换矩阵 $P_{ij}$，等价于将第 $i$ 行与第 $j$ 行交换．右乘一个对换矩阵 $P_{ij}$，等价于将第 $i$ 列与第 $j$ 列交换．
+Nhân bên trái với một ma trận đổi chỗ $P_{ij}$ tương đương với việc đổi chỗ hàng thứ $i$ và hàng thứ $j$. Nhân bên phải với một ma trận đổi chỗ $P_{ij}$ tương đương với việc đổi chỗ cột thứ $i$ và cột thứ $j$.
 
-与倍乘阵和对角阵的关系类似，这里引入置换矩阵的概念．置换矩阵是一个方阵，每行每列均恰有一个 $1$，其余位置均为 $0$．单位阵 $I$ 也是特殊的置换矩阵．
+Tương tự như mối quan hệ giữa ma trận nhân và ma trận đường chéo, ở đây ta đưa vào khái niệm ma trận hoán vị. Ma trận hoán vị là một ma trận vuông mà mỗi hàng và mỗi cột đều có đúng một phần tử $1$, các vị trí còn lại đều là $0$. Ma trận đơn vị $I$ cũng là một ma trận hoán vị đặc biệt.
 
-置换阵可以通过置换单位阵 $I$ 的行得到，也可以通过置换单位阵 $I$ 的列得到．单位阵 $I$ 本身对应于恒等变换．
+Ma trận hoán vị có thể thu được bằng cách hoán vị các hàng của ma trận đơn vị $I$, hoặc cũng có thể thu được bằng cách hoán vị các cột của ma trận đơn vị $I$. Bản thân ma trận đơn vị $I$ tương ứng với phép biến đổi đồng nhất.
 
-左乘置换矩阵等价于置换原矩阵的行，右乘则等价于置换列，置换方式与对单位阵 $I$ 的行或列所作的置换一致．
+Nhân bên trái với ma trận hoán vị tương đương với việc hoán vị các hàng của ma trận ban đầu, còn nhân bên phải tương đương với việc hoán vị các cột; cách hoán vị trùng khớp với phép hoán vị đã thực hiện trên các hàng hoặc cột của ma trận đơn vị $I$.
 
-置换矩阵与置换完全对应，置换矩阵构成的乘法群与置换群同构．由于有定理，在恒等变换视为零个对换的乘积的情形下，任何置换都可以拆为对换的乘积，因此任何置换矩阵也可以拆分为对换矩阵的乘积．
+Ma trận hoán vị tương ứng hoàn toàn với phép hoán vị, và nhóm nhân tạo bởi các ma trận hoán vị đẳng cấu với nhóm hoán vị. Theo định lý, trong trường hợp phép biến đổi đồng nhất được coi là tích của không phép đổi chỗ, mọi phép hoán vị đều có thể tách thành tích của các phép đổi chỗ, do đó mọi ma trận hoán vị cũng có thể tách thành tích của các ma trận đổi chỗ.
 
-由于对换矩阵的行列式为 $-1$，对方阵的行或列作对换后，其行列式变为原来的 $-1$ 倍．
+Vì định thức của ma trận đổi chỗ là $-1$, sau khi đổi chỗ hai hàng hoặc hai cột của một ma trận vuông, định thức của nó trở thành $-1$ lần định thức ban đầu.
 
-对换阵的乘法不可交换，置换阵的乘法也不可交换．
+Phép nhân các ma trận đổi chỗ không có tính giao hoán, phép nhân các ma trận hoán vị cũng không có tính giao hoán.
 
-置换矩阵的行列式为 ${(-1)}^p$，其中 $p$ 为置换矩阵对应置换的逆序数，即置换拆分为对换乘积的个数．
+Định thức của ma trận hoán vị là ${(-1)}^p$, trong đó $p$ là số nghịch thế của phép hoán vị tương ứng với ma trận hoán vị đó, tức là số lượng phép đổi chỗ khi tách phép hoán vị thành tích các phép đổi chỗ.
 
-### 倍加操作
+### Thao tác cộng bội
 
-左乘倍加矩阵 $T_{ij}(k)$ 等价于把第 $j$ 行的 $k$ 倍加到第 $i$ 行上．右乘倍加矩阵 $T_{ij}(k)$ 等价于把第 $i$ 列的 $k$ 倍加到第 $j$ 列上．
+Nhân bên trái với ma trận cộng bội $T_{ij}(k)$ tương đương với việc nhân hàng thứ $j$ với $k$ rồi cộng vào hàng thứ $i$. Nhân bên phải với ma trận cộng bội $T_{ij}(k)$ tương đương với việc nhân cột thứ $i$ với $k$ rồi cộng vào cột thứ $j$.
 
-如果难以记忆，可以观察倍加阵 $T_{ij}(k)$ 是对单位阵 $I$ 进行了怎样的操作，两者是对应的，左乘是对行的操作，右乘是对列的操作，符合口诀左行右列．
+Nếu khó nhớ, bạn có thể quan sát xem ma trận cộng bội $T_{ij}(k)$ đã thực hiện thao tác gì lên ma trận đơn vị $I$: hai điều này tương ứng với nhau, nhân bên trái là thao tác lên hàng, nhân bên phải là thao tác lên cột, đúng theo quy tắc "trái hàng phải cột".
 
-由于倍加矩阵的行列式为 $1$，对方阵作倍加后，其行列式不变．
+Vì định thức của ma trận cộng bội là $1$, sau khi thực hiện thao tác cộng bội lên một ma trận vuông, định thức của nó không đổi.
 
-倍加矩阵的乘法不可交换．
+Phép nhân các ma trận cộng bội không có tính giao hoán.
 
-单位阵对应的倍加操作为保持矩阵 $A$ 不变，在实际应用中不进行这样的操作．
+Thao tác cộng bội tương ứng với ma trận đơn vị là giữ nguyên ma trận $A$ không đổi, trong ứng dụng thực tế không thực hiện thao tác như vậy.
 
-#### 上三角矩阵
+#### Ma trận tam giác trên
 
-倍加矩阵是一种上三角矩阵或者下三角矩阵．由于两种矩阵关于主对角线对称，这里讨论上三角矩阵．事实上在这个例子中，只需要进行初等行变换，而不需要列变换．
+Ma trận cộng bội là một loại ma trận tam giác trên hoặc ma trận tam giác dưới. Vì hai loại ma trận này đối xứng nhau qua đường chéo chính, ở đây ta xét ma trận tam giác trên. Thực tế trong ví dụ này, ta chỉ cần thực hiện phép biến đổi sơ cấp theo hàng mà không cần phép biến đổi theo cột.
 
-如果一个上三角矩阵的主对角线均为 $1$，则可拆分为一连串倍加矩阵的乘积．拆分的顺序为，先对单位矩阵 $I$ 的第一行作倍加，再对单位矩阵 $I$ 的第二行作倍加，以此类推，直到处理完每一行．
+Nếu một ma trận tam giác trên có đường chéo chính toàn là $1$, thì nó có thể tách thành tích của một chuỗi các ma trận cộng bội. Thứ tự tách là: đầu tiên thực hiện cộng bội lên hàng thứ nhất của ma trận đơn vị $I$, sau đó thực hiện cộng bội lên hàng thứ hai của ma trận đơn vị $I$, cứ tiếp tục như vậy cho đến khi xử lý xong mọi hàng.
 
-由于倍加矩阵的乘法不可交换，上述操作不可调换顺序．
+Vì phép nhân các ma trận cộng bội không có tính giao hoán, không thể đảo ngược thứ tự các thao tác trên.
 
-如果一个上三角矩阵的主对角线均非 $0$，则可拆分为一连串倍加矩阵和倍乘矩阵的乘积．可以在操作单位矩阵 $I$ 的每一行时，先将该行倍乘，使主对角线元素变为指定非零值．
+Nếu một ma trận tam giác trên có đường chéo chính toàn các phần tử khác $0$, thì nó có thể tách thành tích của một chuỗi các ma trận cộng bội và ma trận nhân. Khi thao tác trên từng hàng của ma trận đơn vị $I$, ta có thể nhân hàng đó trước để phần tử trên đường chéo chính trở thành giá trị khác không chỉ định.
 
-如果一个上三角矩阵的主对角线存在 $0$，则不可拆分为一连串初等矩阵的乘积．
+Nếu một ma trận tam giác trên có phần tử $0$ trên đường chéo chính, thì nó không thể tách thành tích của một chuỗi các ma trận sơ cấp.
 
-无论上三角矩阵的主对角线上是否有 $0$，上三角矩阵的行列式等于主对角线元素乘积，与对角阵一致．
+Bất kể trên đường chéo chính của ma trận tam giác trên có số $0$ hay không, định thức của ma trận tam giác trên luôn bằng tích các phần tử trên đường chéo chính, giống như ma trận đường chéo.
 
-#### 倍加操作将方阵转化为对角阵
+#### Thao tác cộng bội đưa ma trận vuông về ma trận đường chéo
 
-只使用倍加操作可以使任意一个方阵变为对角阵，这个例子既需要初等行变换也需要初等列变换．
+Chỉ sử dụng thao tác cộng bội có thể biến đổi một ma trận vuông bất kỳ thành ma trận đường chéo; ví dụ này cần dùng cả phép biến đổi sơ cấp theo hàng và phép biến đổi sơ cấp theo cột.
 
-如果方阵的第一行和第一列存在非零元素，则可以通过倍加办法将左上角元素变为非零，进而借助初等行变换和初等列变换，将第一行和第一列除了左上角元素以外，均变为 $0$．
+Nếu hàng thứ nhất và cột thứ nhất của ma trận vuông có phần tử khác không, ta có thể dùng cách cộng bội để biến phần tử ở góc trên bên trái thành khác không, từ đó nhờ phép biến đổi sơ cấp theo hàng và theo cột, biến tất cả các phần tử trên hàng thứ nhất và cột thứ nhất (ngoại trừ phần tử ở góc trên bên trái) thành $0$.
 
-如果方阵的第一行和第一列已经均为 $0$，则直接看第二行和第二列即可．
+Nếu hàng thứ nhất và cột thứ nhất của ma trận vuông đã đều bằng $0$, thì chỉ cần xét tiếp hàng thứ hai và cột thứ hai.
 
-借助这个办法，甚至可以规定对角阵的非零元素均在左上角．
+Nhờ cách này, thậm chí có thể quy định các phần tử khác không của ma trận đường chéo đều nằm ở góc trên bên trái.
 
-如果方阵的第一行和第一列已经均为 $0$，则看剩余的行列是否有非零元素，只要有非零元素，则可以通过倍加操作将第一行和第一列中某个元素变为非 $0$，进而化归为一开始的情况，使得左上角元素非 $0$．
+Nếu hàng thứ nhất và cột thứ nhất của ma trận vuông đã đều bằng $0$, ta kiểm tra xem các hàng và cột còn lại có phần tử khác không nào không; chỉ cần có phần tử khác không, ta có thể thông qua thao tác cộng bội để biến một phần tử nào đó ở hàng thứ nhất và cột thứ nhất thành khác $0$, từ đó quy về trường hợp ban đầu, làm cho phần tử ở góc trên bên trái khác $0$.
 
-仅当剩余的行列也均没有非零元素时，左上角无法变为非零元素，此时剩余的方阵已经为零矩阵．
+Chỉ khi các hàng và cột còn lại cũng đều không có phần tử khác không, góc trên bên trái mới không thể biến thành phần tử khác không, lúc này phần ma trận vuông còn lại đã là ma trận không.
 
-#### 标准形矩阵
+#### Ma trận dạng chính tắc
 
-借助初等变换可以将任意的矩阵，无论形状，化归为标准形矩阵．
+Nhờ các phép biến đổi sơ cấp, ta có thể đưa một ma trận bất kỳ, bất kể kích thước, về ma trận dạng chính tắc.
 
-标准形矩阵拥有一个单位阵 $I$ 作为子矩阵位于左上角，其余部分均为 $0$．化归的办法与将方阵转化为对角阵的操作类似，并需要借助倍乘操作使左上角非零元素变为 $1$．
+Ma trận dạng chính tắc có một ma trận đơn vị $I$ đóng vai trò là ma trận con nằm ở góc trên bên trái, phần còn lại đều bằng $0$. Cách quy về dạng này tương tự như thao tác biến đổi ma trận vuông thành ma trận đường chéo, đồng thời cần nhờ thêm thao tác nhân để biến các phần tử khác không ở góc trên bên trái thành $1$.
 
-矩阵转化为标准形矩阵后，含有元素 $1$ 的个数恰好为矩阵的秩．
+Sau khi ma trận được biến đổi về ma trận dạng chính tắc, số lượng phần tử $1$ trong đó chính bằng hạng của ma trận.
 
-## 可逆矩阵
+## Ma trận khả nghịch
 
-设 $A$ 是一个 $n$ 阶矩阵．如果存在一个 $n$ 阶矩阵 $B$，使得 $AB=BA=I$，那么 $A$ 叫做一个可逆矩阵或非奇异矩阵，$B$ 叫做 $A$ 的逆矩阵，并记为 $A^{-1}$．
+Giả sử $A$ là một ma trận vuông cấp $n$. Nếu tồn tại một ma trận vuông cấp $n$ là $B$ sao cho $AB=BA=I$, thì $A$ được gọi là ma trận khả nghịch hoặc ma trận không suy biến, $B$ được gọi là ma trận nghịch đảo của $A$, và được ký hiệu là $A^{-1}$.
 
-如果矩阵 $A$ 可逆，那么 $A$ 的逆矩阵由 $A$ 唯一确定．
+Nếu ma trận $A$ khả nghịch, thì ma trận nghịch đảo của $A$ được xác định duy nhất bởi $A$.
 
-可逆矩阵 $A$ 的逆 $A^{-1}$ 也可逆，并且 $A^{-1}$ 的逆就是 $A$．
+Nghịch đảo $A^{-1}$ của ma trận khả nghịch $A$ cũng khả nghịch, và nghịch đảo của $A^{-1}$ chính là $A$.
 
-两个可逆矩阵 $A$ 和 $B$ 的乘积 $AB$ 也可逆，并且逆为 $B^{-1}A^{-1}$．
+Tích $AB$ của hai ma trận khả nghịch $A$ và $B$ cũng khả nghịch, và nghịch đảo của nó là $B^{-1}A^{-1}$.
 
-可逆矩阵 $A$ 的转置 $A^T$ 也可逆，并且转置的逆等于逆的转置．
+Chuyển vị $A^T$ của ma trận khả nghịch $A$ cũng khả nghịch, và nghịch đảo của chuyển vị bằng chuyển vị của nghịch đảo.
 
-### 初等矩阵的逆
+### Nghịch đảo của ma trận sơ cấp
 
-初等矩阵均可逆，并且逆为同类的初等矩阵：
+Mọi ma trận sơ cấp đều khả nghịch, và nghịch đảo của chúng là ma trận sơ cấp cùng loại:
 
 $$
 {D_i(k)}^{-1}=D_i\left(\frac{1}{k}\right)
@@ -200,34 +200,34 @@ $$
 T_{ij}(k)^{-1}=T_{ij}(-k)
 $$
 
-显然单位阵 $I$ 可逆，逆矩阵仍为 $I$．
+Hiển nhiên ma trận đơn vị $I$ khả nghịch, ma trận nghịch đảo vẫn là $I$.
 
-初等变换保持矩阵的可逆性，变换前后矩阵要么同时可逆，要么同时不可逆．
+Phép biến đổi sơ cấp bảo toàn tính khả nghịch của ma trận: trước và sau khi biến đổi, ma trận hoặc cùng khả nghịch, hoặc cùng không khả nghịch.
 
-矩阵 $A$ 可逆，当且仅当矩阵 $A$ 可以写成初等矩阵的乘积，即可以通过初等变换变为单位阵 $I$．
+Ma trận $A$ khả nghịch khi và chỉ khi ma trận $A$ có thể viết dưới dạng tích của các ma trận sơ cấp, tức là có thể thông qua các phép biến đổi sơ cấp để biến đổi thành ma trận đơn vị $I$.
 
-等到引入行列式之后可以知道：
+Sau khi đưa vào khái niệm định thức, ta có thể biết thêm rằng:
 
-矩阵 $A$ 可逆，当且仅当矩阵 $A$ 的秩为 $n$，当且仅当矩阵 $A$ 的行列式非 $0$．
+Ma trận $A$ khả nghịch khi và chỉ khi hạng của ma trận $A$ bằng $n$, khi và chỉ khi định thức của ma trận $A$ khác $0$.
 
-一种简单的记法为：记 $E_{ij}$ 为第 $i$ 行第 $j$ 列的元素为 $1$、其余为零的 $n\times n$ 矩阵，那么
+Một cách ký hiệu đơn giản là: ký hiệu $E_{ij}$ là ma trận cấp $n\times n$ có phần tử ở hàng $i$ cột $j$ bằng $1$ và các phần tử còn lại bằng $0$, khi đó
 
 -   $D_i(k)=I_n+(k-1)E_{ii}$
 -   $P_{ij}=I_n-E_{ii}-E_{jj}+E_{ij}+E_{ji}$
 -   $T_{ij}(k)=I_n+kE_{ij}$
 
-这种记法也可以应用于它们的逆矩阵．
+Cách ký hiệu này cũng có thể áp dụng cho ma trận nghịch đảo của chúng.
 
-## 应用
+## Ứng dụng
 
-### 线性方程组求解
+### Giải hệ phương trình tuyến tính
 
-对于一个线性方程组，未知数前的系数构成系数矩阵，如果在系数矩阵右端补上线性方程组的常数项则构成增广矩阵．
+Đối với một hệ phương trình tuyến tính, các hệ số đứng trước ẩn số tạo thành ma trận hệ số; nếu bổ sung thêm các hằng số tự do của hệ phương trình tuyến tính vào bên phải ma trận hệ số thì tạo thành ma trận mở rộng.
 
-应用初等行变换，可以将线性方程组对应的增广矩阵先转化为行阶梯形矩阵，再转化为行最简形矩阵，进而解出线性方程组．这个方法叫做消元法解线性方程组，后文的 Gauss–Jordan 消元，是按照一定的顺序进行的消元算法．
+Áp dụng các phép biến đổi sơ cấp theo hàng, ta có thể biến đổi ma trận mở rộng tương ứng với hệ phương trình tuyến tính thành ma trận bậc thang theo hàng trước, rồi thành ma trận bậc thang rút gọn theo hàng, từ đó giải ra hệ phương trình tuyến tính. Phương pháp này gọi là phương pháp khử để giải hệ phương trình tuyến tính; thuật toán khử Gauss–Jordan ở phần sau là thuật toán khử được thực hiện theo một thứ tự nhất định.
 
-### 行列式计算
+### Tính định thức
 
-由于方阵乘积的行列式等于方阵行列式的乘积，初等矩阵的行列式便于计算，以及初等变换等价于初等矩阵的乘法，在行列式计算中也会使用初等变换．
+Vì định thức của tích các ma trận vuông bằng tích các định thức của các ma trận vuông đó, định thức của ma trận sơ cấp dễ tính, và phép biến đổi sơ cấp tương đương với phép nhân ma trận sơ cấp, nên trong việc tính định thức người ta cũng sử dụng phép biến đổi sơ cấp.
 
-由于按照一定的顺序进行初等变换更加便于程序书写，行列式计算也可以使用后文的 Gauss–Jordan 消元算法．
+Vì việc thực hiện các phép biến đổi sơ cấp theo một thứ tự nhất định thuận tiện hơn cho việc viết chương trình, việc tính định thức cũng có thể sử dụng thuật toán khử Gauss–Jordan ở phần sau.

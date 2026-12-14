@@ -1,31 +1,31 @@
 author: CCXXXI, danni, Early0v0, Enter-tainer, frank-xjh, Henry-ZHR, infiWang, Ir1d, mingyEx, ouuan, sshwy, StudyingFather, Tiphereth-A, Yanjun-Zhao
 
-格雷码是一个二进制数字系统，其中两个相邻数的二进制位只有一位不同．举个例子，$3$ 位二进制数的格雷码序列为
+Mã Gray (Gray code) là một hệ thống số nhị phân trong đó hai số liên tiếp chỉ khác nhau ở đúng một bit. Ví dụ, dãy mã Gray của các số nhị phân $3$ bit là:
 
 $$
 000,001,011,010,110,111,101,100
 $$
 
-注意序列的下标我们以 $0$ 为起点，也就是说 $G(0)=000,G(4)=110$．
+Lưu ý rằng chỉ số của dãy bắt đầu từ $0$, tức là $G(0)=000,G(4)=110$.
 
-格雷码由贝尔实验室的 Frank Gray 于 1940 年代提出，并于 1953 年获得专利．
+Mã Gray được Frank Gray tại Bell Labs đề xuất vào những năm 1940 và được cấp bằng sáng chế vào năm 1953.
 
-## 构造格雷码（变换）
+## Xây dựng mã Gray (Biến đổi thuận)
 
-格雷码的构造方法很多．我们首先介绍手动构造方法，然后会给出构造的代码以及正确性证明．
+Có nhiều cách để xây dựng mã Gray. Trước tiên chúng ta sẽ giới thiệu cách xây dựng thủ công, sau đó đưa ra mã nguồn cài đặt và chứng minh tính đúng đắn.
 
-### 手动构造
+### Xây dựng thủ công
 
-$k$ 位的格雷码可以通过以下方法构造．我们从全 $0$ 格雷码开始，按照下面策略：
+Mã Gray $k$ bit có thể được xây dựng theo phương pháp sau. Chúng ta bắt đầu từ mã Gray toàn $0$ và thực hiện theo chiến lược dưới đây:
 
-1.  翻转最低位得到下一个格雷码，（例如 $000\to 001$）；
-2.  把最右边的 $1$ 的左边的位翻转得到下一个格雷码，（例如 $001\to 011$）；
+1.  Đảo bit thấp nhất để thu được mã Gray tiếp theo (ví dụ $000\to 001$);
+2.  Đảo bit nằm ngay bên trái của bit $1$ ngoài cùng bên phải để thu được mã Gray tiếp theo (ví dụ $001\to 011$);
 
-交替按照上述策略生成 $2^{k-1}$ 次，可得到 $k$ 位的格雷码序列．
+Thực hiện xen kẽ hai bước trên $2^{k-1}$ lần sẽ thu được dãy mã Gray $k$ bit.
 
-### 镜像构造
+### Xây dựng đối xứng gương
 
-要快速构造 $k$ 位格雷码，可将 $k-1$ 位格雷码上下镜射，再添加新位，如下图：
+Để xây dựng nhanh mã Gray $k$ bit, ta có thể lấy đối xứng gương theo chiều dọc dãy mã Gray $k-1$ bit rồi thêm bit mới vào đầu, như hình minh họa dưới đây:
 
 $$
 \begin{matrix}
@@ -48,9 +48,9 @@ k=3\\
 \end{matrix}
 $$
 
-### 计算方法
+### Phương pháp tính trực tiếp
 
-我们观察一下 $n$ 的二进制和 $G(n)$．可以发现，如果 $G(n)$ 的二进制第 $i$ 位为 $1$，仅当 $n$ 的二进制第 $i$ 位为 $1$，第 $i+1$ 位为 $0$ 或者第 $i$ 位为 $0$，第 $i+1$ 位为 $1$．于是我们可以当成一个异或的运算，即
+Hãy quan sát biểu diễn nhị phân của $n$ và $G(n)$. Có thể thấy rằng bit thứ $i$ của $G(n)$ bằng $1$ khi và chỉ khi trong biểu diễn nhị phân của $n$, bit thứ $i$ bằng $1$ và bit thứ $i+1$ bằng $0$, hoặc bit thứ $i$ bằng $0$ và bit thứ $i+1$ bằng $1$. Do đó, ta có thể biểu diễn phép biến đổi này bằng phép toán XOR, tức là:
 
 $$
 G(n)=n\oplus \left\lfloor\frac{n}{2}\right\rfloor
@@ -60,26 +60,26 @@ $$
 int g(int n) { return n ^ (n >> 1); }
 ```
 
-### 正确性证明
+### Chứng minh tính đúng đắn
 
-接下来我们证明一下，按照上述公式生成的格雷码序列，相邻两个格雷码的二进制位有且仅有一位不同．
+Tiếp theo chúng ta sẽ chứng minh rằng trong dãy mã Gray được sinh ra theo công thức trên, hai mã Gray liên tiếp có biểu diễn nhị phân khác nhau ở đúng một bit.
 
-我们考虑 $n$ 和 $n+1$ 的区别．把 $n$ 加 $1$，相当于把 $n$ 的二进制下末位的连续的 $1$ 全部取反，然后把最低位的 $0$ 变成 $1$．我们这样表示 $n$ 和 $n+1$ 的二进制位：
+Xét sự khác biệt giữa $n$ và $n+1$. Cộng $1$ vào $n$ tương đương với việc đảo toàn bộ các bit $1$ liên tiếp ở cuối biểu diễn nhị phân của $n$, sau đó đổi bit $0$ thấp nhất thành $1$. Ta biểu diễn các bit nhị phân của $n$ và $n+1$ như sau:
 
 $$
 \begin{aligned}
-(n)_2 &= \cdots0\underbrace{11\cdots11}_{k\text{个}}\\
-(n+1)_2 &= \cdots1\underbrace{00\cdots00}_{k\text{个}}
+(n)_2 &= \cdots0\underbrace{11\cdots11}_{k\text{ bit}}\\
+(n+1)_2 &= \cdots1\underbrace{00\cdots00}_{k\text{ bit}}
 \end{aligned}
 $$
 
-于是我们在计算 $G(n)$ 和 $G(n+1)$ 的时候，后 $k$ 位都会变成 $\displaystyle\underbrace{100\cdots00}_{k\text{个}}$ 的形式，而第 $k+1$ 位是不同的，因为 $n$ 和 $n+1$ 除了后 $k+1$ 位，其他位都是相同的．因此第 $k+1$ 位要么同时异或 $1$，要么同时异或 $0$．两种情况，第 $k+1$ 位都是不同的．而除了后 $k+1$ 位以外的二进制位也是做相同的异或运算，结果是相同的．
+Khi đó, khi tính $G(n)$ và $G(n+1)$, $k$ bit cuối cùng đều sẽ trở thành dạng $\displaystyle\underbrace{100\cdots00}_{k\text{ bit}}$, còn bit thứ $k+1$ là khác nhau, vì $n$ và $n+1$ giống nhau ở mọi bit ngoại trừ $k+1$ bit cuối. Do đó bit thứ $k+1$ sẽ cùng XOR với $1$ hoặc cùng XOR với $0$. Trong cả hai trường hợp, bit thứ $k+1$ đều khác nhau. Còn các bit nằm ngoài $k+1$ bit cuối cũng thực hiện cùng một phép XOR nên kết quả giống nhau.
 
-证毕．
+Điều phải chứng minh.
 
-## 通过格雷码构造原数（逆变换）
+## Khôi phục số ban đầu từ mã Gray (Biến đổi ngược)
 
-接下来我们考虑格雷码的逆变换，即给你一个格雷码 $g$，要求你找到原数 $n$．我们考虑从二进制最高位遍历到最低位（最低位下标为 $1$，即个位；最高位下标为 $k$）．则 $n$ 的二进制第 $i$ 位与 $g$ 的二进制第 $i$ 位 $g_i$ 的关系如下：
+Tiếp theo ta xét phép biến đổi ngược của mã Gray: cho trước một mã Gray $g$, yêu cầu tìm lại số ban đầu $n$. Ta duyệt từ bit cao nhất đến bit thấp nhất (bit thấp nhất có chỉ số $1$, tức hàng đơn vị; bit cao nhất có chỉ số $k$). Khi đó mối quan hệ giữa bit thứ $i$ của $n$ và bit thứ $i$ của $g$ (ký hiệu $g_i$) như sau:
 
 $$
 \begin{aligned}
@@ -100,30 +100,30 @@ int rev_g(int g) {
 }
 ```
 
-## 实际应用
+## Ứng dụng thực tế
 
-格雷码有一些十分有用的应用，有些应用让人意想不到：
+Mã Gray có một số ứng dụng rất hữu ích, trong đó có những ứng dụng khá bất ngờ:
 
--   $k$ 位二进制数的格雷码序列可以当作 $k$ 维空间中的一个超立方体（二维里的正方形，一维里的单位线段）顶点的哈密尔顿回路，其中格雷码的每一位代表一个维度的坐标．
+-   Dãy mã Gray của các số nhị phân $k$ bit có thể được xem như một chu trình Hamilton đi qua các đỉnh của một siêu lập phương trong không gian $k$ chiều (hình vuông trong không gian $2$ chiều, đoạn thẳng đơn vị trong không gian $1$ chiều), trong đó mỗi bit của mã Gray biểu diễn tọa độ theo một chiều.
 
--   格雷码用于最小化数字模拟转换器（比如传感器）的信号传输中出现的错误，因为它每次只改变一个位．
+-   Mã Gray được sử dụng để giảm thiểu sai số truyền tín hiệu trong các bộ chuyển đổi tín hiệu số - tương tự (chẳng hạn như cảm biến), vì mỗi lần chuyển tiếp chỉ có một bit thay đổi.
 
--   格雷码可以解决汉诺塔问题．
+-   Mã Gray có thể giải bài toán Tháp Hà Nội.
 
-    设盘的数量为 $n$．我们从 $n$ 位全 $0$ 的格雷码 $G(0)$ 开始，依次移向下一个格雷码（$G(i)$ 移向 $G(i+1)$）．当前格雷码的二进制第 $i$ 位表示从小到大第 $i$ 个盘子．
+    Giả sử số lượng đĩa là $n$. Ta bắt đầu từ mã Gray $n$ bit toàn $0$ là $G(0)$ và lần lượt chuyển sang mã Gray tiếp theo ($G(i)$ chuyển sang $G(i+1)$). Bit thứ $i$ trong mã Gray hiện tại biểu diễn chiếc đĩa thứ $i$ theo thứ tự từ nhỏ đến lớn.
 
-    由于每一次只有一个二进制位会改变，因此当第 $i$ 位改变时，我们移动第 $i$ 个盘子．移动盘子时，除了最小的盘子，其他盘子都只有一个放置选择．移动第一个盘子时，总有两个放置选择．于是我们的策略如下：
+    Vì mỗi lần chỉ có một bit thay đổi nên khi bit thứ $i$ thay đổi, ta di chuyển chiếc đĩa thứ $i$. Khi di chuyển đĩa, ngoại trừ chiếc đĩa nhỏ nhất, các đĩa khác chỉ có duy nhất một lựa chọn vị trí đặt. Khi di chuyển chiếc đĩa đầu tiên (nhỏ nhất), luôn có hai lựa chọn vị trí đặt. Do đó chiến lược của chúng ta như sau:
 
-    如果 $n$ 是一个奇数，那么盘子的移动路径为 $f\to t\to r\to f\to t\to r\to\cdots$，其中 $f$ 是最开始的柱子，$t$ 是最终我们把所有盘子放到的柱子，$r$ 是中间的柱子．
+    Nếu $n$ là số lẻ, lộ trình di chuyển của chiếc đĩa nhỏ nhất là $f\to t\to r\to f\to t\to r\to\cdots$, trong đó $f$ là cọc ban đầu, $t$ là cọc đích cuối cùng nơi ta đặt tất cả các đĩa, và $r$ là cọc trung gian.
 
-    如果 $n$ 是偶数：$f \to r \to t \to f \to r \to t \to \cdots$
+    Nếu $n$ là số chẵn: $f \to r \to t \to f \to r \to t \to \cdots$
 
--   格雷码也在遗传算法理论中得到应用．
+-   Mã Gray cũng được ứng dụng trong lý thuyết thuật toán di truyền.
 
-## 习题
+## Bài tập
 
--   [CSP S2 2019 D1T1](https://www.luogu.com.cn/problem/P5657) Difficulty: easy
+-   [CSP S2 2019 D1T1](https://www.luogu.com.cn/problem/P5657) Độ khó: easy
 
--   [SGU #249 Matrix](http://codeforces.com/problemsets/acmsguru/problem/99999/249) Difficulty: medium
+-   [SGU #249 Matrix](http://codeforces.com/problemsets/acmsguru/problem/99999/249) Độ khó: medium
 
-> 本页面部分内容译自博文 [Код Грея](http://e-maxx.ru/algo/gray_code) 与其英文翻译版 [Gray code](https://cp-algorithms.com/algebra/gray-code.html)．其中俄文版版权协议为 Public Domain + Leave a Link；英文版版权协议为 CC-BY-SA 4.0．
+> Một phần nội dung trang này được dịch từ bài viết [Код Грея](http://e-maxx.ru/algo/gray_code) và bản dịch tiếng Anh [Gray code](https://cp-algorithms.com/algebra/gray-code.html). Bản tiếng Nga phát hành theo giấy phép Public Domain + Leave a Link; bản tiếng Anh phát hành theo giấy phép CC-BY-SA 4.0.

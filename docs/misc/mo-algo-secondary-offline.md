@@ -1,58 +1,58 @@
 author: Lyccrius, AtomAlpaca
 
-## 综述
+## Tổng quan
 
-有时我们会遇见一些题目，这些题目看起来很适合使用莫队算法处理，但是它们的单次转移并非是 $O(1)$ 的，这时直接使用莫队即使调整块长，也会导致复杂度不正确．
+Đôi khi chúng ta gặp những bài toán thoạt nhìn rất phù hợp để xử lý bằng Mo's Algorithm, nhưng mỗi lần chuyển trạng thái lại không phải $O(1)$. Khi đó, việc sử dụng trực tiếp Mo's Algorithm dù có điều chỉnh kích thước khối vẫn sẽ dẫn đến độ phức tạp không đạt yêu cầu.
 
-此时，如果每次转移对答案的贡献可以进行差分，我们就可以将这些转移拆开离线下来，使用其它算法批量处理．
+Lúc này, nếu đóng góp của mỗi lần chuyển trạng thái vào đáp án có thể tách thành hiệu, chúng ta có thể tách riêng các lần chuyển này ra và xử lý ngoại tuyến (offline), rồi dùng thuật toán khác để xử lý hàng loạt.
 
-我们用 $f(x, l, r)$ 表示 $x$ 关于 $[l, r]$ 产生的贡献．
+Ta ký hiệu $f(x, l, r)$ là đóng góp của $x$ đối với đoạn $[l, r]$.
 
-例如，将当前区间 $[l, r]$ 扩展到 $[l, r + 1]$ 时，需要计算 $f(a_{r + 1}, l, r)$．如果可以差分，可写成 $f(a_{r + 1}, 1, r) - f(a_{r + 1}, 1, l - 1)$，其中第一项可对每个 $r$ 预处理，后一项可离线存到对应的 $l - 1$ 上，再从小到大枚举并用扫描线处理．其他转移方向也可类似处理．
+Ví dụ, khi mở rộng đoạn hiện tại $[l, r]$ sang $[l, r + 1]$, ta cần tính $f(a_{r + 1}, l, r)$. Nếu có thể tách hiệu, ta viết thành $f(a_{r + 1}, 1, r) - f(a_{r + 1}, 1, l - 1)$, trong đó số hạng thứ nhất có thể tiền xử lý với mỗi $r$, còn số hạng thứ hai có thể lưu ngoại tuyến vào vị trí $l - 1$ tương ứng, rồi duyệt từ nhỏ đến lớn và xử lý bằng Đường quét (Sweep Line). Các hướng chuyển trạng thái khác cũng có thể xử lý tương tự.
 
-这一在莫队这个离线算法上，将转移再次离线处理的算法叫做莫队二次离线．
+Thuật toán kết hợp trên nền Mo's Algorithm (vốn đã là một thuật toán ngoại tuyến) bằng cách tiếp tục đưa các phép chuyển trạng thái ra xử lý ngoại tuyến một lần nữa được gọi là Mo's Algorithm ngoại tuyến bậc hai (Mo's Secondary Offline).
 
-我们结合实际题目来理解．
+Chúng ta hãy cùng tìm hiểu qua các bài toán thực tế.
 
-## 例题
+## Bài tập ví dụ
 
 ???+ note "[Luogu P5047 \[Ynoi2019 模拟赛\] Yuno loves sqrt technology II](https://www.luogu.com.cn/problem/P5047)"
-    给你一个长为 $n$ 的序列 $a$，$m$ 次询问，每次查询一个区间的逆序对数．
+    Cho một dãy $a$ độ dài $n$ và $m$ truy vấn, mỗi truy vấn yêu cầu tính số lượng nghịch thế trong một đoạn.
     
-    数据范围：$1 \leq n,m \leq 10^5$，$0 \leq a_i \leq 10^9$．
+    Giới hạn dữ liệu: $1 \leq n,m \leq 10^5$, $0 \leq a_i \leq 10^9$.
 
-直接莫队每次转移至少是 $O(\log n)$ 的，每次转移需要的信息是「一个数在某个区间内的排名」，而这一信息关于区间可以差分，因此考虑二次离线．
+Nếu dùng Mo's Algorithm trực tiếp thì mỗi lần chuyển trạng thái mất ít nhất $O(\log n)$. Thông tin cần thiết ở mỗi lần chuyển là «thứ hạng của một số trong một đoạn nào đó», mà thông tin này có thể tách hiệu theo đoạn, do đó ta nghĩ đến Mo's Algorithm ngoại tuyến bậc hai.
 
-我们将 $[l, r]$ 拓展到 $[l, r + 1]$，要求的是在 $[l, r]$ 区间内有多少比 $a_{r + 1}$ 大的数．
-我们用 $f(x, r)$ 表示 $[1, r]$ 区间内比 $a_x$ 大的数目，$g(x, r)$ 表示 $[1, r]$ 区间内比 $a_x$ 小的数目．则答案的变化量可以写作 $f(r + 1, r) - f(r + 1, l - 1)$．
+Khi mở rộng $[l, r]$ thành $[l, r + 1]$, ta cần tìm xem trong đoạn $[l, r]$ có bao nhiêu số lớn hơn $a_{r + 1}$.
+Ta dùng $f(x, r)$ để biểu thị số lượng phần tử lớn hơn $a_x$ trong đoạn $[1, r]$, và $g(x, r)$ để biểu thị số lượng phần tử nhỏ hơn $a_x$ trong đoạn $[1, r]$. Khi đó lượng thay đổi của đáp án có thể viết thành $f(r + 1, r) - f(r + 1, l - 1)$.
 
-同理 $[l, r]$ 缩小至 $[l, r - 1]$ 的变化量可以写作 $-f(r, r - 1) + f(r, l - 1)$；$[l, r]$ 拓展到 $[l - 1, r]$ 可以写作 $g(l - 1, r) - g(l - 1, l - 2)$，$[l, r]$ 缩小至 $[l + 1, r]$ 可以写作 $- g(l, r) + g(l, l - 1)$．
+Tương tự, lượng thay đổi khi thu hẹp $[l, r]$ về $[l, r - 1]$ có thể viết thành $-f(r, r - 1) + f(r, l - 1)$; khi mở rộng $[l, r]$ thành $[l - 1, r]$ có thể viết thành $g(l - 1, r) - g(l - 1, l - 2)$; khi thu hẹp $[l, r]$ về $[l + 1, r]$ có thể viết thành $- g(l, r) + g(l, l - 1)$.
 
-对于这些式子中的 $f(x, x - 1)$ 和 $g(x, x - 1)$，可以用树状数组在 $O(n \log n)$ 时间内预处理；对于其余的 $f(x, p)$ 和 $g(x, p)$ 项，将 $x$ 离线存到 $p$ 上，批量处理．
+Đối với các số hạng $f(x, x - 1)$ và $g(x, x - 1)$ trong các công thức trên, ta có thể tiền xử lý trong thời gian $O(n \log n)$ bằng Cây chỉ số nhị phân (Fenwick Tree / BIT); còn đối với các số hạng $f(x, p)$ và $g(x, p)$ còn lại, ta lưu ngoại tuyến $x$ vào vị trí $p$ để xử lý hàng loạt.
 
-这里有一个优化空间的技巧：我们发现处理每个询问时，离线到 $p$ 上的 $x$ 都是连续的一段，因此我们不需要把每次移动都存下，只需要存下调整的一段即可．这样我们的空间可以从总次数 $O(n\sqrt{m})$ 下降到询问数 $O(m)$．
+Ở đây có một mẹo tối ưu bộ nhớ: ta nhận thấy khi xử lý mỗi truy vấn, các $x$ được lưu ngoại tuyến tại $p$ tạo thành một đoạn liên tiếp, vì vậy ta không cần lưu từng bước di chuyển một mà chỉ cần lưu cả đoạn được điều chỉnh là đủ. Nhờ đó, độ phức tạp bộ nhớ giảm từ tổng số lần di chuyển $O(n\sqrt{m})$ xuống còn số lượng truy vấn $O(m)$.
 
-现在我们来处理我们二次离线下来的问题：向一个集合中加入数，查询一个数在集合中的排名．莫队总共移动端点的次数是 $O(n\sqrt{m})$ 的，而数组总共只有 $O(n)$ 的长度，因此我们考虑使用 $O(\sqrt{n})$ 插入、$O(1)$ 查询的值域分块解决这个问题．
+Bây giờ ta xử lý bài toán thu được sau bước ngoại tuyến bậc hai: thêm phần tử vào một tập hợp và truy vấn thứ hạng của một số trong tập hợp đó. Tổng số lần di chuyển đầu mút của Mo's Algorithm là $O(n\sqrt{m})$, trong khi mảng chỉ có độ dài $O(n)$, vì vậy ta dùng chia khối trên miền giá trị với độ phức tạp chèn $O(\sqrt{n})$ và truy vấn $O(1)$ để giải quyết bài toán này.
 
-至此，我们在 $O(n \sqrt{m} + n \sqrt{n})$ 的时间复杂度和 $O(n + m)$ 的空间复杂度下解决了此题．
+Đến đây, ta đã giải quyết bài toán với độ phức tạp thời gian $O(n \sqrt{m} + n \sqrt{n})$ và độ phức tạp không gian $O(n + m)$.
 
-最后值得注意的是，我们求得的是每次的答案变化量而非答案本身，需要对其进行前缀和才能得到最终的答案．
+Cuối cùng, cần lưu ý rằng những gì ta tính được là lượng thay đổi của đáp án ở mỗi bước chứ không phải bản thân đáp án, nên cần tính mảng cộng dồn (Prefix Sum) trên chúng mới thu được đáp án cuối cùng.
 
-??? note "示例代码"
+??? note "Mã nguồn minh họa"
     ```cpp
     --8<-- "docs/misc/code/mo-algo-secondary-offline/mo-algo-secondary-offline_1.cpp"
     ```
 
 ???+ note "[Luogu P5501 \[LnOI2019\] 来者不拒，去者不追](https://www.luogu.com.cn/problem/P5501)"
-    多次询问区间 $[l, r]$ 中所有数的「Abbi 值」之和．
+    Nhiều lần truy vấn tổng «giá trị Abbi» của tất cả các số trong đoạn $[l, r]$.
     
-    Abbi 值定义为：若 $a_i$ 在询问区间 $[l,r]$ 中是第 $k$ 小，那么它的「Abbi 值」等于 $ka_i$．
+    Giá trị Abbi được định nghĩa như sau: nếu $a_i$ là số nhỏ thứ $k$ trong đoạn truy vấn $[l, r]$, thì «giá trị Abbi» của nó bằng $ka_i$.
 
-我们不妨令 $f(x,r)$ 是 $[1,r]$ 中比 $a_x$ 大的数之和，$g(x,r)$ 是 $[1,r]$ 中比 $a_x$ 大的数的数量，那么我们向右移动右端点时，产生的贡献为 $f(r,r-1)-f(r,l-1) + a_r(r-l+ 1-(g(r,r-1)-g(r,l-1)))$，其它几个方向可同理写出，在此不再赘述．
+Ta có thể đặt $f(x, r)$ là tổng các số lớn hơn $a_x$ trong đoạn $[1, r]$, và $g(x, r)$ là số lượng các số lớn hơn $a_x$ trong đoạn $[1, r]$. Khi đó, khi dịch chuyển đầu mút phải sang phải, đóng góp tạo ra là $f(r, r - 1) - f(r, l - 1) + a_r(r - l + 1 - (g(r, r - 1) - g(r, l - 1)))$. Các hướng khác có thể viết tương tự, không trình bày lại ở đây.
 
-上式中的 $f(r, r - 1)$ 和 $g(r, r - 1)$ 仍可预处理，其余项离线存到另一端点上，用扫描线处理．需要处理的依然是 $O(n)$ 次插入、$O(n\sqrt{m})$ 次询问排名的问题，因此同样使用值域分块解决．
+Trong công thức trên, $f(r, r - 1)$ và $g(r, r - 1)$ vẫn có thể tiền xử lý, các số hạng còn lại được lưu ngoại tuyến vào đầu mút kia và xử lý bằng Đường quét (Sweep Line). Bài toán cần xử lý vẫn là $O(n)$ lần chèn và $O(n\sqrt{m})$ lần truy vấn thứ hạng, nên cũng dùng chia khối trên miền giá trị để giải quyết.
 
-??? note "示例代码"
+??? note "Mã nguồn minh họa"
     ```cpp
     --8<-- "docs/misc/code/mo-algo-secondary-offline/mo-algo-secondary-offline_2.cpp"
     ```

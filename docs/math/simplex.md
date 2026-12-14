@@ -1,12 +1,12 @@
-前置知识：[线性规划基础](./linear-programming.md)
+Kiến thức tiền đề: [Cơ sở quy hoạch tuyến tính](./linear-programming.md)
 
-## 引入
+## Giới thiệu
 
-算法竞赛中，经常使用单纯形法解决线性规划问题．但是，由于算法竞赛中遇到的线性规划问题大多有着更特殊的结构，常常可以转化为网络流问题，因此，单纯形法并不常用，效率也不如专门为网络流问题设计的算法．
+Trong lập trình thi đấu, phương pháp đơn hình thường được sử dụng để giải các bài toán quy hoạch tuyến tính. Tuy nhiên, vì phần lớn các bài toán quy hoạch tuyến tính gặp trong lập trình thi đấu có cấu trúc đặc biệt hơn và thường có thể quy về bài toán luồng trên mạng, nên phương pháp đơn hình không quá phổ biến và hiệu quả cũng không bằng các thuật toán được thiết kế chuyên biệt cho bài toán luồng trên mạng.
 
-## 基本概念
+## Khái niệm cơ bản
 
-假设要求解如下一个有 $n$ 个决策变量和 $m+n$ 个约束的 [标准形式](./linear-programming.md#标准形式) 线性规划问题：
+Giả sử cần giải bài toán quy hoạch tuyến tính ở [dạng chuẩn](./linear-programming.md#标准形式) sau đây với $n$ biến quyết định và $m+n$ ràng buộc:
 
 $$
 \begin{aligned}
@@ -16,14 +16,14 @@ $$
 \end{aligned}
 $$
 
-不妨假设这 $m$ 个等式约束确定的线性方程组有解，且 $A$ 满秩，则 $\operatorname{rank}A = m \le n$．
+Không mất tính tổng quát, giả sử hệ phương trình tuyến tính xác định bởi $m$ ràng buộc đẳng thức này có nghiệm và $A$ đủ hạng, khi đó $\operatorname{rank}A = m \le n$.
 
-### 一个例子
+### Một ví dụ
 
-在严格叙述单纯形法的步骤之前，本节首先考察一个具体的例子，以方便理解．
+Trước khi trình bày chặt chẽ các bước của phương pháp đơn hình, phần này xét một ví dụ cụ thể để dễ hình dung.
 
-???+ example "例子"
-    考虑线性规划问题
+???+ example "Ví dụ"
+    Xét bài toán quy hoạch tuyến tính
     
     $$
     \begin{aligned}
@@ -35,7 +35,7 @@ $$
     \end{aligned}
     $$
     
-    通过添加松弛变量，就得到它的标准形式：
+    Bằng cách thêm các biến bù, ta thu được dạng chuẩn của nó:
     
     $$
     \begin{aligned}
@@ -47,7 +47,7 @@ $$
     \end{aligned}
     $$
     
-    观察该问题的等式约束，它们其实相当于将变量 $x_4,x_5,x_6$ 由变量 $x_1,x_2,x_3$ 表示．将原问题稍微整理一下，就有
+    Quan sát các ràng buộc đẳng thức của bài toán, thực chất chúng tương đương với việc biểu diễn các biến $x_4,x_5,x_6$ theo các biến $x_1,x_2,x_3$. Sắp xếp lại bài toán ban đầu một chút, ta có
     
     $$
     \begin{array}{rrrrrr}
@@ -58,33 +58,33 @@ $$
     \end{array}
     $$
     
-    从这个形式中，可以清楚地看到，如果令 $x_1=x_2=x_3=0$，就可以得到原问题的一组可行解
+    Từ dạng này, có thể thấy rõ rằng nếu đặt $x_1=x_2=x_3=0$, ta sẽ thu được một nghiệm chấp nhận được của bài toán ban đầu là
     
     $$
     x = (0,0,0,20,20,20)^T.
     $$
     
-    且它对应的价值为 $z=0$．为方便叙述，称那些设为零的变量 $x_1,x_2,x_3$ 为非基变量，剩下的变量 $x_4,x_5,x_6$ 为基变量．
+    Và giá trị tương ứng của nó là $z=0$. Để thuận tiện cho việc trình bày, ta gọi các biến được đặt bằng không $x_1,x_2,x_3$ là biến phi cơ sở, và các biến còn lại $x_4,x_5,x_6$ là biến cơ sở.
     
-    这组可行解显然不是最优解．只要适当地增加 $x_1,x_2,x_3$ 的值，使得 $x_4,x_5,x_6$ 仍然是非负数，就可以保持解仍然可行．而且，因为目标函数中，$x_1,x_2,x_3$ 的系数都是严格的负数，所以，增加它们的值一定会降低目标函数的值．比如说，可以选择增加 $x_1$ 的值．为了尽可能多地降低目标函数的值，需要尽可能多地增加 $x_1$ 的值．但是，为了保证解仍然是可行的，就需要保证 $x_4,x_5,x_6\ge 0$．因此，$x_1$ 最多可以增加到
+    Nghiệm chấp nhận được này hiển nhiên chưa phải là nghiệm tối ưu. Chỉ cần tăng giá trị của $x_1,x_2,x_3$ một cách thích hợp sao cho $x_4,x_5,x_6$ vẫn là các số không âm, ta vẫn giữ được nghiệm chấp nhận được. Hơn nữa, vì trong hàm mục tiêu, hệ số của $x_1,x_2,x_3$ đều là số âm thực sự, nên việc tăng giá trị của chúng chắc chắn sẽ làm giảm giá trị hàm mục tiêu. Chẳng hạn, có thể chọn tăng giá trị của $x_1$. Để giảm giá trị hàm mục tiêu nhiều nhất có thể, cần tăng giá trị của $x_1$ nhiều nhất có thể. Tuy nhiên, để đảm bảo nghiệm vẫn chấp nhận được, cần đảm bảo $x_4,x_5,x_6\ge 0$. Do đó, $x_1$ có thể tăng tối đa đến
     
     $$
     \min\left\{\dfrac{20}{1},\dfrac{20}{2},\dfrac{20}{2}\right\} = 10.
     $$
     
-    此时，可行解变为
+    Khi đó, nghiệm chấp nhận được trở thành
     
     $$
     x = (10,0,0,10,0,0)^T.
     $$
     
-    因为 $x_1$ 成为了基变量，为了回到最初的情形（即三个基变量由三个非基变量表示），需要选择一个新的非基变量．因为 $x_5,x_6$ 都是零，所以，可以选择它们其中的任何一个作为非基变量，设为零．不妨选择 $x_5$ 作为非基变量．而且，将
+    Vì $x_1$ đã trở thành biến cơ sở, để quay lại trạng thái ban đầu (tức là ba biến cơ sở được biểu diễn theo ba biến phi cơ sở), cần chọn một biến phi cơ sở mới. Vì $x_5,x_6$ đều bằng không, nên có thể chọn bất kỳ biến nào trong hai biến này làm biến phi cơ sở và đặt bằng không. Chẳng hạn chọn $x_5$ làm biến phi cơ sở. Hơn nữa, thay
     
     $$
     x_1 = 10 - 0.5x_5 - 0.5x_2 - x_3
     $$
     
-    代入到原来的问题中，就可以将原问题改写作
+    vào bài toán ban đầu, ta có thể viết lại bài toán ban đầu thành
     
     $$
     \begin{array}{rrrrrr}
@@ -95,21 +95,21 @@ $$
     \end{array}
     $$
     
-    这就回到了初始的情形．
+    Như vậy đã quay lại trạng thái ban đầu.
     
-    继续观察当前的目标函数．非基变量 $x_3$ 的系数仍然是负数．可以考虑增加 $x_3$ 的值．为了保证 $x_4,x_1,x_6\ge 0$，变量 $x_3$ 最多只能增加到
+    Tiếp tục quan sát hàm mục tiêu hiện tại. Hệ số của biến phi cơ sở $x_3$ vẫn là số âm. Có thể xem xét tăng giá trị của $x_3$. Để đảm bảo $x_4,x_1,x_6\ge 0$, biến $x_3$ chỉ có thể tăng tối đa đến
     
     $$
     \min\left\{\dfrac{10}{1},\dfrac{10}{1}\right\} = 10.
     $$
     
-    注意到，因为 $x_6$ 的表达式中，$x_3$ 的系数是正数，所以，无论怎么增加 $x_3$ 的值，都不会使得 $x_6$ 变为负数．这就是这次大括号中只有两项的原因．因为 $x_3$ 增加到 $10$ 的时候，$x_1,x_4$ 都变为零，所以，可以任选其中一个作为新的非基变量．不妨选择 $x_4$．就可以将
+    Lưu ý rằng vì trong biểu thức của $x_6$, hệ số của $x_3$ là số dương, nên dù tăng giá trị của $x_3$ thế nào cũng không làm $x_6$ trở thành số âm. Đây là lý do trong dấu ngoặc nhọn lần này chỉ có hai hạng tử. Vì khi $x_3$ tăng đến $10$, cả $x_1,x_4$ đều bằng không, nên có thể tùy ý chọn một trong hai biến làm biến phi cơ sở mới. Chẳng hạn chọn $x_4$. Khi đó có thể thay
     
     $$
     x_3 = 10 + 0.5x_5 - 1.5x_2 - x_4
     $$
     
-    代入上述问题中，问题变形为
+    vào bài toán trên, bài toán biến đổi thành
     
     $$
     \begin{array}{rrrrrr}
@@ -120,27 +120,27 @@ $$
     \end{array}
     $$
     
-    只需要代入 $x_5=x_2=x_4=0$，就能从这个形式中读出当前的可行解是
+    Chỉ cần thay $x_5=x_2=x_4=0$, ta có thể đọc ngay được từ dạng này rằng nghiệm chấp nhận được hiện tại là
     
     $$
     x = (0,0,10,0,0,10)^T,
     $$
     
-    以及它对应的价值为 $z=-120$．
+    và giá trị tương ứng của nó là $z=-120$.
     
-    重复之前的操作．因为 $x_2$ 的系数是负数，可以增加它的值；但为了保持 $x_3,x_6$ 仍然是非负数，只能增加到
+    Lặp lại thao tác trước đó. Vì hệ số của $x_2$ là số âm, có thể tăng giá trị của nó; nhưng để giữ cho $x_3,x_6$ vẫn là các số không âm, chỉ có thể tăng đến
     
     $$
     \min\left\{\dfrac{10}{1.5},\dfrac{10}{2.5}\right\} = 4.
     $$
     
-    因为大括号中的最小值出现在变量 $x_6$ 的表达式中，所以，它将在 $x_2=4$ 时变为零．将表达式
+    Vì giá trị nhỏ nhất trong dấu ngoặc nhọn xuất hiện ở biểu thức của biến $x_6$, nên nó sẽ bằng không khi $x_2=4$. Thay biểu thức
     
     $$
     x_2 = 4 + 0.6x_5 - 0.4x_6 - 0.4x_4
     $$
     
-    代入上述问题，就可以将原问题改写为
+    vào bài toán trên, ta có thể viết lại bài toán ban đầu thành
     
     $$
     \begin{array}{rrrrrr}
@@ -151,47 +151,47 @@ $$
     \end{array}
     $$
     
-    仍然令非基变量 $x_5,x_6,x_4$ 为零，就可以得到当前的可行解为
+    Vẫn đặt các biến phi cơ sở $x_5,x_6,x_4$ bằng không, ta thu được nghiệm chấp nhận được hiện tại là
     
     $$
     x = (4,4,4,0,0,0)^T.
     $$
     
-    对应的价值为 $z=-136$．
+    Giá trị tương ứng là $z=-136$.
     
-    因为目标函数中所有非基变量的系数都是正数，无法继续前文所述过程以改进目标函数，所以，当前的可行解就是最优解．算法终止．
+    Vì hệ số của tất cả các biến phi cơ sở trong hàm mục tiêu đều là số dương, không thể tiếp tục quá trình nêu trên để cải thiện hàm mục tiêu, nên nghiệm chấp nhận được hiện tại chính là nghiệm tối ưu. Thuật toán kết thúc.
 
-这个例子中，算法从一组可行解出发，不断地改进目标函数，直到无法继续改进．这就是单纯形法的基本思想．
+Trong ví dụ này, thuật toán xuất phát từ một nghiệm chấp nhận được, liên tục cải thiện hàm mục tiêu cho đến khi không thể cải thiện thêm nữa. Đây chính là tư tưởng cơ bản của phương pháp đơn hình.
 
-### 基本可行解
+### Nghiệm cơ sở chấp nhận được
 
-由于 $A$ 是满秩的，所以，总是可以选取大小为 $m$ 的子集 $B\subseteq\{1,2,\cdots,n\}$ 使得 $A_B$ 是可逆方阵．由此，可以将 $x_B$ 由剩下的变量 $x_N$ 表示：
+Vì $A$ đủ hạng, nên luôn có thể chọn tập con $B\subseteq\{1,2,\cdots,n\}$ có kích thước $m$ sao cho $A_B$ là ma trận vuông khả nghịch. Từ đó, có thể biểu diễn $x_B$ theo các biến còn lại $x_N$:
 
 $$
 x_B = A_B^{-1}b - A_B^{-1}A_Nx_N.
 $$
 
-其中，$N=\{1,2,\cdots,n\}\setminus B$，矩阵 $A_B,A_N$ 分别为矩阵 $A$ 中标号 $i\in B$ 和标号 $i\in N$ 的列组成的子矩阵，向量 $x_B,x_N$ 分别为向量 $x$ 中标号 $i\in B$ 和标号 $i\in N$ 的分量组成的子向量．如果 $i\in B$，那么，称 $x_i$ 为 **基变量**（basic variable）；否则，称 $x_i$ 为 **非基变量**（non-basic variable）．基变量的全体称为一组 **基**（basis），本文用对应的标号集合 $B$ 表示一组基．
+Trong đó, $N=\{1,2,\cdots,n\}\setminus B$, các ma trận $A_B,A_N$ lần lượt là các ma trận con gồm các cột có chỉ số $i\in B$ và các cột có chỉ số $i\in N$ trong ma trận $A$, còn các vector $x_B,x_N$ lần lượt là các vector con gồm các thành phần có chỉ số $i\in B$ và $i\in N$ trong vector $x$. Nếu $i\in B$, thì $x_i$ được gọi là **biến cơ sở** (basic variable); ngược lại, $x_i$ được gọi là **biến phi cơ sở** (non-basic variable). Toàn bộ các biến cơ sở hợp thành một **cơ sở** (basis), bài viết này dùng tập hợp chỉ số tương ứng $B$ để biểu thị một cơ sở.
 
-???+ tip "「基」"
-    「基」这个名称，可以从线性代数的角度理解．设 $A$ 的全体列向量张成的线性空间为 $V$．那么，基 $B$ 对应的列向量就是空间 $V$ 的一组基．
+???+ tip "«Cơ sở»"
+    Tên gọi «cơ sở» có thể được hiểu từ góc độ đại số tuyến tính. Gọi không gian tuyến tính sinh bởi toàn bộ các vector cột của $A$ là $V$. Khi đó, các vector cột tương ứng với cơ sở $B$ chính là một cơ sở của không gian $V$.
 
-在基变量 $x_B$ 的表达式中，令 $x_N=0$，就得到全体等式约束的一组解[^notation]
+Trong biểu thức của các biến cơ sở $x_B$, đặt $x_N=0$, ta thu được một nghiệm của toàn bộ các ràng buộc đẳng thức[^notation]
 
 $$
 x = (x_B,x_N) = (A_B^{-1}b,0).
 $$
 
-这样得到的解称为线性规划问题的一个 **基本解**（basic solution）．如果它还满足所有非负约束，即 $x\ge 0$，那么，它也是原问题的一个可行解，也称为 **基本可行解**（basic feasible solution, BFS）．在单纯形法的迭代过程中，需要始终保持当前的解为一组基本可行解．
+Nghiệm thu được như vậy gọi là một **nghiệm cơ sở** (basic solution) của bài toán quy hoạch tuyến tính. Nếu nó còn thỏa mãn mọi ràng buộc không âm, tức là $x\ge 0$, thì nó cũng là một nghiệm chấp nhận được của bài toán ban đầu, còn được gọi là **nghiệm cơ sở chấp nhận được** (basic feasible solution, BFS). Trong quá trình lặp của phương pháp đơn hình, cần luôn duy trì nghiệm hiện tại là một nghiệm cơ sở chấp nhận được.
 
-### 转轴
+### Xoay trục
 
-单纯形法的每次迭代就称为一次 **转轴**（pivoting）．从结果上看，每次转轴总是移除一个旧的基变量，再添加一个新的基变量，进而改进目标函数的值．
+Mỗi lần lặp của phương pháp đơn hình được gọi là một lần **xoay trục** (pivoting). Nhìn từ kết quả, mỗi lần xoay trục luôn loại bỏ một biến cơ sở cũ và thêm vào một biến cơ sở mới, qua đó cải thiện giá trị của hàm mục tiêu.
 
-???+ tip "「转轴」"
-    「转轴」这个名称，同样可以从线性代数的角度理解．如上文所述，基 $B$ 对应的列向量是空间 $V$ 的一组基，它们也就对应着对应基的表示下空间 $V$ 的一组坐标轴．因此，转轴的过程，就是将某条坐标轴旋转到新的位置的过程．
+???+ tip "«Xoay trục»"
+    Tên gọi «xoay trục» cũng có thể được hiểu từ góc độ đại số tuyến tính. Như đã nêu ở trên, các vector cột tương ứng với cơ sở $B$ là một cơ sở của không gian $V$, và chúng cũng tương ứng với một hệ trục tọa độ của không gian $V$ dưới biểu diễn của cơ sở tương ứng. Do đó, quá trình xoay trục chính là quá trình xoay một trục tọa độ nào đó sang vị trí mới.
 
-为了确定需要添加的基变量，可以将目标函数利用非基变量表示为
+Để xác định biến cơ sở cần thêm vào, có thể biểu diễn hàm mục tiêu theo các biến phi cơ sở dưới dạng
 
 $$
 \begin{aligned}
@@ -200,64 +200,64 @@ c^Tx &= c^T_Bx_B + c^T_Nx_N \\
 \end{aligned}
 $$
 
-令 $x_N=0$，就得到目标函数在当前基本可行解处的价值 $z=c_B^TA_B^{-1}b$．表达式中的第二项的系数则表示 $x_N$ 改变时，目标函数的改变为
+Đặt $x_N=0$, ta thu được giá trị của hàm mục tiêu tại nghiệm cơ sở chấp nhận được hiện tại là $z=c_B^TA_B^{-1}b$. Hệ số của hạng tử thứ hai trong biểu thức biểu thị độ biến thiên của hàm mục tiêu khi $x_N$ thay đổi:
 
 $$
 \tilde c_N = \dfrac{\partial z}{\partial x_N} = c_N - A_N^T(A_B^{-1})^Tc_B.
 $$
 
-注意到 $c_B - A_B^T(A_B^{-1})^Tc_B = 0$，所以，可以记向量
+Lưu ý rằng $c_B - A_B^T(A_B^{-1})^Tc_B = 0$, nên có thể ký hiệu vector
 
 $$
 \tilde c = (\tilde c_B^T,\tilde c_N^T)^T = c - A^T(A_B^{-1})^Tc_B
 $$
 
-为线性规划问题在基本可行解 $x$ 处的 **约化成本**（reduced cost）．分量 $\tilde c_i<0$ 说明增加变量 $x_i$ 的值可以改进原问题的目标函数．这样的变量只能是一个非基变量，它称为本次转轴的 **入基变量**（entering variable）．因为在转轴后，$x_i$ 将变为基变量，不再恒设为零（但依然有可能等于零）．
+là **chi phí rút gọn** (reduced cost) của bài toán quy hoạch tuyến tính tại nghiệm cơ sở chấp nhận được $x$. Thành phần $\tilde c_i<0$ cho thấy việc tăng giá trị của biến $x_i$ có thể cải thiện hàm mục tiêu của bài toán ban đầu. Biến như vậy chỉ có thể là một biến phi cơ sở, và nó được gọi là **biến vào cơ sở** (entering variable) của lần xoay trục này. Bởi vì sau khi xoay trục, $x_i$ sẽ trở thành biến cơ sở và không còn luôn bằng không nữa (nhưng vẫn có khả năng bằng không).
 
-选择完入基变量后，还需选择要移除的旧基变量．为此，只需要确定，在增加 $x_i$ 的过程中，哪个现有的基变量最先变为零．将 $x_N=(x_i,x_{N\setminus\{i\}})=(x_i,0)$ 代入 $x_B$ 的表达式，就有
+Sau khi chọn xong biến vào cơ sở, còn cần chọn biến cơ sở cũ cần loại bỏ. Để làm điều này, chỉ cần xác định trong quá trình tăng $x_i$, biến cơ sở hiện có nào bằng không đầu tiên. Thay $x_N=(x_i,x_{N\setminus\{i\}})=(x_i,0)$ vào biểu thức của $x_B$, ta có
 
 $$
 x_B = A_B^{-1}b - A_B^{-1}A_ix_i.
 $$
 
-因此，$x_i$ 可以增加的最大量就等于
+Do đó, lượng tối đa mà $x_i$ có thể tăng lên bằng
 
 $$
 \theta = \min\left\{\dfrac{(A_B^{-1}b)_j}{(A_B^{-1}A_i)_j}:(A_B^{-1}A_i)_j>0\right\}.
 $$
 
-最先变为零的变量就是使得该表达式取得最小值的下标 $j$ 对应的基变量 $x_{B_j}$．它也是增加 $x_i$ 的过程中的「瓶颈」——继续增加 $x_i$ 将使得 $x_{B_j}$ 成为负值．这一变量就是本次转轴的 **出基变量**（leaving variable）．确定出基变量的方法称为 **最小比值检验**（minimum ratio test）．
+Biến bằng không đầu tiên chính là biến cơ sở $x_{B_j}$ tương ứng với chỉ số $j$ làm cho biểu thức này đạt giá trị nhỏ nhất. Nó cũng là «điểm nghẽn» trong quá trình tăng $x_i$ — tiếp tục tăng $x_i$ sẽ làm cho $x_{B_j}$ trở thành giá trị âm. Biến này chính là **biến ra khỏi cơ sở** (leaving variable) của lần xoay trục này. Phương pháp xác định biến ra khỏi cơ sở gọi là **kiểm tra tỷ số nhỏ nhất** (minimum ratio test).
 
-设入基变量为 $x_i$，出基变量为 $x_{i'}$．转轴之后，基变量就是 $x_{B\setminus\{i'\}\cup\{i\}}$，非基变量就是 $x_{N\setminus\{i\}\cup\{i'\}}$．
+Giả sử biến vào cơ sở là $x_i$, biến ra khỏi cơ sở là $x_{i'}$. Sau khi xoay trục, các biến cơ sở là $x_{B\setminus\{i'\}\cup\{i\}}$, còn các biến phi cơ sở là $x_{N\setminus\{i\}\cup\{i'\}}$.
 
-### 终止条件
+### Điều kiện dừng
 
-单纯形法，就是从一组基本可行解出发，不断进行转轴的过程．上一节对转轴的讨论并不是完整的，它忽略了一些特殊的情形．有些特殊情形对应着算法的终止，有些则需要额外的处理．
+Phương pháp đơn hình là quá trình xuất phát từ một nghiệm cơ sở chấp nhận được rồi liên tục thực hiện xoay trục. Thảo luận về xoay trục ở phần trước chưa đầy đủ vì đã bỏ qua một số trường hợp đặc biệt. Một số trường hợp đặc biệt tương ứng với việc thuật toán dừng lại, còn một số khác cần xử lý bổ sung.
 
-首先，入基变量未必存在，即 $\tilde c\ge 0$．此时，没有进一步改进最优价值的方法，这说明当前基本可行解就是最优解，算法终止．要严格地证明这一点，需要用到 [互补松弛条件](./linear-programming.md#互补松弛条件)．令 $y=(A_B^{-1})^Tc_B$．注意到，在算法的整个过程中，始终保持 $x$ 是可行解，且互补松弛条件成立，即
+Thứ nhất, biến vào cơ sở có thể không tồn tại, tức là $\tilde c\ge 0$. Khi đó, không còn cách nào cải thiện giá trị tối ưu thêm nữa, điều này chứng tỏ nghiệm cơ sở chấp nhận được hiện tại chính là nghiệm tối ưu và thuật toán kết thúc. Để chứng minh chặt chẽ điều này, cần sử dụng [điều kiện bù lỏng](./linear-programming.md#互补松弛条件). Đặt $y=(A_B^{-1})^Tc_B$. Lưu ý rằng trong suốt quá trình thuật toán, luôn duy trì $x$ là nghiệm chấp nhận được và điều kiện bù lỏng luôn thỏa mãn, tức là
 
 $$
 x^T(c-A^Ty) = \tilde c^Tx = \tilde c_B^Tx_B + \tilde c_N^Tx_N = 0.
 $$
 
-因此，只需要 $y$ 是对偶问题的可行解，即 $A^Ty\le c$，就能得到 $x$ 和 $y$ 分别是原问题和对偶问题的最优解这一结论．这个条件就是 $\tilde c\ge 0$，即不存在入基变量．
+Do đó, chỉ cần $y$ là nghiệm chấp nhận được của bài toán đối ngẫu, tức là $A^Ty\le c$, ta có thể suy ra kết luận rằng $x$ và $y$ lần lượt là nghiệm tối ưu của bài toán gốc và bài toán đối ngẫu. Điều kiện này chính là $\tilde c\ge 0$, tức không tồn tại biến vào cơ sở.
 
-???+ tip "「影子价格」"
-    向量 $y=(A_B^{-1})^Tc_B$ 常称为 **对偶向量**（dual vector）．当 $B$ 对应的基本可行解是原问题的最优解时，向量 $y$ 是对偶问题的最优解．因此，利用单纯形法求解原问题的最优解时，也会获得对偶问题的最优解．因为向量 $y$ 是当前价值关于约束常量的偏导数，即
+???+ tip "«Giá bóng»"
+    Vector $y=(A_B^{-1})^Tc_B$ thường được gọi là **vector đối ngẫu** (dual vector). Khi nghiệm cơ sở chấp nhận được tương ứng với $B$ là nghiệm tối ưu của bài toán gốc, vector $y$ là nghiệm tối ưu của bài toán đối ngẫu. Vì vậy, khi dùng phương pháp đơn hình để giải tìm nghiệm tối ưu của bài toán gốc, ta cũng thu được nghiệm tối ưu của bài toán đối ngẫu. Do vector $y$ là đạo hàm riêng của giá trị hiện tại theo hằng số ràng buộc, tức là
     
     $$
     \dfrac{\partial(c^Tx)}{\partial b} = (A_B^{-1})^Tc_B = y,
     $$
     
-    它也称为 **影子价格**（shadow price）．
+    nên nó còn được gọi là **giá bóng** (shadow price).
 
-其次，出基变量未必存在，即 $A_B^{-1}A_i\le 0$．此时，转轴的过程不存在任何「瓶颈」，也就是说，可以不断地通过增加 $x_i$ 的值来改进目标函数，使它趋于 $-\infty$．这说明给定的线性规划问题是无界的，算法终止．
+Thứ hai, biến ra khỏi cơ sở có thể không tồn tại, tức là $A_B^{-1}A_i\le 0$. Khi đó, quá trình xoay trục không tồn tại bất kỳ «điểm nghẽn» nào, nói cách khác, có thể liên tục cải thiện hàm mục tiêu bằng cách tăng giá trị của $x_i$, khiến nó tiến tới $-\infty$. Điều này cho thấy bài toán quy hoạch tuyến tính đã cho không bị chặn, và thuật toán kết thúc.
 
-最后，入基变量和出基变量的选择可能并非是唯一的．不恰当的选择方式可能会导致过多地转轴，甚至使得算法陷入循环，无法正常终止．这类情形的处理稍微复杂，需要应用一些 [转轴规则](#转轴规则) 以防止陷入循环并减少转轴次数．
+Cuối cùng, việc chọn biến vào cơ sở và biến ra khỏi cơ sở có thể không duy nhất. Cách chọn không phù hợp có thể dẫn đến quá nhiều lần xoay trục, thậm chí khiến thuật toán rơi vào vòng lặp vô hạn và không thể kết thúc bình thường. Việc xử lý các trường hợp này phức tạp hơn một chút, cần áp dụng một số [quy tắc xoay trục](#转轴规则) để tránh rơi vào vòng lặp và giảm số lần xoay trục.
 
-### 单纯形表
+### Bảng đơn hình
 
-具体实现转轴过程时，只需要维护每次转轴之后，线性规划问题的系数矩阵：
+Khi cài đặt cụ thể quá trình xoay trục, chỉ cần duy trì ma trận hệ số của bài toán quy hoạch tuyến tính sau mỗi lần xoay trục:
 
 $$
 \tilde T_B = 
@@ -272,7 +272,7 @@ A_B^{-1}b & A_B^{-1}A_N
 \end{pmatrix}.
 $$
 
-它对应着线性规划问题：
+Ma trận này tương ứng với bài toán quy hoạch tuyến tính:
 
 $$
 \begin{array}{rrrr}
@@ -281,39 +281,39 @@ $$
 \end{array}
 $$
 
-矩阵 $\tilde T_B$ 称为该线性规划问题相对于基 $B$ 的 **压缩单纯形表**（condensed simplex tableau）．表的左上角 $(\tilde T_B)_{00}$ 为当前解的价值（的相反数），第 $0$ 行、第 $i$ 列的量 $(\tilde T_B)_{0i}$ 为第 $i$ 个非基变量 $x_{N_i}$ 的约化成本，第 $j$ 行、第 $0$ 列的量 $(\tilde T_B)_{j0}$ 为第 $j$ 个基变量 $x_{B_j}$ 的值，而 $A_B^{-1}A_N$ 就是用非基变量 $x_N$ 表示基变量 $x_B$ 得到的表达式中的系数．
+Ma trận $\tilde T_B$ được gọi là **bảng đơn hình thu gọn** (condensed simplex tableau) của bài toán quy hoạch tuyến tính đối với cơ sở $B$. Phần tử ở góc trên bên trái $(\tilde T_B)_{00}$ là (số đối của) giá trị nghiệm hiện tại, phần tử ở hàng $0$, cột $i$ là $(\tilde T_B)_{0i}$ chính là chi phí rút gọn của biến phi cơ sở thứ $i$ là $x_{N_i}$, phần tử ở hàng $j$, cột $0$ là $(\tilde T_B)_{j0}$ chính là giá trị của biến cơ sở thứ $j$ là $x_{B_j}$, còn $A_B^{-1}A_N$ là các hệ số trong biểu thức biểu diễn các biến cơ sở $x_B$ theo các biến phi cơ sở $x_N$.
 
-容易看出，转轴需要的所有信息都可以从压缩单纯形表中直接获得．具体地，利用压缩单纯形表，单次转轴包括如下操作：
+Dễ thấy, mọi thông tin cần thiết cho việc xoay trục đều có thể lấy trực tiếp từ bảng đơn hình thu gọn. Cụ thể, sử dụng bảng đơn hình thu gọn, một lần xoay trục bao gồm các thao tác sau:
 
-1.  选取列 $i=1,\cdots,n-m$，使得 $(\tilde T_B)_{0i}<0$．如果不存在这样的 $i$，那么当前解就是最优解，量 $-(\tilde T_B)_{00}$ 就是最优价值．
-2.  选取行 $j=1,\cdots,m$，使得 $(\tilde T_B)_{ji}>0$ 且 $(\tilde T_B)_{j0}/(\tilde T_B)_{ji}$ 最小．如果不存在这样的 $j$，那么原问题无界．
-3.  令变量 $x_{N_i}$ 入基，变量 $x_{B_j}$ 出基，并更新单纯形表．
+1.  Chọn cột $i=1,\cdots,n-m$ sao cho $(\tilde T_B)_{0i}<0$. Nếu không tồn tại $i$ như vậy, thì nghiệm hiện tại là nghiệm tối ưu, và đại lượng $-(\tilde T_B)_{00}$ là giá trị tối ưu.
+2.  Chọn hàng $j=1,\cdots,m$ sao cho $(\tilde T_B)_{ji}>0$ và $(\tilde T_B)_{j0}/(\tilde T_B)_{ji}$ nhỏ nhất. Nếu không tồn tại $j$ như vậy, thì bài toán ban đầu không bị chặn.
+3.  Cho biến $x_{N_i}$ vào cơ sở, biến $x_{B_j}$ ra khỏi cơ sở, rồi cập nhật bảng đơn hình.
 
-现在，具体地讨论一下如何更新单纯形表．在更新单纯形表之前，第 $j$ 行表示等式
+Bây giờ, ta thảo luận chi tiết cách cập nhật bảng đơn hình. Trước khi cập nhật bảng đơn hình, hàng thứ $j$ biểu thị đẳng thức
 
 $$
 x_{B_j} = (\tilde T_B)_{j0} - \sum_{i=1}^{n-m}(\tilde T_B)_{ji}x_{N_i}.
 $$
 
-为了更新单纯形表，需要用 $x_{N\setminus\{N_i\}\cup\{B_j\}}$ 表示 $x_{N_i}$，也就是：
+Để cập nhật bảng đơn hình, cần biểu diễn $x_{N_i}$ theo $x_{N\setminus\{N_i\}\cup\{B_j\}}$, tức là:
 
 $$
 x_{N_i} = \dfrac{(\tilde T_B)_{j0}}{(\tilde T_B)_{ji}} - \dfrac{1}{(\tilde T_B)_{ji}}x_{B_j} - \sum_{i'\neq i}\dfrac{(\tilde T_B)_{ji'}}{(\tilde T_B)_{ji}}x_{N_{i'}}.
 $$
 
-将它代入其余的式子中，就得到
+Thay biểu thức này vào các phương trình còn lại, ta thu được
 
 $$
 x_{B_{j'}} = \left((\tilde T_B)_{j'0} - (\tilde T_B)_{j'i}\dfrac{(\tilde T_B)_{j0}}{(\tilde T_B)_{ji}}\right) + \dfrac{(\tilde T_B)_{j'i}}{(\tilde T_B)_{ji}}x_{B_j} - \sum_{i'\neq i}\left((\tilde T_B)_{j'i'}-(\tilde T_B)_{j'i}\dfrac{(\tilde T_B)_{ji'}}{(\tilde T_B)_{ji}}\right)x_{N_{i'}}.
 $$
 
-第 $0$ 行类似，只是等式左侧变为 $-z_B$．虽然式子看起来复杂，但是实现时，只需要分两步：
+Hàng $0$ cũng tương tự, chỉ khác là vế trái trở thành $-z_B$. Mặc dù công thức trông phức tạp, nhưng khi cài đặt chỉ cần chia làm hai bước:
 
-1.  更新第 $j$ 行，即令 $\alpha=(\tilde T_B)_{ji}$，再令第 $i$ 列数字为 $1$，然后将整行所有数字同除以 $\alpha$；
-2.  更新第 $j'\neq j$ 行，即令 $\beta=(\tilde T_B)_{j'i}$，再令第 $i$ 列数字为 $0$，然后将整行数字同时减去 $\beta$ 倍的第 $j$ 行数字．
+1.  Cập nhật hàng $j$: đặt $\alpha=(\tilde T_B)_{ji}$, đặt giá trị ở cột $i$ thành $1$, sau đó chia tất cả các số trên cả hàng đó cho $\alpha$;
+2.  Cập nhật hàng $j'\neq j$: đặt $\beta=(\tilde T_B)_{j'i}$, đặt giá trị ở cột $i$ thành $0$, sau đó trừ đi $\beta$ lần các số ở hàng $j$ khỏi các số trên cả hàng đó.
 
-???+ tip "「单纯形表」"
-    **单纯形表**（simplex tableau）指矩阵
+???+ tip "«Bảng đơn hình»"
+    **Bảng đơn hình** (simplex tableau) chỉ ma trận
     
     $$
     T_B = 
@@ -328,9 +328,9 @@ $$
     \end{pmatrix}.
     $$
     
-    相较于压缩单纯形表，它多了 $m$ 列，分别对应 $m$ 个基变量；而且，对应着第 $j$ 个基变量的列一定是 $e_j$，即该向量只在第 $j$ 行处取值为 $1$，其余行均为 $0$．因为这些列并没有提供多余的信息，所以在实现单纯形法时，常常省略这些列，这就得到了压缩单纯形表．
+    So với bảng đơn hình thu gọn, nó có thêm $m$ cột, tương ứng lần lượt với $m$ biến cơ sở; hơn nữa, cột tương ứng với biến cơ sở thứ $j$ chắc chắn là $e_j$, tức là vector này chỉ nhận giá trị $1$ tại hàng $j$, còn tất cả các hàng khác đều bằng $0$. Vì các cột này không cung cấp thêm thông tin dư thừa nào, nên khi cài đặt phương pháp đơn hình, người ta thường lược bỏ các cột này, từ đó thu được bảng đơn hình thu gọn.
     
-    利用单纯形表可以更方便地理解更新单纯形表的步骤．因为所有的单纯形表 $T_B$ 都可以由同一个矩阵 $T_0$ 左乘一个与基有关的可逆矩阵 $L_B$ 得到，即
+    Sử dụng bảng đơn hình giúp hiểu các bước cập nhật bảng đơn hình dễ dàng hơn. Bởi vì mọi bảng đơn hình $T_B$ đều có thể thu được bằng cách nhân bên trái cùng một ma trận $T_0$ với một ma trận khả nghịch $L_B$ phụ thuộc vào cơ sở, tức là
     
     $$
     T_B=
@@ -349,21 +349,21 @@ $$
     \end{pmatrix}=L_BT_0,
     $$
     
-    所以，这些单纯形表和 $T_0$ 之间可以通过若干次 [初等行变换](./linear-algebra/elementary-operations.md) 相互转化．因此，在更新单纯形表时，只需要施行初等行变换，使得入基变量对应列变为 $e_j$ 即可．由此，所需要的操作迁移到压缩单纯形表上，就是上文给出的步骤．
+    nên các bảng đơn hình này và $T_0$ có thể chuyển đổi qua lại thông qua một số phép [biến đổi sơ cấp theo hàng](./linear-algebra/elementary-operations.md). Do đó, khi cập nhật bảng đơn hình, chỉ cần thực hiện các phép biến đổi sơ cấp theo hàng sao cho cột tương ứng với biến vào cơ sở trở thành $e_j$. Từ đó, khi chuyển các thao tác cần thiết này sang bảng đơn hình thu gọn, ta thu được đúng các bước đã nêu ở trên.
 
-更新压缩单纯形表的参考实现如下：
+Cài đặt tham khảo cho việc cập nhật bảng đơn hình thu gọn như sau:
 
-???+ example "参考实现"
+???+ example "Cài đặt tham khảo"
     ```cpp
     --8<-- "docs/math/code/simplex/simplex_0.cpp:pivot"
     ```
 
-由该实现可知，单次更新单纯形表的时间复杂度是 $O(mn)$ 的．稍后讨论 [转轴规则](#转轴规则) 时会说明，确定出基变量和入基变量的复杂度同样不会超过 $O(mn)$，因此，单次转轴的时间复杂度就是 $O(mn)$ 的．
+Từ cài đặt này có thể thấy, độ phức tạp thời gian của một lần cập nhật bảng đơn hình là $O(mn)$. Khi thảo luận về [quy tắc xoay trục](#转轴规则) ở phần sau sẽ giải thích rằng độ phức tạp để xác định biến ra khỏi cơ sở và biến vào cơ sở cũng không vượt quá $O(mn)$, do đó độ phức tạp thời gian của một lần xoay trục chính là $O(mn)$.
 
-为方便理解，此处列出前文所示例子中，利用压缩单纯形表计算的详细步骤．
+Để dễ hiểu hơn, dưới đây liệt kê chi tiết các bước tính toán bằng bảng đơn hình thu gọn trong ví dụ đã xét ở trên.
 
-???+ example "例子（续）"
-    初始时，压缩单纯形表如下所示：
+???+ example "Ví dụ (tiếp)"
+    Ban đầu, bảng đơn hình thu gọn như sau:
     
     $$
     \begin{array}{|l|c|ccc|}
@@ -379,7 +379,7 @@ $$
     \end{array}
     $$
     
-    根据第 $0$ 行的约化成本，可以选择 $x_1,x_2,x_3$ 入基．令 $x_1$ 入基．再根据最小比值检验，可以选择 $x_5,x_6$ 出基．令 $x_5$ 出基．相应地，更新压缩单纯形表如下：
+    Dựa vào chi phí rút gọn ở hàng $0$, có thể chọn $x_1,x_2,x_3$ vào cơ sở. Cho $x_1$ vào cơ sở. Tiếp theo dựa vào kiểm tra tỷ số nhỏ nhất, có thể chọn $x_5,x_6$ ra khỏi cơ sở. Cho $x_5$ ra khỏi cơ sở. Tương ứng, cập nhật bảng đơn hình thu gọn như sau:
     
     $$
     \begin{array}{|l|c|ccc|}
@@ -395,7 +395,7 @@ $$
     \end{array}
     $$
     
-    根据第 $0$ 行的约化成本，可以选择 $x_2,x_3$ 入基．令 $x_3$ 入基．再根据最小比值检验，可以选择 $x_4,x_1$ 出基．令 $x_4$ 出基．相应地，更新压缩单纯形表如下：
+    Dựa vào chi phí rút gọn ở hàng $0$, có thể chọn $x_2,x_3$ vào cơ sở. Cho $x_3$ vào cơ sở. Tiếp theo dựa vào kiểm tra tỷ số nhỏ nhất, có thể chọn $x_4,x_1$ ra khỏi cơ sở. Cho $x_4$ ra khỏi cơ sở. Tương ứng, cập nhật bảng đơn hình thu gọn như sau:
     
     $$
     \begin{array}{|l|c|ccc|}
@@ -411,7 +411,7 @@ $$
     \end{array}
     $$
     
-    根据第 $0$ 行的约化成本，只能选择 $x_2$ 入基．令 $x_2$ 入基．再根据最小比值检验，只能选择 $x_6$ 出基．令 $x_6$ 出基．利用前述初等行变换更新单纯形表如下：
+    Dựa vào chi phí rút gọn ở hàng $0$, chỉ có thể chọn $x_2$ vào cơ sở. Cho $x_2$ vào cơ sở. Tiếp theo dựa vào kiểm tra tỷ số nhỏ nhất, chỉ có thể chọn $x_6$ ra khỏi cơ sở. Cho $x_6$ ra khỏi cơ sở. Sử dụng phép biến đổi sơ cấp theo hàng đã nêu để cập nhật bảng đơn hình như sau:
     
     $$
     \begin{array}{|l|c|ccc|}
@@ -427,89 +427,89 @@ $$
     \end{array}
     $$
     
-    根据第 $0$ 行的约化成本，不存在入基变量．因此，当前解
+    Dựa vào chi phí rút gọn ở hàng $0$, không tồn tại biến vào cơ sở. Do đó, nghiệm hiện tại
     
     $$
     x=(4,4,4,0,0,0)^T
     $$
     
-    就是最优解，（最小化问题的）最优价值为 $-136$．
+    chính là nghiệm tối ưu, giá trị tối ưu (của bài toán cực tiểu hóa) là $-136$.
 
-除了利用单纯形表实现单纯形法之外，还可以使用修正单纯形法（revised simplex method），它改进了算法的时空复杂度，将单次更新的复杂度降低到 $O(m^2)$，在 $m\ll n$ 或 $A$ 是稀疏矩阵的情形下尤为高效．
+Ngoài việc sử dụng bảng đơn hình để cài đặt phương pháp đơn hình, còn có thể sử dụng phương pháp đơn hình hiệu chỉnh (revised simplex method). Nó cải thiện độ phức tạp thời gian và không gian của thuật toán, giảm độ phức tạp của một lần cập nhật xuống còn $O(m^2)$, đặc biệt hiệu quả trong trường hợp $m\ll n$ hoặc $A$ là ma trận thưa.
 
-## 几何背景
+## Cơ sở hình học
 
-本节介绍单纯形法的几何背景．
+Phần này giới thiệu cơ sở hình học của phương pháp đơn hình.
 
-对线性规划问题的可行域
+[Phân tích](./linear-programming.md#可行域与问题的解) về miền chấp nhận được của bài toán quy hoạch tuyến tính
 
 $$
 \mathcal D = \{x\in\mathbf R^n : Ax = b,~ x\ge 0\}
 $$
 
-的 [分析](./linear-programming.md#可行域与问题的解) 指出：
+chỉ ra rằng:
 
--   线性规划问题的最优解（如果存在）必然可以选取为可行域 $\mathcal D$ 的顶点．求解线性规划问题，就转化为在所有顶点解里找到价值函数最优的那个．
--   每个顶点的坐标，都可以通过求解 $n$ 个紧约束联立而成的方程组得到．对于标准形式的约束，所有 $m$ 个等式约束一定是紧的，剩下的 $n-m$ 个约束只能从非负约束中选取．选取这些非负约束作为紧约束，就相当于将相应的决策变量 $x_N$ 设为 $0$；相应地，方程组 $Ax = b$ 退化为关于剩余 $m$ 个决策变量 $x_B$ 的线性方程组 $A_Bx_B = b$．只要 $A_B$ 可逆，就可以解得 $x_B = A_B^{-1}b$．这就得到了一个解 $(x_B,x_N)=(A_B^{-1}b,0)$；如果 $x_B\ge 0$，这就是 $\mathcal D$ 的一个顶点坐标．
+-   Nghiệm tối ưu của bài toán quy hoạch tuyến tính (nếu tồn tại) tất yếu có thể được chọn là một đỉnh của miền chấp nhận được $\mathcal D$. Giải bài toán quy hoạch tuyến tính quy về việc tìm trong tất cả các nghiệm đỉnh nghiệm nào có hàm mục tiêu tối ưu nhất.
+-   Tọa độ của mỗi đỉnh đều có thể thu được bằng cách giải hệ phương trình gồm $n$ ràng buộc chặt ghép lại. Đối với các ràng buộc ở dạng chuẩn, toàn bộ $m$ ràng buộc đẳng thức chắc chắn là chặt, $n-m$ ràng buộc còn lại chỉ có thể chọn từ các ràng buộc không âm. Việc chọn các ràng buộc không âm này làm ràng buộc chặt tương đương với việc đặt các biến quyết định tương ứng $x_N$ bằng $0$; tương ứng, hệ phương trình $Ax = b$ suy biến thành hệ phương trình tuyến tính $A_Bx_B = b$ đối với $m$ biến quyết định còn lại $x_B$. Chỉ cần $A_B$ khả nghịch, ta có thể giải ra $x_B = A_B^{-1}b$. Điều này cho ta một nghiệm $(x_B,x_N)=(A_B^{-1}b,0)$; nếu $x_B\ge 0$, đây chính là tọa độ của một đỉnh thuộc $\mathcal D$.
 
-容易看出，顶点解的概念，和前文定义的基本可行解是一致的．因此，只要在所有基本可行解内找到最优的那个，就能获得原问题的最优解．虽然这大幅简化了问题，但是，可行域的顶点的个数可能是指数级的，穷举并不现实．
+Dễ thấy, khái niệm nghiệm đỉnh hoàn toàn trùng khớp với nghiệm cơ sở chấp nhận được đã định nghĩa ở trên. Vì vậy, chỉ cần tìm nghiệm tối ưu nhất trong tất cả các nghiệm cơ sở chấp nhận được, ta sẽ thu được nghiệm tối ưu của bài toán ban đầu. Mặc dù điều này đơn giản hóa bài toán đi rất nhiều, nhưng số lượng đỉnh của miền chấp nhận được có thể là cấp số mũ, nên việc duyệt vét cạn là không thực tế.
 
-为了解决这一困难，可以考虑沿着可行域的 [边](./linear-programming.md#可行域与问题的解) 移动，从一个顶点移动到与之相邻的顶点．因为相邻的顶点必定位于同一条边上，所以，它们至少满足 $n-1$ 条相同的紧约束．也就是说，相邻的顶点对应的紧约束能且仅能相差一个．因此，对于一个基本可行解 $x$，只要将它的一个基变量换成一个非基变量，就能得到一个 **相邻的**（adjacent）基本可行解 $x'$．这正是转轴操作．
+Để khắc phục khó khăn này, có thể xem xét di chuyển dọc theo các [cạnh](./linear-programming.md#可行域与问题的解) của miền chấp nhận được, đi từ một đỉnh sang một đỉnh kề với nó. Vì hai đỉnh kề nhau chắc chắn nằm trên cùng một cạnh, nên chúng thỏa mãn chung ít nhất $n-1$ ràng buộc chặt giống nhau. Nói cách khác, các ràng buộc chặt tương ứng với hai đỉnh kề nhau có thể và chỉ có thể khác nhau đúng một ràng buộc. Do đó, đối với một nghiệm cơ sở chấp nhận được $x$, chỉ cần đổi một biến cơ sở của nó thành một biến phi cơ sở, ta sẽ thu được một nghiệm cơ sở chấp nhận được **kề** (adjacent) là $x'$. Đây chính là thao tác xoay trục.
 
-因此，单纯形法从一个基本可行解出发，不断转轴以改进目标函数，相当于在可行域上从相应的顶点出发，不断向相邻顶点移动，改进目标函数．
+Vì vậy, việc phương pháp đơn hình xuất phát từ một nghiệm cơ sở chấp nhận được rồi liên tục xoay trục để cải thiện hàm mục tiêu tương đương với việc trên miền chấp nhận được, xuất phát từ đỉnh tương ứng và liên tục di chuyển sang các đỉnh kề để cải thiện hàm mục tiêu.
 
-???+ example "例子（续）"
-    本文讨论的例子中，可行域是一个有五个顶点的三维多面体，如下图所示：
+???+ example "Ví dụ (tiếp)"
+    Trong ví dụ được thảo luận ở bài viết này, miền chấp nhận được là một khối đa diện ba chiều có năm đỉnh, như hình dưới đây:
     
     ![](./images/simplex-geo.svg)
     
-    前述求解过程，从几何直观上看，就对应着多面体的顶点间的如下路径：
+    Quá trình giải ở trên, nhìn từ trực quan hình học, tương ứng với đường đi sau đây giữa các đỉnh của khối đa diện:
     
     $$
     (0,0,0) \rightarrow (10,0,0) \rightarrow (0,0,10) \rightarrow (4,4,4).
     $$
 
-## 实现细节
+## Chi tiết cài đặt
 
-利用单纯形表，已经能够求解许多线性规划问题．然而，对于最一般的情形，单纯形法中仍有许多细节值得深入探讨．
+Sử dụng bảng đơn hình đã có thể giải được nhiều bài toán quy hoạch tuyến tính. Tuy nhiên, đối với trường hợp tổng quát nhất, vẫn còn nhiều chi tiết trong phương pháp đơn hình đáng được đi sâu tìm hiểu.
 
-### 松弛形式
+### Dạng bù
 
-将一般形式的线性规划问题转化为标准形式的 [方法](./linear-programming.md#标准形式) 已经讨论过了．但是，为了方便利用单纯形法求解，还需要保证系数矩阵 $A$ 满秩．虽然先转换为标准形式再消去线性相关的约束的方法是可行的，但是为了求解简便，通常采用如下策略：
+[Phương pháp](./linear-programming.md#标准形式) chuyển bài toán quy hoạch tuyến tính dạng tổng quát về dạng chuẩn đã được thảo luận trước đó. Tuy nhiên, để thuận tiện cho việc giải bằng phương pháp đơn hình, còn cần đảm bảo ma trận hệ số $A$ đủ hạng. Mặc dù cách chuyển sang dạng chuẩn trước rồi khử các ràng buộc phụ thuộc tuyến tính vẫn khả thi, nhưng để giải đơn giản hơn, người ta thường áp dụng chiến lược sau:
 
-1.  将线性规划问题转化为 **不等式形式**（inequality form），即 $\min\{c^Tx : Ax \le b,~ x \ge 0\}$ 的形式；
-2.  通过添加松弛变量 $s$，将问题转化为标准形式：$\min\{c^Tx : Ax + s = b,~ x\ge 0,~ s \ge 0\}$．
+1.  Chuyển bài toán quy hoạch tuyến tính về **dạng bất đẳng thức** (inequality form), tức là dạng $\min\{c^Tx : Ax \le b,~ x \ge 0\}$;
+2.  Bằng cách thêm các biến bù $s$, chuyển bài toán về dạng chuẩn: $\min\{c^Tx : Ax + s = b,~ x\ge 0,~ s \ge 0\}$.
 
-这样做的好处是，最终得到的标准形式的系数矩阵 $(A,I)$ 总是满秩的，且总是存在（未必可行的）基本解 $(x,s)=(0,b)$．这种特殊的标准形式也称为 **松弛形式**（slack form）．
+Lợi ích của cách làm này là ma trận hệ số $(A,I)$ của dạng chuẩn thu được cuối cùng luôn đủ hạng, và luôn tồn tại một nghiệm cơ sở (chưa chắc chấp nhận được) là $(x,s)=(0,b)$. Dạng chuẩn đặc biệt này còn được gọi là **dạng bù** (slack form).
 
-### 初始基本可行解
+### Nghiệm cơ sở chấp nhận được ban đầu
 
-前文描述的单纯形法总是假定已知一组基本可行解．有些时候，很容易找到一组基本可行解．例如，如果上述松弛形式中 $b\ge 0$，那么，$(x,s)=(0,b)$ 就是一组基本可行解．这就是前文的数值例子里遇到的情形．
+Phương pháp đơn hình mô tả ở trên luôn giả định đã biết trước một nghiệm cơ sở chấp nhận được. Đôi khi, rất dễ tìm được một nghiệm cơ sở chấp nhận được. Ví dụ, nếu trong dạng bù nêu trên có $b\ge 0$, thì $(x,s)=(0,b)$ chính là một nghiệm cơ sở chấp nhận được. Đây chính là trường hợp gặp phải trong ví dụ số học ở trên.
 
-对于一般的情形，可以采用 **两阶段法**（two-phase method）．两阶段法中，需要做两次单纯形法．第一阶段求解一个可行性线性规划问题，获得原问题的一个基本可行解．第二阶段从这个基本可行解出发，应用单纯形法求解原问题．
+Đối với trường hợp tổng quát, có thể áp dụng **phương pháp hai pha** (two-phase method). Trong phương pháp hai pha, cần chạy phương pháp đơn hình hai lần. Pha thứ nhất giải một bài toán quy hoạch tuyến tính kiểm tra tính chấp nhận được để thu được một nghiệm cơ sở chấp nhận được của bài toán gốc. Pha thứ hai xuất phát từ nghiệm cơ sở chấp nhận được này, áp dụng phương pháp đơn hình để giải bài toán gốc.
 
-假设有标准形式的问题 $\min\{c^Tx : Ax = b \ge 0,~ x\ge 0\}$．在第一阶段中，需要求解问题
+Giả sử có bài toán dạng chuẩn $\min\{c^Tx : Ax = b \ge 0,~ x\ge 0\}$. Trong pha thứ nhất, cần giải bài toán
 
 $$
 \min\{1^Tx_a : Ax + x_a = b,~ x\ge 0,~ x_a\ge 0\}.
 $$
 
-这本质是可行性线性规划问题，其中，新添加的变量 $x_a$ 也称为 **人工变量**（artificial variable）．它一定有基本可行解 $(x,x_a)=(0,b)$，所以可以直接用单纯形法求解．如果该问题的最优价值严格大于 $0$，那么，就不存在 $x\ge 0$ 使得 $Ax=b$，也就是说，原问题不可行．如果该问题的最优价值等于 $0$，那么，它的最优解中人工变量只能是零．如果仍有一些人工变量是基变量，可以通过若干次转轴将它们出基．最后，当所有人工变量都是非基变量时，第一阶段得到的基本解就可以用作第二阶段的初始基本可行解．
+Về bản chất, đây là bài toán quy hoạch tuyến tính kiểm tra tính chấp nhận được, trong đó các biến mới thêm vào $x_a$ còn được gọi là **biến giả** (artificial variable). Nó chắc chắn có nghiệm cơ sở chấp nhận được là $(x,x_a)=(0,b)$, nên có thể giải trực tiếp bằng phương pháp đơn hình. Nếu giá trị tối ưu của bài toán này lớn hơn hẳn $0$, thì không tồn tại $x\ge 0$ sao cho $Ax=b$, tức là bài toán gốc vô nghiệm (không chấp nhận được). Nếu giá trị tối ưu của bài toán này bằng $0$, thì trong nghiệm tối ưu của nó, các biến giả chỉ có thể bằng không. Nếu vẫn còn một số biến giả là biến cơ sở, có thể đưa chúng ra khỏi cơ sở bằng một vài lần xoay trục. Cuối cùng, khi tất cả các biến giả đều là biến phi cơ sở, nghiệm cơ sở thu được ở pha thứ nhất có thể dùng làm nghiệm cơ sở chấp nhận được ban đầu cho pha thứ hai.
 
-???+ note "不显式引入人工变量的第一阶段实现"
-    实现第一阶段时，没有必要显式地引入人工变量．对于任意选取的初始基 $B$，有
+???+ note "Cài đặt pha thứ nhất không cần đưa biến giả vào một cách tường minh"
+    Khi cài đặt pha thứ nhất, không nhất thiết phải đưa biến giả vào một cách tường minh. Với một cơ sở ban đầu $B$ được chọn tùy ý, ta có
     
     $$
     x_B + A_B^{-1}A_Nx_N = A_B^{-1}b.
     $$
     
-    如果 $(A_B^{-1}b)_j\ge 0$，那么无需引入人工变量；否则，需要额外引入人工变量 $x^{-}_{B_j}$，即
+    Nếu $(A_B^{-1}b)_j\ge 0$, thì không cần thêm biến giả; ngược lại, cần thêm biến giả $x^{-}_{B_j}$, tức là
     
     $$
     x_{B_j} - x^-_{B_j} + (A_B^{-1}A_N)_{(j)}x_N = (A_B^{-1}b)_j.
     $$
     
-    记下标集合 $L:=\{j:(A_B^{-1}b)_j<0\}$，那么一阶段的单纯形表都是如下单纯形表经过若干初等行变换得到的：
+    Ký hiệu tập chỉ số $L:=\{j:(A_B^{-1}b)_j<0\}$, khi đó bảng đơn hình ở pha một đều thu được từ bảng đơn hình sau đây thông qua một số phép biến đổi sơ cấp theo hàng:
     
     $$
     \begin{array}{|r|c|cccc|}
@@ -524,7 +524,7 @@ $$
     \end{array}
     $$
     
-    类似于将单纯形表简化为压缩单纯形表，可以将其适当地简化：（将 $x_{B_{L}}^-$ 行左乘以 $1^T$ 然后加到第 $0$ 行上，然后略去后三列）
+    Tương tự như việc rút gọn bảng đơn hình thành bảng đơn hình thu gọn, có thể rút gọn nó một cách thích hợp: (nhân bên trái hàng $x_{B_{L}}^-$ với $1^T$ rồi cộng vào hàng $0$, sau đó lược bỏ ba cột cuối)
     
     $$
     \begin{array}{|r|c|cccc|}
@@ -539,95 +539,95 @@ $$
     \end{array}
     $$
     
-    这与正常的压缩单纯形表大体一致，只是最后一行的变量上标记了负号，表示该行仍然含有人工变量，即原来的松弛变量仍然不可行．利用该表，转轴过程如下：
+    Bảng này về cơ bản giống với bảng đơn hình thu gọn thông thường, chỉ khác là các biến ở các hàng cuối được đánh dấu trừ, biểu thị hàng đó vẫn chứa biến giả, tức là biến bù ban đầu vẫn chưa chấp nhận được. Sử dụng bảng này, quá trình xoay trục như sau:
     
-    1.  如果 $L=\varnothing$，算法终止．
-    2.  否则，根据第 $0$ 行的约化成本为负这一条件选取入基变量 $x_{N_i}$．如果不存在，则原问题不可行，算法终止．
-    3.  再根据第 $i$ 列选取出基变量 $x_{B_j}$．仍然利用最小比值检验，但是要求同时保证当前的可行变量可行和当前的不可行变量不可行，即选取
+    1.  Nếu $L=\varnothing$, thuật toán kết thúc.
+    2.  Ngược lại, chọn biến vào cơ sở $x_{N_i}$ theo điều kiện chi phí rút gọn ở hàng $0$ là âm. Nếu không tồn tại, bài toán gốc vô nghiệm và thuật toán kết thúc.
+    3.  Tiếp theo chọn biến ra khỏi cơ sở $x_{B_j}$ dựa vào cột thứ $i$. Vẫn dùng kiểm tra tỷ số nhỏ nhất, nhưng yêu cầu đồng thời đảm bảo các biến đang chấp nhận được vẫn chấp nhận được và các biến đang không chấp nhận được vẫn không chấp nhận được, tức là chọn
     
         $$
         \arg\min_{j}\left\{\dfrac{(\tilde T_B)_{j0}}{(\tilde T_B)_{ji}}:(j\notin L\land(\tilde T_B)_{ji}>0)\lor(j\in L\land(\tilde T_B)_{ji}<0)\right\}
         $$
     
-        作为出基变量所在行．如果存在多个这样的出基变量，优先选取不可行的出基变量．
-    4.  令 $x_{N_i}$ 入基，$x_{B_j}$ 出基，并更新单纯形表．
-    5.  如果 $j\in L$，那么将 $j$ 移出 $L$（即取消该行的负号标记），并且将 $(\tilde T_B)_{0i}$ 加一．
+        làm hàng chứa biến ra khỏi cơ sở. Nếu tồn tại nhiều biến ra khỏi cơ sở như vậy, ưu tiên chọn biến ra khỏi cơ sở đang không chấp nhận được.
+    4.  Cho $x_{N_i}$ vào cơ sở, $x_{B_j}$ ra khỏi cơ sở, và cập nhật bảng đơn hình.
+    5.  Nếu $j\in L$, thì loại $j$ khỏi $L$ (tức là bỏ dấu trừ đánh dấu ở hàng đó), đồng thời cộng thêm $1$ vào $(\tilde T_B)_{0i}$.
     
-    之所以可以略去人工变量所在列，是因为如果它们仍然是基变量，那么它们对应的列就是 $e_j$，无需记录，而如果它们不再是基变量，那么它们就不会再次入基，也无需记录．人工变量出基时，需要替换成相应的非人工变量，这正是上述过程中最后一步的目的．
+    Sở dĩ có thể lược bỏ các cột chứa biến giả là vì nếu chúng vẫn là biến cơ sở, thì cột tương ứng của chúng chính là $e_j$, không cần lưu; còn nếu chúng không còn là biến cơ sở, thì chúng sẽ không bao giờ vào lại cơ sở nữa, cũng không cần lưu. Khi biến giả ra khỏi cơ sở, cần thay thế nó bằng biến không phải biến giả tương ứng, đây chính là mục đích của bước cuối cùng trong quá trình nêu trên.
     
-    参考实现如下：
+    Cài đặt tham khảo như sau:
     
-    ??? example "参考实现"
+    ??? example "Cài đặt tham khảo"
         ```cpp
         --8<-- "docs/math/code/simplex/simplex_0.cpp:initialize"
         ```
     
-    在一阶段开始前，额外添加一行用于记录一阶段的目标函数．转轴时，对整个表进行转轴，包括第二阶段的目标函数．这样，在第一阶段完成时，第二阶段的目标函数也一并相应地更新，可以直接开始二阶段的单纯形法．
+    Trước khi bắt đầu pha một, thêm một hàng phụ để lưu hàm mục tiêu của pha một. Khi xoay trục, thực hiện xoay trục trên toàn bộ bảng, bao gồm cả hàm mục tiêu của pha hai. Như vậy, khi pha một kết thúc, hàm mục tiêu của pha hai cũng được cập nhật tương ứng theo, có thể bắt đầu ngay phương pháp đơn hình của pha hai.
 
-两阶段法也可以通过一次单纯形法实现．只需要取充分大的正数 $M$，就可以通过直接求解问题
+Phương pháp hai pha cũng có thể được cài đặt thông qua một lần chạy phương pháp đơn hình. Chỉ cần lấy một số dương $M$ đủ lớn, ta có thể thu được nghiệm tối ưu của bài toán gốc bằng cách giải trực tiếp bài toán
 
 $$
-\min\{c^Tx + M1^Tx_a : Ax + x_a = b,~ x\ge 0,~ x_a\ge 0\}
+\min\{c^Tx + M1^Tx_a : Ax + x_a = b,~ x\ge 0,~ x_a\ge 0\}.
 $$
 
-得到原问题的最优解．实现时，并不会赋予 $M$ 具体的数值，而是将它视为一个未知的充分大的正数进行运算．这种方法称为 **大 $M$ 法**（big $M$ method）．
+Khi cài đặt, người ta không gán cho $M$ một giá trị số cụ thể, mà coi nó như một số dương chưa biết đủ lớn để tính toán. Phương pháp này được gọi là **phương pháp $M$ lớn** (big $M$ method).
 
-???+ warning "朴素算法的实际效率是指数级的"
-    因为松弛形式总是存在初始基本解，只是未必是可行的，所以，一种简单的寻找初始基本可行解的想法是，从一个不可行的基本解出发，反复利用转轴操作，将不可行的基变量出基，并选择对应行中同样为负的数字对应列的非基变量入基，直到所有基变量都是非负数为止．参考实现如下：
+???+ warning "Hiệu quả thực tế của thuật toán ngây thơ là cấp số mũ"
+    Vì dạng bù luôn tồn tại nghiệm cơ sở ban đầu, chỉ là chưa chắc chấp nhận được, nên một ý tưởng đơn giản để tìm nghiệm cơ sở chấp nhận được ban đầu là xuất phát từ một nghiệm cơ sở không chấp nhận được, lặp đi lặp lại thao tác xoay trục để đưa biến cơ sở không chấp nhận được ra khỏi cơ sở, đồng thời chọn biến phi cơ sở ở cột tương ứng với một số cũng âm trên hàng đó vào cơ sở, cho đến khi mọi biến cơ sở đều là số không âm. Cài đặt tham khảo như sau:
     
-    ??? example "参考实现"
+    ??? example "Cài đặt tham khảo"
         ```cpp
         --8<-- "docs/math/code/simplex/simplex_2.cpp:initialize"
         ```
     
-    这样做虽然简单，但是相较于两阶段法，它没有一个描述当前基的不可行程度的目标函数，所以缺乏明确的改进方向．实际测试可以发现，相较于通常只需要 $O(m)$ 的转轴次数的两阶段法或大 $M$ 法，这一朴素算法通常需要 $O(2^m)$ 的转轴次数，且当 $n,m$ 较大时容易陷入循环．虽然朴素算法的转轴次数中的常数很小，但是仅仅适用于 $n,m<50$ 的情形．
+    Cách làm này tuy đơn giản, nhưng so với phương pháp hai pha, nó không có một hàm mục tiêu mô tả mức độ không chấp nhận được của cơ sở hiện tại, nên thiếu phương hướng cải thiện rõ ràng. Thực nghiệm cho thấy, so với phương pháp hai pha hoặc phương pháp $M$ lớn thường chỉ cần $O(m)$ lần xoay trục, thuật toán ngây thơ này thường cần tới $O(2^m)$ lần xoay trục, và khi $n,m$ lớn rất dễ rơi vào vòng lặp vô hạn. Dù hằng số trong số lần xoay trục của thuật toán ngây thơ rất nhỏ, nhưng nó chỉ phù hợp với trường hợp $n,m<50$.
 
-### 转轴规则
+### Quy tắc xoay trục
 
-转轴时，如果出现多个可选的入基变量或出基变量，就需要用到 **转轴规则**（pivot rule）来决定选择哪个变量入基或出基．利用单纯形表，本节讨论的所有规则都能够在 $O(mn)$ 时间内找到入基和出基变量，因此，单次转轴的时间复杂度仍然是 $O(mn)$ 的．
+Khi xoay trục, nếu xuất hiện nhiều biến vào cơ sở hoặc biến ra khỏi cơ sở có thể chọn, thì cần dùng **quy tắc xoay trục** (pivot rule) để quyết định chọn biến nào vào hoặc ra khỏi cơ sở. Sử dụng bảng đơn hình, tất cả các quy tắc được thảo luận trong phần này đều có thể tìm được biến vào và biến ra khỏi cơ sở trong thời gian $O(mn)$, do đó độ phức tạp thời gian của một lần xoay trục vẫn là $O(mn)$.
 
-入基变量的选择往往决定了算法终止前转轴的次数．常见的规则如下：
+Việc chọn biến vào cơ sở thường quyết định số lần xoay trục trước khi thuật toán dừng. Các quy tắc phổ biến như sau:
 
--   选择最先找到的入基变量；
--   选择标号最小的入基变量；（Bland 规则的一部分）
--   选择约化成本绝对值（即 $|\tilde c_i|$）最大的入基变量；（Dantzig 规则）
--   选择单次转轴价值函数改进（即 $|\tilde c_i|\theta_i$）最大的入基变量；
--   选择对应着最陡的边的入基变量，即沿着边移动单位长度引起的价值函数改进（即 $|\tilde c_i|/\sqrt{1+\|A_B^{-1}A_i\|^2}$）最大；
--   随机选择一个入基变量．
+-   Chọn biến vào cơ sở tìm thấy đầu tiên;
+-   Chọn biến vào cơ sở có chỉ số nhỏ nhất; (một phần của quy tắc Bland)
+-   Chọn biến vào cơ sở có giá trị tuyệt đối chi phí rút gọn (tức $|\tilde c_i|$) lớn nhất; (quy tắc Dantzig)
+-   Chọn biến vào cơ sở có mức cải thiện hàm mục tiêu trong một lần xoay trục (tức $|\tilde c_i|\theta_i$) lớn nhất;
+-   Chọn biến vào cơ sở tương ứng với cạnh dốc nhất, tức là mức cải thiện hàm mục tiêu gây ra khi di chuyển một đơn vị độ dài dọc theo cạnh (tức $|\tilde c_i|/\sqrt{1+\|A_B^{-1}A_i\|^2}$) là lớn nhất;
+-   Chọn ngẫu nhiên một biến vào cơ sở.
 
-实践中，最陡边规则的效率最高[^steepest-edge]．通常认为，适当的转轴规则可以在大致 $2m$ 次转轴内得到大多数问题的最优解．但是，对于 Dantzig 规则、Bland 规则和最陡边规则等常见的确定性转轴规则，都存在特殊构造的例子[^klee-minty]，能够将转轴次数卡到指数级．某些随机化的转轴规则表现更好：Kalai 以及 Matoušek、Sharir 和 Welzl 提出的随机面（random facet）规则，期望转轴次数是次指数级的[^random-facet]；同时，这类规则在最坏情况下的期望转轴次数也存在次指数级的下界[^random-facet-lb]．目前仍不知道是否存在只需多项式次转轴的规则．这也正是单纯形法实践中运行效率相当优秀，但是理论最差复杂度至今没有多项式上界的原因．
+Trong thực tế, quy tắc cạnh dốc nhất cho hiệu quả cao nhất[^steepest-edge]. Thông thường người ta cho rằng một quy tắc xoay trục phù hợp có thể tìm được nghiệm tối ưu của hầu hết các bài toán trong khoảng $2m$ lần xoay trục. Tuy nhiên, đối với các quy tắc xoay trục tất định phổ biến như quy tắc Dantzig, quy tắc Bland và quy tắc cạnh dốc nhất, đều tồn tại các ví dụ được thiết kế đặc biệt[^klee-minty] có thể đẩy số lần xoay trục lên cấp số mũ. Một số quy tắc xoay trục ngẫu nhiên hóa thể hiện tốt hơn: quy tắc mặt ngẫu nhiên (random facet) do Kalai cũng như Matoušek, Sharir và Welzl đề xuất có số lần xoay trục kỳ vọng là dưới hàm mũ[^random-facet]; đồng thời, đối với loại quy tắc này cũng tồn tại cận dưới dưới hàm mũ cho số lần xoay trục kỳ vọng trong trường hợp xấu nhất[^random-facet-lb]. Hiện nay vẫn chưa biết liệu có tồn tại quy tắc nào chỉ cần số lần xoay trục đa thức hay không. Đây cũng chính là lý do phương pháp đơn hình có hiệu năng chạy trong thực tế khá xuất sắc, nhưng độ phức tạp lý thuyết trong trường hợp xấu nhất đến nay vẫn chưa có cận trên đa thức.
 
-出基变量的选择往往决定了算法是否会陷入循环．如果存在多组基对应着同一个基本可行解（即退化情形），那么，算法就有可能一直在这些基之间循环．这些情形并不常见，因此很多单纯形法的实现并不会指定出基变量的选择规则．常见的避免循环的规则有两种：
+Việc chọn biến ra khỏi cơ sở thường quyết định thuật toán có bị rơi vào vòng lặp vô hạn hay không. Nếu tồn tại nhiều cơ sở cùng tương ứng với một nghiệm cơ sở chấp nhận được (tức là trường hợp suy biến), thì thuật toán có khả năng lặp đi lặp lại mãi giữa các cơ sở này. Các trường hợp này không phổ biến, do đó nhiều cài đặt của phương pháp đơn hình không chỉ định quy tắc chọn biến ra khỏi cơ sở. Có hai quy tắc phổ biến để tránh vòng lặp:
 
--   Bland 规则：总是选择标号最小的入基变量和出基变量．
--   字典序规则：总是选择 $(A_B^{-1}A_i)_j>0$ 且
+-   Quy tắc Bland: luôn chọn biến vào cơ sở và biến ra khỏi cơ sở có chỉ số nhỏ nhất.
+-   Quy tắc thứ tự từ điển: luôn chọn biến ra khỏi cơ sở $x_{B_j}$ tương ứng với chỉ số hàng $j$ có $(A_B^{-1}A_i)_j>0$ và
 
     $$
     \left(\dfrac{(A_B^{-1}b)_j}{(A_B^{-1}A_i)_j},\dfrac{(A_B^{-1})_{j1}}{(A_B^{-1}A_i)_j},\cdots,\dfrac{(A_B^{-1})_{jm}}{(A_B^{-1}A_i)_j}\right)
     $$
 
-    字典序最小的行号 $j$ 对应的出基变量 $x_{B_j}$．入基变量的选择不重要．
+    nhỏ nhất theo thứ tự từ điển. Việc chọn biến vào cơ sở không quan trọng.
 
-    注意，如果线性规划问题是松弛形式的，那么这些量都可以从前文所述形式的单纯形表 $T_B$ 中直接找到；否则，可以在找到一组初始基本解（未必可行）后，利用这些初始基中的基变量对应列（顺序保持固定）的系数作为 $A_B^{-1}$ 的系数．
+    Lưu ý, nếu bài toán quy hoạch tuyến tính ở dạng bù, thì các đại lượng này đều có thể tìm trực tiếp từ bảng đơn hình $T_B$ ở dạng đã nêu ở trên; nếu không, sau khi tìm được một nghiệm cơ sở ban đầu (chưa chắc chấp nhận được), có thể dùng hệ số ở các cột tương ứng với các biến cơ sở trong cơ sở ban đầu này (giữ nguyên thứ tự cố định) làm các hệ số của $A_B^{-1}$.
 
-Bland 规则效率很低，因为规则本身对入基和出基变量的选择方法是一样的，这很容易造成同一个变量反复入基再出基．相对来说，字典序规则更为实用．字典序规则相当于对线性规划问题中的参数进行微扰[^lexico]，使得不存在退化的基本可行解，也就不存在循环的可能性．
+Quy tắc Bland có hiệu quả rất thấp, vì bản thân quy tắc có cách chọn biến vào cơ sở và biến ra khỏi cơ sở giống nhau, điều này rất dễ khiến cùng một biến liên tục vào rồi lại ra khỏi cơ sở. So với nó, quy tắc thứ tự từ điển thực dụng hơn. Quy tắc thứ tự từ điển tương đương với việc gây nhiễu vi mô lên các tham số trong bài toán quy hoạch tuyến tính[^lexico], khiến cho không tồn tại nghiệm cơ sở chấp nhận được bị suy biến, do đó cũng không tồn tại khả năng lặp vô hạn.
 
-## 参考实现
+## Cài đặt tham khảo
 
-本节提供一个基于压缩单纯形表的两阶段单纯形法的参考实现．
+Phần này cung cấp cài đặt tham khảo của phương pháp đơn hình hai pha dựa trên bảng đơn hình thu gọn.
 
-??? example "[Luogu P13337【模板】线性规划](https://www.luogu.com.cn/problem/P13337)"
+??? example "[Luogu P13337【Mẫu】Quy hoạch tuyến tính](https://www.luogu.com.cn/problem/P13337)"
     ```cpp
     --8<-- "docs/math/code/simplex/simplex_0.cpp:full-text"
     ```
 
-## 例题
+## Bài tập ví dụ
 
-???+ example "[「NOI2008」志愿者招募](https://www.luogu.com.cn/problem/P3980)"
-    总共 $n$ 天活动需要招募志愿者，其中，第 $i$ 天至少需要 $b_i$ 位志愿者．总有 $m$ 类志愿者，其中，第 $j$ 类志愿者可以服务的日期为连续区间 $[l_j,r_j]$，且单位招募成本为 $c_j$．求最优的招募方案，使得招募志愿者的成本最低．
+???+ example "[「NOI2008」Tuyển tình nguyện viên](https://www.luogu.com.cn/problem/P3980)"
+    Tổng cộng có $n$ ngày hoạt động cần tuyển tình nguyện viên, trong đó ngày thứ $i$ cần ít nhất $b_i$ tình nguyện viên. Có tất cả $m$ loại tình nguyện viên, trong đó loại tình nguyện viên thứ $j$ có thể phục vụ trong đoạn ngày liên tiếp $[l_j,r_j]$, và chi phí tuyển dụng đơn vị là $c_j$. Tìm phương án tuyển dụng tối ưu sao cho tổng chi phí tuyển tình nguyện viên là nhỏ nhất.
 
-??? note "解答"
-    设第 $j$ 类志愿者招募 $x_j$ 位．那么，可以列出线性规划问题为
+??? note "Lời giải"
+    Gọi số lượng tình nguyện viên loại thứ $j$ được tuyển là $x_j$. Khi đó, có thể lập bài toán quy hoạch tuyến tính là
     
     $$
     \begin{align*}
@@ -637,7 +637,7 @@ Bland 规则效率很低，因为规则本身对入基和出基变量的选择�
     \end{align*}
     $$
     
-    其中，系数
+    Trong đó, hệ số
     
     $$
     a_{ij} = 
@@ -647,7 +647,7 @@ Bland 规则效率很低，因为规则本身对入基和出基变量的选择�
     \end{cases}
     $$
     
-    原问题没有显然的初始可行解．因此，不妨考虑其 [对偶问题](./linear-programming.md#对偶问题)：
+    Bài toán gốc không có nghiệm chấp nhận được ban đầu hiển nhiên. Do đó, có thể xét [bài toán đối ngẫu](./linear-programming.md#对偶问题) của nó:
     
     $$
     \begin{align*}
@@ -657,37 +657,37 @@ Bland 规则效率很低，因为规则本身对入基和出基变量的选择�
     \end{align*}
     $$
     
-    通过添加松弛变量，容易得到一组初始可行解，可以直接略过一阶段，通过单纯形法求解．根据对偶原理，得到的解就是原问题的解．
+    Bằng cách thêm các biến bù, dễ dàng thu được một nghiệm chấp nhận được ban đầu, có thể bỏ qua trực tiếp pha một và giải bằng phương pháp đơn hình. Theo nguyên lý đối ngẫu, nghiệm thu được chính là nghiệm của bài toán gốc.
     
     ```cpp
     --8<-- "docs/math/code/simplex/simplex_1.cpp"
     ```
 
-## 习题
+## Bài tập
 
--   [Luogu P13337【模板】线性规划](https://www.luogu.com.cn/problem/P13337)
--   [UOJ#179. 线性规划](https://uoj.ac/problem/179)
--   [Luogu P4232 无意识之外的捉迷藏](https://www.luogu.com.cn/problem/P4232)
+-   [Luogu P13337【Mẫu】Quy hoạch tuyến tính](https://www.luogu.com.cn/problem/P13337)
+-   [UOJ#179. Quy hoạch tuyến tính](https://uoj.ac/problem/179)
+-   [Luogu P4232 Trò trốn tìm ngoài ý thức](https://www.luogu.com.cn/problem/P4232)
 -   [Codeforces 1430 G. Yet Another DAG Problem](https://codeforces.com/problemset/problem/1430/G)
 -   [AtCoder Beginner Contest 231 H - Minimum Coloring](https://atcoder.jp/contests/abc231/tasks/abc231_h)
 
-## 参考资料
+## Tài liệu tham khảo
 
--   [线性规划之单纯形法【超详解 + 图解】](https://www.cnblogs.com/ECJTUACM-873284962/p/7097864.html)
--   [2016 国家集训队论文](https://github.com/OI-wiki/libs/blob/master/%E9%9B%86%E8%AE%AD%E9%98%9F%E5%8E%86%E5%B9%B4%E8%AE%BA%E6%96%87/%E5%9B%BD%E5%AE%B6%E9%9B%86%E8%AE%AD%E9%98%9F2016%E8%AE%BA%E6%96%87%E9%9B%86.pdf)
--   算法导论
+-   [Phương pháp đơn hình trong quy hoạch tuyến tính【Giải thích siêu chi tiết + Minh họa】](https://www.cnblogs.com/ECJTUACM-873284962/p/7097864.html)
+-   [Luận văn Đội tuyển Quốc gia năm 2016](https://github.com/OI-wiki/libs/blob/master/%E9%9B%86%E8%AE%AD%E9%98%9F%E5%8E%86%E5%B9%B4%E8%AE%BA%E6%96%87/%E5%9B%BD%E5%AE%B6%E9%9B%86%E8%AE%AD%E9%98%9F2016%E8%AE%BA%E6%96%87%E9%9B%86.pdf)
+-   Introduction to Algorithms (CLRS)
 -   Matoušek, Jiří, and Bernd Gärtner. Understanding and using linear programming. Vol. 1. Berlin: Springer, 2007.
 -   Inayatullah, Syed, Nasir Touheed, and Muhammad Imtiaz. "A streamlined artificial variable free version of simplex method." PloS one 10, no. 3 (2015): e0116156.
 -   Floudas, Christodoulos A., and Panos M. Pardalos, eds. Encyclopedia of optimization. Springer Science & Business Media, 2008.
 
-[^notation]: 原则上，因为所有向量默认为列向量，$(x_B,x_N)$ 应该写作 $(x_B^T,x_N^T)^T$．但是为了简化记号，本文所有类似的情形都直接写作 $(x_B,x_N)$，而省略转置符号．
+[^notation]: Về nguyên tắc, vì mọi vector mặc định là vector cột, nên $(x_B,x_N)$ phải viết là $(x_B^T,x_N^T)^T$. Tuy nhiên để đơn giản hóa ký hiệu, mọi trường hợp tương tự trong bài viết này đều viết thẳng là $(x_B,x_N)$ và lược bỏ ký hiệu chuyển vị.
 
-[^steepest-edge]: 测试结果参见 Forrest, John J., and Donald Goldfarb. "Steepest-edge simplex algorithms for linear programming." Mathematical programming 57, no. 1 (1992): 341-374．
+[^steepest-edge]: Xem kết quả thử nghiệm tại Forrest, John J., and Donald Goldfarb. "Steepest-edge simplex algorithms for linear programming." Mathematical programming 57, no. 1 (1992): 341-374.
 
-[^klee-minty]: 一个经典的反例可以参见 Klee, Victor, and George J. Minty. "How good is the simplex algorithm." Inequalities 3, no. 3 (1972): 159-175．
+[^klee-minty]: Có thể xem một phản ví dụ kinh điển tại Klee, Victor, and George J. Minty. "How good is the simplex algorithm." Inequalities 3, no. 3 (1972): 159-175.
 
-[^random-facet]: Kalai, Gil. "A subexponential randomized simplex algorithm." In Proceedings of the twenty-fourth annual ACM symposium on Theory of computing, pp. 475-482. 1992；Matoušek, Jiří, Micha Sharir, and Emo Welzl. "A subexponential bound for linear programming." Algorithmica 16, no. 4 (1996): 498-516．
+[^random-facet]: Kalai, Gil. "A subexponential randomized simplex algorithm." In Proceedings of the twenty-fourth annual ACM symposium on Theory of computing, pp. 475-482. 1992; Matoušek, Jiří, Micha Sharir, and Emo Welzl. "A subexponential bound for linear programming." Algorithmica 16, no. 4 (1996): 498-516.
 
-[^random-facet-lb]: Friedmann, Oliver, Thomas Dueholm Hansen, and Uri Zwick. "Subexponential lower bounds for randomized pivoting rules for the simplex algorithm." In Proceedings of the forty-third annual ACM symposium on Theory of computing, pp. 283-292. 2011．
+[^random-facet-lb]: Friedmann, Oliver, Thomas Dueholm Hansen, and Uri Zwick. "Subexponential lower bounds for randomized pivoting rules for the simplex algorithm." In Proceedings of the forty-third annual ACM symposium on Theory of computing, pp. 283-292. 2011.
 
-[^lexico]: 详细的解释可以看 [这份讲义](https://misha.fish/archive/docs/3272-fall-2022/lecture8.pdf)．
+[^lexico]: Có thể xem giải thích chi tiết tại [tài liệu bài giảng này](https://misha.fish/archive/docs/3272-fall-2022/lecture8.pdf).

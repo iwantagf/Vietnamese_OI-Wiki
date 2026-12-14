@@ -1,28 +1,28 @@
 author: ChungZH, Yukimaikoriya, tigerruanyifan, isdanni, Saisyc, 383494, Tiphereth-A, XuYueming520
 
-## 简介
+## Giới thiệu
 
-**数论变换**（number-theoretic transform, NTT）是离散傅里叶变换（DFT）在数论基础上的实现；**快速数论变换**（fast number-theoretic transform, FNTT）是 [快速傅里叶变换](./fft.md)（FFT）在数论基础上的实现．
+**Biến đổi số học** (number-theoretic transform, NTT) là cách cài đặt biến đổi Fourier rời rạc (DFT) trên cơ sở lý thuyết số; **biến đổi số học nhanh** (fast number-theoretic transform, FNTT) là cách cài đặt [biến đổi Fourier nhanh](./fft.md) (FFT) trên cơ sở lý thuyết số.
 
-**数论变换** 是一种计算卷积（convolution）的快速算法．最常用算法就包括了前文提到的快速傅里叶变换．然而快速傅里叶变换具有一些实现上的缺点，举例来说，资料向量必须乘上复数系数的矩阵加以处理，而且每个复数系数的实部和虚部是一个正弦及余弦函数，因此大部分的系数都是浮点数，计算时需要对复数作浮点运算，计算量和误差都会较大．
+**Biến đổi số học** là một thuật toán nhanh để tính tích chập (convolution). Các thuật toán phổ biến nhất bao gồm biến đổi Fourier nhanh đã đề cập ở trên. Tuy nhiên, biến đổi Fourier nhanh có một số nhược điểm khi cài đặt; ví dụ, vector dữ liệu phải được nhân với ma trận hệ số phức để xử lý, và phần thực cũng như phần ảo của mỗi hệ số phức là một hàm sin và cos, do đó phần lớn các hệ số là số thực dấu phẩy động, khi tính toán cần thực hiện phép toán dấu phẩy động trên số phức, khiến khối lượng tính toán và sai số đều tương đối lớn.
 
-NTT 解决的是多项式乘法带模数的情况，可以说有些受模数的限制，数也比较大．目前最常见的模数是 998244353．
+NTT giải quyết trường hợp nhân đa thức có lấy modulo, có thể nói là hơi bị giới hạn bởi modulo và các số cũng khá lớn. Hiện nay modulo phổ biến nhất là 998244353.
 
-## 前置知识
+## Kiến thức tiên quyết
 
-学习数论变换需要前置知识：离散傅里叶变换、生成子群、[原根](../number-theory/primitive-root.md)、离散对数．相关知识可以在对应页面中学习，此处不再赘述．
+Để học biến đổi số học cần các kiến thức tiên quyết: biến đổi Fourier rời rạc, nhóm con sinh (generating subgroup), [căn nguyên thủy](../number-theory/primitive-root.md), logarit rời rạc. Các kiến thức liên quan có thể học ở các trang tương ứng, ở đây không trình bày lại.
 
-## 定义
+## Định nghĩa
 
-### 数论变换
+### Biến đổi số học
 
-在数学中，NTT 是关于任意 [环](../algebra/basic.md#环) 上的离散傅里叶变换（DFT）．在有限域的情况下，通常称为数论变换（NTT）．
+Trong toán học, NTT là biến đổi Fourier rời rạc (DFT) trên một [vành](../algebra/basic.md#环) bất kỳ. Trong trường hợp trường hữu hạn, nó thường được gọi là biến đổi số học (NTT).
 
-**数论变换**（NTT）是通过将离散傅里叶变换化为 $F={\mathbb {Z}/p}$，整数模质数 $p$．这是一个 **有限域**，只要 $n$ 整除 $p-1$，就存在本原 $n$ 次方根，所以我们有 $p=\xi n+1$ 对于正整数 $\xi$．具体来说，对于质数 $p=qn+1, (n=2^m)$，原根 $g$ 满足 $g^{qn} \equiv 1 \pmod p$, 将 $g_n=g^q\pmod p$ 看做 $\omega_n$ 的等价，则其满足相似的性质，比如 $g_n^n \equiv 1 \pmod p, g_n^{n/2} \equiv -1 \pmod p$．
+**Biến đổi số học** (NTT) được thực hiện bằng cách đưa biến đổi Fourier rời rạc về $F={\mathbb {Z}/p}$, tập số nguyên modulo số nguyên tố $p$. Đây là một **trường hữu hạn**; chỉ cần $n$ chia hết $p-1$ thì sẽ tồn tại căn bậc $n$ nguyên thủy, nên ta có $p=\xi n+1$ với số nguyên dương $\xi$. Cụ thể, với số nguyên tố $p=qn+1, (n=2^m)$, căn nguyên thủy $g$ thỏa mãn $g^{qn} \equiv 1 \pmod p$; coi $g_n=g^q\pmod p$ là tương đương của $\omega_n$, khi đó nó thỏa mãn các tính chất tương tự, chẳng hạn $g_n^n \equiv 1 \pmod p, g_n^{n/2} \equiv -1 \pmod p$.
 
-因为这里涉及到数论变换，所以 $N$（为了区分 FFT 中的 $n$，我们把这里的 $n$ 称为 $N$）可以比 FFT 中的 $n$ 大，但是只要把 $\frac{qN}{n}$ 看做这里的 $q$ 就行了，能够避免大小问题．
+Vì ở đây liên quan đến biến đổi số học nên $N$ (để phân biệt với $n$ trong FFT, ta gọi $n$ ở đây là $N$) có thể lớn hơn $n$ trong FFT, nhưng chỉ cần coi $\frac{qN}{n}$ là $q$ ở đây là được, có thể tránh được vấn đề kích thước.
 
-常见的有：
+Các trường hợp thường gặp gồm:
 
 $$
 p = 167772161 = 5 \times 2^{25}+1, g=3
@@ -44,44 +44,44 @@ $$
 p = 1004535809 = 479 \times 2^{21}+1, g=3
 $$
 
-就是 $g^{qn}$ 的等价 $\mathrm{e}^{2\pi \mathrm{i} n}$．
+Tức là $g^{qn}$ tương đương với $\mathrm{e}^{2\pi \mathrm{i} n}$.
 
-迭代到长度 $l$ 时 $g_l = g^{\frac{p-1}{l}}$，或者 $\omega_l = g_l = g_N^{\frac{N}{l}} = g^{\frac{p-1}{l}}$．
+Khi lặp đến độ dài $l$ thì $g_l = g^{\frac{p-1}{l}}$, hoặc $\omega_l = g_l = g_N^{\frac{N}{l}} = g^{\frac{p-1}{l}}$.
 
-## 快速数论变换
+## Biến đổi số học nhanh
 
-**快速数论变换**（FNTT）是数论变换（NTT）增加分治操作之后的快速算法．
+**Biến đổi số học nhanh** (FNTT) là thuật toán nhanh thu được sau khi bổ sung thao tác chia để trị vào biến đổi số học (NTT).
 
-快速数论变换使用的分治办法，与快速傅里叶变换使用的分治办法完全一致．这意味着，只需简单修改快速傅里叶变换的代码，即可得到快速数论变换的代码．
+Phương pháp chia để trị được sử dụng trong biến đổi số học nhanh hoàn toàn giống với phương pháp chia để trị của biến đổi Fourier nhanh. Điều này có nghĩa là chỉ cần chỉnh sửa đơn giản mã nguồn của biến đổi Fourier nhanh là có thể thu được mã nguồn của biến đổi số học nhanh.
 
-在算法竞赛中常提到的 NTT 一词，往往实际指的是快速数论变换，一般默认「数论变换」是指「快速数论变换」．
+Trong lập trình thi đấu, thuật ngữ NTT thường được nhắc đến thực chất ám chỉ biến đổi số học nhanh, và nhìn chung mặc định «biến đổi số học» là chỉ «biến đổi số học nhanh».
 
-这样简写的逻辑与快速傅里叶变换相似．事实上，「快速傅里叶变换」（FFT）一词指的是「快速离散傅里叶变换」（FDFT），但由于「快速」只能作用于离散，甚至是本原单位根阶数为 $2$ 的幂的特殊情形，不能作用于连续，因此「离散」一词被省略掉，FDFT 变为 FFT，即 FFT 永远指的是特殊的离散情形．
+Logic viết tắt này tương tự như biến đổi Fourier nhanh. Thực tế, thuật ngữ «biến đổi Fourier nhanh» (FFT) là chỉ «biến đổi Fourier rời rạc nhanh» (FDFT), nhưng vì «nhanh» chỉ có thể áp dụng cho trường hợp rời rạc, thậm chí là trường hợp đặc biệt mà bậc của căn đơn vị nguyên thủy là lũy thừa của $2$, chứ không thể áp dụng cho trường hợp liên tục, nên từ «rời rạc» bị lược bỏ, FDFT trở thành FFT, tức là FFT luôn ám chỉ trường hợp rời rạc đặc biệt.
 
-数论变换或快速数论变换是在取模意义下进行的操作，不存在连续的情形，永远是离散的，自然也无需提到离散一词．
+Biến đổi số học hoặc biến đổi số học nhanh là phép toán thực hiện theo nghĩa lấy modulo, không tồn tại trường hợp liên tục mà luôn là rời rạc, nên đương nhiên cũng không cần nhắc đến từ rời rạc.
 
-在算法领域，不进行提速的操作是无意义的．在快速傅里叶变换中介绍 DFT 一词，是因为 DFT 在信号处理、图像处理领域也有其他的具体应用，同时 DFT 也是 FFT 的原理或前置知识．
+Trong lĩnh vực thuật toán, các thao tác không tăng tốc thì không có nhiều ý nghĩa. Việc giới thiệu thuật ngữ DFT trong biến đổi Fourier nhanh là vì DFT còn có các ứng dụng cụ thể khác trong lĩnh vực xử lý tín hiệu, xử lý ảnh, đồng thời DFT cũng là nguyên lý hoặc kiến thức tiên quyết của FFT.
 
-若不引起混淆，常用 NTT 代指 FNTT．为避免混淆，下文区分 NTT 与 FNTT．
+Nếu không gây nhầm lẫn, NTT thường được dùng để thay cho FNTT. Để tránh nhầm lẫn, phần dưới đây phân biệt NTT và FNTT.
 
-DFT、FFT、NTT、FNTT 的具体关系是：
+Mối quan hệ cụ thể giữa DFT, FFT, NTT, FNTT là:
 
--   在 DFT 与 NTT 的基础上，增加分治操作，得到 FFT 与 FNTT．分治操作的办法与原理，可以参见快速傅里叶变换一文．
+-   Trên cơ sở của DFT và NTT, bổ sung thao tác chia để trị sẽ thu được FFT và FNTT. Phương pháp và nguyên lý của thao tác chia để trị có thể xem trong bài biến đổi Fourier nhanh.
 
--   在 DFT 与 FFT 的基础上，将复数加法与复数乘法替换为模 $p$ 意义下的加法和乘法，一般大小限制在 $0$ 到 $p-1$ 之间；将本原单位根改为模 $p$ 意义下的相同阶数的本原单位根，阶数为 $2$ 的幂，即可得到 NTT 与 FNTT．
+-   Trên cơ sở của DFT và FFT, thay phép cộng và phép nhân số phức bằng phép cộng và phép nhân theo modulo $p$, thường giới hạn giá trị trong khoảng từ $0$ đến $p-1$; đổi căn đơn vị nguyên thủy thành căn đơn vị nguyên thủy cùng bậc theo modulo $p$, với bậc là lũy thừa của $2$, thì sẽ thu được NTT và FNTT.
 
-由于替换的运算只涉及加法和乘法，因此 DFT、FFT、NTT、FNTT 拥有相同的原理，均在满足加法与乘法的环上进行，无需域上满足除法运算的更加严格的条件．
+Do các phép toán được thay thế chỉ liên quan đến phép cộng và phép nhân, nên DFT, FFT, NTT, FNTT có cùng nguyên lý, đều được thực hiện trên vành thỏa mãn phép cộng và phép nhân, không cần đến điều kiện chặt chẽ hơn là thỏa mãn phép chia trên trường.
 
-事实上，只要拥有原根，即群论中的生成元，该模数下的 NTT 或 FNTT 即可进行．考虑到模数为 $1$、$2$ 和 $4$ 的情形太小，不具有实际意义，对于奇素数 $p$ 和正整数 $\alpha$，只要给出模数为 $p^\alpha$ 和 $2p^\alpha$ 的原根 $g$，采用同样的办法，则 NTT 或 FNTT 仍然可以进行．
+Thực tế, chỉ cần có căn nguyên thủy, tức phần tử sinh trong lý thuyết nhóm, thì NTT hoặc FNTT theo modulo đó đều có thể thực hiện được. Xét thấy các trường hợp modulo $1$, $2$ và $4$ quá nhỏ, không có ý nghĩa thực tế, với số nguyên tố lẻ $p$ và số nguyên dương $\alpha$, chỉ cần cho trước căn nguyên thủy $g$ theo modulo $p^\alpha$ và $2p^\alpha$, áp dụng cùng phương pháp thì NTT hoặc FNTT vẫn có thể thực hiện được.
 
-## 模板
+## Code mẫu
 
 ??? example "[Library Checker - Convolution](https://judge.yosupo.jp/problem/convolution_mod)"
     ```cpp
     --8<-- "docs/math/code/poly/ntt/ntt_1.cpp"
     ```
 
-## 参考资料与拓展阅读
+## Tài liệu tham khảo và đọc thêm
 
 1.  [FWT（快速沃尔什变换）零基础详解 qaq（ACM/OI）](https://zhuanlan.zhihu.com/p/41867199)
 2.  [FFT（快速傅里叶变换）0 基础详解！附 NTT（ACM/OI）](https://zhuanlan.zhihu.com/p/40505277)

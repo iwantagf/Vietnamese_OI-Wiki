@@ -1,43 +1,43 @@
-## 定义
+## Định nghĩa
 
-Powerful Number（以下简称 PN）筛类似于杜教筛，或者说是杜教筛的一个扩展，可以拿来求一些积性函数的前缀和．
+Sàng Powerful Number (sau đây viết tắt là PN) tương tự như Sàng Đỗ Giáo (Dujiao), hay nói cách khác là một mở rộng của Sàng Đỗ Giáo, có thể dùng để tính tổng tiền tố của một số hàm nhân tính.
 
-**要求**：
+**Yêu cầu**:
 
--   存在一个函数 $g$ 满足：
-    -   $g$ 是积性函数．
-    -   $g$ 易求前缀和．
-    -   对于质数 $p$，$g(p) = f(p)$．
+-   Tồn tại một hàm $g$ thỏa mãn:
+    -   $g$ là hàm nhân tính.
+    -   $g$ dễ tính tổng tiền tố.
+    -   Với mọi số nguyên tố $p$, $g(p) = f(p)$.
 
-假设现在要求积性函数 $f$ 的前缀和 $F(n) = \sum_{i=1}^{n} f(i)$．
+Giả sử hiện tại cần tính tổng tiền tố của hàm nhân tính $f$: $F(n) = \sum_{i=1}^{n} f(i)$.
 
 ## Powerful Number
 
-**定义**：对于正整数 $n$，记 $n$ 的质因数分解为 $n = \prod_{i=1}^{m} p_{i}^{e_{i}}$．$n$ 是 PN 当且仅当 $\forall 1 \le i \le m, e_{i} > 1$．
+**Định nghĩa**: Với số nguyên dương $n$, ký hiệu phân tích thừa số nguyên tố của $n$ là $n = \prod_{i=1}^{m} p_{i}^{e_{i}}$. $n$ là PN khi và chỉ khi $\forall 1 \le i \le m, e_{i} > 1$.
 
-**性质 1**：所有 PN 都可以表示成 $a^{2}b^{3}$ 的形式．
+**Tính chất 1**: Mọi PN đều có thể biểu diễn dưới dạng $a^{2}b^{3}$.
 
-**证明**：若 $e_i$ 是偶数，则将 $p_{i}^{e_{i}}$ 合并进 $a^{2}$ 里；若 $e_i$ 为奇数，则先将 $p_{i}^{3}$ 合并进 $b^{3}$ 里，再将 $p_{i}^{e_{i}-3}$ 合并进 $a^{2}$ 里．
+**Chứng minh**: Nếu $e_i$ là số chẵn, ta gộp $p_{i}^{e_{i}}$ vào $a^{2}$; nếu $e_i$ là số lẻ, ta gộp $p_{i}^{3}$ vào $b^{3}$ trước, rồi gộp $p_{i}^{e_{i}-3}$ vào $a^{2}$.
 
-**性质 2**：$n$ 以内的 PN 至多有 $O(\sqrt{n})$ 个．
+**Tính chất 2**: Có tối đa $O(\sqrt{n})$ số PN không vượt quá $n$.
 
-**证明**：考虑枚举 $a$，再考虑满足条件的 $b$ 的个数，有 PN 的个数约等于
+**Chứng minh**: Xét việc duyệt $a$, sau đó xét số lượng $b$ thỏa mãn điều kiện, ta có số lượng PN xấp xỉ bằng
 
 $$
 \int_{1}^{\sqrt{n}} \sqrt[3]{\frac{n}{x^2}} \mathrm{d}x = O(\sqrt{n})
 $$
 
-那么如何求出 $n$ 以内所有的 PN 呢？线性筛找出 $\sqrt{n}$ 内的所有素数，再 DFS 搜索各素数的指数即可．由于 $n$ 以内的 PN 至多有 $O(\sqrt{n})$ 个，所以至多搜索 $O(\sqrt{n})$ 次．
+Vậy làm thế nào để tìm tất cả các PN không vượt quá $n$? Dùng sàng tuyến tính để tìm tất cả các số nguyên tố không vượt quá $\sqrt{n}$, sau đó dùng DFS tìm kiếm số mũ của từng số nguyên tố. Do có tối đa $O(\sqrt{n})$ số PN không vượt quá $n$, nên ta chỉ cần tìm kiếm tối đa $O(\sqrt{n})$ lần.
 
-## PN 筛
+## Sàng PN
 
-首先，构造出一个易求前缀和的积性函数 $g$，且满足对于素数 $p$，$g(p) = f(p)$．记 $G(n) = \sum_{i=1}^{n} g(i)$．
+Trước tiên, xây dựng một hàm nhân tính $g$ dễ tính tổng tiền tố, đồng thời thỏa mãn với mọi số nguyên tố $p$, $g(p) = f(p)$. Ký hiệu $G(n) = \sum_{i=1}^{n} g(i)$.
 
-然后，构造函数 $h = f / g$，这里的 $/$ 表示狄利克雷卷积除法．根据狄利克雷卷积的性质可以得知 $h$ 也为积性函数，因此 $h(1) = 1$．$f = g * h$，这里 $*$ 表示狄利克雷卷积．
+Tiếp theo, xây dựng hàm $h = f / g$, ở đây $/$ biểu thị phép chia tích chập Dirichlet. Theo tính chất của tích chập Dirichlet, ta biết $h$ cũng là hàm nhân tính, do đó $h(1) = 1$. Ta có $f = g * h$, ở đây $*$ biểu thị tích chập Dirichlet.
 
-对于素数 $p$，$f(p) = g(1)h(p) + g(p)h(1) = h(p) + g(p) \implies h(p) = 0$．根据 $h(p)=0$ 和 $h$ 是积性函数可以推出对于非 PN 的数 $n$ 有 $h(n) = 0$，即 $h$ 仅在 PN 处取有效值．
+Với số nguyên tố $p$, $f(p) = g(1)h(p) + g(p)h(1) = h(p) + g(p) \implies h(p) = 0$. Dựa vào $h(p)=0$ và việc $h$ là hàm nhân tính, có thể suy ra với số $n$ không phải PN thì $h(n) = 0$, tức là $h$ chỉ nhận giá trị hữu hiệu tại các PN.
 
-现在，根据 $f = g * h$ 有
+Bây giờ, theo $f = g * h$, ta có
 
 $$
 \begin{aligned}
@@ -50,45 +50,45 @@ F(n) &= \sum_{i = 1}^{n} f(i)\\
 \end{aligned}
 $$
 
-$O(\sqrt{n})$ 找出所有 PN，计算出所有 $h$ 的有效值．对于 $h$ 有效值的计算，只需要计算出所有 $h(p^c)$ 处的值，就可以根据 $h$ 为积性函数推出 $h$ 的所有有效值．现在对于每一个有效值 $d$，计算 $h(d)G\left(\left\lfloor \dfrac{n}{d} \right\rfloor\right)$ 并累加即可得到 $F(n)$．
+Tìm tất cả các PN trong $O(\sqrt{n})$, tính tất cả các giá trị hữu hiệu của $h$. Để tính các giá trị hữu hiệu của $h$, chỉ cần tính tất cả các giá trị tại $h(p^c)$, sau đó dựa vào tính chất hàm nhân tính của $h$ để suy ra toàn bộ giá trị hữu hiệu của $h$. Bây giờ với mỗi giá trị hữu hiệu $d$, tính $h(d)G\left(\left\lfloor \dfrac{n}{d} \right\rfloor\right)$ rồi cộng dồn lại sẽ thu được $F(n)$.
 
-下面考虑计算 $h(p^c)$，一共有两种方法：一种是直接推出 $h(p^c)$ 仅与 $p, c$ 有关的计算公式，再根据公式计算 $h(p^c)$；另一种是根据 $f = g * h$ 有 $f(p^c) = \sum_{i=0}^c g(p^i)h(p^{c-i})$，移项可得 $h(p^c) = f(p^c) - \sum_{i=1}^{c}g(p^i)h(p^{c-i})$，现在就可以枚举素数 $p$ 再枚举指数 $c$ 求解出所有 $h(p^c)$．
+Dưới đây xét việc tính $h(p^c)$, có tất cả hai cách: cách thứ nhất là suy ra trực tiếp công thức tính $h(p^c)$ chỉ phụ thuộc vào $p, c$, rồi tính $h(p^c)$ theo công thức; cách thứ hai là dựa vào $f = g * h$ có $f(p^c) = \sum_{i=0}^c g(p^i)h(p^{c-i})$, chuyển vế thu được $h(p^c) = f(p^c) - \sum_{i=1}^{c}g(p^i)h(p^{c-i})$, từ đó có thể duyệt số nguyên tố $p$ rồi duyệt số mũ $c$ để giải ra toàn bộ $h(p^c)$.
 
-### 过程
+### Quy trình
 
-1.  构造 $g$
-2.  构造快速计算 $G$ 的方法
-3.  计算 $h(p^c)$
-4.  搜索 PN，过程中累加答案
-5.  得到结果
+1.  Xây dựng $g$
+2.  Xây dựng phương pháp tính nhanh $G$
+3.  Tính $h(p^c)$
+4.  Tìm kiếm PN, cộng dồn đáp án trong quá trình tìm kiếm
+5.  Thu được kết quả
 
-对于第 3 步，可以直接根据公式计算，可以使用枚举法预处理打表，也可以搜索到了再临时推．
+Đối với bước 3, có thể tính trực tiếp theo công thức, có thể dùng phương pháp duyệt để tiền xử lý lưu bảng, hoặc khi tìm kiếm tới đâu mới suy ra tới đó.
 
-### 性质
+### Tính chất
 
-以使用第二种方法计算 $h(p^c)$ 为例进行分析．可以分为计算 $h(p^c)$ 和搜索两部分进行分析．
+Lấy cách thứ hai để tính $h(p^c)$ làm ví dụ để phân tích. Có thể chia thành hai phần là tính $h(p^c)$ và tìm kiếm để phân tích.
 
-对于第一部分，根据 $O(\sqrt{n})$ 内的素数个数为 $O\left(\dfrac{\sqrt{n}}{\log n}\right)$，每个素数 $p$ 的指数 $c$ 至多为 $\log n$，计算 $h(p^c)$ 需要循环 $(c - 1)$ 次，由此有第一部分的时间复杂度为 $O\left(\dfrac{\sqrt{n}}{\log n} \cdot \log n \cdot \log n\right) = O(\sqrt{n}\log{n})$，且这是一个宽松的上界．根据题目的不同还可以添加不同的优化，从而降低第一部分的时间复杂度．
+Đối với phần thứ nhất, do số lượng số nguyên tố trong phạm vi $O(\sqrt{n})$ là $O\left(\dfrac{\sqrt{n}}{\log n}\right)$, số mũ $c$ của mỗi số nguyên tố $p$ tối đa là $\log n$, và việc tính $h(p^c)$ cần lặp $(c - 1)$ lần, từ đó độ phức tạp thời gian của phần thứ nhất là $O\left(\dfrac{\sqrt{n}}{\log n} \cdot \log n \cdot \log n\right) = O(\sqrt{n}\log{n})$, và đây là một cận trên khá lỏng. Tùy theo từng bài toán mà có thể thêm các tối ưu hóa khác nhau để giảm độ phức tạp thời gian của phần thứ nhất.
 
-对于搜索部分，由于 $n$ 以内的 PN 至多有 $O(\sqrt{n})$ 个，所以至多搜索 $O(\sqrt{n})$ 次．对于每一个 PN，根据计算 $G$ 的方法不同，时间复杂度也不同．例如，假设计算 $G\left(\left\lfloor \dfrac{n}{d}\right\rfloor\right)$ 的时间复杂度为 $O(1)$，则第二部分的复杂度为 $O(\sqrt{n})$．
+Đối với phần tìm kiếm, do có tối đa $O(\sqrt{n})$ số PN không vượt quá $n$, nên ta tìm kiếm tối đa $O(\sqrt{n})$ lần. Với mỗi PN, tùy theo phương pháp tính $G$ khác nhau mà độ phức tạp thời gian cũng khác nhau. Ví dụ, giả sử độ phức tạp thời gian để tính $G\left(\left\lfloor \dfrac{n}{d}\right\rfloor\right)$ là $O(1)$, thì độ phức tạp của phần thứ hai là $O(\sqrt{n})$.
 
-特别地，若借助杜教筛计算 $G\left(\left\lfloor \dfrac{n}{d}\right\rfloor\right)$，则第二部分的时间复杂度为杜教筛的时间复杂度，即 $O(n^{\frac{2}{3}})$．因为若事先计算一次 $G(n)$，并且预先使用线性筛优化和用支持快速随机访问的数据结构（如 C++ 中的 `std::map` 和 `std::unordered_map`）记录较大的值，则杜教筛过程中用到的 $G\left(\left\lfloor \dfrac{n}{d}\right\rfloor\right)$ 都是线性筛中记录的或者 `std::map` 中记录的，这一点可以直接用程序验证．
+Đặc biệt, nếu dùng Sàng Đỗ Giáo để tính $G\left(\left\lfloor \dfrac{n}{d}\right\rfloor\right)$, thì độ phức tạp thời gian của phần thứ hai chính là độ phức tạp thời gian của Sàng Đỗ Giáo, tức là $O(n^{\frac{2}{3}})$. Bởi vì nếu tính trước $G(n)$ một lần, đồng thời tối ưu trước bằng sàng tuyến tính và dùng cấu trúc dữ liệu hỗ trợ truy cập ngẫu nhiên nhanh (như `std::map` và `std::unordered_map` trong C++) để lưu lại các giá trị lớn, thì các giá trị $G\left(\left\lfloor \dfrac{n}{d}\right\rfloor\right)$ được dùng trong quá trình Sàng Đỗ Giáo đều đã được lưu trong sàng tuyến tính hoặc trong `std::map`; điều này có thể kiểm chứng trực tiếp bằng chương trình.
 
-对于空间复杂度，其瓶颈在于存储 $h(p^c)$．若使用二维数组 $a$ 记录，$a_{i,j}$ 表示 $h(p_i^j)$ 的值，则空间复杂度为 $O\left(\dfrac{\sqrt{n}}{\log n} \cdot \log n\right) = O(\sqrt{n})$．
+Đối với độ phức tạp không gian, nút thắt cổ chai nằm ở việc lưu trữ $h(p^c)$. Nếu dùng mảng hai chiều $a$ để lưu, trong đó $a_{i,j}$ biểu thị giá trị của $h(p_i^j)$, thì độ phức tạp không gian là $O\left(\dfrac{\sqrt{n}}{\log n} \cdot \log n\right) = O(\sqrt{n})$.
 
-## 例题
+## Bài tập ví dụ
 
-### [Luogu P5325【模板】Min\_25 筛](https://www.luogu.com.cn/problem/P5325)
+### [Luogu P5325 [Mẫu] Sàng Min\_25](https://www.luogu.com.cn/problem/P5325)
 
-**题意**：给定积性函数 $f(p^k) = p^k(p^k-1)$，求 $\sum_{i=1}^{n} f(i)$．
+**Đề bài**: Cho hàm nhân tính $f(p^k) = p^k(p^k-1)$, hãy tính $\sum_{i=1}^{n} f(i)$.
 
-易得 $f(p) = p(p-1) = \operatorname{id}(p)\varphi(p)$，构造 $g(n) = \operatorname{id}(n)\varphi(n)$．
+Dễ thấy $f(p) = p(p-1) = \operatorname{id}(p)\varphi(p)$, xây dựng $g(n) = \operatorname{id}(n)\varphi(n)$.
 
-考虑使用杜教筛求 $G(n)$，根据 $(\operatorname{id}\cdot \varphi) * \operatorname{id} = \operatorname{id}_2$ 可得 $G(n)= \sum_{i=1}^{n} i^2 - \sum_{d=2}^{n} d \cdot G\left(\left\lfloor \dfrac{n}{d} \right\rfloor\right)$．
+Xét việc sử dụng Sàng Đỗ Giáo để tính $G(n)$, theo $(\operatorname{id}\cdot \varphi) * \operatorname{id} = \operatorname{id}_2$ ta thu được $G(n)= \sum_{i=1}^{n} i^2 - \sum_{d=2}^{n} d \cdot G\left(\left\lfloor \dfrac{n}{d} \right\rfloor\right)$.
 
-之后 $h(p^k)$ 的取值可以枚举计算，这种方法不再赘述．
+Sau đó giá trị của $h(p^k)$ có thể duyệt để tính, phương pháp này không trình bày lại nữa.
 
-此外，此题还可以直接求出 $h(p^k)$ 仅与 $p, k$ 有关的公式，过程如下：
+Ngoài ra, bài này còn có thể suy ra trực tiếp công thức $h(p^k)$ chỉ phụ thuộc vào $p, k$, quá trình như sau:
 
 $$
 \begin{aligned}
@@ -103,16 +103,16 @@ $$
 \end{aligned}
 $$
 
-再根据 $h(p) = 0$，通过累加法即可推出 $h(p^k) = (k-1)(p-1)p^k$．
+Lại dựa vào $h(p) = 0$, thông qua phép cộng dồn sai phân có thể suy ra $h(p^k) = (k-1)(p-1)p^k$.
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     --8<-- "docs/math/code/powerful-number/powerful-number_1.cpp"
     ```
 
-### [「LOJ #6053」简单的函数](https://loj.ac/problem/6053)
+### [「LOJ #6053」Hàm đơn giản](https://loj.ac/problem/6053)
 
-给定 $f(n)$：
+Cho $f(n)$:
 
 $$
 f(n) =
@@ -123,7 +123,7 @@ f(a)f(b) & n=ab \text{ and } a \perp b
 \end{cases}
 $$
 
-易得：
+Dễ thấy:
 
 $$
 f(p) =
@@ -133,7 +133,7 @@ p - 1 & \text{otherwise} \\
 \end{cases}
 $$
 
-构造 $g$ 为
+Xây dựng $g$ là
 
 $$
 g(n) =
@@ -143,9 +143,9 @@ g(n) =
 \end{cases}
 $$
 
-易证 $g(p) = f(p)$ 且 $g$ 为积性函数．
+Dễ chứng minh $g(p) = f(p)$ và $g$ là hàm nhân tính.
 
-下面考虑求 $G(n)$．
+Dưới đây xét việc tính $G(n)$.
 
 $$
 \begin{aligned}
@@ -156,9 +156,9 @@ G(n)
 \end{aligned}
 $$
 
-记 $S_1(n) = \sum_{i=1}^{n} \varphi(i)$，$S_2(n) = \sum_{i=1}^{n} \varphi(2i)$，则 $G(n) = S_1(n) + 2S_2\left(\left\lfloor \dfrac{n}{2} \right\rfloor\right)$．
+Ký hiệu $S_1(n) = \sum_{i=1}^{n} \varphi(i)$, $S_2(n) = \sum_{i=1}^{n} \varphi(2i)$, khi đó $G(n) = S_1(n) + 2S_2\left(\left\lfloor \dfrac{n}{2} \right\rfloor\right)$.
 
-当 $2 \mid n$ 时，有
+Khi $2 \mid n$, ta có
 
 $$
 \begin{aligned}
@@ -172,7 +172,7 @@ S_2(n)
 \end{aligned}
 $$
 
-当 $2 \nmid n$ 时，有
+Khi $2 \nmid n$, ta có
 
 $$
 \begin{aligned}
@@ -184,22 +184,22 @@ S_2(n)
 \end{aligned}
 $$
 
-综上，有 $S_2(n) = S_1(n) + S_2\left(\left\lfloor \dfrac{n}{2} \right\rfloor\right)$．
+Tổng hợp lại, ta có $S_2(n) = S_1(n) + S_2\left(\left\lfloor \dfrac{n}{2} \right\rfloor\right)$.
 
-$S_1$ 可以用杜教筛求，$S_2$ 直接按照公式推，这样 $G$ 也可以求出来了．
+$S_1$ có thể tính bằng Sàng Đỗ Giáo, $S_2$ suy ra trực tiếp theo công thức, như vậy $G$ cũng có thể tính được.
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     --8<-- "docs/math/code/powerful-number/powerful-number_2.cpp"
     ```
 
-## 习题
+## Bài tập
 
 -   [PE708 Twos are all you need](https://projecteuler.net/problem=708)
 -   [PE639 Summing a multiplicative function](https://projecteuler.net/problem=639)
 -   [PE484 Arithmetic Derivative](https://projecteuler.net/problem=484)
 
-## 参考资料
+## Tài liệu tham khảo
 
 -   [破壁人五号 - Powerful number 筛略解](https://www.cnblogs.com/wallbreaker5th/p/13901487.html)
 -   [command\_block - 杜教筛（+ 贝尔级数 + powerful number）](https://www.luogu.com.cn/blog/command-block/du-jiao-shai)

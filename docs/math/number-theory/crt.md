@@ -1,18 +1,18 @@
-## 引入
+## Giới thiệu
 
-> 「物不知数」问题：有物不知其数，三三数之剩二，五五数之剩三，七七数之剩二．问物几何？
+> Bài toán «Vật bất tri số» (Có vật không biết số lượng): Có một số vật không biết bao nhiêu, đếm từng ba thì dư hai, đếm từng năm thì dư ba, đếm từng bảy thì dư hai. Hỏi có bao nhiêu vật?
 
-即求满足以下条件的整数：除以 $3$ 余 $2$，除以 $5$ 余 $3$，除以 $7$ 余 $2$．
+Tức là tìm số nguyên thỏa mãn các điều kiện sau: chia $3$ dư $2$, chia $5$ dư $3$, chia $7$ dư $2$.
 
-该问题最早见于《孙子算经》中，并有该问题的具体解法．宋朝数学家秦九韶于 1247 年《数书九章》卷一、二《大衍类》对「物不知数」问题做出了完整系统的解答．上面具体问题的解答口诀由明朝数学家程大位在《算法统宗》中给出：
+Bài toán này xuất hiện lần đầu trong «Tôn Tử Toán Kinh» kèm theo lời giải cụ thể. Năm 1247, nhà toán học thời Tống là Tần Cửu Thiều trong quyển 1 và 2 «Đại Diễn Loại» của bộ sách «Số Thư Cửu Chương» đã đưa ra lời giải hoàn chỉnh và có hệ thống cho bài toán «Vật bất tri số». Bài thơ khẩu quyết giải bài toán cụ thể trên được nhà toán học thời Minh là Trình Đại Vị đưa ra trong «Toán Pháp Thống Tông»:
 
-> 三人同行七十希，五树梅花廿一支，七子团圆正半月，除百零五便得知．
+> Tam nhân đồng hành thất thập hi, ngũ thụ mai hoa nhập nhất chi, thất tử đoàn viên chính bán nguyệt, trừ bách linh ngũ tiện đắc tri. (Tạm dịch: Ba người cùng đi bảy mươi hiếm, năm cây hoa mai hăm mốt cành, bảy con đoàn tụ đúng nửa tháng, trừ một trăm linh năm ắt biết ngay.)
 
-$2\times 70+3\times 21+2\times 15=233=2\times 105+23$，故答案为 $23$．
+$2\times 70+3\times 21+2\times 15=233=2\times 105+23$, do đó đáp án là $23$.
 
-## 定义
+## Định nghĩa
 
-中国剩余定理 (Chinese Remainder Theorem, CRT) 可求解如下形式的一元线性同余方程组（其中 $n_1, n_2, \cdots, n_k$ 两两互质）：
+Định lý Thặng dư Trung Hoa (Chinese Remainder Theorem, CRT) có thể giải hệ phương trình đồng dư tuyến tính một ẩn có dạng như sau (trong đó $n_1, n_2, \cdots, n_k$ đôi một nguyên tố cùng nhau):
 
 $$
 \begin{cases}
@@ -23,18 +23,18 @@ x &\equiv a_k \pmod {n_k} \\
 \end{cases}
 $$
 
-上面的「物不知数」问题就是一元线性同余方程组的一个实例．
+Bài toán «Vật bất tri số» ở trên chính là một ví dụ của hệ phương trình đồng dư tuyến tính một ẩn.
 
-## 过程
+## Quy trình
 
-1.  计算所有模数的积 $n$；
-2.  对于第 $i$ 个方程：
-    1.  计算 $m_i=\frac{n}{n_i}$；
-    2.  计算 $m_i$ 在模 $n_i$ 意义下的 [逆元](./inverse.md)  $m_i^{-1}$；
-    3.  计算 $c_i=m_im_i^{-1}$（**不要对 $n_i$ 取模**）．
-3.  方程组在模 $n$ 意义下的唯一解为：$x=\sum_{i=1}^k a_ic_i \pmod n$．
+1.  Tính tích của tất cả các modulo $n$;
+2.  Đối với phương trình thứ $i$:
+    1.  Tính $m_i=\frac{n}{n_i}$;
+    2.  Tính [nghịch đảo modulo](./inverse.md) $m_i^{-1}$ của $m_i$ theo modulo $n_i$;
+    3.  Tính $c_i=m_im_i^{-1}$ (**không lấy dư theo $n_i$**).
+3.  Nghiệm duy nhất của hệ phương trình theo modulo $n$ là: $x=\sum_{i=1}^k a_ic_i \pmod n$.
 
-## 实现
+## Cài đặt
 
 === "C++"
     ```cpp
@@ -59,17 +59,17 @@ $$
             n = n * r[i]
         for i in range(1, k + 1):
             m = n // r[i]
-            # Exgcd 见扩展欧几里得算法页面，返回 (gcd, x, y)
+            # Xem Exgcd ở trang Thuật toán Euclid mở rộng, trả về (gcd, x, y)
             _, b, _ = Exgcd(m, r[i])  # b * m mod r[i] = 1
             ans = (ans + a[i] * m * b % n) % n
         return (ans % n + n) % n
     ```
 
-## 证明
+## Chứng minh
 
-我们需要证明上面算法计算所得的 $x$ 对于任意 $i=1,2,\cdots,k$ 满足 $x\equiv a_i \pmod {n_i}$．
+Ta cần chứng minh rằng giá trị $x$ tính được từ thuật toán trên thỏa mãn $x\equiv a_i \pmod {n_i}$ với mọi $i=1,2,\cdots,k$.
 
-当 $i\neq j$ 时，有 $m_j \equiv 0 \pmod {n_i}$，故 $c_j \equiv m_j \equiv 0 \pmod {n_i}$．又有 $c_i \equiv m_i \cdot (m_i^{-1} \bmod {n_i}) \equiv 1 \pmod {n_i}$，所以我们有：
+Khi $i\neq j$, ta có $m_j \equiv 0 \pmod {n_i}$, do đó $c_j \equiv m_j \equiv 0 \pmod {n_i}$. Mặt khác, $c_i \equiv m_i \cdot (m_i^{-1} \bmod {n_i}) \equiv 1 \pmod {n_i}$, vì vậy ta có:
 
 $$
 \begin{aligned}
@@ -80,25 +80,25 @@ x&\equiv \sum_{j=1}^k a_jc_j                      &\pmod {n_i} \\
 \end{aligned}
 $$
 
-即对于任意 $i=1,2,\cdots,k$，上面算法得到的 $x$ 总是满足 $x\equiv a_i \pmod{n_i}$，即证明了解同余方程组的算法的正确性．
+Nghĩa là với mọi $i=1,2,\cdots,k$, giá trị $x$ thu được từ thuật toán trên luôn thỏa mãn $x\equiv a_i \pmod{n_i}$, qua đó chứng minh được tính đúng đắn của thuật toán giải hệ phương trình đồng dư.
 
-因为我们没有对输入的 $a_i$ 作特殊限制，所以任何一组输入 $\{a_i\}$ 都对应一个解 $x$．另外，若 $x\neq y$，则总存在 $i$ 使得 $x$ 和 $y$ 在模 $n_i$ 下不同余．故系数列表 $\{a_i\}$ 与解 $x$ 之间是一一映射关系，方程组总是有唯一解．
+Do ta không đặt ràng buộc đặc biệt nào lên dữ liệu đầu vào $a_i$, nên bất kỳ bộ đầu vào $\{a_i\}$ nào cũng tương ứng với một nghiệm $x$. Ngoài ra, nếu $x\neq y$, thì luôn tồn tại $i$ sao cho $x$ và $y$ không đồng dư theo modulo $n_i$. Do đó tồn tại một song ánh (ánh xạ 1-1) giữa danh sách hệ số $\{a_i\}$ và nghiệm $x$, và hệ phương trình luôn có nghiệm duy nhất.
 
-## 解释
+## Giải thích
 
-下面演示 CRT 如何解「物不知数」问题．
+Dưới đây minh họa cách CRT giải bài toán «Vật bất tri số».
 
-1.  $n=3\times 5\times 7=105$；
-2.  三人同行 **七十** 希：$n_1=3, m_1=n/n_1=35, m_1^{-1}\equiv 2\pmod 3$，故 $c_1=35\times 2=70$；
-3.  五树梅花 **廿一** 支：$n_2=5, m_2=n/n_2=21, m_2^{-1}\equiv 1\pmod 5$，故 $c_2=21\times 1=21$；
-4.  七子团圆正 **半月**：$n_3=7, m_3=n/n_3=15, m_3^{-1}\equiv 1\pmod 7$，故 $c_3=15\times 1=15$；
-5.  所以方程组的唯一解为 $x\equiv 2\times 70+3\times 21+2\times 15\equiv 233\equiv 23 \pmod {105}$．（除 **百零五** 便得知）
+1.  $n=3\times 5\times 7=105$;
+2.  Tam nhân đồng hành **thất thập** hi: $n_1=3, m_1=n/n_1=35, m_1^{-1}\equiv 2\pmod 3$, do đó $c_1=35\times 2=70$;
+3.  Ngũ thụ mai hoa **nhập nhất** chi: $n_2=5, m_2=n/n_2=21, m_2^{-1}\equiv 1\pmod 5$, do đó $c_2=21\times 1=21$;
+4.  Thất tử đoàn viên chính **bán nguyệt**: $n_3=7, m_3=n/n_3=15, m_3^{-1}\equiv 1\pmod 7$, do đó $c_3=15\times 1=15$;
+5.  Vậy nghiệm duy nhất của hệ phương trình là $x\equiv 2\times 70+3\times 21+2\times 15\equiv 233\equiv 23 \pmod {105}$. (Trừ **bách linh ngũ** tiện đắc tri)
 
-## Garner 算法
+## Thuật toán Garner
 
-CRT 的另一个用途是用一组比较小的质数表示一个大的整数．
+Một công dụng khác của CRT là biểu diễn một số nguyên lớn bằng một tập hợp các số nguyên tố tương đối nhỏ.
 
-例如，若 $a$ 满足如下线性方程组，且 $a < \prod_{i=1}^k p_i$（其中 $p_i$ 为质数）：
+Ví dụ, nếu $a$ thỏa mãn hệ phương trình tuyến tính sau, và $a < \prod_{i=1}^k p_i$ (trong đó $p_i$ là các số nguyên tố):
 
 $$
 \begin{cases}
@@ -109,33 +109,33 @@ a &\equiv a_k \pmod {p_k} \\
 \end{cases}
 $$
 
-可以将 $a$ 写成以下形式（称作 $a$ 的混合基数表示）：
+Ta có thể viết $a$ dưới dạng sau (gọi là biểu diễn cơ số hỗn hợp của $a$):
 
 $$
 a = x_1 + x_2 p_1 + x_3 p_1 p_2 + \ldots + x_k p_1 \ldots p_{k-1}
 $$
 
-**Garner 算法** 将用来计算系数 $x_1, \ldots, x_k$．
+**Thuật toán Garner** được dùng để tính các hệ số $x_1, \ldots, x_k$.
 
-令 $r_{ij}$ 为 $p_i$ 在模 $p_j$ 意义下的 [逆](./inverse.md)：
+Gọi $r_{ij}$ là [nghịch đảo](./inverse.md) của $p_i$ theo modulo $p_j$:
 
 $$
 p_i \cdot r_{i,j} \equiv 1 \pmod{p_j}
 $$
 
-把 $a$ 代入我们得到的第一个方程：
+Thay $a$ vào phương trình thứ nhất ta thu được:
 
 $$
 a_1 \equiv x_1 \pmod{p_1}
 $$
 
-代入第二个方程得出：
+Thay vào phương trình thứ hai ta được:
 
 $$
 a_2 \equiv x_1 + x_2 p_1 \pmod{p_2}
 $$
 
-方程两边减 $x_1$，除 $p_1$ 后得
+Trừ $x_1$ ở cả hai vế của phương trình rồi chia cho $p_1$, ta được
 
 $$
 \begin{aligned}
@@ -145,13 +145,13 @@ $$
 \end{aligned}
 $$
 
-类似地，我们可以得到：
+Tương tự, ta có thể thu được:
 
 $$
 x_k=(\dots((a_k-x_1)r_{1,k}-x_2)r_{2,k}-\dots)r_{k-1,k} \bmod p_k
 $$
 
-??? note "实现"
+??? note "Cài đặt"
     === "C++"
         ```cpp
         for (int i = 0; i < k; ++i) {
@@ -175,7 +175,7 @@ $$
                     x[i] = x[i] + p[i]
         ```
 
-该算法的时间复杂度为 $O(k^2)$．实际上 Garner 算法并不要求模数为质数，只要求模数两两互质，我们有如下伪代码：
+Độ phức tạp thời gian của thuật toán này là $O(k^2)$. Thực tế thuật toán Garner không yêu cầu các modulo phải là số nguyên tố, mà chỉ cần các modulo đôi một nguyên tố cùng nhau, ta có mã giả như sau:
 
 $$
 \begin{array}{ll}
@@ -193,44 +193,44 @@ $$
 \end{array}
 $$
 
-可以发现在第六行中的计算过程对应上述混合基数的表示．
+Có thể thấy quá trình tính toán ở dòng thứ sáu tương ứng với biểu diễn cơ số hỗn hợp ở trên.
 
-## 应用
+## Ứng dụng
 
-某些计数问题或数论问题出于加长代码、增加难度、或者是一些其他原因，给出的模数：**不是质数**！
+Một số bài toán đếm hoặc bài toán số học, nhằm mục đích kéo dài code, tăng độ khó hoặc vì một số lý do khác, thường cho modulo **không phải là số nguyên tố**!
 
-但是对其质因数分解会发现它没有平方因子，也就是该模数是由一些不重复的质数相乘得到．
+Tuy nhiên khi phân tích thừa số nguyên tố, ta phát hiện nó không có ước chính phương (square-free), tức là modulo này được tạo thành từ tích của các số nguyên tố phân biệt.
 
-那么可以分别在这些模数下计算，最后用 CRT 合并答案．
+Khi đó ta có thể tính toán riêng lẻ theo từng modulo nguyên tố này, rồi cuối cùng dùng CRT để gộp đáp án lại.
 
-下面这道题就是一个不错的例子．
+Bài tập dưới đây là một ví dụ điển hình.
 
-???+ note "[洛谷 P2480 \[SDOI2010\] 古代猪文](https://www.luogu.com.cn/problem/P2480)"
-    给出 $G,n$（$1 \leq G,n \leq 10^9$），求：
+???+ note "[Luogu P2480 \[SDOI2010\] Cổ Đại Trư Văn](https://www.luogu.com.cn/problem/P2480)"
+    Cho $G,n$ ($1 \leq G,n \leq 10^9$), tính:
     
     $$
     G^{\sum_{k\mid n}\binom{n}{k}} \bmod 999~911~659
     $$
 
-首先，当 $G=999~911~659$ 时，所求显然为 $0$．
+Trước hết, khi $G=999~911~659$, giá trị cần tìm hiển nhiên là $0$.
 
-否则，根据 [欧拉定理](./fermat.md)，可知所求为：
+Ngược lại, theo [Định lý Euler](./fermat.md), giá trị cần tìm là:
 
 $$
 G^{\sum_{k\mid n}\binom{n}{k} \bmod 999~911~658} \bmod 999~911~659
 $$
 
-现在考虑如何计算：
+Bây giờ ta xét cách tính:
 
 $$
 \sum_{k\mid n}\binom{n}{k} \bmod 999~911~658
 $$
 
-因为 $999~911~658$ 不是质数，无法保证 $\forall x \in [1,999~911~657]$，$x$ 都有逆元存在，上面这个式子我们无法直接计算．
+Vì $999~911~658$ không phải là số nguyên tố, không thể đảm bảo $\forall x \in [1,999~911~657]$ đều tồn tại nghịch đảo modulo, nên ta không thể tính trực tiếp biểu thức trên.
 
-注意到 $999~911~658=2 \times 3 \times 4679 \times 35617$，其中每个质因子的最高次数均为一，我们可以考虑分别求出 $\sum_{k\mid n}\binom{n}{k}$ 在模 $2$，$3$，$4679$，$35617$ 这几个质数下的结果，最后用中国剩余定理来合并答案．
+Nhận thấy $999~911~658=2 \times 3 \times 4679 \times 35617$, trong đó số mũ cao nhất của mỗi thừa số nguyên tố đều là $1$, ta có thể tính riêng kết quả của $\sum_{k\mid n}\binom{n}{k}$ theo các modulo nguyên tố $2$, $3$, $4679$, $35617$, rồi dùng Định lý Thặng dư Trung Hoa để gộp đáp án.
 
-也就是说，我们实际上要求下面一个线性方程组的解：
+Nói cách khác, thực chất ta cần tìm nghiệm của hệ phương trình tuyến tính sau:
 
 $$
 \begin{cases}
@@ -241,31 +241,31 @@ x \equiv a_4 \pmod {35617}
 \end{cases}
 $$
 
-而计算一个组合数对较小的质数取模后的结果，可以利用 [卢卡斯定理](./lucas.md)．
+Còn để tính kết quả của một tổ hợp chia lấy dư cho một số nguyên tố nhỏ, ta có thể sử dụng [Định lý Lucas](./lucas.md).
 
-## 扩展：模数不互质的情况
+## Mở rộng: Trường hợp các modulo không nguyên tố cùng nhau
 
-### 两个方程
+### Hai phương trình
 
-设两个方程分别是 $x\equiv a_1 \pmod {m_1}$、$x\equiv a_2 \pmod {m_2}$；
+Giả sử hai phương trình lần lượt là $x\equiv a_1 \pmod {m_1}$ và $x\equiv a_2 \pmod {m_2}$;
 
-将它们转化为不定方程：$x=m_1p+a_1=m_2q+a_2$，其中 $p, q$ 是整数，则有 $m_1p-m_2q=a_2-a_1$．
+Chuyển chúng thành phương trình nghiệm nguyên: $x=m_1p+a_1=m_2q+a_2$, trong đó $p, q$ là các số nguyên, suy ra $m_1p-m_2q=a_2-a_1$.
 
-由 [裴蜀定理](./bezouts.md)，当 $a_2-a_1$ 不能被 $\gcd(m_1,m_2)$ 整除时，无解；
+Theo [Định lý Bézout](./bezouts.md), khi $a_2-a_1$ không chia hết cho $\gcd(m_1,m_2)$, hệ vô nghiệm;
 
-其他情况下，可以通过 [扩展欧几里得算法](./gcd.md) 解出来一组可行解 $(p, q)$；
+Trong các trường hợp còn lại, có thể tìm được một cặp nghiệm khả dĩ $(p, q)$ thông qua [Thuật toán Euclid mở rộng](./gcd.md);
 
-则原来的两方程组成的模方程组的解为 $x\equiv b\pmod M$，其中 $b=m_1p+a_1$，$M=\text{lcm}(m_1, m_2)$．
+Khi đó nghiệm của hệ hai phương trình đồng dư ban đầu là $x\equiv b\pmod M$, trong đó $b=m_1p+a_1$, $M=\text{lcm}(m_1, m_2)$.
 
-### 多个方程
+### Nhiều phương trình
 
-用上面的方法两两合并即可．
+Chỉ cần gộp từng cặp hai phương trình một bằng phương pháp trên là được.
 
-## 习题
+## Bài tập
 
--   [【模板】中国剩余定理（CRT）/曹冲养猪](https://www.luogu.com.cn/problem/P1495)
--   [【模板】扩展中国剩余定理](https://www.luogu.com.cn/problem/P4777)
--   [「NOI2018」屠龙勇士](https://uoj.ac/problem/396)
--   [「TJOI2009」猜数字](https://www.luogu.com.cn/problem/P3868)
+-   [【Mẫu】Định lý Thặng dư Trung Hoa (CRT) / Tào Xung nuôi lợn](https://www.luogu.com.cn/problem/P1495)
+-   [【Mẫu】Định lý Thặng dư Trung Hoa mở rộng](https://www.luogu.com.cn/problem/P4777)
+-   [「NOI2018」Đồ Long Dũng Sĩ](https://uoj.ac/problem/396)
+-   [「TJOI2009」Đoán số](https://www.luogu.com.cn/problem/P3868)
 
-    **本页面部分内容译自博文 [Китайская теорема об остатках](http://e-maxx.ru/algo/chinese_theorem) 与其英文翻译版 [Chinese Remainder Theorem](https://cp-algorithms.com/algebra/chinese-remainder-theorem.html)．其中俄文版版权协议为 Public Domain + Leave a Link；英文版版权协议为 CC-BY-SA 4.0．**
+    **Một phần nội dung trang này được dịch từ bài viết [Китайская теорема об остатках](http://e-maxx.ru/algo/chinese_theorem) và bản dịch tiếng Anh [Chinese Remainder Theorem](https://cp-algorithms.com/algebra/chinese-remainder-theorem.html). Trong đó bản tiếng Nga phát hành theo giấy phép Public Domain + Leave a Link; bản tiếng Anh phát hành theo giấy phép CC-BY-SA 4.0.**

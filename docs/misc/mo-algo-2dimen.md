@@ -1,48 +1,48 @@
-二维莫队，顾名思义就是每个状态有四个方向可以扩展．
+Mo's Algorithm 2 chiều, đúng như tên gọi, là thuật toán mà mỗi trạng thái có bốn hướng có thể mở rộng.
 
-二维莫队每次移动指针要操作一行或者一列的数，具体实现方式与普通的一维莫队类似，这里不再赘述．这里重点讲块长选定部分．
+Mỗi lần di chuyển con trỏ trong Mo's Algorithm 2 chiều cần thao tác với một hàng hoặc một cột các phần tử; cách cài đặt cụ thể tương tự như Mo's Algorithm 1 chiều thông thường nên không nhắc lại ở đây. Phần này sẽ tập trung vào việc chọn kích thước khối.
 
-## 块长选定
+## Chọn kích thước khối
 
-记询问次数为 $q$，当前矩阵的左上角坐标为 $(x_1,\ y_1)$，右下角坐标为 $(x_2,\ y_2)$，取块长为 $B$．
+Ký hiệu số lượng truy vấn là $q$, tọa độ góc trên bên trái của ma trận hiện tại là $(x_1,\ y_1)$, tọa độ góc dưới bên phải là $(x_2,\ y_2)$, và chọn kích thước khối là $B$.
 
-那么指针 $x_1$ 移动了 $\Theta(q\cdot B)$ 次，而指针 $y_2$ 移动了 $\Theta(n^4\cdot B^{-3})$ 次．
+Khi đó con trỏ $x_1$ di chuyển $\Theta(q\cdot B)$ lần, còn con trỏ $y_2$ di chuyển $\Theta(n^4\cdot B^{-3})$ lần.
 
-所以只需令 $q\cdot B=n^4\cdot B^{-3}$，即 $B=n\cdot q^{-\frac 14}$ 即可．
+Do đó chỉ cần cho $q\cdot B=n^4\cdot B^{-3}$, tức là $B=n\cdot q^{-\frac 14}$.
 
-注意这样计算 $B$ 的结果 **可能为 $0$**，**注意特判**．
+Lưu ý rằng kết quả tính $B$ theo cách này **có thể bằng $0$**, **cần chú ý xử lý trường hợp đặc biệt**.
 
-最终，计算部分时间复杂度是 $\Theta(n^2\cdot q^{\frac 34})$，加上对询问的排序过程，总时间复杂度为 $\Theta(n^2\cdot q^{\frac 34}+q\log q)$．
+Cuối cùng, độ phức tạp thời gian của phần tính toán là $\Theta(n^2\cdot q^{\frac 34})$, cộng thêm quá trình sắp xếp các truy vấn, tổng độ phức tạp thời gian là $\Theta(n^2\cdot q^{\frac 34}+q\log q)$.
 
-## 例题 1
+## Bài tập ví dụ 1
 
-???+ note "[BZOJ 2639 矩形计算](https://hydro.ac/p/bzoj-P2639)"
-    输入一个 $n\times m$ 的矩阵，矩阵的每一个元素都是一个整数，然后有 $q$ 个询问，每次询问一个子矩阵的权值．矩阵的权值是这样定义的，对于一个整数 $x$，如果它在该矩阵中出现了 $p$ 次，那么它给该矩阵的权值就贡献 $p^2$．
+???+ note "[BZOJ 2639 Tính toán hình chữ nhật](https://hydro.ac/p/bzoj-P2639)"
+    Cho một ma trận kích thước $n\times m$, mỗi phần tử của ma trận là một số nguyên. Sau đó có $q$ truy vấn, mỗi truy vấn hỏi trọng số của một ma trận con. Trọng số của ma trận được định nghĩa như sau: với một số nguyên $x$, nếu nó xuất hiện $p$ lần trong ma trận đó thì nó đóng góp $p^2$ vào trọng số của ma trận.
     
-    数据范围：$1\leq n,\ m\leq 200$，$0\leq q\leq 10^5$，$|$ 矩阵元素大小 $| \leq 2\times 10^9$．
+    Giới hạn dữ liệu: $1\leq n,\ m\leq 200$, $0\leq q\leq 10^5$, $|$ giá trị phần tử ma trận $| \leq 2\times 10^9$.
 
-??? note "解题思路"
-    先离散化，二维莫队时用一个数组记录每个数当前出现的次数即可．
+??? note "Ý tưởng giải"
+    Trước tiên cần rời rạc hóa, sau đó khi thực hiện Mo's Algorithm 2 chiều chỉ cần dùng một mảng để ghi lại số lần xuất hiện hiện tại của mỗi giá trị là được.
 
-??? note "示例代码"
+??? note "Code mẫu"
     ```cpp
     --8<-- "docs/misc/code/mo-algo-2dimen/mo-algo-2dimen_1.cpp"
     ```
 
-## 例题 2
+## Bài tập ví dụ 2
 
-???+ note "[洛谷 P1527 \[国家集训队\] 矩阵乘法](https://www.luogu.com.cn/problem/P1527)"
-    给你一个 $n\times n$ 的矩阵，$q$ 次询问，每次询问一个子矩形的第 $k$ 小数．
+???+ note "[Luogu P1527 \[Đội tuyển quốc gia\] Phép nhân ma trận](https://www.luogu.com.cn/problem/P1527)"
+    Cho một ma trận kích thước $n\times n$ và $q$ truy vấn, mỗi truy vấn hỏi phần tử nhỏ thứ $k$ trong một hình chữ nhật con.
     
-    数据范围：$1\leq n\leq 500$，$1\leq q\leq 6\times 10^4$，$0\leq a_{i,j}\leq 10^9$．
+    Giới hạn dữ liệu: $1\leq n\leq 500$, $1\leq q\leq 6\times 10^4$, $0\leq a_{i,j}\leq 10^9$.
 
-首先和上一题一样，需要离散化整个矩阵．但是需要注意，本题除了需要对数值分块，还需要对数值的值域分块，才能求出答案．
+Trước hết, giống như bài trước, cần rời rạc hóa toàn bộ ma trận. Tuy nhiên cần lưu ý rằng, ở bài này ngoài việc chia khối trên dữ liệu, còn cần chia khối trên miền giá trị của các số thì mới có thể tìm ra đáp án.
 
-这里还需要用奇偶化排序优化，具体内容请见 [普通莫队算法](../misc/mo-algo.md#普通莫队的优化)．
+Ở đây cũng cần dùng tối ưu hóa sắp xếp chẵn lẻ (odd-even sorting), xem chi tiết tại [Thuật toán Mo's Algorithm thông thường](../misc/mo-algo.md#普通莫队的优化).
 
-本题中，时间限制不那么宽，注意代码常数的处理．取的块长计算值普遍较小，$n,\ q$ 都取最大值时块长大约在 $11$ 左右，可以直接设定为常数来节约代码耗时．
+Trong bài này, giới hạn thời gian không quá rộng rãi, cần chú ý tối ưu hằng số thời gian trong code. Giá trị kích thước khối tính được nhìn chung khá nhỏ: khi $n,\ q$ đều đạt giá trị lớn nhất thì kích thước khối vào khoảng $11$, có thể đặt trực tiếp thành hằng số để tiết kiệm thời gian chạy.
 
-??? note "示例代码"
+??? note "Code mẫu"
     ```cpp
     --8<-- "docs/misc/code/mo-algo-2dimen/mo-algo-2dimen_2.cpp"
     ```

@@ -1,60 +1,60 @@
 author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouuan, Linky, yinqf
 
-## 括号序树上莫队
+## Mo's Algorithm trên cây theo thứ tự ngoặc
 
-一般的莫队只能处理线性问题，我们要把树强行压成序列．
+Mo's Algorithm thông thường chỉ có thể xử lý các bài toán tuyến tính trên mảng, nên ta cần ép cây thành một dãy tuyến tính.
 
-我们可以将树的括号序跑下来，把括号序分块，在括号序上跑莫队．
+Ta có thể chạy thứ tự ngoặc (Euler Tour) của cây, chia khối (block) trên dãy thứ tự ngoặc đó, rồi chạy Mo's Algorithm trên dãy thứ tự ngoặc.
 
-具体怎么做呢？
+Cụ thể thực hiện như thế nào?
 
-### 过程
+### Quá trình
 
-我们通过 DFS 维护树的括号序列（进入节点 $x$ 时向序列加入 $x$，离开节点 $x$ 时再次向序列加入 $x$，序列总长为 $2N$）．
+Ta dùng DFS để duy trì dãy thứ tự ngoặc của cây (khi bước vào đỉnh $x$ thì thêm $x$ vào dãy, khi rời khỏi đỉnh $x$ lại thêm $x$ vào dãy một lần nữa; tổng độ dài của dãy là $2N$).
 
-我们令 $st_x$ 为 $x$ 进入的时间，$ed_x$ 为 $x$ 离开的时间．
+Gọi $st_x$ là thời điểm bước vào $x$, và $ed_x$ là thời điểm rời khỏi $x$.
 
-根据括号序列的性质，对于树上路径 $u \to v$（不妨设 $st_u \le st_v$）：
+Theo tính chất của dãy thứ tự ngoặc, đối với đường đi trên cây $u \to v$ (giả sử $st_u \le st_v$):
 
--   若 $\text{LCA}(u, v) = u$，路径上的节点恰好在区间 $[st_u, st_v]$ 中出现 1 次；不在路径上的节点出现 0 次或 2 次．
--   若 $\text{LCA}(u, v) \neq u$，路径上除 $\text{LCA}(u, v)$ 外的节点恰好在区间 $[ed_u, st_v]$ 中出现 1 次；不在路径上的节点出现 0 次或 2 次．注意特殊考虑 $\text{LCA}(u, v)$，它出现次数为 0．
+-   Nếu $\text{LCA}(u, v) = u$, các đỉnh nằm trên đường đi xuất hiện đúng 1 lần trong đoạn $[st_u, st_v]$; các đỉnh không nằm trên đường đi xuất hiện 0 hoặc 2 lần.
+-   Nếu $\text{LCA}(u, v) \neq u$, các đỉnh nằm trên đường đi ngoại trừ $\text{LCA}(u, v)$ xuất hiện đúng 1 lần trong đoạn $[ed_u, st_v]$; các đỉnh không nằm trên đường đi xuất hiện 0 hoặc 2 lần. Lưu ý cần xét riêng $\text{LCA}(u, v)$, vì số lần xuất hiện của nó trong đoạn là 0.
 
-因此，用莫队处理时，无论节点入栈还是出栈，都改变了它在当前区间的出现次数．我们只需要维护每个节点 $x$ 出现了几次，出现次数为 0 或 2 的不在当前维护的路径集合中，出现次数为 1 的在当前维护的路径集合中．因此莫队指针卡到 $[st_u, st_v]$ 时就几乎是我们树上路径 $u \to v$ 的节点集合．
+Do đó, khi xử lý bằng Mo's Algorithm, bất kể đỉnh được đẩy vào hay lấy ra khỏi ngăn xếp DFS, nó đều làm thay đổi số lần xuất hiện của mình trong đoạn hiện tại. Ta chỉ cần duy trì số lần xuất hiện của mỗi đỉnh $x$: các đỉnh có số lần xuất hiện là 0 hoặc 2 thì không thuộc tập hợp đường đi đang duy trì, còn đỉnh có số lần xuất hiện là 1 thì thuộc tập hợp đường đi đang duy trì. Vì vậy, khi các con trỏ Mo's Algorithm dừng ở $[st_u, st_v]$ (hoặc $[ed_u, st_v]$), tập hợp đỉnh đang duy trì gần như chính là tập hợp các đỉnh trên đường đi $u \to v$.
 
-实际实现中，我们可以考虑维护每个节点 $x$ 出现次数对 2 取模的结果，这个就可以指示这个节点 $x$ 有没有出现．那么我们移动指针时，无论是加入还是删除更新就相当于翻转这个节点 $x$ 的出现状态．
+Trong cài đặt thực tế, ta có thể duy trì số lần xuất hiện của mỗi đỉnh $x$ theo modulo 2, giá trị này cho biết đỉnh $x$ có đang xuất hiện hay không. Khi di chuyển con trỏ, dù là thao tác thêm vào hay xóa đi thì việc cập nhật đều tương đương với việc đảo trạng thái xuất hiện của đỉnh $x$.
 
-注意在处理 $\text{LCA} \neq u$ 的查询时，莫队指针移动到位后，我们需要临时手动将 $\text{LCA}(u, v)$ 加入集合（状态翻转），计算并记录该查询的答案，然后再将 $\text{LCA}(u, v)$ 移出集合（再次翻转），以保证不干扰后续指针的移动．
+Lưu ý khi xử lý truy vấn có $\text{LCA} \neq u$, sau khi các con trỏ Mo's Algorithm đã di chuyển đến đúng vị trí, ta cần tạm thời thêm $\text{LCA}(u, v)$ vào tập hợp một cách thủ công (đảo trạng thái), tính và ghi nhận đáp án của truy vấn đó, rồi sau đó loại $\text{LCA}(u, v)$ ra khỏi tập hợp (đảo trạng thái một lần nữa), nhằm đảm bảo không làm ảnh hưởng đến các bước di chuyển con trỏ tiếp theo.
 
-### 例题
+### Bài tập ví dụ
 
-???+ note "例题 [「WC2013」糖果公园](https://uoj.ac/problem/58)"
-    题意：给你一棵树，树上第 $i$ 个点颜色为 $c_i$，每次询问一条路径 $u_i$,$v_i$, 求这条路径上的
+???+ note "Bài tập ví dụ [「WC2013」Công viên Kẹo (Candy Park)](https://uoj.ac/problem/58)"
+    Đề bài: Cho một cây, đỉnh thứ $i$ trên cây có màu $c_i$. Mỗi lần truy vấn một đường đi $u_i, v_i$, hãy tính giá trị trên đường đi này:
     
     $\sum_{c}val_c\sum_{i=1}^{cnt_c}w_i$
     
-    其中：$val$ 表示该颜色的价值，$cnt$ 表示颜色出现的次数，$w$ 表示该颜色出现 $i$ 次后的价值
+    Trong đó: $val$ biểu thị giá trị của màu đó, $cnt$ biểu thị số lần màu đó xuất hiện, $w$ biểu thị giá trị khi màu đó xuất hiện lần thứ $i$.
 
-#### 过程
+#### Quá trình
 
-先把树变成序列，然后每次添加一个点，这个点对答案的贡献是可以在 $O(1)$ 时间内获得的，即 $val_c\times w_{cnt_c+1}$
+Trước tiên chuyển cây thành dãy, sau đó mỗi lần thêm một đỉnh, đóng góp của đỉnh này vào đáp án có thể tính được trong thời gian $O(1)$, tức là $val_c\times w_{cnt_c+1}$.
 
-发现因为它会把起点的子树也扫了一遍，产生多余的贡献，怎么办呢？
+Nhận thấy rằng cách duyệt này cũng sẽ quét qua cây con của điểm xuất phát, tạo ra các đóng góp dư thừa. Vậy phải làm sao?
 
-因为扫的过程中起点的子树里的点肯定会被扫两次，但贡献为 0．
+Bởi vì trong quá trình quét, các đỉnh nằm trong cây con của điểm xuất phát chắc chắn sẽ bị quét đúng 2 lần, nên tổng đóng góp bằng 0.
 
-所以可以开一个 $vis$ 数组，每次扫到点 x，就把 $vis_x$ 异或上 1．
+Vì vậy có thể tạo một mảng $vis$, mỗi lần quét đến đỉnh $x$ thì thực hiện phép XOR $vis_x$ với 1.
 
-如果 $vis_x=0$，那这个点的贡献就可以不计．
+Nếu $vis_x=0$, đóng góp của đỉnh này sẽ không được tính (bị trừ đi khi rời khỏi).
 
-所以可以用树上莫队来求．
+Do đó ta có thể dùng Mo's Algorithm trên cây để giải.
 
-若有修改，加上时间维即可，变成带修改树上莫队．
+Nếu có thao tác chỉnh sửa (cập nhật), chỉ cần thêm chiều thời gian vào, biến thành Mo's Algorithm trên cây có cập nhật.
 
-然后因为所包含的区间内可能没有 LCA，对于没有的情况要将缺失的贡献补上，然后就完事了．
+Cuối cùng, vì trong đoạn đang xét có thể không chứa LCA, đối với trường hợp thiếu LCA ta chỉ cần cộng bù phần đóng góp còn thiếu vào là hoàn tất.
 
-#### 实现
+#### Cài đặt
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     #include <algorithm>
     #include <cmath>
@@ -74,7 +74,7 @@ author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouu
       int to, nxt;
     } e[MAXN];
     
-    int cnt1 = 0, cnt2 = 0;  // 时间戳
+    int cnt1 = 0, cnt2 = 0;  // Dấu thời gian
     
     struct query {
       int l, r, t, id;
@@ -99,12 +99,12 @@ author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouu
           dfs(e[i].to);
         }
       }
-      id[g[x] = ++index] = x;  // 括号序
+      id[g[x] = ++index] = x;  // Thứ tự ngoặc
     }
     
     int lca(int x, int y) {
       if (dep[x] < dep[y]) swap(x, y);
-      if (dep[x] != dep[y]) {  // 爬到同一高度
+      if (dep[x] != dep[y]) {  // Nhảy lên cùng độ cao
         int dis = dep[x] - dep[y];
         for (int i = 20; i >= 0; i--)
           if (dis >= (1 << i)) dis -= 1 << i, x = fa[x][i];
@@ -124,7 +124,7 @@ author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouu
       vis[x] ^= 1;
     }
     
-    // 在时间维上移动
+    // Di chuyển trên chiều thời gian
     void modify(int x, int t) {
       if (vis[x]) {
         add(x);
@@ -151,7 +151,7 @@ author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouu
       dfs(1);
       for (int j = 1; j <= 20; j++)
         for (int i = 1; i <= n; i++)
-          fa[i][j] = fa[fa[i][j - 1]][j - 1];  // 预处理祖先
+          fa[i][j] = fa[fa[i][j - 1]][j - 1];  // Tiền xử lý tổ tiên
       int block = pow(index, 2.0 / 3);
       for (int i = 1; i <= index; i++) {
         pos[i] = (i - 1) / block;
@@ -169,7 +169,7 @@ author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouu
         }
       }
       sort(a + 1, a + cnt1 + 1);
-      int L, R, T;  // 指针坐标
+      int L, R, T;  // Tọa độ các con trỏ
       L = R = 0;
       T = 1;
       for (int i = 1; i <= cnt1; i++) {
@@ -213,67 +213,67 @@ author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouu
     }
     ```
 
-## 真·树上莫队
+## Mo's Algorithm trên cây thực thụ
 
-上面的树上莫队只是将树转化成了链，下面的才是真正的树上莫队．
+Cách làm Mo's Algorithm trên cây ở trên chỉ là biến cây thành dãy tuyến tính, phần dưới đây mới thực sự là Mo's Algorithm trực tiếp trên cây.
 
-由于莫队相关的问题都是模板题，因此实现部分不做太多解释
+Do các bài toán liên quan đến Mo's Algorithm đều mang tính khuôn mẫu, nên phần cài đặt sẽ không giải thích quá nhiều.
 
-### 询问的排序
+### Sắp xếp các truy vấn
 
-首先我们知道莫队是基于分块的算法，所以我们需要找到一种树上的分块方法来保证时间复杂度．
+Trước tiên, ta biết Mo's Algorithm dựa trên kỹ thuật chia khối, vì vậy ta cần tìm một phương pháp chia khối trên cây để đảm bảo độ phức tạp thời gian.
 
-条件：
+Các điều kiện cần thỏa mãn:
 
--   属于同一块的节点之间的距离不超过给定块的大小
--   每个块中的节点不能太多也不能太少
--   每个节点都要属于一个块
--   编号相邻的块之间的距离不能太大
+-   Khoảng cách giữa các đỉnh thuộc cùng một khối không vượt quá kích thước khối cho trước
+-   Số lượng đỉnh trong mỗi khối không được quá nhiều cũng không được quá ít
+-   Mỗi đỉnh đều phải thuộc về một khối
+-   Khoảng cách giữa các khối có chỉ số liền kề nhau không được quá lớn
 
-了解了这些条件后，我们看到这样一道题 [「SCOI2005」王室联邦](https://loj.ac/problem/2152)．
+Sau khi hiểu các điều kiện này, ta xét bài toán [「SCOI2005」Liên bang Hoàng gia (Royal Federation)](https://loj.ac/problem/2152).
 
-在这道题的基础上我们只要保证最后一个条件就可以解决分块的问题了．
+Trên cơ sở bài toán này, ta chỉ cần đảm bảo thêm điều kiện cuối cùng là có thể giải quyết được bài toán chia khối trên cây.
 
-??? note "思路"
-    令 lim 为希望块的大小，首先，对于整个树 dfs，当子树的大小大于 lim 时，就将它们分在一块，容易想到：对于根，可能会剩下一些点，于是将这些点分在最后一个块里．
+??? note "Ý tưởng"
+    Gọi `lim` là kích thước khối mong muốn. Trước tiên, thực hiện DFS trên toàn bộ cây; khi kích thước một phần cây con lớn hơn `lim`, ta gom chúng thành một khối. Dễ thấy với gốc cây có thể còn sót lại một số đỉnh, khi đó ta gom toàn bộ các đỉnh còn lại này vào khối cuối cùng.
 
-做法：用栈维护当前节点作为父节点访问它的子节点，当从栈顶到父节点的距离大于希望块的大小时，弹出这部分元素分为一块，最后剩余的一块单独作为一块．
+Cách làm: Dùng ngăn xếp (stack) để duy trì các đỉnh con được thăm từ đỉnh cha hiện tại. Khi số phần tử từ đỉnh ngăn xếp đến vị trí trước khi duyệt cây con vượt quá kích thước khối mong muốn, ta lấy phần tử đó ra khỏi ngăn xếp để tạo thành một khối; phần còn lại ở cuối cùng tạo thành một khối riêng.
 
-最后的排序方法：若第一维时间戳大于第二维，交换它们，按第一维所属块为第一关键字，第二维时间戳为第二关键字排序．
+Cách sắp xếp cuối cùng: Nếu dấu thời gian của chiều thứ nhất lớn hơn chiều thứ hai thì hoán đổi chúng, sau đó sắp xếp theo khóa thứ nhất là chỉ số khối chứa đỉnh ở chiều thứ nhất, và khóa thứ hai là dấu thời gian của chiều thứ hai.
 
-### 指针的移动
+### Di chuyển con trỏ
 
-#### 过程
+#### Quá trình
 
-容易想到，我们可以标记被计入答案的点，让指针直接向目标移动，同时取反路径上的点．
+Dễ nghĩ đến việc ta có thể đánh dấu các đỉnh đã được tính vào đáp án, cho con trỏ di chuyển thẳng tới đích, đồng thời đảo trạng thái các đỉnh trên đường đi.
 
-但是，这样有一个问题，若指针一开始都在 x 上，显然 x 被标记，当两个指针向同一子节点移动（还有许多情况）时，x 应该不被标记，但实际情况是 x 被标记，因为两个指针分别标记了一次，抵消了．
+Tuy nhiên, cách này có một vấn đề: nếu ban đầu hai con trỏ cùng nằm ở đỉnh `x` (hiển nhiên `x` đang được đánh dấu), khi hai con trỏ cùng di chuyển về phía một đỉnh con (và nhiều trường hợp khác), đáng lẽ `x` không nên bị hủy đánh dấu hoặc ngược lại, nhưng thực tế hai con trỏ đã cùng tác động lên `x` một lần nên tự triệt tiêu lẫn nhau.
 
-如何解决呢？
+Làm thế nào để giải quyết?
 
-有一个很显然的性质：这些点肯定是某些 LCA，因为 LCA 处才有可能被重复撤销导致撤销失败．
+Có một tính chất rất hiển nhiên: những đỉnh bị sai lệch như vậy chắc chắn là các LCA, vì chỉ tại LCA mới có khả năng bị hủy lặp lại dẫn đến sai trạng thái.
 
-所以我们每次不标记 LCA，到需要询问答案时再将 LCA 标记，然后再撤销．
+Vì vậy mỗi lần di chuyển ta không đánh dấu LCA, đến khi cần tính đáp án cho truy vấn mới đánh dấu LCA, sau đó lại hủy đánh dấu ngay.
 
-#### 实现
+#### Cài đặt
 
 ```cpp
-// 取反路径上除LCA以外的所有节点
+// Đảo trạng thái tất cả các đỉnh trên đường đi trừ LCA
 void move(int x, int y) {
   if (dp[x] < dp[y]) swap(x, y);
   while (dp[x] > dp[y]) update(x), x = fa[x];
   while (x != y) update(x), update(y), x = fa[x], y = fa[y];
-  // x!=y保证LCA没被取反
+  // x!=y đảm bảo LCA không bị đảo trạng thái
 }
 ```
 
-对于求 LCA，我们可以用树剖，然后我们就可以把分块的步骤放到树剖的第一次 dfs 里面，时间戳也可以直接用第二次 dfs 的 dfs 序．
+Để tìm LCA, ta có thể dùng Heavy-Light Decomposition (HLD), khi đó ta có thể gộp bước chia khối vào trong lần DFS thứ nhất của HLD, còn dấu thời gian có thể lấy trực tiếp từ thứ tự DFS của lần DFS thứ hai.
 
 ```cpp
-int bl[100002], bls = 0;  // 属于的块，块的数量
-unsigned step;            // 块大小
+int bl[100002], bls = 0;  // Khối chứa đỉnh, số lượng khối
+unsigned step;            // Kích thước khối
 int fa[100002], dp[100002], hs[100002] = {0}, sz[100002] = {0};
-// 父节点，深度，重儿子，大小
+// Đỉnh cha, độ sâu, con nặng (heavy child), kích thước cây con
 stack<int> sta;
 
 void dfs1(int x) {
@@ -296,27 +296,27 @@ void dfs1(int x) {
 
 // main
 if (!sta.empty()) {
-  bls++;  // 这一行可写可不写
+  bls++;  // Dòng này có thể viết hoặc không
   while (!sta.empty()) bl[sta.top()] = bls, sta.pop();
 }
 ```
 
-### 时间复杂度
+### Độ phức tạp thời gian
 
-重点到了，这里关系到块的大小取值．
+Điểm mấu chốt nằm ở đây, liên quan đến việc chọn kích thước khối.
 
-设块的大小为 $unit$：
+Đặt kích thước khối là $unit$:
 
--   对于 x 指针，由于每个块中节点的距离在 $unit$ 左右，每个块中 x 指针移动 $unit^2$ 次（$unit\times dis_{\max}$），共计 $n\times unit$ 次（$unit^2 \times (\frac{n}{unit})$）；
--   对于 y 指针，每个块中最多移动 $O(n)$ 次，共计 $\frac{n^2}{unit}$ 次（$n \times (\frac{n}{unit})$）．
+-   Đối với con trỏ `x`, do khoảng cách giữa các đỉnh trong mỗi khối vào khoảng $unit$, trong mỗi khối con trỏ `x` di chuyển $unit^2$ lần ($unit\times dis_{\max}$), tổng cộng $n\times unit$ lần ($unit^2 \times (\frac{n}{unit})$);
+-   Đối với con trỏ `y`, trong mỗi khối di chuyển tối đa $O(n)$ lần, tổng cộng $\frac{n^2}{unit}$ lần ($n \times (\frac{n}{unit})$).
 
-加起来大概在根号处取得最小值（由于树上莫队块的大小不固定，所以不一定要严格按照）．
+Cộng lại sẽ đạt giá trị nhỏ nhất vào khoảng căn bậc hai (do kích thước khối trong Mo's Algorithm trên cây không cố định nên không nhất thiết phải lấy chính xác tuyệt đối).
 
-### 例题「WC2013」糖果公园
+### Bài tập ví dụ 「WC2013」Công viên Kẹo (Candy Park)
 
-由于多了时间维，块的大小取到 $n^{0.6}$ 的样子就差不多了．
+Do có thêm chiều thời gian, kích thước khối chọn khoảng $n^{0.6}$ là phù hợp.
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     #include <algorithm>
     #include <cmath>

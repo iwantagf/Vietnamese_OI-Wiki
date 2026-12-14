@@ -1,74 +1,74 @@
-空间优化相关技巧在算法竞赛中不太常见，但仍有讨论价值．
+Các kỹ thuật tối ưu không gian tuy ít gặp trong lập trình thi đấu nhưng vẫn rất đáng để tìm hiểu.
 
-## 信息熵
+## Entropy thông tin
 
-信息熵描述了存储数据所占用的空间下限，若实际可用的空间低于这个下限则必然损失信息．
+Entropy thông tin mô tả cận dưới của dung lượng lưu trữ dữ liệu; nếu không gian khả dụng thực tế thấp hơn cận dưới này thì chắc chắn sẽ bị mất thông tin.
 
-???+ note "定义"
-    对随机变量 $X$，定义信息熵为
+???+ note "Định nghĩa"
+    Với biến ngẫu nhiên $X$, entropy thông tin được định nghĩa là
     
     $$
     H(X)=-\sum_{x}P(X=x)\log_2 P(X=x).
     $$
 
-定义中对数底数为 $2$ 是因为计算机中存储的信息每位只有 $2$ 种取值：$0$ 和 $1$．
+Cơ số của logarit trong định nghĩa là $2$ vì mỗi bit thông tin lưu trữ trong máy tính chỉ có $2$ giá trị: $0$ và $1$.
 
-例如设 $X$ 服从 $\{1,2,\dots,n\}$ 上的均匀分布，则其信息熵为
+Ví dụ, giả sử $X$ tuân theo phân phối đều trên $\{1,2,\dots,n\}$, khi đó entropy thông tin của nó là
 
 $$
 H(X)=-\sum_{i=1}^n\frac{1}{n}\log_2\frac{1}{n}=\log_2 n,
 $$
 
-所以我们至少需要 $\log_2 n$ 位来存储 $1$ 到 $n$ 的整数．
+Do đó, ta cần ít nhất $\log_2 n$ bit để lưu trữ một số nguyên từ $1$ đến $n$.
 
-### 例题
+### Bài tập ví dụ
 
-???+ note "[\[WC2022\] 猜词](https://www.luogu.com.cn/problem/P8079)"
-    交互题，你需要在有限次数内猜一个 5 个字母的单词．每次猜测都需要猜一个词库中存在的单词．如果猜对了，游戏结束；在每次猜错后，交互库会返回哪些字母的位置是正确的，以及哪些字母在待猜单词中出现了但位置是错误的．
+???+ note "[\[WC2022\] Đoán từ (猜词)](https://www.luogu.com.cn/problem/P8079)"
+    Bài toán tương tác: bạn cần đoán một từ gồm 5 chữ cái trong số lần giới hạn. Mỗi lần đoán phải là một từ có trong từ điển. Nếu đoán đúng, trò chơi kết thúc; sau mỗi lần đoán sai, trình chấm tương tác sẽ trả về những chữ cái nào đã đúng vị trí, và những chữ cái nào có xuất hiện trong từ cần đoán nhưng sai vị trí.
     
-    ??? note "解法"
-        参见 [用信息论解 Wordle 谜题 - 3Blue1Brown](https://www.bilibili.com/video/BV1zZ4y1k7Jw)．
+    ??? note "Lời giải"
+        Xem thêm [Giải câu đố Wordle bằng lý thuyết thông tin - 3Blue1Brown](https://www.bilibili.com/video/BV1zZ4y1k7Jw).
         
-        考虑计算信息熵，显然每次猜词时选择信息熵高的词可使得期望猜词次数尽可能小．
+        Xét việc tính entropy thông tin: hiển nhiên mỗi lần đoán, việc chọn từ có entropy thông tin cao sẽ giúp số lần đoán kỳ vọng nhỏ nhất có thể.
         
-        由于本题在猜测之前给出了答案首字母，所以我们可以预处理出每种首字母的最优猜测．
+        Vì đề bài cho trước chữ cái đầu tiên của đáp án trước khi đoán, ta có thể tiền xử lý lần đoán tối ưu cho từng chữ cái đầu.
         
-        另外，若剩余的词很少，我们可以考虑优先输出可能是答案的词，从而减小次数．
+        Ngoài ra, nếu số lượng từ còn lại rất ít, ta có thể cân nhắc ưu tiên in ra các từ có khả năng là đáp án để giảm số lần đoán.
 
-## 常见技巧
+## Các kỹ thuật thường gặp
 
-### 避免存储不必要的数据
+### Tránh lưu trữ dữ liệu không cần thiết
 
-例如：
+Ví dụ:
 
--   在 [可持久化线段树](../ds/persistent-seg.md) 中，由于单次修改只会产生 $O(\log n)$ 个新结点，所以我们不需要把每个版本的线段树都完整地存储下来，只需要记录新结点即可．
--   考虑 [图的存储](../graph/save.md)，对稀疏图来说，若使用邻接矩阵则会存储大量无用的 $0$，所以一般使用邻接表存稀疏图．
--   `bool` 数组的每个元素均会占用一个字节的空间，必要时可用每个元素只占用一位的 `std::vector<bool>` 或 [bitset](../lang/csl/bitset.md) 代替．
--   在 [背包 DP](../dp/knapsack/basic.md) 中，对 01 背包而言，每次计算 DP 值只会用到上一次计算时的数据，所以可以用滚动数组优化空间，只需记录当前 DP 值．
+-   Trong [Cây phân đoạn bền bỉ (Persistent Segment Tree)](../ds/persistent-seg.md), vì mỗi lần cập nhật chỉ tạo ra $O(\log n)$ nút mới, ta không cần lưu trữ toàn bộ cây phân đoạn của mọi phiên bản mà chỉ cần lưu lại các nút mới.
+-   Xét việc [Lưu trữ đồ thị](../graph/save.md): đối với đồ thị thưa, nếu dùng ma trận kề sẽ phải lưu rất nhiều giá trị $0$ vô ích, nên thông thường người ta dùng danh sách kề để lưu đồ thị thưa.
+-   Mỗi phần tử của mảng `bool` đều chiếm một byte bộ nhớ; khi cần thiết có thể thay thế bằng `std::vector<bool>` hoặc [bitset](../lang/csl/bitset.md), trong đó mỗi phần tử chỉ chiếm một bit.
+-   Trong [Quy hoạch động cái túi (Knapsack DP)](../dp/knapsack/basic.md), đối với bài toán cái túi 0-1, mỗi lần tính giá trị DP chỉ dùng đến dữ liệu của lần tính trước đó, nên có thể dùng mảng trượt (rolling array) để tối ưu không gian, chỉ cần lưu giá trị DP hiện tại.
 
-### 利用数据特性
+### Tận dụng tính chất của dữ liệu
 
-考虑支持路径压缩和启发式合并的 [并查集](../ds/dsu.md)，传统做法需要两个数组，分别记录父结点编号和子树大小．
+Xét cấu trúc [DSU](../ds/dsu.md) hỗ trợ nén đường đi (path compression) và gộp theo kích thước (union by size): cách làm truyền thống cần hai mảng để lần lượt lưu chỉ số nút cha và kích thước cây con.
 
-注意到：
+Nhận thấy rằng:
 
-1.  在应用了路径压缩后，对于并查集中的一棵树，我们只需要记录根结点对应的子树大小．
-2.  根结点的父亲一定是自己．
+1.  Sau khi áp dụng nén đường đi, đối với một cây trong DSU, ta chỉ cần lưu kích thước cây con tương ứng với nút gốc.
+2.  Cha của nút gốc chắc chắn là chính nó.
 
-我们可以利用有符号整数的特性，用负数表示根结点，正数表示非根结点，所以我们只需一个数组即可实现支持路径压缩和启发式合并的并查集．
+Ta có thể tận dụng tính chất của số nguyên có dấu: dùng số âm để biểu diễn nút gốc và số dương để biểu diễn nút không phải gốc, nhờ đó chỉ cần một mảng duy nhất là có thể cài đặt DSU hỗ trợ nén đường đi và gộp theo kích thước.
 
-???+ note "实现"
+???+ note "Cài đặt"
     ```cpp
     --8<-- "docs/misc/code/space-optimization/space-optimization_1.cpp"
     ```
 
-## 习题
+## Bài tập
 
 -   [QOJ 6669 Mapa](https://qoj.ac/problem/6669)
--   [\[SDOI/SXOI2022\] 无处存储](https://www.luogu.com.cn/problem/P8353)
+-   [\[SDOI/SXOI2022\] Không nơi lưu trữ (无处存储)](https://www.luogu.com.cn/problem/P8353)
 
-## 参考资料与拓展阅读
+## Tài liệu tham khảo và đọc thêm
 
-1.  陈知轩．《浅谈信息学竞赛中的空间优化问题》．2022 国家集训队论文
+1.  Trần Tri Hiên (陈知轩). *Bàn sơ lược về vấn đề tối ưu không gian trong lập trình thi đấu* (浅谈信息学竞赛中的空间优化问题). Luận văn Đội tuyển Quốc gia Trung Quốc 2022.
 2.  [Information theory - Wikipedia](https://en.wikipedia.org/wiki/Information_theory)
-3.  [浅谈信息论 - 洛谷专栏](https://www.luogu.com.cn/article/i65ca8i5)
+3.  [Bàn sơ lược về lý thuyết thông tin - Chuyên mục Luogu](https://www.luogu.com.cn/article/i65ca8i5)

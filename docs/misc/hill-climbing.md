@@ -1,69 +1,69 @@
-## 简介
+## Giới thiệu
 
-爬山算法是一种局部择优的方法，采用启发式方法，是对深度优先搜索的一种改进，它利用反馈信息帮助生成解的决策．
+Thuật toán leo đồi (Hill Climbing) là một phương pháp chọn lọc tối ưu cục bộ sử dụng kỹ thuật heuristic, là một cải tiến của tìm kiếm theo chiều sâu (DFS), tận dụng thông tin phản hồi để hỗ trợ đưa ra quyết định tạo nghiệm.
 
-直白地讲，就是当目前无法直接到达最优解，但可以判断两个解哪个更优时，根据一些反馈信息生成一个新的可能解．
+Nói một cách trực quan, khi hiện tại chưa thể đi thẳng đến nghiệm tối ưu, nhưng có thể đánh giá được trong hai nghiệm thì nghiệm nào tốt hơn, ta sẽ dựa vào các thông tin phản hồi để sinh ra một nghiệm khả dĩ mới.
 
-因此，爬山算法每次在当前找到的最优方案 $x$ 附近寻找一个新方案．如果这个新的解 $x'$ 更优，那么转移到 $x'$，否则不变．
+Do đó, ở mỗi bước, thuật toán leo đồi tìm một phương án mới ở vùng lân cận của phương án tối ưu hiện tại $x$. Nếu nghiệm mới $x'$ tốt hơn, ta chuyển sang $x'$; ngược lại thì giữ nguyên.
 
-这种算法对于单峰函数显然可行．
+Thuật toán này hiển nhiên khả thi đối với hàm đơn đỉnh.
 
-Q：都知道是单峰函数了为什么不三分呢？
+Q: Đã biết là hàm đơn đỉnh rồi thì tại sao không dùng tìm kiếm tam phân?
 
-A：爬山算法的优势在于当正解的写法你并不了解（常见于毒瘤计算几何和毒瘤数学题），或者本身状态维度很多，无法容易地写分治（例 2 就可以用二分完成合法正解）时，可以通过非常暴力的计算得到最优解．
+A: Ưu điểm của thuật toán leo đồi nằm ở chỗ khi bạn chưa biết cách cài đặt lời giải chuẩn (thường gặp trong các bài toán hình học tính toán hoặc toán học hóc búa), hoặc bản thân số chiều trạng thái quá lớn khiến việc viết chia để trị trở nên khó khăn (chẳng hạn Ví dụ 2 có thể dùng tìm kiếm nhị phân để hoàn thành lời giải chuẩn hợp lệ), thì thuật toán này có thể tìm ra nghiệm tối ưu thông qua tính toán rất đơn giản theo kiểu vét cạn.
 
-但是对于多数需要求解的函数，爬山算法很容易进入一个局部最优解，如下图（最优解为 $\color{green}{\Uparrow}$，而爬山算法可能找到的最优解为 $\color{red}{\Downarrow}$）．
+Tuy nhiên, đối với đa số các hàm cần giải, thuật toán leo đồi rất dễ rơi vào một nghiệm tối ưu cục bộ, như hình dưới đây (nghiệm tối ưu toàn cục là $\color{green}{\Uparrow}$, trong khi nghiệm tối ưu mà thuật toán leo đồi có thể tìm thấy là $\color{red}{\Downarrow}$).
 
 ![](./images/hill-climbing.svg)
 
-## 具体实现
+## Cài đặt cụ thể
 
-爬山算法一般会引入温度参数（类似模拟退火）．类比地说，爬山算法就像是一只兔子喝醉了在山上跳，它每次都会朝着它所认为的更高的地方（这往往只是个不准确的趋势）跳，显然它有可能一次跳到山顶，也可能跳过头翻到对面去．不过没关系，兔子翻过去之后还会跳回来．显然这个过程很没有用，兔子永远都找不到出路，所以在这个过程中兔子冷静下来并在每次跳的时候更加谨慎，少跳一点，以到达合适的最优点．
+Thuật toán leo đồi thường đưa thêm tham số nhiệt độ (tương tự như luyện kim mô phỏng). Ví von một chút, thuật toán leo đồi giống như một chú thỏ say rượu đang nhảy trên núi: mỗi lần nó đều nhảy về phía mà nó cho là cao hơn (thường chỉ là một xu hướng không chính xác); hiển nhiên có lúc nó có thể nhảy một phát lên đỉnh núi, nhưng cũng có thể nhảy quá đà sang phía bên kia. Không sao cả, sau khi nhảy lố sang bên kia thì chú thỏ lại nhảy ngược trở về. Rõ ràng quá trình này khá vô ích vì chú thỏ sẽ mãi không tìm được lối ra, nên trong quá trình đó chú thỏ dần bình tĩnh lại và nhảy cẩn trọng hơn ở mỗi bước, thu hẹp khoảng cách nhảy để tiến tới điểm tối ưu phù hợp.
 
-兔子逐渐变得清醒的过程就是降温过程，即温度参数在爬山时会不断减小．
+Quá trình chú thỏ dần tỉnh táo lại chính là quá trình giảm nhiệt, tức là tham số nhiệt độ sẽ giảm dần liên tục trong quá trình leo đồi.
 
-关于降温：降温参数是略小于 $1$ 的常数，一般在 $[0.985, 0.999]$ 中选取．
+Về hệ số giảm nhiệt: tham số giảm nhiệt là một hằng số nhỏ hơn $1$ một chút, thường được chọn trong khoảng $[0.985, 0.999]$.
 
-## 例题
+## Bài tập ví dụ
 
-???+ example "[「JSOI2008」球形空间产生器](https://www.luogu.com.cn/problem/P4035)"
-    给出 $n$ 维空间中的 $n + 1$ 个点，已知它们在同一个 $n$ 维球面上，求出球心．$n \leq 10$，坐标绝对值不超过 $20000$．
+???+ example "[「JSOI2008」Bộ sinh không gian hình cầu](https://www.luogu.com.cn/problem/P4035)"
+    Cho $n + 1$ điểm trong không gian $n$ chiều, biết rằng chúng cùng nằm trên một mặt cầu $n$ chiều, hãy tìm tâm mặt cầu. $n \leq 10$, giá trị tuyệt đối của các tọa độ không vượt quá $20000$.
 
-??? note "解答"
-    很明显的单峰函数，可以使用爬山解决．本题算法流程：
+??? note "Lời giải"
+    Đây rõ ràng là một hàm đơn đỉnh, có thể giải bằng thuật toán leo đồi. Quy trình thuật toán của bài này:
     
-    1.  初始化球心为各个给定点的重心（即其各维坐标均为所有给定点对应维度坐标的平均值），以减少枚举量．
-    2.  对于当前的球心，求出每个已知点到这个球心欧氏距离的平均值．
-    3.  遍历所有已知点．记录一个改变值 $\textit{cans}$（分开每一维度记录）对于每一个点的欧氏距离，如果大于平均值，就把改变值加上差值，否则减去．实际上并不用判断这个大小问题，只要不考虑绝对值，直接用坐标计算即可．这个过程可以形象地转化成一个新的球心，在空间里推来推去，碰到太远的点就往点的方向拉一点，碰到太近的点就往点的反方向推一点．
-    4.  将我们记录的 $\textit{cans}$ 乘上温度，更新球心，回到步骤 2
-    5.  在温度小于某个给定阈值时结束．
+    1.  Khởi tạo tâm mặt cầu là trọng tâm của các điểm đã cho (tức là tọa độ ở mỗi chiều bằng trung bình cộng tọa độ tương ứng của tất cả các điểm đã cho) để giảm số lượng bước duyệt.
+    2.  Với tâm mặt cầu hiện tại, tính giá trị trung bình của khoảng cách Euclid từ mỗi điểm đã biết đến tâm mặt cầu này.
+    3.  Duyệt qua tất cả các điểm đã biết. Lưu lại một giá trị thay đổi $\textit{cans}$ (ghi riêng cho từng chiều): đối với khoảng cách Euclid của mỗi điểm, nếu lớn hơn giá trị trung bình thì cộng thêm phần chênh lệch vào giá trị thay đổi, ngược lại thì trừ đi. Thực tế không cần xét bài toán so sánh lớn nhỏ này, chỉ cần bỏ qua trị tuyệt đối và tính trực tiếp bằng tọa độ là được. Quá trình này có thể hình dung như một tâm mặt cầu mới bị đẩy qua đẩy lại trong không gian: gặp điểm quá xa thì kéo nhẹ về phía điểm đó một chút, gặp điểm quá gần thì đẩy ra xa theo hướng ngược lại một chút.
+    4.  Nhân $\textit{cans}$ vừa ghi nhận với nhiệt độ, cập nhật tâm mặt cầu rồi quay lại bước 2.
+    5.  Kết thúc khi nhiệt độ nhỏ hơn một ngưỡng cho trước.
     
-    因此，我们更新球心时，不能直接加上改变值，而是要加上改变值与温度的乘积．
+    Do đó, khi cập nhật tâm mặt cầu, ta không cộng trực tiếp giá trị thay đổi mà phải cộng tích của giá trị thay đổi với nhiệt độ.
     
-    并不是每一道爬山题都可以具体地用温度解决，这只是一个例子．
+    Không phải bài toán leo đồi nào cũng có thể giải cụ thể bằng nhiệt độ như vậy, đây chỉ là một ví dụ.
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     --8<-- "docs/misc/code/hill-climbing/hill-climbing_1.cpp"
     ```
 
-???+ example "[「BZOJ 3680」吊打 XXX](https://hydro.ac/p/bzoj-P3680)"
-    求 $n$ 个点的带权类费马点．
+???+ example "[「BZOJ 3680」Đánh bại XXX](https://hydro.ac/p/bzoj-P3680)"
+    Tìm điểm dạng Fermat có trọng số của $n$ điểm.
 
-??? note "解答"
-    框架类似，用了点物理知识．
+??? note "Lời giải"
+    Khung giải tương tự, có vận dụng một chút kiến thức vật lý.
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     --8<-- "docs/misc/code/hill-climbing/hill-climbing_2.cpp"
     ```
 
-## 优化
+## Tối ưu hóa
 
-很容易想到的是，为了尽可能获取优秀的答案，我们可以多次爬山．方法有修改初始状态/修改降温参数/修改初始温度等，然后开一个全局最优解记录答案．每次爬山结束之后，更新全局最优解．
+Rất dễ nhận thấy rằng, để thu được đáp án tốt nhất có thể, ta có thể chạy leo đồi nhiều lần. Các cách làm gồm thay đổi trạng thái ban đầu / thay đổi tham số giảm nhiệt / thay đổi nhiệt độ ban đầu, v.v., sau đó lưu một biến nghiệm tối ưu toàn cục để ghi nhận đáp án. Sau mỗi lần leo đồi kết thúc, cập nhật nghiệm tối ưu toàn cục.
 
-这样处理可能会存在的问题是超时，在正式考试时请手造大数据测试调参．
+Vấn đề có thể phát sinh khi xử lý theo cách này là vượt quá giới hạn thời gian (TLE); trong kỳ thi chính thức hãy tự tạo bộ test lớn để kiểm tra và tinh chỉnh tham số.
 
-## 劣势
+## Nhược điểm
 
-其实爬山算法的劣势上文已经提及：它容易陷入一个局部最优解．当目标函数不是单峰函数时，这个劣势是致命的．因此我们要引进 [**模拟退火**](./simulated-annealing.md)．
+Thực ra nhược điểm của thuật toán leo đồi đã được đề cập ở trên: nó rất dễ bị kẹt tại một nghiệm tối ưu cục bộ. Khi hàm mục tiêu không phải là hàm đơn đỉnh, nhược điểm này là chí mạng. Vì vậy chúng ta cần giới thiệu [**Luyện kim mô phỏng**](./simulated-annealing.md).

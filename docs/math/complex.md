@@ -1,73 +1,73 @@
-如果您已经学习过复数相关知识，请跳过本页面．
+Nếu bạn đã học các kiến thức liên quan đến số phức, vui lòng bỏ qua trang này.
 
-学习复数知识需要一部分向量基础，如果并未学习过向量知识请移步 [向量页面](../math/linear-algebra/vector.md)．
+Để học kiến thức về số phức, bạn cần một phần nền tảng về vector; nếu chưa học kiến thức về vector, vui lòng chuyển sang [trang Vector](../math/linear-algebra/vector.md).
 
-## 复数
+## Số phức
 
-### 引入
+### Giới thiệu
 
-???+ note "注"
-    下面的引入方法来自人教版高中数学 A 版必修二．
+???+ note "Chú thích"
+    Phương pháp dẫn nhập dưới đây lấy từ sách giáo khoa Toán học THPT bản A (bắt buộc tập 2) của Nhà xuất bản Giáo dục Nhân dân Trung Quốc.
 
-从方程的角度看，负实数能不能开平方，就是方程 $x^2+a=0 (a>0)$ 有没有解，进而可以归结为方程 $x^2+1=0$ 有没有解．
+Xét từ góc độ phương trình, việc một số thực âm có thể khai căn bậc hai được hay không chính là việc phương trình $x^2+a=0 (a>0)$ có nghiệm hay không, từ đó có thể quy về việc phương trình $x^2+1=0$ có nghiệm hay không.
 
-回顾已有的数集扩充过程，可以看到，每次扩充都与实际需求密切相关．例如，为了解决正方形对角线的度量，以及 $x^2-2=0$ 这样的方程在有理数集中无解的问题，人们把有理数集扩充到了实数集．数集扩充后，在实数集中规定的加法运算、乘法运算，与原来在有理数集中规定的加法运算、乘法运算协调一致，并且加法和乘法都满足交换律和结合律，乘法对加法满足分配律．
+Nhìn lại quá trình mở rộng các tập hợp số đã có, có thể thấy mỗi lần mở rộng đều gắn liền với nhu cầu thực tế. Ví dụ, để giải quyết bài toán đo đường chéo hình vuông, cũng như việc các phương trình như $x^2-2=0$ vô nghiệm trên tập số hữu tỉ, người ta đã mở rộng tập số hữu tỉ lên tập số thực. Sau khi mở rộng tập hợp số, phép cộng và phép nhân được định nghĩa trên tập số thực hoàn toàn nhất quán với phép cộng và phép nhân đã định nghĩa trước đó trên tập số hữu tỉ, đồng thời cả phép cộng và phép nhân đều thỏa mãn tính chất giao hoán và kết hợp, phép nhân phân phối đối với phép cộng.
 
-依照这种思想，为了解决 $x^2+1=0$ 这样的方程在实数系中无解的问题，我们设想引入一个新数 $\mathrm{i}$，使得 $x=\mathrm{i}$ 是方程 $x^2+1=0$ 的解，即使得 $\mathrm{i}^2=-1$．
+Theo tư tưởng đó, để giải quyết vấn đề các phương trình như $x^2+1=0$ vô nghiệm trong hệ số thực, ta giả sử đưa thêm một số mới $\mathrm{i}$, sao cho $x=\mathrm{i}$ là nghiệm của phương trình $x^2+1=0$, tức là sao cho $\mathrm{i}^2=-1$.
 
-思考：把新引进的数 $\mathrm{i}$ 添加到实数集中，我们希望数 $\mathrm{i}$ 和实数之间仍然能像实数那样进行加法和乘法运算，并希望加法和乘法都满足交换律、结合律，以及乘法对加法满足分配律．那么，实数系经过扩充后，得到的新数系由哪些数组成呢？
+Suy ngẫm: Khi thêm số $\mathrm{i}$ mới được đưa vào tập số thực, ta mong muốn giữa số $\mathrm{i}$ và các số thực vẫn có thể thực hiện các phép toán cộng và nhân giống như số thực, đồng thời mong muốn phép cộng và phép nhân đều thỏa mãn tính chất giao hoán, kết hợp, cũng như phép nhân phân phối đối với phép cộng. Vậy sau khi hệ số thực được mở rộng, hệ số mới thu được gồm những số nào?
 
-依照以上设想，把实数 $b$ 与 $\mathrm{i}$ 相乘，结果记作 $b\mathrm{i}$；把实数 $a$ 与 $b\mathrm{i}$ 相加，结果记作 $a+b\mathrm{i}$．注意到所有实数以及 $\mathrm{i}$ 都可以写成 $a+b\mathrm{i}(a,b\in \mathbf{R})$ 的形式，从而这些数都在扩充后的新数集中．
+Theo giả thiết trên, nhân số thực $b$ với $\mathrm{i}$, kết quả ký hiệu là $b\mathrm{i}$; cộng số thực $a$ với $b\mathrm{i}$, kết quả ký hiệu là $a+b\mathrm{i}$. Nhận thấy mọi số thực cũng như $\mathrm{i}$ đều có thể viết dưới dạng $a+b\mathrm{i}(a,b\in \mathbf{R})$, do đó những số này đều nằm trong tập hợp số mới sau khi mở rộng.
 
-### 定义
+### Định nghĩa
 
-我们定义形如 $a+b\mathrm{i}$，其中 $a,b\in \mathbf{R}$ 的数叫做 **复数**，其中 $\mathrm{i}$ 称为 **虚数单位**，全体复数的集合叫做 **复数集**，记作 $\mathbf{C}$．
+Ta định nghĩa số có dạng $a+b\mathrm{i}$, trong đó $a,b\in \mathbf{R}$, được gọi là **số phức** (complex number), trong đó $\mathrm{i}$ gọi là **đơn vị ảo** (imaginary unit), tập hợp tất cả các số phức gọi là **tập số phức**, ký hiệu là $\mathbf{C}$.
 
-复数通常用 $z$ 表示，即 $z=a+b\mathrm{i}$．这种形式称为 **复数的代数形式**．其中 $a$ 称为复数 $z$ 的 **实部**，记作 $\operatorname{Re}(z)$，$b$ 称为复数 $z$ 的 **虚部**，记作 $\operatorname{Im}(z)$．如无特殊说明，都有 $a,b\in \mathbf{R}$．
+Số phức thường được ký hiệu là $z$, tức là $z=a+b\mathrm{i}$. Dạng này gọi là **dạng đại số của số phức**. Trong đó $a$ gọi là **phần thực** của số phức $z$, ký hiệu là $\operatorname{Re}(z)$, $b$ gọi là **phần ảo** của số phức $z$, ký hiệu là $\operatorname{Im}(z)$. Nếu không có giải thích đặc biệt nào khác, luôn có $a,b\in \mathbf{R}$.
 
-对于一个复数 $z$，当且仅当 $b=0$ 时，它是实数，当 $b\not = 0$ 时，它是虚数，当 $a=0$ 且 $b\not = 0$ 时，它是纯虚数．
+Đối với một số phức $z$, khi và chỉ khi $b=0$ thì nó là số thực, khi $b\not = 0$ thì nó là số ảo (số phức không thực), khi $a=0$ và $b\not = 0$ thì nó là số thuần ảo.
 
-纯虚数，虚数，实数，复数的关系如下图所示．
+Mối quan hệ giữa số thuần ảo, số ảo, số thực và số phức được minh họa như hình dưới đây.
 
 ![](./images/complex-relation.svg)
 
-## 性质与运算
+## Tính chất và phép toán
 
-### 几何意义
+### Ý nghĩa hình học
 
-我们知道了 $a+b\mathrm{i}$ 这样类似的形式的数称为复数，并且给出了定义和分类，我们还可以挖掘一下更深层的性质．
+Ta đã biết các số có dạng tương tự như $a+b\mathrm{i}$ được gọi là số phức, đồng thời đã đưa ra định nghĩa và phân loại; ta cũng có thể khai thác thêm các tính chất sâu hơn.
 
-我们把所有实数都放在了数轴上，并且发现数轴上的点与实数一一对应．我们考虑对复数也这样处理．
+Ta đã đặt tất cả các số thực lên trục số và nhận thấy có sự tương ứng một-một giữa các điểm trên trục số và các số thực. Ta xem xét xử lý tương tự đối với số phức.
 
-首先我们定义 **复数相等**：两个复数 $z_1=a+b\mathrm{i},z_2=c+d\mathrm{i}$ 是相等的，当且仅当 $a=c$ 且 $b=d$．
+Trước hết ta định nghĩa **hai số phức bằng nhau**: hai số phức $z_1=a+b\mathrm{i},z_2=c+d\mathrm{i}$ bằng nhau khi và chỉ khi $a=c$ và $b=d$.
 
-这么定义是十分自然的，在此不做过多解释．
+Định nghĩa như vậy là hết sức tự nhiên, ở đây không giải thích thêm.
 
-也就是说，我们可以用唯一的有序实数对 $(a,b)$ 表示一个复数 $z=a+b\mathrm{i}$．联系平面直角坐标系，可知 **复数集与平面直角坐标系中的点集一一对应**．好了，我们找到了复数的一种几何意义．
+Nói cách khác, ta có thể dùng một cặp số thực có thứ tự duy nhất $(a,b)$ để biểu diễn một số phức $z=a+b\mathrm{i}$. Liên hệ với hệ tọa độ vuông góc trên mặt phẳng, có thể thấy **tập số phức tương ứng một-một với tập hợp các điểm trong hệ tọa độ vuông góc trên mặt phẳng**. Vậy là ta đã tìm ra một ý nghĩa hình học của số phức.
 
-那么这个平面直角坐标系就不再一般，因为平面直角坐标系中的点具有了特殊意义——表示一个复数，所以我们把这样的平面直角坐标系称为 **复平面**，$x$ 轴称为 **实轴**，$y$ 轴称为 **虚轴**．我们进一步地说：**复数集与复平面内所有的点所构成的集合是一一对应的**．
+Khi đó, hệ tọa độ vuông góc này không còn bình thường nữa, vì mỗi điểm trong hệ tọa độ mang một ý nghĩa đặc biệt — biểu diễn một số phức, nên ta gọi hệ tọa độ vuông góc như vậy là **mặt phẳng phức**, trục $x$ gọi là **trục thực**, trục $y$ gọi là **trục ảo**. Ta nói sâu hơn: **tập số phức tương ứng một-một với tập hợp tất cả các điểm nằm trong mặt phẳng phức**.
 
-我们考虑到学过的平面向量的知识，发现向量的坐标表示也是一个有序实数对 $(a,b)$，显然，复数 $z=a+b\mathrm{i}$ 对应复平面内的点 $Z(a,b)$，那么它还对应平面向量 $\overrightarrow{OZ}=(a,b)$，于是我们又找到了复数的另一种几何意义：**复数集与复平面内的向量所构成的集合是一一对应的（实数 $0$ 与零向量对应）**．
+Liên hệ với kiến thức vector phẳng đã học, ta thấy biểu diễn tọa độ của một vector cũng là một cặp số thực có thứ tự $(a,b)$. Rõ ràng, số phức $z=a+b\mathrm{i}$ ứng với điểm $Z(a,b)$ trong mặt phẳng phức, thì nó cũng ứng với vector phẳng $\overrightarrow{OZ}=(a,b)$. Từ đó ta lại tìm ra một ý nghĩa hình học khác của số phức: **tập số phức tương ứng một-một với tập hợp các vector trong mặt phẳng phức (số thực $0$ ứng với vector không)**.
 
-于是，我们由向量的知识迁移到复数上来，定义 **复数的模** 就是复数所对应的向量的模．复数 $z=a+b\mathrm{i}$ 的模 $|z|=\sqrt{a^2+b^2}$．
+Do đó, ta chuyển kiến thức từ vector sang số phức, định nghĩa **module của số phức** chính là độ dài (module) của vector tương ứng với số phức đó. Module của số phức $z=a+b\mathrm{i}$ là $|z|=\sqrt{a^2+b^2}$.
 
-于是为了方便，我们常把复数 $z=a+b\mathrm{i}$ 称为点 $Z$ 或向量 $\overrightarrow {OZ}$，并规定相等的向量表示同一个复数．
+Vì vậy để thuận tiện, ta thường gọi số phức $z=a+b\mathrm{i}$ là điểm $Z$ hoặc vector $\overrightarrow {OZ}$, và quy ước các vector bằng nhau biểu diễn cùng một số phức.
 
-并且由向量的知识我们发现，虚数不可以比较大小（但是实数是可以的）．
+Hơn nữa từ kiến thức về vector, ta thấy các số ảo không thể so sánh lớn nhỏ (nhưng các số thực thì có thể).
 
-### 加法与减法
+### Phép cộng và phép trừ
 
-对复数 $z_1=a+b\mathrm{i},z_2=c+d\mathrm{i}$，定义加法规则如下：
+Với hai số phức $z_1=a+b\mathrm{i},z_2=c+d\mathrm{i}$, quy tắc cộng được định nghĩa như sau:
 
 $$
 z_1+z_2=(a+c)+(b+d)\mathrm{i}
 $$
 
-很明显，两个复数的和仍为复数．
+Rất rõ ràng, tổng của hai số phức vẫn là một số phức.
 
-考虑到向量的加法运算，我们发现复数的加法运算符合向量的加法运算法则，这同样证明了复数的几何意义的正确性．
+Xét phép cộng vector, ta thấy phép cộng số phức tuân theo quy tắc cộng vector, điều này cũng chứng minh tính đúng đắn của ý nghĩa hình học của số phức.
 
-同样可以验证，复数的加法满足 **交换律** 和 **结合律**．即：
+Tương tự có thể kiểm chứng, phép cộng số phức thỏa mãn **tính chất giao hoán** và **tính chất kết hợp**. Tức là:
 
 $$
 \begin{aligned}
@@ -76,17 +76,17 @@ z_1+z_2&=z_2+z_1\\
 \end{aligned}
 $$
 
-减法是加法的逆运算，因此可以根据加法法则与复数相等的定义推导减法法则：
+Phép trừ là phép toán ngược của phép cộng, do đó có thể suy ra quy tắc trừ dựa trên quy tắc cộng và định nghĩa hai số phức bằng nhau:
 
 $$
 z_1-z_2=(a-c)+(b-d)\mathrm{i}
 $$
 
-这同样符合向量的减法运算．
+Điều này cũng phù hợp với phép trừ vector.
 
-### 乘法、除法与共轭
+### Phép nhân, phép chia và số phức liên hợp
 
-对复数 $z_1=a+b\mathrm{i},z_2=c+d\mathrm{i}$，定义乘法规则如下：
+Với hai số phức $z_1=a+b\mathrm{i},z_2=c+d\mathrm{i}$, quy tắc nhân được định nghĩa như sau:
 
 $$
 \begin{aligned}
@@ -96,19 +96,19 @@ z_1z_2&=(a+b\mathrm{i})(c+d\mathrm{i})\\
 \end{aligned}
 $$
 
-可以看出，两个复数相乘类似于两个多项式相乘，只需要把 $\mathrm{i}^2$ 换成 $-1$，并将实部与虚部分别合并即可．
+Có thể thấy, nhân hai số phức tương tự như nhân hai đa thức, chỉ cần thay $\mathrm{i}^2$ bằng $-1$, rồi gộp riêng phần thực và phần ảo là được.
 
-复数的乘法与向量的向量积形式类似．
+Phép nhân số phức có hình thức tương tự tích có hướng/tích vector.
 
-易得复数乘法满足 **交换律**，**结合律** 和 **对加法的分配律**，即：
+Dễ thấy phép nhân số phức thỏa mãn **tính chất giao hoán**, **tính chất kết hợp** và **tính chất phân phối đối với phép cộng**, tức là:
 
 -   $z_1z_2=z_2z_1$
 -   $(z_1z_2)z_3=z_1(z_2z_3)$
 -   $z_1(z_2+z_3)=z_1z_2+z_1z_3$
 
-由于复数也满足这些运算律，实数域中的 **乘法公式在复数域中同样适用**．
+Vì số phức cũng thỏa mãn các tính chất phép toán này, các **hằng đẳng thức phép nhân trong trường số thực cũng áp dụng được trong trường số phức**.
 
-除法运算是乘法运算的逆运算，我们可以推导一下：
+Phép chia là phép toán ngược của phép nhân, ta có thể suy diễn như sau:
 
 $$
 \begin{aligned}
@@ -117,80 +117,80 @@ $$
 \end{aligned}
 $$
 
-由于向量没有除法，这里不讨论与向量的关系．
+Vì vector không có phép chia nên ở đây không bàn về mối quan hệ với vector.
 
-为了分母实数化，我们乘了一个 $c-d\mathrm{i}$，这个式子很有意义．
+Để thực hóa mẫu số, ta đã nhân thêm $c-d\mathrm{i}$, biểu thức này rất có ý nghĩa.
 
-对复数 $z=a+b\mathrm{i}$，称 $a-b\mathrm{i}$ 为 $z$ 的 **共轭复数**，通常记为 $\bar z$．若两个复数互为共轭复数，那么它们 **关于实轴对称**．
+Với số phức $z=a+b\mathrm{i}$, ta gọi $a-b\mathrm{i}$ là **số phức liên hợp** của $z$, thường ký hiệu là $\bar z$. Nếu hai số phức là liên hợp của nhau, thì chúng **đối xứng nhau qua trục thực**.
 
-对复数 $z,w$，复数共轭有如下性质
+Với các số phức $z,w$, số phức liên hợp có các tính chất sau:
 
 -   $z\cdot\bar{z}=|z|^2$
 -   $\overline{\overline{z}}=z$
--   $\operatorname{Re}(z)=\dfrac{z+\bar{z}}{2}$，$\operatorname{Im}(z)=\dfrac{z-\bar{z}}{2\mathrm{i}}$
+-   $\operatorname{Re}(z)=\dfrac{z+\bar{z}}{2}$, $\operatorname{Im}(z)=\dfrac{z-\bar{z}}{2\mathrm{i}}$
 -   $\overline{z\pm w}=\bar{z}\pm\bar{w}$
 -   $\overline{zw}=\bar{z}\bar{w}$
 -   $\overline{z/w}=\bar{z}/\bar{w}$
 
-### 辐角和辐角主值
+### Argument và argument chính
 
-如果设定实数单位 $1$ 作为水平正方向，虚数单位 $\mathrm{i}$ 作为竖直正方向，得到的就是直角坐标视角下的复平面．
+Nếu đặt đơn vị thực $1$ làm chiều dương nằm ngang, đơn vị ảo $\mathrm{i}$ làm chiều dương thẳng đứng, ta thu được mặt phẳng phức dưới góc nhìn tọa độ vuông góc.
 
-表示复数 $z$ 的位置，也可以借助于极坐标 $(r, \theta)$ 确定．前文已经提到了 $r$ 为复数 $z$ 的模．
+Để biểu diễn vị trí của số phức $z$, cũng có thể xác định nhờ tọa độ cực $(r, \theta)$. Ở trên đã đề cập $r$ là module của số phức $z$.
 
-从实轴正向到 **非零** 复数 $z=x+\mathrm{i}y$ 对应向量的夹角 $\theta$ 满足关系：
+Góc $\theta$ tính từ chiều dương trục thực đến vector ứng với số phức **khác không** $z=x+\mathrm{i}y$ thỏa mãn hệ thức:
 
 $$
 \tan \theta=\frac{y}{x}
 $$
 
-称为复数 $z$ 的 **辐角**，记为：
+được gọi là **argument** (góc cực) của số phức $z$, ký hiệu là:
 
 $$
 \theta= \arg z
 $$
 
-任一个 **非零** 复数 $z$ 有无穷多个辐角，故 $\arg z$ 事实上是一个集合．借助开头大写的 $\operatorname{Arg} z$ 表示 **其中一个特定值**，满足条件：
+Mọi số phức **khác không** $z$ đều có vô số argument, do đó $\arg z$ thực chất là một tập hợp. Nhờ ký hiệu viết hoa chữ cái đầu $\operatorname{Arg} z$ để biểu diễn **một giá trị xác định trong số đó**, thỏa mãn điều kiện:
 
 $$
 -\pi<\operatorname{Arg} z \le \pi
 $$
 
-称 $\operatorname{Arg} z$ 为 **辐角主值** 或 **主辐角**．辐角就是辐角主值基础上加若干整数个（可以为零或负整数）$2k\pi$，即 $\arg z = \{\operatorname{Arg} z + 2k\pi \mid k\in \mathbf Z\}$．
+Ta gọi $\operatorname{Arg} z$ là **argument chính** (principal argument). Argument là argument chính cộng thêm một số nguyên lần (có thể bằng không hoặc nguyên âm) $2k\pi$, tức là $\arg z = \{\operatorname{Arg} z + 2k\pi \mid k\in \mathbf Z\}$.
 
-注意，两个辐角主值相加后不一定还是辐角主值，而两个辐角相加一定还是合法的辐角．
+Lưu ý, tổng của hai argument chính chưa chắc vẫn là argument chính, nhưng tổng của hai argument chắc chắn vẫn là một argument hợp lệ.
 
-称模小于 $1$ 的复数，在复平面上构成的图形为 **单位圆**．称模等于 $1$ 的复数为 **单位复数**，全体单位复数在复平面上构成的图形为 **单位圆周**．在不引起混淆的情况下，有时单位圆周也简称单位圆．
+Tập hợp các số phức có module nhỏ hơn $1$ tạo thành hình trên mặt phẳng phức gọi là **đường tròn đơn vị** (hay đĩa đơn vị). Số phức có module bằng $1$ gọi là **số phức đơn vị**, hình tạo bởi toàn bộ các số phức đơn vị trên mặt phẳng phức gọi là **chu vi đường tròn đơn vị**. Trong trường hợp không gây nhầm lẫn, đôi khi chu vi đường tròn đơn vị cũng được gọi tắt là đường tròn đơn vị.
 
-在极坐标的视角下，复数的乘除法变得很简单．复数乘法，模相乘，辐角相加．复数除法，模相除，辐角相减．
+Dưới góc nhìn tọa độ cực, phép nhân và phép chia số phức trở nên rất đơn giản. Nhân hai số phức: nhân các module, cộng các argument. Chia hai số phức: chia các module, trừ các argument.
 
-### 欧拉公式
+### Công thức Euler
 
-???+ note "欧拉公式（Euler's formula）[^ref1]"
-    对任意实数 $x$，有
+???+ note "Công thức Euler (Euler's formula)[^ref1]"
+    Với mọi số thực $x$, ta có
     
     $$
     \mathrm{e}^{\mathrm{i}x}=\cos x+\mathrm{i}\sin x
     $$
     
-    在补充 [复指数函数与复三角函数](#指数函数与三角函数) 的定义后，该公式可推广至全体复数．
+    Sau khi bổ sung định nghĩa của [hàm số mũ phức và hàm lượng giác phức](#指数函数与三角函数), công thức này có thể mở rộng cho mọi số phức.
 
-### 指数函数与三角函数
+### Hàm số mũ và hàm lượng giác
 
-对于复数 $z=x+\mathrm{i}y$，函数 $f(z)=\mathrm{e}^x(\cos y+\mathrm{i}\sin y)$ 满足 $f(z_1+z_2)=f(z_1)f(z_2)$．由此给出 **复指数函数** 的定义：
+Đối với số phức $z=x+\mathrm{i}y$, hàm số $f(z)=\mathrm{e}^x(\cos y+\mathrm{i}\sin y)$ thỏa mãn $f(z_1+z_2)=f(z_1)f(z_2)$. Từ đó đưa ra định nghĩa **hàm số mũ phức**:
 
 $$
 \exp z=\mathrm{e}^x(\cos y+\mathrm{i}\sin y)
 $$
 
-复指数函数在实数集上与实指数函数的定义完全一致．在复平面上拥有性质：
+Hàm số mũ phức trên tập số thực hoàn toàn nhất quán với định nghĩa hàm số mũ thực. Trên mặt phẳng phức có các tính chất:
 
--   模恒正：$|\exp z|=\exp x>0$．
--   辐角：$\arg(\exp z)=\{y + 2k\pi \mid k\in\mathbf Z\}$．
--   加法定理：$\exp (z_1+z_2)=\exp (z_1)\exp (z_2)$．
--   周期性：$\exp z$ 是以 $2\pi \mathrm{i}$ 为基本周期的周期函数．如果一个函数 $f(z)$ 的周期是某一周期的整倍数，称该周期为 **基本周期**．
+-   Module luôn dương: $|\exp z|=\exp x>0$.
+-   Argument: $\arg(\exp z)=\{y + 2k\pi \mid k\in\mathbf Z\}$.
+-   Định lý cộng: $\exp (z_1+z_2)=\exp (z_1)\exp (z_2)$.
+-   Tính tuần hoàn: $\exp z$ là hàm tuần hoàn với chu kỳ cơ sở $2\pi \mathrm{i}$. Nếu mọi chu kỳ của một hàm $f(z)$ đều là bội nguyên của một chu kỳ nào đó, ta gọi chu kỳ đó là **chu kỳ cơ sở**.
 
-**复三角函数**（也简称 **三角函数**）的定义如下：
+Định nghĩa **hàm lượng giác phức** (cũng gọi tắt là **hàm lượng giác**) như sau:
 
 $$
 \cos z=\frac{\exp (\mathrm{i}z)+\exp (-\mathrm{i}z)}{2}
@@ -200,7 +200,7 @@ $$
 \sin z=\frac{\exp (\mathrm{i}z)-\exp (-\mathrm{i}z)}{2\mathrm{i}}
 $$
 
-若取 $z\in\mathbf{R}$，则由 [欧拉公式](#欧拉公式) 有：
+Nếu lấy $z\in\mathbf{R}$, thì theo [Công thức Euler](#欧拉公式) ta có:
 
 $$
 \cos z=\operatorname{Re}\left(\mathrm{e}^{\mathrm{i}z}\right)
@@ -210,131 +210,131 @@ $$
 \sin z=\operatorname{Im}\left(\mathrm{e}^{\mathrm{i}z}\right)
 $$
 
-复三角函数在实数集上与实三角函数的定义完全一致．在复平面上拥有性质：
+Hàm lượng giác phức trên tập số thực hoàn toàn nhất quán với định nghĩa hàm lượng giác thực. Trên mặt phẳng phức có các tính chất:
 
--   奇偶性：正弦函数是奇函数，余弦函数是偶函数．
--   三角恒等式：通常的三角恒等式都成立，例如平方和为 $1$，或者角的和差公式等．
--   周期性：正弦与余弦函数以 $2\pi$ 为基本周期．
--   零点：实正弦与实余弦函数的全体零点，构成了复正弦与复余弦函数的全体零点．这个推广没有引进新的零点．
--   模的无界性：复正弦与复余弦函数，模长可以大于任意给定的正数，不再像实正弦与实余弦函数一样限制在 $1$ 的范围内．
+-   Tính chẵn lẻ: hàm sin là hàm lẻ, hàm cos là hàm chẵn.
+-   Hằng đẳng thức lượng giác: các hằng đẳng thức lượng giác thông thường đều đúng, ví dụ tổng bình phương bằng $1$, hoặc công thức cộng trừ góc, v.v.
+-   Tính tuần hoàn: hàm sin và cos có chu kỳ cơ sở là $2\pi$.
+-   Nghiệm (điểm không): toàn bộ các nghiệm của hàm sin thực và cos thực tạo thành toàn bộ các nghiệm của hàm sin phức và cos phức. Sự mở rộng này không sinh thêm nghiệm mới nào.
+-   Tính không bị chặn của module: hàm sin phức và cos phức có độ dài module lớn hơn bất kỳ số dương cho trước nào, không còn bị giới hạn trong phạm vi $1$ như hàm sin thực và cos thực nữa.
 
-## 复数的三种形式
+## Ba dạng biểu diễn của số phức
 
-借助直角坐标系的视角以及极坐标系的视角，可以写出复数的三种形式．
+Nhờ góc nhìn hệ tọa độ vuông góc và góc nhìn hệ tọa độ cực, có thể viết ra ba dạng của số phức.
 
-复数的 **代数形式** 用于表示任意复数．
+**Dạng đại số** của số phức dùng để biểu diễn số phức bất kỳ.
 
 $$
 z=x+y\mathrm{i}
 $$
 
-代数形式用于计算复数的加减乘除四个运算比较方便．
+Dạng đại số tiện cho việc tính bốn phép toán cộng, trừ, nhân, chia số phức.
 
-复数的 **三角形式** 和 **指数形式**，用于表示非零复数．
+**Dạng lượng giác** và **dạng mũ** của số phức dùng để biểu diễn số phức khác không.
 
 $$
 z=r(\cos \theta +\mathrm{i}\sin \theta)=r \exp (\mathrm{i}\theta)
 $$
 
-这两种形式用于计算复数的乘除两个运算以及后面的运算较为方便．如果只用高中见过的函数，可以使用三角形式．如果引入了复指数函数，写成等价的指数形式会更加方便．
+Hai dạng này tương đối thuận tiện để tính hai phép toán nhân, chia và các phép toán tiếp theo. Nếu chỉ dùng các hàm đã gặp ở bậc THPT, có thể dùng dạng lượng giác. Nếu đã đưa vào hàm số mũ phức, viết dưới dạng mũ tương đương sẽ thuận tiện hơn nữa.
 
-## 单位根
+## Căn đơn vị
 
-考察方程 $x^n=1$ 在复数意义下的解．显然，这样的解有 $n$ 个，称这 $n$ 个解都是 **$n$ 次单位（复）根**（$n$-th root of unity）．根据复平面的知识，$n$ 次单位根把单位圆 $n$ 等分．
+Xét nghiệm của phương trình $x^n=1$ trên tập số phức. Rõ ràng có $n$ nghiệm như vậy, ta gọi $n$ nghiệm này đều là **căn (phức) bậc $n$ của đơn vị** ($n$-th root of unity). Theo kiến thức về mặt phẳng phức, các căn bậc $n$ của đơn vị chia đường tròn đơn vị thành $n$ phần bằng nhau.
 
-设 $\omega_n=\exp\dfrac{2\pi \mathrm{i}}{n}$（即幅角为 $2\pi/n$ 的单位复数），则 $x^n=1$ 的解集表示为 $\{\omega_n^k\mid k=0,1\cdots,n-1\}$，其中，
+Đặt $\omega_n=\exp\dfrac{2\pi \mathrm{i}}{n}$ (tức số phức đơn vị có argument là $2\pi/n$), khi đó tập nghiệm của $x^n=1$ được biểu diễn là $\{\omega_n^k\mid k=0,1\cdots,n-1\}$, trong đó,
 
 $$
 w_n^k = \exp\dfrac{2\pi k \mathrm{i}}{n} = \cos\dfrac{2\pi k}{n} + \mathrm{i}\sin\dfrac{2\pi k}{n}.
 $$
 
-如果不加说明，一般叙述中的 $n$ 次单位根，是指从 $1$ 开始逆时针方向的第一个解，即上述 $\omega_n$，其它解均可以用 $\omega_n$ 的幂表示．
+Nếu không nói gì thêm, trong cách diễn đạt thông thường, căn bậc $n$ của đơn vị chỉ nghiệm đầu tiên tính từ $1$ theo chiều ngược kim đồng hồ, tức là $\omega_n$ nêu trên; các nghiệm khác đều có thể biểu diễn bằng lũy thừa của $\omega_n$.
 
-???+ tip "为什么通常提到 $n$ 次单位根，总是特指第一个？"
-    主要是为了应用时方便．所有 $n$ 次单位根都可以表示为第一个 $n$ 次单位根 $\omega_n$ 的幂次；而且，对于任意 $k < n$，复数 $\omega_n$ 都不是 $k$ 次单位根．
+???+ tip "Tại sao khi nhắc đến căn bậc $n$ của đơn vị, thường chỉ đích danh nghiệm đầu tiên?"
+    Chủ yếu là để thuận tiện khi áp dụng. Mọi căn bậc $n$ của đơn vị đều có thể biểu diễn thành lũy thừa của căn bậc $n$ của đơn vị đầu tiên $\omega_n$; hơn nữa, với mọi $k < n$, số phức $\omega_n$ đều không phải là căn bậc $k$ của đơn vị.
 
-### 本原单位根
+### Căn nguyên thủy của đơn vị
 
-事实上，$n$ 次单位根中满足类似性质的不止 $\omega_n$ 一个．称集合
+Thực tế, trong các căn bậc $n$ của đơn vị không chỉ có mình $\omega_n$ thỏa mãn tính chất tương tự. Ta gọi các phần tử trong tập hợp
 
 $$
 \{\omega_n^k\mid 0\le k<n,~\gcd(n,k)=1\}
 $$
 
-中的元素为 **$n$ 次本原单位根**（$n$-th primitive root of unity）．根据上述表达式可知，全体 $n$ 次本原单位根共有 $\varphi(n)$ 个，其中，$\varphi(n)$ 为 [欧拉函数](./number-theory/euler-totient.md)．
+là **căn nguyên thủy bậc $n$ của đơn vị** ($n$-th primitive root of unity). Theo biểu thức trên, có tất cả $\varphi(n)$ căn nguyên thủy bậc $n$ của đơn vị, trong đó $\varphi(n)$ là [hàm phi Euler](./number-theory/euler-totient.md).
 
-任意一个本原单位根 $\omega$，都与上述 $\omega_n$ 具有相同的性质：对于任意的 $0<k<n$，$\omega$ 的 $k$ 次幂不为 $1$，也就是说，$\omega$ 不是 $k$ 次单位根．因此，借助任意一个本原单位根，都可以生成全体单位根．
+Mọi căn nguyên thủy của đơn vị $\omega$ đều có tính chất giống như $\omega_n$ ở trên: với mọi $0<k<n$, lũy thừa bậc $k$ của $\omega$ khác $1$, tức là $\omega$ không phải là căn bậc $k$ của đơn vị. Do đó, nhờ bất kỳ một căn nguyên thủy của đơn vị nào, ta đều có thể sinh ra toàn bộ các căn của đơn vị.
 
-为了理解 $n$ 次本原单位根的结构，需要考虑单位根的如下性质：
+Để hiểu cấu trúc của căn nguyên thủy bậc $n$ của đơn vị, cần xét tính chất sau của căn đơn vị:
 
-???+ note "性质"
-    对于整数 $n$ 和 $k$，设 $d=\gcd(n,k)$，有 $\omega_n^k = \omega_{n/d}^{k/d}$．
+???+ note "Tính chất"
+    Với các số nguyên $n$ và $k$, đặt $d=\gcd(n,k)$, ta có $\omega_n^k = \omega_{n/d}^{k/d}$.
 
-??? note "证明"
-    直接计算可知
+??? note "Chứng minh"
+    Tính trực tiếp ta thấy
     
     $$
     w_n^k = \exp\dfrac{2\pi k\mathrm{i}}{n} = \exp\dfrac{2\pi (k/d)\mathrm{i}}{n/d} = \omega_{n/d}^{k/d}.
     $$
 
-这说明，只要 $\gcd(n,k)\neq 1$，那么，$\omega_n^k$ 就一定是 $\dfrac{n}{\gcd(n,k)}$ 次（本原）单位根．因此，满足前述性质的单位根 $\omega_n^k$ 一定是满足 $\gcd(n,k)=1$．这正是本原单位根具有上述定义的原因．
+Điều này cho thấy, hễ $\gcd(n,k)\neq 1$ thì $\omega_n^k$ chắc chắn là căn (nguyên thủy) bậc $\dfrac{n}{\gcd(n,k)}$ của đơn vị. Do đó, căn đơn vị $\omega_n^k$ thỏa mãn tính chất đã nêu ở trên chắc chắn phải thỏa mãn $\gcd(n,k)=1$. Đây chính là lý do căn nguyên thủy của đơn vị có định nghĩa như trên.
 
-另外，作为这些分析的简单推论，有：
+Ngoài ra, như một hệ quả đơn giản của những phân tích này, ta có:
 
-???+ note "定理"
-    当 $k$ 遍历 $n$ 的因数，所有 $k$ 次本原单位根恰构成 $n$ 次单位根的一个划分．而且，对于 $\ell\perp n$，映射 $x\mapsto x^\ell$ 给出 $n$ 次单位根之间的双射，且保持上述划分不变：它将 $k\mid n$ 次本原单位根仍然映射到 $k$ 次本原单位根．
+???+ note "Định lý"
+    Khi $k$ duyệt qua các ước của $n$, tất cả các căn nguyên thủy bậc $k$ của đơn vị tạo thành một phân hoạch của các căn bậc $n$ của đơn vị. Hơn nữa, với $\ell\perp n$, ánh xạ $x\mapsto x^\ell$ cho một song ánh giữa các căn bậc $n$ của đơn vị và bảo toàn phân hoạch nói trên: nó ánh xạ các căn nguyên thủy bậc $k\mid n$ của đơn vị vẫn vào các căn nguyên thủy bậc $k$ của đơn vị.
 
-尽管本原单位根有很多选择，但是由于第一个根 $\omega_n$ 形式最为简单，算法竞赛中还是 $\omega_n$ 最为常用．对于部分场景，为提高计算效率，还可以考虑用某一模数下的 [本原单位根](./number-theory/residue.md#单位根) 代替复数域中的 $\omega_n$．
+Mặc dù căn nguyên thủy của đơn vị có nhiều lựa chọn, nhưng vì nghiệm đầu tiên $\omega_n$ có dạng đơn giản nhất nên trong lập trình thi đấu $\omega_n$ vẫn được dùng phổ biến nhất. Đối với một số tình huống, để nâng cao hiệu suất tính toán, cũng có thể cân nhắc dùng [căn nguyên thủy của đơn vị](./number-theory/residue.md#单位根) theo một modulo nào đó để thay thế cho $\omega_n$ trong trường số phức.
 
-## 编程语言中的复数
+## Số phức trong ngôn ngữ lập trình
 
-### C 中的复数
+### Số phức trong C
 
-在 C99 标准中，有 `<complex.h>` 头文件．
+Trong chuẩn C99, có tệp tiêu đề `<complex.h>`.
 
-在 `<complex.h>` 头文件中，提供了 `double complex`、`float complex` 和 `long double complex` 三种类型．
+Trong tệp tiêu đề `<complex.h>`, cung cấp ba kiểu dữ liệu là `double complex`, `float complex` và `long double complex`.
 
-算术运算符'+'、'-'、'\*'和'/'，可以用于浮点数和复数的任意混合．当表达式两端有一个为复数时，计算结果为复数．
+Các toán tử số học '+', '-', '\*' và '/' có thể dùng tùy ý khi trộn lẫn số thực dấu phẩy động và số phức. Khi một trong hai vế của biểu thức là số phức, kết quả tính toán là số phức.
 
-头文件 `<complex.h>` 提供了虚数单位 `I`，引入此头文件时，大写字母 `I` 不可以作为变量名使用．
+Tệp tiêu đề `<complex.h>` cung cấp đơn vị ảo `I`; khi nhúng tệp tiêu đề này, chữ cái viết hoa `I` không thể dùng làm tên biến.
 
-对于单个复数，`<complex.h>` 提供了若干操作：`creal` 函数用于提取实部，`cimag` 函数用于提取虚部，`cabs` 函数用于计算模，`carg` 函数用于计算辐角主值．
+Đối với một số phức đơn lẻ, `<complex.h>` cung cấp một số thao tác: hàm `creal` dùng để trích xuất phần thực, hàm `cimag` dùng để trích xuất phần ảo, hàm `cabs` dùng để tính module, hàm `carg` dùng để tính argument chính.
 
-所有的函数根据类型不同，都有三个．例如 `creal` 函数有 `creal`、`crealf`、`creall` 三个，用于处理对应的 `double`、`float` 和 `long double` 三种类型．末尾什么都不带的默认处理 `double` 类型．以下所有函数均遵从此规律，不再特别说明．
+Tất cả các hàm tùy theo kiểu dữ liệu khác nhau đều có ba phiên bản. Ví dụ hàm `creal` có ba hàm là `creal`, `crealf`, `creall`, dùng để xử lý ba kiểu tương ứng là `double`, `float` và `long double`. Hàm không có hậu tố ở cuối mặc định xử lý kiểu `double`. Mọi hàm dưới đây đều tuân theo quy luật này và không giải thích riêng nữa.
 
-这些函数返回值都是一般的浮点数．可以将普通浮点数直接赋值给复数，但是不可以将复数直接赋值给浮点数，而是需要使用上述提取操作．
+Giá trị trả về của các hàm này đều là số thực dấu phẩy động thông thường. Có thể gán trực tiếp một số thực dấu phẩy động thông thường cho số phức, nhưng không thể gán trực tiếp số phức cho số thực dấu phẩy động, mà cần dùng các thao tác trích xuất kể trên.
 
-函数 `conj` 用于计算共轭复数，返回值是复数．
+Hàm `conj` dùng để tính số phức liên hợp, giá trị trả về là số phức.
 
-函数 `cexp` 计算复指数，`clog` 计算对数主值，`csin` 计算正弦，`ccos` 计算余弦，`ctan` 计算正切．
+Hàm `cexp` tính lũy thừa phức, `clog` tính giá trị chính của logarit, `csin` tính sin, `ccos` tính cos, `ctan` tính tan.
 
-函数 `cpow` 计算幂函数，`csqrt` 计算平方根，`casin` 计算反正弦，`cacos` 计算反余弦，`catan` 计算反正切．这部分函数计算的全部都是多值函数的主值．
+Hàm `cpow` tính hàm lũy thừa, `csqrt` tính căn bậc hai, `casin` tính arcsin, `cacos` tính arccos, `catan` tính arctan. Toàn bộ các hàm này đều tính giá trị chính của hàm đa trị.
 
-### C++ 中的复数
+### Số phức trong C++
 
-在 C 里面的 `<ctype.h>`，到 C++ 会变成 `<cctype>`，几乎所有的头文件遵从这个命名规律．
+Tệp `<ctype.h>` trong C khi sang C++ sẽ biến thành `<cctype>`, hầu hết các tệp tiêu đề đều tuân theo quy luật đặt tên này.
 
-但是，`<complex.h>` 不遵守，C++ 没有 `<ccomplex>` 头文件．C++ 的复数直接是 `<complex>`，并且装的东西和 C 完全不一样．
+Tuy nhiên, `<complex.h>` không tuân theo; C++ không có tệp tiêu đề `<ccomplex>`. Số phức của C++ dùng trực tiếp `<complex>`, và những gì chứa bên trong hoàn toàn khác với C.
 
-很有趣．这是因为，在 C++ 的第一个版本 C++98，即已经有了 `<complex>`，而 C 语言在 C99 才添加．
+Điều này rất thú vị. Nguyên nhân là vì ngay từ phiên bản đầu tiên của C++ là C++98 đã có `<complex>`, còn ngôn ngữ C đến C99 mới bổ sung.
 
-在 C++ 中，复数类型定义使用 `complex<float>`、`complex<double>` 和 `complex<long double>`．由于面向对象的多态性，下面函数的名字都是唯一的，无需 f 或 l 的后缀．
+Trong C++, định nghĩa kiểu số phức sử dụng `complex<float>`, `complex<double>` và `complex<long double>`. Nhờ tính đa hình của lập trình hướng đối tượng, tên các hàm dưới đây đều là duy nhất, không cần hậu tố f hay l.
 
-一个复数对象拥有成员函数 `real` 和 `imag`，可以访问实部和虚部．
+Một đối tượng số phức sở hữu các hàm thành viên `real` và `imag`, có thể truy cập phần thực và phần ảo.
 
-一个复数对象拥有非成员函数 `real`、`imag`、`abs`、`arg`，返回实部、虚部、模和辐角．
+Một đối tượng số phức có các hàm không phải thành viên `real`, `imag`, `abs`, `arg`, trả về phần thực, phần ảo, module và argument.
 
-一个复数对象还拥有非成员函数：`norm` 为模的平方，`conj` 为共轭复数．
+Một đối tượng số phức còn có các hàm không phải thành viên: `norm` là bình phương module, `conj` là số phức liên hợp.
 
-一个复数对象还拥有非成员函数 `exp`、`log`（底为 $\mathrm{e}$ 的对数主值）、`log10`（底为 10 的对数主值，C 中没有）、`pow`、`sqrt`、`sin`、`cos`、`tan`，含义与 C 中的含义相同．
+Một đối tượng số phức còn có các hàm không phải thành viên `exp`, `log` (giá trị chính của logarit cơ số $\mathrm{e}$), `log10` (giá trị chính của logarit cơ số 10, trong C không có), `pow`, `sqrt`, `sin`, `cos`, `tan`, ý nghĩa giống với ý nghĩa trong C.
 
-在 C++14 及以后的版本中，定义了 [字面量运算符 `std::literals::complex_literals::""if, ""i, ""il`](https://zh.cppreference.com/w/cpp/numeric/complex/operator%2522%2522i.html)．例如输入 `100if`、`100i` 和 `100il`，三者将分别返回 `std::complex<float>{0.0f, 100.0f}`、`std::complex<double>{0.0, 100.0}` 以及 `std::complex<long double>{0.0l, 100.0l}`．这样就能方便地书写形如 `auto z = 4.0 + 3i` 的复数声明．
+Từ phiên bản C++14 trở về sau, đã định nghĩa [toán tử literal `std::literals::complex_literals::""if, ""i, ""il`](https://zh.cppreference.com/w/cpp/numeric/complex/operator%2522%2522i.html). Ví dụ nhập `100if`, `100i` và `100il`, cả ba sẽ lần lượt trả về `std::complex<float>{0.0f, 100.0f}`, `std::complex<double>{0.0, 100.0}` và `std::complex<long double>{0.0l, 100.0l}`. Nhờ đó có thể viết một cách thuận tiện các khai báo số phức có dạng như `auto z = 4.0 + 3i`.
 
-## 参考资料与链接
+## Tài liệu tham khảo và liên kết
 
 -   [Complex number - Wikipedia](https://en.wikipedia.org/wiki/Complex_number)
 -   [Euler's formula - Wikipedia](https://en.wikipedia.org/wiki/Euler's_formula)
 -   [Complex number arithmetic - cppreference.com](https://en.cppreference.com/w/c/numeric/complex)
 -   [std::complex - cppreference.com](https://en.cppreference.com/w/cpp/numeric/complex)
 
-[^ref1]: 有关欧拉公式的更多介绍，可以参考两个视频：[欧拉公式与初等群论](https://www.bilibili.com/video/BV1fx41187tZ)、[微分方程概论 - 第五章：在 3.14 分钟内理解 $\mathrm{e}^{\mathrm{i}\pi}$](https://www.bilibili.com/video/BV1G4411D7kZ)．
+[^ref1]: Để tìm hiểu thêm về công thức Euler, có thể tham khảo hai video: [Công thức Euler và lý thuyết nhóm sơ cấp](https://www.bilibili.com/video/BV1fx41187tZ), [Khái luận phương trình vi phân - Chương 5: Hiểu $\mathrm{e}^{\mathrm{i}\pi}$ trong 3.14 phút](https://www.bilibili.com/video/BV1G4411D7kZ).

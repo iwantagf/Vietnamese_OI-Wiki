@@ -1,26 +1,26 @@
 author: hly1204, ShaoChenHeng, Chrogeek, Enter-tainer, Great-designer, iamtwz, monkeysui, nanmenyangde, rgw2010, sshwy, StudyingFather, TachikakaMin, Tiphereth-A, Xeonacid, xyf007, marscheng1, aberter0x3f
 
-## 引入
+## Giới thiệu
 
-二次剩余可以认为是在讨论求模意义下 **开平方** 运算的可行性．对于更高次方的开方可参见 [k 次剩余](./residue.md)．
+Thặng dư bậc hai có thể được hiểu là việc xem xét tính khả thi của phép toán **khai căn bậc hai** theo modulo. Đối với việc khai căn bậc cao hơn, có thể tham khảo [Thặng dư bậc k](./residue.md).
 
-## 定义
+## Định nghĩa
 
-???+ abstract "二次剩余"
-    令整数 $a$，$p$ 满足 $(a,p)=1$，若存在整数 $x$ 使得
+???+ abstract "Thặng dư bậc hai"
+    Cho các số nguyên $a$, $p$ thỏa mãn $(a,p)=1$. Nếu tồn tại số nguyên $x$ sao cho
     
     $$
     x^2\equiv a\pmod p,
     $$
     
-    则称 $a$ 为模 $p$ 的二次剩余，否则称 $a$ 为模 $p$ 的二次非剩余．后文可能在模 $p$ 显然的情况下简写成二次（非）剩余．
+    thì $a$ được gọi là thặng dư bậc hai modulo $p$, ngược lại $a$ được gọi là phi thặng dư bậc hai modulo $p$. Trong phần sau, khi modulo $p$ đã rõ ràng, có thể gọi tắt là (phi) thặng dư bậc hai.
 
-## Euler 判别法
+## Tiêu chuẩn Euler
 
-当模数为奇素数时，我们有如下定理：
+Khi modulo là số nguyên tố lẻ, ta có định lý sau:
 
-???+ abstract "Euler 判别法"
-    对奇素数 $p$ 和满足 $(a,p)=1$ 的整数 $a$，有
+???+ abstract "Tiêu chuẩn Euler"
+    Với số nguyên tố lẻ $p$ và số nguyên $a$ thỏa mãn $(a,p)=1$, ta có
     
     $$
     a^{\frac{p-1}{2}}\equiv\begin{cases}
@@ -29,27 +29,27 @@ author: hly1204, ShaoChenHeng, Chrogeek, Enter-tainer, Great-designer, iamtwz, m
     \end{cases}
     $$
     
-    即对上述的 $p$ 和 $a$，
+    Tức là đối với $p$ và $a$ nêu trên,
     
-    1.  $a$ 是 $p$ 的二次剩余当且仅当 $a^{\frac{p-1}{2}}\equiv 1 \pmod p$.
-    2.  $a$ 是 $p$ 的二次非剩余当且仅当 $a^{\frac{p-1}{2}}\equiv -1 \pmod p$.
+    1.  $a$ là thặng dư bậc hai của $p$ khi và chỉ khi $a^{\frac{p-1}{2}}\equiv 1 \pmod p$.
+    2.  $a$ là phi thặng dư bậc hai của $p$ khi và chỉ khi $a^{\frac{p-1}{2}}\equiv -1 \pmod p$.
 
-??? note "证明"
-    首先由 [Fermat 小定理](./fermat.md#费马小定理) 有 $a^{p-1}\equiv 1\pmod p$，故
+??? note "Chứng minh"
+    Trước hết, theo [Định lý nhỏ Fermat](./fermat.md#费马小定理), ta có $a^{p-1}\equiv 1\pmod p$, do đó
     
     $$
     \left(a^{\frac{p-1}{2}}+1\right)\left(a^{\frac{p-1}{2}}-1\right)\equiv 0\pmod p,
     $$
     
-    从而对任意满足 $(a,p)=1$ 的 $a$ 均有 $a^{(p-1)/2}\equiv \pm 1\pmod p.$
+    suy ra với mọi $a$ thỏa mãn $(a,p)=1$ đều có $a^{(p-1)/2}\equiv \pm 1\pmod p.$
     
-    另外由 $p$ 是奇素数，我们有：
+    Ngoài ra, vì $p$ là số nguyên tố lẻ, ta có:
     
     $$
     x^{p-1}-a^{\frac{p-1}{2}}={\left(x^2\right)}^{\frac{p-1}{2}}-a^{\frac{p-1}{2}}=(x^2-a)P(x),
     $$
     
-    其中 $P(x)$ 是某个整系数多项式，进而：
+    trong đó $P(x)$ là một đa thức hệ số nguyên nào đó, suy ra:
     
     $$
     \begin{aligned}
@@ -58,24 +58,24 @@ author: hly1204, ShaoChenHeng, Chrogeek, Enter-tainer, Great-designer, iamtwz, m
     \end{aligned}
     $$
     
-    由 [同余方程的定理 5](./congruence-equation.md#素数模同余方程) 可知，$a$ 是模 $p$ 的二次剩余当且仅当 $a^{(p-1)/2}\equiv 1\pmod p$. 进而 $a$ 是模 $p$ 的非二次剩余当且仅当 $a^{(p-1)/2}\equiv -1\pmod p$.
+    Theo [Định lý 5 về phương trình đồng dư](./congruence-equation.md#素数模同余方程), $a$ là thặng dư bậc hai modulo $p$ khi và chỉ khi $a^{(p-1)/2}\equiv 1\pmod p$. Suy ra $a$ là phi thặng dư bậc hai modulo $p$ khi và chỉ khi $a^{(p-1)/2}\equiv -1\pmod p$.
 
-基于 Euler 判别法，我们可以得到如下推论：
+Dựa trên Tiêu chuẩn Euler, ta có thể rút ra hệ quả sau:
 
-???+ note "二次剩余的数量"
-    对于奇素数 $p$，模 $p$ 意义下二次剩余和二次非剩余均有 $\dfrac{p-1}{2}$ 个．
+???+ note "Số lượng thặng dư bậc hai"
+    Với số nguyên tố lẻ $p$, theo modulo $p$ có đúng $\dfrac{p-1}{2}$ thặng dư bậc hai và $\dfrac{p-1}{2}$ phi thặng dư bậc hai.
 
-??? note "证明"
-    根据 Euler 判别法，考虑 $a^{\frac{p-1}{2}}\equiv 1\pmod p.$
+??? note "Chứng minh"
+    Theo Tiêu chuẩn Euler, xét $a^{\frac{p-1}{2}}\equiv 1\pmod p.$
     
-    注意到 $\dfrac{p-1}{2}\mid (p-1)$，由 [同余方程的定理 6](./congruence-equation.md#素数模同余方程) 可知 $a^{\frac{p-1}{2}}\equiv 1\pmod p$ 有 $\dfrac{p-1}{2}$ 个解．所以模 $p$ 意义下二次剩余和二次非剩余均有 $\dfrac{p-1}{2}$ 个．
+    Lưu ý rằng $\dfrac{p-1}{2}\mid (p-1)$, theo [Định lý 6 về phương trình đồng dư](./congruence-equation.md#素数模同余方程), phương trình $a^{\frac{p-1}{2}}\equiv 1\pmod p$ có $\dfrac{p-1}{2}$ nghiệm. Do đó theo modulo $p$, số lượng thặng dư bậc hai và phi thặng dư bậc hai đều bằng $\dfrac{p-1}{2}$.
 
-## Legendre 符号
+## Ký hiệu Legendre
 
-为了方便接下来的讨论，我们引入如下记号：
+Để thuận tiện cho các thảo luận tiếp theo, ta đưa ra ký hiệu sau:
 
-???+ abstract "Legendre 符号"
-    对 **奇素数**  $p$ 和整数 $a$，定义 Legendre 符号如下：
+???+ abstract "Ký hiệu Legendre"
+    Với **số nguyên tố lẻ** $p$ và số nguyên $a$, ký hiệu Legendre được định nghĩa như sau:
     
     $$
     \left(\frac{a}{p}\right)=\begin{cases}
@@ -85,24 +85,24 @@ author: hly1204, ShaoChenHeng, Chrogeek, Enter-tainer, Great-designer, iamtwz, m
     \end{cases}
     $$
 
-即对于 $(a,p)=1$ 的 $a$，
+Tức là với $a$ thỏa mãn $(a,p)=1$,
 
--   $a$ 是模 $p$ 的二次剩余当且仅当 $\left(\dfrac{a}{p}\right)=1.$
--   $a$ 是模 $p$ 的二次非剩余当且仅当 $\left(\dfrac{a}{p}\right)=-1.$
+-   $a$ là thặng dư bậc hai modulo $p$ khi và chỉ khi $\left(\dfrac{a}{p}\right)=1.$
+-   $a$ là phi thặng dư bậc hai modulo $p$ khi và chỉ khi $\left(\dfrac{a}{p}\right)=-1.$
 
-下表为部分 Legendre 符号的值
+Bảng dưới đây là giá trị của một số ký hiệu Legendre
 
 ![](./images/quad_residue.svg)
 
-### 性质
+### Tính chất
 
-1.  对任意整数 $a$，
+1.  Với mọi số nguyên $a$,
 
     $$
     a^{\frac{p-1}{2}}\equiv \left(\frac{a}{p}\right)\pmod p.
     $$
 
-    进一步，我们有推论：
+    Hơn nữa, ta có hệ quả:
 
     -   $$
         \left(\dfrac{1}{p}\right)=1.
@@ -116,13 +116,13 @@ author: hly1204, ShaoChenHeng, Chrogeek, Enter-tainer, Great-designer, iamtwz, m
 
 2.  $a_1\equiv a_2\pmod p\implies \left(\dfrac{a_1}{p}\right)=\left(\dfrac{a_2}{p}\right).$
 
-3.  （[完全积性](./basic.md#积性函数)）对任意整数 $a_1,a_2$，
+3.  ([Tính nhân tính hoàn toàn](./basic.md#积性函数)) Với mọi số nguyên $a_1,a_2$,
 
     $$
     \left(\frac{a_1a_2}{p}\right)=\left(\frac{a_1}{p}\right)\left(\frac{a_2}{p}\right).
     $$
 
-    我们有推论：对整数 $a,b$，$p\nmid b$ 有
+    Ta có hệ quả: với các số nguyên $a,b$ và $p\nmid b$, ta có
 
     $$
     \left(\frac{ab^2}{p}\right)=\left(\frac{a}{p}\right).
@@ -135,90 +135,90 @@ author: hly1204, ShaoChenHeng, Chrogeek, Enter-tainer, Great-designer, iamtwz, m
         \end{cases}
     $$
 
-??? note "证明"
-    1.  由 [Legendre 符号的定义](#legendre-符号) 和 [Euler 判别法](#euler-判别法) 易得．
-    2.  注意到
+??? note "Chứng minh"
+    1.  Dễ dàng suy ra từ [Định nghĩa ký hiệu Legendre](#legendre-符号) và [Tiêu chuẩn Euler](#euler-判别法).
+    2.  Lưu ý rằng
     
         $$
         a_1\equiv a_2\pmod p\implies \left(\frac{a_1}{p}\right)\equiv\left(\frac{a_2}{p}\right)\pmod p,
         $$
     
-        而 $\left|\left(\dfrac{a_1}{p}\right)-\left(\dfrac{a_2}{p}\right)\right|\leq 2$ 且 $p>2$，故：
+        mà $\left|\left(\dfrac{a_1}{p}\right)-\left(\dfrac{a_2}{p}\right)\right|\leq 2$ và $p>2$, nên:
     
         $$
         a_1\equiv a_2\pmod p\implies \left(\frac{a_1}{p}\right)=\left(\frac{a_2}{p}\right).
         $$
-    3.  由 1 得
+    3.  Từ tính chất 1 ta có
     
         $$
         \left(\frac{a_1a_2}{p}\right)\equiv a_1^{\frac{p-1}{2}}a_2^{\frac{p-1}{2}}\equiv\left(\frac{a_1}{p}\right)\left(\frac{a_2}{p}\right)\pmod p.
         $$
     
-        而 $\left|\left(\dfrac{a_1a_2}{p}\right)-\left(\dfrac{a_1}{p}\right)\left(\dfrac{a_2}{p}\right)\right|\leq 2$ 且 $p>2$，故
+        mà $\left|\left(\dfrac{a_1a_2}{p}\right)-\left(\dfrac{a_1}{p}\right)\left(\dfrac{a_2}{p}\right)\right|\leq 2$ và $p>2$, nên
     
         $$
         \left(\frac{a_1a_2}{p}\right)=\left(\frac{a_1}{p}\right)\left(\frac{a_2}{p}\right).
         $$
-    4.  参见 [二次互反律](#二次互反律)
+    4.  Xem [Luật tương hỗ bậc hai](#二次互反律).
 
-基于如上性质，若对任意奇素数 $p$ 和 $q$，$\left(\dfrac{p}{q}\right)$ 的值均可计算，则我们就可以对任意合法情况计算 Legendre 符号的值．接下来我们有一个优美的定理，这个定理巧妙地在 $\left(\dfrac{p}{q}\right)$ 和 $\left(\dfrac{q}{p}\right)$ 之间建立起了联系，使得我们能用类似 [辗转相除法](./gcd.md#欧几里得算法) 的思路完成计算．
+Dựa trên các tính chất trên, nếu với mọi số nguyên tố lẻ $p$ và $q$, giá trị của $\left(\dfrac{p}{q}\right)$ đều có thể tính được, thì ta có thể tính được giá trị của ký hiệu Legendre trong mọi trường hợp hợp lệ. Tiếp theo, ta có một định lý tuyệt đẹp, thiết lập mối liên hệ khéo léo giữa $\left(\dfrac{p}{q}\right)$ và $\left(\dfrac{q}{p}\right)$, giúp ta hoàn thành việc tính toán theo ý tưởng tương tự như [Thuật toán Euclid](./gcd.md#欧几里得算法).
 
-### 二次互反律
+### Luật tương hỗ bậc hai
 
-???+ note "二次互反律"
-    设 $p$，$q$ 是两个不同的奇素数，则
+???+ note "Luật tương hỗ bậc hai"
+    Cho $p$, $q$ là hai số nguyên tố lẻ phân biệt, khi đó
     
     $$
     \left(\frac{p}{q}\right)\left(\frac{q}{p}\right)=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.
     $$
 
-证明方式很多[^ref5]．一种证明方式是基于如下引理[^ref6]：
+Có rất nhiều cách chứng minh[^ref5]. Một cách chứng minh dựa trên bổ đề sau[^ref6]:
 
-???+ note "Gauss 引理"
-    设 $p$ 是奇素数，$(n,p)=1$，对整数 $k~\left(1\leq k\leq (p-1)/2\right)$，令 $r_k=nk\bmod p$，设 $A=\{r_k:r_k < p/2\}$，$B=\{r_k:r_k > p/2\}$，则
+???+ note "Bổ đề Gauss"
+    Cho $p$ là số nguyên tố lẻ, $(n,p)=1$. Với số nguyên $k~\left(1\leq k\leq (p-1)/2\right)$, đặt $r_k=nk\bmod p$, gọi $A=\{r_k:r_k < p/2\}$, $B=\{r_k:r_k > p/2\}$, khi đó
     
     $$
     \left(\frac{n}{p}\right)=(-1)^{|B|}.
     $$
 
-??? note "证明"
-    设 $\lambda=|A|$，$\mu=|B|$，显然 $\lambda+\mu=(p-1)/2$，则
+??? note "Chứng minh"
+    Đặt $\lambda=|A|$, $\mu=|B|$, hiển nhiên $\lambda+\mu=(p-1)/2$, khi đó
     
     $$
     n^{\frac{p-1}{2}}\left(\frac{p-1}{2}\right)!=\prod_{k=1}^{\frac{p-1}{2}} nk\equiv\prod_{a\in A}a\prod_{b\in B}b\pmod{p}.
     $$
     
-    我们知道对 $B$ 中任意元素 $b$，有 $\dfrac{p}{2} < b < p$，所以 $0 < p-b < \dfrac{p}{2}$，进一步，对 $B$ 中任意元素 $b$，我们有 $p-b\notin A$，否则若 $A,B$ 中分别存在元素 $a,b$ 使得 $a=p-b$，则存在整数 $1\leq k_1,k_2\leq (p-1)/2$ 使得 $a\equiv nk_1\pmod p$，$b\equiv nk_2\pmod p$ 且 $p\mid n(k_1+k_2)$，由于 $(n,p)=1$，则 $p\mid (k_1+k_2)$，注意到 $0 < k_1+k_2 < p$，所以产生矛盾．因此
+    Ta biết với mọi phần tử $b$ trong $B$, có $\dfrac{p}{2} < b < p$, nên $0 < p-b < \dfrac{p}{2}$. Hơn nữa, với mọi phần tử $b$ trong $B$, ta có $p-b\notin A$; nếu không, giả sử tồn tại các phần tử $a\in A, b\in B$ sao cho $a=p-b$, thì tồn tại các số nguyên $1\leq k_1,k_2\leq (p-1)/2$ sao cho $a\equiv nk_1\pmod p$, $b\equiv nk_2\pmod p$ và $p\mid n(k_1+k_2)$. Do $(n,p)=1$, ta suy ra $p\mid (k_1+k_2)$. Lưu ý rằng $0 < k_1+k_2 < p$, nên dẫn đến mâu thuẫn. Do đó
     
     $$
     n^{\frac{p-1}{2}}\left(\frac{p-1}{2}\right)!\equiv(-1)^{\mu}\prod_{a\in A}a\prod_{b\in B}(p-b)=(-1)^{\mu}\left(\frac{p-1}{2}\right)!\pmod{p},
     $$
     
-    即
+    tức là
     
     $$
     n^{\frac{p-1}{2}}\equiv(-1)^{\mu}\pmod{p}.
     $$
     
-    从而由 Legendre 符号的 [性质 1](#性质) 即得证．
+    Từ đó, theo [Tính chất 1](#性质) của ký hiệu Legendre ta có điều phải chứng minh.
 
-??? tip "推广"
-    Gauss 引理可做如下推广[^ref7]：
+??? tip "Mở rộng"
+    Bổ đề Gauss có thể được mở rộng như sau[^ref7]:
     
-    设 $p$ 是奇素数，令 $I\subset\mathbf{Z}_p^*$ 满足 $I\cup -I=\mathbf{Z}_p^*$ 且 $I\cap -I=\varnothing$，其中 $-I:=\{-i:i\in I\}$，则对任意与 $p$ 互质的整数 $n$，
+    Cho $p$ là số nguyên tố lẻ, gọi $I\subset\mathbf{Z}_p^*$ thỏa mãn $I\cup -I=\mathbf{Z}_p^*$ và $I\cap -I=\varnothing$, trong đó $-I:=\{-i:i\in I\}$. Khi đó, với mọi số nguyên $n$ nguyên tố cùng nhau với $p$,
     
     $$
     \left(\frac{n}{p}\right)=(-1)^{|J|},
     $$
     
-    其中 $J=\{j\in I:nj\in -I\}$.
+    trong đó $J=\{j\in I:nj\in -I\}$.
     
-    不难发现取 $I=\{1,2,\dots,(p-1)/2\}$ 即可得到 Gauss 引理．证明方法和 Gauss 引理的证明基本相同，故省略．
+    Không khó để thấy rằng chọn $I=\{1,2,\dots,(p-1)/2\}$ sẽ thu được ngay Bổ đề Gauss. Phương pháp chứng minh về cơ bản giống với chứng minh Bổ đề Gauss, nên xin được lược bỏ.
 
-容易得到如下推论：
+Dễ dàng thu được hệ quả sau:
 
-???+ note "推论"
-    对奇素数 $p$，有
+???+ note "Hệ quả"
+    Với số nguyên tố lẻ $p$, ta có
     
     $$
     \left(\frac{2}{p}\right)=(-1)^{\frac{p^2-1}{8}}=\begin{cases}
@@ -227,14 +227,14 @@ author: hly1204, ShaoChenHeng, Chrogeek, Enter-tainer, Great-designer, iamtwz, m
         \end{cases}
     $$
     
-    对奇素数 $p$，奇数 $n$ 满足 $(n,p)=1$，有
+    Với số nguyên tố lẻ $p$ và số lẻ $n$ thỏa mãn $(n,p)=1$, ta có
     
     $$
     \left(\frac{n}{p}\right)=(-1)^{\sum_{i=1}^{(p-1)/2}\lfloor ni/p \rfloor}.
     $$
 
-??? note "证明"
-    对 Gauss 引理中的 $n,k,r_k,A,B,\lambda,\mu$，有 $nk=p\left\lfloor\dfrac{nk}{p}\right\rfloor+r_k$，进而
+??? note "Chứng minh"
+    Với $n,k,r_k,A,B,\lambda,\mu$ trong Bổ đề Gauss, ta có $nk=p\left\lfloor\dfrac{nk}{p}\right\rfloor+r_k$, suy ra
     
     $$
     \begin{aligned}
@@ -245,66 +245,66 @@ author: hly1204, ShaoChenHeng, Chrogeek, Enter-tainer, Great-designer, iamtwz, m
     \end{aligned}
     $$
     
-    因此
+    do đó
     
     $$
     (n-1)\frac{p^2-1}{8}=p\sum_{k=1}^{\frac{p-1}{2}}\left\lfloor\dfrac{nk}{p}\right\rfloor+2\sum_{b\in B}b-p\mu.
     $$
     
-    若 $n=2$，则 $0 < \dfrac{nk}{p}\leq\dfrac{p-1}{p} < 1$，从而有
+    Nếu $n=2$, thì $0 < \dfrac{nk}{p}\leq\dfrac{p-1}{p} < 1$, từ đó có
     
     $$
     \frac{p^2-1}{8}\equiv\mu\pmod{2}.
     $$
     
-    若 $2\nmid n$，则有
+    Nếu $2\nmid n$, thì có
     
     $$
     \sum_{k=1}^{\frac{p-1}{2}}\left\lfloor\dfrac{nk}{p}\right\rfloor\equiv\mu\pmod{2}.
     $$
 
-根据如上推论，证明二次互反律只需验证
+Theo hệ quả trên, để chứng minh luật tương hỗ bậc hai chỉ cần kiểm chứng
 
 $$
 \frac{p-1}{2}\frac{q-1}{2}=\sum_{k=1}^{\frac{p-1}{2}}\left\lfloor\dfrac{qk}{p}\right\rfloor+\sum_{k=1}^{\frac{q-1}{2}}\left\lfloor\dfrac{pk}{q}\right\rfloor.
 $$
 
-考虑由点 $(px,qy)$，$1\leq x\leq \dfrac{q-1}{2},1\leq y\leq \dfrac{p-1}{2}$ 构成的集合 $S$，将其根据 $px$ 与 $qy$ 的大小关系分成两部分（显然 $px\neq qy$），分别验证三个集合的大小即可．
+Xét tập hợp $S$ gồm các điểm $(px,qy)$ với $1\leq x\leq \dfrac{q-1}{2},1\leq y\leq \dfrac{p-1}{2}$, chia $S$ thành hai phần dựa theo quan hệ lớn nhỏ giữa $px$ và $qy$ (hiển nhiên $px\neq qy$), rồi kiểm chứng kích thước của ba tập hợp tương ứng là xong.
 
-二次互反律不仅能用于判断数 $n$ 是否是模 $p$ 的二次剩余，还能用于确定使数 $n$ 为二次剩余的模数的结构．
+Luật tương hỗ bậc hai không chỉ dùng để kiểm tra xem số $n$ có phải là thặng dư bậc hai modulo $p$ hay không, mà còn dùng để xác định cấu trúc của modulo sao cho số $n$ là thặng dư bậc hai.
 
-???+ example "Example"
-    -   使得 $5$ 为二次剩余的奇素数 $p$ 满足 $p\equiv \pm 1\pmod 5.$
-    -   使得 $-3$ 为二次剩余的奇素数 $p$ 满足 $p\equiv 1\pmod 3.$
-    -   使得 $-2$，$3$ 同时为二次剩余的奇素数 $p$ 满足 $p\equiv 1\pmod{24}$ 或 $p\equiv 11\pmod{24}.$
+???+ example "Ví dụ"
+    -   Số nguyên tố lẻ $p$ để $5$ là thặng dư bậc hai thỏa mãn $p\equiv \pm 1\pmod 5.$
+    -   Số nguyên tố lẻ $p$ để $-3$ là thặng dư bậc hai thỏa mãn $p\equiv 1\pmod 3.$
+    -   Số nguyên tố lẻ $p$ để $-2$ và $3$ đồng thời là thặng dư bậc hai thỏa mãn $p\equiv 1\pmod{24}$ hoặc $p\equiv 11\pmod{24}.$
 
-另外，我们还可以证明诸如「形如 $4k+1$ 的素数有无限多个」之类的结论，这一类结论实际上是 [Dirichlet 定理](https://en.wikipedia.org/wiki/Dirichlet%27s_theorem_on_arithmetic_progressions) 的简单推论．
+Ngoài ra, ta còn có thể chứng minh những kết luận như "có vô hạn số nguyên tố dạng $4k+1$"; loại kết luận này thực chất là một hệ quả đơn giản của [Định lý Dirichlet](https://en.wikipedia.org/wiki/Dirichlet%27s_theorem_on_arithmetic_progressions).
 
-## Jacobi 符号
+## Ký hiệu Jacobi
 
-根据二次互反律，我们可以很自然地想到一种推广 Legendre 符号的方法：
+Từ luật tương hỗ bậc hai, ta có thể nghĩ ra một cách rất tự nhiên để tổng quát hóa ký hiệu Legendre:
 
-???+ abstract "Jacobi 符号"
-    对 **正奇数**  $m=p_1^{\alpha_1}\dots p_k^{\alpha_k}$ 和整数 $a$，其中 $p_1,\dots,p_k$ 是素数，$\alpha_1,\dots,\alpha_k$ 是正整数，定义 Jacobi 符号如下：
+???+ abstract "Ký hiệu Jacobi"
+    Với **số nguyên dương lẻ** $m=p_1^{\alpha_1}\dots p_k^{\alpha_k}$ và số nguyên $a$, trong đó $p_1,\dots,p_k$ là các số nguyên tố và $\alpha_1,\dots,\alpha_k$ là các số nguyên dương, ký hiệu Jacobi được định nghĩa như sau:
     
     $$
     \left(\frac{a}{m}\right):=\prod_{i=1}^k\left(\frac{a}{p_i}\right)^{\alpha_i}.
     $$
     
-    其中等式右端的 $\left(\frac{a}{p_i}\right)$ 为 [Legendre 符号](#legendre-符号)．另外对整数 $a$ 有 $\left(\dfrac{a}{1}\right)=1.$
+    Trong đó $\left(\frac{a}{p_i}\right)$ ở vế phải là [Ký hiệu Legendre](#legendre-符号). Ngoài ra, với mọi số nguyên $a$, ta có $\left(\dfrac{a}{1}\right)=1.$
 
-???+ warning "Warning"
-    我们一般不区分 Legendre 符号和 Jacobi 符号，因为由完全积性可知 Jacobi 符号具有和 Legendre 符号一样的性质，所以这两种符号的计算方法是一致的．但是有一点需要注意：当 $m$  **不是奇素数** 时，$\left(\dfrac{a}{m}\right)$ 的值与 $a$ 是否是模 $m$ 的二次剩余 **无关**，但是若 $\left(\dfrac{a}{m}\right)=-1$，则说明 $m$ 至少存在一个（实际上是奇数个）素因子 $p$ 使得 $a$ 是模 $p$ 的二次非剩余，从而此时 $a$ 是模 $m$ 的二次非剩余．
+???+ warning "Cảnh báo"
+    Ta thường không phân biệt ký hiệu Legendre và ký hiệu Jacobi, vì nhờ tính nhân tính hoàn toàn nên ký hiệu Jacobi có các tính chất giống hệt ký hiệu Legendre, do đó cách tính hai ký hiệu này là nhất quán với nhau. Tuy nhiên có một điểm cần lưu ý: khi $m$ **không phải là số nguyên tố lẻ**, giá trị của $\left(\dfrac{a}{m}\right)$ **không liên quan** đến việc $a$ có phải là thặng dư bậc hai modulo $m$ hay không; nhưng nếu $\left(\dfrac{a}{m}\right)=-1$, điều đó có nghĩa là $m$ có ít nhất một (thực tế là số lẻ) ước nguyên tố $p$ sao cho $a$ là phi thặng dư bậc hai modulo $p$, do đó lúc này $a$ chắc chắn là phi thặng dư bậc hai modulo $m$.
 
-我们还可以把模数进一步推广为 **整数**（只需补充 $\left(\dfrac{a}{-1}\right)$、$\left(\dfrac{a}{0}\right)$ 和 $\left(\dfrac{a}{2}\right)$ 的定义），这样就得到了 [Kronecker 符号](https://en.wikipedia.org/wiki/Kronecker_symbol)．
+Ta còn có thể mở rộng modulo thành **số nguyên** bất kỳ (chỉ cần bổ sung định nghĩa cho $\left(\dfrac{a}{-1}\right)$, $\left(\dfrac{a}{0}\right)$ và $\left(\dfrac{a}{2}\right)$), khi đó ta thu được [Ký hiệu Kronecker](https://en.wikipedia.org/wiki/Kronecker_symbol).
 
-## 模意义下开平方
+## Khai căn bậc hai theo modulo
 
-本节讨论模意义下开平方的算法．特别地，本节主要介绍素数模的情形．对于一般模数的情形，可以参考 [模意义下开高次方](./residue.md#模意义下开方) 的讨论．
+Mục này trình bày các thuật toán khai căn bậc hai theo modulo. Đặc biệt, mục này chủ yếu giới thiệu trường hợp modulo nguyên tố. Đối với trường hợp modulo tổng quát, có thể tham khảo thảo luận tại [Khai căn bậc cao theo modulo](./residue.md#模意义下开方).
 
-### 特殊情况时的算法
+### Thuật toán cho các trường hợp đặc biệt
 
-对于同余方程 $x^2\equiv a\pmod p$，其中 $p$ 为奇素数且 $a$ 为二次剩余在 $p\bmod 4=3$ 时有更简单的解法，考虑
+Đối với phương trình đồng dư $x^2\equiv a\pmod p$, trong đó $p$ là số nguyên tố lẻ và $a$ là thặng dư bậc hai, khi $p\bmod 4=3$ sẽ có cách giải đơn giản hơn, xét
 
 $$
 \begin{aligned}
@@ -315,13 +315,13 @@ $$
 \end{aligned}
 $$
 
-那么 $a^{(p+1)/4}\bmod p$ 为一个解．
+Khi đó $a^{(p+1)/4}\bmod p$ là một nghiệm.
 
-#### Atkin 算法
+#### Thuật toán Atkin
 
-仍然考虑上述同余方程，此时 $p\bmod 8=5$，那么令 $b\equiv (2a)^{(p-5)/8}\pmod p$ 和 $\mathrm{i}\equiv 2ab^2\pmod p$ 那么此时 $\mathrm{i}^2\equiv -1\pmod p$ 且 $ab(\mathrm{i}-1)\bmod p$ 为一个解．
+Vẫn xét phương trình đồng dư trên, nhưng lúc này $p\bmod 8=5$. Khi đó đặt $b\equiv (2a)^{(p-5)/8}\pmod p$ và $\mathrm{i}\equiv 2ab^2\pmod p$, lúc này $\mathrm{i}^2\equiv -1\pmod p$ và $ab(\mathrm{i}-1)\bmod p$ là một nghiệm.
 
-???+ note "证明"
+???+ note "Chứng minh"
     $$
     \begin{aligned}
     \mathrm{i}^2&\equiv\left(2ab^2\right)^2&\pmod p\\
@@ -332,7 +332,7 @@ $$
     \end{aligned}
     $$
     
-    那么
+    Khi đó
     
     $$
     \begin{aligned}
@@ -342,14 +342,14 @@ $$
     \end{aligned}
     $$
 
-### Cipolla 算法
+### Thuật toán Cipolla
 
-Cipolla 算法用于求解同余方程 $y^2\equiv a\pmod p$，其中 $p$ 为奇素数且 $a$ 为二次剩余．
+Thuật toán Cipolla dùng để giải phương trình đồng dư $y^2\equiv a\pmod p$, trong đó $p$ là số nguyên tố lẻ và $a$ là thặng dư bậc hai.
 
-本节考虑 $\mathbf{F}_p\lbrack x\rbrack /(x^2-g)$ 中的运算，其中 $g \in \mathbf{F}_p$．
+Mục này xét các phép toán trong $\mathbf{F}_p\lbrack x\rbrack /(x^2-g)$, với $g \in \mathbf{F}_p$.
 
-??? note "计算方法"
-    不熟悉 [多项式环](../algebra/ring-theory.md#多项式环) 的读者，可以简单理解为该集合的元素都具有形式 $a_0+a_1x$ 且 $a_0,a_1\in\mathbf F_p$，且遵循如下运算法则：
+??? note "Phương pháp tính toán"
+    Độc giả chưa quen với [Vành đa thức](../algebra/ring-theory.md#多项式环) có thể hiểu đơn giản rằng các phần tử của tập hợp này đều có dạng $a_0+a_1x$ với $a_0,a_1\in\mathbf F_p$, và tuân theo các quy tắc phép toán sau:
     
     $$
     \begin{aligned}
@@ -358,23 +358,23 @@ Cipolla 算法用于求解同余方程 $y^2\equiv a\pmod p$，其中 $p$ 为奇�
     \end{aligned}
     $$
     
-    注意，此处的 $x$ 并不是具体的数，而是多项式中的形式记号．运算中一个关键的点在于利用 $x^2 \equiv g \pmod{(x^2-g)}$ 将二次项转化为一次项和常数项．另外，所有整数运算都需要对 $p$ 取模．
+    Lưu ý rằng $x$ ở đây không phải là một con số cụ thể, mà là ký hiệu hình thức trong đa thức. Điểm mấu chốt trong phép toán là sử dụng $x^2 \equiv g \pmod{(x^2-g)}$ để chuyển số hạng bậc hai về số hạng bậc nhất và hằng số. Ngoài ra, mọi phép toán số nguyên đều cần lấy modulo $p$.
     
-    关于该结构的更多内容，请参见 [多项式](../poly/intro.md) 和 [域论](../algebra/field-theory.md) 等页面．
+    Để biết thêm về cấu trúc này, vui lòng xem các trang [Đa thức](../poly/intro.md) và [Lý thuyết trường](../algebra/field-theory.md).
 
-该算法的第一步为找到一个 $r$ 使得 $r^2-a$ 为二次非剩余．当然对于 $a \equiv 0 \pmod p$ 不可能找到这样的 $r$，需要进行特判．下文只讨论 $a \not\equiv 0 \pmod p$ 的情况．此时可随机一个 $r$ 然后判断，期望可以 $2$ 步找到．于是，$(r-x)^{\frac{p+1}{2}}\bmod (x^2-(r^2-a))$ 为一个解，可以通过快速幂求值．
+Bước đầu tiên của thuật toán là tìm một số $r$ sao cho $r^2-a$ là phi thặng dư bậc hai. Tất nhiên với $a \equiv 0 \pmod p$ không thể tìm được $r$ như vậy nên cần xử lý trường hợp đặc biệt riêng. Phần sau chỉ xét trường hợp $a \not\equiv 0 \pmod p$. Lúc này có thể chọn ngẫu nhiên một $r$ rồi kiểm tra, kỳ vọng có thể tìm thấy sau $2$ bước. Khi đó, $(r-x)^{\frac{p+1}{2}}\bmod (x^2-(r^2-a))$ là một nghiệm, có thể tính giá trị bằng lũy thừa nhanh.
 
-??? note "为什么期望只需要两步"
-    考虑 $r^2-a$ 为二次剩余的情况，则存在一个 $x$ 使得 $r^2-a \equiv x^2 \pmod p$，移项可得 $(r+x)(r-x) \equiv a \pmod p$，不难发现每一个 $(r+x) \in [1, p-1]$，都一一对应于一组 $(r,x)$ 的解，所以使原方程成立的解一共有 $p-1$ 组．我们分类讨论 $x \equiv 0$ 和 $x \not\equiv 0$ 两种情况．对于 $x \equiv 0$，由于 $a$ 是二次剩余，对应了 $2$ 种 $r$ 的取值；对于 $x \not\equiv 0$，有 $p-1-2$ 种情况，每一个 $r$ 对应其中两种，一共有 $\dfrac{p-3}{2}$ 种 $r$ 的取值．综上，一共有 $2+\dfrac{p-3}{2}=\dfrac{p+1}{2}$ 种情况使得 $r^2-a$ 为二次剩余，所以每随机一次得到二次非剩余的概率就是 $\dfrac{p-1}{2p}$，期望步数为 $\dfrac{2p}{p-1} \approx 2$．
+??? note "Tại sao kỳ vọng chỉ cần hai bước"
+    Xét trường hợp $r^2-a$ là thặng dư bậc hai, khi đó tồn tại $x$ sao cho $r^2-a \equiv x^2 \pmod p$. Chuyển vế ta được $(r+x)(r-x) \equiv a \pmod p$. Không khó để nhận thấy mỗi $(r+x) \in [1, p-1]$ đều tương ứng một-một với một cặp nghiệm $(r,x)$, nên có tổng cộng $p-1$ bộ nghiệm làm phương trình ban đầu thỏa mãn. Ta xét hai trường hợp $x \equiv 0$ và $x \not\equiv 0$. Với $x \equiv 0$, do $a$ là thặng dư bậc hai nên tương ứng với $2$ giá trị của $r$; với $x \not\equiv 0$, có $p-1-2$ trường hợp, mỗi giá trị $r$ tương ứng với hai trường hợp trong đó, nên có tổng cộng $\dfrac{p-3}{2}$ giá trị của $r$. Tóm lại, có tổng cộng $2+\dfrac{p-3}{2}=\dfrac{p+1}{2}$ trường hợp khiến $r^2-a$ là thặng dư bậc hai, nên xác suất mỗi lần chọn ngẫu nhiên thu được phi thặng dư bậc hai là $\dfrac{p-1}{2p}$, số bước kỳ vọng là $\dfrac{2p}{p-1} \approx 2$.
 
-???+ note "证明"
-    为了方便，首先令 $f(x)=x^2-(r^2-a)\in\mathbf{F}_p\lbrack x\rbrack$．
+???+ note "Chứng minh"
+    Để thuận tiện, trước hết đặt $f(x)=x^2-(r^2-a)\in\mathbf{F}_p\lbrack x\rbrack$.
     
-    需要证明的是，$(r-x)^{\frac{p+1}{2}} \bmod f(x)$ 是原式的解，并且它属于 $\mathbf{F}_p$．首先考虑证明前者，即证明 $(r-x)^{p+1}\equiv a\pmod {f(x)}$．为此，我们需要先证明两个引理：
+    Cần chứng minh rằng $(r-x)^{\frac{p+1}{2}} \bmod f(x)$ là nghiệm của biểu thức ban đầu, và nó thuộc $\mathbf{F}_p$. Trước hết xét việc chứng minh ý đầu, tức là chứng minh $(r-x)^{p+1}\equiv a\pmod {f(x)}$. Để làm điều đó, ta cần chứng minh hai bổ đề trước:
     
-    **引理 1：** $x^p \equiv -x \pmod {f(x)}$
+    **Bổ đề 1:** $x^p \equiv -x \pmod {f(x)}$
     
-    证明：
+    Chứng minh:
     
     $$
     \begin{aligned}
@@ -384,9 +384,9 @@ Cipolla 算法用于求解同余方程 $y^2\equiv a\pmod p$，其中 $p$ 为奇�
     \end{aligned}
     $$
     
-    **引理 2：**$(a+b)^p \equiv a^p+b^p \pmod p$
+    **Bổ đề 2:** $(a+b)^p \equiv a^p+b^p \pmod p$
     
-    使用二项式定理容易发现，除了第一项和最后一项，分子上的 $p$ 无法消掉，于是只剩下 $a^p+b^p$．
+    Sử dụng định lý nhị thức, dễ thấy rằng ngoại trừ số hạng đầu tiên và số hạng cuối cùng, thừa số $p$ trên tử số không thể triệt tiêu, nên chỉ còn lại $a^p+b^p$.
     
     $$
     \begin{aligned}
@@ -396,7 +396,7 @@ Cipolla 算法用于求解同余方程 $y^2\equiv a\pmod p$，其中 $p$ 为奇�
     \end{aligned}
     $$
     
-    有了这两个引理，我们再来考虑证明原式：
+    Với hai bổ đề này, ta quay lại chứng minh biểu thức ban đầu:
     
     $$
     \begin{aligned}
@@ -410,32 +410,32 @@ Cipolla 算法用于求解同余方程 $y^2\equiv a\pmod p$，其中 $p$ 为奇�
     \end{aligned}
     $$
     
-    下面通过反证法证明我们求出的解属于 $\mathbf{F}_p$，即其 $x$ 的系数为 $0$．
+    Dưới đây ta dùng chứng minh phản chứng để chứng minh nghiệm tìm được thuộc $\mathbf{F}_p$, tức là hệ số của $x$ bằng $0$.
     
-    假设存在一个 $(a_0+a_1x)^2 \equiv a \pmod {f(x)}$ 满足 $a_1 \not\equiv 0 \pmod p$，即 $a_0^2+2a_0a_1x+a_1^2x^2 \equiv a \pmod {f(x)}$，移项并化简可得：
+    Giả sử tồn tại một $(a_0+a_1x)^2 \equiv a \pmod {f(x)}$ thỏa mãn $a_1 \not\equiv 0 \pmod p$, tức là $a_0^2+2a_0a_1x+a_1^2x^2 \equiv a \pmod {f(x)}$. Chuyển vế và rút gọn ta được:
     
     $$
     a_0^2+a_1^2(r^2-a)-a \equiv -2a_0a_1x \pmod {f(x)}
     $$
     
-    式子左边的 $x$ 的系数为 $0$，所以右边 $x$ 的系数也为 $0$，即 $a_0a_1 \equiv 0 \pmod p$，由于我们令 $a_1 \not\equiv 0 \pmod p$，所以一定有 $a_0 \equiv 0 \pmod p$，于是 $(a_1x)^2 \equiv a \pmod {f(x)}$ 即 $r^2-a \equiv aa_1^{-2} \pmod p$．
+    Hệ số của $x$ ở vế trái là $0$, nên hệ số của $x$ ở vế phải cũng là $0$, tức là $a_0a_1 \equiv 0 \pmod p$. Do ta giả sử $a_1 \not\equiv 0 \pmod p$, nên chắc chắn $a_0 \equiv 0 \pmod p$, suy ra $(a_1x)^2 \equiv a \pmod {f(x)}$, tức là $r^2-a \equiv aa_1^{-2} \pmod p$.
     
-    由于 $a$ 和 $a_1^{-2}$ 都是二次剩余，由 Legendre 符号的积性可知 $aa_1^{-2}$ 也是二次剩余，这与 $r^2-a$ 是二次非剩余矛盾．于是原式不存在一个解使得 $x$ 的系数非 $0$，我们求出的解的 $x$ 的系数也必定为 $0$．
+    Vì $a$ và $a_1^{-2}$ đều là thặng dư bậc hai, theo tính nhân tính của ký hiệu Legendre, $aa_1^{-2}$ cũng là thặng dư bậc hai, điều này mâu thuẫn với việc $r^2-a$ là phi thặng dư bậc hai. Vậy biểu thức ban đầu không tồn tại nghiệm có hệ số của $x$ khác $0$, nên hệ số của $x$ trong nghiệm mà ta tìm được chắc chắn phải bằng $0$.
 
-??? example "模板题 [洛谷 P5491【模板】二次剩余](https://www.luogu.com.cn/problem/P5491)"
+??? example "Bài tập mẫu [Luogu P5491【Mẫu】Thặng dư bậc hai](https://www.luogu.com.cn/problem/P5491)"
     ```cpp
     --8<-- "docs/math/code/quad-residue/quad-residue_1.cpp"
     ```
 
-### Bostan–Mori 算法
+### Thuật toán Bostan–Mori
 
-该算法基于 Cipolla 算法，我们将问题转换为 [常系数齐次线性递推](../poly/linear-recurrence.md) 再应用 Bostan–Mori 算法．考虑另一种常见的 Cipolla 算法的描述：$b=x^{\left(p+1\right)/2}\bmod{\left(x^2-tx+a\right)}$ 为满足 $b^2\equiv a\pmod{p}$ 的一个解[^ref3]，其中 $x^2-tx+a\in \mathbf{F}_p\lbrack x\rbrack$ 为不可约多项式．系数 $t$ 的选取同样使用随机方法．证明过程略．参考 Bostan 和 Mori 论文[^ref4]中的算法，可以将问题转化为求形式幂级数乘法逆元的某一项系数：
+Thuật toán này dựa trên thuật toán Cipolla; ta chuyển bài toán về [Truy hồi tuyến tính thuần nhất hệ số hằng](../poly/linear-recurrence.md) rồi áp dụng thuật toán Bostan–Mori. Xét một cách phát biểu phổ biến khác của thuật toán Cipolla: $b=x^{\left(p+1\right)/2}\bmod{\left(x^2-tx+a\right)}$ là một nghiệm thỏa mãn $b^2\equiv a\pmod{p}$[^ref3], trong đó $x^2-tx+a\in \mathbf{F}_p\lbrack x\rbrack$ là đa thức bất khả quy. Việc chọn hệ số $t$ cũng sử dụng phương pháp ngẫu nhiên. Quá trình chứng minh xin lược bỏ. Tham khảo thuật toán trong bài báo của Bostan và Mori[^ref4], ta có thể đưa bài toán về việc tìm một hệ số nào đó của nghịch đảo phép nhân chuỗi lũy thừa hình thức:
 
 $$
 b=\left\lbrack x^{(p+1)/2}\right\rbrack\dfrac{1}{1-tx+ax^2}
 $$
 
-且
+và
 
 $$
 \left\lbrack x^n\right\rbrack\dfrac{k_0+k_1x}{1+k_2x+k_3x^2}=
@@ -445,20 +445,20 @@ $$
 \end{cases}
 $$
 
-而 $n=0$ 时显然有 $\left\lbrack x^0\right\rbrack\dfrac{k_0+k_1x}{1+k_2x+k_3x^2}=k_0$，该算法乘法次数相较于 Cipolla 算法更少．其他相关乘法次数较少的算法可见 Müller 的文章[^ref2]．
+Còn khi $n=0$, hiển nhiên có $\left\lbrack x^0\right\rbrack\dfrac{k_0+k_1x}{1+k_2x+k_3x^2}=k_0$. Thuật toán này có số lần nhân ít hơn so với thuật toán Cipolla. Các thuật toán khác liên quan có ít phép nhân hơn có thể xem trong bài viết của Müller[^ref2].
 
-### Legendre 算法
+### Thuật toán Legendre
 
-对于同余方程 $x^2\equiv a\pmod p$，其中 $p$ 为奇素数且 $a$ 为二次剩余．Legendre 算法可描述为找到 $r$ 满足 $r^2-a$ 为二次非剩余，令 $a_0+a_1x=(r-x)^{\frac{p-1}{2}}\bmod (x^2-a)$，那么 $a_0\equiv 0\pmod p$ 且 $a_1^{-2}\equiv a\pmod p$.
+Đối với phương trình đồng dư $x^2\equiv a\pmod p$, trong đó $p$ là số nguyên tố lẻ và $a$ là thặng dư bậc hai. Thuật toán Legendre có thể được mô tả như sau: tìm $r$ thỏa mãn $r^2-a$ là phi thặng dư bậc hai, đặt $a_0+a_1x=(r-x)^{\frac{p-1}{2}}\bmod (x^2-a)$, khi đó $a_0\equiv 0\pmod p$ và $a_1^{-2}\equiv a\pmod p$.
 
-???+ note "证明"
-    考虑选择一个 $b$ 满足 $b^2\equiv a\pmod p$，那么 $(r-b)(r+b)=r^2-a$ 为二次非剩余，所以
+???+ note "Chứng minh"
+    Xét việc chọn một $b$ thỏa mãn $b^2\equiv a\pmod p$, khi đó $(r-b)(r+b)=r^2-a$ là phi thặng dư bậc hai, nên
     
     $$
     (r-b)^{\frac{p-1}{2}}(r+b)^{\frac{p-1}{2}}\equiv -1\pmod p
     $$
     
-    存在环态射
+    Tồn tại đồng cấu vành
     
     $$
     \begin{aligned}
@@ -467,7 +467,7 @@ $$
     \end{aligned}
     $$
     
-    那么
+    Khi đó
     
     $$
     \begin{aligned}
@@ -478,42 +478,42 @@ $$
     \end{aligned}
     $$
     
-    所以 $2a_0=(\pm 1)+(\mp 1)=0$ 而 $2a_1b=(\pm 1)-(\mp 1)=\pm 2$.
+    Do đó $2a_0=(\pm 1)+(\mp 1)=0$ còn $2a_1b=(\pm 1)-(\mp 1)=\pm 2$.
 
-### Tonelli–Shanks 算法
+### Thuật toán Tonelli–Shanks
 
-Tonelli–Shanks 算法是基于离散对数求解同余方程 $x^2\equiv a\pmod p$ 的算法[^ref1]，其中 $p$ 为奇素数且 $a$ 为模 $p$ 的二次剩余．
+Thuật toán Tonelli–Shanks là thuật toán giải phương trình đồng dư $x^2\equiv a\pmod p$ dựa trên logarit rời rạc[^ref1], trong đó $p$ là số nguyên tố lẻ và $a$ là thặng dư bậc hai modulo $p$.
 
-令 $p-1=m2^n$，其中 $m$ 为奇数．仍然使用随机方法寻找 $r\in\mathbf{F}_p$ 满足 $r$ 为二次非剩余．令 $g\equiv r^m\pmod p$ 且 $b\equiv a^{(m-1)/2}\pmod p$，那么存在整数 $e\in\lbrace 0,1,2,\dots ,2^n-1\rbrace$ 满足 $ab^2\equiv g^e\pmod p$．若 $a$ 为二次剩余，那么 $e$ 为偶数且 $\left(abg^{-e/2}\right)^2\equiv a\pmod p$.
+Đặt $p-1=m2^n$, trong đó $m$ là số lẻ. Vẫn dùng phương pháp ngẫu nhiên để tìm $r\in\mathbf{F}_p$ thỏa mãn $r$ là phi thặng dư bậc hai. Đặt $g\equiv r^m\pmod p$ và $b\equiv a^{(m-1)/2}\pmod p$, khi đó tồn tại số nguyên $e\in\lbrace 0,1,2,\dots ,2^n-1\rbrace$ thỏa mãn $ab^2\equiv g^e\pmod p$. Nếu $a$ là thặng dư bậc hai, thì $e$ là số chẵn và $\left(abg^{-e/2}\right)^2\equiv a\pmod p$.
 
-???+ note "证明"
-    根据费马小定理可知
+???+ note "Chứng minh"
+    Theo định lý nhỏ Fermat, ta có
     
     $$
     g^{2^n} \equiv r^{m2^n} = r^{p-1} \equiv 1 \pmod p.
     $$
     
-    又由于 $r$ 是二次非剩余，有
+    Lại do $r$ là phi thặng dư bậc hai, ta có
     
     $$
     g^{2^{n-1}} \equiv r^{m2^{n-1}} = r^{\frac{p-1}{2}} \equiv -1 \pmod p.  
     $$
     
-    所以，$g$ 模 $p$ 的阶是 $2^n$．又因为 $ab^2\equiv a^m\pmod p$ 是 $x^{2^n}\equiv 1\pmod p$ 的解，所以 $a^m$ 是 $g$ 的幂次．记 $a^m\equiv g^e\pmod p$．
+    Do đó, cấp của $g$ modulo $p$ là $2^n$. Lại vì $ab^2\equiv a^m\pmod p$ là nghiệm của $x^{2^n}\equiv 1\pmod p$, nên $a^m$ là một lũy thừa của $g$. Ký hiệu $a^m\equiv g^e\pmod p$.
     
-    因为 $a$ 是二次剩余，所以
+    Vì $a$ là thặng dư bậc hai, nên
     
     $$
     g^{e2^{n-1}} \equiv a^{m2^{n-1}} = a^{\frac{p-1}{2}} \equiv 1 \pmod p.
     $$
     
-    由阶的性质可知，$2^n\mid e2^{n-1}$，所以，$e$ 是偶数．因此，$abg^{-e/2}\bmod p$ 是良定义的，且
+    Theo tính chất của cấp, ta có $2^n\mid e2^{n-1}$, suy ra $e$ là số chẵn. Vì vậy, $abg^{-e/2}\bmod p$ được định nghĩa tốt, và
     
     $$
     \left(abg^{-e/2}\right)^2 = a^2b^2g^{-e} \equiv a^{m+1}g^{-e} \equiv a \pmod p.
     $$
 
-剩下的问题是如何计算 $e$．Tonelli 和 Shanks 提出一次确定 $e$ 的一个二进制位．令 $e$ 在二进制下表示为 $e=e_0+2e_1+4e_2+\cdots$，其中 $e_k\in\lbrace 0,1\rbrace$．因为 $a$ 是二次剩余，所以开始时 $e_0=0$，然后利用如下性质逐位确定 $e_k$ 的取值：
+Vấn đề còn lại là làm sao tính $e$. Tonelli và Shanks đề xuất xác định từng bit nhị phân của $e$ một lần. Biểu diễn $e$ dưới dạng nhị phân là $e=e_0+2e_1+4e_2+\cdots$, trong đó $e_k\in\lbrace 0,1\rbrace$. Vì $a$ là thặng dư bậc hai nên ban đầu $e_0=0$, sau đó sử dụng tính chất sau để xác định lần lượt giá trị của từng $e_k$:
 
 $$
 \left(g^eg^{-(e\bmod 2^k)}\right)^{2^{n-1-k}}\equiv g^{2^{n-1}\cdot e_k}\equiv 
@@ -523,14 +523,14 @@ $$
 \end{cases}
 $$
 
-其中，$g^e\equiv ab^2\pmod p$ 已知，而 $e\bmod 2^k$ 的取值可以由之前的数位 $e_0,e_1,\cdots,e_{k-1}$ 计算得到．当然，实现算法时，只需要直接维护乘积 $g^eg^{-(e\bmod 2^k)}\bmod p$ 即可．
+Trong đó, $g^e\equiv ab^2\pmod p$ đã biết, còn giá trị của $e\bmod 2^k$ có thể tính được từ các bit trước đó $e_0,e_1,\cdots,e_{k-1}$. Tất nhiên, khi cài đặt thuật toán, chỉ cần duy trì trực tiếp tích $g^eg^{-(e\bmod 2^k)}\bmod p$ là được.
 
-## 习题
+## Bài tập
 
--   [洛谷 P5491【模板】二次剩余](https://www.luogu.com.cn/problem/P5491)
+-   [Luogu P5491【Mẫu】Thặng dư bậc hai](https://www.luogu.com.cn/problem/P5491)
 -   [「Timus 1132」Square Root](https://acm.timus.ru/problem.aspx?space=1&num=1132)
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
 1.  [Quadratic residue - Wikipedia](https://en.wikipedia.org/wiki/Quadratic_residue)
 2.  [Euler's criterion - Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_criterion)

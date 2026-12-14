@@ -78,7 +78,7 @@ void TransposedInvFFT(uint a[], int n, const uint root[]) {
   Butterfly(a, n, root);
 }
 
-// 形式幂级数复合，求出 f(g) mod x^n 要求 g(0) = 0
+// Hợp chuỗi lũy thừa hình thức, tính f(g) mod x^n với điều kiện g(0) = 0
 std::vector<uint> FPSComp(std::vector<uint> f, std::vector<uint> g, int n) {
   assert(g.empty() || g[0] == 0);
   int N = 1;
@@ -137,10 +137,10 @@ std::pair<std::vector<uint>, std::vector<uint>> GetFactorial(int n) {
   return {factorial, inv_factorial};
 }
 
-// 二项卷积
-// Kinoshita--Li 算法作者之一的李白天在 2021 年的
-// 集训队论文《信息学竞赛中的生成函数计算理论框架》中提到
-// Taylor Shift 算法为二项卷积的转置
+// Tích chập nhị thức (Binomial Convolution)
+// Lý Bạch Thiên (một trong các tác giả của thuật toán Kinoshita--Li) đã đề cập trong
+// bài báo đội tuyển quốc gia năm 2021 "Khung lý thuyết tính toán hàm sinh trong lập trình thi đấu"
+// rằng thuật toán Taylor Shift là chuyển vị của tích chập nhị thức
 std::vector<uint> BinConv(std::vector<uint> f, uint c) {
   if (f.empty() || c == 0) return f;
   const int n = (int)f.size();
@@ -166,7 +166,7 @@ std::vector<uint> BinConv(std::vector<uint> f, uint c) {
 }
 
 // Power Projection: [x^(n-1)] (f g^i) for i = 0, ..., n-1
-// 不难发现该算法就是 PolyComp 算法的转置
+// Không khó để nhận ra thuật toán này chính là chuyển vị của thuật toán PolyComp
 std::vector<uint> PowProj(std::vector<uint> f, std::vector<uint> g, int n) {
   const uint c = g.empty() ? 0u : g[0];
   if (!g.empty()) g[0] = 0;
@@ -215,7 +215,7 @@ std::vector<uint> PowProj(std::vector<uint> f, std::vector<uint> g, int n) {
   return BinConv(std::move(f), c);
 }
 
-// 形式幂级数幂函数，计算 g^e mod x^n 要求 g(0) = 1
+// Lũy thừa chuỗi lũy thừa hình thức, tính g^e mod x^n với điều kiện g(0) = 1
 std::vector<uint> FPSPow1(std::vector<uint> g, uint e, int n) {
   assert(!g.empty() && g[0] == 1);
   if (n == 1) return std::vector<uint>{1u};

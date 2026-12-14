@@ -1,66 +1,66 @@
 author: 383494, CCXXXI, chunibyo-wly, Enter-tainer, Great-designer, megakite, Menci, shawlleyw, shuzhouliu, StudyingFather, Tiphereth-A, untitledunrevised, c-forrest, Resorie
 
-## 引入
+## Giới thiệu
 
-连分数可以将实数表示为一个收敛的有理数数列的极限．这个数列中的有理数易于计算，而且提供了这个实数的最佳逼近，因而在算法竞赛中常常会用到连分数．除此之外，连分数还和欧几里得算法密切相关，因而可以应用到一系列数论问题中．
+Liên phân số có thể biểu diễn một số thực dưới dạng giới hạn của một dãy số hữu tỷ hội tụ. Các số hữu tỷ trong dãy này dễ tính toán và cung cấp phép xấp xỉ tốt nhất cho số thực đó, nên liên phân số thường được sử dụng trong lập trình thi đấu. Ngoài ra, liên phân số còn liên hệ mật thiết với thuật toán Euclid, do đó có thể ứng dụng vào hàng loạt bài toán lý thuyết số.
 
-???+ info "关于连分数相关的算法实现"
-    本文会提供一系列的连分数的算法实现，其中部分算法可能无法保证计算中间过程所涉及的整数都在 32 位或 64 位整型变量的取值范围内．对于这种情形，请参考相应的 Python 的实现，或将 C++ 实现中的整型变量替换为 [高精度整数类](../bignum.md)．为突出重点，本文行文过程中的部分代码可能会调用前文实现过的函数而不再重复给出实现．
+???+ info "Về cài đặt các thuật toán liên quan đến liên phân số"
+    Bài viết này cung cấp một loạt cài đặt thuật toán cho liên phân số, trong đó một số thuật toán có thể không đảm bảo các số nguyên xuất hiện trong quá trình tính toán trung gian đều nằm trong phạm vi của biến kiểu nguyên 32-bit hoặc 64-bit. Đối với trường hợp này, vui lòng tham khảo cài đặt Python tương ứng, hoặc thay thế biến kiểu nguyên trong cài đặt C++ bằng [lớp số nguyên lớn](../bignum.md). Để làm nổi bật trọng tâm, một số đoạn mã trong quá trình trình bày có thể gọi lại các hàm đã được cài đặt ở phần trước mà không lặp lại phần cài đặt.
 
-## 连分数
+## Liên phân số
 
-**连分数**（continued fraction）本身只是一种形式记号．
+Bản thân **liên phân số** (continued fraction) chỉ là một ký hiệu hình thức.
 
-???+ abstract "有限连分数"
-    对于数列 $\{a_k\}_{k=0}^n$，连分数 $[a_0,a_1,\ldots,a_n]$ 表示展开式
+???+ abstract "Liên phân số hữu hạn"
+    Với dãy số $\{a_k\}_{k=0}^n$, liên phân số $[a_0,a_1,\ldots,a_n]$ biểu thị khai triển
     
     $$
     x = a_0+\dfrac{1}{a_1+\dfrac{1}{a_2+\dfrac{1}{\cdots+\dfrac{1}{a_n}}}}.
     $$
     
-    连分数有意义，当且仅当对应的展开式有意义．这些 $a_k$ 称为连分数的 **项**（term）或 **系数**（coefficient）．
+    Liên phân số có nghĩa khi và chỉ khi khai triển tương ứng có nghĩa. Các $a_k$ này được gọi là các **hạng tử** (term) hoặc **hệ số** (coefficient) của liên phân số.
 
-???+ info "记号"
-    更一般的连分数允许展开式中的分子不恒为 $1$，相应的连分数记号也需要修改，这超出了本文的范畴．另外，有些文献中会将第一个逗号「$,$」写作分号「$;$」，这与本文的记号在含义上没有差异．
+???+ info "Ký hiệu"
+    Liên phân số tổng quát hơn cho phép tử số trong khai triển không nhất thiết luôn bằng $1$, và ký hiệu liên phân số tương ứng cũng cần thay đổi, điều này nằm ngoài phạm vi của bài viết. Ngoài ra, một số tài liệu viết dấu phẩy đầu tiên «$,$» thành dấu chấm phẩy «$;$», điều này không có sự khác biệt về mặt ý nghĩa so với ký hiệu trong bài viết này.
 
-当然，连分数还可以推广到无穷数列的情形．
+Tất nhiên, liên phân số cũng có thể mở rộng cho trường hợp dãy vô hạn.
 
-???+ abstract "无限连分数"
-    对于无穷数列 $\{a_k\}_{k=0}^\infty$，连分数 $[a_0,a_1,\ldots]$ 表示极限
+???+ abstract "Liên phân số vô hạn"
+    Với dãy số vô hạn $\{a_k\}_{k=0}^\infty$, liên phân số $[a_0,a_1,\ldots]$ biểu thị giới hạn
     
     $$
     x = \lim_{k\rightarrow\infty} x_k = \lim_{k\rightarrow\infty} [a_0,a_1,\ldots,a_k].
     $$
     
-    连分数有意义，当且仅当对应的极限有意义．其中，$x_k=[a_0,a_1,\ldots,a_k]$ 称为 $x$ 的第 $k$ 个 **渐近分数**（convergent）或 **收敛子**，而 $r_k=[a_k,a_{k+1},\ldots]$ 称为 $x$ 的第 $k$ 个 **余项** 或 **完全商**（complete quotient）．相应地，项 $a_k$ 有时也称为第 $k$ 个 **部分商**（partial quotient）．
+    Liên phân số có nghĩa khi và chỉ khi giới hạn tương ứng có nghĩa. Trong đó, $x_k=[a_0,a_1,\ldots,a_k]$ được gọi là **giản phân** (convergent) hay **phân số hội tụ** thứ $k$ của $x$, còn $r_k=[a_k,a_{k+1},\ldots]$ được gọi là **phần dư** hoặc **thương đầy đủ** (complete quotient) thứ $k$ của $x$. Tương ứng, hạng tử $a_k$ đôi khi cũng được gọi là **thương riêng** (partial quotient) thứ $k$.
 
-### 简单连分数
+### Liên phân số đơn giản
 
-数论中，主要考虑连分数的项都是整数的情形．
+Trong lý thuyết số, người ta chủ yếu xét trường hợp các hạng tử của liên phân số đều là số nguyên.
 
-???+ abstract "简单连分数"
-    对于连分数 $[a_0,a_1,\ldots]$，如果 $a_0$ 是整数，$a_1,a_2,\ldots$ 都是正整数，则称它为 **简单连分数**（simple continued fraction），也简称 **连分数**．如果数列 $\{a_i\}$ 有限，则称为 **有限（简单）连分数**；否则称为 **无限（简单）连分数**．而且，$a_0$ 称为它的 **整数部分**（integer part）．
+???+ abstract "Liên phân số đơn giản"
+    Với liên phân số $[a_0,a_1,\ldots]$, nếu $a_0$ là số nguyên và $a_1,a_2,\ldots$ đều là các số nguyên dương, thì nó được gọi là **liên phân số đơn giản** (simple continued fraction), hay gọi tắt là **liên phân số**. Nếu dãy $\{a_i\}$ hữu hạn, nó được gọi là **liên phân số (đơn giản) hữu hạn**; ngược lại gọi là **liên phân số (đơn giản) vô hạn**. Hơn nữa, $a_0$ được gọi là **phần nguyên** (integer part) của nó.
 
-除非特别说明，本文提到的连分数都指的是简单连分数．可以证明，无限的简单连分数必然是收敛的，而且简单连分数的余项也一定是正的．
+Trừ khi có giải thích đặc biệt, liên phân số được nhắc đến trong bài viết này đều chỉ liên phân số đơn giản. Có thể chứng minh rằng liên phân số đơn giản vô hạn chắc chắn hội tụ, và phần dư của liên phân số đơn giản cũng nhất định dương.
 
-连分数有如下基本性质：
+Liên phân số có các tính chất cơ bản sau:
 
-???+ note "性质"
-    设实数 $x=[a_0,a_1,a_2,\ldots]$．那么，成立如下性质：
+???+ note "Tính chất"
+    Giả sử số thực $x=[a_0,a_1,a_2,\ldots]$. Khi đó, các tính chất sau đúng:
     
-    1.  对于任意 $k\in\mathbf Z$，有 $x+k=[a_0+k,a_1,a_2,\ldots]$；
-    2.  对实数 $x>1$，有 $a_0>0$，且它的倒数 $x^{-1}=[0,a_0,a_1,a_2,\ldots]$．
+    1.  Với mọi $k\in\mathbf Z$, ta có $x+k=[a_0+k,a_1,a_2,\ldots]$;
+    2.  Với số thực $x>1$, ta có $a_0>0$, và nghịch đảo của nó là $x^{-1}=[0,a_0,a_1,a_2,\ldots]$.
 
-有限连分数对应的是有理数．每个有理数都有且仅有两种方式可以表示成连分数，长度必然一奇一偶．这两种方式唯一的区别在于最后一项是否为 $1$，即
+Liên phân số hữu hạn tương ứng với số hữu tỷ. Mỗi số hữu tỷ có đúng hai cách biểu diễn thành liên phân số, với độ dài tất yếu một lẻ một chẵn. Điểm khác biệt duy nhất giữa hai cách này nằm ở việc hạng tử cuối cùng có bằng $1$ hay không, tức là
 
 $$
 x = [a_0,a_1,\ldots,a_n] = [a_0,a_1,\ldots,a_n-1,1].
 $$
 
-这两个连分数称为有理数 $x$ 的 **连分数表示**（continued fraction representation）．其中，末项不为一的称为标准表示，末项为一的称为非标准表示．[^one-representation]
+Hai liên phân số này được gọi là **biểu diễn liên phân số** (continued fraction representation) của số hữu tỷ $x$. Trong đó, dạng có hạng tử cuối khác $1$ gọi là biểu diễn chuẩn, dạng có hạng tử cuối bằng $1$ gọi là biểu diễn không chuẩn.[^one-representation]
 
-??? example "例子"
-    有理数 $x=\dfrac{5}{3}$ 的连分数表示为
+??? example "Ví dụ"
+    Biểu diễn liên phân số của số hữu tỷ $x=\dfrac{5}{3}$ là
     
     $$
     \begin{aligned}
@@ -69,34 +69,34 @@ $$
     \end{aligned}
     $$
 
-无限连分数对应的是无理数．而且，每个无理数都能唯一地表示为连分数，称为该无理数的连分数表示．
+Liên phân số vô hạn tương ứng với số vô tỷ. Hơn nữa, mỗi số vô tỷ đều có thể biểu diễn duy nhất dưới dạng liên phân số, gọi là biểu diễn liên phân số của số vô tỷ đó.
 
-### 连分数表示的求法
+### Cách tìm biểu diễn liên phân số
 
-要求某个实数 $x$ 的连分数表示，只需要注意到它的余项 $r_k$ 如果不是整数，就一定满足
+Để tìm biểu diễn liên phân số của một số thực $x$, chỉ cần nhận thấy rằng nếu phần dư $r_k$ của nó không phải là số nguyên, thì nhất định thỏa mãn
 
 $$
 r_k = [a_k,a_{k+1},\ldots] = [a_k,r_{k+1}] = a_k + \dfrac{1}{r_{k+1}}.
 $$
 
-而且，$r_{k+1}>1$．因此，可以从 $r_0=x$ 开始递归地计算
+Hơn nữa, $r_{k+1}>1$. Do đó, ta có thể bắt đầu từ $r_0=x$ và tính đệ quy
 
 $$
 a_k = \lfloor r_k\rfloor,\ r_{k+1} = \dfrac{1}{r_k-a_k}.
 $$
 
-这个过程产生的数列 $\{a_k\}$ 总是唯一确定的，除非某个余项 $r_k$ 成为整数．如果出现了 $r_k$ 是整数，则说明过程应当终止，可以选择输出相应的标准表示或者非标准表示．
+Dãy $\{a_k\}$ sinh ra bởi quá trình này luôn được xác định duy nhất, trừ khi một phần dư $r_k$ nào đó trở thành số nguyên. Nếu xuất hiện $r_k$ là số nguyên, điều đó chứng tỏ quá trình nên dừng lại, và có thể chọn xuất ra biểu diễn chuẩn hoặc biểu diễn không chuẩn tương ứng.
 
-在算法竞赛中，往往处理的都是有理数 $x=\dfrac{p}{q}$ 的情形．此时，每个余项 $r_k$ 都是有理数 $\dfrac{p_k}{q_k}$，而且对于 $k>0$，因为 $r_k>1$，就总有 $p_k>q_k$．具体计算上述递推关系，可以发现
+Trong lập trình thi đấu, trường hợp thường gặp là số hữu tỷ $x=\dfrac{p}{q}$. Lúc này, mỗi phần dư $r_k$ đều là số hữu tỷ $\dfrac{p_k}{q_k}$, và với $k>0$, vì $r_k>1$ nên luôn có $p_k>q_k$. Tính cụ thể hệ thức truy hồi trên, ta có thể thấy
 
 $$
 a_k = \left\lfloor\frac{p_k}{q_k}\right\rfloor,\ r_{k+1} = \dfrac{1}{r_k-a_k} = \dfrac{q_k}{p_k-a_kq_k} = \dfrac{q_k}{p_k\bmod q_k}.
 $$
 
-此时的计算过程实际上是对 $p$ 和 $q$ 做 [辗转相除法](./gcd.md#欧几里得算法)．这也说明，对于有理数 $x=\dfrac{p}{q}$，连分数表示的长度是 $O(\log\min\{p, q\})$ 的．计算有理数 $\dfrac{p}{q}$ 的复杂度也是 $O(\log\min\{p, q\})$ 的．
+Quá trình tính toán lúc này thực chất là thực hiện [thuật toán Euclid](./gcd.md#欧几里得算法) trên $p$ và $q$. Điều này cũng cho thấy, với số hữu tỷ $x=\dfrac{p}{q}$, độ dài biểu diễn liên phân số là $O(\log\min\{p, q\})$. Độ phức tạp để tính liên phân số của số hữu tỷ $\dfrac{p}{q}$ cũng là $O(\log\min\{p, q\})$.
 
-???+ example "参考实现"
-    给定分数的分子 $p$ 和分母 $q$，输出连分数的系数序列 $[a_0,a_1,\ldots,a_n]$．
+???+ example "Cài đặt tham khảo"
+    Cho tử số $p$ và mẫu số $q$ của phân số, xuất ra dãy hệ số $[a_0,a_1,\ldots,a_n]$ của liên phân số.
     
     === "C++"
         ```cpp
@@ -108,12 +108,12 @@ $$
         --8<-- "docs/math/code/continued-fraction/diophantine.py:fraction"
         ```
 
-## 渐近分数
+## Giản phân
 
-在连分数的定义中介绍了渐近分数的概念．实数的渐近分数就是它的连分数表示的渐近分数：在实数 $x$ 的连分数表示中，只保留前 $k$ 个项，得到的连分数 $x_k$ 就称为实数 $x$ 的第 $k$ 个渐近分数．实数 $x$ 的渐近分数 $x_k$ 都是有理数，而且序列 $\{x_k\}$ 收敛于实数 $x$．
+Trong phần định nghĩa liên phân số đã giới thiệu khái niệm giản phân. Giản phân của một số thực chính là giản phân của biểu diễn liên phân số của nó: trong biểu diễn liên phân số của số thực $x$, chỉ giữ lại $k$ hạng tử đầu tiên, liên phân số $x_k$ thu được gọi là giản phân thứ $k$ của số thực $x$. Các giản phân $x_k$ của số thực $x$ đều là số hữu tỷ, và dãy $\{x_k\}$ hội tụ về số thực $x$.
 
-??? example "例子：黄金分割比的渐近分数"
-    连分数 $x=[1,1,1,1,\ldots]$ 的前几个渐近分数分别是
+??? example "Ví dụ: Giản phân của tỷ lệ vàng"
+    Các giản phân đầu tiên của liên phân số $x=[1,1,1,1,\ldots]$ lần lượt là
     
     $$
     \begin{aligned}
@@ -125,34 +125,34 @@ $$
     \end{aligned}
     $$
     
-    可以归纳地证明
+    Có thể chứng minh bằng quy nạp rằng
     
     $$
     x_k = \frac{F_{k+2}}{F_{k+1}},
     $$
     
-    其中，$\{F_k\}$ 是 [斐波那契数列](../combinatorics/fibonacci.md)．根据它的通项公式可知，
+    trong đó $\{F_k\}$ là [dãy Fibonacci](../combinatorics/fibonacci.md). Theo công thức số hạng tổng quát của nó, ta có
     
     $$
     x_k = \frac{\phi^{k+2}-(-\phi)^{-(k+2)}}{\phi^{k+1}-(-\phi)^{-(k+1)}},
     $$
     
-    其中的 $\phi=\dfrac{1+\sqrt{5}}{2}$ 是黄金分割比．当 $k$ 趋于无穷时，有
+    với $\phi=\dfrac{1+\sqrt{5}}{2}$ là tỷ lệ vàng. Khi $k$ tiến ra vô cùng, ta có
     
     $$
     x=\lim_{k\rightarrow\infty}x_k=\phi.
     $$
     
-    因而，连分数 $x=[1,1,1,1,\ldots]$ 表示的是黄金分割比 $\phi$．
+    Do đó, liên phân số $x=[1,1,1,1,\ldots]$ biểu diễn tỷ lệ vàng $\phi$.
 
-这些渐近分数趋近于相应的实数，所以可以用于逼近该实数．为此，有必要了解渐近分数的性质．
+Các giản phân này tiến gần tới số thực tương ứng, nên có thể dùng để xấp xỉ số thực đó. Vì vậy, cần thiết phải hiểu rõ các tính chất của giản phân.
 
-### 递推关系
+### Quan hệ truy hồi
 
-首先，要解决这些渐近分数的计算问题．虽然渐近分数总是在连分数的后面添加一项，但是并不需要每次都重新计算它的值．其实，渐近分数有如下递推关系：
+Trước hết, cần giải quyết vấn đề tính toán các giản phân này. Mặc dù giản phân luôn là việc thêm một hạng tử vào phía sau liên phân số, nhưng không cần phải tính lại giá trị của nó từ đầu mỗi lần. Thực tế, giản phân có quan hệ truy hồi sau:
 
-???+ note "递推公式"
-    对于连分数 $x=[a_0,a_1,a_2,\ldots]$，设它的第 $k$ 个渐近分数 $x_k=[a_0,a_1,\ldots,a_k]$ 可以唯一写成既约分数 $\dfrac{p_k}{q_k}$．那么，有
+???+ note "Công thức truy hồi"
+    Với liên phân số $x=[a_0,a_1,a_2,\ldots]$, giả sử giản phân thứ $k$ của nó là $x_k=[a_0,a_1,\ldots,a_k]$ có thể viết duy nhất dưới dạng phân số tối giản $\dfrac{p_k}{q_k}$. Khi đó, ta có
     
     $$
     \begin{aligned}
@@ -161,14 +161,14 @@ $$
     \end{aligned}
     $$
     
-    递推的起点是（形式）分数
+    Điểm khởi đầu của truy hồi là các phân số (hình thức)
     
     $$
     x_{-1}=\frac{p_{-1}}{q_{-1}}=\frac{1}{0},\ x_{-2}=\frac{p_{-2}}{q_{-2}}=\frac{0}{1}.
     $$
 
-??? note "证明"
-    每个渐近分数都是有限连分数．前面已经提到过，求有限连分数其实相当于做辗转相除法．但是辗转相除法得到的实际上是连分数的一个后缀，而渐近分数需要的是连分数的一个前缀．为了得到这个前缀，需要考察每次加上一步时，连分数怎么变化．为此，可以使用矩阵乘法表示辗转相除过程的一步，即
+??? note "Chứng minh"
+    Mỗi giản phân đều là một liên phân số hữu hạn. Trước đó đã đề cập rằng việc tìm liên phân số hữu hạn thực chất tương đương với thực hiện thuật toán Euclid. Tuy nhiên, thuật toán Euclid thực tế thu được một hậu tố của liên phân số, trong khi giản phân lại cần một tiền tố của liên phân số. Để thu được tiền tố này, cần khảo sát sự thay đổi của liên phân số mỗi khi thêm một bước. Để làm điều đó, có thể dùng phép nhân ma trận để biểu diễn một bước của quá trình chia lấy dư, tức là
     
     $$
     M(a)=\begin{pmatrix} a & 1 \\ 1 & 0 \end{pmatrix},\qquad
@@ -176,19 +176,19 @@ $$
     \frac{au+v}{u}=a+\frac{1}{u/v}.
     $$
     
-    向量 $(a_k,1)^{\mathrm{T}}$ 表示有限连分数 $[a_k]$；依次左乘矩阵相当于在左侧依次补上连分数的系数．将该连分数补成渐近分数 $x_k=\dfrac{p_k}{q_k}=[a_0,a_1,\ldots,a_k]$ 的过程得到如下等式：
+    Vector $(a_k,1)^{\mathrm{T}}$ biểu diễn liên phân số hữu hạn $[a_k]$; lần lượt nhân ma trận vào bên trái tương đương với việc lần lượt bổ sung các hệ số của liên phân số ở bên trái. Quá trình bổ sung liên phân số này thành giản phân $x_k=\dfrac{p_k}{q_k}=[a_0,a_1,\ldots,a_k]$ cho ta đẳng thức sau:
     
     $$
     M(a_0)M(a_1)M(a_2)\cdots M(a_{k-1})\begin{pmatrix}a_k\\1\end{pmatrix}=\begin{pmatrix}p_k\\q_k\end{pmatrix}.
     $$
     
-    由 $\det(M(a_0)M(a_1)\cdots M(a_{k-1}))=(-1)^{k}$ 知，该矩阵变换将本原向量 $(a_k,1)^{\mathrm{T}}$ 变换为 $(p_k,q_k)^{\mathrm{T}}$，故 $p_k$ 和 $q_k$ 必互质．$M(a_k)$ 的第二列为 $(1,0)^{\mathrm{T}}$，而 $M(a_{k-1})(1,0)^{\mathrm{T}}=(a_{k-1},1)^{\mathrm{T}}$，这一列的乘积可以递推代入得到．补上这一列，便得到
+    Từ $\det(M(a_0)M(a_1)\cdots M(a_{k-1}))=(-1)^{k}$, phép biến đổi ma trận này biến vector nguyên thủy $(a_k,1)^{\mathrm{T}}$ thành $(p_k,q_k)^{\mathrm{T}}$, do đó $p_k$ và $q_k$ tất yếu nguyên tố cùng nhau. Cột thứ hai của $M(a_k)$ là $(1,0)^{\mathrm{T}}$, và $M(a_{k-1})(1,0)^{\mathrm{T}}=(a_{k-1},1)^{\mathrm{T}}$, tích của cột này có thể thế truy hồi vào để thu được. Bổ sung cột này, ta thu được
     
     $$
     M(a_0)M(a_1)M(a_2)\cdots M(a_k)=\begin{pmatrix}p_k & p_{k-1}\\q_k & q_{k-1}\end{pmatrix}.
     $$
     
-    现在只需代入矩阵乘法的前 $k$ 项，便容易得渐近分数的递推公式：
+    Bây giờ chỉ cần thay tích của $k$ hạng tử đầu tiên của phép nhân ma trận vào, ta dễ dàng thu được công thức truy hồi của giản phân:
     
     $$
     \begin{aligned}
@@ -198,21 +198,21 @@ $$
     \end{aligned}
     $$
 
-???+ info "记号"
-    本文将渐近分数 $x_k$ 记作 $\dfrac{p_k}{q_k}$ 时，总是默认分子 $p_k$ 和 $q_k$ 由上面的递推关系给出．前文的证明说明，这样总能得到渐近分数的既约表示．
+???+ info "Ký hiệu"
+    Trong bài viết này, khi ký hiệu giản phân $x_k$ là $\dfrac{p_k}{q_k}$, luôn mặc định tử số $p_k$ và mẫu số $q_k$ được cho bởi quan hệ truy hồi trên. Chứng minh ở trên chỉ ra rằng cách này luôn thu được biểu diễn tối giản của giản phân.
 
-这个递推式说明
+Công thức truy hồi này cho thấy
 
 $$
 x_k=\dfrac{a_kp_{k-1}+p_{k-2}}{a_kq_{k-1}+q_{k-2}}
 $$
 
-介于 $x_{k-1}$ 和 $x_{k-2}$ 之间．
+nằm giữa $x_{k-1}$ và $x_{k-2}$.
 
-利用本节得到的递推关系，可以得到计算渐近分数的算法如下：
+Sử dụng quan hệ truy hồi thu được trong mục này, ta có thuật toán tính giản phân như sau:
 
-???+ example "参考实现"
-    给定连分数的系数 $a_0,a_1,\ldots,a_n$，求渐近分数的分子和分母序列 $(p_0,q_0),(p_1,q_1),\ldots,(p_n,q_n)$．
+???+ example "Cài đặt tham khảo"
+    Cho các hệ số $a_0,a_1,\ldots,a_n$ của liên phân số, tìm dãy tử số và mẫu số $(p_0,q_0),(p_1,q_1),\ldots,(p_n,q_n)$ của các giản phân.
     
     === "C++"
         ```cpp
@@ -224,29 +224,29 @@ $$
         --8<-- "docs/math/code/continued-fraction/diophantine.py:convergents"
         ```
 
-### 连项式
+### Continuant
 
-**连项式**（continuant）来源于渐近分数递推关系的中间量．[^continuant]
+**Continuant** (liên hạng thức) bắt nguồn từ các đại lượng trung gian trong quan hệ truy hồi của giản phân.[^continuant]
 
-???+ abstract "连项式"
-    对任意有限序列，如下递归定义连项式：
+???+ abstract "Continuant"
+    Với một dãy hữu hạn bất kỳ, định nghĩa đệ quy continuant như sau:
     
-    -   $K(\varnothing)=1,\, K(a)=a$；
-    -   对 $n\ge 1$，$K(a_0,\ldots,a_n)=a_n K(a_0,\ldots,a_{n-1})+K(a_0,\ldots,a_{n-2})$．
+    -   $K(\varnothing)=1,\, K(a)=a$;
+    -   Với $n\ge 1$, $K(a_0,\ldots,a_n)=a_n K(a_0,\ldots,a_{n-1})+K(a_0,\ldots,a_{n-2})$.
 
-根据渐近分数的递推容易发现，对 $x=[a_0,a_1,a_2,\ldots]$，其渐近分数 $\dfrac{p_k}{q_k}=[a_0,a_1,\ldots,a_k]$ 可以表示成连项式的形式：
+Theo công thức truy hồi của giản phân, dễ thấy rằng với $x=[a_0,a_1,a_2,\ldots]$, giản phân $\dfrac{p_k}{q_k}=[a_0,a_1,\ldots,a_k]$ của nó có thể biểu diễn dưới dạng continuant:
 
 $$
 p_k=K(a_0,a_1,\ldots,a_k),\quad q_k=K(a_1,\ldots,a_k).
 $$
 
-也就是说，连项式可以用来表示有限连分数：
+Nói cách khác, continuant có thể dùng để biểu diễn liên phân số hữu hạn:
 
 $$
 \frac{K(a_0,a_1,\ldots,a_k)}{K(a_1,\ldots,a_k)}=[a_0,a_1,\ldots,a_k].
 $$
 
-先前的矩阵表示也容易用连项式改写．当 $k\ge 1$ 时，有
+Biểu diễn ma trận trước đó cũng dễ dàng viết lại bằng continuant. Khi $k\ge 1$, ta có
 
 $$
 M(a_0)\cdots M(a_k)=
@@ -256,32 +256,32 @@ K(a_1,\ldots,a_k)&K(a_1,\ldots,a_{k-1})
 \end{pmatrix}.
 $$
 
-连项式最重要的性质是其对称性．
+Tính chất quan trọng nhất của continuant là tính đối xứng của nó.
 
-???+ note "连项式的对称性"
-    对任意有限序列 $(a_0,\ldots,a_n)$，有
+???+ note "Tính đối xứng của continuant"
+    Với mọi dãy hữu hạn $(a_0,\ldots,a_n)$, ta có
     
     $$
     K(a_0,\ldots,a_n)=K(a_n,\ldots,a_0).
     $$
 
-??? note "证明"
-    由于任意矩阵 $M(a)$ 都是对称矩阵，将其乘积转置，得到
+??? note "Chứng minh"
+    Do mọi ma trận $M(a)$ đều là ma trận đối xứng, chuyển vị tích của chúng, ta thu được
     
     $$
     (M(a_0)\cdots M(a_n))^{\mathrm{T}}=M(a_n)^{\mathrm{T}}\cdots M(a_0)^{\mathrm{T}}=M(a_n)\cdots M(a_0).
     $$
     
-    比较两个乘积矩阵的左上角，立即得到结论．
+    So sánh phần tử góc trên bên trái của hai ma trận tích, lập tức có điều phải chứng minh.
 
-由对称性，连项式的递推关系也可以反向写作
+Từ tính đối xứng, quan hệ truy hồi của continuant cũng có thể viết theo chiều ngược lại:
 
 $$
 K(a_0,\ldots,a_n)=a_0 K(a_1,\ldots,a_n)+K(a_2,\ldots,a_n).
 $$
 
-??? info "连项式的行列式表示"
-    连项式可以写成行列式的形式：
+??? info "Biểu diễn định thức của continuant"
+    Continuant có thể viết dưới dạng định thức:
     
     $$
     K(a_0,\ldots,a_k)=\det
@@ -294,38 +294,38 @@ $$
     \end{pmatrix}.
     $$
     
-    这是一个 [三对角矩阵](https://en.wikipedia.org/wiki/Tridiagonal_matrix) 的行列式，从左上角开始展开，可以得到反向递推．反过来，从右下角开始展开，则能得到定义中的递推关系．
+    Đây là định thức của một [ma trận ba đường chéo](https://en.wikipedia.org/wiki/Tridiagonal_matrix); khai triển từ góc trên bên trái sẽ thu được công thức truy hồi ngược. Ngược lại, khai triển từ góc dưới bên phải sẽ thu được quan hệ truy hồi trong định nghĩa.
 
-连项式另一个有趣的性质是其拼接性质．
+Một tính chất thú vị khác của continuant là tính chất ghép nối.
 
-???+ note "连项式的拼接"
-    对两个非空序列 $(a_1,\ldots,a_m)$ 和 $(b_1,\ldots,b_n)$，有
+???+ note "Ghép nối continuant"
+    Với hai dãy khác rỗng $(a_1,\ldots,a_m)$ và $(b_1,\ldots,b_n)$, ta có
     
     $$
     K(a_1,\ldots,a_m,b_1,\ldots,b_n)=K(a_1,\ldots,a_m)K(b_1,\ldots,b_n)+K(a_1,\ldots,a_{m-1})K(b_2,\ldots,b_n).
     $$
 
-??? note "证明"
-    仅需要将两段矩阵乘积利用结合律分开即可．令
+??? note "Chứng minh"
+    Chỉ cần dùng tính kết hợp để tách tích ma trận thành hai đoạn. Đặt
     
     $$
     P=M(a_1)\cdots M(a_m),\quad Q=M(b_1)\cdots M(b_n),
     $$
     
-    那么有
+    khi đó ta có
     
     $$
     (PQ)_{1,1}=P_{1,1}Q_{1,1}+P_{1,2}Q_{2,1}.
     $$
     
-    这恰对应拼接性质的恒等式．
+    Điều này khớp chính xác với đẳng thức của tính chất ghép nối.
 
-该性质可以用来考察辗转相除法的中间量．例如，Heilbronn 曾用它估计辗转相除法的平均步数[^heilbronn]．下面给出一个利用该性质处理相关求和问题的竞赛例题．
+Tính chất này có thể dùng để khảo sát các đại lượng trung gian của thuật toán Euclid. Ví dụ, Heilbronn từng dùng nó để ước lượng số bước trung bình của thuật toán Euclid[^heilbronn]. Dưới đây là một bài tập ví dụ trong kỳ thi sử dụng tính chất này để xử lý bài toán tính tổng liên quan.
 
-???+ example "[洛谷 P17229 \[Math×Girl²\] 英雄变奏曲](https://www.luogu.com.cn/problem/P17229)"
-    给定一个正整数 $N$，以及两个整数值函数 $g,h:\{1,2,\ldots,N\}\to\mathbf{Z}$ 的点值．
+???+ example "[Luogu P17229 \[Math×Girl²\] 英雄变奏曲](https://www.luogu.com.cn/problem/P17229)"
+    Cho một số nguyên dương $N$, cùng giá trị tại điểm của hai hàm số nguyên $g,h:\{1,2,\ldots,N\}\to\mathbf{Z}$.
     
-    对于满足 $1\le y<x\le N$ 的整数 $x,y$，令 $z=x\bmod y$，并递归定义
+    Với các số nguyên $x,y$ thỏa mãn $1\le y<x\le N$, đặt $z=x\bmod y$, và định nghĩa đệ quy
     
     $$
     f(x,y)=
@@ -337,27 +337,27 @@ $$
     \end{cases}
     $$
     
-    求
+    Tính
     
     $$
     S(N)=
     \sum_{\substack{1\le b<a\le N\\\gcd(a,b)=1}}f(a,b).
     $$
 
-??? note "思路"
-    题目中 $f(x,y)$ 的定义对应欧几里得算法的过程．用连分数表示欧几里得算法，设 $\dfrac{x}{y}=[a_0,a_1,\ldots,a_k]$ 为有限连分数的标准表示，那么有
+??? note "Ý tưởng"
+    Định nghĩa của $f(x,y)$ trong đề bài tương ứng với quá trình của thuật toán Euclid. Biểu diễn thuật toán Euclid bằng liên phân số, giả sử $\dfrac{x}{y}=[a_0,a_1,\ldots,a_k]$ là biểu diễn chuẩn của liên phân số hữu hạn, khi đó ta có
     
     $$
     f(x,y)=\sum_{i=0}^{k-1}g(a_i)h(a_{i+1}).
     $$
     
-    利用连项式的拼接性质，从 $a_i$ 处切开连项式，有
+    Sử dụng tính chất ghép nối của continuant, cắt continuant tại vị trí $a_i$, ta có
     
     $$
     K(a_0,a_1,\ldots,a_k)=K(a_0,\ldots,a_i)K(a_{i+1},\ldots,a_k)+K(a_0,\ldots,a_{i-1})K(a_{i+2},\ldots,a_k).
     $$
     
-    令
+    Đặt
     
     $$
     \begin{aligned}
@@ -366,21 +366,21 @@ $$
     \end{aligned}
     $$
     
-    由连项式表示有限连分数的性质得到
+    Từ tính chất biểu diễn liên phân số hữu hạn của continuant, ta thu được
     
     $$
     \frac{X}{Y}=[a_i,a_{i-1},\ldots,a_0],\quad \frac{Z}{W}=[a_{i+1},a_{i+2},\ldots,a_k].
     $$
     
-    需要满足的条件是 $\gcd(X,Y)=\gcd(Z,W)=1$，$1\le Y\le X$，$1\le W\le Z$，$XZ+YW=x\le N$．看起来我们做出了一个 $(x,y,i)$ 和 $(X,Y,Z,W)$ 之间的双射．但是注意此处由于 $a_0$ 可能为 $1$，$\dfrac{X}{Y}$ 对应的连分数可能是非标准表示；而 $\dfrac{Z}{W}$ 对应的连分数则必定为标准表示（由此也必不可能有 $Z=W=1$）．
+    Các điều kiện cần thỏa mãn là $\gcd(X,Y)=\gcd(Z,W)=1$, $1\le Y\le X$, $1\le W\le Z$, $XZ+YW=x\le N$. Thoạt nhìn ta như đã tạo ra một song ánh giữa $(x,y,i)$ và $(X,Y,Z,W)$. Tuy nhiên lưu ý rằng ở đây do $a_0$ có thể bằng $1$, liên phân số tương ứng với $\dfrac{X}{Y}$ có thể là biểu diễn không chuẩn; trong khi liên phân số tương ứng với $\dfrac{Z}{W}$ chắc chắn là biểu diễn chuẩn (từ đó cũng không thể có $Z=W=1$).
     
-    现在算一下这个变换之后，四元组 $(X,Y,Z,W)$ 对原求和式的贡献．对分数取整可以得到连分数首项，这样我们就得到了函数的自变量．接下来对 $(X,Y)$ 分情况讨论：
+    Bây giờ tính đóng góp của bộ bốn $(X,Y,Z,W)$ vào tổng ban đầu sau phép biến đổi này. Lấy phần nguyên của phân số sẽ thu được hạng tử đầu tiên của liên phân số, nhờ đó ta có được đối số của hàm. Tiếp theo xét từng trường hợp của $(X,Y)$:
     
-    1.  $Y>1$：$\dfrac{X}{Y}$ 的标准表示和非标准表示均对应一组 $(x,y,i)$，贡献为 $2g\left(\left\lfloor\dfrac{X}{Y}\right\rfloor\right)h\left(\left\lfloor\dfrac{Z}{W}\right\rfloor\right)$；
-    2.  $Y=1,X\ge2$：$\dfrac{X}{Y}=X$，对应 $[X]$ 和 $[X-1,1]$，注意后者的贡献不同，总贡献为 $(g(X)+g(X-1))h\left(\left\lfloor\dfrac{Z}{W}\right\rfloor\right)$；
-    3.  $X=Y=1$：贡献为 $g(1)h\left(\left\lfloor\dfrac{Z}{W}\right\rfloor\right)$．
+    1.  $Y>1$: cả biểu diễn chuẩn và không chuẩn của $\dfrac{X}{Y}$ đều tương ứng với một bộ $(x,y,i)$, đóng góp là $2g\left(\left\lfloor\dfrac{X}{Y}\right\rfloor\right)h\left(\left\lfloor\dfrac{Z}{W}\right\rfloor\right)$;
+    2.  $Y=1,X\ge2$: $\dfrac{X}{Y}=X$, tương ứng với $[X]$ và $[X-1,1]$, lưu ý đóng góp của cái sau khác nhau, tổng đóng góp là $(g(X)+g(X-1))h\left(\left\lfloor\dfrac{Z}{W}\right\rfloor\right)$;
+    3.  $X=Y=1$: đóng góp là $g(1)h\left(\left\lfloor\dfrac{Z}{W}\right\rfloor\right)$.
     
-    由此，我们将特别难处理的 $S(N)$ 变为了以下关于 $X,Y,Z,W$ 的求和（补充定义 $g(0)=2g(1)$）：
+    Nhờ đó, ta biến tổng $S(N)$ rất khó xử lý thành tổng sau đây theo $X,Y,Z,W$ (định nghĩa bổ sung $g(0)=2g(1)$):
     
     $$
     \begin{aligned}
@@ -389,12 +389,12 @@ $$
     \end{aligned}
     $$
     
-    这个和式相对更容易用常规工具处理，在此不再赘述．
+    Tổng này tương đối dễ xử lý hơn bằng các công cụ thông thường, ở đây không đi sâu thêm.
 
-作为渐近分数的递推关系和连项式性质的推论，成立如下的反序定理和倒数定理：
+Như hệ quả của quan hệ truy hồi của giản phân và tính chất của continuant, ta có định lý đảo ngược và định lý nghịch đảo sau:
 
-???+ note "反序定理"
-    设实数 $x=[a_0,a_1,a_2,\ldots]>0$ 的第 $k$ 个渐近分数是 $\dfrac{p_k}{q_k}$，则相邻两个渐近分数的分子和分母的比值分别为
+???+ note "Định lý đảo ngược"
+    Giả sử giản phân thứ $k$ của số thực $x=[a_0,a_1,a_2,\ldots]>0$ là $\dfrac{p_k}{q_k}$, khi đó tỷ số giữa hai tử số và hai mẫu số của hai giản phân liên tiếp lần lượt là
     
     $$
     \begin{aligned}
@@ -403,54 +403,54 @@ $$
     \end{aligned}
     $$
     
-    如果 $a_0=0$ 且 $k\ge 2$，则第一个连分数应当理解为在倒数第二项处截断，即 $[a_k,a_{k-1},\ldots,a_2]$．
+    Nếu $a_0=0$ và $k\ge 2$, thì liên phân số thứ nhất cần được hiểu là cắt cụt tại hạng tử áp chót, tức là $[a_k,a_{k-1},\ldots,a_2]$.
 
-??? note "证明"
-    根据连项式表示可知
+??? note "Chứng minh"
+    Theo biểu diễn bằng continuant, ta có
     
     $$
     \frac{q_k}{q_{k-1}}=\frac{K(a_1,\ldots,a_{k-1},a_k)}{K(a_1,\ldots,a_{k-1})}=\frac{K(a_k,a_{k-1},\ldots,a_1)}{K(a_{k-1},\ldots,a_1)}=[a_k,a_{k-1},\ldots,a_1].
     $$
     
-    如果 $a_0\neq 0$，则
+    Nếu $a_0\neq 0$, thì
     
     $$
     \frac{p_k}{p_{k-1}}=\frac{K(a_0,\ldots,a_{k-1},a_k)}{K(a_0,\ldots,a_{k-1})}=\frac{K(a_k,a_{k-1},\ldots,a_0)}{K(a_{k-1},\ldots,a_0)}=[a_k,a_{k-1},\ldots,a_0].
     $$
     
-    如果 $a_0=0$，由连项式的递推关系有 $K(0,a_1,a_2,\ldots,a_k)=K(a_2,\ldots,a_k)$，故有
+    Nếu $a_0=0$, theo quan hệ truy hồi của continuant ta có $K(0,a_1,a_2,\ldots,a_k)=K(a_2,\ldots,a_k)$, do đó
     
     $$
     \frac{p_k}{p_{k-1}}=\frac{K(a_2,\ldots,a_{k-1},a_k)}{K(a_2,\ldots,a_{k-1})}=\frac{K(a_k,a_{k-1},\ldots,a_2)}{K(a_{k-1},\ldots,a_2)}=[a_k,a_{k-1},\ldots,a_2].
     $$
 
-???+ note "倒数定理"
-    实数 $x>0$ 的渐近分数的倒数是 $x^{-1}$ 的渐近分数．
+???+ note "Định lý nghịch đảo"
+    Nghịch đảo của các giản phân của số thực $x>0$ là các giản phân của $x^{-1}$.
 
-??? note "证明"
-    不妨设 $x>1$ 且有连分数表示 $[a_0,a_1,a_2,\ldots]$，则 $x^{-1}$ 的连分数表示是 $[0,a_0,a_1,a_2,\ldots]$．它们的渐近分数可以从递推关系中求得．而且，对于 $x$，有初值条件 $x_{-2}=\dfrac{0}{1}$ 和 $x_{-1}=\dfrac{1}{0}$；对于 $y=x^{-1}$，有初值条件 $y_{-1}=\dfrac{1}{0}$ 和 $y_{0}=\dfrac{0}{1}$．因此，有 $x_{-2}=(y_{-1})^{-1}$ 和 $x_{-1}=(y_0)^{-1}$．根据递推关系，可以得到 $x_k=y_{k+1}^{-1}$．这就说明，$x$ 的渐近分数的倒数是 $y=x^{-1}$ 的渐近分数．对于 $0<x\le 1$ 的情形，也可以做类似讨论．
+??? note "Chứng minh"
+    Không mất tính tổng quát, giả sử $x>1$ và có biểu diễn liên phân số $[a_0,a_1,a_2,\ldots]$, khi đó biểu diễn liên phân số của $x^{-1}$ là $[0,a_0,a_1,a_2,\ldots]$. Các giản phân của chúng có thể tìm từ quan hệ truy hồi. Hơn nữa, với $x$, ta có điều kiện ban đầu $x_{-2}=\dfrac{0}{1}$ và $x_{-1}=\dfrac{1}{0}$; với $y=x^{-1}$, ta có điều kiện ban đầu $y_{-1}=\dfrac{1}{0}$ và $y_{0}=\dfrac{0}{1}$. Do đó, ta có $x_{-2}=(y_{-1})^{-1}$ và $x_{-1}=(y_0)^{-1}$. Theo quan hệ truy hồi, ta suy ra $x_k=y_{k+1}^{-1}$. Điều này chứng tỏ nghịch đảo của giản phân của $x$ chính là giản phân của $y=x^{-1}$. Với trường hợp $0<x\le 1$, cũng có thể biện luận tương tự.
 
-### 误差估计
+### Đánh giá sai số
 
-利用渐近分数的递推公式，可以估计用渐近分数逼近实数产生的误差．
+Sử dụng công thức truy hồi của giản phân, ta có thể ước lượng sai số phát sinh khi dùng giản phân để xấp xỉ số thực.
 
-首先，可以计算相邻的渐近分数的差值：
+Trước hết, có thể tính hiệu giữa hai giản phân liên tiếp:
 
-???+ note "渐近分数的差分"
-    设 $x_k=\dfrac{p_k}{q_k}$ 是实数 $x$ 的第 $k$ 个渐近分数．那么，有
+???+ note "Sai phân của giản phân"
+    Giả sử $x_k=\dfrac{p_k}{q_k}$ là giản phân thứ $k$ của số thực $x$. Khi đó, ta có
     
     $$
     p_{k+1}q_k - p_kq_{k+1} = (-1)^k.
     $$
     
-    因此，相邻两项的渐近分数的差分是
+    Do đó, sai phân của hai giản phân liên tiếp là
     
     $$
     x_{k+1} - x_k = \dfrac{(-1)^k}{q_{k+1}q_k}.
     $$
 
-??? note "证明"
-    根据递推关系，有
+??? note "Chứng minh"
+    Theo quan hệ truy hồi, ta có
     
     $$
     \begin{aligned}
@@ -485,100 +485,100 @@ $$
     \end{aligned}
     $$
     
-    这就是 $p_{k+1}q_k - p_kq_{k+1} = (-1)^k$．对两边同除以 $q_{k+1}q_k$，就得到关于 $x_{k+1}-x_k$ 的结论．
+    Đây chính là $p_{k+1}q_k - p_kq_{k+1} = (-1)^k$. Chia cả hai vế cho $q_{k+1}q_k$, ta thu được kết luận về $x_{k+1}-x_k$.
 
-因而，奇数项渐近分数总是大于相邻两项，偶数项渐近分数总是小于相邻两项：渐近分数是交错变化的．
+Do đó, các giản phân chỉ số lẻ luôn lớn hơn hai số hạng kề nó, các giản phân chỉ số chẵn luôn nhỏ hơn hai số hạng kề nó: giản phân biến thiên đan dấu.
 
-如果只看偶数项（奇数项）渐近分数，序列也是单调递增（递减）的．这是因为
+Nếu chỉ xét dãy giản phân chỉ số chẵn (chỉ số lẻ), dãy cũng đơn điệu tăng (giảm). Đó là vì
 
 $$
 x_{k+2}-x_k = \dfrac{(-1)^{k+1}}{q_{k+2}q_{k+1}}+\dfrac{(-1)^{k}}{q_{k+1}q_{k}} = \dfrac{(-1)^k(q_{k+2}-q_k)}{q_{k+2}q_{k+1}q_k} = \dfrac{(-1)^ka_{k+2}}{q_{k+2}q_k}
 $$
 
-当 $k$ 为偶数（奇数）时为正（负）．同时，因为成立递推关系 $q_{k}=a_kq_{k-1}+q_{k-2}$，分母 $q_k$ 的增长速度不会慢于斐波那契数列的速度．所以，相邻两项的差一定趋近于零．这就说明，偶数项和奇数项渐近分数分别自下而上和自上而下地逼近同一极限．这就证明了无限简单连分数一定收敛．渐近分数趋近于相应实数的动态可以见下图：
+dương (âm) khi $k$ chẵn (lẻ). Đồng thời, vì thỏa mãn quan hệ truy hồi $q_{k}=a_kq_{k-1}+q_{k-2}$, tốc độ tăng của mẫu số $q_k$ sẽ không chậm hơn tốc độ của dãy Fibonacci. Vì vậy, hiệu giữa hai số hạng liên tiếp nhất định tiến về 0. Điều này chứng tỏ giản phân chỉ số chẵn và chỉ số lẻ lần lượt tiến dần từ dưới lên và từ trên xuống tới cùng một giới hạn. Từ đó chứng minh được liên phân số đơn giản vô hạn nhất định hội tụ. Quá trình giản phân tiến tới số thực tương ứng có thể xem trong hình dưới đây:
 
 ![](./images/golden-ratio-convergents.svg)
 
-???+ abstract "上（下）渐近分数"
-    对于实数 $x$ 和它的渐近分数 $x_k$，如果 $x_k>x$（$x_k<x$），就称 $x_k$ 为 $x$ 的 **上（下）渐近分数**（upper (lower) convergent）．
+???+ abstract "Giản phân trên (dưới)"
+    Với số thực $x$ và giản phân $x_k$ của nó, nếu $x_k>x$ ($x_k<x$), ta gọi $x_k$ là **giản phân trên (dưới)** (upper (lower) convergent) của $x$.
 
-前面已经说明，上渐近分数就是奇数项渐近分数，下渐近分数就是偶数项渐近分数．
+Ở trên đã giải thích rằng giản phân trên chính là giản phân chỉ số lẻ, còn giản phân dưới chính là giản phân chỉ số chẵn.
 
-利用差分公式，可以将实数 $x$ 写成交错级数的形式：
+Sử dụng công thức sai phân, ta có thể viết số thực $x$ dưới dạng chuỗi đan dấu:
 
 $$
 x = a_0+\sum_{k=0}^{\infty}\dfrac{(-1)^k}{q_{k+1}q_k}.
 $$
 
-连分数定义中的渐近分数和余项就是该级数的部分和和余项．
+Giản phân và phần dư trong định nghĩa liên phân số chính là tổng riêng và phần dư của chuỗi này.
 
-利用差分公式，还可以直接对渐近分数逼近实数产生的误差做出估计：
+Sử dụng công thức sai phân, ta cũng có thể trực tiếp đánh giá sai số phát sinh khi dùng giản phân để xấp xỉ số thực:
 
-???+ note "误差"
-    设 $x_k=\dfrac{p_k}{q_k}\neq x$ 是实数 $x$ 的第 $k$ 个渐近分数．那么，有
+???+ note "Sai số"
+    Giả sử $x_k=\dfrac{p_k}{q_k}\neq x$ là giản phân thứ $k$ của số thực $x$. Khi đó, ta có
     
     $$
     x_k - x = \dfrac{(-1)^k}{q_k\left(r_{k+1}q_k+q_{k-1}\right)},
     $$
     
-    其中，$r_{k+1}$ 是实数 $x$ 的第 $k+1$ 个余项．进而，有
+    trong đó $r_{k+1}$ là phần dư thứ $k+1$ của số thực $x$. Hơn nữa, ta có
     
     $$
     \dfrac{1}{2q_{k+1}^2} \le \dfrac{1}{q_k(q_k+q_{k+1})} \le \left|x-\frac{p_k}{q_k}\right| \le \dfrac{1}{q_kq_{k+1}} \le \dfrac{1}{q_k^2}.
     $$
 
-??? note "证明"
-    因为 $x=[a_0,a_1,\ldots,a_k,r_{k+1}]$，而且对形式连分数也成立渐近分数的差分公式，所以有
+??? note "Chứng minh"
+    Vì $x=[a_0,a_1,\ldots,a_k,r_{k+1}]$, và công thức sai phân của giản phân cũng đúng với liên phân số hình thức, nên ta có
     
     $$
     x-x_k = \dfrac{(-1)^k}{q_k\left(r_{k+1}q_k+q_{k-1}\right)},
     $$
     
-    其中，$r_{k+1}q_k+q_{k-1}$ 就是按照递推公式得到的这个形式连分数的第 $k+1$ 个渐近分数的分母．
+    trong đó $r_{k+1}q_k+q_{k-1}$ chính là mẫu số của giản phân thứ $k+1$ của liên phân số hình thức này thu được theo công thức truy hồi.
     
-    要完成随后的不等式估计，只需要注意到当 $x_k\neq x$ 时，总成立
+    Để hoàn tất đánh giá bất đẳng thức tiếp theo, chỉ cần chú ý rằng khi $x_k\neq x$, luôn có
     
     $$
     1\le a_{k+1}\le r_{k+1} \le a_{k+1}+1,
     $$
     
-    所以有
+    nên ta có
     
     $$
     q_{k+1}=a_{k+1}q_k+q_{k-1}\le r_{k+1}q_k+q_{k-1} \le q_k+(a_{k+1}q_k+q_{k-1}) = q_k+q_{k+1}.
     $$
     
-    因此，有不等式
+    Do đó, ta có bất đẳng thức
     
     $$
     \dfrac{1}{q_k(q_k+q_{k+1})} \le \left|x-\frac{p_k}{q_k}\right| = \dfrac{1}{q_k\left(r_{k+1}q_k+q_{k-1}\right)} \le \dfrac{1}{q_kq_{k+1}}.
     $$
     
-    要得到外侧的放缩，再注意到 $q_k\le q_{k+1}$ 就可以了．
+    Để thu được các đánh giá ở hai đầu ngoài cùng, chỉ cần chú ý thêm $q_k\le q_{k+1}$ là đủ.
 
-本节的差分公式还有一个简单推论：渐近分数 $\dfrac{p_k}{q_k}$ 都是既约的．
+Công thức sai phân trong mục này còn có một hệ quả đơn giản: các giản phân $\dfrac{p_k}{q_k}$ đều tối giản.
 
-???+ note "推论"
-    对于任何实数 $x$，且渐近分数 $x_k=\dfrac{p_k}{q_k}$ 的分子和分母由递推公式给出，则 $\dfrac{p_k}{q_k}$ 是既约分数，即 $\gcd(p_k,q_k)=1$．
+???+ note "Hệ quả"
+    Với mọi số thực $x$, nếu tử số và mẫu số của giản phân $x_k=\dfrac{p_k}{q_k}$ được cho bởi công thức truy hồi, thì $\dfrac{p_k}{q_k}$ là phân số tối giản, tức là $\gcd(p_k,q_k)=1$.
 
-??? note "证明"
-    对差分公式应用 [裴蜀定理](./bezouts.md) 即可．
+??? note "Chứng minh"
+    Áp dụng [định lý Bézout](./bezouts.md) vào công thức sai phân là xong.
 
-其实，二元一次不定方程可以用连分数求解．
+Thực tế, phương trình nghiệm nguyên bậc nhất hai ẩn có thể giải bằng liên phân số.
 
-???+ example "二元一次不定方程的求解"
-    给定 $A, B, C \in \mathbf Z$．查找 $x, y \in \mathbf Z$，使得 $Ax + By = C$ 成立．
+???+ example "Giải phương trình nghiệm nguyên bậc nhất hai ẩn"
+    Cho $A, B, C \in \mathbf Z$. Tìm $x, y \in \mathbf Z$ sao cho $Ax + By = C$.
 
-??? note "解答"
-    虽然这个问题通常是用 [扩展欧几里得算法](./bezouts.md#两个变量的情形) 解决的，但是同样可以通过连分数求解．
+??? note "Lời giải"
+    Mặc dù bài toán này thường được giải bằng [thuật toán Euclid mở rộng](./bezouts.md#两个变量的情形), nhưng cũng có thể giải thông qua liên phân số.
     
-    设 $\dfrac{A}{B}=[a_0, a_1, \ldots, a_k]$．上面证明了 $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$．将 $p_k$ 和 $q_k$ 替换为 $A$ 和 $B$，得到
+    Giả sử $\dfrac{A}{B}=[a_0, a_1, \ldots, a_k]$. Ở trên đã chứng minh $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$. Thay $p_k$ và $q_k$ bởi $A$ và $B$, ta thu được
     
     $$
     Aq_{k-1} - Bp_{k-1} = (-1)^{k-1} g,
     $$
     
-    其中，$g = \gcd(A, B)$．如果 $g$ 整除 $C$，则一组解为 $x = (-1)^{k-1}\dfrac{C}{g} q_{k-1}$ 和 $y = (-1)^{k}\dfrac{C}{g} p_{k-1}$；否则无解．
+    trong đó $g = \gcd(A, B)$. Nếu $g$ chia hết $C$, thì một cặp nghiệm là $x = (-1)^{k-1}\dfrac{C}{g} q_{k-1}$ và $y = (-1)^{k}\dfrac{C}{g} p_{k-1}$; ngược lại thì vô nghiệm.
     
     === "C++"
         ```cpp
@@ -590,212 +590,210 @@ $$
         --8<-- "docs/math/code/continued-fraction/diophantine.py:dio"
         ```
 
-## 丢番图逼近
+## Xấp xỉ Diophantine
 
-连分数理论的一个重要应用就是丢番图逼近理论．丢番图逼近（Diophantine approximation）是指用有理数逼近实数．当然，由于有理数的稠密性，如果不加以限制，可以得到误差任意小的逼近．因此，需要对可以使用的有理数做出限制，比如只能选择分母小于某个值的有理数．本节就讨论了这种限制下的最佳逼近和连分数的关系．
+Một ứng dụng quan trọng của lý thuyết liên phân số là lý thuyết xấp xỉ Diophantine. Xấp xỉ Diophantine (Diophantine approximation) chỉ việc xấp xỉ số thực bằng số hữu tỷ. Tất nhiên, do tính trù mật của tập số hữu tỷ, nếu không đặt ra giới hạn, ta có thể thu được phép xấp xỉ với sai số nhỏ tùy ý. Do đó, cần đặt ra giới hạn đối với các số hữu tỷ được phép sử dụng, chẳng hạn chỉ được chọn các số hữu tỷ có mẫu số nhỏ hơn một giá trị nào đó. Mục này thảo luận mối quan hệ giữa phép xấp xỉ tốt nhất dưới giới hạn đó và liên phân số.
 
-### 用渐近分数逼近实数
+### Xấp xỉ số thực bằng giản phân
 
-首先，利用渐近分数的误差估计，立刻得到如下结果：
+Trước hết, sử dụng đánh giá sai số của giản phân, lập tức thu được kết quả sau:
 
-???+ note "定理（Dirichlet）"
-    对于无理数 $x$，存在无穷多个既约分数 $\dfrac{p}{q}$ 使得
+???+ note "Định lý (Dirichlet)"
+    Với số vô tỷ $x$, tồn tại vô số phân số tối giản $\dfrac{p}{q}$ sao cho
     
     $$
-    \left|x-\dfrac{p}{q}\right| < \dfrac{1}{q^2} 
+    \left|x-\dfrac{p}{q}\right| < \dfrac{1}{q^2}.
     $$
-    
-    成立．
 
-??? note "证明"
-    根据渐近分数的误差估计，对于无理数 $x$ 的第 $k$ 个渐近分数 $x_k=\dfrac{p_k}{q_k}$，有
+??? note "Chứng minh"
+    Theo đánh giá sai số của giản phân, với giản phân thứ $k$ của số vô tỷ $x$ là $x_k=\dfrac{p_k}{q_k}$, ta có
     
     $$
     \left|x-\dfrac{p_k}{q_k}\right|\le\frac{1}{q_k^2}.
     $$
     
-    检查误差公式的证明即可知，对于任一无理数 $x$，取等条件并不成立．因此，它的所有渐近分数的分子和分母都满足要求．
+    Kiểm tra chứng minh của công thức sai số sẽ thấy, với mọi số vô tỷ $x$, dấu bằng không xảy ra. Do đó, tử số và mẫu số của tất cả các giản phân của nó đều thỏa mãn yêu cầu.
 
-这个定理也可以看作是 [Dirichlet 逼近定理](https://en.wikipedia.org/wiki/Dirichlet%27s_approximation_theorem) 的推论．这几乎已经是最好的结果了．不等式右侧分母中的指数 $2$ 已经不能再改进，但是常数上可以做得更好．Hurwitz 定理说明，不等式右侧可以缩小到 $\dfrac{1}{\sqrt{5}q^2}$，且这是最好的界．
+Định lý này cũng có thể coi là hệ quả của [định lý xấp xỉ Dirichlet](https://en.wikipedia.org/wiki/Dirichlet%27s_approximation_theorem). Đây gần như đã là kết quả tốt nhất. Số mũ $2$ ở mẫu số vế phải không thể cải thiện thêm nữa, nhưng về hằng số thì có thể làm tốt hơn. Định lý Hurwitz chỉ ra rằng vế phải của bất đẳng thức có thể thu hẹp xuống còn $\dfrac{1}{\sqrt{5}q^2}$, và đây là cận tốt nhất.
 
-???+ note "Hurwitz 定理"
-    对于无理数 $x$，存在无穷多个既约分数 $\dfrac{p}{q}$ 使得
+???+ note "Định lý Hurwitz"
+    Với số vô tỷ $x$, tồn tại vô số phân số tối giản $\dfrac{p}{q}$ sao cho
     
     $$
-    \left|x-\dfrac{p}{q}\right| < \dfrac{1}{\sqrt{5}q^2} 
+    \left|x-\dfrac{p}{q}\right| < \dfrac{1}{\sqrt{5}q^2},
     $$
     
-    成立，而且不等式右侧的 $\sqrt{5}$ 不能换成更大的实数．
+    hơn nữa $\sqrt{5}$ ở vế phải của bất đẳng thức không thể thay bằng bất kỳ số thực nào lớn hơn.
 
-??? note "证明（Borel）"
-    Borel 实际上证明了，无理数 $x$ 的连续三个渐近分数中，必然有至少一个满足上述条件．因为渐近分数无穷多，且都是既约分数，那么 Hurwitz 定理的第一部分就必然成立．
+??? note "Chứng minh (Borel)"
+    Thực chất Borel đã chứng minh rằng trong ba giản phân liên tiếp bất kỳ của số vô tỷ $x$, tất yếu có ít nhất một giản phân thỏa mãn điều kiện trên. Vì có vô số giản phân và chúng đều là phân số tối giản, nên phần thứ nhất của định lý Hurwitz tất yếu đúng.
     
-    反证法．不妨设存在无理数 $x$ 和它的渐近分数 $x_{k-1},x_k,x_{k+1}$，使得
+    Chứng minh bằng phản chứng. Giả sử tồn tại số vô tỷ $x$ và các giản phân $x_{k-1},x_k,x_{k+1}$ của nó sao cho
     
     $$
     \left|x-\dfrac{p_{k-1}}{q_{k-1}}\right|\ge\dfrac{1}{\sqrt{5}q_{k-1}^2},\ 
     \left|x-\dfrac{p_{k}}{q_{k}}\right|\ge\dfrac{1}{\sqrt{5}q_{k}^2},\ 
-    \left|x-\dfrac{p_{k+1}}{q_{k+1}}\right|\ge\dfrac{1}{\sqrt{5}q_{k+1}^2}
+    \left|x-\dfrac{p_{k+1}}{q_{k+1}}\right|\ge\dfrac{1}{\sqrt{5}q_{k+1}^2}.
     $$
     
-    成立．因为相邻的渐近分数必然位于 $x$ 两侧，所以由差分公式知
+    Vì hai giản phân liên tiếp tất yếu nằm về hai phía của $x$, nên theo công thức sai phân ta có
     
     $$
     \dfrac{1}{q_{k-1}q_{k}}=\left|\dfrac{p_{k-1}}{q_{k-1}}-\dfrac{p_{k}}{q_{k}}\right|=\left|x-\dfrac{p_{k-1}}{q_{k-1}}\right|+\left|x-\dfrac{p_{k}}{q_{k}}\right|\ge\dfrac{1}{\sqrt{5}q_{k-1}^2}+\dfrac{1}{\sqrt{5}q_{k}^2}.
     $$
     
-    它可以写成关于商 $\dfrac{q_{k}}{q_{k-1}}$ 的不等式
+    Nó có thể viết thành bất đẳng thức theo thương $\dfrac{q_{k}}{q_{k-1}}$:
     
     $$
     \dfrac{q_k}{q_{k-1}}+\dfrac{q_{k-1}}{q_k}\le\sqrt 5.
     $$
     
-    因为左侧是有理数，右侧是无理数，等号必然无法取得．又因为 $q_k\ge q_{k-1}$，所以可以解得
+    Vì vế trái là số hữu tỷ còn vế phải là số vô tỷ, dấu bằng tất yếu không thể xảy ra. Lại vì $q_k\ge q_{k-1}$, nên giải ra được
     
     $$
     1\le \dfrac{q_{k}}{q_{k-1}} < \dfrac{\sqrt{5}+1}{2}.
     $$
     
-    同理，可以证明
+    Tương tự, có thể chứng minh
     
     $$
     1\le \dfrac{q_{k+1}}{q_{k}} < \dfrac{\sqrt{5}+1}{2}.
     $$
     
-    但是根据递推公式，并结合两式可知，
+    Tuy nhiên theo công thức truy hồi, kết hợp hai bất đẳng thức trên ta thấy
     
     $$
-    a_{k+1} = \frac{q_{k+1}}{q_k}-\frac{q_{k-1}}{q_k} < \dfrac{\sqrt{5}+1}{2}-\dfrac{\sqrt{5}-1}{2} = 1
+    a_{k+1} = \frac{q_{k+1}}{q_k}-\frac{q_{k-1}}{q_k} < \dfrac{\sqrt{5}+1}{2}-\dfrac{\sqrt{5}-1}{2} = 1,
     $$
     
-    这与简单连分数的定义矛盾．所以，Borel 的结论成立．
+    điều này mâu thuẫn với định nghĩa liên phân số đơn giản. Do đó, kết luận của Borel đúng.
     
-    要说明这样得到的界是最好的，只需要找到 $x$ 使得对于任何 $C>\sqrt{5}$，都只存在有限多个既约分数 $\dfrac{p}{q}$ 使得不等式
+    Để chứng tỏ cận thu được như vậy là tốt nhất, chỉ cần tìm được $x$ sao cho với mọi $C>\sqrt{5}$, chỉ tồn tại hữu hạn phân số tối giản $\dfrac{p}{q}$ thỏa mãn bất đẳng thức
     
     $$
-    \left|x-\dfrac{p}{q}\right| < \dfrac{1}{Cq^2} 
+    \left|x-\dfrac{p}{q}\right| < \dfrac{1}{Cq^2}.
     $$
     
-    成立．下面证明 $\phi=\dfrac{\sqrt{5}+1}{2}$ 就是这样的 $x$．[^sqrt5]
+    Dưới đây chứng minh $\phi=\dfrac{\sqrt{5}+1}{2}$ chính là $x$ như vậy.[^sqrt5]
     
-    设 $\phi'=\dfrac{-\sqrt{5}+1}{2}$ 是 $\phi$ 的共轭根．它们都是方程 $x^2-x-1=0$ 的根．因而，对任意实数 $x$，都有
+    Đặt $\phi'=\dfrac{-\sqrt{5}+1}{2}$ là nghiệm liên hợp của $\phi$. Chúng đều là nghiệm của phương trình $x^2-x-1=0$. Do đó, với mọi số thực $x$, đều có
     
     $$
     x^2-x-1 = (x-\phi)(x-\phi').
     $$
     
-    代入既约分数 $\dfrac{p}{q}$，就得到
+    Thay phân số tối giản $\dfrac{p}{q}$ vào, ta thu được
     
     $$
     \dfrac{1}{q^2}\le\frac{|p^2-pq-q^2|}{q^2}=\left|\dfrac{p}{q}-\phi\right|\left|\dfrac{p}{q}-\phi'\right|\le\left|\dfrac{p}{q}-\phi\right|\left(\left|\dfrac{p}{q}-\phi\right|+|\phi-\phi'|\right)<\dfrac{1}{Cq^2}\left(\dfrac{1}{Cq^2}+\sqrt{5}\right).
     $$
     
-    对于 $C>\sqrt{5}$，可以直接解出 $q<\dfrac{1}{\sqrt{C(C-\sqrt{5})}}$，因而不可能存在无穷多组解满足上述不等式．
+    Với $C>\sqrt{5}$, có thể giải trực tiếp ra $q<\dfrac{1}{\sqrt{C(C-\sqrt{5})}}$, do đó không thể tồn tại vô số cặp nghiệm thỏa mãn bất đẳng thức trên.
 
-这些定理的证明说明，渐近分数提供了相当好的丢番图逼近．但是，这未必是最佳逼近．要讨论最佳逼近，需要说明逼近程度的度量．这常常有两种选择．
+Chứng minh của các định lý này cho thấy giản phân cung cấp các phép xấp xỉ Diophantine khá tốt. Tuy nhiên, đây chưa chắc đã là phép xấp xỉ tốt nhất. Để thảo luận về phép xấp xỉ tốt nhất, cần làm rõ thước đo mức độ xấp xỉ. Thường có hai lựa chọn.
 
-???+ warning "可能存在最佳逼近相关结论不成立的情形"
-    接下来的两节，会叙述一些关于最佳逼近的结果．这些结果可能对个别无趣的情形并不成立．比如，最佳逼近的两类定义都要求严格不等号，但是对于半奇数 $x=n+\dfrac12$ 且 $n\in\mathbf Z$，它的连分数的形式可以是 $[n,1,1]$．此时，它的前两个渐近分数 $x_0=n$ 和 $x_1=n+1$ 的分母都是 $1$，而且到 $x$ 的距离是一样的．这说明，它们都不是最佳逼近．对于本节的结论的叙述，读者应当默认这样的情形已经排除在外．如果读者不关心最末尾的几个渐近分数，抑或是只关心无理数的逼近，那么不必理会这些额外的复杂情形．
+???+ warning "Có thể tồn tại trường hợp các kết luận về xấp xỉ tốt nhất không đúng"
+    Hai mục tiếp theo sẽ trình bày một số kết quả về xấp xỉ tốt nhất. Những kết quả này có thể không đúng đối với một vài trường hợp tầm thường cá biệt. Ví dụ, cả hai định nghĩa của xấp xỉ tốt nhất đều yêu cầu dấu bất đẳng thức nghiêm ngặt, nhưng với số bán nguyên $x=n+\dfrac12$ với $n\in\mathbf Z$, dạng liên phân số của nó có thể là $[n,1,1]$. Lúc này, hai giản phân đầu tiên của nó là $x_0=n$ và $x_1=n+1$ đều có mẫu số là $1$, và khoảng cách tới $x$ là như nhau. Điều này cho thấy chúng đều không phải là xấp xỉ tốt nhất. Đối với các kết luận được trình bày trong mục này, bạn đọc nên mặc định rằng những trường hợp như vậy đã được loại trừ. Nếu bạn đọc không quan tâm đến vài giản phân cuối cùng, hoặc chỉ quan tâm đến việc xấp xỉ số vô tỷ, thì không cần bận tâm đến những trường hợp phức tạp thêm này.
 
-### 第一类最佳逼近：中间分数
+### Xấp xỉ tốt nhất loại một: Phân số trung gian
 
-第一类最佳逼近使用
+Xấp xỉ tốt nhất loại một sử dụng
 
 $$
 \left|x-\dfrac{p}{q}\right|
 $$
 
-衡量逼近的程度．
+để đo lường mức độ xấp xỉ.
 
-???+ abstract "第一类最佳逼近"
-    对于实数 $x$ 和有理数 $\dfrac{p}{q}$，如果对于任意的 $\dfrac{p'}{q'}\neq \dfrac{p}{q}$ 且 $0<q'\le q$ 都有
+???+ abstract "Xấp xỉ tốt nhất loại một"
+    Với số thực $x$ và số hữu tỷ $\dfrac{p}{q}$, nếu với mọi $\dfrac{p'}{q'}\neq \dfrac{p}{q}$ và $0<q'\le q$ đều có
     
     $$
     \left|x-\dfrac{p}{q}\right|<\left|x-\dfrac{p'}{q'}\right|,
     $$
     
-    就称有理数 $\dfrac{p}{q}$ 是实数 $x$ 的 **第一类最佳逼近**（best approximation of the first kind）．
+    thì số hữu tỷ $\dfrac{p}{q}$ được gọi là **xấp xỉ tốt nhất loại một** (best approximation of the first kind) của số thực $x$.
 
-第一类最佳逼近未必是渐近分数，而是一类更宽泛的分数．
+Xấp xỉ tốt nhất loại một chưa chắc là giản phân, mà là một lớp phân số rộng hơn.
 
-???+ abstract "中间分数"
-    设实数 $x$ 有渐近分数 $x_{k+1}=[a_0,a_1,\ldots,a_k,a_{k+1}]$，且整数 $t$ 满足 $0\le t\le a_{k+1}$[^semi-range]，则分数 $x_{k,t}=[a_0,a_1,\ldots,a_{k},t]$ 称为 $x$ 的 **中间分数**（intermediate fraction）、**半收敛子**（semiconvergent）或 **次渐近分数**（secondary convergent）．[^semiconvergent]
+???+ abstract "Phân số trung gian"
+    Giả sử số thực $x$ có giản phân $x_{k+1}=[a_0,a_1,\ldots,a_k,a_{k+1}]$, và số nguyên $t$ thỏa mãn $0\le t\le a_{k+1}$[^semi-range], thì phân số $x_{k,t}=[a_0,a_1,\ldots,a_{k},t]$ được gọi là **phân số trung gian** (intermediate fraction), **bán giản phân** (semiconvergent) hoặc **giản phân thứ cấp** (secondary convergent) của $x$.[^semiconvergent]
     
-    类似于渐近分数的情形，大于（小于）$x$ 的中间分数称为 **上（下）中间分数**（upper (lower) semiconvergent）．
+    Tương tự trường hợp giản phân, phân số trung gian lớn hơn (nhỏ hơn) $x$ được gọi là **phân số trung gian trên (dưới)** (upper (lower) semiconvergent).
 
-根据递推公式，中间分数可以写成
+Theo công thức truy hồi, phân số trung gian có thể viết là
 
 $$
 x_{k,t} = \frac{tp_{k}+p_{k-1}}{tq_{k}+q_{k-1}}.
 $$
 
-它必然是既约分数，而且位于渐近分数 $x_{k-1}$ 和 $x_{k+1}$ 之间．随着 $t$ 增大，它也逐渐向 $x_{k+1}$ 靠拢：（以 $k$ 为偶数的情形为例）
+Nó tất yếu là phân số tối giản, và nằm giữa các giản phân $x_{k-1}$ và $x_{k+1}$. Khi $t$ tăng lên, nó cũng dần tiến về phía $x_{k+1}$: (lấy ví dụ trường hợp $k$ chẵn)
 
 $$
 x_{k-1} = x_{k,0} < x_{k,1} < x_{k,2} < \cdots < x_{k,a_{k+1}} = x_{k+1}.
 $$
 
-因为渐近分数的分子和分母都是递增的，中间分数 $x_{k,t}$（$t\neq 0$）的分子和分母落在了 $x_{k}$ 和 $x_{k+1}$ 之间．如果将这些分数按照分母大小排列，中间分数就是位于相邻的渐近分数中间的一些分数．
+Vì tử số và mẫu số của giản phân đều tăng, tử số và mẫu số của phân số trung gian $x_{k,t}$ ($t\neq 0$) rơi vào giữa $x_{k}$ và $x_{k+1}$. Nếu sắp xếp các phân số này theo kích thước mẫu số, phân số trung gian chính là một số phân số nằm giữa các giản phân kề nhau.
 
-所有的第一类最佳逼近都是中间分数，但是并不是所有的中间分数都是第一类最佳逼近．
+Mọi xấp xỉ tốt nhất loại một đều là phân số trung gian, nhưng không phải mọi phân số trung gian đều là xấp xỉ tốt nhất loại một.
 
-???+ note "定理"
-    所有的第一类最佳逼近都是中间分数．
+???+ note "Định lý"
+    Mọi xấp xỉ tốt nhất loại một đều là phân số trung gian.
 
-??? note "证明"
-    因为 $a_0\le x\le a_0+1$，所以第一类最佳逼近必然位于 $x_{1,0}=a_0$ 与 $x_{0,1}=a_0+1$ 之间．所有中间分数从小到大可以排列成
+??? note "Chứng minh"
+    Vì $a_0\le x\le a_0+1$, nên xấp xỉ tốt nhất loại một tất yếu nằm giữa $x_{1,0}=a_0$ và $x_{0,1}=a_0+1$. Mọi phân số trung gian có thể sắp xếp theo thứ tự tăng dần thành
     
     $$
     x_{1,0}<x_{1,1}< \cdots < x_{1,a_2}=x_{3,0}<\cdots<x<\cdots<x_{2,0}=x_{0,a_1}<\cdots<x_{0,1}.
     $$
     
-    同阶的中间分数是连续出现的，而不同阶的中间分数之间又没有间隔．这意味着，任何位于 $x_{1,0}=a_0$ 与 $x_{0,1}=a_0+1$ 之间的有理数 $\dfrac{p}{q}$ 必然落在两个同阶的中间分数 $x_{k,t}$ 和 $x_{k,t+1}$ 之间．不妨设它不是中间分数且小于 $x$，因而有
+    Các phân số trung gian cùng bậc xuất hiện liên tiếp, và giữa các phân số trung gian khác bậc lại không có khoảng trống. Điều này có nghĩa là bất kỳ số hữu tỷ $\dfrac{p}{q}$ nào nằm giữa $x_{1,0}=a_0$ và $x_{0,1}=a_0+1$ tất yếu rơi vào giữa hai phân số trung gian cùng bậc $x_{k,t}$ và $x_{k,t+1}$. Không mất tính tổng quát, giả sử nó không phải phân số trung gian và nhỏ hơn $x$, do đó có
     
     $$
     x_{k,t}<\dfrac{p}{q}<x_{k,t+1}<x.
     $$
     
-    此时，一方面有
+    Lúc này, một mặt ta có
     
     $$
     \left|x_{k,t}-\dfrac{p}{q}\right| < \left|x_{k,t}-x_{k,t+1}\right| = \dfrac{1}{((t+1)q_k+q_{k-1})(tq_k+q_{k-1})}.
     $$
     
-    另一方面有
+    Mặt khác ta có
     
     $$
     \left|x_{k,t}-\dfrac{p}{q}\right| = \dfrac{|q(tp_k+p_{k-1})-p(tq_k+q_{k-1})|}{q(tq_k+q_{k-1})}\ge\dfrac{1}{q(tq_k+q_{k-1})}.
     $$
     
-    因此，必然有
+    Do đó, tất yếu có
     
     $$
     q>(t+1)q_k+q_{k-1}.
     $$
     
-    也就是说，有理数 $\dfrac{p}{q}$ 的分母一定大于 $x_{k,t+1}$ 的分母，但是它并不是更好的逼近：
+    Nói cách khác, mẫu số của số hữu tỷ $\dfrac{p}{q}$ nhất định lớn hơn mẫu số của $x_{k,t+1}$, nhưng nó lại không phải phép xấp xỉ tốt hơn:
     
     $$
-    \left|x-\dfrac{p}{q}\right|>\left|x-x_{k,t+1}\right|
+    \left|x-\dfrac{p}{q}\right|>\left|x-x_{k,t+1}\right|.
     $$
     
-    因此，它不可能是第一类最佳逼近．这就说明，不是中间分数，就不是第一类最佳逼近；亦即所有第一类最佳逼近都是中间分数．
+    Do đó, nó không thể là xấp xỉ tốt nhất loại một. Điều này chứng tỏ nếu không phải phân số trung gian thì không phải xấp xỉ tốt nhất loại một; tức là mọi xấp xỉ tốt nhất loại một đều là phân số trung gian.
 
-反过来，并不能断言所有的中间分数都是第一类最佳逼近．但是，的确可以给出中间分数成为第一类最佳逼近的条件．
+Ngược lại, không thể khẳng định mọi phân số trung gian đều là xấp xỉ tốt nhất loại một. Tuy nhiên, hoàn toàn có thể đưa ra điều kiện để phân số trung gian trở thành xấp xỉ tốt nhất loại một.
 
-???+ note "定理"
-    所有渐近分数都是第一类最佳逼近．除此之外，设 $0<t<a_{k+1}$，则中间分数 $x_{k,t}$ 是第一类最佳逼近，当且仅当 $t>\dfrac{a_{k+1}}{2}$ 或者 $t=\dfrac{a_{k+1}}{2}$ 且 $r_{k+2}>\dfrac{q_k}{q_{k-1}}$．
+???+ note "Định lý"
+    Mọi giản phân đều là xấp xỉ tốt nhất loại một. Ngoài ra, giả sử $0<t<a_{k+1}$, khi đó phân số trung gian $x_{k,t}$ là xấp xỉ tốt nhất loại một khi và chỉ khi $t>\dfrac{a_{k+1}}{2}$ hoặc $t=\dfrac{a_{k+1}}{2}$ và $r_{k+2}>\dfrac{q_k}{q_{k-1}}$.
 
-??? note "证明"
-    下面会证明，渐近分数都是第二类最佳逼近，因而必然是第一类最佳逼近．关键在于那些不是渐近分数的中间分数．
+??? note "Chứng minh"
+    Bên dưới sẽ chứng minh rằng giản phân đều là xấp xỉ tốt nhất loại hai, do đó tất yếu là xấp xỉ tốt nhất loại một. Điểm mấu chốt nằm ở các phân số trung gian không phải là giản phân.
     
-    前文已经说过，中间分数 $x_{k,t}$ 的分母位于 $x_k$ 和 $x_{k+1}$ 之间，且随着 $t$ 的增加逐渐增大，但是 $x_{k,t}$ 却逐渐接近 $x_{k+1}$，因而更接近 $x$．以 $x_{k,t}<x$ 为例，它与相邻的中间分数的相对位置关系满足：
+    Ở trên đã nói rằng mẫu số của phân số trung gian $x_{k,t}$ nằm giữa $x_k$ và $x_{k+1}$, và tăng dần khi $t$ tăng, nhưng $x_{k,t}$ lại dần tiến gần $x_{k+1}$, do đó gần $x$ hơn. Lấy ví dụ $x_{k,t}<x$, quan hệ vị trí tương đối giữa nó và các phân số trung gian lân cận thỏa mãn:
     
     $$
     x_{k-1} < x_{k,t} < x_{k+1} < x < x_{k}.
     $$
     
-    因为 $x_k$ 的分母小于 $x_{k,t}$，所以 $x_{k,t}$ 成为第一类最佳逼近的必要条件就是，它比 $x_k$ 更接近 $x$．这也是充分条件，因为作为渐近分数，没有比 $x_k$ 分母更小但是距离更近的了，而那些比 $x_k$ 分母还要大的中间分数，必然与 $x_{k,t}$ 同阶，但是分母更小，就必然距离 $x$ 更远．对于渐近分数和中间分数的误差，经计算可知
+    Vì mẫu số của $x_k$ nhỏ hơn $x_{k,t}$, nên điều kiện cần để $x_{k,t}$ trở thành xấp xỉ tốt nhất loại một là nó gần $x$ hơn so với $x_k$. Đây cũng là điều kiện đủ, bởi vì với tư cách là giản phân, không có phân số nào có mẫu số nhỏ hơn $x_k$ mà khoảng cách lại gần hơn, còn những phân số trung gian có mẫu số lớn hơn $x_k$ tất yếu cùng bậc với $x_{k,t}$, nhưng có mẫu số nhỏ hơn, nên tất yếu xa $x$ hơn. Đối với sai số của giản phân và phân số trung gian, qua tính toán ta có
     
     $$
     \begin{aligned}
@@ -805,22 +803,22 @@ $$
     \end{aligned}
     $$
     
-    其中用到了 $r_{k+1}\ge a_{k+1}>t$．因此，$x_{k,t}$ 比 $x_k$ 更接近 $x$，成为第一类最佳逼近，当且仅当
+    Trong đó đã sử dụng $r_{k+1}\ge a_{k+1}>t$. Do đó, $x_{k,t}$ gần $x$ hơn $x_k$, tức trở thành xấp xỉ tốt nhất loại một, khi và chỉ khi
     
     $$
     \dfrac{r_{k+1}-t}{tq_{k}+q_{k-1}}<\dfrac{1}{q_k} \iff r_{k+1}<2t+\dfrac{q_{k-1}}{q_k}.
     $$
     
-    此时，有三种可能的情况：
+    Lúc này, có ba trường hợp có thể xảy ra:
     
-    1.  如果 $t<\dfrac{a_{k+1}}{2}$，那么 $2t<a_{k+1}$．因为两侧都是整数，所以 $2t\le a_{k+1}-1$，故而 $2t+\dfrac{q_{k-1}}{q_k}\le 2t+1\le a_{k+1}\le r_{k+1}$．此时，$x_{k,t}$ 不是第一类最佳逼近；
-    2.  如果 $t>\dfrac{a_{k+1}}{2}$，那么 $2t>a_{k+1}$．因为两侧都是整数，所以 $2t\ge a_{k+1}+1>r_{k+1}$．此时，$x_{k,t}$ 是第一类最佳逼近；
-    3.  如果 $a_{k+1}$ 是偶数，还有第三种情况，即 $t=\dfrac{a_{k+1}}{2}$．上述条件等价于 $\dfrac{1}{r_{k+2}}=r_{k+1}-a_{k+1}<\dfrac{q_{k-1}}{q_k}$，亦即 $r_{k+2}>\dfrac{q_k}{q_{k-1}}$．
+    1.  Nếu $t<\dfrac{a_{k+1}}{2}$, thì $2t<a_{k+1}$. Vì hai vế đều là số nguyên, nên $2t\le a_{k+1}-1$, do đó $2t+\dfrac{q_{k-1}}{q_k}\le 2t+1\le a_{k+1}\le r_{k+1}$. Lúc này, $x_{k,t}$ không phải là xấp xỉ tốt nhất loại một;
+    2.  Nếu $t>\dfrac{a_{k+1}}{2}$, thì $2t>a_{k+1}$. Vì hai vế đều là số nguyên, nên $2t\ge a_{k+1}+1>r_{k+1}$. Lúc này, $x_{k,t}$ là xấp xỉ tốt nhất loại một;
+    3.  Nếu $a_{k+1}$ là số chẵn, còn trường hợp thứ ba, tức là $t=\dfrac{a_{k+1}}{2}$. Điều kiện trên tương đương với $\dfrac{1}{r_{k+2}}=r_{k+1}-a_{k+1}<\dfrac{q_{k-1}}{q_k}$, hay $r_{k+2}>\dfrac{q_k}{q_{k-1}}$.
 
-所以，如果将实数 $x$ 的所有第一类最佳逼近按照分母自小到大的顺序排列，那么它会根据与 $x$ 的大小关系分成若干段．每一段总是由若干个（可以是零个）连续的同阶的中间分数组成，且总以渐近分数结尾．段内总能保持在实数 $x$ 的一侧，段与段之间则交错排列在 $x$ 两侧．
+Vì vậy, nếu sắp xếp tất cả các xấp xỉ tốt nhất loại một của số thực $x$ theo thứ tự mẫu số tăng dần, nó sẽ chia thành một số đoạn dựa theo quan hệ lớn nhỏ với $x$. Mỗi đoạn luôn gồm một số (có thể bằng không) phân số trung gian cùng bậc liên tiếp, và luôn kết thúc bằng một giản phân. Trong một đoạn luôn giữ ở cùng một phía của số thực $x$, còn giữa các đoạn với nhau thì nằm xen kẽ về hai phía của $x$.
 
-??? example "例子：圆周率 $\pi$ 的第一类最佳逼近"
-    圆周率 $\pi=[3,7,15,1,292,\ldots]$，因而它分母最小的前 15 个第一类最佳逼近是：
+??? example "Ví dụ: Xấp xỉ tốt nhất loại một của số pi $\pi$"
+    Số pi $\pi=[3,7,15,1,292,\ldots]$, do đó 15 xấp xỉ tốt nhất loại một có mẫu số nhỏ nhất của nó là:
     
     $$
     \begin{aligned}
@@ -842,62 +840,62 @@ $$
     \end{aligned}
     $$
 
-### 第二类最佳逼近
+### Xấp xỉ tốt nhất loại hai
 
-第二类最佳逼近使用 $|qx-p|$ 来衡量逼近的程度．
+Xấp xỉ tốt nhất loại hai sử dụng $|qx-p|$ để đo lường mức độ xấp xỉ.
 
-???+ abstract "第二类最佳逼近"
-    对于实数 $x$ 和有理数 $\dfrac{p}{q}$，如果对于任意的 $\dfrac{p'}{q'}\neq \dfrac{p}{q}$ 且 $0<q'\le q$ 都有
+???+ abstract "Xấp xỉ tốt nhất loại hai"
+    Với số thực $x$ và số hữu tỷ $\dfrac{p}{q}$, nếu với mọi $\dfrac{p'}{q'}\neq \dfrac{p}{q}$ và $0<q'\le q$ đều có
     
     $$
     \left|qx-p\right|<\left|q'x-p'\right|,
     $$
     
-    就称有理数 $\dfrac{p}{q}$ 是实数 $x$ 的 **第二类最佳逼近**（best approximation of the second kind）．
+    thì số hữu tỷ $\dfrac{p}{q}$ được gọi là **xấp xỉ tốt nhất loại hai** (best approximation of the second kind) của số thực $x$.
 
-第二类最佳逼近的条件等价于
+Điều kiện của xấp xỉ tốt nhất loại hai tương đương với
 
 $$
 \left|x-\dfrac{p}{q}\right|<\dfrac{q'}{q}\left|x-\dfrac{p'}{q'}\right|.
 $$
 
-因为 $q'\le q$，所以第二类最佳逼近的条件比第一类最佳逼近更为严苛．
+Vì $q'\le q$, nên điều kiện của xấp xỉ tốt nhất loại hai khắt khe hơn so với xấp xỉ tốt nhất loại một.
 
-第二类最佳逼近能且仅能是渐近分数．
+Xấp xỉ tốt nhất loại hai có thể và chỉ có thể là giản phân.
 
-???+ note "定理"
-    所有的第二类最佳逼近一定是渐近分数，所有的渐近分数也一定是第二类最佳逼近．
+???+ note "Định lý"
+    Mọi xấp xỉ tốt nhất loại hai nhất định là giản phân, và mọi giản phân cũng nhất định là xấp xỉ tốt nhất loại hai.
 
-??? note "证明"
-    要证明第一部分，因为第二类最佳逼近也一定是第一类最佳逼近，所以只需要证明不是渐近分数的中间分数不能成为第二类最佳逼近就可以了．为此，设 $x_{k,t}=\dfrac{p}{q}$ 是中间分数但是不是渐近分数，那么，设 $x_{k,t}<x$，有
+??? note "Chứng minh"
+    Để chứng minh phần thứ nhất, vì xấp xỉ tốt nhất loại hai cũng nhất định là xấp xỉ tốt nhất loại một, nên chỉ cần chứng minh phân số trung gian không phải giản phân thì không thể trở thành xấp xỉ tốt nhất loại hai là được. Để làm vậy, giả sử $x_{k,t}=\dfrac{p}{q}$ là phân số trung gian nhưng không phải giản phân, khi đó giả sử $x_{k,t}<x$, ta có
     
     $$
     x_{k-1} < x_{k,t} < x_{k+1} < x < x_{k}.
     $$
     
-    因为 $x_{k,t}$ 与 $x$ 之间的误差
+    Vì sai số giữa $x_{k,t}$ và $x$ thỏa mãn
     
     $$
     |x_{k,t}-x|\ge |x_{k,t}-x_{k+1}|=\left|\dfrac{p}{q}-\dfrac{p_{k+1}}{q_{k+1}}\right|=\dfrac{|pq_{k+1}-p_{k+1}q|}{qq_{k+1}}\ge\dfrac{1}{qq_{k+1}},
     $$
     
-    并利用渐近分数的误差估计，所以总是有
+    và sử dụng đánh giá sai số của giản phân, nên luôn có
     
     $$
     |qx_{k,t}-p| \ge \dfrac{1}{q_{k+1}} \ge |q_kx_k-p_k|,
     $$
     
-    即 $x_{k,t}$ 的逼近程度不优于分母更小的 $x_k$ 逼近程度，所以不可能是第二类最佳逼近．
+    tức là mức độ xấp xỉ của $x_{k,t}$ không tốt hơn mức độ xấp xỉ của $x_k$ có mẫu số nhỏ hơn, nên không thể là xấp xỉ tốt nhất loại hai.
     
-    反过来，要证明第二部分，即每个渐近分数 $x_k=\dfrac{p_k}{q_k}$ 都是第二类最佳逼近．这就是要说明，对于所有分数 $\dfrac{p}{q}$ 且 $q\le q_k$，都有 $|q_kx-p_k|<|qx-p|$．不考虑半奇数的情形，则可以假定 $k>0$．首先，根据渐近分数逼近实数的误差估计，有
+    Ngược lại, để chứng minh phần thứ hai, tức là mỗi giản phân $x_k=\dfrac{p_k}{q_k}$ đều là xấp xỉ tốt nhất loại hai. Điều này có nghĩa là với mọi phân số $\dfrac{p}{q}$ có $q\le q_k$, đều có $|q_kx-p_k|<|qx-p|$. Không xét trường hợp số bán nguyên, ta có thể giả sử $k>0$. Trước hết, theo đánh giá sai số khi dùng giản phân xấp xỉ số thực, ta có
     
     $$
     |q_{k-1} x-p_{k-1}| \ge \frac{1}{q_{k-1}+q_{k}} \ge \dfrac{1}{q_{k+1}}\ge |q_kx-p_k|.
     $$
     
-    不等式全部成立等号，当且仅当 $a_{k+1}=1$ 且是连分数的末项．不考虑这样的情形，那么 $x_{k-1}=\dfrac{p_{k-1}}{q_{k-1}}$ 严格劣于 $x_k=\dfrac{p_k}{q_k}$．
+    Tất cả các bất đẳng thức đều xảy ra dấu bằng khi và chỉ khi $a_{k+1}=1$ và là hạng tử cuối cùng của liên phân số. Không xét trường hợp như vậy, khi đó $x_{k-1}=\dfrac{p_{k-1}}{q_{k-1}}$ kém hơn nghiêm ngặt so với $x_k=\dfrac{p_k}{q_k}$.
     
-    任取一分数 $\dfrac{p}{q}\neq x_k$ 且 $0<q\le q_k$，因为有差分公式 $p_{k}q_{k-1} - p_{k-1}q_{k} = (-1)^{k-1}$，所以由 Cramer 法则可知，线性方程组
+    Lấy bất kỳ một phân số $\dfrac{p}{q}\neq x_k$ với $0<q\le q_k$, vì có công thức sai phân $p_{k}q_{k-1} - p_{k-1}q_{k} = (-1)^{k-1}$, nên theo quy tắc Cramer, hệ phương trình tuyến tính
     
     $$
     \begin{cases}
@@ -906,196 +904,196 @@ $$
     \end{cases}
     $$
     
-    必然存在唯一的整数解 $(\lambda,\mu)$．如果 $\lambda\mu>0$，那么 $q>|\lambda|q_k\ge q_k$，矛盾．否则，$\lambda\mu\le 0$，即 $\lambda$ 和 $\mu$ 异号，那么因为 $q_{k-1}x-p_{k-1}$ 和 $q_kx-p_k$ 也异号，就有 $\lambda(q_{k-1}x-p_{k-1})$ 和 $\mu(q_kx-p_k)$ 同号，故而
+    tất yếu tồn tại nghiệm nguyên duy nhất $(\lambda,\mu)$. Nếu $\lambda\mu>0$, thì $q>|\lambda|q_k\ge q_k$, mâu thuẫn. Ngược lại, $\lambda\mu\le 0$, tức là $\lambda$ và $\mu$ trái dấu, khi đó vì $q_{k-1}x-p_{k-1}$ và $q_kx-p_k$ cũng trái dấu, nên $\lambda(q_{k-1}x-p_{k-1})$ và $\mu(q_kx-p_k)$ cùng dấu, do đó
     
     $$
     |qx-p|=|\lambda||q_kx-p_k|+|\mu||q_{k-1}x-p_{k-1}|>|q_{k}x-p_{k}|.
     $$
     
-    最后的不等号是严格的，因为 $x_{k-1}$ 严格劣于 $x_k$，且 $\dfrac{p}{q}\neq x_k$．这就说明，$x_k$ 是第二类最佳逼近．
+    Dấu bất đẳng thức cuối cùng là nghiêm ngặt vì $x_{k-1}$ kém hơn nghiêm ngặt so với $x_k$, và $\dfrac{p}{q}\neq x_k$. Điều này chứng tỏ $x_k$ là xấp xỉ tốt nhất loại hai.
 
-这个性质表明，渐近分数确实是相当好的丢番图逼近．
+Tính chất này cho thấy giản phân thực sự là những phép xấp xỉ Diophantine rất tốt.
 
-### 渐近分数的判定
+### Tiêu chuẩn nhận biết giản phân
 
-第二类最佳逼近提供了判断某个分数是否是渐近分数的充分必要条件．这说明，可以通过检查某个分数逼近的相对程度来判断它是否是渐近分数．Legendre 判别法则提供了根据逼近的绝对程度来判断渐近分数的方法．Legendre 判别法的原始表述提供了充分必要条件，但是它的形式并不实用．本节提供了 Legendre 判别法的简化版本，并说明它并没有漏掉太多的渐近分数．
+Xấp xỉ tốt nhất loại hai cung cấp điều kiện cần và đủ để kiểm tra xem một phân số nào đó có phải là giản phân hay không. Điều này có nghĩa là có thể kiểm tra mức độ xấp xỉ tương đối của một phân số để xác định nó có phải giản phân hay không. Tiêu chuẩn Legendre cung cấp phương pháp nhận biết giản phân dựa trên mức độ xấp xỉ tuyệt đối. Phát biểu gốc của tiêu chuẩn Legendre cung cấp điều kiện cần và đủ, nhưng dạng thức của nó không thực dụng. Mục này cung cấp phiên bản rút gọn của tiêu chuẩn Legendre, và chỉ ra rằng nó không bỏ sót quá nhiều giản phân.
 
-???+ note "定理（Legendre）"
-    对于实数 $x$ 与分数 $\dfrac{p}{q}$，如果有
+???+ note "Định lý (Legendre)"
+    Với số thực $x$ và phân số $\dfrac{p}{q}$, nếu có
     
     $$
-    \left|x-\dfrac{p}{q}\right|<\dfrac{1}{2q^2}
+    \left|x-\dfrac{p}{q}\right|<\dfrac{1}{2q^2},
     $$
     
-    那么 $\dfrac{p}{q}$ 一定是 $x$ 的渐近分数．
+    thì $\dfrac{p}{q}$ nhất định là giản phân của $x$.
 
-??? note "证明"
-    设 $\epsilon\in\{-1,1\}$ 和 $\theta\in(0,1/2)$ 是使得
+??? note "Chứng minh"
+    Giả sử $\epsilon\in\{-1,1\}$ và $\theta\in(0,1/2)$ là các hằng số sao cho
     
     $$
-    x-\dfrac{p}{q} = \dfrac{\epsilon\theta}{q^2}
+    x-\dfrac{p}{q} = \dfrac{\epsilon\theta}{q^2}.
     $$
     
-    成立的常数．将有理数 $\dfrac{p}{q}$ 展开成连分数 $[a_0,a_1,\ldots,a_n]$．此处，有理数有两种连分数表示，其中的 $n$ 恰好相差一，所以可以取连分数表示使得 $(-1)^n=\epsilon$，并记这个连分数表示的渐近分数为 $\dfrac{p_k}{q_k}$．设实数 $\omega$ 满足
+    Khai triển số hữu tỷ $\dfrac{p}{q}$ thành liên phân số $[a_0,a_1,\ldots,a_n]$. Ở đây, số hữu tỷ có hai biểu diễn liên phân số với chỉ số $n$ chênh nhau đúng $1$, nên có thể chọn biểu diễn liên phân số sao cho $(-1)^n=\epsilon$, và ký hiệu giản phân của biểu diễn liên phân số này là $\dfrac{p_k}{q_k}$. Giả sử số thực $\omega$ thỏa mãn
     
     $$
     x = \dfrac{\omega p_n+p_{n-1}}{\omega q_n+q_{n-1}}.
     $$
     
-    那么，必然有
+    Khi đó, tất yếu có
     
     $$
     \dfrac{\epsilon\theta}{q^2} = x-\dfrac{p}{q} = x-\dfrac{p_n}{q_n} = \dfrac{p_{n-1}q_n-p_nq_{n-1}}{(\omega q_n+q_{n-1})q_n} = \dfrac{(-1)^n}{(\omega q_n+q_{n-1})q_n}.
     $$
     
-    故而，有
+    Do đó, ta có
     
     $$
     \theta = \dfrac{q_n}{\omega q_n+q_{n-1}}.
     $$
     
-    这说明
+    Điều này cho thấy
     
     $$
     \omega=\dfrac{1}{\theta}-\dfrac{q_{n-1}}{q_n}>1.
     $$
     
-    将 $\omega$ 也展成连分数 $[b_0,b_1,\ldots]$，则
+    Khai triển $\omega$ thành liên phân số $[b_0,b_1,\ldots]$, khi đó
     
     $$
     x = \dfrac{\omega p_n+p_{n-1}}{\omega q_n+q_{n-1}} = [a_0,a_1,\ldots,a_n,\omega] = [a_0,a_1,\ldots,a_n,b_0,b_1,\ldots].
     $$
     
-    这是合法的简单连分数，所以 $\dfrac{p}{q}$ 就是 $x$ 的渐近分数．
+    Đây là một liên phân số đơn giản hợp lệ, vì vậy $\dfrac{p}{q}$ chính là giản phân của $x$.
     
-    这个证明实际说明 $\dfrac{p}{q}$ 成为渐近分数的充分必要条件是上述证明中的 $\omega>1$，这正是 Legendre 判别法的原始形式．
+    Chứng minh này thực chất chỉ ra rằng điều kiện cần và đủ để $\dfrac{p}{q}$ trở thành giản phân là $\omega>1$ trong chứng minh trên, đây chính là dạng gốc của tiêu chuẩn Legendre.
 
-这个判别法说明，只要逼近的程度足够好，就一定是渐近分数．下一个定理说明，这样好的渐近分数足够多：至少有一半的渐近分数都符合这个条件．
+Tiêu chuẩn này cho thấy chỉ cần mức độ xấp xỉ đủ tốt thì chắc chắn là giản phân. Định lý tiếp theo chỉ ra rằng có đủ nhiều giản phân tốt như vậy: ít nhất một nửa số giản phân đều thỏa mãn điều kiện này.
 
-???+ note "定理（Vahlen）"
-    实数 $x$ 的相邻两个渐近分数中至少有一个满足
+???+ note "Định lý (Vahlen)"
+    Trong hai giản phân liên tiếp bất kỳ của số thực $x$, có ít nhất một giản phân thỏa mãn
     
     $$
     \left|x-\dfrac{p}{q}\right|<\dfrac{1}{2q^2}.
     $$
 
-??? note "证明"
-    假设不然．存在实数 $x$ 有两个相邻的渐近分数 $x_k$ 和 $x_{k+1}$ 满足
+??? note "Chứng minh"
+    Giả sử ngược lại. Tồn tại số thực $x$ có hai giản phân liên tiếp $x_k$ và $x_{k+1}$ thỏa mãn
     
     $$
     \left|x-\dfrac{p_k}{q_k}\right|\ge \dfrac{1}{2q_{k}^2},\ \left|x-\dfrac{p_{k+1}}{q_{k+1}}\right|\ge \dfrac{1}{2q_{k+1}^2}.
     $$
     
-    因为 $x$ 位于 $x_k$ 和 $x_{k+1}$ 之间，所以
+    Vì $x$ nằm giữa $x_k$ và $x_{k+1}$, nên
     
     $$
     \dfrac{1}{2q_{k}^2} + \dfrac{1}{2q_{k+1}^2} \le \left|x-\dfrac{p_k}{q_k}\right| + \left|x-\dfrac{p_{k+1}}{q_{k+1}}\right| = \left|\dfrac{p_k}{q_k}-\dfrac{p_{k+1}}{q_{k+1}}\right| = \dfrac{1}{q_kq_{k+1}}.
     $$
     
-    这说明 $q_k=q_{k+1}$．故而必然有 $k=0$ 且 $a_1=1$．此时前两个渐近分数是 $x_0=a_0$ 和 $x_1=a_0+1$．故而命题的唯一反例是半奇数，按照前文的说明，本文不考虑这种情形．
+    Điều này suy ra $q_k=q_{k+1}$. Do đó tất yếu có $k=0$ và $a_1=1$. Lúc này hai giản phân đầu tiên là $x_0=a_0$ và $x_1=a_0+1$. Vậy phản ví dụ duy nhất của mệnh đề là số bán nguyên; theo giải thích ở phần trước, bài viết này không xét trường hợp này.
 
-## 几何解释
+## Giải thích hình học
 
-连分数理论有着优美的几何解释．
+Lý thuyết liên phân số có một cách giải thích hình học tuyệt đẹp.
 
 ![](./images/continued-convergents-geometry.svg)
 
-如图所示，对于实数 $\xi>0$，直线 $y=\xi x$ 将第一象限（包括 $x$ 和 $y$ 坐标轴上的点但不包括原点，下同）上的整点（lattice point）分成上下两部分．对于有理数 $\xi$ 的情形，直线 $y=\xi x$ 上的点既算作直线上方的点，又算作直线下方的点．考虑这两部分的点的凸包．那么，奇数项渐近分数是上半部分的凸包的顶点，偶数项渐近分数是下半部分的凸包的顶点．凸包上两个相邻顶点之间的连线上的整点就是中间分数．图中展示了 $\xi=\dfrac{9}{7}$ 的渐近分数和中间分数（灰点）．
+Như hình vẽ, với số thực $\xi>0$, đường thẳng $y=\xi x$ chia các điểm nguyên (lattice point) trong góc phần tư thứ nhất (bao gồm các điểm trên trục $x$ và trục $y$ nhưng không bao gồm gốc tọa độ, dưới đây đều quy ước như vậy) thành hai phần trên và dưới. Đối với trường hợp $\xi$ là số hữu tỷ, các điểm nằm trên đường thẳng $y=\xi x$ vừa được tính là điểm phía trên đường thẳng, vừa được tính là điểm phía dưới đường thẳng. Xét bao lồi của các điểm thuộc hai phần này. Khi đó, các giản phân chỉ số lẻ là các đỉnh của bao lồi phần trên, còn các giản phân chỉ số chẵn là các đỉnh của bao lồi phần dưới. Các điểm nguyên nằm trên đoạn thẳng nối giữa hai đỉnh kề nhau của bao lồi chính là các phân số trung gian. Hình vẽ minh họa các giản phân và phân số trung gian (điểm xám) của $\xi=\dfrac{9}{7}$.
 
-前文关于连分数的大部分结论都有相应的几何解释：
+Phần lớn các kết luận về liên phân số ở phần trước đều có cách giải thích hình học tương ứng:
 
-??? note "几何解释"
-    -   每个分数 $\nu=\dfrac{p}{q}$ 都对应着第一象限内的一个整点 $\vec\nu=(q,p)$，分数的大小对应着与原点连线的斜率．
-    -   直线 $y=\xi x$ 的方向向量是 $\vec\xi=(1,\xi)$．利用 [叉积](../linear-algebra/product.md#二维向量的情形) $(x_1,y_1)\times(x_2,y_2)=x_1y_2-x_2y_1$ 的概念，可以通过 $\vec\xi\times\vec\nu=p-q\xi$ 的正负判断点在直线上方还是下方．因而，在直线上方的点就对应着大于等于 $\xi$ 的分数，在直线下方的点就对应着小于等于 $\xi$ 的分数．叉积的绝对值 $|\vec\xi\times\vec\nu|$ 正比于点 $\vec\nu$ 与直线 $y=\xi x$ 的距离
+??? note "Giải thích hình học"
+    -   Mỗi phân số $\nu=\dfrac{p}{q}$ đều tương ứng với một điểm nguyên $\vec\nu=(q,p)$ trong góc phần tư thứ nhất, độ lớn của phân số tương ứng với hệ số góc của đường thẳng nối với gốc tọa độ.
+    -   Vector chỉ phương của đường thẳng $y=\xi x$ là $\vec\xi=(1,\xi)$. Sử dụng khái niệm [tích có hướng](../linear-algebra/product.md#二维向量的情形) $(x_1,y_1)\times(x_2,y_2)=x_1y_2-x_2y_1$, có thể dựa vào dấu của $\vec\xi\times\vec\nu=p-q\xi$ để xác định điểm nằm phía trên hay phía dưới đường thẳng. Do đó, các điểm nằm phía trên đường thẳng tương ứng với các phân số lớn hơn hoặc bằng $\xi$, các điểm nằm phía dưới đường thẳng tương ứng với các phân số nhỏ hơn hoặc bằng $\xi$. Giá trị tuyệt đối của tích có hướng $|\vec\xi\times\vec\nu|$ tỷ lệ thuận với khoảng cách từ điểm $\vec\nu$ đến đường thẳng $y=\xi x$:
     
         $$
         \dfrac{|p-q\xi|}{\sqrt{1+\xi^2}},
         $$
     
-        对应着分数 $\nu$ 对实数 $\xi$ 的逼近程度．
-    -   将渐近分数 $\xi_k=\dfrac{p_k}{q_k}$ 对应的点记作 $\vec\xi_k=(q_k,p_k)$，则递推公式就可以写作
+        tương ứng với mức độ xấp xỉ của phân số $\nu$ đối với số thực $\xi$.
+    -   Ký hiệu điểm tương ứng với giản phân $\xi_k=\dfrac{p_k}{q_k}$ là $\vec\xi_k=(q_k,p_k)$, khi đó công thức truy hồi có thể viết là
     
         $$
         \vec\xi_k = a_k\vec\xi_{k-1} + \vec\xi_{k-2}.
         $$
     
-        递归的起点是 $\vec\xi_{-2} = (1,0)$ 和 $\vec\xi_{-1} = (0,1)$．
-    -   对于整数 $t$，如果 $0\le t\le a_k$，那么点
+        Điểm khởi đầu của đệ quy là $\vec\xi_{-2} = (1,0)$ và $\vec\xi_{-1} = (0,1)$.
+    -   Với số nguyên $t$, nếu $0\le t\le a_k$, thì điểm
     
         $$
         \vec\xi_{k-1,t} = t\vec\xi_{k-1} + \vec\xi_{k-2}
         $$
     
-        就落在连结点 $\vec\xi_{k-2}$ 和点 $\vec\xi_k$ 的线段上．它们对应着中间分数 $\xi_{k-1,t}$．
-    -   利用几何的方法可以构造出所有的渐近分数和中间分数．从点 $\vec\xi_{-2}=(1,0)$ 和点 $\vec\xi_{-1}=(0,1)$ 开始，两个点位于直线 $y=\xi x$ 两侧，这意味着 $\vec\xi\times\vec\xi_{-2}$ 和 $\vec\xi\times\vec\xi_{-1}$ 符号相反．将 $\vec\xi_{-1}$ 按照向量的加法添加到 $\vec\xi_{-2}$ 上，直到无法继续添加而不穿过直线 $y=\xi x$ 为止，将结果记作 $\vec\xi_0$，此时仍与 $\vec\xi_{-1}$ 不同侧．再将 $\vec\xi_0$ 添加到 $\vec\xi_{-1}$ 上，直到无法继续添加而不穿过直线 $y=\xi x$ 为止，将结果记作 $\vec\xi_1$，此时仍与 $\vec\xi_0$ 不同侧．这个过程可以一直持续到无穷，除非在有限步内某个 $\vec\xi_n$ 就恰好落在直线 $y=\xi x$ 上．后者意味着向量 $\vec\xi$ 与 $\vec\xi_n$ 共线，即 $\xi=\dfrac{p_n}{q_n}$ 为有理点．这个过程就可以得到前面示意图中的图形．Boris Delaunay 将这个过程形象地称为鼻子拉伸算法（nose-stretching algorithm）[^nose-stretching]．
-    -   如果需要快速计算每一步将 $\vec\xi_{k-1}$ 添加到 $\vec\xi_{k-2}$ 需要的次数，可以借助叉积．因为 $\vec\xi\times\vec\xi_{k-1}$ 与 $\vec\xi\times\vec\xi_{k-2}$ 符号相反，所以如果记 $\vec\xi_{k-1,t}=t\vec\xi_{k-1}+\vec\xi_{k-2}$ 为向 $\vec\xi_{k-2}$ 添加 $t$ 次 $\vec\xi_{k-1}$ 得到的结果，则 $\vec\xi\times\vec\xi_{k-1,t}=t(\vec\xi\times\vec\xi_{k-1})+(\vec\xi\times\vec\xi_{k-2})$ 不改变符号，就意味着没有穿过直线．在不变号之前，$\vec\xi\times\vec\xi_{k-1,t}$ 的绝对值会逐渐下降．记
+        rơi trên đoạn thẳng nối điểm $\vec\xi_{k-2}$ và điểm $\vec\xi_k$. Chúng tương ứng với các phân số trung gian $\xi_{k-1,t}$.
+    -   Sử dụng phương pháp hình học có thể kiến tạo toàn bộ các giản phân và phân số trung gian. Bắt đầu từ điểm $\vec\xi_{-2}=(1,0)$ và điểm $\vec\xi_{-1}=(0,1)$, hai điểm nằm về hai phía của đường thẳng $y=\xi x$, nghĩa là $\vec\xi\times\vec\xi_{-2}$ và $\vec\xi\times\vec\xi_{-1}$ trái dấu. Cộng $\vec\xi_{-1}$ vào $\vec\xi_{-2}$ theo phép cộng vector cho đến khi không thể cộng thêm được nữa mà không vượt qua đường thẳng $y=\xi x$, ký hiệu kết quả là $\vec\xi_0$, lúc này vẫn khác phía với $\vec\xi_{-1}$. Tiếp theo lại cộng $\vec\xi_0$ vào $\vec\xi_{-1}$ cho đến khi không thể cộng thêm được nữa mà không vượt qua đường thẳng $y=\xi x$, ký hiệu kết quả là $\vec\xi_1$, lúc này vẫn khác phía với $\vec\xi_0$. Quá trình này có thể tiếp diễn đến vô cùng, trừ khi sau hữu hạn bước có một $\vec\xi_n$ nào đó rơi đúng lên đường thẳng $y=\xi x$. Trường hợp sau có nghĩa là vector $\vec\xi$ cùng phương với $\vec\xi_n$, tức là $\xi=\dfrac{p_n}{q_n}$ là điểm hữu tỷ. Quá trình này tạo ra hình ảnh trong sơ đồ minh họa ở trên. Boris Delaunay gọi một cách hình tượng quá trình này là thuật toán kéo dài mũi (nose-stretching algorithm)[^nose-stretching].
+    -   Nếu cần tính nhanh số lần cộng $\vec\xi_{k-1}$ vào $\vec\xi_{k-2}$ ở mỗi bước, có thể nhờ vào tích có hướng. Vì $\vec\xi\times\vec\xi_{k-1}$ và $\vec\xi\times\vec\xi_{k-2}$ trái dấu, nên nếu ký hiệu $\vec\xi_{k-1,t}=t\vec\xi_{k-1}+\vec\xi_{k-2}$ là kết quả khi cộng $t$ lần $\vec\xi_{k-1}$ vào $\vec\xi_{k-2}$, thì $\vec\xi\times\vec\xi_{k-1,t}=t(\vec\xi\times\vec\xi_{k-1})+(\vec\xi\times\vec\xi_{k-2})$ không đổi dấu có nghĩa là chưa vượt qua đường thẳng. Trước khi đổi dấu, giá trị tuyệt đối của $\vec\xi\times\vec\xi_{k-1,t}$ sẽ giảm dần. Đặt
     
         $$
         r_{k} = \left|\dfrac{\vec\xi\times\vec\xi_{k-2}}{\vec\xi\times\vec\xi_{k-1}}\right| = -\dfrac{\vec\xi\times\vec\xi_{k-2}}{\vec\xi\times\vec\xi_{k-1}}.
         $$
     
-        那么，最大可以下降的次数就是
+        Khi đó, số lần giảm tối đa có thể thực hiện là
     
         $$
         a_{k} = \lfloor r_{k}\rfloor = \left\lfloor\left|\dfrac{q_{k-1}\xi-p_{k-1}}{q_{k-2}\xi-p_{k-2}}\right|\right\rfloor.
         $$
     
-        这就是连分数展开的第 $k$ 项．而且，$r_k$ 就是连分数展开的余项，它满足关系式：
+        Đây chính là hạng tử thứ $k$ của khai triển liên phân số. Hơn nữa, $r_k$ chính là phần dư của khai triển liên phân số, nó thỏa mãn hệ thức:
     
         $$
         r_k = -\dfrac{q_{k-1}\xi-p_{k-1}}{q_{k-2}\xi-p_{k-2}} \iff \xi = \dfrac{p_{k-1}r_k + p_{k-2}}{q_{k-1}r_k+q_{k-2}}.
         $$
     
-        这就是连分数关系式 $\xi = [a_0,a_1,\ldots,a_{k-1},r_k]$．
-    -   因为每次添加向量造成的 $\vec\xi\times\vec\xi_{k-1,t}$ 的变化的步长都是 $|\vec\xi\times\vec\xi_{k-1}|$，所以最后剩余的距离 $|\vec\xi\times\vec\xi_k|$ 必然严格小于 $|\vec\xi\times\vec\xi_{k-1}|$．这说明，渐近分数的逼近程度（由 $|qx-p|$ 衡量）是随着 $k$ 的增加严格更优的．
-    -   利用叉积的运算法则，有
+        Đây chính là hệ thức liên phân số $\xi = [a_0,a_1,\ldots,a_{k-1},r_k]$.
+    -   Vì bước nhảy thay đổi của $\vec\xi\times\vec\xi_{k-1,t}$ mỗi lần cộng vector đều là $|\vec\xi\times\vec\xi_{k-1}|$, nên khoảng cách còn lại cuối cùng $|\vec\xi\times\vec\xi_k|$ tất yếu nhỏ hơn nghiêm ngặt so với $|\vec\xi\times\vec\xi_{k-1}|$. Điều này chứng tỏ mức độ xấp xỉ của giản phân (đo bằng $|qx-p|$) tốt hơn nghiêm ngặt khi $k$ tăng lên.
+    -   Sử dụng quy tắc tính tích có hướng, ta có
     
         $$
         \vec\xi_{k}\times\vec\xi_{k+1} = \vec\xi_{k}\times(a_{k+1}\vec\xi_k+\vec\xi_{k-1}) = \vec\xi_{k}\times\vec\xi_{k-1} = -\vec\xi_{k-1}\times\vec\xi_{k}.
         $$
     
-        归纳可知
+        Quy nạp suy ra
     
         $$
         \vec\xi_{k}\times\vec\xi_{k+1} = (-1)^{k+2}\vec\xi_{k-2}\times\vec\xi_{k-1} = (-1)^{k}.
         $$
     
-        这就是渐近分数的差分公式 $p_{k+1}q_k-p_kq_{k+1}=(-1)^k$．
-    -   上下两个凸包之间的面积可以剖分成若干个（可能是无穷多个）三角形，其中每个三角形的顶点分别是 $\vec\xi_{k-2}$、$\vec\xi_k$ 和 $\vec 0$．这样的三角形的面积是
+        Đây chính là công thức sai phân của giản phân $p_{k+1}q_k-p_kq_{k+1}=(-1)^k$.
+    -   Diện tích giữa hai bao lồi trên và dưới có thể chia thành một số (có thể vô hạn) tam giác, trong đó các đỉnh của mỗi tam giác lần lượt là $\vec\xi_{k-2}$, $\vec\xi_k$ và $\vec 0$. Diện tích của tam giác như vậy là
     
         $$
         \dfrac12|\vec\xi_{k-2}\times\vec\xi_k| = \dfrac12|\vec\xi_{k-2}\times(a_k\vec\xi_{k-1}+\vec\xi_{k-2})| = \dfrac{a_k}{2}|\vec\xi_{k-2}\times\vec\xi_{k-1}| = \dfrac{a_k}{2}.
         $$
     
-        根据 [Pick 定理](../../geometry/pick.md)，这意味着如果设 $I$ 和 $B$ 分别为三角形内部和边界上的整点个数，则
+        Theo [định lý Pick](../../geometry/pick.md), điều này có nghĩa là nếu đặt $I$ và $B$ lần lượt là số điểm nguyên bên trong và trên biên của tam giác, thì
     
         $$
         I + \dfrac{B}{2} - 1 = \dfrac{a_k}{2}.
         $$
     
-        又已知三角形边界上已经有了 $\{\vec 0\}\cup\{\vec\xi_{k-1,t}:0\le t\le a_k\}$ 这共计 $a_k+2$ 个整点．这说明，就一定有 $I=0$ 和 $B=a_k+2$．因而，三角形的边上没有更多的整点，三角形内部也没有整点．也就是说，$q_k$ 和 $p_k$ 是既约的，中间分数是连结 $\vec\xi_{k-2}$ 和 $\vec\xi_k$ 的边上的全部整点，且第一象限的所有整点都在上下两个凸包内．
+        Lại biết trên biên của tam giác đã có sẵn $\{\vec 0\}\cup\{\vec\xi_{k-1,t}:0\le t\le a_k\}$, tổng cộng $a_k+2$ điểm nguyên. Điều này suy ra nhất định phải có $I=0$ và $B=a_k+2$. Do đó, trên cạnh của tam giác không còn điểm nguyên nào khác, và bên trong tam giác cũng không có điểm nguyên nào. Nói cách khác, $q_k$ và $p_k$ nguyên tố cùng nhau, các phân số trung gian là toàn bộ các điểm nguyên trên cạnh nối $\vec\xi_{k-2}$ và $\vec\xi_k$, và mọi điểm nguyên trong góc phần tư thứ nhất đều nằm trong hai bao lồi trên và dưới.
 
-这样得到的上下两个凸包称为 Klein 多边形．在高维空间内也可以做类似定义，得到 [Klein 多面体](https://en.wikipedia.org/wiki/Klein_polyhedron)（Klein polyhedron），它可以将连分数的概念推广到高维空间内．
+Hai bao lồi trên và dưới thu được như vậy gọi là đa giác Klein. Trong không gian nhiều chiều cũng có thể định nghĩa tương tự, thu được [đa diện Klein](https://en.wikipedia.org/wiki/Klein_polyhedron) (Klein polyhedron), nó có thể mở rộng khái niệm liên phân số lên không gian nhiều chiều.
 
-## 连分数的树
+## Cây của liên phân số
 
-主条目：[Stern–Brocot 树与 Farey 序列](./stern-brocot.md)
+Bài chính: [Cây Stern–Brocot và dãy Farey](./stern-brocot.md)
 
-Stern–Brocot 树是存储了所有位于 $[0,\infty]$ 之间的分数的 [二叉搜索树](../../ds/bst.md)．有限连分数实际上编码了 Stern–Brocot 树上从根到某个分数所在位置的路径．也就是说，有理数 $x$ 的连分数表示 $[a_0,a_1,\ldots,a_{n-1},1]$ 意味着从树根 $\dfrac{1}{1}$ 开始，需要先向右子节点移动 $a_0$ 次，再向左子节点移动 $a_1$ 次，交替方向移动，直到向某个方向移动了 $a_{n-1}$ 次为止．应当注意，此处只能使用末尾为 $1$ 的连分数表示．
+Cây Stern–Brocot là một [cây tìm kiếm nhị phân](../../ds/bst.md) lưu trữ tất cả các phân số nằm trong khoảng $[0,\infty]$. Liên phân số hữu hạn thực chất mã hóa đường đi từ gốc đến vị trí của một phân số trên cây Stern–Brocot. Nói cách khác, biểu diễn liên phân số $[a_0,a_1,\ldots,a_{n-1},1]$ của số hữu tỷ $x$ có nghĩa là bắt đầu từ gốc cây $\dfrac{1}{1}$, trước tiên cần đi sang nút con phải $a_0$ lần, sau đó đi sang nút con trái $a_1$ lần, luân phiên đổi hướng cho đến khi đi theo một hướng nào đó $a_{n-1}$ lần thì dừng. Cần lưu ý rằng ở đây chỉ được sử dụng biểu diễn liên phân số có tận cùng bằng $1$.
 
-将连分数表示理解为 Stern–Brocot 树上的路径，可以得到比较连分数大小的算法．
+Hiểu biểu diễn liên phân số như đường đi trên cây Stern–Brocot sẽ cho ta thuật toán so sánh độ lớn của hai liên phân số.
 
-???+ example "连分数大小比较"
-    给定连分数 $\alpha=[\alpha_0,\alpha_1,\ldots,\alpha_n]$ 和 $\beta=[\beta_0,\beta_1,\ldots,\beta_m]$，比较两者大小．
+???+ example "So sánh độ lớn liên phân số"
+    Cho các liên phân số $\alpha=[\alpha_0,\alpha_1,\ldots,\alpha_n]$ và $\beta=[\beta_0,\beta_1,\ldots,\beta_m]$, so sánh độ lớn của chúng.
 
-??? note "解答"
-    首先将两个连分数表示都转化成末尾是 $1$ 的形式．不妨设题目所给的已经是这样形式的连分数，即 $\alpha_n=\beta_m=1$．因为偶数位置（下标从 $0$ 开始）是向右移动的步数，奇数位置是向左移动的步数，所以，$\alpha<\beta$ 当且仅当按照 [字典序](../../string/basic.md#字典序) 比较时，有
+??? note "Lời giải"
+    Trước hết chuyển cả hai biểu diễn liên phân số về dạng có tận cùng bằng $1$. Không mất tính tổng quát, giả sử đề bài đã cho sẵn dạng liên phân số như vậy, tức là $\alpha_n=\beta_m=1$. Vì các vị trí chẵn (chỉ số bắt đầu từ $0$) là số bước đi sang phải, còn các vị trí lẻ là số bước đi sang trái, nên $\alpha<\beta$ khi và chỉ khi so sánh theo [thứ tự từ điển](../../string/basic.md#字典序), ta có
     
     $$
     (\alpha_0,-\alpha_1,\alpha_2,\ldots,(-1)^{n-1}\alpha_{n-1},0,\ldots)<(\beta_0,-\beta_1,\beta_2,\ldots,(-1)^{m-1}\beta_{m-1},0,\ldots).
     $$
     
-    相较于连分数表示，交替地添加正负号，删去末尾的 $1$，并且长度不足的位置用 $0$ 补齐．
+    So với biểu diễn liên phân số, ta thêm dấu cộng trừ xen kẽ, xóa số $1$ ở cuối, và điền $0$ vào các vị trí còn thiếu độ dài.
     
     === "C++"
         ```cpp
@@ -1107,13 +1105,13 @@ Stern–Brocot 树是存储了所有位于 $[0,\infty]$ 之间的分数的 [二�
         --8<-- "docs/math/code/continued-fraction/compare.py:core"
         ```
 
-???+ example "最佳内点"
-    对于 $\dfrac{0}{1}\le\dfrac{p_0}{q_0}<\dfrac{p_1}{q_1}\le\dfrac{1}{0}$，求使得 $\dfrac{p_0}{q_0}<\dfrac{p}{q}<\dfrac{p_1}{q_1}$ 成立且 $(q,p)$ 最小的有理数 $\dfrac{p}{q}$．
+???+ example "Điểm trong tốt nhất"
+    Với $\dfrac{0}{1}\le\dfrac{p_0}{q_0}<\dfrac{p_1}{q_1}\le\dfrac{1}{0}$, tìm số hữu tỷ $\dfrac{p}{q}$ thỏa mãn $\dfrac{p_0}{q_0}<\dfrac{p}{q}<\dfrac{p_1}{q_1}$ sao cho $(q,p)$ nhỏ nhất.
 
-??? note "解答"
-    因为 Stern–Brocot 树既是 $[0,\infty]$ 中的分数的二叉搜索树，又是二元组 $(q,p)$ 的 [笛卡尔树](../../ds/cartesian-tree.md)，所以题意几乎可以转化为求 Stern–Brocot 树上两个点的 LCA（最近公共祖先）．但是，LCA 只能处理闭区间内的情形，LCA 可能是端点本身．为了避免额外的讨论，可以首先构造出 $\dfrac{p_0}{q_0}+\varepsilon$ 和 $\dfrac{p_1}{q_1}-\varepsilon$，再计算 LCA．在已经通过连分数计算出根到节点的路径的情况下，LCA 只要取最长的公共路径即可．
+??? note "Lời giải"
+    Vì cây Stern–Brocot vừa là cây tìm kiếm nhị phân của các phân số trong $[0,\infty]$, vừa là [cây Descartes (Cartesian Tree)](../../ds/cartesian-tree.md) của cặp $(q,p)$, nên bài toán gần như có thể chuyển thành tìm LCA (tổ tiên chung gần nhất) của hai điểm trên cây Stern–Brocot. Tuy nhiên, LCA chỉ xử lý được trường hợp đoạn đóng, LCA có thể là chính đầu mút. Để tránh phải biện luận thêm, trước tiên có thể dựng $\dfrac{p_0}{q_0}+\varepsilon$ và $\dfrac{p_1}{q_1}-\varepsilon$, sau đó tính LCA. Khi đã tính được đường đi từ gốc đến nút thông qua liên phân số, LCA chỉ cần lấy đoạn đường đi chung dài nhất là xong.
     
-    要构造出 $x\pm\varepsilon$，只需要在节点 $x$ 处首先向右（左）移动一次，再向左（右）移动 $\infty$ 次即可．转化成连分数的语言，对于分数 $x=[a_0,a_1,\ldots,a_{n-1},1]$，可以知道 $x\pm\varepsilon$ 必然是 $[a_0,a_1,\ldots,a_{n-1}+1,\infty]$ 和 $[a_0,a_1,\ldots,a_{n-1},1,\infty]$，因而只需要比较这两个连分数，将较大（小）的定义为 $x\pm\varepsilon$．
+    Để dựng $x\pm\varepsilon$, tại nút $x$ chỉ cần đi sang phải (trái) một lần trước, sau đó đi sang trái (phải) $\infty$ lần là được. Chuyển sang ngôn ngữ liên phân số, với phân số $x=[a_0,a_1,\ldots,a_{n-1},1]$, có thể biết $x\pm\varepsilon$ tất yếu là $[a_0,a_1,\ldots,a_{n-1}+1,\infty]$ và $[a_0,a_1,\ldots,a_{n-1},1,\infty]$, do đó chỉ cần so sánh hai liên phân số này, chọn cái lớn hơn (nhỏ hơn) làm $x\pm\varepsilon$.
     
     === "C++"
         ```cpp
@@ -1126,17 +1124,17 @@ Stern–Brocot 树是存储了所有位于 $[0,\infty]$ 之间的分数的 [二�
         ```
 
 ???+ example "[GCJ 2019, Round 2 - New Elements: Part 2](https://github.com/google/coding-competitions-archive/blob/main/codejam/2019/round_2/new_elements_part_2/statement.pdf)"
-    给定 $N$ 个正整数对 $(C_i,J_i)$，求正整数对 $(x,y)$ 使得 $\{C_ix+J_iy\}$ 严格递增．在所有符合要求的数对中，输出字典序最小的一对．
+    Cho $N$ cặp số nguyên dương $(C_i,J_i)$, tìm cặp số nguyên dương $(x,y)$ sao cho $\{C_ix+J_iy\}$ tăng nghiêm ngặt. Trong tất cả các cặp số thỏa mãn yêu cầu, xuất ra cặp có thứ tự từ điển nhỏ nhất.
 
-??? note "解答"
-    不妨设 $A_i=C_i-C_{i-1}$ 和 $B_i=J_i-J_{i-1}$．问题转化为求 $(x,y)$ 使得所有 $A_ix+B_iy$ 都是正数．这些数对可以分为四种情形：
+??? note "Lời giải"
+    Đặt $A_i=C_i-C_{i-1}$ và $B_i=J_i-J_{i-1}$. Bài toán chuyển thành tìm $(x,y)$ sao cho mọi $A_ix+B_iy$ đều dương. Các cặp số này có thể chia thành bốn trường hợp:
     
-    1.  $A_i,B_i>0$ 的情形可以忽略，因为已经假设 $(x,y)>0$；
-    2.  $A_i,B_i\le 0$ 的情形直接输出「IMPOSSIBLE」；
-    3.  $A_i>0,B_i\le 0$ 的情形相当于约束 $\dfrac{y}{x}<\dfrac{A_i}{-B_i}$；
-    4.  $A_i\le 0,B_i>0$ 的情形相当于约束 $\dfrac{y}{x}>\dfrac{-A_i}{B_i}$．
+    1.  Trường hợp $A_i,B_i>0$ có thể bỏ qua, vì đã giả thiết $(x,y)>0$;
+    2.  Trường hợp $A_i,B_i\le 0$ xuất thẳng «IMPOSSIBLE»;
+    3.  Trường hợp $A_i>0,B_i\le 0$ tương đương với ràng buộc $\dfrac{y}{x}<\dfrac{A_i}{-B_i}$;
+    4.  Trường hợp $A_i\le 0,B_i>0$ tương đương với ràng buộc $\dfrac{y}{x}>\dfrac{-A_i}{B_i}$.
     
-    因此，取 $\dfrac{p_0}{q_0}$ 是第四种情形中最大的 $\dfrac{-A_i}{B_i}$，再取 $\dfrac{p_1}{q_1}$ 是第三种情形中最小的 $\dfrac{A_i}{-B_i}$．原问题就变成了找到字典序最小的 $(q,p)$ 使得 $\dfrac{p_0}{q_0}<\dfrac{p}{q}<\dfrac{p_1}{q_1}$ 成立．
+    Do đó, lấy $\dfrac{p_0}{q_0}$ là $\dfrac{-A_i}{B_i}$ lớn nhất trong trường hợp thứ tư, và lấy $\dfrac{p_1}{q_1}$ là $\dfrac{A_i}{-B_i}$ nhỏ nhất trong trường hợp thứ ba. Bài toán gốc trở thành tìm $(q,p)$ có thứ tự từ điển nhỏ nhất sao cho $\dfrac{p_0}{q_0}<\dfrac{p}{q}<\dfrac{p_1}{q_1}$.
     
     === "C++"
         ```cpp
@@ -1148,44 +1146,44 @@ Stern–Brocot 树是存储了所有位于 $[0,\infty]$ 之间的分数的 [二�
         --8<-- "docs/math/code/continued-fraction/gcj-2019.py:core"
         ```
 
-想要了解更多 Stern–Brocot 树的性质和应用，可以参考其主条目页面．
+Muốn tìm hiểu thêm về tính chất và ứng dụng của cây Stern–Brocot, có thể tham khảo trang bài viết chính của nó.
 
-## 分式线性变换
+## Biến đổi tuyến tính phân thức
 
-和连分数相关的另一个重要概念是所谓的分式线性变换．
+Một khái niệm quan trọng khác liên quan đến liên phân số là cái gọi là biến đổi tuyến tính phân thức.
 
-???+ abstract "分式线性变换"
-    **分式线性变换**（fractional linear transformation）是指函数 $L:\mathbf R\rightarrow\mathbf R$，使得
+???+ abstract "Biến đổi tuyến tính phân thức"
+    **Biến đổi tuyến tính phân thức** (fractional linear transformation) chỉ hàm số $L:\mathbf R\rightarrow\mathbf R$ sao cho
     
     $$
     L(x) = \dfrac{ax+b}{cx+d},
     $$
     
-    其中，$a,b,c,d\in\mathbf R$ 且 $ad-bc\neq 0$．
+    trong đó $a,b,c,d\in\mathbf R$ và $ad-bc\neq 0$.
 
-???+ info "关于条件 $ad-bc\neq 0$"
-    容易验证，当 $ad-bc=0$ 时，函数可能没有定义或者是常函数．
+???+ info "Về điều kiện $ad-bc\neq 0$"
+    Dễ kiểm tra rằng khi $ad-bc=0$, hàm số có thể không xác định hoặc là hàm hằng.
 
-分式线性变换有如下性质：
+Biến đổi tuyến tính phân thức có các tính chất sau:
 
-???+ note "分式线性变换的性质"
-    设 $L_1,L_2,L_3$ 是分式线性变换，并记 $L_i$ 的系数形成的矩阵为
+???+ note "Tính chất của biến đổi tuyến tính phân thức"
+    Giả sử $L_1,L_2,L_3$ là các biến đổi tuyến tính phân thức, và ký hiệu ma trận tạo bởi các hệ số của $L_i$ là
     
     $$
-    M_i=\begin{pmatrix}a_i & b_i \\ c_i & d_i\end{pmatrix}
+    M_i=\begin{pmatrix}a_i & b_i \\ c_i & d_i\end{pmatrix},
     $$
     
-    则它们有如下性质：[^pgl2]
+    khi đó chúng có các tính chất sau:[^pgl2]
     
-    1.  分式线性变换的复合 $L_1\circ L_2$ 和逆变换 $L_1^{-1}$ 仍然是分式线性变换，即全体分式线性变换构成 [群](../algebra/basic.md#群)；
-    2.  分式线性变换在系数同乘以非零常数后保持不变，即对于任意 $\lambda\neq 0$，如果 $M_2=\lambda M_1$，则 $L_2=L_1$；
-    3.  分式线性变换的复合的系数矩阵，对应着系数矩阵的乘积，即如果 $M_1M_2=M_3$，则 $L_1\circ L_2=L_3$；
-    4.  分式线性变换的逆变换的系数矩阵，对应着系数矩阵的逆矩阵，即如果 $M_1^{-1}=M_2$，则 $L_1^{-1}=L_2$．
+    1.  Hợp thành $L_1\circ L_2$ và biến đổi nghịch đảo $L_1^{-1}$ của biến đổi tuyến tính phân thức vẫn là biến đổi tuyến tính phân thức, tức là tập hợp tất cả các biến đổi tuyến tính phân thức tạo thành một [nhóm](../algebra/basic.md#群);
+    2.  Biến đổi tuyến tính phân thức không đổi khi nhân đồng thời các hệ số với một hằng số khác 0, tức là với mọi $\lambda\neq 0$, nếu $M_2=\lambda M_1$, thì $L_2=L_1$;
+    3.  Ma trận hệ số của hợp thành các biến đổi tuyến tính phân thức tương ứng với tích của các ma trận hệ số, tức là nếu $M_1M_2=M_3$, thì $L_1\circ L_2=L_3$;
+    4.  Ma trận hệ số của biến đổi nghịch đảo tương ứng với ma trận nghịch đảo của ma trận hệ số, tức là nếu $M_1^{-1}=M_2$, thì $L_1^{-1}=L_2$.
 
-??? note "证明"
-    此处仅提供分式线性变换的复合和逆变换的形式．得到这个形式后，所有性质都是容易验证的．
+??? note "Chứng minh"
+    Ở đây chỉ cung cấp dạng thức của phép hợp thành và biến đổi nghịch đảo của biến đổi tuyến tính phân thức. Sau khi có dạng thức này, mọi tính chất đều dễ dàng kiểm chứng.
     
-    分式线性变换 $L_1$ 和 $L_2$ 的复合：
+    Hợp thành của biến đổi tuyến tính phân thức $L_1$ và $L_2$:
     
     $$
     \begin{aligned}
@@ -1193,59 +1191,59 @@ Stern–Brocot 树是存储了所有位于 $[0,\infty]$ 之间的分数的 [二�
     \end{aligned}
     $$
     
-    分式线性变换 $L_1(x)$ 的逆变换：
+    Biến đổi nghịch đảo của biến đổi tuyến tính phân thức $L_1(x)$:
     
     $$
     y = L_1(x) = \dfrac{a_1x+b_1}{c_1x+d_1} \iff x = L_1^{-1}(y) = \dfrac{d_1y - b_1}{-c_1y + a_1}.
     $$
 
-有限连分数 $[a_0,a_1,\ldots,a_n]$ 可以看做是一系列分式线性变换复合的结果．设
+Liên phân số hữu hạn $[a_0,a_1,\ldots,a_n]$ có thể coi là kết quả của việc hợp thành một loạt các biến đổi tuyến tính phân thức. Đặt
 
 $$
 L_i(x) = \dfrac{a_ix+1}{x} = [a_i,x]. 
 $$
 
-那么，有限连分数
+Khi đó, liên phân số hữu hạn là
 
 $$
 [a_0,a_1,\ldots,a_n] = L_0\circ L_1\circ\cdots\circ L_n(\infty).
 $$
 
-其中，分式线性变换 $L(x)=\dfrac{ax+b}{cx+d}$ 变换在 $x=\infty$ 处的取值是 $\dfrac{a}{c}$，这是函数在 $x\rightarrow\pm\infty$ 时的极限值．
+Trong đó, giá trị của biến đổi tuyến tính phân thức $L(x)=\dfrac{ax+b}{cx+d}$ tại $x=\infty$ là $\dfrac{a}{c}$, đây là giá trị giới hạn của hàm số khi $x\rightarrow\pm\infty$.
 
-对于一般的连分数，设实数 $x$ 的余项为 $r_{k+1}$，即 $x=[a_0,\ldots,a_k,r_{k+1}]$，则有
+Với liên phân số tổng quát, giả sử phần dư của số thực $x$ là $r_{k+1}$, tức $x=[a_0,\ldots,a_k,r_{k+1}]$, thì ta có
 
 $$
 x = L_0\circ L_1\circ\cdots\circ L_k(r_{k+1}) = \dfrac{p_kr_{k+1}+p_{k-1}}{q_kr_{k+1}+q_{k-1}}.
 $$
 
-这同时也给出了分式线性变换 $L_0\circ L_1\circ\cdots\circ L_k$ 的形式．
+Điều này đồng thời cũng cho dạng thức của biến đổi tuyến tính phân thức $L_0\circ L_1\circ\cdots\circ L_k$.
 
-当然也可以直接验证这个表达式．最开始的时候是
+Tất nhiên cũng có thể kiểm chứng trực tiếp biểu thức này. Tại điểm ban đầu là
 
 $$
 x=\dfrac{x+0}{0x+1}=\dfrac{p_{-1}x+p_{-2}}{q_{-1}x+q_{-2}}.
 $$
 
-随后，如果 $L_0\circ L_1\circ\cdots\circ L_{k-1}$ 具有
+Tiếp theo, nếu $L_0\circ L_1\circ\cdots\circ L_{k-1}$ có dạng
 
 $$
-\dfrac{p_{k-1}x+p_{k-2}}{q_{k-1}x+q_{k-2}}
+\dfrac{p_{k-1}x+p_{k-2}}{q_{k-1}x+q_{k-2}},
 $$
 
-的形式，那么根据分式线性变换的复合公式，有
+thì theo công thức hợp thành của biến đổi tuyến tính phân thức, ta có
 
 $$
 L_0\circ L_1\circ\cdots\circ L_{k-1}\circ L_k = \dfrac{(p_{k-1}a_k+p_{k-2})x+p_{k-1}}{(q_{k-1}a_k+q_{k-2})x+q_{k-1}} = \dfrac{p_kx+p_{k-1}}{q_kx+q_{k-1}}.
 $$
 
-这就可以归纳地得到了上述形式．分式线性变换也提供了递推公式和初值条件的另一个角度的理解．
+Từ đó có thể thu được dạng thức trên bằng quy nạp. Biến đổi tuyến tính phân thức cũng cung cấp một góc nhìn khác để hiểu công thức truy hồi và điều kiện ban đầu.
 
 ???+ example "[DMOPC '19 Contest 7 P4 - Bob and Continued Fractions](https://dmoj.ca/problem/dmopc19c7p4)"
-    给定正整数数组 $a_1,\ldots,a_n$ 和 $m$ 组查询，每次查询给定 $l\le r$，并要求计算 $[a_l,\ldots,a_r]$ 的值．
+    Cho mảng số nguyên dương $a_1,\ldots,a_n$ và $m$ truy vấn, mỗi truy vấn cho $l\le r$, yêu cầu tính giá trị của $[a_l,\ldots,a_r]$.
 
-??? note "解答"
-    将连分数理解为一列分式线性变换的复合在 $x=\infty$ 处取值的结果，只需要能够多次查询一段分式线性变换的复合即可．因为每个分式线性变换都可以取逆，所以可以预处理前缀和再用差分的方法查询，复杂度为 $O(n+m)$ 的；如果需要修改，也可以用线段树等结构存储．
+??? note "Lời giải"
+    Hiểu liên phân số là kết quả của việc hợp thành một dãy các biến đổi tuyến tính phân thức lấy giá trị tại $x=\infty$, chỉ cần có thể truy vấn nhiều lần phép hợp thành của một đoạn biến đổi tuyến tính phân thức là được. Vì mỗi biến đổi tuyến tính phân thức đều có nghịch đảo, nên có thể tiền xử lý mảng cộng dồn (Prefix Sum) rồi dùng phương pháp hiệu để truy vấn, độ phức tạp là $O(n+m)$; nếu cần chỉnh sửa, cũng có thể dùng các cấu trúc như cây phân đoạn (Segment Tree) để lưu trữ.
     
     === "C++"
         ```cpp
@@ -1257,104 +1255,104 @@ $$
         --8<-- "docs/math/code/continued-fraction/flt-presum.py"
         ```
 
-### 连分数的四则运算
+### Bốn phép toán cơ bản của liên phân số
 
-利用分式线性变换，可以完成连分数的四则运算．这个算法最早由 Gosper 提出．
+Sử dụng biến đổi tuyến tính phân thức, có thể thực hiện bốn phép toán cơ bản trên liên phân số. Thuật toán này được Gosper đề xuất đầu tiên.
 
-算法的基石是计算连分数的分式线性变换．本节以有限连分数为例，但是因为算法每输出一位，只需要读入有限多个连分数的项，所以对于无限连分数也是适用的，而且可以算到任意精度．结合前文的连分数比较算法，可以精确地比较任意精度的实数差异．
+Nền tảng của thuật toán là tính biến đổi tuyến tính phân thức của liên phân số. Mục này lấy liên phân số hữu hạn làm ví dụ, nhưng vì thuật toán mỗi lần xuất ra một chữ số chỉ cần đọc vào hữu hạn hạng tử của liên phân số, nên nó cũng áp dụng được cho liên phân số vô hạn, và có thể tính đến độ chính xác tùy ý. Kết hợp với thuật toán so sánh liên phân số ở phần trước, có thể so sánh chính xác sự chênh lệch giữa các số thực với độ chính xác tùy ý.
 
-???+ example "连分数的分式线性变换"
-    给定分式线性变换 $L(x)=\dfrac{ax+b}{cx+d}$ 和连分数 $\alpha=[\alpha_0,\alpha_1,\ldots,\alpha_n]$，求 $\beta=L(\alpha)$ 的连分数表示 $[\beta_0,\beta_1,\ldots,\beta_m]$．
+???+ example "Biến đổi tuyến tính phân thức của liên phân số"
+    Cho biến đổi tuyến tính phân thức $L(x)=\dfrac{ax+b}{cx+d}$ và liên phân số $\alpha=[\alpha_0,\alpha_1,\ldots,\alpha_n]$, tìm biểu diễn liên phân số $[\beta_0,\beta_1,\ldots,\beta_m]$ của $\beta=L(\alpha)$.
 
-??? note "解答"
-    算法的基本思路就是逐个确定 $\beta_i$ 的值．记
+??? note "Lời giải"
+    Ý tưởng cơ bản của thuật toán là xác định từng giá trị $\beta_i$ một. Ký hiệu
     
     $$
     L_\gamma(x) = \gamma+\dfrac{1}{x} = \dfrac{\gamma x+1}{x}.
     $$
     
-    因为连分数
+    Vì liên phân số
     
     $$
     L(\alpha) = L\circ L_{\alpha_0}\circ L_{\alpha_1}\circ\cdots\circ L_{\alpha_n}(\infty),
     $$
     
-    所以，可以将 $L$ 逐步与 $L_{\alpha_k}$ 复合，计算 $L(\alpha)$ 的值．但是，如果是希望得到 $L(\alpha)$ 的连分数表示，那么并不需要完全计算 $L(\alpha)$ 的值再求出连分数表示．可以在复合 $L_{\alpha_i}$ 的过程中判断 $\beta_0,\beta_1,\ldots$ 的值．
+    nên có thể hợp thành dần $L$ với $L_{\alpha_k}$ để tính giá trị của $L(\alpha)$. Tuy nhiên, nếu muốn thu được biểu diễn liên phân số của $L(\alpha)$, thì không cần tính hoàn toàn giá trị của $L(\alpha)$ rồi mới tìm biểu diễn liên phân số. Có thể xác định giá trị của $\beta_0,\beta_1,\ldots$ ngay trong quá trình hợp thành $L_{\alpha_i}$.
     
-    比如，假设当前计算到
+    Ví dụ, giả sử hiện tại đã tính đến
     
     $$
     L\circ L_{\alpha_0}\circ L_{\alpha_1}\circ\cdots\circ L_{\alpha_k}(x) = \dfrac{a_kx+b_k}{c_kx+d_k}
     $$
     
-    且 $c_k,d_k$ 同号．那么，$L\circ L_{\alpha_0}\circ L_{\alpha_1}\circ\cdots\circ L_{\alpha_k}(x)$ 在 $[0,\infty]$ 上单调，且必然取值在 $\dfrac{a_k}{c_k}$ 和 $\dfrac{b_k}{d_k}$ 之间．所以，如果
+    và $c_k,d_k$ cùng dấu. Khi đó, $L\circ L_{\alpha_0}\circ L_{\alpha_1}\circ\cdots\circ L_{\alpha_k}(x)$ đơn điệu trên $[0,\infty]$, và tất yếu nhận giá trị nằm giữa $\dfrac{a_k}{c_k}$ và $\dfrac{b_k}{d_k}$. Vì vậy, nếu
     
     $$
     \left\lfloor\dfrac{a_k}{c_k}\right\rfloor = \left\lfloor\dfrac{b_k}{d_k}\right\rfloor,
     $$
     
-    就可以确定它就是 $L\circ L_{\alpha_0}\circ L_{\alpha_1}\circ\cdots\circ L_{\alpha_k}(x)$ 的整数部分 $\beta_0$．此时，在左侧复合 $L_{\beta_0}^{-1}$ 就可以得到
+    thì có thể xác định đó chính là phần nguyên $\beta_0$ của $L\circ L_{\alpha_0}\circ L_{\alpha_1}\circ\cdots\circ L_{\alpha_k}(x)$. Lúc này, hợp thành $L_{\beta_0}^{-1}$ vào bên trái sẽ thu được
     
     $$
     L_{\beta_0}^{-1}\circ L\circ L_{\alpha_0}\circ L_{\alpha_1}\circ\cdots\circ L_{\alpha_k}.
     $$
     
-    此时，继续添加 $L_{\alpha_{k+1}},L_{\alpha_{k+2}},\ldots$ 就可以确定新的整数部分，即 $\beta_1$．这样计算下去，直到确定出所有的 $\beta_j$ 的值．
+    Lúc này, tiếp tục thêm $L_{\alpha_{k+1}},L_{\alpha_{k+2}},\ldots$ sẽ xác định được phần nguyên mới, tức là $\beta_1$. Cứ tính như vậy cho đến khi xác định hết tất cả các giá trị $\beta_j$.
     
-    算法要求 $c$ 和 $d$ 同号，是因为要保证函数的不连续点不在 $[0,\infty]$ 范围内．这总是可能的，因为简单连分数的定义要求（除了 $\alpha_0$ 外的）系数都是正整数．由此可以证明，必然在有限步内成立 $c$ 和 $d$ 同号，且将在之后一直保持同号．
+    Thuật toán yêu cầu $c$ và $d$ cùng dấu là để đảm bảo điểm gián đoạn của hàm số không nằm trong phạm vi $[0,\infty]$. Điều này luôn thực hiện được, vì định nghĩa của liên phân số đơn giản yêu cầu các hệ số (ngoài $\alpha_0$) đều là số nguyên dương. Từ đó có thể chứng minh rằng chắc chắn sau hữu hạn bước sẽ đạt được $c$ và $d$ cùng dấu, và sau đó sẽ luôn duy trì cùng dấu.
     
-    具体实现时，只需要维护当前的分式线性变换的系数矩阵 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 并检查 $c$ 和 $d$ 是否同号以及 $\dfrac{a}{c}$ 和 $\dfrac{b}{d}$ 是否有相同的整数部分．右复合 $L_{\alpha_i}$ 时，就可以得到 $\begin{pmatrix}a\alpha_i+b&a\\ c\alpha_i+d&c\end{pmatrix}$．如果两者整数部分相同为 $\beta_j$，则在结果的连分数内添加 $\beta_j$，并且左复合 $L_{\beta_j}^{-1}$，这相当于计算 $\begin{pmatrix}c&d\\ a\bmod c & b \bmod d \end{pmatrix}$．
+    Khi cài đặt cụ thể, chỉ cần duy trì ma trận hệ số của biến đổi tuyến tính phân thức hiện tại $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ và kiểm tra xem $c$ và $d$ có cùng dấu không, cũng như $\dfrac{a}{c}$ và $\dfrac{b}{d}$ có cùng phần nguyên không. Khi hợp thành phải với $L_{\alpha_i}$, ta thu được $\begin{pmatrix}a\alpha_i+b&a\\ c\alpha_i+d&c\end{pmatrix}$. Nếu phần nguyên của cả hai giống nhau và bằng $\beta_j$, thì thêm $\beta_j$ vào liên phân số kết quả, đồng thời hợp thành trái với $L_{\beta_j}^{-1}$, điều này tương đương với việc tính $\begin{pmatrix}c&d\\ a\bmod c & b \bmod d \end{pmatrix}$.
 
-连分数的分式线性变换已经可以用于计算分数和连分数的四则运算问题：
+Biến đổi tuyến tính phân thức của liên phân số đã có thể dùng để tính các phép toán bốn phép tính cơ bản giữa phân số và liên phân số:
 
 $$
 \dfrac{p}{q}\pm x = \dfrac{\pm qx+p}{0x+q},\ \dfrac{p}{q}x = \dfrac{px+0}{0x+q},\ \frac{p}{q}/x = \dfrac{0x+p}{qx+0}.
 $$
 
-对于一般的连分数之间的四则运算，需要用到双分式线性变换：
+Đối với bốn phép toán cơ bản giữa các liên phân số tổng quát với nhau, cần dùng đến biến đổi song tuyến tính phân thức:
 
 $$
 x+y = \dfrac{0xy+x+y+0}{0xy+0x+0y+1},\ xy = \dfrac{1xy+0x+0y+0}{0xy+0x+0y+1},\ \dfrac{x}{y} = \dfrac{0xy+x+0y+0}{0xy+0x+y+0}.
 $$
 
-???+ example "连分数的双分式线性变换"
-    给定双分式线性变换 $L(x,y)=\dfrac{axy+bx+cy+d}{exy+fx+gy+h}$ 和连分数 $\alpha=[\alpha_0,\alpha_1,\ldots,\alpha_n]$ 和 $\beta=[\beta_0,\beta_1,\ldots,\beta_m]$，求 $\gamma=L(\alpha,\beta)$ 的连分数表示 $[\gamma_0,\gamma_1,\ldots,\gamma_\ell]$．
+???+ example "Biến đổi song tuyến tính phân thức của liên phân số"
+    Cho biến đổi song tuyến tính phân thức $L(x,y)=\dfrac{axy+bx+cy+d}{exy+fx+gy+h}$ cùng các liên phân số $\alpha=[\alpha_0,\alpha_1,\ldots,\alpha_n]$ và $\beta=[\beta_0,\beta_1,\ldots,\beta_m]$, tìm biểu diễn liên phân số $[\gamma_0,\gamma_1,\ldots,\gamma_\ell]$ của $\gamma=L(\alpha,\beta)$.
 
-??? note "解答"
-    与单变量的分式线性变换的情形类似，要确定整数部分只需要保证当前的分式线性变换在 $(x,y)\in[0,\infty]\times[0,\infty]$ 内的整数部分保持不变，即 $e,f,g,h$ 皆同号，且
+??? note "Lời giải"
+    Tương tự trường hợp biến đổi tuyến tính phân thức một biến, để xác định phần nguyên chỉ cần đảm bảo phần nguyên của biến đổi tuyến tính phân thức hiện tại trên $(x,y)\in[0,\infty]\times[0,\infty]$ không đổi, tức là $e,f,g,h$ đều cùng dấu, và
     
     $$
     \left\lfloor\dfrac{a}{e}\right\rfloor = \left\lfloor\dfrac{b}{f}\right\rfloor = \left\lfloor\dfrac{c}{g}\right\rfloor = \left\lfloor\dfrac{d}{h}\right\rfloor.
     $$
     
-    右复合要替换成计算 $L(x,y)\mapsto L(L_{\alpha_i}(x),y)$ 和 $L(x,y)\mapsto L(x,L_{\beta_j}(y))$，这同样表示成系数的线性变换．左复合则和单变量的情形完全一致，只需要计算取模就可以了．
+    Phép hợp thành phải cần thay bằng việc tính $L(x,y)\mapsto L(L_{\alpha_i}(x),y)$ và $L(x,y)\mapsto L(x,L_{\beta_j}(y))$, điều này cũng được biểu diễn thành phép biến đổi tuyến tính của các hệ số. Phép hợp thành trái thì hoàn toàn giống với trường hợp một biến, chỉ cần tính phép chia lấy dư là được.
     
-    相较于单变量的情形，双变量的情形需要决定要先复合 $L_{\alpha_i}$ 还是 $L_{\beta_j}$．因为复合的顺序与最后的结果无关，所以可以自由选择复合顺序，比如交替地复合 $L_{\alpha_i}$ 和 $L_{\beta_j}$．或者采用经验法则，优先复合比值差距更大的维度：如果 $\left|\dfrac{b}{f}-\dfrac{d}{h}\right|>\left|\dfrac{c}{g}-\dfrac{d}{h}\right|$，那么就先复合 $L_{\alpha_i}$；否则，就先复合 $L_{\beta_j}$．
+    So với trường hợp một biến, trường hợp hai biến cần quyết định xem nên hợp thành $L_{\alpha_i}$ hay $L_{\beta_j}$ trước. Vì thứ tự hợp thành không liên quan đến kết quả cuối cùng, nên có thể tự do chọn thứ tự hợp thành, chẳng hạn hợp thành xen kẽ $L_{\alpha_i}$ và $L_{\beta_j}$. Hoặc áp dụng quy tắc kinh nghiệm, ưu tiên hợp thành chiều có độ chênh lệch tỷ số lớn hơn: nếu $\left|\dfrac{b}{f}-\dfrac{d}{h}\right|>\left|\dfrac{c}{g}-\dfrac{d}{h}\right|$, thì hợp thành $L_{\alpha_i}$ trước; ngược lại, hợp thành $L_{\beta_j}$ trước.
 
-## 循环连分数
+## Liên phân số tuần hoàn
 
-类似于循环小数的概念，如果连分数的系数形成了循环，就称为循环连分数．
+Tương tự khái niệm số thập phân vô hạn tuần hoàn, nếu các hệ số của liên phân số tạo thành chu kỳ lặp lại, thì gọi là liên phân số tuần hoàn.
 
-???+ abstract "循环连分数"
-    设连分数 $x=[a_0,a_1,a_2,\ldots]$，且存在自然数 $K$ 和正整数 $L$ 使得对于任何 $k\ge K$，都有 $a_k=a_{k+L}$，就称连分数 $x$ 为 **循环连分数**（periodic continued fraction）．满足这个条件的最小的 $L$ 称为它的最小正周期，而在连分数中重复出现的 $a_{k},\ldots,a_{k+L-1}$ 序列就称为它的循环节．利用循环节，循环连分数可以写作 $x=[a_0,\ldots,a_{k-1},\overline{a_k,\ldots,a_{k+L-1}}]$．如果 $K$ 可以取作 $0$，即 $x=[\overline{a_0,\ldots,a_{L-1}}]$，就称它为 **纯循环连分数**（purely periodic continued fraction），否则称它为 **混循环连分数**（eventually periodic continued fraction）．
+???+ abstract "Liên phân số tuần hoàn"
+    Giả sử liên phân số $x=[a_0,a_1,a_2,\ldots]$, và tồn tại số tự nhiên $K$ cùng số nguyên dương $L$ sao cho với mọi $k\ge K$, đều có $a_k=a_{k+L}$, thì liên phân số $x$ được gọi là **liên phân số tuần hoàn** (periodic continued fraction). Giá trị $L$ nhỏ nhất thỏa mãn điều kiện này được gọi là chu kỳ dương nhỏ nhất của nó, còn dãy $a_{k},\ldots,a_{k+L-1}$ xuất hiện lặp lại trong liên phân số được gọi là chu kỳ (hay phần tuần hoàn) của nó. Sử dụng phần tuần hoàn, liên phân số tuần hoàn có thể viết là $x=[a_0,\ldots,a_{k-1},\overline{a_k,\ldots,a_{k+L-1}}]$. Nếu $K$ có thể lấy bằng $0$, tức là $x=[\overline{a_0,\ldots,a_{L-1}}]$, thì gọi nó là **liên phân số tuần hoàn đơn** (purely periodic continued fraction), ngược lại gọi là **liên phân số tuần hoàn tạp** (eventually periodic continued fraction).
 
-### 二次无理数
+### Số vô tỷ bậc hai
 
-与循环连分数密切相关的概念是 [（实）二次无理数](./quadratic.md)（quadratic irrational），即整系数二次方程的无理数解．所有的二次无理数都可以表示成
+Khái niệm liên quan mật thiết đến liên phân số tuần hoàn là [số vô tỷ bậc hai (thực)](./quadratic.md) (quadratic irrational), tức là nghiệm vô tỷ của phương trình bậc hai hệ số nguyên. Mọi số vô tỷ bậc hai đều có thể biểu diễn dưới dạng
 
 $$
-a+b\sqrt D
+a+b\sqrt D,
 $$
 
-的形式，其中，$a,b$ 是有理数且 $D$ 是无平方因子的正整数．本文提到的二次无理数都默认是实数．而且，$a+b\sqrt D$ 的共轭是指 $a-b\sqrt{D}$．
+trong đó $a,b$ là số hữu tỷ và $D$ là số nguyên dương không chứa thừa số chính phương. Số vô tỷ bậc hai được nhắc đến trong bài viết này mặc định là số thực. Hơn nữa, số liên hợp của $a+b\sqrt D$ là $a-b\sqrt{D}$.
 
-Euler 的结果说明，所有循环连分数都是二次无理数．
+Kết quả của Euler chỉ ra rằng mọi liên phân số tuần hoàn đều là số vô tỷ bậc hai.
 
-???+ note "定理（Euler）"
-    循环连分数表示的都是二次无理数．
+???+ note "Định lý (Euler)"
+    Mọi liên phân số tuần hoàn đều biểu diễn số vô tỷ bậc hai.
 
-??? note "证明"
-    对于一般的循环连分数 $x=[a_0,\ldots,a_{k-1},\overline{a_k,\ldots,a_{k+L-1}}]$，可以设 $y=[\overline{a_k,\ldots,a_{k+L-1}}]$，则
+??? note "Chứng minh"
+    Với liên phân số tuần hoàn tổng quát $x=[a_0,\ldots,a_{k-1},\overline{a_k,\ldots,a_{k+L-1}}]$, có thể đặt $y=[\overline{a_k,\ldots,a_{k+L-1}}]$, khi đó
     
     $$
     \begin{aligned}
@@ -1363,128 +1361,128 @@ Euler 的结果说明，所有循环连分数都是二次无理数．
     \end{aligned}
     $$
     
-    其中，$L_0(\cdot)$ 和 $L_1(\cdot)$ 都是分式线性变换．于是，得到 $x$ 满足的方程
+    trong đó $L_0(\cdot)$ và $L_1(\cdot)$ đều là biến đổi tuyến tính phân thức. Do đó, thu được phương trình mà $x$ thỏa mãn:
     
     $$
     x = L_0\circ L_1\circ L_0^{-1}(x). 
     $$
     
-    不妨设分式线性变换 $L_0\circ L_1\circ L_0^{-1}(x) = \dfrac{ax+b}{cx+d}$，则得到 $x$ 满足的方程
+    Giả sử biến đổi tuyến tính phân thức $L_0\circ L_1\circ L_0^{-1}(x) = \dfrac{ax+b}{cx+d}$, thì thu được phương trình mà $x$ thỏa mãn:
     
     $$
     cx^2+(d-a)x-b=0.
     $$
     
-    因而，循环连分数都是整系数二次方程的解．又因为无限连分数都是无理数，所以循环连分数都表示了二次无理数．
+    Do đó, liên phân số tuần hoàn đều là nghiệm của phương trình bậc hai hệ số nguyên. Lại vì liên phân số vô hạn đều là số vô tỷ, nên liên phân số tuần hoàn đều biểu diễn số vô tỷ bậc hai.
 
-Lagrange 的结果说明反过来也成立，因而二次无理数和循环连分数是等价的．
+Kết quả của Lagrange chỉ ra điều ngược lại cũng đúng, do đó số vô tỷ bậc hai và liên phân số tuần hoàn là tương đương nhau.
 
-???+ note "定理（Lagrange）"
-    二次无理数可以表示成循环连分数．
+???+ note "Định lý (Lagrange)"
+    Số vô tỷ bậc hai có thể biểu diễn thành liên phân số tuần hoàn.
 
-??? note "证明"
-    思路是证明余项会重复出现．设二次无理数 $x$ 可以写作
+??? note "Chứng minh"
+    Ý tưởng là chứng minh phần dư sẽ xuất hiện lặp lại. Giả sử số vô tỷ bậc hai $x$ có thể viết dưới dạng
     
     $$
-    x = \dfrac{P_0+\sqrt{D}}{Q_0}
+    x = \dfrac{P_0+\sqrt{D}}{Q_0},
     $$
     
-    的形式，其中，$P_0,Q_0,D$ 都是整数且 $Q_0\mid D-P_0^2$．这总是可能的，比如二次无理数 $x$ 总可以写成
+    trong đó $P_0,Q_0,D$ đều là số nguyên và $Q_0\mid D-P_0^2$. Điều này luôn làm được, chẳng hạn số vô tỷ bậc hai $x$ luôn có thể viết thành
     
     $$
-    a+b\sqrt{D'} = \dfrac{p_a}{q_a}+\dfrac{p_b}{q_b}\sqrt{D'} = \dfrac{p_aq_b+\sqrt{p_b^2q_a^2D'}}{q_aq_b} = \dfrac{p_aq_aq_b^2+\sqrt{(q_aq_b)^2p_b^2q_a^2D'}}{(q_aq_b)^2}
+    a+b\sqrt{D'} = \dfrac{p_a}{q_a}+\dfrac{p_b}{q_b}\sqrt{D'} = \dfrac{p_aq_b+\sqrt{p_b^2q_a^2D'}}{q_aq_b} = \dfrac{p_aq_aq_b^2+\sqrt{(q_aq_b)^2p_b^2q_a^2D'}}{(q_aq_b)^2},
     $$
     
-    再令 $P=p_aq_aq_b^2$，$Q=(q_aq_b)^2$ 和 $D=Qp_b^2q_a^2D'$ 即可（这里设 $b>0$；若 $b<0$，只需将 $P$ 和 $Q$ 同时取相反数）．
+    rồi đặt $P=p_aq_aq_b^2$, $Q=(q_aq_b)^2$ và $D=Qp_b^2q_a^2D'$ là được (ở đây giả sử $b>0$; nếu $b<0$, chỉ cần đổi dấu đồng thời cả $P$ và $Q$).
     
-    将它写成这种形式的好处是，可以证明它的所有余项都具有类似的形式：
+    Lợi ích của việc viết dưới dạng này là có thể chứng minh mọi phần dư của nó đều có dạng tương tự:
     
     $$
     r_k=\dfrac{P_k+\sqrt D}{Q_k},
     $$
     
-    其中，$P_k,Q_k$ 是整数且 $Q_k\mid D-P_k^2$．其中，条件 $Q_k\mid D-P_k^2$ 保证了所有余项的分子中，$\sqrt{D}$ 前面的系数都是 $1$．
+    trong đó $P_k,Q_k$ là số nguyên và $Q_k\mid D-P_k^2$. Trong đó, điều kiện $Q_k\mid D-P_k^2$ đảm bảo hệ số đứng trước $\sqrt{D}$ trong tử số của mọi phần dư đều là $1$.
     
-    为得到余项的形式，可以使用数学归纳法．当 $k=0$ 时，显然．假设已经得到了 $r_k$ 的形式，并设 $a_k=\lfloor r_k\rfloor$，就有
+    Để thu được dạng của phần dư, có thể dùng quy nạp toán học. Khi $k=0$, hiển nhiên đúng. Giả sử đã có dạng của $r_k$, và đặt $a_k=\lfloor r_k\rfloor$, ta có
     
     $$
     r_k = a_k+\dfrac{1}{r_{k+1}}.
     $$
     
-    设 $r_{k+1}$ 也有类似形式，并和 $r_k$ 一起代入上式，有
+    Giả sử $r_{k+1}$ cũng có dạng tương tự, thay cùng với $r_k$ vào đẳng thức trên, ta có
     
     $$
     \dfrac{P_k+\sqrt D}{Q_k} = a_k + \dfrac{Q_{k+1}}{P_{k+1}+\sqrt{D}} = a_k + \dfrac{Q_{k+1}P_{k+1}-Q_{k+1}\sqrt{D}}{P_{k+1}^2-D}.
     $$
     
-    因为二次无理数表示成 $a+b\sqrt{D}$ 的方式是唯一的，所以比较两侧系数可知
+    Vì cách biểu diễn số vô tỷ bậc hai thành $a+b\sqrt{D}$ là duy nhất, nên so sánh hệ số hai vế ta thấy
     
     $$
     \dfrac{P_k}{Q_k} = a_k+\dfrac{Q_{k+1}P_{k+1}}{P_{k+1}^2-D},\ \dfrac{1}{Q_k}=-\dfrac{Q_{k+1}}{P_{k+1}^2-D}.
     $$
     
-    将第二个等式代入第一个等式可以解出 $P_{k+1}$：
+    Thay đẳng thức thứ hai vào đẳng thức thứ nhất có thể giải ra $P_{k+1}$:
     
     $$
     \dfrac{P_k}{Q_k} = a_k-\dfrac{P_{k+1}}{Q_k} \iff P_{k+1} = a_kQ_k-P_k.
     $$
     
-    再代入第二个等式，就可以解出 $Q_{k+1}$：
+    Thay tiếp vào đẳng thức thứ hai, có thể giải ra $Q_{k+1}$:
     
     $$
     Q_{k+1} = \dfrac{D-P_{k+1}^2}{Q_k} = \dfrac{D-(a_kQ_k-P_k)^2}{Q_k} = -a_k^2Q_k+2a_kP_k+\dfrac{D-P_k^2}{Q_k}.
     $$
     
-    根据归纳假设，$Q_k\mid D-P_k^2$，所以确实 $P_{k+1}$ 和 $Q_{k+1}$ 都是整数，即 $r_{k+1}$ 也具有所要求的形式．
+    Theo giả thiết quy nạp, $Q_k\mid D-P_k^2$, nên quả thực $P_{k+1}$ và $Q_{k+1}$ đều là số nguyên, tức là $r_{k+1}$ cũng có dạng như yêu cầu.
     
-    最后，证明余项只能取得有限多个值，故而必然重复．前文已经求得余项
+    Cuối cùng, chứng minh phần dư chỉ có thể nhận hữu hạn giá trị, do đó tất yếu lặp lại. Ở trên đã tìm được phần dư
     
     $$
-    \dfrac{P_k+\sqrt{D}}{Q_k} = r_k = -\dfrac{q_{k-2}x-p_{k-2}}{q_{k-1}x-p_{k-1}}
+    \dfrac{P_k+\sqrt{D}}{Q_k} = r_k = -\dfrac{q_{k-2}x-p_{k-2}}{q_{k-1}x-p_{k-1}},
     $$
     
-    而且对于无理数，总有 $r_k>1$．同时，它的共轭
+    và với số vô tỷ, luôn có $r_k>1$. Đồng thời, liên hợp của nó
     
     $$
     \dfrac{P_k-\sqrt{D}}{Q_k} = r_k^* = -\dfrac{q_{k-2}x^*-p_{k-2}}{q_{k-1}x^*-p_{k-1}} = -\dfrac{q_{k-2}}{q_{k-1}}\dfrac{x^*-\dfrac{p_{k-2}}{q_{k-2}}}{x^*-\dfrac{p_{k-1}}{q_{k-1}}}
     $$
     
-    对于充分大的 $k$ 必然小于 $0$，因为
+    với $k$ đủ lớn tất yếu nhỏ hơn $0$, bởi vì
     
     $$
     \dfrac{q_{k-2}}{q_{k-1}}>0,\ \lim_{k\rightarrow\infty}\dfrac{x^*-\dfrac{p_{k-2}}{q_{k-2}}}{x^*-\dfrac{p_{k-1}}{q_{k-1}}}=\dfrac{x^*-x}{x^*-x}=1.
     $$
     
-    这就说明
+    Điều này cho thấy
     
     $$
     \dfrac{2\sqrt{D}}{Q_k} = r_k-r_k^*>1 \iff 0<Q_k\le 2\sqrt{D}.
     $$
     
-    因此，$Q_k$ 只能取有限多个值．进而，
+    Do đó, $Q_k$ chỉ có thể nhận hữu hạn giá trị. Hơn nữa,
     
     $$
     D-P_{k}^2=Q_kQ_{k-1}>0 \iff |P_k|<\sqrt{D},
     $$
     
-    所以，$P_k$ 也只能取有限多个值．故而，余项 $r_k$ 只有有限多个可能的取值，必然在无限项内重复．
+    nên $P_k$ cũng chỉ có thể nhận hữu hạn giá trị. Vậy phần dư $r_k$ chỉ có hữu hạn giá trị khả dĩ, tất yếu lặp lại trong dãy vô hạn hạng tử.
 
-定理的证明也提供了一个计算二次无理数的余项的递推公式：
+Chứng minh của định lý cũng cung cấp một công thức truy hồi để tính phần dư của số vô tỷ bậc hai:
 
-???+ note "二次无理数的余项递推公式"
-    二次无理数总可以表示成
+???+ note "Công thức truy hồi cho phần dư của số vô tỷ bậc hai"
+    Số vô tỷ bậc hai luôn có thể biểu diễn dưới dạng
     
     $$
-    x=\dfrac{P_0+\sqrt{D}}{Q_0}
+    x=\dfrac{P_0+\sqrt{D}}{Q_0},
     $$
     
-    的形式，且 $Q_0\mid D-P^2_0$．它的余项
+    với $Q_0\mid D-P^2_0$. Trong phần dư
     
     $$
     r_{k}=\dfrac{P_k+\sqrt{D}}{Q_k}
     $$
     
-    中，$P_k,Q_k$ 都是整数，且满足递推关系
+    của nó, $P_k,Q_k$ đều là số nguyên, và thỏa mãn quan hệ truy hồi
     
     $$
     \begin{aligned}
@@ -1493,13 +1491,13 @@ Lagrange 的结果说明反过来也成立，因而二次无理数和循环连�
     \end{aligned}
     $$
 
-这个递推公式可以直接用于二次无理数的连分数的计算，而且根据定理的证明，$|P_k|<\sqrt{D}$ 且 $Q_k\le 2\sqrt{D}$．该算法的复杂度取决于循环节的长度，而后者可以证明是 $O(\sqrt{D}\log D)$ 的[^period-surd]．
+Công thức truy hồi này có thể dùng trực tiếp để tính liên phân số của số vô tỷ bậc hai, và theo chứng minh của định lý, $|P_k|<\sqrt{D}$ và $Q_k\le 2\sqrt{D}$. Độ phức tạp của thuật toán này phụ thuộc vào độ dài chu kỳ, và độ dài chu kỳ có thể chứng minh là $O(\sqrt{D}\log D)$[^period-surd].
 
-???+ example "二次无理数"
-    给定二次无理数 $\alpha=\dfrac{x+y\sqrt{n}}{z}$，求出其连分数的表示．其中，$x,y,z,n\in\mathbf Z$ 且 $n>0$ 不是完全平方．
+???+ example "Số vô tỷ bậc hai"
+    Cho số vô tỷ bậc hai $\alpha=\dfrac{x+y\sqrt{n}}{z}$, tìm biểu diễn liên phân số của nó. Trong đó $x,y,z,n\in\mathbf Z$ và $n>0$ không phải số chính phương.
 
-??? note "解答"
-    首先将二次无理数表示成上述形式，再利用递推公式计算即可．连分数的项由 $a_k=\lfloor r_k\rfloor$ 给出．为了求出循环节，需要存储 $(P_k,Q_k)$ 首次出现的下标．
+??? note "Lời giải"
+    Trước tiên biểu diễn số vô tỷ bậc hai về dạng trên, sau đó dùng công thức truy hồi để tính. Các hạng tử của liên phân số được cho bởi $a_k=\lfloor r_k\rfloor$. Để tìm chu kỳ tuần hoàn, cần lưu chỉ số xuất hiện lần đầu tiên của $(P_k,Q_k)$.
     
     === "C++"
         ```cpp
@@ -1512,10 +1510,10 @@ Lagrange 的结果说明反过来也成立，因而二次无理数和循环连�
         ```
 
 ???+ example "[Tavrida NU Akai Contest - Continued Fraction](https://timus.online/problem.aspx?space=1&num=1814)"
-    给定 $x$ 和 $k$，且 $x$ 不是完全平方数，$0\le k\le 10^9$．求出 $\sqrt{x}$ 的第 $k$ 个渐近分数 $x_k$．
+    Cho $x$ và $k$, với $x$ không phải số chính phương, $0\le k\le 10^9$. Tìm giản phân thứ $k$ là $x_k$ của $\sqrt{x}$.
 
-??? note "解答"
-    首先利用上述算法解出 $\sqrt{x}$ 的周期，将循环节表示成分式线性变换，就可以用 [快速幂](../binary-exponentiation.md) 获得 $x_k$ 的值．当然，对于没有进入循环节和不足一个循环节的部分，需要单独处理．
+??? note "Lời giải"
+    Trước tiên dùng thuật toán trên để giải ra chu kỳ của $\sqrt{x}$, biểu diễn phần tuần hoàn thành biến đổi tuyến tính phân thức, sau đó có thể dùng [lũy thừa nhanh](../binary-exponentiation.md) để thu được giá trị của $x_k$. Tất nhiên, đối với phần chưa đi vào chu kỳ và phần chưa đủ một chu kỳ, cần xử lý riêng.
     
     === "C++"
         ```cpp
@@ -1527,29 +1525,29 @@ Lagrange 的结果说明反过来也成立，因而二次无理数和循环连�
         --8<-- "docs/math/code/continued-fraction/surd-convergent.py"
         ```
 
-### 纯循环连分数
+### Liên phân số tuần hoàn đơn
 
-二次无理数是有循环连分数表示的充分必要条件，本节的讨论则给出了实数具有纯循环连分数表示的充分必要条件．
+Số vô tỷ bậc hai là điều kiện cần và đủ để có biểu diễn liên phân số tuần hoàn; phần thảo luận trong mục này sẽ đưa ra điều kiện cần và đủ để một số thực có biểu diễn liên phân số tuần hoàn đơn.
 
-首先，因为纯循环连分数具有类似有限连分数的形式，所以可以做「反序」操作．类似于反序定理，这样得到的连分数表示和原来的连分数表示之间有确定的关系．
+Trước hết, vì liên phân số tuần hoàn đơn có dạng tương tự liên phân số hữu hạn, nên có thể thực hiện thao tác «đảo ngược». Tương tự định lý đảo ngược, giữa biểu diễn liên phân số thu được như vậy và biểu diễn liên phân số ban đầu có mối quan hệ xác định.
 
-???+ note "定理（Galois）"
-    对于纯循环连分数
+???+ note "Định lý (Galois)"
+    Với liên phân số tuần hoàn đơn
     
     $$
     x = \left[\overline{a_0,a_1,\ldots,a_{\ell}}\right],
     $$
     
-    记
+    ký hiệu
     
     $$
     x' = \left[\overline{a_{\ell},\ldots,a_1,a_0}\right].
     $$
     
-    则 $x$ 和 $x'$ 互为「倒数负共轭」，即 $x$ 的共轭的倒数的相反数是 $x'$．
+    Khi đó $x$ và $x'$ là «nghịch đảo đối liên hợp» của nhau, tức là số đối của nghịch đảo của liên hợp của $x$ chính là $x'$.
 
-??? note "证明"
-    因为不要求 $\ell+1$ 是最小正周期，所以不妨设 $\ell>0$．利用反序定理可知，
+??? note "Chứng minh"
+    Vì không yêu cầu $\ell+1$ là chu kỳ dương nhỏ nhất, nên không mất tính tổng quát giả sử $\ell>0$. Sử dụng định lý đảo ngược ta thấy,
     
     $$
     \begin{aligned}
@@ -1558,126 +1556,126 @@ Lagrange 的结果说明反过来也成立，因而二次无理数和循环连�
     \end{aligned}
     $$
     
-    因为等式两侧都是既约分数，所以
+    Vì hai vế của đẳng thức đều là phân số tối giản, nên
     
     $$
     p'_\ell = p_\ell,\ q'_\ell = p_{\ell-1},\ p'_{\ell-1}=q_\ell,\ q'_{\ell-1} = q_{\ell-1}.
     $$
     
-    对于纯循环连分数 $x$，它的第 $\ell+1$ 个余项就是 $x$，因此，有
+    Với liên phân số tuần hoàn đơn $x$, phần dư thứ $\ell+1$ của nó chính là $x$, do đó ta có
     
     $$
     x = \dfrac{xp_\ell+p_{\ell-1}}{xq_\ell+q_{\ell-1}}.
     $$
     
-    所以，它满足二次方程
+    Vì vậy, nó thỏa mãn phương trình bậc hai
     
     $$
     q_\ell x^2+(q_{\ell-1}-p_\ell)x-p_{\ell-1} = 0.
     $$
     
-    同理，$x'$ 满足二次方程
+    Tương tự, $x'$ thỏa mãn phương trình bậc hai
     
     $$
     q'_\ell(x')^2+(q'_{\ell-1}-p'_\ell)x'-p'_{\ell-1} = 0.
     $$
     
-    利用系数的关系可知，这个方程可以写作
+    Sử dụng quan hệ giữa các hệ số, phương trình này có thể viết thành
     
     $$
     p_{\ell-1}(x')^2+(q_{\ell-1}-p_\ell)x'-q_\ell = 0.
     $$
     
-    令 $y=-\dfrac{1}{x'}$，则 $x$ 和 $y$ 满足同一个方程．但是，$x>0>y$，因此它们并非同一个根，而是互为共轭的关系，这就证明了原命题．
+    Đặt $y=-\dfrac{1}{x'}$, khi đó $x$ và $y$ thỏa mãn cùng một phương trình. Tuy nhiên, $x>0>y$, do đó chúng không phải cùng một nghiệm, mà là quan hệ liên hợp của nhau, điều này chứng minh mệnh đề ban đầu.
 
-Galois 利用这个观察，进一步地给出了二次无理数有纯循环连分数表示的充分必要条件．
+Galois đã sử dụng quan sát này để tiếp tục đưa ra điều kiện cần và đủ để một số vô tỷ bậc hai có biểu diễn liên phân số tuần hoàn đơn.
 
-???+ note "定理（Galois）"
-    二次无理数 $x$ 可以表示为纯循环连分数，当且仅当 $x>1$ 且它的共轭 $-1<x^*<0$．
+???+ note "Định lý (Galois)"
+    Số vô tỷ bậc hai $x$ có thể biểu diễn thành liên phân số tuần hoàn đơn khi và chỉ khi $x>1$ và liên hợp của nó thỏa mãn $-1<x^*<0$.
 
-??? note "证明"
-    如果 $x$ 是纯循环连分数，那么利用前文的记号，有 $a_0=a_{\ell+1}\ge 1$，故而 $x>1$．又因为它的倒数负共轭也是循环连分数，所以它的共轭 $x^*$ 满足 $-\dfrac{1}{x^*}>1$，亦即 $-1<x^*<0$．这就证明了纯循环连分数都满足该条件．
+??? note "Chứng minh"
+    Nếu $x$ là liên phân số tuần hoàn đơn, thì sử dụng ký hiệu ở trên, ta có $a_0=a_{\ell+1}\ge 1$, do đó $x>1$. Lại vì nghịch đảo đối liên hợp của nó cũng là liên phân số tuần hoàn, nên liên hợp $x^*$ của nó thỏa mãn $-\dfrac{1}{x^*}>1$, tức là $-1<x^*<0$. Điều này chứng minh mọi liên phân số tuần hoàn đơn đều thỏa mãn điều kiện đó.
     
-    反过来，设二次无理数 $x>1$ 且 $-1<x^*<0$．对于 $x$ 的余项 $r_k$，有递推关系
+    Ngược lại, giả sử số vô tỷ bậc hai $x>1$ và $-1<x^*<0$. Với phần dư $r_k$ của $x$, có quan hệ truy hồi
     
     $$
     r_k = a_k+\dfrac{1}{r_{k+1}}.
     $$
     
-    等式两边都是二次无理数，取共轭可知
+    Hai vế đẳng thức đều là số vô tỷ bậc hai, lấy liên hợp ta thấy
     
     $$
     r_{k}^* = a_k+\dfrac{1}{r_{k+1}^*}.
     $$
     
-    利用这个递推关系，可以证明 $-1<r_{k}^*<0$ 对所有 $k\ge 0$ 都成立．
+    Sử dụng quan hệ truy hồi này, có thể chứng minh $-1<r_{k}^*<0$ đúng với mọi $k\ge 0$.
     
-    首先，对于 $k=0$，有 $-1<r_0^*=x^*<0$，显然．对于 $k\ge 0$，由简单连分数定义和 $x>1$ 可知，$a_k\ge 1$．故而，假设 $-1<r_k^*<0$，就有
+    Trước hết, với $k=0$, có $-1<r_0^*=x^*<0$, hiển nhiên đúng. Với $k\ge 0$, theo định nghĩa liên phân số đơn giản và $x>1$ ta thấy $a_k\ge 1$. Do đó, giả sử $-1<r_k^*<0$, ta có
     
     $$
     -1<-\dfrac{1}{a_k}< r_{k+1}^* = \dfrac{1}{r_k^*-a_k} < -\dfrac{1}{1+a_k} < 0.
     $$
     
-    这就归纳地证明了 $-1<r_{k}^*<0$ 对所有 $k\ge 0$ 都成立．因此，有
+    Điều này chứng minh bằng quy nạp rằng $-1<r_{k}^*<0$ đúng với mọi $k\ge 0$. Do đó, ta có
     
     $$
     a_k = -\dfrac{1}{r_{k+1}^*}+r_k^* = \left\lfloor-\dfrac{1}{r_{k+1}^*}\right\rfloor.
     $$
     
-    因为二次无理数一定是循环连分数，所以存在正整数 $L$ 和至少某个充分大的 $k$，有 $r_{k}=r_{k+L}$．但是，此时必然也有
+    Vì số vô tỷ bậc hai nhất định là liên phân số tuần hoàn, nên tồn tại số nguyên dương $L$ và ít nhất một $k$ đủ lớn nào đó sao cho $r_{k}=r_{k+L}$. Tuy nhiên, lúc này tất yếu cũng có
     
     $$
     a_{k-1} = \left\lfloor-\dfrac{1}{r_{k}^*}\right\rfloor = \left\lfloor-\dfrac{1}{r_{k+L}^*}\right\rfloor = a_{k+L-1}.
     $$
     
-    故而，
+    Do đó,
     
     $$
     r_{k-1} = a_{k-1}+\dfrac{1}{r_k} = a_{k+L-1}+\dfrac{1}{r_{k+L}} = r_{k+L-1}.
     $$
     
-    这意味着最小的能够使得 $r_{k}=r_{k+L}$ 成立的 $k$ 必然是 $0$．也就是说，$x$ 可以表示成纯循环连分数．
+    Điều này có nghĩa là giá trị $k$ nhỏ nhất có thể làm cho $r_{k}=r_{k+L}$ đúng tất yếu phải là $0$. Nói cách khác, $x$ có thể biểu diễn thành liên phân số tuần hoàn đơn.
 
-Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如 $\sqrt{r}$ 的二次无理数——的连分数表示的规律．
+Định lý Galois tiết lộ quy luật biểu diễn liên phân số của căn bậc hai thuần túy (pure quadratic surd) — tức là số vô tỷ bậc hai có dạng $\sqrt{r}$.
 
-???+ note "推论"
-    对于有理数 $r>1$，如果 $\sqrt{r}$ 是无理数，那么
+???+ note "Hệ quả"
+    Với số hữu tỷ $r>1$, nếu $\sqrt{r}$ là số vô tỷ, thì
     
     $$
-    \sqrt{r} = [\lfloor\sqrt{r}\rfloor,\overline{a_1,\ldots,a_{\ell},2\lfloor\sqrt{r}\rfloor}]
+    \sqrt{r} = [\lfloor\sqrt{r}\rfloor,\overline{a_1,\ldots,a_{\ell},2\lfloor\sqrt{r}\rfloor}],
     $$
     
-    且对于任意 $1\le k\le\ell$，都有 $a_k = a_{\ell+1-k}$．
+    và với mọi $1\le k\le\ell$, đều có $a_k = a_{\ell+1-k}$.
 
-??? note "证明"
-    对于二次无理数 $\sqrt{r}$，因为 $\lfloor\sqrt{r}\rfloor+\sqrt{r}>1$ 且 $-1<\lfloor\sqrt{r}\rfloor-\sqrt{r}<0$，所以 $\lfloor\sqrt{r}\rfloor+\sqrt{r}$ 是纯循环连分数：
+??? note "Chứng minh"
+    Với số vô tỷ bậc hai $\sqrt{r}$, vì $\lfloor\sqrt{r}\rfloor+\sqrt{r}>1$ và $-1<\lfloor\sqrt{r}\rfloor-\sqrt{r}<0$, nên $\lfloor\sqrt{r}\rfloor+\sqrt{r}$ là liên phân số tuần hoàn đơn:
     
     $$
     \lfloor\sqrt{r}\rfloor+\sqrt{r} = [\overline{2\lfloor\sqrt{r}\rfloor,a_1,\ldots,a_\ell}].
     $$
     
-    根据上述定理，它的倒数负共轭具有形式
+    Theo định lý trên, nghịch đảo đối liên hợp của nó có dạng
     
     $$
     \dfrac{1}{\sqrt{r}-\lfloor\sqrt{r}\rfloor} = [\overline{a_\ell,\ldots,a_1,2\lfloor\sqrt{r}\rfloor}].
     $$
     
-    利用连分数的基本性质可知
+    Sử dụng tính chất cơ bản của liên phân số ta thấy
     
     $$
     \sqrt{r}=\lfloor\sqrt{r}\rfloor+\dfrac{1}{\dfrac{1}{\sqrt{r}-\lfloor\sqrt{r}\rfloor}}=[\lfloor\sqrt{r}\rfloor,\overline{a_\ell,\ldots,a_1,2\lfloor\sqrt{r}\rfloor}].
     $$
     
-    但是，又由 $\lfloor\sqrt{r}\rfloor+\sqrt{r}$ 的连分数表示可知，
+    Tuy nhiên, lại từ biểu diễn liên phân số của $\lfloor\sqrt{r}\rfloor+\sqrt{r}$ ta thấy
     
     $$
     \sqrt{r} = -\lfloor\sqrt{r}\rfloor+\left(\lfloor\sqrt{r}\rfloor+\sqrt{r}\right) = [\lfloor\sqrt{r}\rfloor,\overline{a_1,\ldots,a_\ell,2\lfloor\sqrt{r}\rfloor}].
     $$
     
-    因为无理数的连分数表示是唯一的，所以比较中间的系数就知道，$a_k=a_{\ell+1-k}$ 对所有 $1\le k\le\ell$ 都成立．
+    Vì biểu diễn liên phân số của số vô tỷ là duy nhất, nên so sánh các hệ số ở giữa ta biết được $a_k=a_{\ell+1-k}$ đúng với mọi $1\le k\le\ell$.
 
-??? example "例子：$\sqrt{74}$ 的连分数展开"
-    $\sqrt{74}$ 的连分数可以计算如下：（此处仅是为了说明，编程计算应使用前文提到的递归算法）
+??? example "Ví dụ: Khai triển liên phân số của $\sqrt{74}$"
+    Liên phân số của $\sqrt{74}$ có thể tính như sau: (ở đây chỉ nhằm mục đích minh họa, khi lập trình tính toán nên sử dụng thuật toán đệ quy đã đề cập ở phần trước)
     
     $$
     \begin{aligned}
@@ -1690,7 +1688,7 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
     \end{aligned}
     $$
     
-    各个余项分别是：
+    Các phần dư lần lượt là:
     
     $$
     \begin{alignedat}{3}
@@ -1702,37 +1700,37 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
     \end{alignedat}
     $$
     
-    根据 Galois 的结论，余项 $r_k$ 和 $r_{L+1-k}$ 循环部分恰好相反，因此互为倒数负共轭．如果 $\sqrt{D}$ 的循环节长度 $L$ 为奇数，那么中间的一项就与自身互为倒数负共轭；如果循环节长度 $L$ 为偶数，就不存在这样的项．Pell 方程一节的讨论会说明，循环节长度的奇偶性将决定方程 $x^2-Dy^2=-1$ 是否有解．
+    Theo kết luận của Galois, phần tuần hoàn của các phần dư $r_k$ và $r_{L+1-k}$ ngược nhau hoàn toàn, do đó là nghịch đảo đối liên hợp của nhau. Nếu độ dài chu kỳ $L$ của $\sqrt{D}$ là số lẻ, thì hạng tử ở chính giữa sẽ là nghịch đảo đối liên hợp của chính nó; nếu độ dài chu kỳ $L$ là số chẵn, sẽ không tồn tại hạng tử như vậy. Thảo luận ở mục phương trình Pell sẽ chỉ ra rằng tính chẵn lẻ của độ dài chu kỳ sẽ quyết định phương trình $x^2-Dy^2=-1$ có nghiệm hay không.
 
-二次无理数 $\sqrt{D}$ 的连分数展开主要应用在 [Pell 方程](./pell-equation.md) 的求解中．
+Khai triển liên phân số của số vô tỷ bậc hai $\sqrt{D}$ chủ yếu được ứng dụng trong việc giải [phương trình Pell](./pell-equation.md).
 
-## 例题
+## Bài tập ví dụ
 
-在掌握了基础概念后，需要研究一些具体的例题来理解如何在算法竞赛中应用连分数的方法．
+Sau khi nắm vững các khái niệm cơ bản, cần nghiên cứu một số bài tập ví dụ cụ thể để hiểu cách ứng dụng phương pháp liên phân số trong lập trình thi đấu.
 
-???+ example "线下凸包"
-    给定 $r=[a_0,a_1,\ldots,a_n]$，求出满足 $0\le x\le N$ 和 $0\le y\le rx$ 的整点 $(x,y)$ 的集合的凸包．
+???+ example "Bao lồi dưới đường thẳng"
+    Cho $r=[a_0,a_1,\ldots,a_n]$, tìm bao lồi của tập hợp các điểm nguyên $(x,y)$ thỏa mãn $0\le x\le N$ và $0\le y\le rx$.
 
-??? note "解答"
-    对于无界集合 $x\ge 0$，上凸壳就是直线 $y=rx$ 本身．然而，如下图所示，如果还要求 $x\le N$，那么上凸壳最终会偏离直线．
+??? note "Lời giải"
+    Đối với tập không bị chặn $x\ge 0$, bao lồi trên chính là bản thân đường thẳng $y=rx$. Tuy nhiên, như hình dưới đây, nếu yêu cầu thêm $x\le N$, thì bao lồi trên cuối cùng sẽ lệch khỏi đường thẳng.
     
     ![](./images/lattice-hull.svg)
     
-    从 $(0,0)$ 开始，可以自左向右地求出上凸壳的所有整点．假设当前已经求出的上凸壳的最后一个整点是 $(x,y)$．现在要求出下一个整点 $(x',y')$．顶点 $(x',y')$ 在 $(x,y)$ 右上方，记 $(\Delta x,\Delta y)=(x'-x,y'-y)$ 为两者的差值．那么，必然有
+    Bắt đầu từ $(0,0)$, có thể tìm lần lượt từ trái sang phải tất cả các điểm nguyên của bao lồi trên. Giả sử điểm nguyên cuối cùng của bao lồi trên đã tìm được hiện tại là $(x,y)$. Bây giờ cần tìm điểm nguyên tiếp theo $(x',y')$. Đỉnh $(x',y')$ nằm ở phía trên bên phải của $(x,y)$, ký hiệu $(\Delta x,\Delta y)=(x'-x,y'-y)$ là hiệu giữa hai điểm. Khi đó, tất yếu có
     
     $$
     0<\Delta x\le N-x,\ 0\le \Delta y\le r\Delta x.
     $$
     
-    第二个不等式成立，因为条件 $\Delta y>r\Delta x$ 与 $(x,y)$ 已经在上凸壳上这件事矛盾．观察 $(\Delta x,\Delta y)$ 需要满足的条件，对于不同的点 $(x,y)$，只有 $\Delta x$ 的上界在变化．所以，只要能解决这个子问题，就可以递归地求出原问题的所有整点．
+    Bất đẳng thức thứ hai đúng vì điều kiện $\Delta y>r\Delta x$ mâu thuẫn với việc $(x,y)$ đã nằm trên bao lồi trên. Quan sát các điều kiện mà $(\Delta x,\Delta y)$ cần thỏa mãn, với các điểm $(x,y)$ khác nhau, chỉ có cận trên của $\Delta x$ thay đổi. Do đó, chỉ cần giải được bài toán con này, ta có thể tìm đệ quy được tất cả các điểm nguyên của bài toán gốc.
     
-    进而，考虑子问题的解法．对比于原问题，子问题相当于将 $x$ 的上界修改为 $N'$，并求出上凸壳中与原点相邻的第一个整点．记子问题的解为 $(q,p)$．那么，$p$ 与 $q$ 必然是互素的（否则不是第一个整点），且与原点连线的斜率 $\dfrac{p}{q}$ 是所有位于直线 $y=rx$ 下方且横坐标不超过 $N'$ 的整点中最大的（否则不在凸包上）．结合前文的 [几何解释](#几何解释) 可知，这样的点 $(x,y)$ 必然对应于 $r$ 的一个下中间分数．因为分母越大的下中间分数离 $r$ 越近，所以子问题的解 $(q,p)$ 对应着所有分母不超过 $N'$ 的下中间分数中分母最大的那个．
+    Tiếp theo, xét cách giải bài toán con. So với bài toán gốc, bài toán con tương đương với việc sửa cận trên của $x$ thành $N'$, và tìm điểm nguyên đầu tiên kề với gốc tọa độ trên bao lồi trên. Ký hiệu nghiệm của bài toán con là $(q,p)$. Khi đó, $p$ và $q$ tất yếu nguyên tố cùng nhau (nếu không thì không phải điểm nguyên đầu tiên), và hệ số góc $\dfrac{p}{q}$ của đường thẳng nối với gốc tọa độ là lớn nhất trong tất cả các điểm nguyên nằm dưới đường thẳng $y=rx$ có hoành độ không vượt quá $N'$ (nếu không thì không nằm trên bao lồi). Kết hợp với [Giải thích hình học](#giai-thich-hinh-hoc) ở trên, điểm $(x,y)$ như vậy tất yếu tương ứng với một phân số trung gian dưới của $r$. Vì phân số trung gian dưới có mẫu số càng lớn thì càng gần $r$, nên nghiệm $(q,p)$ của bài toán con tương ứng với phân số trung gian dưới có mẫu số lớn nhất trong tất cả các phân số trung gian dưới có mẫu số không vượt quá $N'$.
     
-    当然，实际求解时，没必要对每个子问题都重新求出这样的下中间分数．应该首先求出所有的渐近分数，这相当于提供了遍历所有的下中间分数的方法．然后分母从大到小地遍历下中间分数，每次都尝试将它加到前一个整点 $(x,y)$ 上，直到不能添加为止才继续尝试下一个下中间分数．
+    Tất nhiên, khi giải thực tế, không cần phải tìm lại phân số trung gian dưới như vậy cho mỗi bài toán con. Trước tiên nên tìm tất cả các giản phân, điều này tương đương với việc cung cấp phương pháp duyệt qua toàn bộ các phân số trung gian dưới. Sau đó duyệt các phân số trung gian dưới theo thứ tự mẫu số từ lớn đến nhỏ, mỗi lần đều thử cộng nó vào điểm nguyên trước đó $(x,y)$ cho đến khi không thể cộng thêm được nữa mới tiếp tục thử phân số trung gian dưới tiếp theo.
     
-    此处有一些显然的优化．首先，对于下中间分数 $(q,p)$，必然存在奇数 $k$ 和 $0\le t<a_{k+1}$ 使得 $(q,p)=(q_{k-1},p_{k-1})+t(q_k,p_k)$．只要找到最大的 $t$ 使得 $q_{k-1}+tq_k+x\le N$ 满足就好了，亦即 $t=\left\lfloor\dfrac{N-q_{k-1}-x}{q_k}\right\rfloor$．不用担心 $t$ 越界，因为更大的下渐近分数 $(q_{k+1},p_{k+1})$ 已经添加完了．而每次确定添加次数时，直接计算 $\left\lfloor\dfrac{N-x}{q}\right\rfloor$ 即可，不必逐个尝试．
+    Ở đây có một số tối ưu hóa hiển nhiên. Trước hết, với phân số trung gian dưới $(q,p)$, tất yếu tồn tại $k$ lẻ và $0\le t<a_{k+1}$ sao cho $(q,p)=(q_{k-1},p_{k-1})+t(q_k,p_k)$. Chỉ cần tìm $t$ lớn nhất sao cho $q_{k-1}+tq_k+x\le N$ được thỏa mãn là được, tức là $t=\left\lfloor\dfrac{N-q_{k-1}-x}{q_k}\right\rfloor$. Không cần lo lắng $t$ vượt quá giới hạn, vì giản phân dưới lớn hơn $(q_{k+1},p_{k+1})$ đã được cộng xong rồi. Và mỗi khi xác định số lần cộng, chỉ cần tính trực tiếp $\left\lfloor\dfrac{N-x}{q}\right\rfloor$ là được, không cần phải thử từng cái một.
     
-    优化后的算法的复杂度是 $O(n)$ 的．虽然下中间分数对应的整点可能有很多，但是真正成为增量的并不多．下面要说明，所有 $0\le t<a_{k+1}$ 的下中间分数 $(q,p)=(q_{k-1},p_{k-1})+t(q_k,p_k)$ 中，至多会出现两个增量．假设这些下中间分数中确实出现了增量，则此时必然有 $q_{k-1}\le N-x<q_{k+1}$．不妨设 $t=\left\lfloor\dfrac{N-q_{k-1}-x}{q_k}\right\rfloor$．如果 $t=0$，则增量就有 $\Delta x=q_{k-1}$，故而添加完增量后，就有 $N-x'<q_{k-1}$，不会再在这些下中间分数中出现新的增量；如果 $t>0$，那么添加完增量后，必然有 $N-x'=(N-q_{k-1}-x)\bmod q_k<q_k$，即使还会在同一段下中间分数中出现新的增量，下次也只能有 $t'=0$．因此，在这样的一段下中间分数中，至多只能出现两个增量．这就说明，总的时间复杂度是 $O(n)$ 的．
+    Độ phức tạp của thuật toán sau khi tối ưu là $O(n)$. Mặc dù số điểm nguyên tương ứng với các phân số trung gian dưới có thể rất nhiều, nhưng số lần thực sự trở thành bước tăng (increment) lại không nhiều. Dưới đây sẽ chỉ ra rằng trong tất cả các phân số trung gian dưới $(q,p)=(q_{k-1},p_{k-1})+t(q_k,p_k)$ với $0\le t<a_{k+1}$, xuất hiện tối đa hai bước tăng. Giả sử trong các phân số trung gian dưới này quả thực xuất hiện bước tăng, thì lúc này tất yếu có $q_{k-1}\le N-x<q_{k+1}$. Đặt $t=\left\lfloor\dfrac{N-q_{k-1}-x}{q_k}\right\rfloor$. Nếu $t=0$, thì bước tăng sẽ có $\Delta x=q_{k-1}$, do đó sau khi cộng bước tăng xong, sẽ có $N-x'<q_{k-1}$, không thể xuất hiện bước tăng mới trong các phân số trung gian dưới này nữa; nếu $t>0$, thì sau khi cộng bước tăng xong, tất yếu có $N-x'=(N-q_{k-1}-x)\bmod q_k<q_k$, ngay cả khi vẫn còn xuất hiện bước tăng mới trong cùng đoạn phân số trung gian dưới này, lần sau cũng chỉ có thể là $t'=0$. Do đó, trong một đoạn phân số trung gian dưới như vậy, chỉ có thể xuất hiện tối đa hai bước tăng. Điều này chứng tỏ tổng độ phức tạp thời gian là $O(n)$.
     
     === "C++"
         ```cpp
@@ -1745,30 +1743,30 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
         ```
 
 ???+ example "[Timus - Crime and Punishment](https://timus.online/problem.aspx?space=1&num=1430)"
-    给定正整数 $A,B,N \le 2\times 10^9$，求 $x,y\ge 0$ 使得 $Ax+By\le N$ 且 $Ax+By$ 尽可能大．
+    Cho các số nguyên dương $A,B,N \le 2\times 10^9$, tìm $x,y\ge 0$ sao cho $Ax+By\le N$ và $Ax+By$ lớn nhất có thể.
 
-??? note "解答"
-    这个问题有一个复杂度为 $O(\sqrt N)$ 的解法：不妨设 $A\ge B$，因为 $A(B+x)+By=Ax+B(A+y)$，所以只需要在 $x\le\min\{N/A, B\}$ 中搜索答案即可．这足够通过本题．但是，如果应用连分数方法，那么时间复杂度就可以降低到 $O(\log N)$．
+??? note "Lời giải"
+    Bài toán này có một lời giải với độ phức tạp $O(\sqrt N)$: không mất tính tổng quát giả sử $A\ge B$, vì $A(B+x)+By=Ax+B(A+y)$, nên chỉ cần tìm kiếm đáp án trong $x\le\min\{N/A, B\}$ là được. Cách này đủ để vượt qua bài toán này. Tuy nhiên, nếu áp dụng phương pháp liên phân số, thì độ phức tạp thời gian có thể giảm xuống còn $O(\log N)$.
     
-    为了讨论方便，首先通过代换 $x\mapsto\left\lfloor N/A\right\rfloor-x$ 来改变 $x$ 的符号．令 $C=N\bmod A$ 和 $M=\left\lfloor N/A\right\rfloor$，则原问题转化为在 $0\le x\le M$ 且 $By-Ax\le C$ 的条件下，求最优的 $(x,y)$ 使得 $By-Ax$ 最大．对于每个固定的 $x$，最优的 $y$ 的取值为 $\left\lfloor\dfrac{Ax+C}{B}\right\rfloor$．
+    Để thuận tiện cho việc thảo luận, trước tiên đổi dấu của $x$ thông qua phép thế $x\mapsto\left\lfloor N/A\right\rfloor-x$. Đặt $C=N\bmod A$ và $M=\left\lfloor N/A\right\rfloor$, khi đó bài toán gốc chuyển thành tìm $(x,y)$ tối ưu dưới điều kiện $0\le x\le M$ và $By-Ax\le C$ sao cho $By-Ax$ lớn nhất. Với mỗi $x$ cố định, giá trị $y$ tối ưu là $\left\lfloor\dfrac{Ax+C}{B}\right\rfloor$.
     
-    接下来要说明的是，这个问题和上一个例题具有类似的解法．但是，与上一个例题中使用下中间分数偏离直线不同，本题需要使用上中间分数来接近直线．具体来说，$C-(By-Ax)$ 的值正比于点 $(x,y)$ 与直线 $By-Ax=C$ 的距离．要最大化 $By-Ax$，就等价于最小化这个距离．算法的目标是要找到直线 $By-Ax=C$ 下方距离它最近的可行的整点．算法的思路就是从最左侧的点开始，沿着这些整点的上凸壳搜索，逐步缩小与直线的距离，直到得到最优解．
+    Tiếp theo sẽ chỉ ra rằng bài toán này có cách giải tương tự bài tập ví dụ trước. Tuy nhiên, khác với việc sử dụng phân số trung gian dưới để lệch khỏi đường thẳng ở bài trước, bài này cần sử dụng phân số trung gian trên để tiến gần tới đường thẳng. Cụ thể, giá trị $C-(By-Ax)$ tỷ lệ thuận với khoảng cách từ điểm $(x,y)$ đến đường thẳng $By-Ax=C$. Để tối đa hóa $By-Ax$, tương đương với việc tối thiểu hóa khoảng cách này. Mục tiêu của thuật toán là tìm điểm nguyên khả dĩ nằm phía dưới đường thẳng $By-Ax=C$ và gần nó nhất. Ý tưởng của thuật toán là bắt đầu từ điểm tận cùng bên trái, tìm kiếm dọc theo bao lồi trên của các điểm nguyên này, thu hẹp dần khoảng cách tới đường thẳng cho đến khi thu được nghiệm tối ưu.
     
-    在 $(x,y)$ 的坐标系内，算法从 $(0,\lfloor C/B\rfloor)$ 出发，递归地寻找并添加最优的增量 $(\Delta x,\Delta y)$，且保证添加后的点比起之前更靠近直线 $By-Ax=C$，但是不能到达直线的另一侧，也不能让横坐标大于 $M$．设已经得到的点是 $(x,y)$，那么增量 $(\Delta x,\Delta y)$ 满足的条件就是
+    Trong hệ tọa độ $(x,y)$, thuật toán xuất phát từ $(0,\lfloor C/B\rfloor)$, tìm kiếm đệ quy và cộng thêm bước tăng tối ưu $(\Delta x,\Delta y)$, đồng thời đảm bảo điểm sau khi cộng gần đường thẳng $By-Ax=C$ hơn so với trước, nhưng không được vượt sang phía bên kia của đường thẳng, cũng không được làm hoành độ lớn hơn $M$. Giả sử điểm đã có là $(x,y)$, khi đó điều kiện mà bước tăng $(\Delta x,\Delta y)$ cần thỏa mãn chính là
     
     $$
     0<B\Delta y-A\Delta x\le C-(By-Ax),\ 0<\Delta x\le M-x.
     $$
     
-    按照沿下凸壳搜索的思路，只需要找到满足这些条件的点中 $\Delta x$ 最小的即可．将第一个不等式改写成
+    Theo ý tưởng tìm kiếm dọc theo bao lồi dưới, chỉ cần tìm điểm có $\Delta x$ nhỏ nhất trong các điểm thỏa mãn những điều kiện này là được. Viết lại bất đẳng thức thứ nhất thành
     
     $$
     \Delta y \le \dfrac{A}{B}\Delta x+\dfrac{C-(By-Ax)}{B}.
     $$
     
-    结合前文的 [几何解释](#几何解释) 可知，只要后面的常数项小于 $1$，那么满足这个不等式的整点 $(\Delta x,\Delta y)$ 中横坐标最小的，一定对应着某个上中间分数．这是因为它是所有分母不超过它的分母的分数中，从上方逼近某个实数效果最好的，这只能是上中间分数．而每次添加增量后，都会导致 $\Delta y$ 的上界变得更紧，这意味着必须考察分母更大的上中间分数．
+    Kết hợp với [Giải thích hình học](#giai-thich-hinh-hoc) ở trên, chỉ cần số hạng hằng số phía sau nhỏ hơn $1$, thì trong các điểm nguyên $(\Delta x,\Delta y)$ thỏa mãn bất đẳng thức này, điểm có hoành độ nhỏ nhất nhất định tương ứng với một phân số trung gian trên nào đó. Điều này là vì nó là phân số xấp xỉ một số thực từ phía trên tốt nhất trong tất cả các phân số có mẫu số không vượt quá mẫu số của nó, và điều đó chỉ có thể là phân số trung gian trên. Và mỗi lần sau khi cộng thêm bước tăng, đều làm cho cận trên của $\Delta y$ trở nên chặt hơn, điều này có nghĩa là phải khảo sát phân số trung gian trên có mẫu số lớn hơn.
     
-    仿照上一个例题的思路．分母从小到大考察所有上中间分数，如果能够找到横坐标和纵坐标都不越界的上中间分数，就添加进去，并更新相应的上界．当所有可行的上中间分数都添加结束后，得到的就是最优解．相较于之前，这个题目需要同时保证横纵坐标都不越界，需要格外注意．基于和上一个例题类似的论述，不过这次是使用 $B\Delta y-A\Delta x$ 代替之前的 $\Delta x$，可以说明这个算法的复杂度是 $O(\log\min\{A,B\})$ 的．
+    Làm theo ý tưởng của bài tập ví dụ trước. Khảo sát tất cả các phân số trung gian trên theo thứ tự mẫu số từ nhỏ đến lớn; nếu tìm được phân số trung gian trên có cả hoành độ và tung độ đều không vượt quá giới hạn, thì cộng vào và cập nhật cận trên tương ứng. Khi đã cộng xong tất cả các phân số trung gian trên khả dĩ, kết quả thu được chính là nghiệm tối ưu. So với bài trước, bài toán này cần đồng thời đảm bảo cả hoành độ và tung độ đều không vượt giới hạn, cần đặc biệt lưu ý. Dựa trên lập luận tương tự bài tập ví dụ trước, nhưng lần này dùng $B\Delta y-A\Delta x$ thay cho $\Delta x$ trước đó, có thể chứng minh độ phức tạp của thuật toán này là $O(\log\min\{A,B\})$.
     
     === "C++"
         ```cpp
@@ -1781,14 +1779,14 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
         ```
 
 ???+ example "[June Challenge 2017 - Euler Sum](https://www.codechef.com/problems/ES)"
-    求 $\sum\limits_{x=1}^N \lfloor \mathrm{e}x \rfloor$ 的值，其中，$\mathrm{e}$ 是自然对数的底．
+    Tính giá trị của $\sum\limits_{x=1}^N \lfloor \mathrm{e}x \rfloor$, trong đó $\mathrm{e}$ là cơ số của logarit tự nhiên.
     
-    提示：$\mathrm{e} = [2,1,2,1,1,4,1,1,6,1,\ldots,1,2n,1, \ldots]$．[^continued-fraction-of-e]
+    Gợi ý: $\mathrm{e} = [2,1,2,1,1,4,1,1,6,1,\ldots,1,2n,1, \ldots]$.[^continued-fraction-of-e]
 
-??? note "解答"
-    这个和等于集合 $\{(x,y):1\le x\le N,1\le y\le\mathrm{e}x\}$ 中的整点个数．在构建完直线 $y=\mathrm{e}x$ 下的整点的凸包后，可以使用 [Pick 定理](../../geometry/pick.md) 计算整点个数．时间复杂度为 $O(\log N)$．
+??? note "Lời giải"
+    Tổng này bằng số điểm nguyên trong tập hợp $\{(x,y):1\le x\le N,1\le y\le\mathrm{e}x\}$. Sau khi dựng xong bao lồi của các điểm nguyên nằm dưới đường thẳng $y=\mathrm{e}x$, có thể dùng [định lý Pick](../../geometry/pick.md) để tính số điểm nguyên. Độ phức tạp thời gian là $O(\log N)$.
     
-    原问题要求 $N \le 10^{4000}$．此处 C++ 代码仅作示意，并没有实现高精度计算类．
+    Đề bài gốc yêu cầu $N \le 10^{4000}$. Đoạn mã C++ ở đây chỉ mang tính minh họa, chưa cài đặt lớp tính toán số nguyên lớn.
     
     === "C++"
         ```cpp
@@ -1801,17 +1799,17 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
         ```
 
 ???+ example "[NAIPC 2019 - It's a Mod, Mod, Mod, Mod World](https://open.kattis.com/problems/itsamodmodmodmodworld)"
-    给定正整数 $p,q,n$，求 $\sum\limits_{i=1}^n [pi \bmod q]$ 的值．
+    Cho các số nguyên dương $p,q,n$, tính giá trị của $\sum\limits_{i=1}^n [pi \bmod q]$.
 
-??? note "解答"
-    因为和式可以变形为
+??? note "Lời giải"
+    Vì tổng có thể biến đổi thành
     
     $$
     \sum_{i=1}^n [pi \bmod q] 
     =\sum_{i=1}^n\left(pi - q\left\lfloor\dfrac{pi}{q}\right\rfloor\right) = \dfrac{pn(n+1)}{2} - q\sum_{i=1}^n\left\lfloor\dfrac{p}{q}i\right\rfloor,
     $$
     
-    这个问题可以转化为上一个问题，只要用 $\dfrac{p}{q}$ 替代 $\mathrm{e}$ 即可．单次查询的时间复杂度为 $O(\log\min\{p,q\})$．
+    bài toán này có thể quy về bài toán trước, chỉ cần thay $\mathrm{e}$ bằng $\dfrac{p}{q}$ là được. Độ phức tạp thời gian cho một lần truy vấn là $O(\log\min\{p,q\})$.
     
     === "C++"
         ```cpp
@@ -1824,12 +1822,12 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
         ```
 
 ???+ example "[Library Checker - Sum of Floor of Linear](https://judge.yosupo.jp/problem/sum_of_floor_of_linear)"
-    给定正整数 $N,M,A,B$，求 $\displaystyle\sum_{i=0}^{N-1} \left\lfloor \dfrac{A \cdot i + B}{M} \right\rfloor$ 的值．
+    Cho các số nguyên dương $N,M,A,B$, tính giá trị của $\displaystyle\sum_{i=0}^{N-1} \left\lfloor \dfrac{A \cdot i + B}{M} \right\rfloor$.
 
-??? note "解答"
-    这是到目前为止最为复杂的题目．它可以通过 [类欧几里得算法](./euclidean.md) 计算．此处给出基于连分数的算法，时间复杂度是 $O(\log\min\{A,M\})$．
+??? note "Lời giải"
+    Đây là bài toán phức tạp nhất tính đến hiện tại. Nó có thể tính bằng [thuật toán tựa Euclid](./euclidean.md). Ở đây đưa ra thuật toán dựa trên liên phân số, độ phức tạp thời gian là $O(\log\min\{A,M\})$.
     
-    可以通过构造直线 $y=\dfrac{Ax+B}{M}$ 以下且 $0\le x< N$ 的全部整点的凸包，并用 Pick 定理计算整点的个数．之前已经解决 $B=0$ 的情形．对于一般的情形，可以分为两步进行．首先通过添加上中间分数来逐步接近直线（即第二个例题），直到找到最接近直线的点，再通过添加下中间分数来逐步远离直线（即第一个例题）．
+    Có thể dựng bao lồi của toàn bộ các điểm nguyên nằm dưới đường thẳng $y=\dfrac{Ax+B}{M}$ và thỏa mãn $0\le x< N$, rồi dùng định lý Pick để tính số điểm nguyên. Trước đó đã giải quyết trường hợp $B=0$. Đối với trường hợp tổng quát, có thể chia làm hai bước. Trước tiên thêm phân số trung gian trên để tiến dần lại gần đường thẳng (tức bài tập ví dụ thứ hai) cho đến khi tìm được điểm gần đường thẳng nhất, sau đó thêm phân số trung gian dưới để tiến dần ra xa đường thẳng (tức bài tập ví dụ thứ nhất).
     
     === "C++"
         ```cpp
@@ -1842,18 +1840,18 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
         ```
 
 ???+ example "[OKC 2 - From Modular to Rational](https://codeforces.com/gym/102354/problem/I)"
-    有个未知的有理数 $\dfrac{p}{q}$ 且 $1\le p, q\le 10^9$，可以询问对某个素数 $m\in[10^9,10^{12}]$ 取模后的 $pq^{-1}$ 的值．请在不超过十次询问内确定 $p$ 和 $q$ 的值．
+    Có một số hữu tỷ chưa biết $\dfrac{p}{q}$ với $1\le p, q\le 10^9$, có thể hỏi giá trị của $pq^{-1}$ sau khi lấy modulo theo một số nguyên tố $m\in[10^9,10^{12}]$. Hãy xác định giá trị của $p$ và $q$ trong không quá 10 lần hỏi.
     
-    这个问题等价于找到 $[1,n]$ 中使得 $rx\bmod m$ 最小的 $x$，其中 $r$ 为 $pq^{-1}$ 对 $m$ 取模的结果，$n=10^9$．
+    Bài toán này tương đương với việc tìm $x$ trong $[1,n]$ sao cho $rx\bmod m$ nhỏ nhất, trong đó $r$ là kết quả của $pq^{-1}$ modulo $m$, và $n=10^9$.
 
-??? note "解答"
-    根据 [中国剩余定理](./crt.md)，询问对多个素数取模后的结果，相当于询问对这些素数的乘积取模的结果．因此，本题可以看作是询问分数对足够大的模数 $m$ 取模后的结果，要求确定分数的分子和分母．
+??? note "Lời giải"
+    Theo [Định lý số dư Trung Hoa](./crt.md), việc hỏi kết quả lấy modulo theo nhiều số nguyên tố tương đương với việc hỏi kết quả lấy modulo theo tích của các số nguyên tố đó. Do đó, bài toán này có thể coi là hỏi kết quả của phân số sau khi lấy modulo theo một modulo $m$ đủ lớn, yêu cầu xác định tử số và mẫu số của phân số.
     
-    对于某个模数 $m$，使得 $qr\equiv p\pmod m$ 成立的数对 $(p,q)$ 可能并不唯一．假设 $(p_1,q_1)$ 和 $(p_2,q_2)$ 都可以使得这个等式成立，那么必然有 $(p_1q_2-p_2q_1)r\equiv 0\pmod m$．根据 $r$ 的构造可知，$r$ 与 $m$ 互素，所以 $p_1q_2-p_2q_1\equiv 0\pmod m$，亦即 $m\mid(p_1q_2-p_2q_1)$．如果 $p_1q_2-p_2q_1$ 不为零，那么它的绝对值至少是 $m$．问题中限制了 $p,q\in[1,10^9]$，这意味着这个差值不应该超过 $10^{18}$，因此只要取 $m>10^{18}$ 就可以保证求出的 $(p,q)$ 是唯一的．
+    Với một modulo $m$ nào đó, cặp số $(p,q)$ thỏa mãn $qr\equiv p\pmod m$ có thể không duy nhất. Giả sử cả $(p_1,q_1)$ và $(p_2,q_2)$ đều thỏa mãn đồng dư thức này, thì tất yếu có $(p_1q_2-p_2q_1)r\equiv 0\pmod m$. Theo cách tạo $r$, ta biết $r$ nguyên tố cùng nhau với $m$, nên $p_1q_2-p_2q_1\equiv 0\pmod m$, tức là $m\mid(p_1q_2-p_2q_1)$. Nếu $p_1q_2-p_2q_1$ khác 0, thì giá trị tuyệt đối của nó ít nhất phải là $m$. Đề bài giới hạn $p,q\in[1,10^9]$, điều này có nghĩa là hiệu số này không vượt quá $10^{18}$, do đó chỉ cần lấy $m>10^{18}$ là có thể đảm bảo $(p,q)$ tìm được là duy nhất.
     
-    现在的问题归结为，给定模数 $m$ 和余数 $r$，求不超过 $n$ 的正整数对 $(p,q)$ 使得 $qr\equiv p\pmod m$．在已知这样的解是唯一的情况下，其实只要找到 $q\in[1,n]$ 时使得 $qr\bmod m$ 最小的 $q$ 即可，因为此时有且仅有一个 $q$ 使得余数不超过 $n$．这正是前面提到的等价表述．
+    Bài toán bây giờ quy về: cho modulo $m$ và số dư $r$, tìm cặp số nguyên dương $(p,q)$ không vượt quá $n$ sao cho $qr\equiv p\pmod m$. Trong trường hợp đã biết nghiệm như vậy là duy nhất, thực chất chỉ cần tìm $q\in[1,n]$ sao cho $qr\bmod m$ nhỏ nhất là được, vì lúc này có duy nhất một $q$ sao cho số dư không vượt quá $n$. Đây chính là phát biểu tương đương đã nhắc đến ở trên.
     
-    在 $(q,k)$ 所在的平面坐标系内，这相当于要找到 $q\in[1,n]$ 时在直线 $qr-km=0$ 下方最接近它的整点，因为余数 $qr\bmod m$ 就正比于整点与直线的距离．结合前文的 [几何解释](#几何解释) 可知，这样的整点必然对应着有理分数 $\dfrac{r}{m}$ 的某个下中间分数．算法复杂度是 $O(\log\min\{r,m\})$．
+    Trong hệ tọa độ phẳng $(q,k)$, điều này tương đương với việc tìm điểm nguyên nằm dưới đường thẳng $qr-km=0$ và gần nó nhất khi $q\in[1,n]$, vì số dư $qr\bmod m$ tỷ lệ thuận với khoảng cách từ điểm nguyên đến đường thẳng. Kết hợp với [Giải thích hình học](#giai-thich-hinh-hoc) ở trên, điểm nguyên như vậy tất yếu tương ứng với một phân số trung gian dưới nào đó của phân số hữu tỷ $\dfrac{r}{m}$. Độ phức tạp thuật toán là $O(\log\min\{r,m\})$.
     
     === "C++"
         ```cpp
@@ -1865,7 +1863,7 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
         --8<-- "docs/math/code/continued-fraction/recover-fraction.py:core"
         ```
 
-## 习题
+## Bài tập tự luyện
 
 -   [UVa OJ - Continued Fractions](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=775)
 -   [ProjectEuler+ #64: Odd period square roots](https://www.hackerrank.com/contests/projecteuler/challenges/euler064/problem)
@@ -1879,34 +1877,34 @@ Galois 定理揭示了纯二次不尽根（pure quadratic surd）——即形如
 -   [Luogu P5179. Fraction](https://www.luogu.com.cn/problem/P5179)
 -   [Luogu P7739. \[NOI2021\] 密码箱](https://www.luogu.com.cn/problem/P7739)
 
-## 参考文献与拓展阅读
+## Tài liệu tham khảo và đọc thêm
 
 -   Hardy, G. H., Wright, E. M., Heath-Brown, R., & Silverman, J. (2008). An Introduction to the Theory of Numbers. Oxford Mathematics.
--   朱尧辰，王连祥《丢番图逼近引论》
--   [FatFish 的博客 - 连分数入门](https://chaoli.club/index.php/2756)
+-   Chu Nghiêu Thần, Vương Liên Tường《Dẫn luận Xấp xỉ Diophantine》(*丢番图逼近引论*)
+-   [Blog của FatFish - Nhập môn Liên phân số](https://chaoli.club/index.php/2756)
 -   [Simple continued fraction - Wikipedia](https://en.wikipedia.org/wiki/Simple_continued_fraction)
 -   [Periodic continued fraction - Wikipedia](https://en.wikipedia.org/wiki/Periodic_continued_fraction)
 -   [Gosper's original notes on continued fraction arithmetic algorithms](https://perl.plover.com/yak/cftalk/INFO/gosper.txt)
 -   [Understanding Bill Gosper's continued fraction arithmetic (implemented in Python)](https://hsinhaoyu.github.io/cont_frac/)
 
-**本页面主要内容译自博文 [Continued fractions](https://cp-algorithms.com/algebra/continued-fractions.html)，版权协议为 CC-BY-SA 4.0，内容有改动．**
+**Nội dung chính của trang này được dịch từ bài viết [Continued fractions](https://cp-algorithms.com/algebra/continued-fractions.html), theo giấy phép bản quyền CC-BY-SA 4.0, có chỉnh sửa.**
 
-[^one-representation]: 自然数 $1$ 只有非标准表示：$1=[1]=[0,1]$．
+[^one-representation]: Số tự nhiên $1$ chỉ có biểu diễn không chuẩn: $1=[1]=[0,1]$.
 
-[^continuant]: 译名来自张明尧、张凡翻译的《具体数学》第 6.7 节．
+[^continuant]: Thuật ngữ dịch tham khảo từ bản dịch tiếng Trung của Trương Minh Nghiêu, Trương Phàm cho cuốn *Concrete Mathematics* (《具体数学》), mục 6.7.
 
 [^heilbronn]: [H. Heilbronn, On the Average Length of a Class of Finite Continued Fractions, 1969.](https://link.springer.com/chapter/10.1007/978-1-4615-4819-5_7)
 
-[^sqrt5]: 此时不能默认既约分数 $\dfrac{p}{q}$ 一定是渐近分数，虽然 Legendre 定理表明 $\dfrac{p}{q}$ 确实只能是某个渐近分数．对于渐近分数的情形，可以从渐近分数逼近实数的误差入手证明．
+[^sqrt5]: Lúc này không thể mặc định phân số tối giản $\dfrac{p}{q}$ nhất định là giản phân, mặc dù định lý Legendre chỉ ra rằng $\dfrac{p}{q}$ quả thực chỉ có thể là một giản phân nào đó. Đối với trường hợp giản phân, có thể chứng minh bắt đầu từ sai số khi dùng giản phân xấp xỉ số thực.
 
-[^semi-range]: 不同文献可能对此处的 $t$ 的取值范围是否包括端点有不同的处理．
+[^semi-range]: Các tài liệu khác nhau có thể có cách xử lý khác nhau về việc phạm vi giá trị của $t$ ở đây có bao gồm các đầu mút hay không.
 
-[^semiconvergent]: $t=0$ 时，应理解为形式连分数，相当于截断到连分数的倒数第二项．
+[^semiconvergent]: Khi $t=0$, cần hiểu là liên phân số hình thức, tương đương với việc cắt cụt đến hạng tử áp chót của liên phân số.
 
-[^nose-stretching]: 此说法并非专业术语．可能转译自俄文文献 [ЦЕПНЫЕ ДРОБИ](https://old.mccme.ru/free-books/mmmf-lectures/book.14-full.pdf)，在 Алгоритм «вытягивания носов» 一节．
+[^nose-stretching]: Cách gọi này không phải thuật ngữ chuyên ngành. Có thể được dịch lại từ tài liệu tiếng Nga [ЦЕПНЫЕ ДРОБИ](https://old.mccme.ru/free-books/mmmf-lectures/book.14-full.pdf), trong mục Алгоритм «вытягивания носов».
 
-[^pgl2]: 这些性质表明，全体分式线性变换的群同构于 [射影线性群](https://en.wikipedia.org/wiki/Projective_linear_group)  $PGL_2(\mathbf R)$．
+[^pgl2]: Các tính chất này cho thấy nhóm tất cả các biến đổi tuyến tính phân thức đẳng cấu với [nhóm tuyến tính xạ ảnh](https://en.wikipedia.org/wiki/Projective_linear_group) $PGL_2(\mathbf R)$.
 
-[^period-surd]: 证明见 [维基百科页面](https://en.wikipedia.org/wiki/Periodic_continued_fraction#Length_of_the_repeating_block) 的参考文献．
+[^period-surd]: Chứng minh xem tại tài liệu tham khảo trên [trang Wikipedia](https://en.wikipedia.org/wiki/Periodic_continued_fraction#Length_of_the_repeating_block).
 
-[^continued-fraction-of-e]: 关于自然对数的底 $\mathrm{e}$ 的连分数展开的证明可以参考 [此处](https://proofwiki.org/wiki/Continued_Fraction_Expansion_of_Euler%27s_Number)．
+[^continued-fraction-of-e]: Về chứng minh khai triển liên phân số của cơ số logarit tự nhiên $\mathrm{e}$, có thể tham khảo [tại đây](https://proofwiki.org/wiki/Continued_Fraction_Expansion_of_Euler%27s_Number).

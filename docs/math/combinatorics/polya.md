@@ -1,74 +1,74 @@
 author: Wajov, Early0v0, Enter-tainer, Great-designer, iamtwz, Ir1d, MegaOwIer, mgt, StudyingFather, Tiphereth-A, warzone-oier, Xeonacid, c-forrest
 
-前置知识：[置换和排列](../permutation.md)
+Kiến thức tiên quyết: [Hoán vị và chỉnh hợp](../permutation.md)
 
-## 引入
+## Giới thiệu
 
-Pólya 计数原理通常用来解决一些涉及「本质不同」的计数问题．
+Định lý đếm Pólya thường được dùng để giải quyết các bài toán đếm liên quan đến tính "khác nhau về bản chất".
 
-???+ info "本文可能涉及群论的相关内容"
-    本文可能涉及到群论的相关内容．本文会对涉及到的群论概念做简单的解释，以便于不熟悉相关内容的读者理解和应用 Pólya 计数原理．关于群论的内容，严格的表述和讨论请参考 [抽象代数基本概念](../algebra/basic.md)、[群论](../algebra/group-theory.md) 等章节．
+???+ info "Bài viết này có thể liên quan đến lý thuyết nhóm"
+    Bài viết này có thể đề cập đến các nội dung về lý thuyết nhóm. Chúng tôi sẽ giải thích ngắn gọn các khái niệm lý thuyết nhóm có liên quan để những độc giả chưa quen thuộc vẫn có thể hiểu và áp dụng định lý đếm Pólya. Đối với các trình bày và thảo luận chặt chẽ hơn về lý thuyết nhóm, vui lòng tham khảo các chương [Khái niệm cơ bản về đại số trừu tượng](../algebra/basic.md), [Lý thuyết nhóm](../algebra/group-theory.md), v.v.
 
-??? info "「空间对称群」、「对称群」与「置换群」"
-    本文中将不可避免地同时使用这三类群的名字．尽管可能很容易造成混淆，但它们确实代指不同的概念．给定几何结构，它上面的对称操作指的是能够使它与它自身重合的几何变换，而空间对称群（symmetry group）就是这些对称操作的集合．对称群（symmetric group）是给定集合上的全体置换的集合．置换群（permutation group）则是对称群的子群，即一些（未必是全体）置换构成的群．后文会解释如何将给定几何结构的空间对称群表示成置换群的形式，并用于计数问题．
+??? info "«Nhóm đối xứng không gian», «Nhóm đối xứng» và «Nhóm hoán vị»"
+    Trong bài viết này, chúng ta sẽ không thể tránh khỏi việc sử dụng đồng thời tên của ba loại nhóm này. Mặc dù rất dễ gây nhầm lẫn, nhưng chúng thực sự chỉ các khái niệm khác nhau. Với một cấu trúc hình học cho trước, các phép đối xứng trên đó là các phép biến đổi hình học đưa cấu trúc đó về trùng với chính nó, và nhóm đối xứng không gian (symmetry group) là tập hợp tất cả các phép đối xứng này. Nhóm đối xứng (symmetric group) là tập hợp tất cả các phép thế trên một tập hợp cho trước. Nhóm hoán vị (permutation group) là một nhóm con của nhóm đối xứng, tức là một nhóm được tạo thành từ một số (không nhất thiết là tất cả) phép thế. Phần sau sẽ giải thích cách biểu diễn nhóm đối xứng không gian của một cấu trúc hình học dưới dạng nhóm hoán vị và sử dụng nó cho các bài toán đếm.
 
-## Burnside 引理
+## Bổ đề Burnside
 
-相关阅读：[Burnside 引理](../algebra/group-theory.md#burnside-引理)
+Đọc thêm: [Bổ đề Burnside](../algebra/group-theory.md#burnside-引理)
 
-Pólya 计数原理是 Burnside 引理的应用和推广．在介绍 Pólya 计数原理之前，需要先简单地回顾 Burnside 引理的内容．
+Định lý đếm Pólya là ứng dụng và mở rộng của bổ đề Burnside. Trước khi giới thiệu định lý đếm Pólya, ta cần ôn lại ngắn gọn nội dung của bổ đề Burnside.
 
-为了总结出一般的规律，首先考虑简单的例子．
+Để rút ra quy luật tổng quát, trước tiên hãy xem xét một ví dụ đơn giản.
 
-???+ example "项链染色"
-    现在有一串共四个珠子的项链，每个珠子可以是红色或者蓝色，计算共有几种本质不同的项链．（如果两种染色的结果可以通过旋转项链重合，就认为是相同的．）
+???+ example "Tô màu vòng cổ"
+    Có một chiếc vòng cổ gồm 4 hạt, mỗi hạt có thể có màu đỏ hoặc màu xanh lam. Hãy tính số cách tạo ra các chiếc vòng cổ khác nhau về bản chất. (Hai cách tô màu được coi là giống nhau nếu chúng có thể trùng khít lên nhau thông qua việc xoay vòng cổ.)
 
-??? example "解答和分析"
-    这个问题足够简单，可以直接枚举求解．珠子共计 $4$ 个，每个珠子可以染 $2$ 种颜色，所以，项链所有可能的染色方案共计 $2^4=16$ 种．将可以通过旋转相互得到的分到一组，共计 $6$ 组，如下图所示．（其中，单个染色方案的编码表示了自左下角的珠子开始顺时针染的颜色，$B$ 表示蓝色，$R$ 表示红色；分到同一组的染色方案的编码有着相同的背景颜色．）
+??? example "Lời giải và phân tích"
+    Bài toán này đủ đơn giản để có thể giải trực tiếp bằng cách duyệt. Có tổng cộng $4$ hạt, mỗi hạt có thể tô $2$ màu, vì vậy có tổng cộng $2^4=16$ cách tô màu cho chiếc vòng cổ. Gom các cách tô màu có thể chuyển hóa cho nhau thông qua phép xoay vào cùng một nhóm, ta thu được tổng cộng $6$ nhóm như hình dưới đây. (Trong đó, mã của mỗi cách tô màu biểu thị màu sắc theo chiều kim đồng hồ bắt đầu từ hạt ở góc dưới bên trái, $B$ là màu xanh lam, $R$ là màu đỏ; các cách tô màu thuộc cùng một nhóm có cùng màu nền.)
     
-    ![项链染色](../images/necklaces.svg)
+    ![Tô màu vòng cổ](../images/necklaces.svg)
     
-    从这个例子中可以看到，要计算本质不同的染色的种类数，关键其实是知道每种本质相同的染色对应几种不同的染色方案．也就是说，要搞清楚上图中每个分组的大小．
+    Từ ví dụ này có thể thấy, để tính số loại cách tô màu khác nhau về bản chất, điều cốt lõi thực chất là biết mỗi loại cách tô giống nhau về bản chất tương ứng với bao nhiêu cách tô màu khác nhau. Nói cách khác, cần xác định rõ kích thước của mỗi nhóm trong hình trên.
     
-    染色方案分在同一组，当且仅当它们能通过旋转操作互相转化．共有 $4$ 种旋转操作，即
+    Các cách tô màu được xếp vào cùng một nhóm khi và chỉ khi chúng có thể biến đổi qua lại thông qua phép xoay. Có tổng cộng $4$ phép xoay, tức là
     
     $$
     G=\{r_0,r_1,r_2,r_3\},
     $$
     
-    分别表示旋转 $0,1,2,3$ 次．旋转 $0$ 次就是原地不动．
+    lần lượt biểu thị việc xoay $0,1,2,3$ lần. Xoay $0$ lần nghĩa là giữ nguyên tại chỗ.
     
-    首先看染色方案 $RRBB$ 所在的分组．对它施加这四种操作，将分别得到
+    Trước tiên xét nhóm chứa cách tô màu $RRBB$. Áp dụng bốn phép toán này lên nó, ta lần lượt thu được
     
     $$
     RRBB, RBBR, BBRR, BRRB.
     $$
     
-    四种染色方案互不相同，因此这个组就有 $4$ 个元素．
+    Bốn cách tô màu này đôi một khác nhau, do đó nhóm này có $4$ phần tử.
     
-    再看染色方案 $BRBR$ 所在的分组．对它同样施加这四种操作，将分别得到
+    Tiếp theo xét nhóm chứa cách tô màu $BRBR$. Tương tự áp dụng bốn phép toán lên nó, ta lần lượt thu được
     
     $$
     BRBR, RBRB, BRBR, RBRB.
     $$
     
-    此时，旋转两次的结果和不旋转的结果是一致的，旋转三次和旋转一次的结果是一致的．所以，这个组就有 $2$ 个元素．
+    Lúc này, kết quả của việc xoay hai lần trùng với kết quả không xoay, còn xoay ba lần trùng với xoay một lần. Vì vậy, nhóm này chỉ có $2$ phần tử.
     
-    最后看染色方案 $BBBB$ 和 $RRRR$ 所在的分组．对它们施加四种操作得到的结果都是它们自身．因而，每个组就只有 $1$ 个元素．
+    Cuối cùng xét nhóm chứa $BBBB$ và $RRRR$. Áp dụng cả bốn phép toán lên chúng đều thu được chính chúng. Do đó, mỗi nhóm này chỉ có $1$ phần tử.
     
-    如果用 $x$ 表示染色方案，$Gx$ 表示对染色方案 $x$ 操作后能够得到的颜色编码的集合，那么从上面的例子可以总结出一个规律，那就是 $G$ 的操作对于 $x$ 的影响存在某种「周期性」．
+    Nếu dùng $x$ để biểu thị một cách tô màu và $Gx$ để biểu thị tập hợp các mã màu có thể thu được sau khi tác động lên $x$, thì từ ví dụ trên có thể rút ra một quy luật: tác động của $G$ lên $x$ tồn tại một "tính tuần hoàn" nhất định.
     
-    设 $|G|$ 表示操作的总个数，这种影响的「周期性」意味着，如果有 $m$ 个不同的 $G$ 中的操作将染色方案 $x$ 变换到它自身，那么 $x$ 在这些操作下的结果就会重复出现 $m$ 次．因而，染色方案 $x$ 在这些操作下共计有 $|G|/m$ 种不同的结果，这也就是 $x$ 所在分组的大小．
+    Giả sử $|G|$ là tổng số phép toán; "tính tuần hoàn" của tác động này có nghĩa là nếu có $m$ phép toán khác nhau trong $G$ biến đổi cách tô màu $x$ thành chính nó, thì kết quả của $x$ dưới các phép toán này sẽ lặp lại $m$ lần. Do đó, cách tô màu $x$ dưới các phép toán này có tổng cộng $|G|/m$ kết quả khác nhau, và đây chính là kích thước của nhóm chứa $x$.
     
-    这个例子中，因为只有旋转零次 $r_0$ 才能够将 $RRBB$ 变换到它自身，所以，它所在分组的大小等于 $4/1=4$；而旋转零次 $r_0$ 和两次 $r_2$ 都能将 $BRBR$ 变换到它自身，所以，它所在分组的大小等于 $4/2=2$；无论旋转几次都能将 $BBBB$ 变换到它自身，所以，它所在分组的大小就是 $4/4=1$．
+    Trong ví dụ này, vì chỉ có phép xoay không lần $r_0$ mới có thể biến $RRBB$ thành chính nó, nên kích thước nhóm chứa nó bằng $4/1=4$; còn phép xoay không lần $r_0$ và hai lần $r_2$ đều biến $BRBR$ thành chính nó, nên kích thước nhóm chứa nó bằng $4/2=2$; bất kể xoay bao nhiêu lần đều biến $BBBB$ thành chính nó, nên kích thước nhóm chứa nó là $4/4=1$.
     
-    在下面的叙述中，用 $G_x$ 表示能够将 $x$ 变换到它自身的操作的集合，所以，$|G_x|$ 就是上面的 $m$．此时，$x$ 所在分组大小是 $|G|/|G_x|$．要计算染色方案的分组的数目，只需要穷举所有可能的染色方案 $x\in X$，对所在分组大小为 $|Gx|$ 的染色方案 $x$ 赋以权重 $1/|Gx|$，就能够将分组的数目表达为
+    Trong phần trình bày dưới đây, ký hiệu $G_x$ là tập hợp các phép toán có thể biến $x$ thành chính nó, do đó $|G_x|$ chính là $m$ ở trên. Lúc này, kích thước nhóm chứa $x$ là $|G|/|G_x|$. Để tính số lượng nhóm các cách tô màu, ta chỉ cần duyệt qua mọi cách tô màu có thể $x\in X$, gán cho mỗi cách tô màu $x$ (thuộc nhóm có kích thước $|Gx|$) trọng số $1/|Gx|$, khi đó số lượng nhóm có thể biểu diễn là
     
     $$
     |X/G|=\sum_{x\in X}\frac{1}{|Gx|}=\sum_{x\in X}\frac{|G_x|}{|G|}.
     $$
     
-    现在这个式子的形式并不便于应用．记 $gx$ 是对染色方案 $x\in X$ 应用操作 $g\in G$ 的结果，那么上面描述的集合 $G_x$ 就是 $\{g\in G:gx=x\}$，所以交换求和顺序就有
+    Hiện tại dạng của biểu thức này chưa thuận tiện để áp dụng. Ký hiệu $gx$ là kết quả khi áp dụng phép toán $g\in G$ lên cách tô màu $x\in X$, khi đó tập $G_x$ mô tả ở trên chính là $\{g\in G:gx=x\}$, vì vậy đổi thứ tự lấy tổng ta có
     
     $$
     \begin{aligned}
@@ -81,188 +81,188 @@ Pólya 计数原理是 Burnside 引理的应用和推广．在介绍 Pólya 计�
     \end{aligned}
     $$
     
-    其中 $[\cdot]$ 为 Iverson 括号．交换求和记号的结果中，$X^g=\{x\in X:gx=x\}$ 是指在操作 $g$ 下保持不变的染色方案 $x$ 的集合．简言之，它是操作 $g$ 的不动点．
+    Trong đó $[\cdot]$ là dấu ngoặc Iverson. Trong kết quả sau khi đổi thứ tự lấy tổng, $X^g=\{x\in X:gx=x\}$ là tập hợp các cách tô màu $x$ bất biến dưới tác động của phép toán $g$. Nói ngắn gọn, đó là các điểm bất động của phép toán $g$.
     
-    在这些讨论之后，现在可以将分组的个数写作
+    Sau các lập luận trên, giờ ta có thể viết số lượng nhóm là
     
     $$
     |X/G|=\frac{1}{|G|}\sum_{g\in G}|X^g|.
     $$
     
-    也就是说，分组的个数是各种旋转操作的不动点的平均个数．
+    Tức là, số lượng nhóm bằng trung bình cộng số điểm bất động của các phép xoay.
     
-    作为这个结果的应用，再次计算项链染色的个数．这些旋转操作的不动点可以列举如下．
+    Áp dụng kết quả này để tính lại số cách tô màu vòng cổ. Các điểm bất động của những phép xoay này có thể liệt kê như sau.
     
-    |  操作 |           不动点          |
+    | Thao tác |      Điểm bất động        |
     | :---: | :-----------------------: |
     | $r_0$ |            $X$            |
     | $r_1$ |      $\{BBBB,RRRR\}$      |
     | $r_2$ | $\{BBBB,BRBR,RBRB,RRRR\}$ |
     | $r_3$ |      $\{BBBB,RRRR\}$      |
     
-    因而，分组的个数就等于
+    Do đó, số lượng nhóm bằng
     
     $$
     \frac{16+2+4+2}{4} = 6.
     $$
     
-    这样就得到了前面的结果．
+    Như vậy ta đã thu được kết quả như trước.
 
-从这个例子中，可以归纳出一般的结果，用于求解这类计数问题．为了方便讨论，本文考虑的情景是染色问题，当然也可以应用到别的情景上去，后文会提供相应的例子．
+Từ ví dụ này, ta có thể khái quát thành kết quả tổng quát để giải các bài toán đếm dạng này. Để thuận tiện cho việc thảo luận, bối cảnh được xét trong bài là bài toán tô màu, tất nhiên nó cũng có thể áp dụng cho các bối cảnh khác, phần sau sẽ cung cấp các ví dụ tương ứng.
 
-染色问题是说，给定某个结构，在它的每个可以染色的对象（例如元素、顶点、边等）上染色，会得到不同的染色方案．这个结构拥有某种对称性，使得看似不同的染色方案在经过一系列对称操作后能够互相转化．这些能互相转化的染色方案就称为本质相同的．问题是要求解本质不同的染色的数目．
+Bài toán tô màu được phát biểu như sau: cho một cấu trúc nào đó, khi tô màu lên từng đối tượng có thể tô (ví dụ như phần tử, đỉnh, cạnh, v.v.), ta sẽ thu được các cách tô màu khác nhau. Cấu trúc này có một tính đối xứng nhất định, khiến các cách tô màu thoạt nhìn khác nhau có thể biến đổi qua lại sau một chuỗi các phép đối xứng. Những cách tô màu có thể chuyển hóa cho nhau như vậy được gọi là giống nhau về bản chất. Yêu cầu đặt ra là tìm số lượng cách tô màu khác nhau về bản chất.
 
-根据例子中的分析，要求解这样的问题，首先要讨论给定的结构都有哪些对称操作．这些对称操作的集合 $G$ 称为给定结构的空间对称群．实际应用中，大多时候无需了解群的定义，只需要能够不重不漏地讨论所有的空间对称操作就可以了．本文后面分析了几个常见的空间对称群的结构，那里解释了群的定义．
+Theo phân tích trong ví dụ, để giải bài toán như vậy, trước hết cần xét xem cấu trúc đã cho có những phép đối xứng nào. Tập hợp $G$ gồm các phép đối xứng này được gọi là nhóm đối xứng không gian của cấu trúc đã cho. Trong thực tế áp dụng, phần lớn trường hợp không cần biết định nghĩa của nhóm, chỉ cần liệt kê đầy đủ, không trùng lặp và không bỏ sót mọi phép đối xứng không gian là được. Phần sau của bài viết sẽ phân tích cấu trúc của một số nhóm đối xứng không gian thường gặp và giải thích định nghĩa của nhóm ở đó.
 
-所有染色方案的集合记作 $X$，其中的单个染色方案记作 $x$．操作 $g\in G$ 作用在染色方案 $x\in X$ 的结果是 $gx$．那么，能够通过某个操作作用在染色方案 $x$ 上的所有结果就是 $Gx=\{gx:g\in G\}$，它称为群 $G$ 作用下 $x$ 的轨道．同一轨道中的不同染色方案就是这类问题中所谓「本质相同」的．故而，所有本质不同的染色的数目，就等价于不同轨道的数目．
+Tập hợp tất cả các cách tô màu được ký hiệu là $X$, trong đó một cách tô màu đơn lẻ ký hiệu là $x$. Kết quả khi phép toán $g\in G$ tác động lên cách tô màu $x\in X$ là $gx$. Khi đó, tất cả các kết quả có thể thu được thông qua việc tác động một phép toán nào đó lên $x$ chính là $Gx=\{gx:g\in G\}$, được gọi là quỹ đạo của $x$ dưới tác động của nhóm $G$. Các cách tô màu khác nhau nằm trong cùng một quỹ đạo chính là những cách "giống nhau về bản chất" trong dạng bài toán này. Do đó, số cách tô màu khác nhau về bản chất tương đương với số lượng quỹ đạo khác nhau.
 
-例子中的分析可以推广到一般的情形．
+Phân tích trong ví dụ có thể mở rộng ra trường hợp tổng quát.
 
-???+ note "Burnside 引理"
-    给定群 $G$ 在集合 $X$ 上的作用，则所有不同的轨道的数目
+???+ note "Bổ đề Burnside"
+    Cho tác động của nhóm $G$ lên tập hợp $X$, khi đó số lượng tất cả các quỹ đạo khác nhau là
     
     $$
     |X/G|=\frac{1}{|G|}\sum_{g\in G}|X^g|.
     $$
     
-    这里，$X^g=\{x\in X:gx=x\}$ 是 $g\in G$ 的作用下的不动点集合．
+    Ở đây, $X^g=\{x\in X:gx=x\}$ là tập hợp các điểm bất động dưới tác động của $g\in G$.
 
-它的证明几乎就是照搬上面例子中的分析．但是，例子中用到了观察，即群 $G$ 在单个元素 $x$ 上的作用结果具有某种「周期性」，所以，这种周期重复的数目就等于能将 $x$ 变换到它自身的操作的数目．这个观察在一般的情形是正确的，但是因为群 $G$ 的结构可能很复杂，它的「周期性」未必是例子中呈现的那么直接．严格地表述这个观察，需要用到群论中的 [轨道稳定子定理（orbit-stabilizer theorem）](../algebra/group-theory.md#稳定化子)．
+Chứng minh của nó gần như bê nguyên phân tích trong ví dụ trên. Tuy nhiên, trong ví dụ ta đã sử dụng một nhận xét rằng kết quả tác động của nhóm $G$ lên một phần tử đơn lẻ $x$ có "tính tuần hoàn" nhất định, nên số lần lặp lại của chu kỳ này bằng số lượng phép toán có thể biến $x$ thành chính nó. Nhận xét này đúng trong trường hợp tổng quát, nhưng vì cấu trúc của nhóm $G$ có thể rất phức tạp nên "tính tuần hoàn" của nó chưa chắc đã trực quan như trong ví dụ. Để phát biểu chặt chẽ nhận xét này, cần dùng đến [Định lý quỹ đạo - ổn định hóa (orbit-stabilizer theorem)](../algebra/group-theory.md#稳定化子) trong lý thuyết nhóm.
 
-应用时，只要列举所有对称操作，并给出每个操作的不动点数目，就可以解决相应的计数问题．下面是一个稍微复杂的应用．
+Khi áp dụng, chỉ cần liệt kê mọi phép đối xứng và chỉ ra số điểm bất động của mỗi phép toán là có thể giải quyết bài toán đếm tương ứng. Dưới đây là một ứng dụng phức tạp hơn một chút.
 
-???+ example "立方体染色"
-    用三种颜色给一个立方体染色，求本质不同的方案数（经过空间旋转后相同的两种方案视为同一种）．
+???+ example "Tô màu khối lập phương"
+    Dùng ba màu để tô một khối lập phương, tìm số cách tô khác nhau về bản chất (hai cách tô giống nhau sau khi xoay trong không gian được coi là một).
 
-??? example "解答"
-    因为立方体有 $6$ 个面，每个面有 $3$ 种染色方法，所以，总共有 $3^6$ 种染色方案，即 $|X|=3^6$．记立方体的空间对称群为 $G$．
+??? example "Lời giải"
+    Vì khối lập phương có $6$ mặt, mỗi mặt có $3$ cách tô màu nên có tổng cộng $3^6$ cách tô màu, tức $|X|=3^6$. Ký hiệu nhóm đối xứng không gian của khối lập phương là $G$.
     
     ![](../images/cube.svg)
     
-    接下来分析 $G$ 中的所有操作，它们可以分为以下几类（方便起见，将立方体的六个面分别称为前、后、上、下、左、右）：
+    Tiếp theo phân tích tất cả các phép toán trong $G$, chúng có thể chia thành các loại sau (để thuận tiện, gọi sáu mặt của khối lập phương lần lượt là trước, sau, trên, dưới, trái, phải):
     
-    -   不动：即恒等变换，因为所有染色方案经过恒等变换都不变，因此它对应的 $|X^g|=3^6$；
-    -   以两个相对面的中心连线为轴的 $90^\circ$ 旋转：相对面有 $3$ 种选择，旋转的方向有 $2$ 种选择，因此这类共有 $6$ 个置换．假设选择了前、后两个面中心的连线为轴，则必须满足上、下、左、右四个面的颜色一样，才能使旋转后不变．此时，有 $3$ 个可以独立染色的区域，因此它对应的 $|X^g|=3^3$；
-    -   以两个相对面的中心连线为轴的 $180^\circ$ 旋转：相对面有 $3$ 种选择，旋转方向的选择没有影响，因此这类共有 $3$ 个置换．假设选择了前、后两个面中心的连线为轴，则必须满足上、下两个面的颜色一样，左、右两个面的颜色一样，才能使旋转后不变．此时，有 $4$ 个可以独立染色的区域，因此它对应的 $|X^g|=3^4$；
-    -   以两条相对棱的中点连线为轴的 $180^\circ$ 旋转：相对棱有 $6$ 种选择，旋转方向对置换依然没有影响，因此这类共有 $6$ 个置换．假设选择了前、上两个面的边界和下、后两个面的边界作为相对棱，则必须满足前、上两个面的颜色一样，下、后两个面的颜色一样，左、右两个面的颜色一样，才能使旋转后不变．此时，有 $3$ 个可以独立染色的区域，因此它对应的 $|X^g|=3^3$；
-    -   以两个相对顶点的连线为轴的 $120^\circ$ 旋转：相对顶点有 $4$ 种选择，旋转的方向有 $2$ 种选择，因此这类共有 $8$ 个置换．假设选择了前面的右上角和后面的左下角作为相对顶点，则必须满足前、上、右三个面的颜色一样，后、下、左三个面的颜色一样，才能使旋转后不变．此时，有 $2$ 个可以独立染色的区域，因此它对应的 $|X^g|=3^2$．
+    -   Đứng yên: tức phép biến đổi đồng nhất; vì mọi cách tô màu qua phép đồng nhất đều không đổi nên giá trị tương ứng là $|X^g|=3^6$;
+    -   Xoay $90^\circ$ quanh trục nối tâm hai mặt đối diện: có $3$ cách chọn cặp mặt đối diện, và $2$ cách chọn chiều xoay, do đó loại này có tổng cộng $6$ phép thế. Giả sử chọn đường nối tâm hai mặt trước và sau làm trục, thì phải thỏa mãn bốn mặt trên, dưới, trái, phải có cùng màu mới giữ nguyên sau khi xoay. Lúc này có $3$ vùng có thể tô màu độc lập, do đó $|X^g|=3^3$;
+    -   Xoay $180^\circ$ quanh trục nối tâm hai mặt đối diện: có $3$ cách chọn cặp mặt đối diện, chiều xoay không ảnh hưởng, do đó loại này có tổng cộng $3$ phép thế. Giả sử chọn đường nối tâm hai mặt trước và sau làm trục, thì hai mặt trên, dưới phải cùng màu và hai mặt trái, phải phải cùng màu mới giữ nguyên sau khi xoay. Lúc này có $4$ vùng có thể tô màu độc lập, do đó $|X^g|=3^4$;
+    -   Xoay $180^\circ$ quanh trục nối trung điểm hai cạnh đối diện: có $6$ cách chọn cặp cạnh đối diện, chiều xoay vẫn không ảnh hưởng, do đó loại này có tổng cộng $6$ phép thế. Giả sử chọn cạnh giao giữa mặt trước - trên và cạnh giao giữa mặt dưới - sau làm cặp cạnh đối diện, thì hai mặt trước, trên phải cùng màu, hai mặt dưới, sau phải cùng màu, và hai mặt trái, phải phải cùng màu mới giữ nguyên sau khi xoay. Lúc này có $3$ vùng có thể tô màu độc lập, do đó $|X^g|=3^3$;
+    -   Xoay $120^\circ$ quanh trục nối hai đỉnh đối diện: có $4$ cách chọn cặp đỉnh đối diện, và $2$ cách chọn chiều xoay, do đó loại này có tổng cộng $8$ phép thế. Giả sử chọn đỉnh trên bên phải của mặt trước và đỉnh dưới bên trái của mặt sau làm cặp đỉnh đối diện, thì ba mặt trước, trên, phải phải cùng màu và ba mặt sau, dưới, trái phải cùng màu mới giữ nguyên sau khi xoay. Lúc này có $2$ vùng có thể tô màu độc lập, do đó $|X^g|=3^2$.
     
-    因此，所有本质不同的染色方案数为
+    Do đó, số cách tô màu khác nhau về bản chất là
     
     $$
     \frac{1\times3^6+6\times3^3+3\times3^4+6\times3^3+8\times3^2}{1+6+3+6+8}=57.
     $$
 
-## Pólya 计数原理
+## Định lý đếm Pólya
 
-在 Burnside 引理的叙述中，并没有用到集合 $X$ 是某结构上的全部染色方案这一性质．其实，Burnside 引理的应用范围并不局限于染色计数问题．对于染色计数问题，Pólya 计数原理则提供了更为具体的计算方法．它可以看作是一般性的 Burnside 引理在染色计数问题上的应用．
+Trong phát biểu của bổ đề Burnside, không hề dùng đến tính chất tập $X$ là toàn bộ các cách tô màu trên một cấu trúc. Thực chất, phạm vi ứng dụng của bổ đề Burnside không chỉ giới hạn ở bài toán đếm cách tô màu. Đối với bài toán đếm cách tô màu, định lý đếm Pólya cung cấp một phương pháp tính toán cụ thể hơn. Có thể xem nó là ứng dụng của bổ đề Burnside tổng quát vào bài toán đếm cách tô màu.
 
-相较于 Burnside 引理，Pólya 计数原理的改进就是提供了不动点集合大小 $|X^g|$ 在染色计数问题中的具体计算方法．
+So với bổ đề Burnside, cải tiến của định lý đếm Pólya là cung cấp phương pháp tính cụ thể kích thước tập điểm bất động $|X^g|$ trong bài toán đếm cách tô màu.
 
-这一点从上面的立方体染色的例子可以直观地看出来．对于立方体的各种对称操作，它的不动点集合的大小都是 $m^{c(g)}$ 的形式，这里 $m$ 是颜色的数目，$c(g)$ 是在操作 $g$ 下可以独立染色的区域数目．这个观察在一般的情形下也是成立的，不过需要进一步明晰如何对给定的 $g$ 计算 $c(g)$ 的取值．
+Điều này có thể thấy trực quan qua ví dụ tô màu khối lập phương ở trên. Đối với mỗi phép đối xứng của khối lập phương, kích thước tập điểm bất động của nó đều có dạng $m^{c(g)}$, trong đó $m$ là số lượng màu sắc, còn $c(g)$ là số vùng có thể tô màu độc lập dưới phép toán $g$. Nhận xét này vẫn đúng trong trường hợp tổng quát, nhưng cần làm rõ hơn cách tính giá trị $c(g)$ đối với một phép toán $g$ cho trước.
 
-给某个结构选择一种染色方案，用数学语言表示，就是选择一个从这个结构的可以染色的对象（比如项链中的珠子、立方体的面等）的集合 $X$ 到颜色集合 $C$ 的映射 $f:X\rightarrow C$．因此，染色方案的集合就是 $C^X$．该结构的空间对称群 $G$ 作用在结构上，自然也连带着作用在集合 $X$ 上．这种对称操作，总对应着集合 $X$ 上的双射，即 **置换**（permutation）．[^perm-group]
+Việc chọn một cách tô màu cho cấu trúc, diễn đạt bằng ngôn ngữ toán học, chính là chọn một ánh xạ $f:X\rightarrow C$ từ tập hợp $X$ các đối tượng có thể tô màu của cấu trúc đó (như hạt của vòng cổ, mặt của khối lập phương, v.v.) vào tập màu $C$. Vì vậy, tập hợp các cách tô màu là $C^X$. Nhóm đối xứng không gian $G$ của cấu trúc tác động lên cấu trúc, tự nhiên cũng kéo theo tác động lên tập $X$. Phép đối xứng này luôn tương ứng với một song ánh trên tập $X$, tức là một **phép thế** (permutation).[^perm-group]
 
-现在分析不动点集合 $(C^X)^g$ 的结构．给定 $g$，看作 $X$ 上的置换，比照例子中的分析可以知道，如果 $X$ 中的位置 $x$ 在有限次重复操作 $g$ 之后可以移动到位置 $y$，那么，作为不动点 $f\in (C^X)^g$，必然需要满足 $f(x)=f(y)$．用上一节轨道的语言来说，因为位置 $x$ 和位置 $y$ 处于操作 $g$ 作用[^g-act]的同一个轨道上，所以它们需要染相同的颜色．用置换的语言来说，在置换 $g$ 的 [轮换分解](../permutation.md#轮换表示) 中，位置 $x$ 和位置 $y$ 处于同一轮换，故而需要染相同的颜色．轮换分解中不同的轮换的染色不必相同，可以独立染色，所以此时可以独立染色的区域数目就是 $c(g)$，即 $g$ 的轮换分解中的轮换数目．
+Bây giờ hãy phân tích cấu trúc của tập điểm bất động $(C^X)^g$. Với $g$ cho trước, xem nó như một phép thế trên $X$; đối chiếu với phân tích trong ví dụ ta có thể thấy: nếu vị trí $x$ trong $X$ sau một số hữu hạn lần lặp lại phép toán $g$ có thể di chuyển tới vị trí $y$, thì để là điểm bất động $f\in (C^X)^g$, tất yếu phải thỏa mãn $f(x)=f(y)$. Dùng ngôn ngữ quỹ đạo ở mục trước: vì vị trí $x$ và vị trí $y$ nằm trên cùng một quỹ đạo dưới tác động[^g-act] của phép toán $g$, nên chúng cần được tô cùng màu. Dùng ngôn ngữ phép thế: trong [phân rã chu trình](../permutation.md#轮换表示) của phép thế $g$, vị trí $x$ và vị trí $y$ nằm trong cùng một chu trình, do đó cần được tô cùng màu. Việc tô màu cho các chu trình khác nhau trong phân rã chu trình không nhất thiết phải giống nhau mà có thể tô độc lập, nên số vùng có thể tô màu độc lập lúc này chính là $c(g)$, tức là số lượng chu trình trong phân rã chu trình của $g$.
 
-由此，操作 $g$ 的不动点的数目就是 $|C|^{c(g)}$．将这个结论代入 Burnside 引理，就能得到无权重版本的 **Pólya 计数原理**（Pólya enumeration theorem）．
+Từ đó, số lượng điểm bất động của phép toán $g$ chính là $|C|^{c(g)}$. Thay kết luận này vào bổ đề Burnside, ta thu được **Định lý đếm Pólya** (Pólya enumeration theorem) phiên bản không trọng số.
 
-???+ note "Pólya 计数原理（无权重版本）"
-    给定群 $G$ 在集合 $X$ 上的作用和颜色集合 $C$，则不同的染色方案的数目
+???+ note "Định lý đếm Pólya (phiên bản không trọng số)"
+    Cho tác động của nhóm $G$ lên tập hợp $X$ và tập màu $C$, khi đó số lượng các cách tô màu khác nhau về bản chất là
     
     $$
     |C^X/G|=\frac{1}{|G|}\sum_{g\in G}m^{c(g)},
     $$
     
-    这里，$m$ 是颜色数目，$c(g)$ 是元素 $g\in G$ 的置换表示的轮换分解中的轮换数目．
+    trong đó $m$ là số lượng màu, $c(g)$ là số lượng chu trình trong phân rã chu trình của biểu diễn phép thế của phần tử $g\in G$.
 
-??? info "关于群 $G$ 的含义"
-    这里略微有些滥用记号．如果群 $G$ 作用在 $X$ 上，那么染色方案集合 $C^X$ 上的群作用是需要重新定义的，这里没有加以区分．
+??? info "Về ý nghĩa của nhóm $G$"
+    Ở đây ký hiệu hơi được dùng phóng khoáng một chút. Nếu nhóm $G$ tác động lên $X$, thì tác động nhóm trên tập hợp các cách tô màu $C^X$ cần được định nghĩa lại, ở đây không phân biệt rạch ròi.
 
-作为 Pólya 计数原理的简单应用，下面重新用 Pólya 计数原理计算前文的例子．
+Là một ứng dụng đơn giản của định lý đếm Pólya, dưới đây ta tính lại các ví dụ ở phần trước bằng định lý đếm Pólya.
 
-??? example "项链染色问题另解"
-    将四个珠子标号 $1\sim 4$，则例子中的群 $G$ 中的元素分别有置换表示如下：（均写作轮换分解的形式）
+??? example "Cách giải khác cho bài toán tô màu vòng cổ"
+    Đánh số bốn hạt từ $1\sim 4$, khi đó các phần tử trong nhóm $G$ của ví dụ lần lượt có biểu diễn phép thế như sau (đều viết dưới dạng phân rã chu trình):
     
-    -   旋转零次 $r_0=(1)$，共计 $4$ 个轮换（注意省略的 $1$‑轮换）；
-    -   旋转一次 $r_1=(1234)$，共计 $1$ 个轮换；
-    -   旋转两次 $r_2=(13)(24)$，共计 $2$ 个轮换；
-    -   旋转三次 $r_3=(1432)$，共计 $1$ 个轮换．
+    -   Xoay không lần $r_0=(1)$, có tổng cộng $4$ chu trình (chú ý các $1$-chu trình được viết gọn);
+    -   Xoay một lần $r_1=(1234)$, có tổng cộng $1$ chu trình;
+    -   Xoay hai lần $r_2=(13)(24)$, có tổng cộng $2$ chu trình;
+    -   Xoay ba lần $r_3=(1432)$, có tổng cộng $1$ chu trình.
     
-    因此，本质不同染色的数目是
+    Do đó, số cách tô màu khác nhau về bản chất là
     
     $$
     \frac{2^4+2^1+2^2+2^1}{4}=6.
     $$
 
-??? example "立方体染色问题另解"
-    由于前文的分析实质上已经给出了各类置换的轮换表示，只是没有用数字符号显式地书写出来，这里不再重复前文的分析．仅仅考虑以相对棱的中点连线为轴的 $180^\circ$ 旋转的情形，加以示例．将前、后、上、下、左、右六个面依次编号为 $1\sim6$，此时对应的置换是 $(13)(24)(56)$，因此 $c(g)=3$．其它类型的置换也可以类似分析，最后的计数的表达式也和上文完全一致．
+??? example "Cách giải khác cho bài toán tô màu khối lập phương"
+    Do phân tích ở phần trước thực chất đã chỉ ra biểu diễn chu trình của các loại phép thế rồi, chỉ là chưa viết tường minh bằng ký hiệu số học, nên ở đây không lặp lại phân tích trước đó. Chỉ xét trường hợp xoay $180^\circ$ quanh trục nối trung điểm hai cạnh đối diện làm ví dụ minh họa. Đánh số sáu mặt trước, sau, trên, dưới, trái, phải lần lượt là $1\sim6$, khi đó phép thế tương ứng là $(13)(24)(56)$, do đó $c(g)=3$. Các loại phép thế khác cũng có thể phân tích tương tự, biểu thức đếm cuối cùng hoàn toàn trùng khớp với phần trên.
 
-## 带权重形式的推广
+## Mở rộng dạng có trọng số
 
-无权重版本的 Pólya 计数原理只能够给出所有的本质不同的染色问题的计数，但是在处理更为精细的问题时就无能为力了．比如说，如果在上述染色问题中，给定每种可以使用的颜色的数目，就不能套用上面的 Pólya 计数公式．在实际求解这类问题时，需要再次使用 Burnside 引理加以推导；而将这些结果总结为生成函数的形式，就是带权重版本的 Pólya 计数原理．
+Định lý đếm Pólya phiên bản không trọng số chỉ có thể đưa ra số lượng của tất cả các cách tô màu khác nhau về bản chất, nhưng khi xử lý các bài toán chi tiết hơn thì lại bất lực. Ví dụ, nếu trong bài toán tô màu trên cho trước số lượng của từng màu có thể sử dụng, ta không thể áp dụng công thức đếm Pólya ở trên. Khi giải quyết các bài toán như vậy trong thực tế, ta cần sử dụng lại bổ đề Burnside để suy diễn; và việc tổng kết các kết quả này dưới dạng hàm sinh chính là định lý đếm Pólya phiên bản có trọng số.
 
-???+ example "项链染色（带限制）"
-    现在有一串共四个珠子的项链，每个珠子可以是红色或者蓝色，恰有两个红色珠子、两个蓝色珠子可以使用，计算共有几种本质不同的项链．（如果两种染色的结果可以通过旋转项链重合，就认为是相同的．）
+???+ example "Tô màu vòng cổ (có ràng buộc)"
+    Có một chiếc vòng cổ gồm 4 hạt, mỗi hạt có thể là màu đỏ hoặc xanh lam, có đúng 2 hạt đỏ và 2 hạt xanh lam để sử dụng. Hãy tính số lượng các chiếc vòng cổ khác nhau về bản chất. (Hai cách tô màu được coi là giống nhau nếu chúng có thể trùng khít lên nhau thông qua việc xoay vòng cổ.)
 
-??? example "解答和分析"
-    考虑使用 Burnside 引理．红色、蓝色珠子各两个，共计有 $\dbinom{4}{2}=6$ 种染色方案．空间对称群 $G=\{r_0,r_1,r_2,r_3\}$ 分别对应旋转 $0\sim3$ 次，则它们对应的不动点集合分析如下：
+??? example "Lời giải và phân tích"
+    Xét sử dụng bổ đề Burnside. Có 2 hạt đỏ và 2 hạt xanh lam, nên có tổng cộng $\dbinom{4}{2}=6$ cách tô màu. Nhóm đối xứng không gian $G=\{r_0,r_1,r_2,r_3\}$ tương ứng với việc xoay $0\sim3$ lần, khi đó tập điểm bất động tương ứng của chúng được phân tích như sau:
     
-    -   旋转零次 $r_0=(1)$，全部 $6$ 个染色方案都是不动点；
-    -   旋转一次 $r_1=(1234)$，不动点要求所有珠子染同样的颜色，没有不动点；
-    -   旋转两次 $r_2=(13)(24)$，有两个可独立染色的区域，大小都是 $2$，它们要分别染成红色和蓝色，则不动点集合的大小为 $2$；
-    -   旋转三次 $r_3=(1432)$，与旋转一次的情形相同，没有不动点．
+    -   Xoay không lần $r_0=(1)$, toàn bộ $6$ cách tô màu đều là điểm bất động;
+    -   Xoay một lần $r_1=(1234)$, điểm bất động đòi hỏi mọi hạt phải tô cùng một màu, không có điểm bất động nào;
+    -   Xoay hai lần $r_2=(13)(24)$, có hai vùng có thể tô màu độc lập, kích thước đều là $2$, chúng phải được tô lần lượt bằng màu đỏ và màu xanh lam, nên kích thước tập điểm bất động là $2$;
+    -   Xoay ba lần $r_3=(1432)$, giống với trường hợp xoay một lần, không có điểm bất động nào.
     
-    所以，根据 Burnside 引理，本质不同的染色数目为
+    Vì vậy, theo bổ đề Burnside, số cách tô màu khác nhau về bản chất là
     
     $$
     \frac{6+0+2+0}{4}=2.
     $$
 
-从这个例子中可以总结出如下计算方法．对于限制不同颜色个数的问题，同样是要把空间对称群中各个置换的轮换分别染色，但是需要让每种颜色用到的次数恰好等于给定的数目．这样的组合问题通常没有显式解，除了可以通过 [排列组合方法](../combinatorics/combination.md) 计算的特殊情形外，往往需要将其看作 [背包问题](../../dp/knapsack/basic.md) 求解．
+Từ ví dụ này có thể rút ra phương pháp tính như sau. Đối với bài toán giới hạn số lượng của các màu khác nhau, ta cũng tô màu riêng cho từng chu trình của các phép thế trong nhóm đối xứng không gian, nhưng cần sao cho số lần mỗi màu được sử dụng bằng đúng số lượng cho trước. Các bài toán tổ hợp như vậy thường không có nghiệm tường minh; ngoại trừ các trường hợp đặc biệt có thể tính bằng [phương pháp tổ hợp](../combinatorics/combination.md), thông thường cần coi nó như [bài toán cái túi (Knapsack)](../../dp/knapsack/basic.md) để giải.
 
-通过生成函数可以给出这类计数问题的答案．给定置换 $g$，如果它的 [型](../permutation.md#置换的型) 是 $1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}$，即它有 $\alpha_k$ 个长度为 $k$ 的轮换，且对于每个轮换可以染成 $m$ 种颜色中的一种，那么生成函数
+Thông qua hàm sinh có thể đưa ra đáp án cho dạng bài toán đếm này. Cho một phép thế $g$, nếu [kiểu chu trình](../permutation.md#置换的型) của nó là $1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}$, tức là nó có $\alpha_k$ chu trình độ dài $k$, và mỗi chu trình có thể được tô bằng một trong $m$ màu, thì trong hàm sinh
 
 $$
 \prod_{k=1}^n\left(\sum_{i=1}^mx_i^k\right)^{\alpha_k}
 $$
 
-中单项式 $x_1^{\beta_1}x_2^{\beta_2}\cdots x_m^{\beta_m}$ 的系数就是颜色 $i$ 用了 $\beta_i$ 次（$1\le i\le m$）的染色方案的计数．这里圆括号中的表达式 $\sum_{i=1}^mx_i^k$ 的组合意义是，对于长度为 $k$ 的轮换，用到 $k$ 次颜色 $i$ 的染色方法的计数是 $1$，对于其它情形，计数是 $0$；这正描述了同一轮换中各位置染色一致的要求．
+hệ số của đơn thức $x_1^{\beta_1}x_2^{\beta_2}\cdots x_m^{\beta_m}$ chính là số cách tô màu mà màu $i$ được dùng $\beta_i$ lần ($1\le i\le m$). Ở đây ý nghĩa tổ hợp của biểu thức trong ngoặc $\sum_{i=1}^mx_i^k$ là: đối với một chu trình độ dài $k$, số cách tô màu dùng $k$ lần màu $i$ là $1$, còn đối với các trường hợp khác là $0$; điều này mô tả chính xác yêu cầu các vị trí trong cùng một chu trình phải được tô cùng màu.
 
-给定置换 $g$ 下染色计数的生成函数，对各个单项式应用 Burnside 引理，就得到各种颜色组合下的本质不同的计数．因为对每个单项式，其系数所计数的染色方案的集合在 $G$ 的作用下封闭，而取平均的运算对系数是线性的，所以本质不同染色方案的计数的生成函数是
+Khi đã có hàm sinh đếm cách tô màu dưới phép thế $g$, áp dụng bổ đề Burnside cho từng đơn thức sẽ thu được số cách đếm khác nhau về bản chất ứng với mọi tổ hợp màu sắc. Vì đối với mỗi đơn thức, tập hợp các cách tô màu được đếm bởi hệ số của nó đóng dưới tác động của $G$, và phép lấy trung bình có tính tuyến tính đối với các hệ số, nên hàm sinh đếm số cách tô màu khác nhau về bản chất là
 
 $$
 \frac1{|G|}\sum_{g\in G}\prod_{k=1}^n\left(\sum_{i=1}^mx_i^k\right)^{\alpha_k}.
 $$
 
-展开这个式子，每个单项式的系数就给出了给定颜色组合下的本质不同染色的计数．
+Khai triển biểu thức này, hệ số của mỗi đơn thức chính là số cách tô màu khác nhau về bản chất ứng với tổ hợp màu sắc cho trước.
 
-在上述过程中，给每个轮换染色的生成函数 $\sum_{i=1}^mx_i^k$ 并无特殊之处，可以替换成其它的生成函数．因而，有如下的一般版本的 Pólya 计数原理．
+Trong quá trình trên, hàm sinh $\sum_{i=1}^mx_i^k$ dùng để tô màu cho mỗi chu trình không có gì đặc biệt, có thể thay thế bằng các hàm sinh khác. Do đó, ta có phiên bản tổng quát của định lý đếm Pólya như sau.
 
-???+ note "置换群的轮换指标"
-    给定置换群 $G$，则群 $G$ 的 **轮换指标**（cycle index），常记作 $Z_G$ 或 $Z(G)$，定义为
+???+ note "Chỉ số chu trình của nhóm hoán vị"
+    Cho nhóm hoán vị $G$, khi đó **chỉ số chu trình** (cycle index) của nhóm $G$, thường được ký hiệu là $Z_G$ hoặc $Z(G)$, được định nghĩa là
     
     $$
     Z_G(t_1,t_2,\cdots,t_n)=\frac{1}{|G|}\sum_{g\in G}t_1^{c_1(g)}t_2^{c_2(g)}\cdots t_n^{c_n(g)},
     $$
     
-    其中，$c_k(g)$ 是置换 $g$ 的轮换分解中长度为 $k$ 的轮换的个数，即 $1^{c_1(g)}2^{c_2(g)}\cdots n^{c_n(g)}$ 是置换 $g$ 的型．
+    trong đó, $c_k(g)$ là số lượng chu trình có độ dài $k$ trong phân rã chu trình của phép thế $g$, tức là $1^{c_1(g)}2^{c_2(g)}\cdots n^{c_n(g)}$ là kiểu chu trình của phép thế $g$.
 
-???+ note "Pólya 计数原理（带权重版本）"
-    给定群 $G$ 在集合 $X$ 上的作用，每个点的染色方案的计数由生成函数 $f(x_1,x_2,\cdots,x_m)$ 给出，那么集合 $X$ 的本质不同染色方案的计数的生成函数是
+???+ note "Định lý đếm Pólya (phiên bản có trọng số)"
+    Cho tác động của nhóm $G$ lên tập hợp $X$, số cách tô màu của mỗi điểm được cho bởi hàm sinh $f(x_1,x_2,\cdots,x_m)$, khi đó hàm sinh đếm số cách tô màu khác nhau về bản chất của tập $X$ là
     
     $$
     Z_G(f(x_1^1,x_2^1,\cdots,x_m^1),f(x_1^2,x_2^2,\cdots,x_m^2),\cdots,f(x_1^n,x_2^n,\cdots,x_m^n)),
     $$
     
-    这里，$Z_G(t_1,t_2,\cdots,t_n)$ 是群 $G$ 的轮换指标．
+    ở đây, $Z_G(t_1,t_2,\cdots,t_n)$ là chỉ số chu trình của nhóm $G$.
 
-这里，如果单个位置的染色的生成函数是 $f(x_1,x_2,\cdots,x_m)$，那么长度为 $k$ 的轮换的染色的生成函数就是 $f(x_1^k,x_2^k,\cdots,x_m^k)$．这反映了如果某一染色方案是给定置换的不动点，那么同一轮换中的所有位置必须染相同的颜色．如果将生成函数在 $x_i=1$ 处取值，就得到上文的无权重版本的 Pólya 计数原理．
+Ở đây, nếu hàm sinh của việc tô màu tại một vị trí đơn lẻ là $f(x_1,x_2,\cdots,x_m)$, thì hàm sinh của việc tô màu một chu trình độ dài $k$ là $f(x_1^k,x_2^k,\cdots,x_m^k)$. Điều này phản ánh rằng nếu một cách tô màu là điểm bất động của phép thế đã cho, thì tất cả các vị trí trong cùng một chu trình phải được tô cùng một màu. Nếu gán giá trị $x_i=1$ vào hàm sinh này, ta sẽ thu được định lý đếm Pólya phiên bản không trọng số ở trên.
 
-定理的叙述用到了置换群的轮换指标的概念．它和具体的染色问题无关．它描述了置换群的结构．
+Phát biểu của định lý có sử dụng khái niệm chỉ số chu trình của nhóm hoán vị. Khái niệm này không phụ thuộc vào bài toán tô màu cụ thể, mà mô tả cấu trúc của nhóm hoán vị.
 
-??? example "带限制的项链染色问题另解"
-    旋转对称群的轮换指标是 $\dfrac14\left(t_1^4+t_2^2+2t_4\right)$，单点染色的生成函数是 $r+b$，故而全体染色方案的生成函数是
+??? example "Cách giải khác cho bài toán tô màu vòng cổ có ràng buộc"
+    Chỉ số chu trình của nhóm đối xứng xoay là $\dfrac14\left(t_1^4+t_2^2+2t_4\right)$, hàm sinh tô màu một điểm đơn lẻ là $r+b$, do đó hàm sinh của toàn bộ các cách tô màu là
     
     $$
     \begin{aligned}
@@ -271,23 +271,23 @@ $$
     \end{aligned}
     $$
     
-    所求计数就是 $r^2b^2$ 的系数，即共 $2$ 种本质不同染色．顺便，这个式子也给出了其他限制下的计数．
+    Số lượng cần tìm chính là hệ số của $r^2b^2$, tức có tổng cộng $2$ cách tô màu khác nhau về bản chất. Nhân tiện, biểu thức này cũng cho biết kết quả đếm dưới các ràng buộc khác.
 
-### 应用
+### Ứng dụng
 
-带权重版本的 Pólya 计数原理在组合计数问题中起到重要的作用．这里简单讨论它的应用，而更一般的讨论可以参考 [组合问题的形式化方法](../poly/symbolic-method.md#有限制的构造)．
+Định lý đếm Pólya phiên bản có trọng số đóng vai trò quan trọng trong các bài toán đếm tổ hợp. Ở đây chỉ thảo luận ngắn gọn về ứng dụng của nó, phần thảo luận tổng quát hơn có thể tham khảo tại [Phương pháp hình thức hóa cho các bài toán tổ hợp](../poly/symbolic-method.md#有限制的构造).
 
-???+ example "钻石项链"
-    现在有一串共四个相同珠子的项链，每个珠子上可以镶若干颗钻石．如果有四枚钻石，总共有多少本质不同的镶钻方式．（如果两种镶钻的结果可以通过旋转项链重合，就认为是相同的．）
+???+ example "Vòng cổ kim cương"
+    Có một chiếc vòng cổ gồm 4 hạt giống nhau, trên mỗi hạt có thể đính một số viên kim cương. Nếu có 4 viên kim cương, có tổng cộng bao nhiêu cách đính kim cương khác nhau về bản chất? (Hai cách đính kim cương được coi là giống nhau nếu chúng có thể trùng khít lên nhau thông qua việc xoay vòng cổ.)
 
-??? example "解答和分析"
-    项链的空间对称群仍与前文所述相同．不考虑钻石总数的限制，则单个位置的镶钻方案的生成函数是
+??? example "Lời giải và phân tích"
+    Nhóm đối xứng không gian của vòng cổ vẫn giống như đã nêu ở trên. Nếu không xét giới hạn về tổng số kim cương, thì hàm sinh của số cách đính kim cương tại một vị trí đơn lẻ là
     
     $$
     f(x)=1+x+x^2+\cdots=\sum_{i=0}^\infty x^i=\frac{1}{1-x}.
     $$
     
-    应用带权重版本的 Pólya 计数原理可知，所有镶钻方案的生成函数为
+    Áp dụng định lý đếm Pólya phiên bản có trọng số, hàm sinh cho mọi cách đính kim cương là
     
     $$
     \begin{aligned}
@@ -296,76 +296,76 @@ $$
     \end{aligned}
     $$
     
-    故而，所求镶钻方案的数目就是 $x^4$ 的系数，即共计 $10$ 种方案．作为验证，通过枚举可知，它们分别是
+    Do đó, số cách đính kim cương cần tìm chính là hệ số của $x^4$, tức tổng cộng có $10$ cách. Để kiểm chứng, bằng cách liệt kê ta có thể thấy chúng lần lượt là
     
     $$
     4000,3100,3010,3001,2200,2020,2110,2101,2011,1111.
     $$
     
-    这里，每组四个数字分别表示每个珠子上的镶钻数目．
+    Trong đó, mỗi bộ bốn chữ số lần lượt biểu thị số kim cương được đính trên mỗi hạt.
 
-这个例子说明，带权重版本的 Pólya 计数原理能够解决的问题远比染色计数问题要广泛．它提供了一种将单点的计数扩展到整个结构上本质不同的计数的方法．染色问题只是这类问题的特例．
+Ví dụ này cho thấy định lý đếm Pólya phiên bản có trọng số có thể giải quyết những bài toán rộng lớn hơn nhiều so với bài toán đếm cách tô màu. Nó cung cấp một phương pháp mở rộng phép đếm tại một điểm đơn lẻ thành phép đếm các cấu trúc khác nhau về bản chất trên toàn bộ cấu trúc. Bài toán tô màu chỉ là một trường hợp đặc biệt của lớp bài toán này.
 
-## 常见空间对称群
+## Các nhóm đối xứng không gian thường gặp
 
-Pólya 计数相关问题的难点之一在于分析置换群的结构．这里，简单讨论常见的空间对称群的结构，并用它们的轮换指标加以描述．应当注意，对于同一个结构的空间对称群，如果考虑的作用对象的集合不同，相应的 [群作用](../algebra/group-theory.md#群作用) 也就不同，因而它们的置换表示也就不同．比如说，正方体的空间对称群对于它的顶点、棱、面的作用就分别对应着正方体的顶点置换群、棱置换群和面置换群，顶点、棱、面的个数互不相同，故而这些置换群以及对应的轮换指标当然也各不相同．所以，在具体问题的求解中，不能忽视群作用的对象的指定．
+Một trong những điểm khó của các bài toán liên quan đến đếm Pólya nằm ở việc phân tích cấu trúc của nhóm hoán vị. Ở đây, ta thảo luận ngắn gọn cấu trúc của các nhóm đối xứng không gian thường gặp và mô tả chúng bằng chỉ số chu trình. Cần lưu ý rằng, đối với nhóm đối xứng không gian của cùng một cấu trúc, nếu xét tập hợp các đối tượng chịu tác động khác nhau, thì [tác động nhóm](../algebra/group-theory.md#群作用) tương ứng cũng sẽ khác nhau, và do đó biểu diễn phép thế của chúng cũng khác nhau. Ví dụ, tác động của nhóm đối xứng không gian của hình lập phương lên các đỉnh, các cạnh và các mặt của nó lần lượt tương ứng với nhóm hoán vị đỉnh, nhóm hoán vị cạnh và nhóm hoán vị mặt của hình lập phương; số lượng đỉnh, cạnh, mặt khác nhau nên các nhóm hoán vị này cũng như chỉ số chu trình tương ứng đương nhiên khác nhau. Vì vậy, khi giải một bài toán cụ thể, không thể bỏ qua việc chỉ định đối tượng chịu tác động nhóm.
 
-??? info "空间对称群和置换群的关系"
-    虽然两者概念上十分相似，但是它们绝不是同一个对象．用群论的语言说，给定空间对称群 $G$ 和它在集合 $X$ 上的群作用，群作用的置换表示实则提供了一个从群 $G$ 到对称群 $S_X$ 的同态 $\varphi$，而且这个置换表示在组合计数的语境下往往是忠实的，即 $\ker\varphi=\{e\}$，故而同态 $\varphi$ 实则是群 $G$ 到群 $S_X$ 内的一个嵌入．文中的置换群则是这个嵌入的像，即 $\varphi(G)$，它与本身的空间对称群 $G$ 同构．因此，对于同样的结构上的空间对称群 $G$，如果群作用的选取不一致，就会同构于不同的置换群 $\varphi(G)$，进而具有不同的轮换指标（同构的置换群的轮换指标未必相同）．
+??? info "Mối quan hệ giữa nhóm đối xứng không gian và nhóm hoán vị"
+    Mặc dù hai khái niệm này rất giống nhau, nhưng chúng tuyệt đối không phải là cùng một đối tượng. Nói bằng ngôn ngữ lý thuyết nhóm, cho nhóm đối xứng không gian $G$ và tác động nhóm của nó lên tập hợp $X$, biểu diễn phép thế của tác động nhóm thực chất cung cấp một đồng cấu $\varphi$ từ nhóm $G$ vào nhóm đối xứng $S_X$, hơn nữa biểu diễn phép thế này trong ngữ cảnh đếm tổ hợp thường là trung thực, tức $\ker\varphi=\{e\}$, do đó đồng cấu $\varphi$ thực chất là một phép nhúng từ nhóm $G$ vào trong nhóm $S_X$. Nhóm hoán vị trong bài viết chính là ảnh của phép nhúng này, tức $\varphi(G)$, và nó đẳng cấu với chính nhóm đối xứng không gian $G$. Vì vậy, đối với cùng một nhóm đối xứng không gian $G$ trên một cấu trúc, nếu cách chọn tác động nhóm khác nhau, nó sẽ đẳng cấu với các nhóm hoán vị $\varphi(G)$ khác nhau, và kéo theo có chỉ số chu trình khác nhau (các nhóm hoán vị đẳng cấu với nhau chưa chắc đã có cùng chỉ số chu trình).
 
-给定一个结构，它的空间对称群是所有能够将它变换到它自身的操作的集合．它必然满足如下条件：
+Cho một cấu trúc, nhóm đối xứng không gian của nó là tập hợp tất cả các phép toán có thể biến đổi nó về chính nó. Nó tất yếu thỏa mãn các điều kiện sau:
 
--   对给定结构连续应用两个对称操作，可以视作应用另一个对称操作，即对称操作的集合对于复合是满足封闭性的；
--   对称操作的复合满足结合律；
--   存在恒等的对称操作，即给定结构保持不变本身也视作一个操作；
--   任何操作都存在它的逆操作，可以抵消给定操作的效果．
+-   Áp dụng liên tiếp hai phép đối xứng lên cấu trúc đã cho có thể coi là áp dụng một phép đối xứng khác, tức là tập các phép đối xứng thỏa mãn tính đóng đối với phép hợp thành;
+-   Phép hợp thành của các phép đối xứng thỏa mãn tính kết hợp;
+-   Tồn tại phép đối xứng đồng nhất, tức bản thân việc giữ nguyên cấu trúc không đổi cũng được coi là một phép toán;
+-   Mọi phép toán đều tồn tại phép toán nghịch đảo của nó, có thể triệt tiêu hiệu ứng của phép toán đã cho.
 
-[群](../algebra/basic.md#群) 是对所有满足这些条件的概念的抽象．对于群的结构的讨论，就是 [群论](../algebra/group-theory.md) 的主要研究内容．这里的分析主要集中在空间对称群，对它的结构的讨论也主要应用几何观点．这里给出了常见的例子，读者应当从中获得分析这类问题的常见思路．
+[Nhóm](../algebra/basic.md#群) là sự trừu tượng hóa của mọi khái niệm thỏa mãn các điều kiện này. Việc thảo luận về cấu trúc của nhóm chính là nội dung nghiên cứu chính của [lý thuyết nhóm](../algebra/group-theory.md). Các phân tích ở đây chủ yếu tập trung vào nhóm đối xứng không gian, và việc thảo luận cấu trúc của nó cũng chủ yếu áp dụng góc nhìn hình học. Phần này đưa ra các ví dụ thường gặp để độc giả nắm được hướng tiếp cận phổ biến khi phân tích dạng bài toán này.
 
-### 循环群
+### Nhóm cyclic
 
-给定正 $n$ 边形，它的全体旋转操作构成的空间对称群称为循环群（cyclic group），记作 $C_n$．将逆时针旋转 $(360/n)^\circ$ 的操作记作 $r$，则群 $C_n$ 的元素可以写作
+Cho một đa giác đều $n$ cạnh, nhóm đối xứng không gian tạo bởi toàn bộ các phép xoay của nó được gọi là nhóm cyclic (cyclic group), ký hiệu là $C_n$. Ký hiệu phép xoay ngược chiều kim đồng hồ một góc $(360/n)^\circ$ là $r$, khi đó các phần tử của nhóm $C_n$ có thể viết là
 
 $$
 C_n=\{e,r,r^2,\cdots,r^{n-1}\}.
 $$
 
-这里，$r^k$ 指对操作 $r$ 重复 $k$ 次的结果，即逆时针旋转 $(360k/n)^\circ$，而 $e=r^0$ 指恒等变换．
+Ở đây, $r^k$ chỉ kết quả của việc lặp lại phép toán $r$ đúng $k$ lần, tức là xoay ngược chiều kim đồng hồ $(360k/n)^\circ$, còn $e=r^0$ chỉ phép biến đổi đồng nhất.
 
-无论是考虑循环群对正 $n$ 边形的全体顶点还是全体边的集合的作用，它的置换表示都是一样的．以全体顶点的集合为例分析群作用的置换表示．它的轮换指标是
+Dù xét tác động của nhóm cyclic lên tập hợp tất cả các đỉnh hay tập hợp tất cả các cạnh của đa giác đều $n$ cạnh, biểu diễn phép thế của nó đều giống nhau. Lấy tập hợp tất cả các đỉnh làm ví dụ để phân tích biểu diễn phép thế của tác động nhóm. Chỉ số chu trình của nó là
 
 $$
 Z(C_n)=\frac1n\sum_{d\mid n}\varphi(d)t_{d}^{n/d}.
 $$
 
-这里，$\varphi(\cdot)$ 是数论中的 [欧拉函数](../number-theory/euler-totient.md)．
+Ở đây, $\varphi(\cdot)$ là [hàm Euler](../number-theory/euler-totient.md) trong lý thuyết số.
 
-只计旋转操作，长度为 $n$ 的项链的空间对称群就是 $C_n$．
+Nếu chỉ xét các phép xoay, nhóm đối xứng không gian của một chiếc vòng cổ độ dài $n$ chính là $C_n$.
 
-??? note "分析"
-    设顶点的集合按照逆时针顺序记为 $\{0,1,\cdots,n-1\}$，则 $r^k(i)=(i+k)\bmod n$．顶点 $i$ 所在的轮换中的顶点集合就是
+??? note "Phân tích"
+    Giả sử tập hợp các đỉnh được đánh số theo thứ tự ngược chiều kim đồng hồ là $\{0,1,\cdots,n-1\}$, khi đó $r^k(i)=(i+k)\bmod n$. Tập hợp các đỉnh nằm trong chu trình chứa đỉnh $i$ chính là
     
     $$
     \{(i+\ell k)\bmod n:\ell\in\mathbf Z\}.
     $$
     
-    显然，$i\equiv i+\ell k\pmod n$ 当且仅当
+    Rõ ràng, $i\equiv i+\ell k\pmod n$ khi và chỉ khi
     
     $$
     \frac{n}{\gcd(k,n)}\mid\ell.
     $$
     
-    这意味着，任何顶点 $i$ 所在的轮换长度都是 $\dfrac{n}{\gcd(k,n)}$．因此，置换 $r^k$ 有 $\gcd(k,n)$ 个等长的轮换．考虑在轮换指标的表达式中合并同类项，给定 $d\mid n$，则满足 $\gcd(k,n)=n/d$ 的 $k$ 共计 $\varphi(d)$ 个，它们对应的单项式都是 $t_d^{n/d}$ 的形式，所以可以得到上面的轮换指标表达式．
+    Điều này có nghĩa là độ dài chu trình chứa bất kỳ đỉnh $i$ nào đều bằng $\dfrac{n}{\gcd(k,n)}$. Do đó, phép thế $r^k$ có $\gcd(k,n)$ chu trình có độ dài bằng nhau. Xét việc gộp các số hạng đồng dạng trong biểu thức chỉ số chu trình: với một ước $d\mid n$ cho trước, có tổng cộng $\varphi(d)$ giá trị $k$ thỏa mãn $\gcd(k,n)=n/d$, đơn thức tương ứng với chúng đều có dạng $t_d^{n/d}$, vì vậy ta thu được biểu thức chỉ số chu trình như trên.
 
-### 二面体群
+### Nhóm nhị diện
 
-给定正 $n$ 边形，它的全体旋转和关于对称轴翻转的操作也构成空间对称群，它称为二面体群（dihedral group），记作 $D_{2n}$．将逆时针旋转 $(360/n)^\circ$ 的操作记作 $r$，并将沿某个给定对称轴（比如中心与某个顶点的连线）翻转的操作记作 $s$，则群 $D_{2n}$ 的操作可以写作
+Cho một đa giác đều $n$ cạnh, toàn bộ các phép xoay và phép lật qua các trục đối xứng của nó cũng tạo thành một nhóm đối xứng không gian, được gọi là nhóm nhị diện (dihedral group), ký hiệu là $D_{2n}$. Ký hiệu phép xoay ngược chiều kim đồng hồ $(360/n)^\circ$ là $r$, và ký hiệu phép lật qua một trục đối xứng cho trước (chẳng hạn đường nối tâm với một đỉnh nào đó) là $s$, khi đó các phép toán của nhóm $D_{2n}$ có thể viết là
 
 $$
 D_{2n}=\{e,r,\cdots,r^{n-1},s,sr,\cdots,sr^{n-1}\}.
 $$
 
-这里，$r^k$ 依然是旋转操作，而 $sr^k$ 虽然先旋转 $k$ 次，再沿给定对称轴翻转，但等价于沿另一个对称轴翻转．因此，群 $D_{2n}$ 中共计 $1$ 个恒等变换、$(n-1)$ 个旋转操作和 $n$ 个翻转操作．它对顶点集合和边集合的群作用也有着相同的轮换指标[^dihedral-edge]，即
+Ở đây, $r^k$ vẫn là phép xoay, còn $sr^k$ tuy là xoay $k$ lần rồi lật qua trục đối xứng cho trước, nhưng thực chất tương đương với việc lật qua một trục đối xứng khác. Do đó, trong nhóm $D_{2n}$ có tổng cộng $1$ phép biến đổi đồng nhất, $(n-1)$ phép xoay và $n$ phép lật. Tác động nhóm của nó lên tập đỉnh và tập cạnh cũng có cùng chỉ số chu trình[^dihedral-edge], tức là
 
 $$
 Z(D_{2n})=\frac12Z(C_n)+
@@ -375,161 +375,161 @@ Z(D_{2n})=\frac12Z(C_n)+
 \end{cases}
 $$
 
-??? note "分析"
-    群 $D_{2n}$ 中的旋转操作 $r^k$ 的集合（包括恒等变换）的分析和循环群 $C_n$ 如出一辙，关键在于剩下的翻转操作的分析．此时需要对顶点个数 $n$ 的奇偶性分类讨论．
+??? note "Phân tích"
+    Việc phân tích tập các phép xoay $r^k$ (bao gồm cả phép đồng nhất) trong nhóm $D_{2n}$ hoàn toàn giống với nhóm cyclic $C_n$; điểm mấu chốt nằm ở việc phân tích các phép lật còn lại. Lúc này cần chia trường hợp theo tính chẵn lẻ của số đỉnh $n$.
     
-    当 $n=2k+1$ 时，所有的翻转操作的对称轴都是连结顶点和它对面的边的中点的，共计 $n$ 条这样的对称轴．每个翻转操作后，对称轴上的顶点保持不动，而其它顶点成对地交换，因此有 $1$ 个不动点（$1$‑轮换）和 $k$ 个 $2$‑轮换．
+    Khi $n=2k+1$, trục đối xứng của mọi phép lật đều là đường thẳng nối một đỉnh với trung điểm của cạnh đối diện với nó, có tổng cộng $n$ trục đối xứng như vậy. Sau mỗi phép lật, đỉnh nằm trên trục đối xứng giữ nguyên không đổi, còn các đỉnh khác hoán đổi cho nhau theo từng cặp, do đó có $1$ điểm bất động ($1$-chu trình) và $k$ chu trình độ dài $2$ ($2$-chu trình).
     
-    当 $n=2k$ 时，有两种对称轴．其中，一半的对称轴是连接相对的顶点的；沿着这样的对称轴翻转，将保持对称轴上的两个顶点不动，而将其余的顶点成对地交换，因此有 $2$ 个不动点（$1$‑轮换）和 $(k-1)$ 个 $2$‑轮换．另一半的对称轴是连接相对的边的中点的；沿着这样的对称轴翻转，将所有顶点都成对地交换，因此有 $k$ 个 $2$‑轮换．
+    Khi $n=2k$, có hai loại trục đối xứng. Trong đó, một nửa số trục đối xứng là đường thẳng nối hai đỉnh đối diện; khi lật qua trục đối xứng này, hai đỉnh nằm trên trục đối xứng sẽ giữ nguyên, còn các đỉnh khác hoán đổi theo từng cặp, do đó có $2$ điểm bất động ($1$-chu trình) và $(k-1)$ chu trình độ dài $2$. Nửa số trục đối xứng còn lại là đường thẳng nối trung điểm của hai cạnh đối diện; khi lật qua trục đối xứng này, tất cả các đỉnh đều hoán đổi theo từng cặp, do đó có $k$ chu trình độ dài $2$.
     
-    根据这一分析，可以写出上面的轮换指标表达式．
+    Từ phân tích này, ta có thể viết ra biểu thức chỉ số chu trình như trên.
 
-### 对称群
+### Nhóm đối xứng
 
-给定 $n$ 个元素，它上面的全体置换构成群，称为 $n$ 次对称群（symmetric group），记作 $S_n$．它描述了这 $n$ 个元素能拥有的全部对称性．它也是这些对称操作对元素集合的作用的置换表示．
+Cho $n$ phần tử, toàn bộ các phép thế trên chúng tạo thành một nhóm, gọi là nhóm đối xứng bậc $n$ (symmetric group), ký hiệu là $S_n$. Nó mô tả toàn bộ tính đối xứng mà $n$ phần tử này có thể sở hữu. Nó cũng chính là biểu diễn phép thế của tác động các phép đối xứng này lên tập hợp phần tử.
 
-根据 [置换与排列](../permutation.md#置换的型) 一文的分析，它的轮换指标是
+Theo phân tích trong bài viết [Hoán vị và phép thế](../permutation.md#置换的型), chỉ số chu trình của nó là
 
 $$
 Z(S_n)=\sum_{\alpha_1+2\alpha_2+\cdots+n\alpha_n=n}\frac{t_1^{\alpha_1}t_2^{\alpha_2}\cdots t_n^{\alpha_n}}{1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}\alpha_1!\alpha_2!\cdots\alpha_n!}.
 $$
 
-这里用到了型为 $1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}$ 的置换的计数是
+Ở đây sử dụng kết quả số lượng phép thế có kiểu $1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}$ là
 
 $$
 \frac{n!}{1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}\alpha_1!\alpha_2!\cdots\alpha_n!}.
 $$
 
-它满足递推关系
+Nó thỏa mãn hệ thức truy hồi
 
 $$
 Z(S_n)=\frac1n\sum_{k=1}^nt_kZ(S_{n-k}),
 $$
 
-而递推起点是 $Z(S_0)=1$．这一递推关系的组合意义是，要构造 $n$ 元置换，可以首先选取点 $n$ 所在轮换的长度 $k$，再对剩下的 $(n-k)$ 个元素的集合构造．
+với điều kiện cơ sở là $Z(S_0)=1$. Ý nghĩa tổ hợp của hệ thức truy hồi này là: để xây dựng một phép thế $n$ phần tử, trước hết có thể chọn độ dài $k$ của chu trình chứa phần tử $n$, sau đó xây dựng phép thế trên tập hợp $(n-k)$ phần tử còn lại.
 
-给定 $n$ 个顶点的完全图，则它的空间对称群正是 $S_n$．它对全体顶点的集合的作用的轮换指标就由上文的 $Z(S_n)$ 给出．但是，它对全体边的集合的作用的置换表示并不相同．比如说，集合的大小就不相同，全体边的数目是 $n(n-1)/2$．对于边的情形，需要额外的分析．这里给出简单的例子，一般的情形可参考习题．
+Cho một đồ thị đầy đủ gồm $n$ đỉnh, thì nhóm đối xứng không gian của nó chính là $S_n$. Chỉ số chu trình của tác động lên tập hợp tất cả các đỉnh được cho bởi $Z(S_n)$ ở trên. Tuy nhiên, biểu diễn phép thế của tác động lên tập hợp tất cả các cạnh lại không giống như vậy. Chẳng hạn, ngay cả kích thước tập hợp cũng đã khác, tổng số cạnh là $n(n-1)/2$. Đối với trường hợp cạnh, cần có phân tích riêng. Dưới đây là một ví dụ đơn giản, trường hợp tổng quát có thể tham khảo trong phần bài tập.
 
-???+ example "无向简单图计数"
-    计算同构意义下有 $4$ 个顶点的无向简单图的数目．
+???+ example "Đếm đồ thị vô hướng đơn"
+    Tính số lượng đồ thị vô hướng đơn có $4$ đỉnh sai khác nhau một phép đẳng cấu.
 
-??? example "解答"
-    这相当于在有 $4$ 个顶点的完全图的边上用两种颜色染色，要求本质不同的染色数目．空间对称群是 $S_4$，现在分析它的边置换群 $S_4^{(2)}$ 的轮换指标．将四个顶点记作 $a,b,c,d$，并将六条边依次编号为 $1=ab$、$2=bc$、$3=cd$、$4=da$、$5=ac$、$6=bd$．
+??? example "Lời giải"
+    Điều này tương đương với việc tô hai màu lên các cạnh của đồ thị đầy đủ $4$ đỉnh và tìm số cách tô khác nhau về bản chất. Nhóm đối xứng không gian là $S_4$, bây giờ ta phân tích chỉ số chu trình của nhóm hoán vị cạnh $S_4^{(2)}$ của nó. Ký hiệu bốn đỉnh là $a,b,c,d$, và đánh số sáu cạnh lần lượt là $1=ab$, $2=bc$, $3=cd$, $4=da$, $5=ac$, $6=bd$.
     
-    -   恒等变换（$1$ 种）：边也保持不动，故对应单项式为 $1\cdot t_1^6$；
-    -   交换两顶点（$6$ 种）：假设交换 $a$ 和 $b$，则边 $1$ 和边 $3$ 保持不动，同时，边 $2$ 和边 $5$ 对换，边 $4$ 和边 $6$ 对换，故对应单项式为 $6t_1^2t_2^2$；
-    -   轮换三顶点（$8$ 种）：假设轮换是 $(abc)$，则它们之间的连边 $1,2,5$ 也相应轮换，它们和第四点 $d$ 的连边 $4,6,3$ 也相应轮换，故对应单项式为 $8t_3^2$；
-    -   交换两对顶点（$3$ 种）：假设点 $a$ 和点 $b$ 对换，点 $c$ 和点 $d$ 对换，则边 $1$ 和边 $3$ 保持不动，同时，边 $2$ 和边 $4$ 对换，边 $5$ 和边 $6$ 对换，故对应单项式为 $3t_1^2t_2^2$；
-    -   轮换四顶点（$6$ 种）：假设轮换是 $(abcd)$，则其中相邻顶点的连边 $1,2,3,4$ 也相应轮换，相对顶点的连边 $5,6$ 同时对换，故对应的单项式为 $6t_2t_4$．
+    -   Phép đồng nhất ($1$ cách): các cạnh cũng giữ nguyên không đổi, nên đơn thức tương ứng là $1\cdot t_1^6$;
+    -   Đổi chỗ hai đỉnh ($6$ cách): giả sử đổi chỗ $a$ và $b$, khi đó cạnh $1$ và cạnh $3$ giữ nguyên, đồng thời cạnh $2$ và cạnh $5$ đổi chỗ cho nhau, cạnh $4$ và cạnh $6$ đổi chỗ cho nhau, nên đơn thức tương ứng là $6t_1^2t_2^2$;
+    -   Hoán vị vòng ba đỉnh ($8$ cách): giả sử chu trình là $(abc)$, khi đó các cạnh nối giữa chúng là $1,2,5$ cũng hoán vị vòng tương ứng, các cạnh nối chúng với đỉnh thứ tư $d$ là $4,6,3$ cũng hoán vị vòng tương ứng, nên đơn thức tương ứng là $8t_3^2$;
+    -   Đổi chỗ hai cặp đỉnh ($3$ cách): giả sử đỉnh $a$ và $b$ đổi chỗ, đỉnh $c$ và $d$ đổi chỗ, khi đó cạnh $1$ và cạnh $3$ giữ nguyên, đồng thời cạnh $2$ và cạnh $4$ đổi chỗ cho nhau, cạnh $5$ và cạnh $6$ đổi chỗ cho nhau, nên đơn thức tương ứng là $3t_1^2t_2^2$;
+    -   Hoán vị vòng bốn đỉnh ($6$ cách): giả sử chu trình là $(abcd)$, khi đó các cạnh nối các đỉnh kề nhau là $1,2,3,4$ cũng hoán vị vòng tương ứng, còn hai cạnh đối diện là $5,6$ đồng thời đổi chỗ cho nhau, nên đơn thức tương ứng là $6t_2t_4$.
     
-    所以，边置换群的轮换指标是
+    Vì vậy, chỉ số chu trình của nhóm hoán vị cạnh là
     
     $$
     Z(S_4^{(2)})=\frac{1}{24}(t_1^6+9t_1^2t_2^2+8t_3^2+6t_2t_4).
     $$
     
-    根据 Pólya 计数原理，同构意义下有 $4$ 个顶点的无向简单图的数目是
+    Theo định lý đếm Pólya, số lượng đồ thị vô hướng đơn có $4$ đỉnh sai khác nhau một phép đẳng cấu là
     
     $$
     \frac{2^6+9\times 2^4+8\times 2^2+6\times 2^2}{24} = 11.
     $$
 
-### 多面体群
+### Nhóm đa diện
 
-多面体群（polyhedral group）是正多面体的空间对称群．正多面体只有五种：正四面体、正方体、正八面体、正十二面体和正二十面体．如果保持点、棱、面之间的邻接关系，交换点和面，可以得到对偶的正多面体．其中，正四面体和它自身对偶，正方体和正八面体对偶，正十二面体和正二十面体对偶．利用对偶关系，可以简化它们的空间对称群的讨论．
+Nhóm đa diện (polyhedral group) là nhóm đối xứng không gian của các khối đa diện đều. Chỉ có năm loại khối đa diện đều: tứ diện đều, hình lập phương (lục diện đều), bát diện đều, thập nhị diện đều và nhị thập diện đều. Nếu giữ nguyên quan hệ kề giữa đỉnh, cạnh, mặt rồi đổi vai trò giữa đỉnh và mặt, ta thu được khối đa diện đều đối ngẫu. Trong đó, tứ diện đều đối ngẫu với chính nó, hình lập phương và bát diện đều đối ngẫu với nhau, thập nhị diện đều và nhị thập diện đều đối ngẫu với nhau. Lợi dụng tính chất đối ngẫu có thể đơn giản hóa việc thảo luận về nhóm đối xứng không gian của chúng.
 
-只计三维空间中可以进行的旋转操作，它们的空间对称群只有三种．
+Nếu chỉ tính các phép xoay có thể thực hiện trong không gian ba chiều, thì chỉ có ba loại nhóm đối xứng không gian.
 
--   四面体群（tetrahedral group），即正四面体的空间对称群：
+-   Nhóm tứ diện (tetrahedral group), tức nhóm đối xứng không gian của tứ diện đều:
 
-    -   恒等变换；
-    -   绕顶点和对面中心的连线旋转 $120^\circ$ 和 $240^\circ$；
-    -   绕对边的中点的连线旋转 $180^\circ$．
+    -   Phép biến đổi đồng nhất;
+    -   Xoay $120^\circ$ và $240^\circ$ quanh đường nối một đỉnh với tâm mặt đối diện;
+    -   Xoay $180^\circ$ quanh đường nối trung điểm hai cạnh đối diện.
 
-    共计 $1+2\times4+1\times3=12$ 个对称操作．
+    Tổng cộng có $1+2\times4+1\times3=12$ phép đối xứng.
 
-    它对应的置换群的轮换指标如下．
+    Chỉ số chu trình của các nhóm hoán vị tương ứng như sau.
 
-    -   顶点置换群和面置换群：$\dfrac1{12}\left(t_1^4+8t_1t_3+3t_2^2\right)$；
-    -   棱置换群：$\dfrac1{12}\left(t_1^6+8t_3^2+3t_1^2t_2^2\right)$．
+    -   Nhóm hoán vị đỉnh và nhóm hoán vị mặt: $\dfrac1{12}\left(t_1^4+8t_1t_3+3t_2^2\right)$;
+    -   Nhóm hoán vị cạnh: $\dfrac1{12}\left(t_1^6+8t_3^2+3t_1^2t_2^2\right)$.
 
--   八面体群（octahedral group），即正方体（和正八面体）的空间对称群：
+-   Nhóm bát diện (octahedral group), tức nhóm đối xứng không gian của hình lập phương (và bát diện đều):
 
-    -   恒等变换；
-    -   绕相对顶点的连线旋转 $120^\circ$ 和 $240^\circ$；
-    -   绕相对的棱的中点的连线旋转 $180^\circ$；
-    -   绕相对的面的中心的连线旋转 $90^\circ$，$180^\circ$ 和 $270^\circ$．
+    -   Phép biến đổi đồng nhất;
+    -   Xoay $120^\circ$ và $240^\circ$ quanh đường nối hai đỉnh đối diện;
+    -   Xoay $180^\circ$ quanh đường nối trung điểm hai cạnh đối diện;
+    -   Xoay $90^\circ$, $180^\circ$ và $270^\circ$ quanh đường nối tâm hai mặt đối diện.
 
-    共计 $1+2\times 4+1\times 6+3\times 3=24$ 个对称操作．
+    Tổng cộng có $1+2\times 4+1\times 6+3\times 3=24$ phép đối xứng.
 
-    它对应的正方体的置换群的轮换指标如下．
+    Chỉ số chu trình của các nhóm hoán vị tương ứng cho hình lập phương như sau.
 
-    -   顶点置换群：$\dfrac{1}{24}\left(t_1^8+8t_1^2t_3^2+9t_2^4+6t_4^2\right)$；
-    -   棱置换群：$\dfrac{1}{24}\left(t_1^{12}+8t_3^4+6t_1^2t_2^5+6t_4^3+3t_2^6\right)$；
-    -   面置换群：$\dfrac{1}{24}\left(t_1^6+8t_3^2+6t_2^3+6t_1^2t_4+3t_1^2t_2^2\right)$．
+    -   Nhóm hoán vị đỉnh: $\dfrac{1}{24}\left(t_1^8+8t_1^2t_3^2+9t_2^4+6t_4^2\right)$;
+    -   Nhóm hoán vị cạnh: $\dfrac{1}{24}\left(t_1^{12}+8t_3^4+6t_1^2t_2^5+6t_4^3+3t_2^6\right)$;
+    -   Nhóm hoán vị mặt: $\dfrac{1}{24}\left(t_1^6+8t_3^2+6t_2^3+6t_1^2t_4+3t_1^2t_2^2\right)$.
 
-    正八面体的置换群类似，只是要将顶点和面的角色对换．
+    Nhóm hoán vị của bát diện đều tương tự, chỉ cần hoán đổi vai trò giữa đỉnh và mặt.
 
--   二十面体群（icosahedral group），即正十二面体（和正二十面体）的空间对称群：
+-   Nhóm nhị thập diện (icosahedral group), tức nhóm đối xứng không gian của thập nhị diện đều (và nhị thập diện đều):
 
-    -   恒等变换；
-    -   绕相对顶点的连线旋转 $120^\circ$ 和 $240^\circ$；
-    -   绕相对的棱的中点的连线旋转 $180^\circ$；
-    -   绕相对的面的中心的连线旋转 $72^\circ$，$144^\circ$，$216^\circ$ 和 $288^\circ$．
+    -   Phép biến đổi đồng nhất;
+    -   Xoay $120^\circ$ và $240^\circ$ quanh đường nối hai đỉnh đối diện;
+    -   Xoay $180^\circ$ quanh đường nối trung điểm hai cạnh đối diện;
+    -   Xoay $72^\circ$, $144^\circ$, $216^\circ$ và $288^\circ$ quanh đường nối tâm hai mặt đối diện.
 
-    共计 $1+2\times 10+1\times 15+4\times 6=60$ 个对称操作．
+    Tổng cộng có $1+2\times 10+1\times 15+4\times 6=60$ phép đối xứng.
 
-    它对应的正十二面体的置换群的轮换指标如下．
+    Chỉ số chu trình của các nhóm hoán vị tương ứng cho thập nhị diện đều như sau.
 
-    -   顶点置换群：$\dfrac{1}{60}\left(t_1^{20}+20t_1^2t_3^6+15t_2^{10}+24t_5^4\right)$；
-    -   棱置换群：$\dfrac{1}{60}\left(t_1^{30}+20t_3^{10}+15t_1^2t_2^{14}+24t_5^6\right)$；
-    -   面置换群：$\dfrac{1}{60}\left(t_1^{12}+20t_3^4+15t_2^6+24t_1^2t_5^2\right)$．
+    -   Nhóm hoán vị đỉnh: $\dfrac{1}{60}\left(t_1^{20}+20t_1^2t_3^6+15t_2^{10}+24t_5^4\right)$;
+    -   Nhóm hoán vị cạnh: $\dfrac{1}{60}\left(t_1^{30}+20t_3^{10}+15t_1^2t_2^{14}+24t_5^6\right)$;
+    -   Nhóm hoán vị mặt: $\dfrac{1}{60}\left(t_1^{12}+20t_3^4+15t_2^6+24t_1^2t_5^2\right)$.
 
-    正二十面体的置换群类似，只是要将顶点和面的角色对换．
+    Nhóm hoán vị của nhị thập diện đều tương tự, chỉ cần hoán đổi vai trò giữa đỉnh và mặt.
 
-这里给出的都是对顶点、棱、面等单独的对象作用的置换群的轮换指标．如果要对不同的对象同时染色，需要写出联合的轮换指标．
+Ở đây đều đưa ra chỉ số chu trình của nhóm hoán vị tác động lên từng loại đối tượng riêng lẻ như đỉnh, cạnh, mặt. Nếu muốn tô màu đồng thời nhiều loại đối tượng khác nhau, cần viết ra chỉ số chu trình kết hợp.
 
-## 习题
+## Bài tập
 
-### 染色问题
+### Bài toán tô màu
 
-这些题目只需要分析置换群的结构，并应用 Pólya 计数原理．
+Những bài tập này chỉ cần phân tích cấu trúc của nhóm hoán vị và áp dụng định lý đếm Pólya.
 
--   [Luogu P4980【模板】Polya 定理](https://www.luogu.com.cn/problem/P4980)
--   [Luogu P2561 \[AHOI2002\] 黑白瓷砖](https://www.luogu.com.cn/problem/P2561)
+-   [Luogu P4980【Mẫu】Định lý Pólya](https://www.luogu.com.cn/problem/P4980)
+-   [Luogu P2561 \[AHOI2002\] Gạch đen trắng](https://www.luogu.com.cn/problem/P2561)
 -   [TRANSP - Transposing is Fun](https://www.spoj.com/problems/TRANSP/)
 -   [TRANSP2 - Transposing is Even More Fun](https://www.spoj.com/problems/TRANSP2/)
--   [Luogu P3307 \[SDOI2013\] 项链](https://www.luogu.com.cn/problem/P3307)
+-   [Luogu P3307 \[SDOI2013\] Vòng cổ](https://www.luogu.com.cn/problem/P3307)
 
-当可以使用的颜色组合受到限制时，需要通过背包 DP 或者组合方法求解对轮换染色的方法数目．
+Khi tổ hợp màu có thể sử dụng bị giới hạn, cần dùng Quy hoạch động (DP) cái túi hoặc phương pháp tổ hợp để tính số cách tô màu cho các chu trình.
 
 -   [Luogu P1446 \[HNOI2008\] Cards](https://www.luogu.com.cn/problem/P1446)
 -   [UVA10601 Cubes](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1542)
--   [Luogu P4916 \[MtOI2018\] 魔力环](https://www.luogu.com.cn/problem/P4916)
+-   [Luogu P4916 \[MtOI2018\] Vòng ma thuật](https://www.luogu.com.cn/problem/P4916)
 
-### 图论计数
+### Đếm trên đồ thị
 
-Pólya 计数原理可以用于 [图论计数](../combinatorics/graph-enumeration.md) 问题，这类问题难点在于图的边置换群的枚举．
+Định lý đếm Pólya có thể dùng cho các bài toán [Đếm trên đồ thị](../combinatorics/graph-enumeration.md), điểm khó của dạng bài này là liệt kê nhóm hoán vị cạnh của đồ thị.
 
 -   [SGU 282. Isomorphism](https://codeforces.com/problemsets/acmsguru/problem/99999/282)
--   [Luogu P4727 \[HNOI2009\] 图的同构计数](https://www.luogu.com.cn/problem/P4727)
--   [Luogu P4128 \[SHOI2006\] 有色图](https://www.luogu.com.cn/problem/P4128)
+-   [Luogu P4727 \[HNOI2009\] Đếm đồ thị đẳng cấu](https://www.luogu.com.cn/problem/P4727)
+-   [Luogu P4128 \[SHOI2006\] Đồ thị có màu](https://www.luogu.com.cn/problem/P4128)
 
-另一类可以应用 Pólya 计数原理的图论计数问题需要直接操纵生成函数．
+Một lớp bài toán đếm trên đồ thị khác có thể áp dụng định lý đếm Pólya đòi hỏi phải thao tác trực tiếp trên hàm sinh.
 
--   [LOJ 6538 烷基计数 加强版 加强版](https://loj.ac/p/6538)
--   [LOJ 6512「雅礼集训 2018」烷烃计数](https://loj.ac/p/6512)
--   [Luogu P6597 烯烃计数](https://www.luogu.com.cn/problem/P6597)
--   [Luogu P5818 \[JSOI2011\] 同分异构体计数](https://www.luogu.com.cn/problem/P5818)
+-   [LOJ 6538 Đếm gốc Alkyl (bản nâng cao, nâng cao hơn)](https://loj.ac/p/6538)
+-   [LOJ 6512「Yali Training 2018」Đếm Ankan](https://loj.ac/p/6512)
+-   [Luogu P6597 Đếm Anken](https://www.luogu.com.cn/problem/P6597)
+-   [Luogu P5818 \[JSOI2011\] Đếm đồng phân](https://www.luogu.com.cn/problem/P5818)
 
-## 参考文献与注释
+## Tài liệu tham khảo và chú thích
 
 -   [Pólya enumeration theorem - Wikipedia](https://en.wikipedia.org/wiki/P%C3%B3lya_enumeration_theorem)
 -   [Notes on Pólya's Enumeration Theorem](https://www.diva-portal.org/smash/get/diva2:324594/FULLTEXT01.pdf)
 -   [Cycle index - Wikipedia](https://en.wikipedia.org/wiki/Cycle_index)
 
-[^perm-group]: 因此，空间对称群 $G$ 可以表示为集合 $X$ 上的置换群，即对称群 $S_X$ 的子群．
+[^perm-group]: Do đó, nhóm đối xứng không gian $G$ có thể được biểu diễn dưới dạng nhóm hoán vị trên tập hợp $X$, tức là một nhóm con của nhóm đối xứng $S_X$.
 
-[^g-act]: 严格来说，是子群 $\langle g\rangle\le G$ 的作用．
+[^g-act]: Nói một cách chặt chẽ, đó là tác động của nhóm con $\langle g\rangle\le G$.
 
-[^dihedral-edge]: 与循环群的情形不同，当 $n$ 为偶数时，这两个群作用的置换表示并不相同：过相对顶点的对称轴上的翻转操作在顶点集合上的型是 $1^22^{k-1}$，在边集合上却是 $2^k$，过相对边中点的对称轴上的翻转操作则恰好相反．但是，这两类对称轴的数目相同，所以求和之后的轮换指标不变．
+[^dihedral-edge]: Khác với trường hợp nhóm cyclic, khi $n$ là số chẵn, biểu diễn phép thế của hai tác động nhóm này không giống nhau: phép lật qua trục đối xứng đi qua hai đỉnh đối diện có kiểu trên tập đỉnh là $1^22^{k-1}$, nhưng trên tập cạnh lại là $2^k$; phép lật qua trục đối xứng đi qua trung điểm hai cạnh đối diện thì ngược lại. Tuy nhiên, số lượng của hai loại trục đối xứng này bằng nhau, nên chỉ số chu trình sau khi lấy tổng không thay đổi.

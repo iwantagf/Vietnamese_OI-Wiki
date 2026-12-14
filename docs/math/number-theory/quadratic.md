@@ -1,40 +1,40 @@
-本文简要介绍二次域的相关概念．与之相关的两个重要例子是 Gauss 整数和 Eisenstein 整数，它们可以用于解决一些数论问题．
+Bài viết này giới thiệu ngắn gọn các khái niệm liên quan đến trường bậc hai. Hai ví dụ quan trọng gắn liền với nó là số nguyên Gauss và số nguyên Eisenstein, chúng có thể được sử dụng để giải quyết một số bài toán lý thuyết số.
 
-## 基本概念
+## Khái niệm cơ bản
 
-本节首先介绍一系列基本概念．二次域和二次整数环都是更一般的代数扩域和代数整数环的概念的特例，因此本节的几乎所有定义和结论都可以恰当地推广到一般的情形．本节的讨论将限于二次域这一特殊情形，而不引入过多的代数数论内容．
+Mục này trước hết giới thiệu một loạt các khái niệm cơ bản. Trường bậc hai và vành số nguyên bậc hai đều là các trường hợp riêng của các khái niệm tổng quát hơn là mở rộng trường đại số và vành số nguyên đại số, do đó hầu như mọi định nghĩa và kết luận trong mục này đều có thể được mở rộng một cách thích hợp sang trường hợp tổng quát. Thảo luận trong mục này sẽ giới hạn trong trường hợp riêng là trường bậc hai mà không đưa vào quá nhiều nội dung của lý thuyết số đại số.
 
-### 二次域
+### Trường bậc hai
 
-二次域的元素都是二次代数数．
+Các phần tử của trường bậc hai đều là các số đại số bậc hai.
 
-**二次代数数**（quadratic algebraic number）是可以表示为整系数一元二次方程的解的复数．由一元二次方程的求根公式可知，所有二次代数数均可以表示成
+**Số đại số bậc hai** (quadratic algebraic number) là số phức có thể biểu diễn dưới dạng nghiệm của một phương trình bậc hai một ẩn với hệ số nguyên. Từ công thức nghiệm của phương trình bậc hai một ẩn, mọi số đại số bậc hai đều có thể biểu diễn dưới dạng
 
 $$
 a+b\sqrt{d}
 $$
 
-的形式，其中，$a$ 与 $b$ 为有理数，$d$ 为整数且无平方因子．任意这种形式的数也都是二次代数数．二次代数数可以分为有理数和 **二次无理数**（quadratic irrational number）．显然，二次无理数表示成上述形式的方法是唯一的．
+trong đó $a$ và $b$ là các số hữu tỉ, còn $d$ là số nguyên không chứa ước chính phương. Mọi số có dạng này cũng đều là số đại số bậc hai. Số đại số bậc hai có thể chia thành số hữu tỉ và **số vô tỉ bậc hai** (quadratic irrational number). Rõ ràng, cách biểu diễn một số vô tỉ bậc hai dưới dạng trên là duy nhất.
 
-对于任意无平方因子的整数 $d\neq 0,1$，都可以验证集合 $\mathbf Q(\sqrt{d})=\{a+b\sqrt{d}:a,b\in\mathbf Q\}$ 对于加、减、乘、除是封闭的．由于对于四则运算封闭的集合称为 [域](../algebra/basic.md#域)，集合 $\mathbf Q(\sqrt{d})$ 就称为 **二次域**（quadratic field）．每一个二次域都包含全体有理数，因此它们都是有理数域 $\mathbf Q$ 的 [二次扩域](../algebra/field-theory.md#域的扩张)．当 $d>0$ 时，二次域 $\mathbf Q(\sqrt{d})$ 中所有数都是实数，此时的 $\mathbf Q(\sqrt{d})$ 称为实二次域；当 $d<0$ 时，二次域中除了有理数都不是实数，此时的 $\mathbf Q(\sqrt{d})$ 称为虚二次域．
+Với mọi số nguyên không chứa ước chính phương $d\neq 0,1$, ta đều có thể kiểm chứng tập hợp $\mathbf Q(\sqrt{d})=\{a+b\sqrt{d}:a,b\in\mathbf Q\}$ đóng đối với phép cộng, trừ, nhân, chia. Vì tập hợp đóng đối với bốn phép toán số học được gọi là [trường](../algebra/basic.md#域), nên tập hợp $\mathbf Q(\sqrt{d})$ được gọi là **trường bậc hai** (quadratic field). Mỗi trường bậc hai đều chứa toàn bộ các số hữu tỉ, do đó chúng đều là [mở rộng bậc hai](../algebra/field-theory.md#域的扩张) của trường số hữu tỉ $\mathbf Q$. Khi $d>0$, mọi số trong trường bậc hai $\mathbf Q(\sqrt{d})$ đều là số thực, lúc này $\mathbf Q(\sqrt{d})$ được gọi là trường bậc hai thực; khi $d<0$, mọi số trong trường bậc hai ngoại trừ số hữu tỉ đều không phải là số thực, lúc này $\mathbf Q(\sqrt{d})$ được gọi là trường bậc hai ảo.
 
-### 共轭与范数
+### Liên hợp và chuẩn
 
-二次无理数 $a+b\sqrt{d}$ 的 **共轭**（conjugate）定义为 $a-b\sqrt{d}$．共轭的二次无理数是同一个整系数二次方程的两个相异的根．在实二次域中，二次无理数的共轭与它作为复数的共轭并不一致；在虚二次域中，二次无理数的共轭就是它作为复数的共轭．最后，有理数的共轭规定为它自身．这样就对于全体二次代数数定义了共轭的概念．
+**Liên hợp** (conjugate) của số vô tỉ bậc hai $a+b\sqrt{d}$ được định nghĩa là $a-b\sqrt{d}$. Hai số vô tỉ bậc hai liên hợp là hai nghiệm phân biệt của cùng một phương trình bậc hai hệ số nguyên. Trong trường bậc hai thực, liên hợp của số vô tỉ bậc hai không trùng với liên hợp phức của nó; trong trường bậc hai ảo, liên hợp của số vô tỉ bậc hai chính là liên hợp phức của nó. Cuối cùng, liên hợp của số hữu tỉ được quy ước là chính nó. Như vậy khái niệm liên hợp đã được định nghĩa cho toàn bộ các số đại số bậc hai.
 
-任意二次域中，由加减乘除四则运算产生的等式，无法区分共轭关系．也就是说，在等式中将每一个数换成它的共轭，即将每一个二次根号的符号改变，等式仍然成立．
+Trong một trường bậc hai bất kỳ, các đẳng thức sinh ra từ bốn phép toán cộng, trừ, nhân, chia không thể phân biệt quan hệ liên hợp. Nghĩa là, trong một đẳng thức nếu thay mỗi số bằng liên hợp của nó, tức là đổi dấu mọi căn bậc hai, thì đẳng thức vẫn đúng.
 
-利用共轭，可以构造若干个从二次代数数到有理数的映射，它们可以将对二次代数数的讨论转化为对有理数的讨论．较为简单的是二次代数数 $\alpha$ 的 **迹**（trace），即一个数与它的共轭的和，记作 $\operatorname{tr}(\alpha)$．因为这其实就是它的有理数部分的 $2$ 倍，所以并没有提供太多信息．
+Sử dụng phép liên hợp, ta có thể xây dựng một số ánh xạ từ số đại số bậc hai vào số hữu tỉ, giúp chuyển việc khảo sát số đại số bậc hai về việc khảo sát số hữu tỉ. Đơn giản nhất là **vết** (trace) của số đại số bậc hai $\alpha$, tức tổng của một số với liên hợp của nó, ký hiệu là $\operatorname{tr}(\alpha)$. Vì thực chất đây chỉ là $2$ lần phần hữu tỉ của nó nên không cung cấp nhiều thông tin.
 
-更为有用的是二次代数数的范数．二次代数数与它的共轭的积称为它的 **范数**（norm）：
+Hữu ích hơn nhiều là chuẩn của số đại số bậc hai. Tích của một số đại số bậc hai với liên hợp của nó được gọi là **chuẩn** (norm) của nó:
 
 $$
 N(a+b\sqrt{d})=a^2-db^2
 $$
 
-显然，在虚二次域中，范数的概念，与复数的模的平方的概念一致；但是，在实二次域中这两个概念并不一致．
+Rõ ràng, trong trường bậc hai ảo, khái niệm chuẩn trùng với khái niệm bình phương môđun của số phức; tuy nhiên, trong trường bậc hai thực hai khái niệm này không trùng nhau.
 
-范数具有良好的性质．首先，因为 $d$ 不含平方因子，不可能是平方数，所以只有 $0$ 的范数是 $0$．其次，范数保持乘法和除法：
+Chuẩn có những tính chất rất tốt. Thứ nhất, vì $d$ không chứa ước chính phương nên không thể là số chính phương, do đó chỉ có $0$ mới có chuẩn bằng $0$. Thứ hai, chuẩn bảo toàn phép nhân và phép chia:
 
 $$
 N(a_1+b_1\sqrt{d})N(a_2+b_2\sqrt{d})=N((a_1+b_1\sqrt{d})(a_2+b_2\sqrt{d})),
@@ -44,44 +44,44 @@ $$
 \frac{N(a_1+b_1\sqrt{d})}{N(a_2+b_2\sqrt{d})}=N\left(\frac{a_1+b_1\sqrt{d}}{a_2+b_2\sqrt{d}}\right).
 $$
 
-另外，二次代数数的倒数就是它的共轭与它的范数之比：
+Ngoài ra, nghịch đảo của một số đại số bậc hai chính là tỉ số giữa liên hợp và chuẩn của nó:
 
 $$
 \dfrac{1}{a+b\sqrt{d}}=\frac{a-b\sqrt{d}}{N(a+b\sqrt{d})}.
 $$
 
-利用 Vieta 定理可知，二次代数数 $\alpha$ 实际上是方程
+Áp dụng định lý Vieta, ta thấy số đại số bậc hai $\alpha$ thực chất là nghiệm của phương trình
 
 $$
-x^2-\operatorname{tr}(\alpha)x+N(\alpha)=0
+x^2-\operatorname{tr}(\alpha)x+N(\alpha)=0.
 $$
 
-的根．该方程的判别式也称为该二次代数数的 **判别式**（discriminant），记作 $\operatorname{disc}(\alpha)$，取值为 $4db^2$．
+Biệt thức của phương trình này cũng được gọi là **biệt thức** (discriminant) của số đại số bậc hai đó, ký hiệu là $\operatorname{disc}(\alpha)$, có giá trị bằng $4db^2$.
 
-???+ note "矩阵表示"
-    类似于复数，二次代数数也可以用矩阵表示．令 $d\neq 0,1$ 为无平方因子的整数且 $a,b$ 为有理数，则 $a+b\sqrt{d}$ 可以表示为矩阵
+???+ note "Biểu diễn ma trận"
+    Tương tự số phức, số đại số bậc hai cũng có thể biểu diễn bằng ma trận. Cho $d\neq 0,1$ là số nguyên không chứa ước chính phương và $a,b$ là các số hữu tỉ, khi đó $a+b\sqrt{d}$ có thể biểu diễn thành ma trận
     
     $$
     \begin{pmatrix}a & b \\ db & a\end{pmatrix}.
     $$
     
-    可以验证，该矩阵的加、减、乘、除四则运算的结果就对应于二次代数数的运算结果．该矩阵的迹和行列式分别对应了二次代数数的迹和范数，该矩阵的特征多项式的判别式就是二次代数数的判别式．矩阵的伴随矩阵对应着二次代数数的共轭．
+    Có thể kiểm chứng rằng kết quả của bốn phép toán cộng, trừ, nhân, chia trên ma trận này tương ứng với kết quả phép toán trên số đại số bậc hai. Vết và định thức của ma trận lần lượt tương ứng với vết và chuẩn của số đại số bậc hai, biệt thức của đa thức đặc trưng của ma trận chính là biệt thức của số đại số bậc hai. Ma trận phụ hợp của ma trận tương ứng với liên hợp của số đại số bậc hai.
 
-### 二次整数环
+### Vành số nguyên bậc hai
 
-二次代数数中较为特殊的是二次整数．**二次整数**（quadratic integer）指可以表示为二次项系数为一的整系数一元二次方程的解的复数．与二次代数数的唯一不同就是对于二次项系数的限制．根据求根公式，二次方程 $x^2+px+q=0$ 的两个根是
+Một lớp đặc biệt trong các số đại số bậc hai là số nguyên bậc hai. **Số nguyên bậc hai** (quadratic integer) chỉ số phức có thể biểu diễn dưới dạng nghiệm của một phương trình bậc hai một ẩn hệ số nguyên có hệ số bậc hai bằng $1$. Điểm khác biệt duy nhất so với số đại số bậc hai chính là sự giới hạn đối với hệ số của số hạng bậc hai. Theo công thức nghiệm, hai nghiệm của phương trình bậc hai $x^2+px+q=0$ là
 
 $$
 \frac{-p\pm\sqrt{p^2-4q}}{2}.
 $$
 
-如果 $p$ 是偶数，即 $p=2k$，那么两个根可以写作 $-k\pm\sqrt{k^2-q}$；如果 $p$ 是奇数，即 $p=2k+1$，那么两个根可以写作 $-k-\dfrac{1\pm\sqrt{4(k^2+k-q)+1}}{2}$．从这两种情形中可以归纳出 $\mathbf Q(\sqrt{d})$ 中的二次整数必然可以写作
+Nếu $p$ chẵn, tức $p=2k$, thì hai nghiệm có thể viết là $-k\pm\sqrt{k^2-q}$; nếu $p$ lẻ, tức $p=2k+1$, thì hai nghiệm có thể viết là $-k-\dfrac{1\pm\sqrt{4(k^2+k-q)+1}}{2}$. Từ hai trường hợp này có thể quy nạp ra rằng mọi số nguyên bậc hai trong $\mathbf Q(\sqrt{d})$ tất yếu có thể viết dưới dạng
 
 $$
 a+b\omega
 $$
 
-的形式，其中，$a$ 和 $b$ 是整数，而
+trong đó $a$ và $b$ là các số nguyên, còn
 
 $$
 \omega=\begin{cases}
@@ -90,27 +90,27 @@ $$
 \end{cases}
 $$
 
-反过来，任何这种形式的复数都是二次整数．每个非有理数的二次整数写成该形式的方法都是唯一的．
+Ngược lại, mọi số phức có dạng này đều là số nguyên bậc hai. Cách viết một số nguyên bậc hai không hữu tỉ dưới dạng này là duy nhất.
 
-二次域 $\mathbf Q(\sqrt{d})$ 中的全体二次整数构成的集合记作 $\mathbf Z[\omega]$．因为这个集合对于加、减、乘都是封闭的，所以它也称为 **二次整数环**（quadratic integer ring）．二次整数环中的有理数恰为全体整数．如果考察 $\mathbf Z[\omega]$ 中的二次整数的全体比值构成的集合，就得到相应的二次域 $\mathbf Q(\sqrt{d})$．
+Tập hợp tất cả các số nguyên bậc hai trong trường bậc hai $\mathbf Q(\sqrt{d})$ được ký hiệu là $\mathbf Z[\omega]$. Vì tập hợp này đóng đối với phép cộng, trừ, nhân nên nó còn được gọi là **vành số nguyên bậc hai** (quadratic integer ring). Các số hữu tỉ nằm trong vành số nguyên bậc hai chính là toàn bộ các số nguyên. Nếu xét tập hợp tất cả các tỉ số của các số nguyên bậc hai trong $\mathbf Z[\omega]$, ta sẽ thu được trường bậc hai tương ứng $\mathbf Q(\sqrt{d})$.
 
-二次整数的迹、范数和判别式都是整数．二次整数环 $\mathbf Z[\omega]$ 中全体二次无理数的判别式中绝对值最小者也称为相应的二次域 $\mathbf Q(\sqrt{d})$ 的判别式．当 $d\equiv 1\pmod 4$ 时，判别式是 $d$；当 $d\equiv 2,3\pmod 4$ 时，判别式是 $4d$．
+Vết, chuẩn và biệt thức của số nguyên bậc hai đều là số nguyên. Giá trị có trị tuyệt đối nhỏ nhất trong các biệt thức của mọi số vô tỉ bậc hai thuộc vành số nguyên bậc hai $\mathbf Z[\omega]$ cũng được gọi là biệt thức của trường bậc hai tương ứng $\mathbf Q(\sqrt{d})$. Khi $d\equiv 1\pmod 4$, biệt thức là $d$; khi $d\equiv 2,3\pmod 4$, biệt thức là $4d$.
 
-### 整除、相伴与单位数
+### Chia hết, liên kết và đơn vị
 
-类似于整数，对于二次整数同样可以建立整除理论．当然，讨论必须在同一个二次整数环内进行．
+Tương tự như số nguyên, đối với số nguyên bậc hai ta cũng có thể xây dựng lý thuyết chia hết. Tất nhiên, mọi thảo luận phải được tiến hành trong cùng một vành số nguyên bậc hai.
 
-对于二次整数环 $\mathbf Z[\omega]$ 中的二次整数 $\alpha$ 和 $\beta$，如果存在同一个环中的二次整数 $\gamma$ 使得 $\beta=\alpha\gamma$ 成立，就称 $\alpha$ 整除 $\beta$，记作 $\alpha\mid\beta$．整除关系是二次整数环上的 [预序](../order-theory.md#二元关系) 关系．如果同时有 $\alpha\mid\beta$ 和 $\beta\mid\alpha$，那么 $\alpha$ 和 $\beta$ 在研究整除理论时就可以视作同一个数，它们称为 **相伴**（associate）．相伴关系是二次整数环上的等价关系．
+Với hai số nguyên bậc hai $\alpha$ và $\beta$ trong vành số nguyên bậc hai $\mathbf Z[\omega]$, nếu tồn tại số nguyên bậc hai $\gamma$ trong cùng vành sao cho $\beta=\alpha\gamma$, ta nói $\alpha$ chia hết $\beta$, ký hiệu là $\alpha\mid\beta$. Quan hệ chia hết là một quan hệ [tiền thứ tự](../order-theory.md#二元关系) trên vành số nguyên bậc hai. Nếu đồng thời có $\alpha\mid\beta$ và $\beta\mid\alpha$, thì khi nghiên cứu lý thuyết chia hết có thể coi $\alpha$ và $\beta$ là cùng một số, chúng được gọi là **liên kết** (associate). Quan hệ liên kết là một quan hệ tương đương trên vành số nguyên bậc hai.
 
-类比到整数的整除理论上，相伴关系就是互为相反数．整除理论通常只需要考虑自然数就好了，而不必考察负数的情形．对于二次整数而言，相伴关系可能更为复杂一些．如果二次整数 $\alpha$ 和 $\beta$ 相伴，则存在二次整数 $\gamma$ 和 $\delta$ 使得 $\beta=\alpha\gamma$ 和 $\alpha=\beta\delta$ 成立．因此，$\beta$ 和 $\alpha$ 的比值 $\gamma$ 必然是特殊的二次整数，即存在二次整数 $\delta$ 使得 $\gamma\delta=1$．这样的二次整数 $\gamma$ 称为 **单位数**（unit），也称为可逆元．两个二次整数相伴，当且仅当它们的比值是单位数．因此，要理解二次整数环上的相伴关系，就要理解它的单位数的结构．
+Liên hệ với lý thuyết chia hết của số nguyên, quan hệ liên kết chính là hai số đối nhau. Trong lý thuyết chia hết số nguyên thường chỉ cần xét số tự nhiên mà không cần khảo sát trường hợp số âm. Đối với số nguyên bậc hai, quan hệ liên kết có thể phức tạp hơn. Nếu hai số nguyên bậc hai $\alpha$ và $\beta$ liên kết với nhau, thì tồn tại các số nguyên bậc hai $\gamma$ và $\delta$ sao cho $\beta=\alpha\gamma$ và $\alpha=\beta\delta$. Do đó, tỉ số $\gamma$ giữa $\beta$ và $\alpha$ tất yếu là một số nguyên bậc hai đặc biệt, tức tồn tại số nguyên bậc hai $\delta$ sao cho $\gamma\delta=1$. Số nguyên bậc hai $\gamma$ như vậy được gọi là **đơn vị** (unit), hay còn gọi là phần tử khả nghịch. Hai số nguyên bậc hai liên kết với nhau khi và chỉ khi tỉ số của chúng là một đơn vị. Vì vậy, để hiểu quan hệ liên kết trên vành số nguyên bậc hai, cần phải hiểu cấu trúc các đơn vị của nó.
 
-因为范数可以保持乘法运算，且二次整数的范数总是整数，所以利用范数可以将二次整数的整除关系转化为整数的整除关系．也就是说，如果 $\alpha\mid\beta$，那么必然有 $N(\alpha)\mid N(\beta)$．同样地，二次整数 $\alpha$ 是单位数，当且仅当它的范数 $N(\alpha)=\pm 1$．因此，要获得二次整数环 $\mathbf Z[\omega]$ 中的全体单位数，只需要求解不定方程：
+Vì chuẩn bảo toàn phép nhân và chuẩn của số nguyên bậc hai luôn là số nguyên, nên nhờ chuẩn ta có thể chuyển quan hệ chia hết của số nguyên bậc hai về quan hệ chia hết của số nguyên. Nghĩa là, nếu $\alpha\mid\beta$, thì tất yếu có $N(\alpha)\mid N(\beta)$. Tương tự, số nguyên bậc hai $\alpha$ là đơn vị khi và chỉ khi chuẩn của nó $N(\alpha)=\pm 1$. Do đó, để tìm tất cả các đơn vị trong vành số nguyên bậc hai $\mathbf Z[\omega]$, ta chỉ cần giải phương trình vô định:
 
 $$
 N(a+b\omega)=\pm 1,
 $$
 
-其中，范数的表达式为
+trong đó biểu thức của chuẩn là
 
 $$
 N(a+b\omega)=\begin{cases}
@@ -119,43 +119,43 @@ a^2-db^2, & d\equiv 2,3\pmod 4.
 \end{cases}
 $$
 
-对于虚二次整数环，即 $d<0$ 时，因为范数必然是非负整数，容易验证对于所有的无平方因子的负数 $d\neq -1,-3$，解都只有 $(a,b)=(\pm 1,0)$，即除了 $\mathbf Z[\sqrt{-1}]$ 和 $\mathbf Z[\frac{1+\sqrt{-3}}{2}]$，虚二次整数环的单位数都只有 $\pm 1$．记 $\mathrm{i}=\sqrt{-1}$，则二次整数环 $\mathbf Z[\mathrm{i}]$ 又称作 Gauss 整数环，它的单位数的集合为 $\{\pm 1,\pm\mathrm{i}\}$．记 $\omega=\frac{1+\sqrt{-3}}{2}$，则二次整数环 $\mathbf Z[\omega]$ 又称为 Eisenstein 整数环，它的单位数的集合为 $\{\pm 1,\pm\omega,\pm\omega^2\}$．
+Đối với vành số nguyên bậc hai ảo, tức khi $d<0$, vì chuẩn tất yếu là số nguyên không âm, dễ dàng kiểm chứng với mọi số âm không chứa ước chính phương $d\neq -1,-3$, phương trình chỉ có nghiệm $(a,b)=(\pm 1,0)$, nghĩa là ngoài $\mathbf Z[\sqrt{-1}]$ và $\mathbf Z[\frac{1+\sqrt{-3}}{2}]$, các đơn vị của vành số nguyên bậc hai ảo chỉ có $\pm 1$. Ký hiệu $\mathrm{i}=\sqrt{-1}$, thì vành số nguyên bậc hai $\mathbf Z[\mathrm{i}]$ còn được gọi là vành số nguyên Gauss, tập hợp các đơn vị của nó là $\{\pm 1,\pm\mathrm{i}\}$. Ký hiệu $\omega=\frac{1+\sqrt{-3}}{2}$, thì vành số nguyên bậc hai $\mathbf Z[\omega]$ còn được gọi là vành số nguyên Eisenstein, tập hợp các đơn vị của nó là $\{\pm 1,\pm\omega,\pm\omega^2\}$.
 
-对于实二次整数环，即 $d>0$ 时，情形较为复杂，可以转化为对相应的 [Pell 方程](./pell-equation.md) 的讨论．由 Pell 方程的相关结论可知，此时的全体单位数的集合可以写作 $\{\pm u^k:k\in\mathbf Z\}$，其中的 $u$ 称为 **基本单位数**（fundamental unit）．基本单位数可以通过求解相应的 Pell 方程得到．基本单位数并不是唯一的：如果 $u$ 是基本单位数，那么它的共轭 $\bar u$ 以及 $-u$ 和 $-\bar u$ 都是基本单位数．
+Đối với vành số nguyên bậc hai thực, tức khi $d>0$, tình huống phức tạp hơn và có thể quy về việc khảo sát [phương trình Pell](./pell-equation.md) tương ứng. Từ các kết luận liên quan đến phương trình Pell, tập hợp toàn bộ các đơn vị lúc này có thể viết là $\{\pm u^k:k\in\mathbf Z\}$, trong đó $u$ được gọi là **đơn vị cơ bản** (fundamental unit). Đơn vị cơ bản có thể tìm được bằng cách giải phương trình Pell tương ứng. Đơn vị cơ bản không phải là duy nhất: nếu $u$ là một đơn vị cơ bản, thì liên hợp $\bar u$ cũng như $-u$ và $-\bar u$ đều là đơn vị cơ bản.
 
-二次整数环的单位数的结构可以推广到一般的 [代数整数环](../algebra/field-theory.md#代数扩张)．代数数论中的 [Dirichlet 单位定理](https://en.wikipedia.org/wiki/Dirichlet%27s_unit_theorem) 指出，所有代数整数环的全体单位数都构成 [有限生成 Abel 群](../algebra/group-theory.md#有限生成-abel-群)，同时这一定理也给出了这个群的秩．
+Cấu trúc đơn vị của vành số nguyên bậc hai có thể mở rộng lên [vành số nguyên đại số](../algebra/field-theory.md#代数扩张) tổng quát. [Định lý đơn vị Dirichlet](https://en.wikipedia.org/wiki/Dirichlet%27s_unit_theorem) trong lý thuyết số đại số chỉ ra rằng toàn bộ các đơn vị của mọi vành số nguyên đại số đều tạo thành một [nhóm Abel hữu hạn sinh](../algebra/group-theory.md#有限生成-abel-群), đồng thời định lý này cũng cho biết hạng của nhóm đó.
 
-整数的整除理论中的最大公因数、带余除法、Bezout 定理、唯一分解定理等内容都可以推广到部分或全部的二次整数环上．在某个二次整数环上能否进行这样的推广，其实反映了该二次整数环性质是否足够接近于整数环．并非所有二次整数环上都成立唯一分解定理；在成立唯一分解定理的二次整数环中，也只有一部分二次整数环上可以进行带余除法．对于这部分内容的讨论，可以参考环论部分的 [二次整数环](../algebra/ring-theory.md#例子二次整数环) 一节或相关书籍．
+Các nội dung trong lý thuyết chia hết số nguyên như ước chung lớn nhất, phép chia có dư, định lý Bezout, định lý phân tích duy nhất,... đều có thể mở rộng sang một phần hoặc toàn bộ các vành số nguyên bậc hai. Việc có thể thực hiện sự mở rộng như vậy trên một vành số nguyên bậc hai nào đó thực chất phản ánh tính chất của vành số nguyên bậc hai ấy có đủ gần với vành số nguyên hay không. Không phải mọi vành số nguyên bậc hai đều thỏa mãn định lý phân tích duy nhất; trong số các vành số nguyên bậc hai thỏa mãn định lý phân tích duy nhất, cũng chỉ có một phần cho phép thực hiện phép chia có dư. Để tìm hiểu kỹ hơn về phần này, bạn đọc có thể tham khảo mục [vành số nguyên bậc hai](../algebra/ring-theory.md#例子二次整数环) trong phần lý thuyết vành hoặc các sách chuyên khảo liên quan.
 
-### 唯一分解
+### Phân tích duy nhất
 
-整数的唯一分解定理如果可以推广到二次整数环上，应当具有这样的形式：环 $\mathbf Z[\omega]$ 中的每个二次整数都可以写成若干个不可约元的乘积，且这个分解在不计相伴和次序的意义下唯一．其中的 [不可约元](../algebra/ring-theory.md#整除关系) 是指不能够继续分解为非单位数的乘积的二次整数，类似于整数唯一分解定理中的素数．前文已经提及，并非所有的二次整数环都成立唯一分解定理．
+Định lý phân tích duy nhất của số nguyên nếu có thể mở rộng lên vành số nguyên bậc hai thì phải có dạng như sau: mỗi số nguyên bậc hai trong vành $\mathbf Z[\omega]$ đều có thể viết thành tích của một số phần tử bất khả quy, và cách phân tích này là duy nhất sai khác các phần tử liên kết và thứ tự. Trong đó [phần tử bất khả quy](../algebra/ring-theory.md#整除关系) chỉ số nguyên bậc hai không thể tiếp tục phân tích thành tích của các phần tử không phải đơn vị, tương tự như số nguyên tố trong định lý phân tích duy nhất của số nguyên. Như đã đề cập ở trên, không phải mọi vành số nguyên bậc hai đều thỏa mãn định lý phân tích duy nhất.
 
-例如，在 $\mathbf Z[\sqrt{-5}]$ 中有分解 $9=3\times 3=(2+\sqrt{-5})\times(2-\sqrt{-5})$，但是，$3$ 和 $2\pm\sqrt{-5}$ 都已经是不可约元，因而分解并不唯一．要说明这三个数都是不可约元，可以通过考察它们的范数：它们的范数都是 $9$，如果它们可以分解成非单位数的乘积，那么分解得到的因子的范数只能是 $3$，但是 $\mathbf Z[\sqrt{-5}]$ 中并没有范数为 $3$ 的二次整数．
+Ví dụ, trong $\mathbf Z[\sqrt{-5}]$ có phân tích $9=3\times 3=(2+\sqrt{-5})\times(2-\sqrt{-5})$, tuy nhiên $3$ và $2\pm\sqrt{-5}$ đều đã là phần tử bất khả quy, do đó cách phân tích không duy nhất. Để chứng minh ba số này đều là phần tử bất khả quy, có thể xét chuẩn của chúng: chuẩn của chúng đều là $9$, nếu chúng có thể phân tích thành tích của các phần tử không phải đơn vị, thì chuẩn của các nhân tử thu được chỉ có thể là $3$, nhưng trong $\mathbf Z[\sqrt{-5}]$ không có số nguyên bậc hai nào có chuẩn bằng $3$.
 
-一般的二次整数环中唯一分解定理不成立的主要原因是仅仅使用二次整数进行的分解是不够彻底的．例如要分解乘积 $abcd$，但是可选的基本元素只有 $\{ab,cd,ac,bd\}$ 时，得到的分解自然不唯一；要得到唯一分解定理，必须进一步考虑 $\{a,b,c,d\}$．在二次整数环中，比二次整数更为细致的结构就是二次整数环的 [理想](../algebra/ring-theory.md#理想)，将二次整数映射至它对应的主理想可以将它所在的相伴等价类嵌入到理想的集合中，因而整数的分解只是理想的分解的特殊情形．如果考虑二次整数环中理想的分解，那么可以证明所有二次整数环的理想都可以唯一地分解为若干个素理想的乘积．这说明，二次整数环都是 [Dedekind 整环](https://en.wikipedia.org/wiki/Dedekind_domain)．更一般地，所有的代数整数环都是 Dedekind 整环．
+Nguyên nhân chính khiến định lý phân tích duy nhất không đúng trong các vành số nguyên bậc hai tổng quát là việc chỉ sử dụng các số nguyên bậc hai để phân tích là chưa đủ triệt để. Chẳng hạn cần phân tích tích $abcd$, nhưng các phần tử cơ bản được chọn chỉ có $\{ab,cd,ac,bd\}$ thì cách phân tích thu được đương nhiên không duy nhất; để có định lý phân tích duy nhất, bắt buộc phải xét sâu hơn tới $\{a,b,c,d\}$. Trong vành số nguyên bậc hai, cấu trúc mịn hơn số nguyên bậc hai chính là [ideal](../algebra/ring-theory.md#理想) của vành số nguyên bậc hai; ánh xạ số nguyên bậc hai vào ideal chính tương ứng của nó giúp nhúng lớp tương đương liên kết của nó vào tập hợp các ideal, do đó phép phân tích số nguyên chỉ là trường hợp riêng của phép phân tích ideal. Nếu xét sự phân tích các ideal trong vành số nguyên bậc hai, có thể chứng minh mọi ideal của vành số nguyên bậc hai đều phân tích được một cách duy nhất thành tích của một số ideal nguyên tố. Điều này cho thấy các vành số nguyên bậc hai đều là [miền Dedekind](https://en.wikipedia.org/wiki/Dedekind_domain). Tổng quát hơn, mọi vành số nguyên đại số đều là miền Dedekind.
 
-如果一个二次整数环上成立唯一分解定理，那么它的素理想和不可约元（在相伴意义下的等价类）一一对应，因此，对于这一类二次整数环，将理想分解为素理想就等价于将二次整数分解为不可约元．而且，此时的不可约元也称为 [素元](../algebra/ring-theory.md#整除关系)，它就相当于整数中的素数的概念．下面的讨论将使用素理想及其相关概念，不熟悉这一概念的读者，可以将它们逐字逐句替换成素元，那么这些论述在唯一分解定理成立的情形下也是对的．
+Nếu một vành số nguyên bậc hai thỏa mãn định lý phân tích duy nhất, thì các ideal nguyên tố và các phần tử bất khả quy (theo nghĩa lớp tương đương liên kết) của nó tương ứng một-một, do đó với loại vành số nguyên bậc hai này, việc phân tích ideal thành các ideal nguyên tố tương đương với việc phân tích số nguyên bậc hai thành các phần tử bất khả quy. Hơn nữa, phần tử bất khả quy lúc này còn được gọi là [phần tử nguyên tố](../algebra/ring-theory.md#整除关系), nó tương đương với khái niệm số nguyên tố trong tập số nguyên. Thảo luận dưới đây sẽ sử dụng ideal nguyên tố và các khái niệm liên quan; bạn đọc chưa quen với khái niệm này có thể thay thế từng chữ một thành phần tử nguyên tố, thì các lập luận đó vẫn đúng trong trường hợp định lý phân tích duy nhất được thỏa mãn.
 
-要完全地搞清楚一般的二次整数环 $\mathbf Z[\omega]$ 上的唯一分解，需要知道 $\mathbf Z[\omega]$ 中的素理想都有哪些．首先，$\mathbf Z[\omega]$ 中的每个素理想都整除它的范数（的主理想）．将它的范数在整数内分解为若干素数的乘积，则根据唯一分解定理，该素理想必然整除这些素数因子中的某个（的主理想）．因此，$\mathbf Z[\omega]$ 中的素理想一定是将整数中的素数进一步分解得到的．要列举出 $\mathbf Z[\omega]$ 中的全部素理想，只要给出 $\mathbf Z$ 中的素数 $p$（的主理想）在 $\mathbf Z[\omega]$ 中的唯一分解就可以了．因为素数 $p$（的主理想）在 $\mathbf Z[\omega]$ 中的范数是 $p^2$，而它分解成素理想意味着素理想的范数必然是 $p^2$ 的因子，故而只能是 $p$ 或 $p^2$．这说明只有如下三种可能性：
+Để làm rõ hoàn toàn sự phân tích duy nhất trên một vành số nguyên bậc hai $\mathbf Z[\omega]$ tổng quát, cần biết có những ideal nguyên tố nào trong $\mathbf Z[\omega]$. Trước hết, mỗi ideal nguyên tố trong $\mathbf Z[\omega]$ đều chia hết (ideal chính của) chuẩn của nó. Phân tích chuẩn của nó trong tập số nguyên thành tích của các số nguyên tố, theo định lý phân tích duy nhất, ideal nguyên tố đó tất yếu phải chia hết (ideal chính của) một trong các ước nguyên tố này. Do đó, các ideal nguyên tố trong $\mathbf Z[\omega]$ chắc chắn thu được bằng cách tiếp tục phân tích các số nguyên tố trong tập số nguyên. Để liệt kê toàn bộ các ideal nguyên tố trong $\mathbf Z[\omega]$, chỉ cần đưa ra phân tích duy nhất của (ideal chính của) số nguyên tố $p$ trong $\mathbf Z$ khi đặt trong $\mathbf Z[\omega]$ là đủ. Vì chuẩn của (ideal chính của) số nguyên tố $p$ trong $\mathbf Z[\omega]$ là $p^2$, mà việc phân tích nó thành các ideal nguyên tố có nghĩa là chuẩn của các ideal nguyên tố thành phần tất yếu phải là ước của $p^2$, do đó chỉ có thể là $p$ hoặc $p^2$. Điều này dẫn đến chỉ có đúng ba khả năng sau:
 
-1.  $p$ 在 $\mathbf Z[\omega]$ 中是 **惯性**（inert）的，即 $(p)$ 在 $\mathbf Z[\omega]$ 中仍然是素理想；
-2.  $p$ 在 $\mathbf Z[\omega]$ 中 **分裂**（split），即 $(p)$ 在 $\mathbf Z[\omega]$ 中可以写成两个不同的共轭素理想的乘积；
-3.  $p$ 在 $\mathbf Z[\omega]$ 中 **分歧**（ramify），即 $(p)$ 在 $\mathbf Z[\omega]$ 中可以写成某个素理想的平方．
+1.  $p$ là **trơ** (inert) trong $\mathbf Z[\omega]$, tức $(p)$ vẫn là ideal nguyên tố trong $\mathbf Z[\omega]$;
+2.  $p$ **tách** (split) trong $\mathbf Z[\omega]$, tức $(p)$ có thể viết thành tích của hai ideal nguyên tố liên hợp khác nhau trong $\mathbf Z[\omega]$;
+3.  $p$ **phân nhánh** (ramify) trong $\mathbf Z[\omega]$, tức $(p)$ có thể viết thành bình phương của một ideal nguyên tố nào đó trong $\mathbf Z[\omega]$.
 
-进一步可以证明，要判定某个素数 $p$ 落入这三种情形中的哪一种，只需要对 $\mathbf Z[\omega]$ 所在的二次域的判别式 $D$ 和该素数 $p$ 计算 [Kronecker 符号](https://en.wikipedia.org/wiki/Kronecker_symbol) $\left(\dfrac{D}{p}\right)$ 就可以了．这三种情形分别对应着 Kronecker 符号的三种取值：$-1$，$+1$ 和 $0$．当 $p$ 是奇素数时，Kronecker 符号就是 [Legendre 符号](./quad-residue.md#legendre-符号)，这三种情形分别对应于 $D$ 是 $p$ 的 [二次非剩余](./quad-residue.md)，$D$ 是 $p$ 的 [二次剩余](./quad-residue.md) 以及 $p$ 整除 $D$．当 $p=2$ 时，这三种情形分别对应于 $D\equiv \pm 3\pmod 8$，$D\equiv \pm 1\pmod 8$ 和 $2$ 整除 $D$．
+Hơn nữa, có thể chứng minh rằng để xác định một số nguyên tố $p$ rơi vào trường hợp nào trong ba trường hợp trên, chỉ cần tính [ký hiệu Kronecker](https://en.wikipedia.org/wiki/Kronecker_symbol) $\left(\dfrac{D}{p}\right)$ đối với biệt thức $D$ của trường bậc hai chứa $\mathbf Z[\omega]$ và số nguyên tố $p$ đó. Ba trường hợp này lần lượt tương ứng với ba giá trị của ký hiệu Kronecker: $-1$, $+1$ và $0$. Khi $p$ là số nguyên tố lẻ, ký hiệu Kronecker chính là [ký hiệu Legendre](./quad-residue.md#legendre-符号), ba trường hợp lần lượt tương ứng với $D$ là [bất thặng dư bậc hai](./quad-residue.md) modulo $p$, $D$ là [thặng dư bậc hai](./quad-residue.md) modulo $p$, và $p$ chia hết $D$. Khi $p=2$, ba trường hợp lần lượt tương ứng với $D\equiv \pm 3\pmod 8$, $D\equiv \pm 1\pmod 8$ và $2$ chia hết $D$.
 
-## Gauss 整数
+## Số nguyên Gauss
 
-本节中，令 $\mathrm{i}=\sqrt{-1}$ 表示虚数单位．二次域 $\mathbf Q(\mathrm{i})$ 也称为 Gauss 域，它也是四次 [分圆域](../algebra/field-theory.md#分圆域)．相应的二次整数环 $\mathbf Z[\mathrm{i}]$ 也称为 Gauss 整数环，其中的元素称为 **Gauss 整数**（Gaussian integer）．Gauss 整数的单位数共四个，即 $\pm 1$ 和 $\pm\mathrm{i}$，因而每个非零的 Gauss 整数有四个相伴元（含自身）．在复平面上，Gauss 整数表示的是全体整点，而 Gauss 整数的范数 $N(a+b\mathrm{i})=a^2+b^2$ 就是复平面上的范数．
+Trong mục này, đặt $\mathrm{i}=\sqrt{-1}$ biểu thị đơn vị ảo. Trường bậc hai $\mathbf Q(\mathrm{i})$ còn được gọi là trường Gauss, nó cũng là [trường chia đường tròn](../algebra/field-theory.md#分圆域) bậc $4$. Vành số nguyên bậc hai tương ứng $\mathbf Z[\mathrm{i}]$ còn được gọi là vành số nguyên Gauss, các phần tử trong đó gọi là **số nguyên Gauss** (Gaussian integer). Số nguyên Gauss có tổng cộng bốn đơn vị, là $\pm 1$ và $\pm\mathrm{i}$, do đó mỗi số nguyên Gauss khác $0$ có bốn phần tử liên kết (tính cả chính nó). Trên mặt phẳng phức, các số nguyên Gauss biểu diễn toàn bộ các điểm nguyên, còn chuẩn của số nguyên Gauss $N(a+b\mathrm{i})=a^2+b^2$ chính là bình phương môđun trên mặt phẳng phức.
 
 ![](./images/gaussian-integer.svg)
 
-Gauss 整数上可以做带余除法：对于 Gauss 整数 $a$ 和 $b\neq 0$，总存在 Gauss 整数 $q$ 和 $r$ 使得 $a=bq+r$ 成立，且 $N(r)<N(b)$．要计算这样的带余除法，可以首先在 $\mathbf Q(\mathrm{i})$ 内计算 $\dfrac{a}{b}$，再在复平面内寻找最近的整点作为 $q$，然后计算 $r=a-bq$；这样得到的余数总是满足 $N(r)\le\dfrac{1}{2}N(b)$．利用带余除法，可以将辗转相除法（Euclid 算法）和 Bezout 定理等迁移到 Gauss 整数上，进而建立唯一分解定理．
+Trên tập số nguyên Gauss có thể thực hiện phép chia có dư: với hai số nguyên Gauss $a$ và $b\neq 0$, luôn tồn tại các số nguyên Gauss $q$ và $r$ sao cho $a=bq+r$ và $N(r)<N(b)$. Để tính phép chia có dư như vậy, trước hết có thể tính $\dfrac{a}{b}$ trong $\mathbf Q(\mathrm{i})$, sau đó tìm điểm nguyên gần nhất trên mặt phẳng phức làm $q$, rồi tính $r=a-bq$; số dư thu được theo cách này luôn thỏa mãn $N(r)\le\dfrac{1}{2}N(b)$. Sử dụng phép chia có dư, có thể chuyển thuật toán Euclid và định lý Bezout,... sang số nguyên Gauss, từ đó thiết lập định lý phân tích duy nhất.
 
-### Gauss 素数
+### Số nguyên tố Gauss
 
-利用上节的结论可以求出 Gauss 整数内的素元（也称为 Gauss 素数）．因为 Gauss 整数环的判别式是 $-4$，而 Kronecker 符号 $\left(\dfrac{-4}{n}\right)$ 在偶数 $n$ 上取值为 $0$，在奇数 $n$ 上取值等于 $\left(\dfrac{-1}{n}\right)=(-1)^{(n-1)/2}$，故而有
+Sử dụng kết luận của mục trước có thể tìm được các phần tử nguyên tố trong số nguyên Gauss (còn gọi là số nguyên tố Gauss). Vì biệt thức của vành số nguyên Gauss là $-4$, mà ký hiệu Kronecker $\left(\dfrac{-4}{n}\right)$ nhận giá trị $0$ với $n$ chẵn, và với $n$ lẻ nhận giá trị bằng $\left(\dfrac{-1}{n}\right)=(-1)^{(n-1)/2}$, nên ta có
 
 $$
 \left(\dfrac{-4}{n}\right) = \begin{cases}
@@ -165,121 +165,121 @@ $$
 \end{cases}
 $$
 
-所以 Gauss 素数总共有如下三类：
+Do đó, số nguyên tố Gauss gồm ba loại sau:
 
-1.  整数中 $4k+3$ 型素数；
-2.  整数中 $4k+1$ 型素数的两个共轭的 Gauss 素数因子；
-3.  素数 $2$ 的因子 $1+\mathrm{i}$，它的共轭与它相伴．
+1.  Các số nguyên tố dạng $4k+3$ trong tập số nguyên;
+2.  Hai nhân tử nguyên tố Gauss liên hợp của các số nguyên tố dạng $4k+1$ trong tập số nguyên;
+3.  Nhân tử $1+\mathrm{i}$ của số nguyên tố $2$, liên hợp của nó liên kết với chính nó.
 
-比如在 $\mathbf Z[\mathrm{i}]$ 中，有分解 $60=2^2\times 3\times 5=-(1+\mathrm{i})^4\times 3\times(2+\mathrm{i})\times(2-\mathrm{i})$．
+Ví dụ trong $\mathbf Z[\mathrm{i}]$, có phân tích $60=2^2\times 3\times 5=-(1+\mathrm{i})^4\times 3\times(2+\mathrm{i})\times(2-\mathrm{i})$.
 
-此处讨论素数 $p$ 能够在 $\mathbf Z[\mathrm{i}]$ 中进一步分解，其实等价于讨论素数 $p$ 能够写成整数平方和 $a^2+b^2$ 的形式．因此，由此处的结论可以推得，素数 $p$ 可以写成平方和的形式，当且仅当 $p=2$ 或 $p\equiv 1\pmod 4$．这就是 [Fermat 平方和定理](https://en.wikipedia.org/wiki/Fermat%27s_theorem_on_sums_of_two_squares)．
+Việc thảo luận xem số nguyên tố $p$ có thể phân tích tiếp trong $\mathbf Z[\mathrm{i}]$ hay không thực chất tương đương với việc thảo luận xem số nguyên tố $p$ có thể viết dưới dạng tổng hai bình phương số nguyên $a^2+b^2$ hay không. Vì vậy, từ kết luận ở đây có thể suy ra rằng số nguyên tố $p$ viết được dưới dạng tổng hai bình phương khi và chỉ khi $p=2$ hoặc $p\equiv 1\pmod 4$. Đây chính là [định lý Fermat về tổng hai bình phương](https://en.wikipedia.org/wiki/Fermat%27s_theorem_on_sums_of_two_squares).
 
-### 圆上整点问题
+### Bài toán điểm nguyên trên đường tròn
 
-在复平面上，Gauss 整数表示了所有整点．Gauss 整数的范数就是格点到原点 Euclid 距离的平方．因此，具有相同范数的二次整数对应着复平面以原点为圆心的圆上的整点．也就是说，圆 $x^2+y^2=n$ 上的整点个数就是范数等于 $n$ 的 Gauss 整数 $x+y\mathrm{i}$ 的个数．
+Trên mặt phẳng phức, số nguyên Gauss biểu diễn mọi điểm nguyên. Chuẩn của số nguyên Gauss chính là bình phương khoảng cách Euclid từ điểm lưới đến gốc tọa độ. Do đó, các số nguyên bậc hai có cùng chuẩn tương ứng với các điểm nguyên trên đường tròn tâm tại gốc tọa độ trên mặt phẳng phức. Nghĩa là, số lượng điểm nguyên trên đường tròn $x^2+y^2=n$ chính là số lượng số nguyên Gauss $x+y\mathrm{i}$ có chuẩn bằng $n$.
 
-要求解方程 $N(x+y\mathrm{i})=n$，可以考虑 Gauss 整数 $x+y\mathrm{i}$ 分解成素因子，则这些素因子的范数的乘积就等于 $n$．因此，只要首先得到 $n$ 的因式分解，就能够根据 $n$ 的素因子判断出 $x+y\mathrm{i}$ 可能具有的素因子．设整数 $n$ 的素因数分解为
+Để giải phương trình $N(x+y\mathrm{i})=n$, có thể xét phép phân tích số nguyên Gauss $x+y\mathrm{i}$ thành các nhân tử nguyên tố, khi đó tích các chuẩn của những nhân tử nguyên tố này sẽ bằng $n$. Do đó, chỉ cần trước hết có được phân tích thừa số của $n$, ta có thể dựa vào các ước nguyên tố của $n$ để xác định các nhân tử nguyên tố mà $x+y\mathrm{i}$ có thể có. Giả sử phân tích thừa số nguyên tố của số nguyên $n$ là
 
 $$
 n=2^kp_1^{r_1}\cdots p_\ell^{r_\ell}q_1^{s_1}\cdots q_{m}^{s_m},
 $$
 
-其中，$p_1,\cdots,p_\ell$ 为 $4k+1$ 型素因子，$q_1,\cdots,q_m$ 为 $4k+3$ 型素因子．
+trong đó $p_1,\cdots,p_\ell$ là các ước nguyên tố dạng $4k+1$, còn $q_1,\cdots,q_m$ là các ước nguyên tố dạng $4k+3$.
 
-首先，方程 $N(x+y\mathrm{i})=n$ 有解，当且仅当 $n$ 的 $4k+3$ 型素因子的指数 $s_1,\cdots,s_m$ 都是偶数；这是因为 $q_1,\cdots,q_m$ 也是 Gauss 素数，它们的范数等于自身的平方，因此范数的素因数分解中它们必然成对出现．
+Trước hết, phương trình $N(x+y\mathrm{i})=n$ có nghiệm khi và chỉ khi số mũ $s_1,\cdots,s_m$ của các ước nguyên tố dạng $4k+3$ của $n$ đều là số chẵn; điều này là vì $q_1,\cdots,q_m$ cũng là các số nguyên tố Gauss, chuẩn của chúng bằng bình phương của chính chúng, nên trong phân tích thừa số nguyên tố của chuẩn chúng tất yếu phải xuất hiện theo cặp.
 
-现在假设方程有解．那么，方程的解必然具有形式
+Bây giờ giả sử phương trình có nghiệm. Khi đó, nghiệm của phương trình tất yếu có dạng
 
 $$
 u(1+\mathrm{i})^k(a_1+b_1\mathrm{i})^{r_{1}^+}(a_1-b_1\mathrm{i})^{r_{1}^-}\cdots(a_\ell+ b_\ell\mathrm{i})^{r_\ell^+}(a_\ell-b_\ell\mathrm{i})^{r_\ell^-}q_1^{s_1/2}\cdots q_{m}^{s_m/2},
 $$
 
-其中，$u$ 是单位数，$a_j\pm b_j\mathrm{i}$ 是 $p_j$ 在 Gauss 整数环中的共轭素因子，且 $r_j^++r_j^-=r_j$．因此，方程的解的个数就等于
+trong đó $u$ là đơn vị, $a_j\pm b_j\mathrm{i}$ là các nhân tử nguyên tố liên hợp của $p_j$ trong vành số nguyên Gauss, và $r_j^++r_j^-=r_j$. Do đó, số nghiệm của phương trình bằng
 
 $$
 4(1+r_1)\cdots(1+r_\ell).
 $$
 
-令 $f(n)$ 表示方程 $x^2+y^2=n$ 的整数解的个数．当它有解时，$f(n)$ 由上述表达式给出；否则，$f(n)=0$．容易验证，$\dfrac14f(n)$ 是 [积性函数](./basic.md#积性函数)．积性函数的值由它在素数幂上的取值确定．根据 $f(n)$ 的表达式可以确定，$\dfrac14f(n)$ 在素数幂 $p^k$ 上的取值如下：
+Gọi $f(n)$ là số nghiệm nguyên của phương trình $x^2+y^2=n$. Khi phương trình có nghiệm, $f(n)$ được cho bởi biểu thức trên; ngược lại, $f(n)=0$. Dễ dàng kiểm chứng $\dfrac14f(n)$ là một [hàm nhân tính](./basic.md#积性函数). Giá trị của hàm nhân tính được xác định bởi giá trị của nó tại các lũy thừa nguyên tố. Dựa vào biểu thức của $f(n)$ có thể xác định giá trị của $\dfrac14f(n)$ tại lũy thừa nguyên tố $p^k$ như sau:
 
-1.  若 $p$ 为 $4k+3$ 型素数，那么 $\dfrac14f(1)=1,\dfrac14f(p)=0,\dfrac14f(p^2)=1,\dfrac14f(p^3)=0,\cdots$；
-2.  若 $p$ 为 $4k+1$ 型素数，那么 $\dfrac14f(p^k)=k+1$；
-3.  若 $p=2$，那么 $\dfrac14f(2^k)=1$．
+1.  Nếu $p$ là số nguyên tố dạng $4k+3$, thì $\dfrac14f(1)=1,\dfrac14f(p)=0,\dfrac14f(p^2)=1,\dfrac14f(p^3)=0,\cdots$;
+2.  Nếu $p$ là số nguyên tố dạng $4k+1$, thì $\dfrac14f(p^k)=k+1$;
+3.  Nếu $p=2$, thì $\dfrac14f(2^k)=1$.
 
-容易验证，这三种情形都可以写成
+Dễ dàng kiểm chứng cả ba trường hợp này đều có thể viết là
 
 $$
 \dfrac14f(p^k) = \sum_{j=0}^k\left(\dfrac{-4}{p}\right)^j = \sum_{j=0}^k\left(\dfrac{-4}{p^j}\right) = \sum_{d\mid p^k}\left(\dfrac{-4}{d}\right).
 $$
 
-由于 Kronecker 符号 $\left(\dfrac{-4}{n}\right)$ 是完全积性函数，可以得到
+Vì ký hiệu Kronecker $\left(\dfrac{-4}{n}\right)$ là hàm nhân tính hoàn toàn, ta thu được
 
 $$
 f(n) = 4\sum_{d\mid n}\left(\dfrac{-4}{d}\right)=4\sum_{d\mid n}\chi_{4,3}(d).
 $$
 
-最右侧的求和式的记号利用了 Kronecker 符号 $\left(\dfrac{-4}{n}\right)$ 是模 $4$ 的实 [Dirichlet 特征](https://en.wikipedia.org/wiki/Dirichlet_character) 这一事实．
+Ký hiệu ở tổng ngoài cùng bên phải sử dụng sự thật rằng ký hiệu Kronecker $\left(\dfrac{-4}{n}\right)$ là một [đặc trưng Dirichlet](https://en.wikipedia.org/wiki/Dirichlet_character) thực modulo $4$.
 
-### 勾股方程
+### Phương trình Pythagoras
 
-利用 Gauss 整数可以求出勾股方程的通解．勾股方程指如下二次不定方程：
+Sử dụng số nguyên Gauss có thể tìm ra nghiệm tổng quát của phương trình Pythagoras. Phương trình Pythagoras chỉ phương trình vô định bậc hai sau:
 
 $$
 x^2+y^2=z^2.
 $$
 
-对比上一节的内容可知，这相当于求解方程 $N(x+y\mathrm{i})=z^2$．设 $z$ 在 $\mathbf Z$ 中有素因子分解
+Đối chiếu với nội dung mục trước, điều này tương đương với việc giải phương trình $N(x+y\mathrm{i})=z^2$. Giả sử $z$ có phân tích thừa số nguyên tố trong $\mathbf Z$ là
 
 $$
 z=2^kp_1^{r_1}\cdots p_\ell^{r_\ell}q_1^{s_1}\cdots q_{m}^{s_m},
 $$
 
-因而它的解 $x+y\mathrm{i}$ 在 $\mathbf Z[\mathrm{i}]$ 中有素因子分解
+do đó nghiệm $x+y\mathrm{i}$ của nó có phân tích thừa số nguyên tố trong $\mathbf Z[\mathrm{i}]$ là
 
 $$
 x+y\mathrm{i} = u(1+\mathrm{i})^{2k}(a_1+b_1\mathrm{i})^{r_{1}^+}(a_1-b_1\mathrm{i})^{r_{1}^-}\cdots(a_\ell+ b_\ell\mathrm{i})^{r_\ell^+}(a_\ell-b_\ell\mathrm{i})^{r_\ell^-}q_1^{s_1}\cdots q_{m}^{s_m}
 $$
 
-且 $r_j^++r_j^-=2r_j$．可以计算 $x+y\mathrm{i}$ 和 $z$ 的最大公因子，得到如下整数：
+và $r_j^++r_j^-=2r_j$. Có thể tính ước chung lớn nhất của $x+y\mathrm{i}$ và $z$, thu được số nguyên sau:
 
 $$
 \kappa = 2^kp_1^{\min\{r_1^+,r_1^-\}}\cdots p_\ell^{\min\{r_\ell^+,r_\ell^-\}}q_1^{s_1}\cdots q_m^{s_m}.
 $$
 
-消去这一公因子，那么 $\kappa^{-1}(x+y\mathrm{i})$ 中只含有 $a_j\pm b_j\mathrm{i}$ 形式的素因子，共轭的因子不会成对出现，且这些因子的指数 $|r_j^+-r_j^-|$ 必然是偶数（因为它们的和 $2r_j$ 是偶数）．因此，$\kappa^{-1}(x+y\mathrm{i})$ 是某个二次整数 $u+v\mathrm{i}$ 的平方．由此，得到如下方程：
+Khử ước chung này đi, thì $\kappa^{-1}(x+y\mathrm{i})$ chỉ chứa các nhân tử nguyên tố dạng $a_j\pm b_j\mathrm{i}$, các nhân tử liên hợp sẽ không xuất hiện theo cặp, và số mũ $|r_j^+-r_j^-|$ của các nhân tử này tất yếu là số chẵn (vì tổng $2r_j$ của chúng là số chẵn). Do đó, $\kappa^{-1}(x+y\mathrm{i})$ là bình phương của một số nguyên bậc hai $u+v\mathrm{i}$ nào đó. Từ đây, thu được phương trình sau:
 
 $$
 x+y\mathrm{i} = \kappa(u+v\mathrm{i})^2,\ z=\kappa N(u+v\mathrm{i}).
 $$
 
-在整数 $\mathbf Z$ 内，这相当于如下方程组：
+Trong tập số nguyên $\mathbf Z$, điều này tương đương với hệ phương trình sau:
 
 $$
 x = \kappa(u^2-v^2),\ y = 2\kappa uv,\ z = \kappa(u^2+v^2).
 $$
 
-反过来，对于任何整数 $u$ 和 $v$，上述表达式得到的 $(x,y,z)$ 都满足勾股方程．因此，这就是勾股方程的通解．
+Ngược lại, với mọi số nguyên $u$ và $v$, bộ $(x,y,z)$ thu được từ biểu thức trên đều thỏa mãn phương trình Pythagoras. Do đó, đây chính là nghiệm tổng quát của phương trình Pythagoras.
 
-根据上面的过程可以知道，本原勾股数 $(x,y,z)$（即 $x,y,z$ 公因子为一）中的 $x,y$ 必然一奇一偶，$z$ 是奇数且只含有 $4k+1$ 型素因子．
+Dựa theo quá trình trên có thể thấy, trong bộ ba Pythagoras nguyên thủy $(x,y,z)$ (tức $x,y,z$ có ước chung bằng $1$), hai số $x,y$ tất yếu một chẵn một lẻ, $z$ là số lẻ và chỉ chứa các ước nguyên tố dạng $4k+1$.
 
-利用类似的方法还可以得到方程 $x^2+y^2=z^3$ 的通解，或者证明方程 $x^4+y^4=z^4$ 无解．当然，利用勾股方程的通解和无穷递降法，可以证明更强的结论，即方程 $x^4+y^4=z^2$ 无解．
+Sử dụng phương pháp tương tự còn có thể tìm ra nghiệm tổng quát của phương trình $x^2+y^2=z^3$, hoặc chứng minh phương trình $x^4+y^4=z^4$ vô nghiệm. Tất nhiên, sử dụng nghiệm tổng quát của phương trình Pythagoras và phương pháp xuống thang vô hạn, có thể chứng minh kết luận mạnh hơn, đó là phương trình $x^4+y^4=z^2$ vô nghiệm.
 
-## Eisenstein 整数
+## Số nguyên Eisenstein
 
-本节中，令 $\omega=\dfrac{-1+\sqrt{3}\mathrm{i}}{2}=e^{2\pi\mathrm{i}/3}$．[^omega]二次域 $\mathbf Q(\sqrt{3}\mathrm{i})$ 是三次和六次 [分圆域](../algebra/field-theory.md#分圆域)，其中的代数整数称为 Eisenstein 整数．全体 Eisenstein 整数构成的环 $\mathbf Z[\omega]$ 称为 Eisenstein 整数环．Eisenstein 整数环的单位数共六个，分别是 $\pm 1$，$\pm\omega$ 和 $\pm\omega^2$．在复平面上，所有 Eisenstein 整数构成三角形的格点．与 Gauss 整数不同，此处的格点一般不是整点．
+Trong mục này, đặt $\omega=\dfrac{-1+\sqrt{3}\mathrm{i}}{2}=e^{2\pi\mathrm{i}/3}$.[^omega] Trường bậc hai $\mathbf Q(\sqrt{3}\mathrm{i})$ là [trường chia đường tròn](../algebra/field-theory.md#分圆域) bậc $3$ và bậc $6$, các số nguyên đại số trong đó gọi là số nguyên Eisenstein. Vành $\mathbf Z[\omega]$ gồm toàn bộ các số nguyên Eisenstein gọi là vành số nguyên Eisenstein. Vành số nguyên Eisenstein có tổng cộng sáu đơn vị, lần lượt là $\pm 1$, $\pm\omega$ và $\pm\omega^2$. Trên mặt phẳng phức, toàn bộ các số nguyên Eisenstein tạo thành các điểm lưới tam giác. Khác với số nguyên Gauss, các điểm lưới ở đây nhìn chung không phải là điểm nguyên.
 
 ![](./images/eisenstein-integer.svg)
 
-Eisenstein 整数的范数为
+Chuẩn của số nguyên Eisenstein là
 
 $$
 N(a+b\omega) = a^2-ab+b^2,
 $$
 
-它也是复平面上上述格点到原点的距离的平方．
+nó cũng là bình phương khoảng cách từ điểm lưới nói trên đến gốc tọa độ trên mặt phẳng phức.
 
-Eisenstein 整数与 Gauss 整数也十分相似．在 Eisenstein 整数上同样可以利用范数 $N(\cdot)$ 定义带余除法，并建立辗转相除法、Bezout 定理、唯一分解定理等结论．类似于上文，可以推导出素数在 Eisenstein 整数环中的因子．为此，注意到 $\mathbf Z[\omega]$ 的判别式是 $-3$，而 Kronecker 符号
+Số nguyên Eisenstein cũng rất giống với số nguyên Gauss. Trên tập số nguyên Eisenstein ta cũng có thể dùng chuẩn $N(\cdot)$ để định nghĩa phép chia có dư, và thiết lập các kết luận như thuật toán Euclid, định lý Bezout, định lý phân tích duy nhất,... Tương tự như trên, có thể suy ra các nhân tử của số nguyên tố trong vành số nguyên Eisenstein. Để làm điều này, chú ý rằng biệt thức của $\mathbf Z[\omega]$ là $-3$, còn ký hiệu Kronecker
 
 $$
 \left(\dfrac{-3}{n}\right) = \begin{cases}
@@ -289,33 +289,33 @@ $$
 \end{cases}
 $$
 
-因此，Eisenstein 整数环内的素元，亦即 Eisenstein 素数，有如下三类：
+do đó, các phần tử nguyên tố trong vành số nguyên Eisenstein, tức số nguyên tố Eisenstein, có ba loại sau:
 
-1.  整数中 $3k+2$ 型素数，即 $2$ 和 $6k+5$ 型素数；
-2.  整数中 $3k+1$ 型素数（也就是 $6k+1$ 型素数）的两个共轭的 Eisenstein 素数因子；
-3.  素数 $3$ 的因子 $(3+\sqrt{3}\mathrm{i})/2$，它的共轭与它相伴．
+1.  Các số nguyên tố dạng $3k+2$ trong tập số nguyên, tức $2$ và các số nguyên tố dạng $6k+5$;
+2.  Hai nhân tử nguyên tố Eisenstein liên hợp của các số nguyên tố dạng $3k+1$ (tức các số nguyên tố dạng $6k+1$) trong tập số nguyên;
+3.  Nhân tử $(3+\sqrt{3}\mathrm{i})/2$ của số nguyên tố $3$, liên hợp của nó liên kết với chính nó.
 
-利用上一节的方法，可以求出范数为 $n$ 的 Eisenstein 整数的数目．设这个数目为 $f(n)$，则它就等于
+Sử dụng phương pháp ở mục trước, có thể tính được số lượng số nguyên Eisenstein có chuẩn bằng $n$. Đặt số lượng này là $f(n)$, thì nó bằng
 
 $$
 f(n)=6\sum_{d\mid n}\left(\dfrac{-3}{d}\right)=6\sum_{d\mid n}\chi_{3,2}(d). 
 $$
 
-其中，$\chi_{3,2}(n)=\left(\dfrac{-3}{n}\right)$ 是模 $3$ 的实 Dirichlet 特征．该表达式说明，这样的 Eisenstein 整数存在，当且仅当 $n$ 的全部 $3k+2$ 型素因子的指数都是偶数．
+Trong đó, $\chi_{3,2}(n)=\left(\dfrac{-3}{n}\right)$ là đặc trưng Dirichlet thực modulo $3$. Biểu thức này cho thấy số nguyên Eisenstein như vậy tồn tại khi và chỉ khi số mũ của toàn bộ các ước nguyên tố dạng $3k+2$ của $n$ đều là số chẵn.
 
-利用前文的范数公式，$f(n)$ 也是不定方程 $x^2-xy+y^2=n$ 或不定方程 $x^2+xy+y^2=n$ 的整数解的数目．它对应的几何意义是斜椭圆 $x^2\pm xy+y^2=n$ 上的整点数目．
+Sử dụng công thức chuẩn ở trên, $f(n)$ cũng chính là số nghiệm nguyên của phương trình vô định $x^2-xy+y^2=n$ hoặc phương trình vô định $x^2+xy+y^2=n$. Ý nghĩa hình học tương ứng của nó là số điểm nguyên trên đường elip xiên $x^2\pm xy+y^2=n$.
 
-与这些方程密切相关的是另一个不定方程 $x^2+3y^2=n$，它的整数解对应着标准椭圆上的整点．做变量代换 $x=(u+v)/2$ 和 $y=(u-v)/2$ 可以将它转化为已经解决的方程 $u^2-uv+v^2=n$．但是，虽然 $x^2+3y^2=n$ 的整数解总对应着 $u^2-uv+v^2=n$ 的整数解，反过来却不一定正确．如果 $n$ 是偶数，那么 $u$ 和 $v$ 必然都是偶数，这意味着 $x$ 和 $y$ 必然是整数，此时 $x^2+3y^2=n$ 的整数解的数目仍然是 $f(n)$．但是，如果 $n$ 是奇数，那么 $u$ 和 $v$ 可能一奇一偶，也可能都是奇数，因而相对应的 $x$ 和 $y$ 可能都是半整数或者都是整数．这种情形需要更细致的讨论．
+Liên quan mật thiết đến các phương trình này là một phương trình vô định khác $x^2+3y^2=n$, các nghiệm nguyên của nó tương ứng với các điểm nguyên trên đường elip chuẩn. Thực hiện phép đổi biến $x=(u+v)/2$ và $y=(u-v)/2$ có thể chuyển nó về phương trình đã giải là $u^2-uv+v^2=n$. Tuy nhiên, mặc dù nghiệm nguyên của $x^2+3y^2=n$ luôn tương ứng với nghiệm nguyên của $u^2-uv+v^2=n$, điều ngược lại chưa chắc đã đúng. Nếu $n$ chẵn, thì $u$ và $v$ tất yếu đều chẵn, điều này có nghĩa $x$ và $y$ tất yếu là số nguyên, lúc này số nghiệm nguyên của $x^2+3y^2=n$ vẫn là $f(n)$. Nhưng nếu $n$ lẻ, thì $u$ và $v$ có thể một chẵn một lẻ, cũng có thể cùng lẻ, do đó $x$ và $y$ tương ứng có thể cùng là số bán nguyên hoặc cùng là số nguyên. Trường hợp này cần thảo luận kỹ hơn.
 
-当已知方程 $u^2-uv+v^2=n$ 一个整数解 $(u,v)$ 时，与 $u+v\omega$ 相伴的 Eisenstein 整数（含自身）对应的整数解分别是
+Khi đã biết một nghiệm nguyên $(u,v)$ của phương trình $u^2-uv+v^2=n$, các nghiệm nguyên tương ứng với các số nguyên Eisenstein liên kết với $u+v\omega$ (tính cả chính nó) lần lượt là
 
 $$
 (u,v),(u-v,u),(-v,u-v),(-u,-v),(v-u,-u),(v,v-u).
 $$
 
-因为 $u,v,u-v$ 三个整数只要不全是偶数，必然是两个奇数一个偶数，所以这六组整数解中必然有两组全是奇数，四组一奇一偶．这说明，当 $n$ 为奇数时，方程 $u^2-uv+v^2=n$ 的整数解中只有 $\dfrac13$ 全是奇数，此时它才能够对应 $x^2+3y^2=n$ 的整数解．因而，当 $n$ 为奇数时，$x^2+3y^2=n$ 的整数解的数目为 $\dfrac13f(n)$．
+Vì ba số nguyên $u,v,u-v$ hễ không cùng chẵn thì tất yếu có hai số lẻ và một số chẵn, nên trong sáu bộ nghiệm nguyên này tất yếu có hai bộ toàn số lẻ, bốn bộ một chẵn một lẻ. Điều này cho thấy khi $n$ lẻ, trong các nghiệm nguyên của phương trình $u^2-uv+v^2=n$ chỉ có $\dfrac13$ là toàn số lẻ, lúc đó nó mới có thể tương ứng với nghiệm nguyên của $x^2+3y^2=n$. Do đó, khi $n$ lẻ, số nghiệm nguyên của $x^2+3y^2=n$ là $\dfrac13f(n)$.
 
-最后，类似于解决勾股方程的方法，可以利用 Eisenstein 整数解决如下不定方程：
+Cuối cùng, tương tự như phương pháp giải phương trình Pythagoras, có thể sử dụng số nguyên Eisenstein để giải các phương trình vô định sau:
 
 $$
 x^2-xy+y^2=z^2
@@ -333,9 +333,9 @@ $$
 x^2+3y^2=z^3
 $$
 
-它们的通解在此不再赘述．类似的方法还可以用于证明 $x^3+y^3=z^3$ 无解．
+Nghiệm tổng quát của chúng xin không đi sâu ở đây. Phương pháp tương tự còn có thể dùng để chứng minh $x^3+y^3=z^3$ vô nghiệm.
 
-## 参考文献与注释
+## Tài liệu tham khảo và chú thích
 
 -   [Quadratic field - Wikipedia](https://en.wikipedia.org/wiki/Quadratic_field)
 -   [Quadratic integer - Wikipedia](https://en.wikipedia.org/wiki/Quadratic_integer)
@@ -347,4 +347,4 @@ $$
 -   [Franz Lemmermeyer's Notes on Ideals in Quadratic Number Fields](http://www.fen.bilkent.edu.tr/~franz/ant/ant02.pdf)
 -   [J.S. Milne - Algebraic Number Theory](https://www.jmilne.org/math/CourseNotes/ANT301.pdf)
 
-[^omega]: 注意，此处 $\omega$ 的选择与上文的选择并不相同．按照惯例，在讨论一般的二次整数环时常规定 $\omega=(1+\sqrt{d})/2$（当 $d\equiv 1\pmod4$ 时），而对于 Eisenstein 整数环又往往规定 $\omega=(-1+\sqrt{-3})/2$．这个区别没有任何实质影响，但是可能会引起部分表达式的形式改变．注意，不应将 Eisenstein 整数环写成 $\mathbf Z[\sqrt{-3}]$．
+[^omega]: Chú ý rằng việc chọn $\omega$ ở đây không giống với việc chọn ở phần trên. Theo thông lệ, khi thảo luận về vành số nguyên bậc hai tổng quát người ta thường quy ước $\omega=(1+\sqrt{d})/2$ (khi $d\equiv 1\pmod4$), còn đối với vành số nguyên Eisenstein lại thường quy ước $\omega=(-1+\sqrt{-3})/2$. Sự khác biệt này không có ảnh hưởng thực chất nào, nhưng có thể làm thay đổi dạng của một số biểu thức. Chú ý, không nên viết vành số nguyên Eisenstein là $\mathbf Z[\sqrt{-3}]$.

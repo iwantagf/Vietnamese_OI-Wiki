@@ -33,11 +33,11 @@ using std::uniform_int_distribution;
 
 // --8<-- [start:main]
 int main() {
-  mt19937 gen(SEED);  // 播种标准 mersenne_twister_engine
+  mt19937 gen(SEED);  // Khởi tạo seed cho mersenne_twister_engine chuẩn
   uniform_int_distribution<> dis(1, 6);
 
   for (int n = 0; n < 10; ++n)
-    // 用 dis 变换 gen 所生成的随机 unsigned int 到 [1, 6] 中的 int
+    // Dùng dis để biến đổi unsigned int ngẫu nhiên do gen sinh ra thành int trong [1, 6]
     cout << dis(gen) << ' ';
   cout << '\n';
   return 0;

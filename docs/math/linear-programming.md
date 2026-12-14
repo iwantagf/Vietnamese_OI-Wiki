@@ -1,32 +1,32 @@
 author: Ir1d, YZircon, huhaoo, QAQAutoMaton, Enter-tainer, Marcythm, sshwy, partychicken, Konano, H-J-Granger, baker221, isdanni, ksyx
 
-## 引入
+## Giới thiệu
 
-线性规划（linear programming, LP）是研究线性约束条件下线性目标函数最值问题的方法总称，是运筹学的一个分支，在多方面均有应用．线性规划的某些特殊情况，如网络流、多商品流量等问题都有可能在算法竞赛题目中出现．算法竞赛很少会出现只能用线性规划算法解决的问题，绝大多数这类问题可以通过网络流建模等方法更高效地解决．
+Quy hoạch tuyến tính (linear programming, LP) là tên gọi chung cho các phương pháp nghiên cứu bài toán tìm cực trị của hàm mục tiêu tuyến tính dưới các điều kiện ràng buộc tuyến tính; đây là một nhánh của vận trù học và có ứng dụng trong nhiều lĩnh vực. Một số trường hợp đặc biệt của quy hoạch tuyến tính, chẳng hạn như luồng trên mạng hay luồng đa hàng hóa, có thể xuất hiện trong các kỳ thi lập trình thi đấu. Trong lập trình thi đấu hiếm khi xuất hiện bài toán chỉ có thể giải bằng thuật toán quy hoạch tuyến tính; phần lớn các bài toán dạng này đều có thể giải hiệu quả hơn thông qua mô hình hóa bằng luồng trên mạng và các phương pháp tương tự.
 
-### 一个简单的例子
+### Một ví dụ đơn giản
 
-一个问题能够写成线性规划的形式，既要有若干个线性约束条件，又要有线性的目标函数．
+Để một bài toán có thể viết dưới dạng quy hoạch tuyến tính, nó vừa phải có một số điều kiện ràng buộc tuyến tính, vừa phải có hàm mục tiêu tuyến tính.
 
-考虑下面的例子：
+Xét ví dụ dưới đây:
 
-???+ example "例子"
-    早点师傅每天可以制作一定数量的包子和油条，这两种早餐深受顾客喜爱．为了最大化利润，师傅希望尽可能多地制作早点，但在实际操作中受到食材、时间等多种资源的限制．为此，师傅统计了制作每份早点所需的食材用量、制作时间及其对应的利润，具体如下表所示：
+???+ example "Ví dụ"
+    Mỗi ngày, một thợ làm đồ ăn sáng có thể làm ra một số lượng nhất định bánh bao và quẩy; hai món ăn sáng này rất được thực khách ưa chuộng. Để tối đa hóa lợi nhuận, người thợ muốn làm nhiều đồ ăn sáng nhất có thể, nhưng trong thực tế lại bị giới hạn bởi nhiều nguồn lực như nguyên liệu và thời gian. Vì vậy, người thợ đã thống kê lượng nguyên liệu cần thiết, thời gian chế biến và lợi nhuận tương ứng cho mỗi phần ăn sáng như bảng dưới đây:
     
-    | 早点 | 植物油 | 面粉 | 时间 | 利润 |
+    | Đồ ăn sáng | Dầu thực vật | Bột mì | Thời gian | Lợi nhuận |
     | :--: | :----: | :--: | :--: | :--: |
-    | 包子 |   $4$  |  $7$ |  $8$ |  $5$ |
-    | 油条 |   $7$  |  $3$ |  $6$ |  $6$ |
+    | Bánh bao |   $4$  |  $7$ |  $8$ |  $5$ |
+    | Quẩy |   $7$  |  $3$ |  $6$ |  $6$ |
     
-    假设师傅每天最多可以购入 $66$ 单位的植物油和 $60$ 单位的面粉，并且最多可以投入 $96$ 单位的制作时间．那么，师傅应如何合理安排包子和油条的生产数量，才能使每天的利润最大化？
+    Giả sử mỗi ngày người thợ có thể mua tối đa $66$ đơn vị dầu thực vật và $60$ đơn vị bột mì, đồng thời có thể dành tối đa $96$ đơn vị thời gian chế biến. Vậy người thợ nên sắp xếp số lượng sản xuất bánh bao và quẩy như thế nào để lợi nhuận mỗi ngày là lớn nhất?
 
-用数学语言描述，可以设 $x_1$ 和 $x_2$ 分别是师傅制作包子和油条的数量．那么，「总共需要的植物油不超过 $66$ 单位」就可以表示为
+Mô tả bằng ngôn ngữ toán học, ta có thể đặt $x_1$ và $x_2$ lần lượt là số lượng bánh bao và quẩy mà người thợ làm ra. Khi đó, "tổng lượng dầu thực vật cần dùng không vượt quá $66$ đơn vị" có thể được biểu diễn là
 
 $$
 4x_1 + 7x_2 \le 66.
 $$
 
-类似地，「总共需要的面粉不超过 $60$ 单位」和「总共需要的时间不超过 $96$ 单位」可以表示为
+Tương tự, "tổng lượng bột mì cần dùng không vượt quá $60$ đơn vị" và "tổng thời gian cần thiết không vượt quá $96$ đơn vị" có thể được biểu diễn là
 
 $$
 \begin{aligned}
@@ -35,25 +35,25 @@ $$
 \end{aligned}
 $$
 
-另外，师傅不可能生产出负数单位的早点，所以，还有条件
+Ngoài ra, người thợ không thể sản xuất số đơn vị đồ ăn sáng âm, nên còn có điều kiện
 
 $$
 x_1,x_2\ge 0.
 $$
 
-师傅就是要在这些限制下，最大化利润：
+Mục tiêu của người thợ là tối đa hóa lợi nhuận dưới các ràng buộc này:
 
 $$
 z = 5x_1 + 6x_2.
 $$
 
-这就是一个典型的线性规划问题．它的目标函数是关于决策变量的线性函数，约束条件则由决策变量构成的线性等式或不等式组成．
+Đây là một bài toán quy hoạch tuyến tính điển hình. Hàm mục tiêu của nó là hàm tuyến tính theo các biến quyết định, còn các điều kiện ràng buộc gồm các đẳng thức hoặc bất đẳng thức tuyến tính tạo bởi các biến quyết định.
 
-### 图解法
+### Phương pháp đồ thị
 
-只有两个决策变量时，可以用图解法直观地求解线性规划问题．
+Khi chỉ có hai biến quyết định, ta có thể giải bài toán quy hoạch tuyến tính một cách trực quan bằng phương pháp đồ thị.
 
-考虑本节的问题
+Xét hình ảnh hình học tương ứng với bài toán ở mục này
 
 $$
 \begin{aligned}
@@ -65,47 +65,47 @@ $$
 \end{aligned}
 $$
 
-对应的几何图像．最后一行约束表示可选的点 $(x_1,x_2)$ 都出现在第一象限，另外的三个约束则表示可选的点一定在直线 $4x_1 + 7x_2 = 66$、直线 $7x_1 + 3x_2 = 60$ 和直线 $8x_1 + 6x_2 = 96$ 的下方．这些区域的交集（如下图绿色区域所示）就是所有可供选择的点的集合：
+Ràng buộc ở dòng cuối biểu thị các điểm $(x_1,x_2)$ có thể chọn đều nằm trong góc phần tư thứ nhất; ba ràng buộc còn lại biểu thị điểm có thể chọn nhất định phải nằm phía dưới các đường thẳng $4x_1 + 7x_2 = 66$, $7x_1 + 3x_2 = 60$ và $8x_1 + 6x_2 = 96$. Giao của các miền này (như phần màu xanh lục trong hình dưới) chính là tập hợp tất cả các điểm có thể lựa chọn:
 
 ![](images/linear-programming.svg)
 
-接下来要最大化 $z=5x_1+6x_2$ 的取值．如果将该等式视作直线 $5x_1+6x_2=z$ 的方程，则随着 $z$ 的变化，将得到一族平行直线，且 $z$ 越大，直线就越靠近右上方．因此，只需要不断移动直线直至达到某一临界位置，使得再向右上移动一点点，直线就不再和图中所示区域相交，此时直线对应的 $z$ 就是所求的最大值．
+Tiếp theo cần tối đa hóa giá trị của $z=5x_1+6x_2$. Nếu coi đẳng thức này là phương trình đường thẳng $5x_1+6x_2=z$, thì khi $z$ thay đổi, ta thu được một họ các đường thẳng song song, và $z$ càng lớn thì đường thẳng càng tiến về phía trên bên phải. Do đó, ta chỉ cần dịch chuyển dần đường thẳng cho tới một vị trí tới hạn sao cho nếu dịch thêm một chút nữa về phía trên bên phải thì đường thẳng sẽ không còn giao với miền trên hình vẽ; khi đó giá trị $z$ tương ứng với đường thẳng chính là giá trị lớn nhất cần tìm.
 
-如图所示，这样的情形发生在红点所示位置．它是直线 $4x_1 + 7x_2 = 66$ 和直线 $7x_1 + 3x_2 = 60$ 的交点．联立两直线方程可知，它的坐标是 $(6,6)$．这是本问题唯一的最优解．早点师傅的最大利润是 $z=66$．
+Như minh họa trên hình, tình huống này xảy ra tại vị trí điểm màu đỏ. Đó là giao điểm của đường thẳng $4x_1 + 7x_2 = 66$ và đường thẳng $7x_1 + 3x_2 = 60$. Giải hệ phương trình hai đường thẳng này, ta biết được tọa độ của nó là $(6,6)$. Đây là nghiệm tối ưu duy nhất của bài toán. Lợi nhuận tối đa của người thợ làm đồ ăn sáng là $z=66$.
 
-当问题涉及多于两个决策变量时，图解法不再适用．但是，本节的例子中的一些观察仍然有效．线性规划问题中的每个不等式约束都描述了一个「半平面」，所有可行的解的集合就是这些「半平面」的交集，因此，总是一个「凸多边形」．规划问题的最优解总是可以在该「凸多边形」的某个「顶点」处取得．这些「顶点」的坐标可以通过联立这些「半平面」的「边界」的方程求得．将这些观察拓展到高维空间，就发展出了一个高效的求解线性规划问题的方法——单纯形法．这也是算法竞赛中最常应用的方法．
+Khi bài toán có nhiều hơn hai biến quyết định, phương pháp đồ thị không còn áp dụng được nữa. Tuy nhiên, một số nhận xét trong ví dụ ở mục này vẫn còn đúng. Mỗi ràng buộc bất đẳng thức trong bài toán quy hoạch tuyến tính đều mô tả một "nửa mặt phẳng", tập hợp tất cả các nghiệm khả thi là giao của các "nửa mặt phẳng" này, do đó luôn là một "đa giác lồi". Nghiệm tối ưu của bài toán quy hoạch luôn có thể đạt được tại một "đỉnh" nào đó của "đa giác lồi" này. Tọa độ của các "đỉnh" này có thể tìm được bằng cách giải hệ phương trình các "biên" của các "nửa mặt phẳng" đó. Mở rộng những nhận xét này sang không gian nhiều chiều đã dẫn đến một phương pháp hiệu quả để giải bài toán quy hoạch tuyến tính — phương pháp đơn hình (simplex method). Đây cũng là phương pháp được áp dụng phổ biến nhất trong lập trình thi đấu.
 
-另外一个值得注意的问题是，原则上，早点师傅制作的包子和油条都不是无限可分的，应当是某个整数．虽然本题求解过程中没有明确地限制这一点，但是由于最终的最优解的确是整数，所以，即使加上整数限制，本题的答案仍然是可行的．但是对于很多规划问题，最优解可能无法在整点处取得，这些问题实际上是一类整数规划问题，而非简单的线性规划问题．本文的结尾简单地讨论了这一类问题．
+Một vấn đề đáng lưu ý khác là về mặt nguyên tắc, số lượng bánh bao và quẩy mà người thợ làm ra đều không thể chia nhỏ vô hạn mà phải là một số nguyên. Mặc dù trong quá trình giải bài toán này ta không đặt rõ ràng ràng buộc đó, nhưng vì nghiệm tối ưu cuối cùng thực sự là số nguyên nên ngay cả khi thêm ràng buộc nguyên thì đáp án của bài toán vẫn khả thi. Tuy nhiên, đối với nhiều bài toán quy hoạch khác, nghiệm tối ưu có thể không đạt được tại điểm nguyên; những bài toán như vậy thực chất thuộc lớp bài toán quy hoạch nguyên, chứ không phải quy hoạch tuyến tính đơn thuần. Phần cuối bài viết sẽ thảo luận ngắn gọn về lớp bài toán này.
 
-## 基本概念
+## Khái niệm cơ bản
 
-本节介绍线性规划问题的基本概念．
+Mục này giới thiệu các khái niệm cơ bản của bài toán quy hoạch tuyến tính.
 
-### 线性规划问题
+### Bài toán quy hoạch tuyến tính
 
-一个线性规划问题 $P$ 通常由如下两部分组成：
+Một bài toán quy hoạch tuyến tính $P$ thường gồm hai phần sau:
 
--   线性目标函数，即形如
+-   Hàm mục tiêu tuyến tính, tức là hàm có dạng
 
     $$
     f(x_1,x_2,\cdots,x_n)=c_1x_1+c_2x_2+\cdots+c_nx_n
     $$
 
-    的函数，其中，$c_i\in\mathbf R$ 是常数；
+    trong đó $c_i\in\mathbf R$ là các hằng số;
 
--   线性约束，即形如
+-   Các ràng buộc tuyến tính, tức là các ràng buộc bất đẳng thức hoặc đẳng thức có dạng
 
     $$
     g_j(x_1,x_2,\cdots,x_n)=a_{j1}x_1+a_{j2}x_2+\cdots+a_{jn}x_n \le (=,\ge) b_j
     $$
 
-    的不等式或等式约束，其中，$a_{ji},b_j\in\mathbf R$ 都是常数．
+    trong đó $a_{ji},b_j\in\mathbf R$ đều là các hằng số.
 
-线性规划问题，就是要在满足所给约束的前提下，最大化或者最小化目标函数．满足所给约束的解 $(x_1,x_2,\cdots,x_n)\in\mathbf R^n$ 称为 **可行解**（feasible solution）；在所有可行解中，使得目标函数取得最值的解称为 **最优解**（optimal solution）．
+Bài toán quy hoạch tuyến tính yêu cầu tối đa hóa hoặc tối thiểu hóa hàm mục tiêu với điều kiện thỏa mãn các ràng buộc đã cho. Nghiệm $(x_1,x_2,\cdots,x_n)\in\mathbf R^n$ thỏa mãn các ràng buộc đã cho được gọi là **nghiệm khả thi** (feasible solution); trong tất cả các nghiệm khả thi, nghiệm làm cho hàm mục tiêu đạt cực trị được gọi là **nghiệm tối ưu** (optimal solution).
 
-### 标准形式
+### Dạng chuẩn
 
-为了方便描述和进一步处理，通常需要指定一个线性规划问题的标准形式．不同文献可能有不同的规定方式，本文规定线性规划的标准形式如下：
+Để thuận tiện cho việc mô tả và xử lý tiếp theo, người ta thường quy định một dạng chuẩn cho bài toán quy hoạch tuyến tính. Các tài liệu khác nhau có thể có quy ước khác nhau; bài viết này quy định dạng chuẩn của quy hoạch tuyến tính như sau:
 
 $$
 \begin{aligned}
@@ -115,18 +115,18 @@ $$
 \end{aligned}
 $$
 
-也就是说，线性规划问题是最小化问题，所有决策变量都有非负约束，且除此之外只包含若干右侧常量非负的等式约束．利用 [矩阵](./linear-algebra/matrix.md) 可以更为简洁地表达这一问题：
+Nói cách khác, bài toán quy hoạch tuyến tính là bài toán cực tiểu hóa, mọi biến quyết định đều có ràng buộc không âm, và ngoài ra chỉ gồm các ràng buộc đẳng thức có hằng số vế phải không âm. Sử dụng [ma trận](./linear-algebra/matrix.md), ta có thể biểu diễn bài toán này một cách ngắn gọn hơn:
 
 $$
 \min\{c^Tx : Ax = b \ge 0,~ x\ge 0\}.
 $$
 
-其中，$x=(x_i)\in\mathbf R^n$ 是决策变量，$b=(b_j)\in\mathbf R^m$ 和 $A=(a_{ji})\in\mathbf R^{m\times n}$ 是约束中涉及的常量．线性规划问题的规模就是指它的决策变量的数目和它的约束的个数．
+Trong đó, $x=(x_i)\in\mathbf R^n$ là các biến quyết định, $b=(b_j)\in\mathbf R^m$ và $A=(a_{ji})\in\mathbf R^{m\times n}$ là các hằng số xuất hiện trong ràng buộc. Kích thước của bài toán quy hoạch tuyến tính là số lượng biến quyết định và số lượng ràng buộc của nó.
 
-???+ tip "向量不等式"
-    本文中会多次出现像 $b \ge 0$ 这样的向量不等式．一般地，对于向量 $x,y\in\mathbf R^n$，不等式 $x\le y$ 表示 $\forall i(x_i\le y_i)$，即逐维地进行实数意义上的比较．这一关系是向量空间上的 [偏序关系](./order-theory.md#二元关系)，也就是说，存在两个向量无法比较的情形．
+???+ tip "Bất đẳng thức vectơ"
+    Trong bài viết này sẽ nhiều lần xuất hiện các bất đẳng thức vectơ như $b \ge 0$. Tổng quát, đối với hai vectơ $x,y\in\mathbf R^n$, bất đẳng thức $x\le y$ có nghĩa là $\forall i(x_i\le y_i)$, tức là so sánh theo nghĩa số thực trên từng chiều. Quan hệ này là một [quan hệ thứ tự bộ phận](./order-theory.md#二元关系) trên không gian vectơ, nghĩa là tồn tại trường hợp hai vectơ không thể so sánh được với nhau.
 
-标准形式的选取只是为了行文方便，而并没有任何特别之处，因为任何线性规划问题都可以等价地写成下面的六种形式：
+Việc chọn dạng chuẩn chỉ nhằm thuận tiện cho trình bày chứ không có gì đặc biệt, bởi mọi bài toán quy hoạch tuyến tính đều có thể viết tương đương dưới một trong sáu dạng sau:
 
 $$
 \begin{aligned}
@@ -139,18 +139,18 @@ $$
 \end{aligned}
 $$
 
-下列操作可以将所有线性规划问题都等价地转化为这六种形式之一：
+Các phép biến đổi sau đây có thể đưa mọi bài toán quy hoạch tuyến tính về dạng tương đương thuộc một trong sáu dạng trên:
 
-1.  通过添加负号，即将 $c$ 变为 $-c$，就可以完成最大化问题和最小化问题的相互转化．
-2.  通过添加负号，即将 $a_j^Tx \lesseqqgtr b_j$ 替换成 $-a_j^Tx \gtreqqless -b_j$，就可以完成不等式约束的两种方向的相互转化，或将等式约束的右侧常量变为非负数．
-3.  所有的等式约束 $a_j^Tx = b_j$ 都可以替换成两个相反方向的不等式约束 $a_j^Tx \ge b_j$ 和 $a_j^Tx \le b_j$．
-4.  所有的不等式约束 $a_j^Tx \le(\ge) b_j$ 都可以通过添加非负松弛变量 $s_j$，转化为等式约束 $a_j^Tx +(-) s_j = b_j$ 以及相应的非负约束 $s_j\ge 0$．
-5.  如果某个决策变量 $x_i$ 没有非负约束，那么，可以将它替换成两个非负变量的差值，即 $x_i = x^+_i - x^-_i$ 且 $x^+_i,x^-_i \ge 0$．
+1.  Bằng cách thêm dấu âm, tức là đổi $c$ thành $-c$, có thể chuyển đổi qua lại giữa bài toán tối đa hóa và bài toán tối thiểu hóa.
+2.  Bằng cách thêm dấu âm, tức là thay $a_j^Tx \lesseqqgtr b_j$ thành $-a_j^Tx \gtreqqless -b_j$, có thể chuyển đổi qua lại giữa hai chiều của ràng buộc bất đẳng thức, hoặc biến hằng số vế phải của ràng buộc đẳng thức thành số không âm.
+3.  Mọi ràng buộc đẳng thức $a_j^Tx = b_j$ đều có thể thay thế bằng hai ràng buộc bất đẳng thức ngược chiều nhau là $a_j^Tx \ge b_j$ và $a_j^Tx \le b_j$.
+4.  Mọi ràng buộc bất đẳng thức $a_j^Tx \le(\ge) b_j$ đều có thể chuyển thành ràng buộc đẳng thức $a_j^Tx +(-) s_j = b_j$ cùng với ràng buộc không âm tương ứng $s_j\ge 0$ bằng cách thêm biến bù không âm $s_j$.
+5.  Nếu một biến quyết định $x_i$ nào đó không có ràng buộc không âm, ta có thể thay thế nó bằng hiệu của hai biến không âm, tức là $x_i = x^+_i - x^-_i$ với $x^+_i,x^-_i \ge 0$.
 
-通过这些操作转化得到的线性规划问题的规模不超过原问题的规模的二倍，而且这些问题的可行解和最优解都很容易相互转化．因此，对于一般形式的线性规划问题，总是可以首先将它转化为标准形式（或上述六种形式之一）再进行求解．
+Kích thước của bài toán quy hoạch tuyến tính thu được qua các phép biến đổi này không vượt quá hai lần kích thước bài toán ban đầu, hơn nữa nghiệm khả thi và nghiệm tối ưu của các bài toán này rất dễ chuyển đổi qua lại cho nhau. Vì vậy, với một bài toán quy hoạch tuyến tính dạng tổng quát, ta luôn có thể chuyển nó về dạng chuẩn (hoặc một trong sáu dạng nêu trên) trước rồi mới tiến hành giải.
 
-??? example "例子"
-    考虑线性规划问题
+??? example "Ví dụ"
+    Xét bài toán quy hoạch tuyến tính
     
     $$
     \begin{aligned}
@@ -162,7 +162,7 @@ $$
     \end{aligned}
     $$
     
-    通过操作 1、2 和 3 可以将它转化为形式 $\min\{c^Tx : Ax \ge b\}$，即
+    Thông qua các phép biến đổi 1, 2 và 3, ta có thể đưa bài toán về dạng $\min\{c^Tx : Ax \ge b\}$, tức là
     
     $$
     \begin{aligned}
@@ -176,7 +176,7 @@ $$
     \end{aligned}
     $$
     
-    通过操作 4 和 5 可以将它转化为形式 $\max\{c^Tx : Ax = b,~ x\ge 0\}$，即
+    Thông qua các phép biến đổi 4 và 5, ta có thể đưa bài toán về dạng $\max\{c^Tx : Ax = b,~ x\ge 0\}$, tức là
     
     $$
     \begin{aligned}
@@ -188,71 +188,71 @@ $$
     \end{aligned}
     $$
 
-### 可行域与问题的解
+### Miền khả thi và nghiệm của bài toán
 
-所有可行解的集合 $\mathcal D\subseteq\mathbf R^n$ 称为线性规划问题 $P$ 的 **可行域**（feasible region）．从几何角度看，每个不等式约束 $a_j^T x \le b_j$ 都描述了一个半空间 $\{x\in\mathbf R^n:a_j^T x \le b_j\}$，每个等式约束 $a^T_jx = b_j$ 都描述了一个超平面 $\{x\in\mathbf R^n:a_j^Tx=b_j\}$，所以，可行域一定是有限多个半空间和超平面的交集．在优化领域[^poly-names]，这样的几何体通常称为 $\mathbf R^n$ 中的 **多面体**（polyhedron）．多面体一定是闭凸集，但未必是有界的．有界的多面体也称为 **多胞形**（polytope）．多胞形可以看作是平面上的多边形在高维空间的推广，而多面体将它进一步推广到可能无界的情形．
+Tập hợp tất cả các nghiệm khả thi $\mathcal D\subseteq\mathbf R^n$ được gọi là **miền khả thi** (feasible region) của bài toán quy hoạch tuyến tính $P$. Xét về mặt hình học, mỗi ràng buộc bất đẳng thức $a_j^T x \le b_j$ mô tả một nửa không gian $\{x\in\mathbf R^n:a_j^T x \le b_j\}$, mỗi ràng buộc đẳng thức $a^T_jx = b_j$ mô tả một siêu phẳng $\{x\in\mathbf R^n:a_j^Tx=b_j\}$, do đó miền khả thi nhất định là giao của hữu hạn các nửa không gian và siêu phẳng. Trong lĩnh vực tối ưu hóa[^poly-names], hình thể hình học như vậy thường được gọi là **đa diện** (polyhedron) trong $\mathbf R^n$. Đa diện luôn là tập lồi đóng, nhưng chưa chắc bị chặn. Đa diện bị chặn còn được gọi là **đa bào** (polytope). Đa bào có thể xem là sự mở rộng của đa giác trên mặt phẳng lên không gian nhiều chiều, còn đa diện tiếp tục mở rộng nó sang trường hợp có thể không bị chặn.
 
-???+ example "多面体的例子"
-    此处列举了一些常见的多面体：
+???+ example "Ví dụ về đa diện"
+    Dưới đây liệt kê một số đa diện thường gặp:
     
-    1.  空集 $\varnothing$，又称为 **零胞形**（nullitope），维度规定为 $-1$．
-    2.  **仿射子空间**（affine subspace），即若干超平面的交集 $\{x\in\mathbf R^n:Ax = b\}$．它相当于线性方程组 $Ax = b$ 的解集：当方程组无解时，它就是空集；否则，它总是可以写成 $x_0+V$ 的形式，其中，$x_0\in\mathbf R^n$ 且 $V\subseteq\mathbf R^n$ 是 $n-\operatorname{rank}A$ 维线性子空间．特别地，超平面也是仿射子空间．
-    3.  **多面体锥**（polyhedral cone），即空间中有限多个点 $\{x_i\}$ 的全体非负线性组合 $\{\sum_i\alpha_ix_i:\alpha_i\ge 0\}$．它是顶点位于原点的凸锥体．等价地，它可以看作是由若干个经过原点的超平面围成的多面体，即 $\{x\in\mathbf R^n : Ax\le 0\}$．特别地，半空间也是多面体锥．
-    4.  多胞形，即有界的多面体．特别地，$-1$、$0$、$1$、$2$、$3$ 维的多胞形就是常见的空集、点、线段、多边形和（通常意义下的）多面体．一个集合是多胞形，当且仅当它是有限多个点 $\{x_i\}$ 的凸包 $\{\sum_i\alpha_ix_i:\alpha_i\ge 0,~\sum_i\alpha_i=1\}$．一个 $k$ 维的多胞形至少是由 $k+1$ 个点生成的凸包．
-    5.  **单纯形**（simplex），即恰由 $k+1$ 个点生成的 $k$ 维多胞形．它是最简单的 $k$ 维多胞形．特别地，$-1$、$0$、$1$、$2$、$3$ 维的单纯形分别是空集、点、线段、三角形和四面体．最简单的 $k$ 维单纯形的例子，就是 $\{x\in\mathbf R^{k+1}:x_i\ge 0,~\sum_ix_i=1\}$．实际上，任何 $k$ 维单纯形都可以通过仿射变换（即平移和伸缩）变为这样一种特殊情形．值得注意的是，单纯形法并不是真的在单纯形上进行的．
+    1.  Tập rỗng $\varnothing$, còn gọi là **không bào** (nullitope), có số chiều quy ước là $-1$.
+    2.  **Không gian con afin** (affine subspace), tức là giao của một số siêu phẳng $\{x\in\mathbf R^n:Ax = b\}$. Nó tương ứng với tập nghiệm của hệ phương trình tuyến tính $Ax = b$: khi hệ phương trình vô nghiệm, nó là tập rỗng; ngược lại, nó luôn có thể viết dưới dạng $x_0+V$, trong đó $x_0\in\mathbf R^n$ và $V\subseteq\mathbf R^n$ là không gian con tuyến tính có số chiều $n-\operatorname{rank}A$. Đặc biệt, siêu phẳng cũng là không gian con afin.
+    3.  **Nón đa diện** (polyhedral cone), tức là tập hợp tất cả các tổ hợp tuyến tính không âm $\{\sum_i\alpha_ix_i:\alpha_i\ge 0\}$ của hữu hạn điểm $\{x_i\}$ trong không gian. Đó là một nón lồi có đỉnh đặt tại gốc tọa độ. Một cách tương đương, nó có thể xem là đa diện được bao bởi một số siêu phẳng đi qua gốc tọa độ, tức là $\{x\in\mathbf R^n : Ax\le 0\}$. Đặc biệt, nửa không gian cũng là nón đa diện.
+    4.  Đa bào, tức là đa diện bị chặn. Đặc biệt, các đa bào $-1$, $0$, $1$, $2$, $3$ chiều chính là tập rỗng, điểm, đoạn thẳng, đa giác và đa diện (theo nghĩa thông thường). Một tập hợp là đa bào khi và chỉ khi nó là bao lồi $\{\sum_i\alpha_ix_i:\alpha_i\ge 0,~\sum_i\alpha_i=1\}$ của hữu hạn điểm $\{x_i\}$. Một đa bào $k$ chiều được sinh bởi bao lồi của ít nhất $k+1$ điểm.
+    5.  **Đơn hình** (simplex), tức là đa bào $k$ chiều được sinh bởi đúng $k+1$ điểm. Đây là đa bào $k$ chiều đơn giản nhất. Đặc biệt, các đơn hình $-1$, $0$, $1$, $2$, $3$ chiều lần lượt là tập rỗng, điểm, đoạn thẳng, tam giác và tứ diện. Ví dụ đơn giản nhất của đơn hình $k$ chiều chính là $\{x\in\mathbf R^{k+1}:x_i\ge 0,~\sum_ix_i=1\}$. Thực chất, mọi đơn hình $k$ chiều đều có thể đưa về trường hợp đặc biệt này thông qua phép biến đổi afin (tức phép tịnh tiến và phép co giãn). Cần lưu ý rằng phương pháp đơn hình không thực sự chạy trên một đơn hình.
     
-    任何多面体，都可以看作是一个多面体锥和一个多胞形的 [Minkowski 和](../geometry/convex-hull.md#闵可夫斯基和)：前者描述了多面体无界的部分，后者描述了多面体有界部分的形状．这个多面体锥是唯一的：多面体 $\{x\in\mathbf R^n:Ax\le b\}$ 分解得到的多面体锥一定是 $\{x\in\mathbf R^n:Ax\le 0\}$．
+    Mọi đa diện đều có thể xem là [tổng Minkowski](../geometry/convex-hull.md#闵可夫斯基和) của một nón đa diện và một đa bào: thành phần thứ nhất mô tả phần không bị chặn của đa diện, còn thành phần thứ hai mô tả hình dạng phần bị chặn của đa diện. Nón đa diện này là duy nhất: nón đa diện thu được khi phân tích đa diện $\{x\in\mathbf R^n:Ax\le b\}$ nhất định là $\{x\in\mathbf R^n:Ax\le 0\}$.
 
-线性规划的解与多面体的结构紧密相关．对于多面体 $\mathcal D\subseteq\mathbf R^n$ 和向量 $c\in\mathbf R^n\setminus\{0\}$，考虑如下的线性规划问题 $P$：（对最小化的情形也可以类似地讨论）
+Nghiệm của bài toán quy hoạch tuyến tính gắn bó chặt chẽ với cấu trúc của đa diện. Với đa diện $\mathcal D\subseteq\mathbf R^n$ và vectơ $c\in\mathbf R^n\setminus\{0\}$, xét bài toán quy hoạch tuyến tính $P$ sau (trường hợp cực tiểu hóa có thể bàn luận tương tự):
 
 $$
 \max\{c^Tx:x\in\mathcal D\}.
 $$
 
-从几何角度看，这相当于在超平面 $H:c^Tx = z$ 与可行域 $\mathcal{D}$ 至少有一个交点的前提下，沿着向量 $c$ 的方向移动超平面 $H$，使得 $z$ 尽可能大．这就存在三种可能性：
+Xét về mặt hình học, điều này tương đương với việc tịnh tiến siêu phẳng $H:c^Tx = z$ theo hướng vectơ $c$ sao cho $z$ lớn nhất có thể, với điều kiện siêu phẳng $H$ và miền khả thi $\mathcal{D}$ có ít nhất một giao điểm. Có ba khả năng xảy ra:
 
--   可行域 $\mathcal D$ 是空集．这说明问题 $P$ 没有可行解，它的某些约束是相互矛盾的．此时，称问题 $P$ 是 **不可行的**（infeasible），它的最优价值规定为 $-\infty$．
+-   Miền khả thi $\mathcal D$ là tập rỗng. Điều này cho thấy bài toán $P$ không có nghiệm khả thi, một số ràng buộc của nó mâu thuẫn với nhau. Khi đó, bài toán $P$ được gọi là **không khả thi** (infeasible), và giá trị tối ưu của nó được quy ước là $-\infty$.
 
--   可行域 $\mathcal D$ 非空，但是它包含一条方向向量 $d$ 满足 $c^Td>0$ 的射线，即存在 $x_0\in\mathbf R^n$ 使得 $x_0+td\in\mathcal D$ 对于所有 $t\ge 0$ 都成立．因为沿着向量 $c$ 的方向可以不断地移动超平面 $H$，而且移动过程中，集合 $H\cap\mathcal D$ 至少含有这条射线中的某个点，一定是非空的，所以，目标函数 $c^Tx = c^Tx_0 + tc^Td$ 可以取得任意大的值．此时，称问题 $P$ 是 **无界的**（unbounded），它的最优价值规定为 $+\infty$．
+-   Miền khả thi $\mathcal D$ khác rỗng, nhưng chứa một tia có vectơ chỉ phương $d$ thỏa mãn $c^Td>0$, tức là tồn tại $x_0\in\mathbf R^n$ sao cho $x_0+td\in\mathcal D$ đúng với mọi $t\ge 0$. Vì ta có thể liên tục tịnh tiến siêu phẳng $H$ theo hướng vectơ $c$, và trong quá trình tịnh tiến đó tập $H\cap\mathcal D$ luôn chứa ít nhất một điểm thuộc tia này nên chắc chắn khác rỗng, hàm mục tiêu $c^Tx = c^Tx_0 + tc^Td$ có thể nhận giá trị lớn tùy ý. Khi đó, bài toán $P$ được gọi là **không bị chặn** (unbounded), và giá trị tối ưu của nó được quy ước là $+\infty$.
 
--   可行域 $\mathcal D$ 非空，且不含有任何这样的射线．此时，问题 $P$ 称为 **有界的**（bounded）．记 $z^*\in\mathbf R$ 为问题 $P$ 的最优价值．超平面 $H^*:c^Tx = z^*$ 处于一种临界位置：它与多面体 $\mathcal D$ 相交，且 $\mathcal D$ 包含于半空间 $\{x:c^Tx\le z^*\}$ 中．这样的超平面称为多面体 $\mathcal D$ 的一个 **支撑超平面**（supporting hyperplane）．问题 $P$ 的最优解集就是 $H^*\cap\mathcal D$．作为支撑超平面和多面体的交集，集合 $H^*\cap\mathcal D$ 一定是多面体，且包含在 $\mathcal D$ 的边界中．它称为多面体 $\mathcal D$ 的一个 **面**（face）．形象地说，多面体就是由这些面围成的．除了这些由支撑超平面和多面体相交形成的面之外，一般来说，多面体还有两个面：空集和多面体本身．多面体的所有面在集合的包含关系下，形成了 [格](../math/order-theory.md#有向集与格) 的结构．
+-   Miền khả thi $\mathcal D$ khác rỗng và không chứa bất kỳ tia nào như vậy. Khi đó, bài toán $P$ được gọi là **bị chặn** (bounded). Ký hiệu $z^*\in\mathbf R$ là giá trị tối ưu của bài toán $P$. Siêu phẳng $H^*:c^Tx = z^*$ nằm ở một vị trí tới hạn: nó giao với đa diện $\mathcal D$, và $\mathcal D$ nằm hoàn toàn trong nửa không gian $\{x:c^Tx\le z^*\}$. Siêu phẳng như vậy được gọi là một **siêu phẳng tựa** (supporting hyperplane) của đa diện $\mathcal D$. Tập nghiệm tối ưu của bài toán $P$ chính là $H^*\cap\mathcal D$. Là giao của siêu phẳng tựa và đa diện, tập $H^*\cap\mathcal D$ nhất định là một đa diện và nằm trên biên của $\mathcal D$. Nó được gọi là một **mặt** (face) của đa diện $\mathcal D$. Nói một cách hình ảnh, đa diện được bao bởi các mặt này. Ngoài các mặt được tạo thành từ giao của siêu phẳng tựa và đa diện, nói chung đa diện còn có hai mặt nữa: tập rỗng và chính đa diện đó. Tất cả các mặt của đa diện dưới quan hệ bao hàm tập hợp tạo thành cấu trúc [dàn](../math/order-theory.md#有向集与格) (lattice).
 
-    一个 $d$ 维的多面体的面的维度一定是 $-1$ 和 $d$ 之间的整数．维度为 $0$ 的面（即一个点）称为多面体 $\mathcal D$ 的 **顶点**（vertex）或 **角点**（corner point），维度为 $1$ 的面称为多面体 $\mathcal D$ 的 **边**（edge），维度为 $d-1$ 的面则称为多面体 $\mathcal D$ 的 **维面**（facet）．但是，并非所有多面体都有顶点．因为多面体的面的面仍然是多面体的面，而只有仿射子空间才没有严格更小的非空面，所以，多面体 $\mathcal D$ 的所有极小面都是仿射子空间．而且，同一个多面体的极小面的维度是相同的；特别地，多面体 $\mathcal D=\{x\in\mathbf R^n:Ax\le b\}$ 的极小面的维度是 $n-\operatorname{rank}A$．
+    Số chiều của một mặt của đa diện $d$ chiều nhất định là một số nguyên nằm giữa $-1$ và $d$. Mặt có số chiều $0$ (tức là một điểm) được gọi là **đỉnh** (vertex) hoặc **điểm góc** (corner point) của đa diện $\mathcal D$, mặt có số chiều $1$ được gọi là **cạnh** (edge) của đa diện $\mathcal D$, còn mặt có số chiều $d-1$ được gọi là **mặt cực đại** (facet) của đa diện $\mathcal D$. Tuy nhiên, không phải mọi đa diện đều có đỉnh. Vì mặt của một mặt của đa diện vẫn là mặt của đa diện, và chỉ có không gian con afin mới không có mặt khác rỗng nhỏ hơn ngặt, nên mọi mặt cực tiểu của đa diện $\mathcal D$ đều là không gian con afin. Hơn nữa, các mặt cực tiểu của cùng một đa diện có cùng số chiều; đặc biệt, số chiều các mặt cực tiểu của đa diện $\mathcal D=\{x\in\mathbf R^n:Ax\le b\}$ là $n-\operatorname{rank}A$.
 
-    因为多面体的面就是有界线性规划问题的解集，所以，需要搞清楚如何确定多面体的面的方程．设多面体 $\mathcal D$ 由若干个约束 $a_j^Tx \lesseqqgtr b_j$ 描述，且 $F$ 是 $\mathcal D$ 的一个面．如果某个约束在所有 $x\in F$ 处都取得等号，就称该约束在面 $F$ 上是 **紧的**（tight）．面 $F$ 上的点显然满足这些紧约束取等号得到的方程组，而这个方程组确定的仿射子空间和多面体 $\mathcal D$ 的交集，就是面 $F$．反过来，任意选取多面体 $\mathcal D$ 的约束的一个子集，将这些约束取等、联立、求解得到的仿射子空间和多面体的交集，就是 $\mathcal D$ 的一个面．而且，选取的紧约束越多，得到的面（在包含意义下）就越小．
+    Vì các mặt của đa diện chính là tập nghiệm của các bài toán quy hoạch tuyến tính bị chặn, nên ta cần làm rõ cách xác định phương trình các mặt của đa diện. Giả sử đa diện $\mathcal D$ được mô tả bởi một số ràng buộc $a_j^Tx \lesseqqgtr b_j$, và $F$ là một mặt của $\mathcal D$. Nếu một ràng buộc nào đó đạt dấu bằng tại mọi $x\in F$, thì ta nói ràng buộc đó **chặt** (tight) trên mặt $F$. Các điểm trên mặt $F$ hiển nhiên thỏa mãn hệ phương trình thu được khi cho các ràng buộc chặt này đạt dấu bằng, và giao của không gian con afin xác định bởi hệ phương trình này với đa diện $\mathcal D$ chính là mặt $F$. Ngược lại, chọn tùy ý một tập con các ràng buộc của đa diện $\mathcal D$, cho các ràng buộc đó đạt dấu bằng, lập hệ và giải ra không gian con afin rồi lấy giao với đa diện thì sẽ thu được một mặt của $\mathcal D$. Hơn nữa, chọn càng nhiều ràng buộc chặt thì mặt thu được (theo nghĩa bao hàm) càng nhỏ.
 
-    特别地，标准形式的线性规划的可行域 $\mathcal D=\{x\in\mathbf R^n:Ax=b,~x\ge 0\}$ 的系数矩阵 $\begin{pmatrix}A\\ I\end{pmatrix}$ 的秩是 $n$，因此，它的极小面就是它的顶点．也就是说，如果问题有界，那么它的最优解一定可以选取为某个顶点．而且，这个顶点可以通过选取 $n$ 个线性独立的紧约束联立得到．这正是线性规划的标准形式的方便之处．
+    Đặc biệt, ma trận hệ số $\begin{pmatrix}A\\ I\end{pmatrix}$ của miền khả thi $\mathcal D=\{x\in\mathbf R^n:Ax=b,~x\ge 0\}$ ở dạng chuẩn của quy hoạch tuyến tính có hạng bằng $n$, do đó các mặt cực tiểu của nó chính là các đỉnh của nó. Nói cách khác, nếu bài toán bị chặn thì nghiệm tối ưu của nó luôn có thể chọn là một đỉnh nào đó. Hơn nữa, đỉnh này có thể thu được bằng cách chọn $n$ ràng buộc chặt độc lập tuyến tính và giải hệ phương trình tương ứng. Đây chính là điểm thuận tiện của dạng chuẩn quy hoạch tuyến tính.
 
-???+ example "例子"
-    下图中，$\mathcal D$ 为可行域．目标函数中的系数是 $c_1,c_2,c_3$ 时，分别对应着唯一最优解、多组最优解和无界三种情形．对于前两种情形，相应的红色粗实线就是解集对应的支撑超平面（之一），最优解集分别是多面体 $\mathcal D$ 的顶点 $B$ 和边 $\overline{CD}$．对于第三种情形，因为可行域 $\mathcal D$ 中包含方向为 $c_3$ 的射线，所以，以 $c_3$ 为法向量的超平面可以不断沿着 $c_3$ 方向移动，进而问题是无界的．
+???+ example "Ví dụ"
+    Trong hình dưới đây, $\mathcal D$ là miền khả thi. Khi vectơ hệ số trong hàm mục tiêu là $c_1,c_2,c_3$, chúng lần lượt tương ứng với ba trường hợp: nghiệm tối ưu duy nhất, vô số nghiệm tối ưu và không bị chặn. Với hai trường hợp đầu, đường thẳng màu đỏ nét liền đậm tương ứng chính là (một trong các) siêu phẳng tựa ứng với tập nghiệm, và tập nghiệm tối ưu lần lượt là đỉnh $B$ và cạnh $\overline{CD}$ của đa diện $\mathcal D$. Với trường hợp thứ ba, vì miền khả thi $\mathcal D$ chứa tia có hướng $c_3$, nên siêu phẳng có vectơ pháp tuyến $c_3$ có thể liên tục dịch chuyển theo hướng $c_3$, do đó bài toán không bị chặn.
     
     ![](./images/lp-feasible.svg)
 
-这些讨论忽略了 $c=0$ 的情形．此时，线性规划问题显然不能是无界的，所以要么问题本身是不可行的，要么最优价值等于 $0$，且最优解集就是 $\mathcal D$ 本身．这类特殊的线性规划也称为 **可行性线性规划**（feasibility linear programming）．
+Những thảo luận trên đã bỏ qua trường hợp $c=0$. Khi đó, bài toán quy hoạch tuyến tính hiển nhiên không thể không bị chặn, nên hoặc bản thân bài toán không khả thi, hoặc giá trị tối ưu bằng $0$ và tập nghiệm tối ưu chính là $\mathcal D$. Dạng quy hoạch tuyến tính đặc biệt này còn được gọi là **quy hoạch tuyến tính kiểm tra tính khả thi** (feasibility linear programming).
 
-值得指出的是，判定线性规划问题是否可行、是否有界，以及求出不等式组的可行解等问题，都和解线性规划问题本身同样困难[^reducible]．比如说，下文中强对偶定理的证明就说明，解一个有界的线性规划问题，就相当于寻找一组不等式的可行解．因此，对于判断不等式组是否有解和判断方程组是否有非负解等任务，最有效的方式就是求解相应的可行性线性规划[^other-methods]．
+Cần lưu ý rằng các bài toán như xác định bài toán quy hoạch tuyến tính có khả thi hay không, có bị chặn hay không, và tìm nghiệm khả thi của hệ bất đẳng thức đều có độ khó tương đương với chính việc giải bài toán quy hoạch tuyến tính[^reducible]. Chẳng hạn, phần chứng minh định lý đối ngẫu mạnh dưới đây cho thấy giải một bài toán quy hoạch tuyến tính bị chặn tương đương với việc tìm một nghiệm khả thi của một hệ bất đẳng thức. Vì vậy, để thực hiện các tác vụ như kiểm tra hệ bất đẳng thức có nghiệm hay hệ phương trình có nghiệm không âm hay không, cách hiệu quả nhất chính là giải bài toán quy hoạch tuyến tính kiểm tra tính khả thi tương ứng[^other-methods].
 
-另外，如果线性规划问题的一个约束，在可行域的所有面上都不是紧的，那么这个约束就是 **冗余的**（redundant）．本文开头早点师傅的例子中，工作时间的约束就是一个冗余约束．在给定的不等式组中判定某个不等式 $a_j^Tx\le b_j$ 是否冗余这一问题，可以通过求解线性规划问题 $\max\{a_j^Tx:x\in\mathcal D\}$，并将它与 $b_j$ 相比较来解决．
+Ngoài ra, nếu một ràng buộc của bài toán quy hoạch tuyến tính không chặt trên bất kỳ mặt nào của miền khả thi, thì ràng buộc đó được gọi là **dư thừa** (redundant). Trong ví dụ về người thợ làm đồ ăn sáng ở đầu bài, ràng buộc về thời gian làm việc chính là một ràng buộc dư thừa. Bài toán xác định xem một bất đẳng thức $a_j^Tx\le b_j$ trong hệ bất đẳng thức cho trước có dư thừa hay không có thể giải quyết bằng cách giải bài toán quy hoạch tuyến tính $\max\{a_j^Tx:x\in\mathcal D\}$ rồi so sánh kết quả với $b_j$.
 
-## 常见算法
+## Các thuật toán phổ biến
 
-算法竞赛中，很少有问题只能通过线性规划的算法解决．大多数可以用线性规划方法求解的题目，通常也可以通过网络流等更为专门也更为高效的算法来解决．
+Trong lập trình thi đấu, hiếm khi có bài toán chỉ giải được bằng thuật toán quy hoạch tuyến tính. Đa số các bài tập có thể giải bằng phương pháp quy hoạch tuyến tính thường cũng có thể giải bằng các thuật toán chuyên biệt và hiệu quả hơn như luồng trên mạng.
 
-解决线性规划问题的常见算法如下：
+Các thuật toán phổ biến để giải bài toán quy hoạch tuyến tính gồm:
 
--   [单纯形法](./simplex.md)
--   椭球法
--   内点法
+-   [Phương pháp đơn hình](./simplex.md)
+-   Phương pháp ellipsoid
+-   Phương pháp điểm trong (interior-point method)
 
-尽管单纯形法的最差情形复杂度是指数级的，而内点法的复杂度是多项式的，但这两类算法在大多数实际问题中的表现都非常出色．相比之下，虽然椭球法的理论复杂度是多项式级别的，但是通常运行缓慢，并不实用．
+Mặc dù độ phức tạp trong trường hợp xấu nhất của phương pháp đơn hình là hàm mũ, còn độ phức tạp của phương pháp điểm trong là đa thức, nhưng cả hai lớp thuật toán này đều hoạt động rất xuất sắc trong hầu hết các bài toán thực tế. Ngược lại, tuy độ phức tạp lý thuyết của phương pháp ellipsoid ở mức đa thức, nhưng thông thường nó chạy khá chậm và không thực dụng.
 
-目前尚不清楚线性规划问题是否存在强多项式复杂度的算法．
+Hiện nay vẫn chưa rõ liệu bài toán quy hoạch tuyến tính có tồn tại thuật toán với độ phức tạp đa thức mạnh hay không.
 
-## 对偶问题
+## Bài toán đối ngẫu
 
-每个线性规划问题都对应着一个对偶问题．原问题和对偶问题的解有着紧密的联系．通过对偶问题，不仅有助于更深入地理解问题的结构，还常常可以提升原问题的求解效率．
+Mỗi bài toán quy hoạch tuyến tính đều tương ứng với một bài toán đối ngẫu. Nghiệm của bài toán gốc và bài toán đối ngẫu có mối liên hệ chặt chẽ với nhau. Thông qua bài toán đối ngẫu, ta không chỉ hiểu sâu hơn về cấu trúc bài toán mà thường còn có thể nâng cao hiệu quả giải bài toán gốc.
 
-对于线性规划问题 $P$（所涉小写字母变量均为向量）
+Đối với bài toán quy hoạch tuyến tính $P$ (các biến chữ thường liên quan đều là vectơ)
 
 $$
 \begin{aligned}
@@ -264,7 +264,7 @@ $$
 \end{aligned}
 $$
 
-它的对偶问题 $D$ 是指线性规划问题
+bài toán đối ngẫu $D$ của nó là bài toán quy hoạch tuyến tính
 
 $$
 \begin{aligned}
@@ -276,223 +276,219 @@ $$
 \end{aligned}
 $$
 
-其中，对偶问题的决策变量 $y_1,y_2,y_3$ 分别是原问题的三类约束的 Lagrange 乘子；反过来，原问题的决策变量 $x_1,x_2,x_3$ 也分别是对偶问题的三类约束的 Lagrange 乘子．容易验证，对偶问题的对偶问题就是原问题．
+Trong đó, các biến quyết định $y_1,y_2,y_3$ của bài toán đối ngẫu lần lượt là các nhân tử Lagrange ứng với ba loại ràng buộc của bài toán gốc; ngược lại, các biến quyết định $x_1,x_2,x_3$ của bài toán gốc cũng lần lượt là các nhân tử Lagrange ứng với ba loại ràng buộc của bài toán đối ngẫu. Dễ dàng kiểm chứng rằng bài toán đối ngẫu của bài toán đối ngẫu chính là bài toán gốc.
 
-原问题 $P$ 和对偶问题 $D$ 的对应关系如下：
+Quan hệ tương ứng giữa bài toán gốc $P$ và bài toán đối ngẫu $D$ như sau:
 
-|  最小化问题  |  最大化问题  |
+|  Bài toán cực tiểu hóa  |  Bài toán cực đại hóa  |
 | :----------: | :----------: |
-| 大于等于约束 |   非负变量   |
-| 小于等于约束 |   非正变量   |
-|   等式约束   |  无约束变量  |
-|   非负变量   | 小于等于约束 |
-|   非正变量   | 大于等于约束 |
-|  无约束变量  |   等式约束   |
-| 目标函数系数 | 约束右侧常量 |
-| 约束右侧常量 | 目标函数系数 |
+| Ràng buộc lớn hơn hoặc bằng |   Biến không âm   |
+| Ràng buộc nhỏ hơn hoặc bằng |   Biến không dương   |
+|   Ràng buộc đẳng thức   |  Biến không ràng buộc  |
+|   Biến không âm   | Ràng buộc nhỏ hơn hoặc bằng |
+|   Biến không dương   | Ràng buộc lớn hơn hoặc bằng |
+|  Biến không ràng buộc  |   Ràng buộc đẳng thức   |
+| Hệ số hàm mục tiêu | Hằng số vế phải ràng buộc |
+| Hằng số vế phải ràng buộc | Hệ số hàm mục tiêu |
 
-特别地，标准形式的线性规划问题
+Đặc biệt, bài toán đối ngẫu của bài toán quy hoạch tuyến tính dạng chuẩn
 
 $$
 \min\{c^Tx:Ax=b,~x\ge 0\}
 $$
 
-的对偶问题是
+là
 
 $$
 \max\{b^Ty:A^Ty\le c\}.
 $$
 
-### 对偶原理
+### Nguyên lý đối ngẫu
 
-原问题和对偶问题不仅在形式上互为镜像，而且两者的解也紧密相关．这称为 **对偶原理**（duality principle）．为表述方便，本节在叙述和证明定理时，将采用标准形式的原问题．
+Bài toán gốc và bài toán đối ngẫu không chỉ đối xứng nhau về mặt hình thức, mà nghiệm của chúng cũng liên hệ mật thiết với nhau. Điều này được gọi là **nguyên lý đối ngẫu** (duality principle). Để thuận tiện cho việc trình bày, khi phát biểu và chứng minh các định lý trong mục này, ta sẽ sử dụng bài toán gốc ở dạng chuẩn.
 
-首先，**弱对偶定理**（weak duality theorem）说明，对偶问题的最大值不超过原问题的最小值．
+Trước hết, **định lý đối ngẫu yếu** (weak duality theorem) chỉ ra rằng giá trị lớn nhất của bài toán đối ngẫu không vượt quá giá trị nhỏ nhất của bài toán gốc.
 
-???+ note "弱对偶定理"
-    对于所有 $A\in\mathbf R^{m\times n}$，$b\in\mathbf R^m$ 和 $c\in\mathbf R^n$，总有
+???+ note "Định lý đối ngẫu yếu"
+    Với mọi $A\in\mathbf R^{m\times n}$, $b\in\mathbf R^m$ và $c\in\mathbf R^n$, ta luôn có
     
     $$
     \max\{b^Ty:A^Ty\le c\} \le \min\{c^Tx:Ax=b,~x\ge 0\}.
     $$
 
-??? note "证明"
-    如果原问题和对偶问题中的任何一个不可行，那么该不等式就是平凡的．假设两个问题都是可行的．那么，对于所有可行的 $x$ 和 $y$，都有
+??? note "Chứng minh"
+    Nếu một trong hai bài toán gốc hoặc bài toán đối ngẫu không khả thi, thì bất đẳng thức này hiển nhiên đúng. Giả sử cả hai bài toán đều khả thi. Khi đó, với mọi $x$ và $y$ khả thi, ta đều có
     
     $$
     b^Ty = x^TA^Ty \le x^Tc.
     $$
     
-    因此，将两侧取最值，就得到弱对偶定理成立．
+    Do đó, lấy cực trị ở hai vế, ta thu được định lý đối ngẫu yếu.
 
-要进一步讨论原问题和对偶问题的解之间的关系，还需要 Farkas 引理（和它的各种变体）．它给出了线性方程组存在非负解的充分必要条件．
+Để thảo luận sâu hơn về mối quan hệ giữa nghiệm của bài toán gốc và bài toán đối ngẫu, ta còn cần đến bổ đề Farkas (và các biến thể của nó). Nó đưa ra điều kiện cần và đủ để một hệ phương trình tuyến tính tồn tại nghiệm không âm.
 
-???+ note "Farkas 引理"
-    对于 $A\in\mathbf R^{m\times n}$ 和 $b\in\mathbf R^m$，下列情形中恰有一种成立：
+???+ note "Bổ đề Farkas"
+    Với $A\in\mathbf R^{m\times n}$ và $b\in\mathbf R^m$, đúng một trong hai trường hợp sau xảy ra:
     
-    1.  存在 $x\in\mathbf R^n$，使得 $Ax=b$ 且 $x\ge 0$；
-    2.  存在 $y\in\mathbf R^m$，使得 $A^T y\ge 0$ 且 $b^Ty<0$．
+    1.  Tồn tại $x\in\mathbf R^n$ sao cho $Ax=b$ và $x\ge 0$;
+    2.  Tồn tại $y\in\mathbf R^m$ sao cho $A^T y\ge 0$ và $b^Ty<0$.
 
-??? note "证明"
-    如果两种情形同时成立，那么就有 $0\le (A^Ty)^Tx = y^T(Ax) = b^Ty<0$，矛盾．所以，至多有一种情形成立．接下来说明至少有一种情形成立．记 $C=\{Ax:x\ge 0\}$ 为 $A$ 的列向量生成的多面体锥．如果 $b\in C$，那么情形 1 成立；否则，需要说明情形 2 成立．因为多面体锥 $C$ 也可以写成有限多个经过原点的半空间的交集，所以它是闭凸集．又因为 $b\notin C$，所以，由超平面分离定理可知，存在 $y\in\mathbf R^m$ 和 $\alpha\in\mathbf R$，使得 $b^Ty<\alpha$，且对所有 $z\in C$ 都有 $z^Ty>\alpha$．因为 $0\in C$，所以 $\alpha<0$，进而 $b^Ty<0$．又因为对所有 $x\ge 0$ 和 $t>0$ 都有 $t(A^Ty)^Tx>\alpha$，令 $t\to+\infty$ 可知 $(A^Ty)^Tx\ge 0$ 对所有 $x\ge 0$ 都成立，即 $A^Ty\ge 0$．这就是情形 2．
+??? note "Chứng minh"
+    Nếu cả hai trường hợp cùng xảy ra, thì ta có $0\le (A^Ty)^Tx = y^T(Ax) = b^Ty<0$, vô lý. Vậy nhiều nhất chỉ có một trường hợp xảy ra. Tiếp theo ta chứng minh có ít nhất một trường hợp xảy ra. Ký hiệu $C=\{Ax:x\ge 0\}$ là nón đa diện sinh bởi các vectơ cột của $A$. Nếu $b\in C$, thì trường hợp 1 xảy ra; ngược lại, ta cần chứng minh trường hợp 2 xảy ra. Vì nón đa diện $C$ cũng có thể viết thành giao của hữu hạn các nửa không gian đi qua gốc tọa độ nên nó là tập lồi đóng. Lại vì $b\notin C$, theo định lý tách siêu phẳng, tồn tại $y\in\mathbf R^m$ và $\alpha\in\mathbf R$ sao cho $b^Ty<\alpha$, đồng thời với mọi $z\in C$ đều có $z^Ty>\alpha$. Vì $0\in C$, nên $\alpha<0$, suy ra $b^Ty<0$. Lại vì với mọi $x\ge 0$ và $t>0$ đều có $t(A^Ty)^Tx>\alpha$, cho $t\to+\infty$ ta suy ra $(A^Ty)^Tx\ge 0$ đúng với mọi $x\ge 0$, tức là $A^Ty\ge 0$. Đây chính là trường hợp 2.
 
-从几何角度看，情形 1 是在说，点 $b$ 位于 $A$ 的列向量生成的多面体锥 $C$ 里；情形 2 则是在说，存在经过原点且法向量为 $y$ 的超平面 $H:y^Tx = 0$ 强分离了点 $b$ 和多面体锥 $C$．因此，Farkas 引理相当于一种 [超平面分离定理](https://en.wikipedia.org/wiki/Hyperplane_separation_theorem)．
+Xét về mặt hình học, trường hợp 1 nói rằng điểm $b$ nằm trong nón đa diện $C$ sinh bởi các vectơ cột của $A$; còn trường hợp 2 nói rằng tồn tại siêu phẳng $H:y^Tx = 0$ đi qua gốc tọa độ với vectơ pháp tuyến $y$ tách ngặt điểm $b$ và nón đa diện $C$. Do đó, bổ đề Farkas tương đương với một dạng của [định lý tách siêu phẳng](https://en.wikipedia.org/wiki/Hyperplane_separation_theorem).
 
-利用 Farkas 引理，就可以得到根据原问题和对偶问题的可行性判定原问题无界的方法．
+Sử dụng bổ đề Farkas, ta có thể thu được cách xác định tính không bị chặn của bài toán gốc dựa trên tính khả thi của bài toán gốc và bài toán đối ngẫu.
 
-???+ note "推论"
-    线性规划问题无界，当且仅当它可行，且它的对偶问题不可行．
+???+ note "Hệ quả"
+    Bài toán quy hoạch tuyến tính không bị chặn khi và chỉ khi nó khả thi và bài toán đối ngẫu của nó không khả thi.
 
-??? note "证明"
-    仍然以标准形式的原问题为例．对于一般形式的线性规划问题，只需要先将它转化为标准形式即可，因为 [前文](#标准形式) 所述的转化并不改变问题及其对偶问题的可行性和有界性．
+??? note "Chứng minh"
+    Ta vẫn xét bài toán gốc ở dạng chuẩn làm ví dụ. Đối với bài toán quy hoạch tuyến tính dạng tổng quát, chỉ cần đưa nó về dạng chuẩn trước là được, vì các phép biến đổi nêu ở [phần trước](#标准形式) không làm thay đổi tính khả thi và tính bị chặn của bài toán cũng như bài toán đối ngẫu của nó.
     
-    一方面，如果原问题无界，那么它显然是可行的，且它的最优价值为 $-\infty$．此时，对偶问题一定不可行，否则它的最优价值不小于某个实数，与弱对偶定理矛盾．
+    Một mặt, nếu bài toán gốc không bị chặn thì hiển nhiên nó khả thi và giá trị tối ưu của nó là $-\infty$. Khi đó, bài toán đối ngẫu nhất định không khả thi, nếu không thì giá trị tối ưu của nó sẽ không nhỏ hơn một số thực nào đó, mâu thuẫn với định lý đối ngẫu yếu.
     
-    另一方面，设原问题可行，且对偶问题不可行．将约束 $A^Ty\le c$ 中的自由变量写作两个非负变量的差 $y=y^+-y^-$，并添加非负松弛变量 $s$，它就等价于约束 $Mz=c$ 且 $z\ge 0$，其中，$M=(A^T,-A^T,I)$ 且 $z=(y^+,y^-,s)$．因为 $M^Td=(Ad,-Ad,d)$，所以，对 $M$ 和 $c$ 应用 Farkas 引理就说明，要么存在 $y$ 使得 $A^Ty\le c$，要么存在 $d\ge 0$ 使得 $Ad=0$ 且 $c^Td<0$，二者必择其一．由假设可知，后者成立．此时，取原问题的任意一组可行解 $x_0$，就有 $A(x_0+td)=b$ 且 $x_0+td\ge 0$ 对所有 $t\ge 0$ 都成立，而 $c^T(x_0+td)=c^Tx_0+tc^Td\to-\infty~(t\to+\infty)$．这说明原问题无界．
+    Mặt khác, giả sử bài toán gốc khả thi và bài toán đối ngẫu không khả thi. Viết các biến tự do trong ràng buộc $A^Ty\le c$ thành hiệu của hai biến không âm $y=y^+-y^-$, và thêm biến bù không âm $s$, ràng buộc đó tương đương với $Mz=c$ và $z\ge 0$, trong đó $M=(A^T,-A^T,I)$ và $z=(y^+,y^-,s)$. Vì $M^Td=(Ad,-Ad,d)$, nên áp dụng bổ đề Farkas cho $M$ và $c$ ta suy ra hoặc tồn tại $y$ sao cho $A^Ty\le c$, hoặc tồn tại $d\ge 0$ sao cho $Ad=0$ và $c^Td<0$, chỉ một trong hai điều này xảy ra. Theo giả thiết, điều thứ hai xảy ra. Khi đó, lấy một nghiệm khả thi bất kỳ $x_0$ của bài toán gốc, ta có $A(x_0+td)=b$ và $x_0+td\ge 0$ đúng với mọi $t\ge 0$, trong khi $c^T(x_0+td)=c^Tx_0+tc^Td\to-\infty~(t\to+\infty)$. Điều này chứng tỏ bài toán gốc không bị chặn.
 
-结合弱对偶定理和这一推论，原问题和对偶问题的解的情况只能有下面四种情形：
+Kết hợp định lý đối ngẫu yếu và hệ quả này, trạng thái nghiệm của bài toán gốc và bài toán đối ngẫu chỉ có thể rơi vào bốn trường hợp sau:
 
-1.  原问题和对偶问题均不可行，即 $-\infty\le+\infty$；
-2.  原问题不可行，对偶问题无界，即 $+\infty\le+\infty$；
-3.  原问题无界，对偶问题不可行，即 $-\infty\le-\infty$；
-4.  原问题和对偶问题均有界．
+1.  Cả bài toán gốc và bài toán đối ngẫu đều không khả thi, tức là $-\infty\le+\infty$;
+2.  Bài toán gốc không khả thi, bài toán đối ngẫu không bị chặn, tức là $+\infty\le+\infty$;
+3.  Bài toán gốc không bị chặn, bài toán đối ngẫu không khả thi, tức là $-\infty\le-\infty$;
+4.  Cả bài toán gốc và bài toán đối ngẫu đều bị chặn.
 
-对于上述第四种情形，有更强的结论成立：原问题和对偶问题的最优值是相等的．将后三种情形合在一起，就得到 **强对偶定理**（strong duality theorem）：只要原问题或对偶问题之一是可行的，它们的最优值就必然相等．
+Đối với trường hợp thứ tư nêu trên, ta có một kết luận mạnh hơn: giá trị tối ưu của bài toán gốc và bài toán đối ngẫu bằng nhau. Gộp ba trường hợp sau lại, ta thu được **định lý đối ngẫu mạnh** (strong duality theorem): chỉ cần một trong hai bài toán gốc hoặc đối ngẫu khả thi, thì giá trị tối ưu của chúng chắc chắn bằng nhau.
 
-???+ note "强对偶定理"
-    对于所有 $A\in\mathbf R^{m\times n}$，$b\in\mathbf R^m$ 和 $c\in\mathbf R^n$，都有
+???+ note "Định lý đối ngẫu mạnh"
+    Với mọi $A\in\mathbf R^{m\times n}$, $b\in\mathbf R^m$ và $c\in\mathbf R^n$, ta đều có
     
     $$
     \max\{b^Ty:A^Ty\le c\} = \min\{c^Tx:Ax=b,~x\ge 0\}.
     $$
     
-    只要两个集合之一非空．
+    miễn là một trong hai tập hợp khác rỗng.
 
-??? note "证明"
-    前述讨论中，唯一没有确定最优价值的，就是原问题和对偶问题都可行的情形．此时，考虑如下可行性线性规划问题 $Q$：
+??? note "Chứng minh"
+    Trong các thảo luận trước, trường hợp duy nhất chưa xác định được giá trị tối ưu là khi cả bài toán gốc và bài toán đối ngẫu đều khả thi. Khi đó, xét bài toán quy hoạch tuyến tính kiểm tra tính khả thi $Q$ sau:
     
     $$
     \max\{0:c^Tx \le b^Ty,~Ax=b,~x\ge 0,~A^Ty\le c\}.
     $$
     
-    如果问题 $Q$ 有可行解 $(x^*,y^*)\in\mathbf R^n\times\mathbf R^m$，那么，由弱对偶定理和最优性可知
+    Nếu bài toán $Q$ có nghiệm khả thi $(x^*,y^*)\in\mathbf R^n\times\mathbf R^m$, thì theo định lý đối ngẫu yếu và tính tối ưu, ta có
     
     $$
     b^Ty^* \le \max\{b^Ty:A^Ty\le c\} \le \min\{c^Tx:Ax=b,~x\ge 0\} \le c^Tx^*,
     $$
     
-    但是 $c^Tx^*\le b^Ty^*$，故而所有这些不等式都可以取得等号，也就是说，不仅强对偶成立，而且 $x^*$ 和 $y^*$ 分别是原问题和对偶问题的最优解．
+    nhưng $c^Tx^*\le b^Ty^*$, nên tất cả các bất đẳng thức trên đều phải đạt dấu bằng; điều đó có nghĩa là không chỉ đối ngẫu mạnh đúng, mà $x^*$ và $y^*$ còn lần lượt là nghiệm tối ưu của bài toán gốc và bài toán đối ngẫu.
     
-    因此，只需要证明问题 $Q$ 是可行的．假设不然．仿照上述推论的证明，可以考虑问题 $Q$ 的对偶问题 $DQ$：
+    Do đó, ta chỉ cần chứng minh bài toán $Q$ khả thi. Giả sử ngược lại. Tương tự chứng minh hệ quả trên, ta có thể xét bài toán đối ngẫu $DQ$ của bài toán $Q$:
     
     $$
     \min\{c^T\mu - b^T\lambda : ct - A^T\lambda \ge 0,~ -bt + A\mu = 0,~t\ge 0,~\mu\ge 0\}.
     $$
     
-    因为 $(t,\lambda,\mu)=(0,0,0)$ 是对偶问题 $DQ$ 的一组可行解，所以由上述推论可知，问题 $Q$ 不可行，就意味着对偶问题 $DQ$ 无界，即存在一组 $(t^*,\lambda^*,\mu^*)$ 使得
+    Vì $(t,\lambda,\mu)=(0,0,0)$ là một nghiệm khả thi của bài toán đối ngẫu $DQ$, nên theo hệ quả trên, việc bài toán $Q$ không khả thi có nghĩa là bài toán đối ngẫu $DQ$ không bị chặn, tức là tồn tại một bộ $(t^*,\lambda^*,\mu^*)$ sao cho
     
     $$
     c^T\mu^* - b^T\lambda^* <0,~ ct^* - A^T\lambda^* \ge 0,~ -bt^* + A\mu^* = 0,~t^*\ge 0,~\mu^*\ge 0.
     $$
     
-    此时，如果 $t^*>0$，那么这些不等式实际说明 $(x,y)=(\mu^*/t^*,\lambda^*/t^*)$ 是前述问题的一组可行解，与假设矛盾．所以，只能有 $t^*=0$．这说明
+    Khi đó, nếu $t^*>0$, thì các bất đẳng thức này thực chất chỉ ra $(x,y)=(\mu^*/t^*,\lambda^*/t^*)$ là một nghiệm khả thi của bài toán ban đầu, mâu thuẫn với giả thiết. Vậy chỉ có thể có $t^*=0$. Điều này suy ra
     
     $$
     c^T\mu^* < b^T\lambda^*,~ A^T\lambda^*\le 0,~ A\mu^*=0,~\mu^*\ge 0.
     $$
     
-    但是，因为已经假设定理中的原问题和对偶问题都可行，也就是说，存在 $(x_0,y_0)$ 使得
+    Tuy nhiên, vì đã giả thiết cả bài toán gốc và bài toán đối ngẫu trong định lý đều khả thi, tức là tồn tại $(x_0,y_0)$ sao cho
     
     $$
     Ax_0 = b,~ x_0\ge 0,~ A^Ty_0\le c
     $$
     
-    成立，所以，有
+    đúng, nên ta có
     
     $$
     0 = (A\mu^*)^Ty_0 = (A^Ty_0)^T\mu^* \le c^T\mu^* < b^T\lambda^* = x_0^TA^T\lambda^* \le 0.
     $$
     
-    这显然矛盾．这一矛盾说明问题 $Q$ 是可行的，进而说明强对偶成立．
+    Điều này rõ ràng mâu thuẫn. Mâu thuẫn này chứng tỏ bài toán $Q$ khả thi, từ đó suy ra đối ngẫu mạnh đúng.
 
-从强对偶定理的证明过程还能得到如下推论：
+Từ quá trình chứng minh định lý đối ngẫu mạnh còn thu được hệ quả sau:
 
-???+ note "推论"
-    设原问题和对偶问题的一组可行解 $x^*$ 和 $y^*$ 满足强对偶性，即 $c^Tx^* = b^Ty^*$．那么，它们同样分别是原问题和对偶问题的最优解．
+???+ note "Hệ quả"
+    Giả sử một cặp nghiệm khả thi $x^*$ và $y^*$ của bài toán gốc và bài toán đối ngẫu thỏa mãn tính đối ngẫu mạnh, tức là $c^Tx^* = b^Ty^*$. Khi đó, chúng cũng lần lượt là nghiệm tối ưu của bài toán gốc và bài toán đối ngẫu.
 
-强对偶定理说明，对于可行的线性规划问题，只需要求解它的对偶问题，就能够得到原问题的最优价值．
+Định lý đối ngẫu mạnh chỉ ra rằng, đối với một bài toán quy hoạch tuyến tính khả thi, ta chỉ cần giải bài toán đối ngẫu của nó là có thể thu được giá trị tối ưu của bài toán gốc.
 
-### 互补松弛条件
+### Điều kiện bù lỏng
 
-和其它的优化问题一样，互补松弛条件是线性规划问题的最优性条件的一部分．而且，因为目标函数是线性的，所以对于线性规划问题，互补松弛条件是可行解成为最优解的充分必要条件．
+Giống như các bài toán tối ưu hóa khác, điều kiện bù lỏng là một phần trong các điều kiện tối ưu của bài toán quy hoạch tuyến tính. Hơn nữa, vì hàm mục tiêu là tuyến tính nên đối với bài toán quy hoạch tuyến tính, điều kiện bù lỏng là điều kiện cần và đủ để nghiệm khả thi trở thành nghiệm tối ưu.
 
-所谓 **互补松弛**（complementary slackness）条件，就是指只有在原问题（对偶问题）中的约束取得等号（即约束是紧的）的时候，对偶问题（原问题）中与之对应的变量才能取非零值．如果将变量取非零值也当成一条松弛的约束，那么这就相当于说，原问题和对偶问题中相对应的变量和约束不能同时是松弛的．因此，这一条件称为互补松弛条件．
+Cái gọi là điều kiện **bù lỏng** (complementary slackness) có nghĩa là chỉ khi ràng buộc trong bài toán gốc (hoặc bài toán đối ngẫu) đạt dấu bằng (tức ràng buộc đó chặt), thì biến tương ứng với nó trong bài toán đối ngẫu (hoặc bài toán gốc) mới có thể nhận giá trị khác không. Nếu coi việc biến nhận giá trị khác không cũng là một ràng buộc bị lỏng, thì điều này tương đương với việc nói rằng: biến và ràng buộc tương ứng với nhau trong bài toán gốc và bài toán đối ngẫu không thể đồng thời bị lỏng. Vì vậy, điều kiện này được gọi là điều kiện bù lỏng.
 
-以标准形式的线性规划问题为例，如下结论成立：
+Lấy bài toán quy hoạch tuyến tính dạng chuẩn làm ví dụ, kết luận sau đây đúng:
 
-???+ note "定理"
-    假设 $x^*$ 和 $y^*$ 分别是原问题 $\min\{c^Tx:Ax=b,~x\ge 0\}$ 和对偶问题 $\max\{b^Ty:A^Ty\le c\}$ 的可行解．那么，当且仅当互补松弛条件成立，即
+???+ note "Định lý"
+    Giả sử $x^*$ và $y^*$ lần lượt là nghiệm khả thi của bài toán gốc $\min\{c^Tx:Ax=b,~x\ge 0\}$ và bài toán đối ngẫu $\max\{b^Ty:A^Ty\le c\}$. Khi đó, $x^*$ và $y^*$ lần lượt là nghiệm tối ưu của bài toán gốc và bài toán đối ngẫu khi và chỉ khi điều kiện bù lỏng thỏa mãn, tức là
     
     $$
-    (x^*)^T(A^Ty^*-c) = 0
+    (x^*)^T(A^Ty^*-c) = 0.
     $$
-    
-    时，$x^*$ 和 $y^*$ 也分别是原问题和对偶问题的最优解．
 
-??? note "证明"
-    因为 $x^*$ 和 $y^*$ 都是可行解，所以，有
+??? note "Chứng minh"
+    Vì $x^*$ và $y^*$ đều là nghiệm khả thi, nên ta có
     
     $$
     b^Ty^* - c^Tx^* = (x^*)^T(A^T y^* - c).
     $$
     
-    因此，互补松弛条件成立，当且仅当 $b^Ty^* = c^Tx^*$．根据强对偶定理的推论，这一条件成立，当且仅当 $x^*$ 和 $y^*$ 分别是原问题和对偶问题的最优解．
+    Do đó, điều kiện bù lỏng thỏa mãn khi và chỉ khi $b^Ty^* = c^Tx^*$. Theo hệ quả của định lý đối ngẫu mạnh, điều kiện này thỏa mãn khi và chỉ khi $x^*$ và $y^*$ lần lượt là nghiệm tối ưu của bài toán gốc và bài toán đối ngẫu.
 
-标准形式可能太过特殊．该定理的稍微一般的形式如下：
+Dạng chuẩn có thể hơi quá đặc biệt. Dạng tổng quát hơn một chút của định lý này như sau:
 
-???+ note "定理"
-    假设 $x^*$ 和 $y^*$ 分别是原问题 $\min\{c^Tx:Ax\ge b,~x\ge 0\}$ 和对偶问题 $\max\{b^Ty:A^Ty\le c,~y\ge 0\}$ 的可行解．那么，当且仅当互补松弛条件成立，即
+???+ note "Định lý"
+    Giả sử $x^*$ và $y^*$ lần lượt là nghiệm khả thi của bài toán gốc $\min\{c^Tx:Ax\ge b,~x\ge 0\}$ và bài toán đối ngẫu $\max\{b^Ty:A^Ty\le c,~y\ge 0\}$. Khi đó, $x^*$ và $y^*$ lần lượt là nghiệm tối ưu của bài toán gốc và bài toán đối ngẫu khi và chỉ khi điều kiện bù lỏng thỏa mãn, tức là
     
     $$
-    (x^*)^T(A^Ty^*-c) = (y^*)^T(Ax^*-b) = 0
+    (x^*)^T(A^Ty^*-c) = (y^*)^T(Ax^*-b) = 0.
     $$
-    
-    时，$x^*$ 和 $y^*$ 也分别是原问题和对偶问题的最优解．
 
-??? note "证明"
-    证明基本同上，只是这次要将差值写成
+??? note "Chứng minh"
+    Chứng minh về cơ bản giống như trên, chỉ khác là lần này viết hiệu hai giá trị thành
     
     $$
     b^Ty^* - c^Tx^* = (x^*)^T(A^T y^* - c) - (y^*)^T(Ax^*-b).
     $$
 
-互补松弛条件提供了判断线性规划问题的可行解的最优性的简单条件．
+Điều kiện bù lỏng cung cấp một điều kiện đơn giản để kiểm tra tính tối ưu của các nghiệm khả thi trong bài toán quy hoạch tuyến tính.
 
-### 原始‑对偶方法
+### Phương pháp gốc‑đối ngẫu
 
-对偶问题可以辅助原问题的求解．在解决线性规划问题时，常常会用到的一种方法是 **原始‑对偶方法**（primal-dual method）．它通过求解一系列相对简单的辅助问题，逐步改进对偶问题的解，进而获得原问题的最优解．
+Bài toán đối ngẫu có thể hỗ trợ việc giải bài toán gốc. Khi giải bài toán quy hoạch tuyến tính, một phương pháp thường được sử dụng là **phương pháp gốc‑đối ngẫu** (primal-dual method). Nó giải một loạt bài toán phụ tương đối đơn giản để từng bước cải thiện nghiệm của bài toán đối ngẫu, từ đó thu được nghiệm tối ưu của bài toán gốc.
 
-对于标准形式的原问题
+Đối với bài toán gốc dạng chuẩn
 
 $$
 (P)\qquad\min\{c^Tx : Ax=b\ge 0,~ x\ge 0\}
 $$
 
-和它的对偶问题
+và bài toán đối ngẫu của nó
 
 $$
 (D)\qquad\max\{b^Ty : A^Ty\le c\},
 $$
 
-上一节已经说明，要找到它们的最优解，只需要找到问题 $(P)$ 和 $(D)$ 的一组可行解，使得它们满足互补松弛条件 $x^T(A^Ty-c)=0$．那不妨考虑如下流程：
+mục trước đã chỉ ra rằng, để tìm nghiệm tối ưu của chúng, ta chỉ cần tìm một cặp nghiệm khả thi của bài toán $(P)$ và $(D)$ sao cho chúng thỏa mãn điều kiện bù lỏng $x^T(A^Ty-c)=0$. Vậy có thể xét quy trình sau:
 
-1.  从对偶问题 $(D)$ 的一个可行解 $y$ 出发，计算对偶问题的紧约束的集合
+1.  Xuất phát từ một nghiệm khả thi $y$ của bài toán đối ngẫu $(D)$, tính tập các ràng buộc chặt của bài toán đối ngẫu
 
     $$
     I = \{i : (A^Ty - c)_i = 0\}.
     $$
 
-2.  根据互补松弛条件，如果存在问题 $(P)$ 的可行解 $x$ 使得 $x_i>0$ 仅在 $i\in I$ 上成立，就意味着已经找到一组最优解．因此，考虑线性规划问题
+2.  Theo điều kiện bù lỏng, nếu tồn tại nghiệm khả thi $x$ của bài toán $(P)$ sao cho $x_i>0$ chỉ xảy ra trên $i\in I$, thì có nghĩa là đã tìm được một cặp nghiệm tối ưu. Do đó, xét bài toán quy hoạch tuyến tính
 
     $$
     (RP)\qquad
@@ -505,7 +501,7 @@ $$
     \end{aligned}
     $$
 
-3.  如果问题 $(RP)$ 的最小值是 $0$，那么最优解 $(x^*,0)$ 中的 $x^*$ 就是原问题 $(P)$ 的最优解．否则，可以求出它的对偶问题 $(DRP)$ 的解 $\bar y$：
+3.  Nếu giá trị nhỏ nhất của bài toán $(RP)$ là $0$, thì $x^*$ trong nghiệm tối ưu $(x^*,0)$ chính là nghiệm tối ưu của bài toán gốc $(P)$. Ngược lại, ta có thể tìm nghiệm $\bar y$ của bài toán đối ngẫu $(DRP)$ của nó:
 
     $$
     (DRP)\qquad
@@ -516,33 +512,33 @@ $$
     \end{aligned}
     $$
 
-    根据强对偶定理可知，$b^T\bar y = 1^Ts^*>0$．
+    Theo định lý đối ngẫu mạnh, ta biết $b^T\bar y = 1^Ts^*>0$.
 
-4.  根据问题 $(DRP)$ 的解改进对偶问题 $(D)$ 的可行解．设 $y' = y + \varepsilon \bar y$，其中，$\varepsilon>0$，则一定有 $b^Ty' = b^Ty + \varepsilon b^T\bar y > b^Ty$．因此，只要保证 $y'$ 仍然是对偶问题 $(D)$ 的可行解，就要尽可能大地选取 $\varepsilon$ 的值．
+4.  Cải thiện nghiệm khả thi của bài toán đối ngẫu $(D)$ dựa vào nghiệm của bài toán $(DRP)$. Đặt $y' = y + \varepsilon \bar y$, trong đó $\varepsilon>0$, thì chắc chắn có $b^Ty' = b^Ty + \varepsilon b^T\bar y > b^Ty$. Do đó, chỉ cần đảm bảo $y'$ vẫn là nghiệm khả thi của bài toán đối ngẫu $(D)$, ta cần chọn giá trị $\varepsilon$ lớn nhất có thể.
 
-    对于 $i\in I$，有
+    Với $i\in I$, ta có
 
     $$
     \sum_ja_{ji}y'_j = \sum_ja_{ji}y_j + \varepsilon \sum_ja_{ji}\bar y_j \le c_i,
     $$
 
-    所以，问题 $(D)$ 的这些约束总是可以满足的．
+    nên các ràng buộc này của bài toán $(D)$ luôn được thỏa mãn.
 
-    对于剩下的约束，即 $i\notin I$ 时，只需要取
+    Với các ràng buộc còn lại, tức là khi $i\notin I$, chỉ cần chọn
 
     $$
     \varepsilon = \min\left\{\dfrac{c_i - \sum_{j}a_{ji}y_j}{\sum_{j}a_{ji}\bar y_j}:i\notin I,~\textstyle\sum_{j}a_{ji}\bar y_j>0\right\}
     $$
 
-    就可以在保证可行性的前提下，尽可能大地改进对偶问题的解，然后回到步骤 1 继续迭代．特别地，如果上式中的集合为空集，即 $\varepsilon=+\infty$，那么，对偶问题 $(D)$ 无界，原问题 $(P)$ 不可行．
+    là có thể cải thiện nghiệm của bài toán đối ngẫu lớn nhất có thể trong khi vẫn đảm bảo tính khả thi, rồi quay lại bước 1 để tiếp tục lặp. Đặc biệt, nếu tập hợp trong biểu thức trên là tập rỗng, tức là $\varepsilon=+\infty$, thì bài toán đối ngẫu $(D)$ không bị chặn và bài toán gốc $(P)$ không khả thi.
 
-这个过程中其实只有问题 $(DRP)$ 是确实需要求解的，它与问题 $(RP)$ 通过强对偶定理相互联系．问题 $(DRP)$ 提供了一个改进对偶问题解的方向，而且相对于对偶问题 $(D)$ 本身，问题 $(DRP)$ 的形式更加简单．问题 $(DRP)$ 总是可行的（$y=0$ 就是一组可行解），而约束 $y\le 1$ 只是一组规范化条件，保证了问题 $(DRP)$ 有界．
+Trong quá trình này, thực chất chỉ có bài toán $(DRP)$ là thực sự cần giải; nó liên hệ với bài toán $(RP)$ thông qua định lý đối ngẫu mạnh. Bài toán $(DRP)$ cung cấp một hướng để cải thiện nghiệm của bài toán đối ngẫu, hơn nữa so với chính bài toán đối ngẫu $(D)$, dạng của bài toán $(DRP)$ đơn giản hơn nhiều. Bài toán $(DRP)$ luôn khả thi ($y=0$ là một nghiệm khả thi), còn ràng buộc $y\le 1$ chỉ là một điều kiện chuẩn hóa giúp đảm bảo bài toán $(DRP)$ bị chặn.
 
-算法竞赛中，原始‑对偶方法广泛地应用于各类组合优化问题．例如二分图最大权匹配的 [匈牙利算法](../graph/graph-matching/bigraph-weight-match.md#hungarian-algorithmkuhnmunkres-algorithm)、最小费用流的 [消圈算法](../graph/flow/min-cost.md) 和 [SSP 算法（原始‑对偶算法）](../graph/flow/min-cost.md#ssp-算法)、最短路的 [Dijkstra 算法](../graph/shortest-path.md#dijkstra-算法)、最大流的 [Ford–Fulkerson 增广算法](../graph/flow/max-flow.md#fordfulkerson-增广) 等，都可以看作是原始‑对偶方法的直接应用．
+Trong lập trình thi đấu, phương pháp gốc‑đối ngẫu được ứng dụng rộng rãi cho nhiều bài toán tối ưu tổ hợp. Chẳng hạn như [thuật toán Hungary](../graph/graph-matching/bigraph-weight-match.md#hungarian-algorithmkuhnmunkres-algorithm) cho bài toán cặp ghép cực đại có trọng số trên đồ thị hai phía, [thuật toán triệt tiêu chu trình âm](../graph/flow/min-cost.md) và [thuật toán SSP (thuật toán gốc‑đối ngẫu)](../graph/flow/min-cost.md#ssp-算法) cho luồng cực đại chi phí cực tiểu, [thuật toán Dijkstra](../graph/shortest-path.md#dijkstra-算法) cho đường đi ngắn nhất, [thuật toán đường tăng luồng Ford–Fulkerson](../graph/flow/max-flow.md#fordfulkerson-增广) cho luồng cực đại, v.v. đều có thể xem là ứng dụng trực tiếp của phương pháp gốc‑đối ngẫu.
 
-## 整数规划
+## Quy hoạch nguyên
 
-**整数规划**（integer programming）通常指 **整数线性规划**（integer linear programming, ILP）．标准形式的整数线性规划如下：
+**Quy hoạch nguyên** (integer programming) thường chỉ **quy hoạch tuyến tính nguyên** (integer linear programming, ILP). Dạng chuẩn của quy hoạch tuyến tính nguyên như sau:
 
 $$
 \begin{aligned}
@@ -553,58 +549,58 @@ $$
 \end{aligned}
 $$
 
-其中，$A\in\mathbf R^{m\times n}$，$b\in\mathbf R^m$，$c\in\mathbf R^n$．也就是说，整数线性规划是在线性规划问题上添加决策变量必须为整数这一约束条件所得到的问题．
+trong đó $A\in\mathbf R^{m\times n}$, $b\in\mathbf R^m$, $c\in\mathbf R^n$. Nói cách khác, quy hoạch tuyến tính nguyên là bài toán thu được khi thêm điều kiện ràng buộc các biến quyết định phải là số nguyên vào bài toán quy hoạch tuyến tính.
 
-整数约束显著增加了整数规划问题的复杂性．许多组合优化问题，例如背包问题、可满足性问题以及众多图论中的优化问题，都可以表示为整数规划模型，而这些问题中的多数被证明是 NP 困难的．
+Ràng buộc nguyên làm tăng đáng kể độ phức tạp của bài toán quy hoạch nguyên. Nhiều bài toán tối ưu tổ hợp, chẳng hạn như bài toán cái túi (knapsack), bài toán thỏa mãn tính đúng sai (SAT) và rất nhiều bài toán tối ưu trong lý thuyết đồ thị, đều có thể biểu diễn dưới dạng mô hình quy hoạch nguyên, và đa số các bài toán này đã được chứng minh là NP-khó.
 
-### 全幺模矩阵
+### Ma trận hoàn toàn đơn mô-đun
 
-正因如此，对于很多大规模的整数优化问题，有时候会考虑将它的整数约束松弛掉，转而求解一个线性规划问题．通常来说，松弛后的线性规划问题的最优价值只是原来的整数规划问题的一个下界估计（假设问题是最小化问题）．但是，如果松弛后的线性规划问题的最优解恰好是整数解，那么，它也一定是原来的整数规划问题的最优解．
+Chính vì vậy, đối với nhiều bài toán tối ưu nguyên quy mô lớn, đôi khi người ta sẽ cân nhắc nới lỏng ràng buộc nguyên của nó để chuyển sang giải một bài toán quy hoạch tuyến tính. Thông thường, giá trị tối ưu của bài toán quy hoạch tuyến tính sau khi nới lỏng chỉ là một cận dưới ước lượng cho bài toán quy hoạch nguyên ban đầu (giả sử bài toán là cực tiểu hóa). Tuy nhiên, nếu nghiệm tối ưu của bài toán quy hoạch tuyến tính sau khi nới lỏng tình cờ lại là nghiệm nguyên, thì nó cũng chắc chắn là nghiệm tối ưu của bài toán quy hoạch nguyên ban đầu.
 
-一个自然的问题是，是否存在条件，能够保证线性规划问题的最优解都是整数解？全幺模矩阵的概念就提供了这样的一个条件．
+Một câu hỏi tự nhiên được đặt ra là: liệu có tồn tại điều kiện nào đảm bảo mọi nghiệm tối ưu của bài toán quy hoạch tuyến tính đều là nghiệm nguyên hay không? Khái niệm ma trận hoàn toàn đơn mô-đun cung cấp một điều kiện như vậy.
 
-???+ abstract "全幺模矩阵"
-    如果矩阵 $A\in\mathbf R^{m\times n}$ 的所有子方阵的行列式都是 $0$ 或 $\pm 1$，那么，矩阵 $A$ 就称为一个 **全幺模矩阵**（totally unimodular matrix）．
+???+ abstract "Ma trận hoàn toàn đơn mô-đun"
+    Nếu định thức của mọi ma trận con vuông của ma trận $A\in\mathbf R^{m\times n}$ đều bằng $0$ hoặc $\pm 1$, thì ma trận $A$ được gọi là một **ma trận hoàn toàn đơn mô-đun** (totally unimodular matrix).
 
-特别地，全幺模矩阵的所有元素都是 $0$ 或 $\pm 1$．利用全幺模矩阵的概念，可以叙述如下结论：
+Đặc biệt, mọi phần tử của ma trận hoàn toàn đơn mô-đun đều bằng $0$ hoặc $\pm 1$. Sử dụng khái niệm ma trận hoàn toàn đơn mô-đun, ta có thể phát biểu kết luận sau:
 
-???+ note "定理"
-    对于全幺模矩阵 $A\in\mathbf Z^{m\times n}$，$b\in\mathbf Z^{m}$ 且 $c\in\mathbf Z^n$，线性规划问题及其对偶问题
+???+ note "Định lý"
+    Đối với ma trận hoàn toàn đơn mô-đun $A\in\mathbf Z^{m\times n}$, $b\in\mathbf Z^{m}$ và $c\in\mathbf Z^n$, bài toán quy hoạch tuyến tính và bài toán đối ngẫu của nó
     
     $$
     \min\{c^Tx : Ax=b,x\ge 0\} = \max\{b^Ty: A^Ty\le c\}
     $$
     
-    都有整数最优解，只要它们都有界．
+    đều có nghiệm tối ưu nguyên, miễn là chúng đều bị chặn.
 
-??? note "证明"
-    前文已经说明，线性规划问题的最优解集可以取作它的一个极小面，而后者是由若干线性独立的紧约束作为等式联立得到的方程组的解：
+??? note "Chứng minh"
+    Phần trước đã chỉ ra rằng tập nghiệm tối ưu của bài toán quy hoạch tuyến tính có thể lấy là một mặt cực tiểu của nó, mà mặt cực tiểu lại là nghiệm của hệ phương trình thu được khi lập hệ từ một số ràng buộc chặt độc lập tuyến tính dưới dạng đẳng thức:
     
     $$
     \{x\in\mathbf R^n : a_j^Tx = b_j,~\forall j\in J\}.
     $$
     
-    记这个方程组为 $A_Jx=b_J$，且 $A_J=(A_1,A_2)$，其中，$A_1$ 是满秩的方阵，行列式为 $\pm 1$．那么，由 Cramer 法则，解
+    Ký hiệu hệ phương trình này là $A_Jx=b_J$, và $A_J=(A_1,A_2)$, trong đó $A_1$ là ma trận vuông đủ hạng có định thức bằng $\pm 1$. Khi đó, theo quy tắc Cramer, nghiệm
     
     $$
     x = \begin{pmatrix}A_1^{-1}b_J \\ 0\end{pmatrix}
     $$
     
-    就是极小面上的一个整数解．
+    chính là một nghiệm nguyên nằm trên mặt cực tiểu đó.
 
-常见的图论模型中，网络流、最短路、二分图等对应的线性规划问题的系数矩阵都是全幺模矩阵．因此，只需要这些问题仅涉及整数参数，它们的最优解就可以取作整数，而不用担心线性规划问题的解对应着分数流、分数匹配等情形．所以，[最大流](../graph/flow/max-flow.md)、[最小割](../graph/flow/min-cut.md)、[最小费用流](../graph/flow/min-cost.md)、[最短路](../graph/shortest-path.md)、[差分约束](../graph/diff-constraints.md)、[二分图最大（权）匹配和最小点覆盖](../graph/graph-matching/bigraph-match.md#线性规划形式) 等问题，都可以转化为线性规划问题求解．而且，最大流与最小割、最短路与差分约束、二分图最大匹配和最小点覆盖，两两互为对偶问题．
+Trong các mô hình lý thuyết đồ thị phổ biến, ma trận hệ số của bài toán quy hoạch tuyến tính tương ứng với luồng trên mạng, đường đi ngắn nhất, đồ thị hai phía, v.v. đều là ma trận hoàn toàn đơn mô-đun. Do đó, chỉ cần các bài toán này chỉ chứa tham số nguyên, thì nghiệm tối ưu của chúng luôn có thể lấy là số nguyên, mà không cần lo lắng nghiệm của bài toán quy hoạch tuyến tính ứng với luồng phân số hay cặp ghép phân số. Vì vậy, các bài toán như [luồng cực đại](../graph/flow/max-flow.md), [lát cắt cực tiểu](../graph/flow/min-cut.md), [luồng cực đại chi phí cực tiểu](../graph/flow/min-cost.md), [đường đi ngắn nhất](../graph/shortest-path.md), [hệ bất đẳng thức sai phân](../graph/diff-constraints.md), [cặp ghép cực đại (có trọng số) và tập phủ đỉnh cực tiểu trên đồ thị hai phía](../graph/graph-matching/bigraph-match.md#线性规划形式) đều có thể quy về bài toán quy hoạch tuyến tính để giải. Hơn nữa, luồng cực đại và lát cắt cực tiểu, đường đi ngắn nhất và hệ bất đẳng thức sai phân, cặp ghép cực đại và tập phủ đỉnh cực tiểu trên đồ thị hai phía từng cặp một là bài toán đối ngẫu của nhau.
 
-除此之外，还有一些常见的图论模型，它所有的可行解恰巧是某个顶点均为整点的多胞形的全体顶点．因此，可以通过巧妙地选取约束，使得相应的组合优化问题的解，恰为某个线性规划问题的最优解．例如，一般图匹配和生成树等图论模型都属于这种情况，因此 [一般图最大（权）匹配](../graph/graph-matching/general-weight-match.md) 和 [最小生成树](../graph/mst.md) 等问题同样可以转化为线性规划问题．
+Ngoài ra, còn có một số mô hình đồ thị phổ biến mà tập tất cả các nghiệm khả thi của chúng tình cờ chính là toàn bộ các đỉnh của một đa bào có mọi đỉnh đều là điểm nguyên. Do đó, ta có thể khéo léo lựa chọn các ràng buộc sao cho nghiệm của bài toán tối ưu tổ hợp tương ứng chính là nghiệm tối ưu của một bài toán quy hoạch tuyến tính nào đó. Chẳng hạn, các mô hình đồ thị như cặp ghép trên đồ thị tổng quát và cây khung đều thuộc trường hợp này, vì vậy các bài toán như [cặp ghép cực đại (có trọng số) trên đồ thị tổng quát](../graph/graph-matching/general-weight-match.md) và [cây khung nhỏ nhất](../graph/mst.md) cũng có thể quy về bài toán quy hoạch tuyến tính.
 
-## 参考文献与注释
+## Tài liệu tham khảo và chú thích
 
 -   Schrijver, Alexander. Theory of linear and integer programming. John Wiley & Sons, 1998.
 -   Papadimitriou, Christos H., and Kenneth Steiglitz. Combinatorial optimization: algorithms and complexity. Courier Corporation, 1998.
 -   [Duality in linear programming. Part 1—definition and construction. by adamant - Codeforces blog](https://codeforces.com/blog/entry/105049)
 -   [Duality in linear programming. Part 2—in competitive programming. by adamant - Codeforces blog](https://codeforces.com/blog/entry/105789)
 
-[^poly-names]: 不同文献可能对这两个名词有着不同的定义：有些文献会将有界的情形称作「多面体」，而将无界的情形称作「多胞形」；有些文献不会假定它们一定是凸集；有些文献会用「多面体」称呼三维空间中的多胞形．本文采取了与 Schrijver (1998) 和 Boyd and Vandenberghe (2004) 等文献一致的定义．
+[^poly-names]: Các tài liệu khác nhau có thể định nghĩa hai thuật ngữ này khác nhau: một số tài liệu gọi trường hợp bị chặn là "đa diện" (polyhedron) và trường hợp không bị chặn là "đa bào" (polytope); một số tài liệu không giả định chúng nhất định phải là tập lồi; một số tài liệu dùng "đa diện" để chỉ đa bào trong không gian ba chiều. Bài viết này sử dụng định nghĩa thống nhất với các tài liệu như Schrijver (1998) và Boyd and Vandenberghe (2004).
 
-[^reducible]: 更严格的表述是，它们之间可以在多项式时间内相互归约．
+[^reducible]: Phát biểu chặt chẽ hơn là chúng có thể quy giảm lẫn nhau trong thời gian đa thức.
 
-[^other-methods]: 其它用于解决不等式组的方法还包括 Fourier–Motzkin 消元法和 Agmon–Motzkin–Schoenberg 松弛法等．它们更为直接，但是效率往往不高．
+[^other-methods]: Các phương pháp khác dùng để giải hệ bất đẳng thức còn bao gồm phương pháp khử Fourier–Motzkin và phương pháp nới lỏng Agmon–Motzkin–Schoenberg, v.v. Chúng trực tiếp hơn nhưng hiệu quả thường không cao.

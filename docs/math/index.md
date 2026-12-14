@@ -1,9 +1,9 @@
-本章介绍 OI 中可能会用到的数学知识．计算机科学与数学紧密相关，而在算法竞赛中尤其强调以数论、排列组合、概率期望、多项式为代表的离散、具体的数学：其注重程序实现和现实问题，可以出现在几乎任何类别的题目中．
+Chương này giới thiệu các kiến thức toán học có thể được sử dụng trong OI. Khoa học máy tính và toán học có mối liên hệ mật thiết, và trong lập trình thi đấu đặc biệt chú trọng vào toán học rời rạc và cụ thể, tiêu biểu là lý thuyết số, tổ hợp, xác suất kỳ vọng và đa thức: chúng chú trọng vào việc cài đặt chương trình và các bài toán thực tế, có thể xuất hiện ở hầu hết mọi dạng bài.
 
-实际上，算法竞赛中涉及到的算法和数据结构以及自动机等也可以认为属于数学范畴，但是为了便于结合应用背景理解这些内容，我们将其分到字符串等具体章节中介绍．本章主要介绍数学中一些基础概念、代数、数论、博弈论及概率论等知识．运用这些知识可以帮助优化其他算法和数据结构，例如：
+Trên thực tế, các thuật toán, cấu trúc dữ liệu cũng như automat được đề cập trong lập trình thi đấu cũng có thể được xem là thuộc phạm trù toán học; tuy nhiên, để thuận tiện cho việc hiểu các nội dung này gắn liền với bối cảnh ứng dụng, chúng tôi phân chia chúng vào các chương cụ thể như chuỗi ký tự,... Chương này chủ yếu giới thiệu một số khái niệm cơ bản trong toán học, đại số, lý thuyết số, lý thuyết trò chơi và lý thuyết xác suất,... Việc vận dụng những kiến thức này có thể giúp tối ưu hóa các thuật toán và cấu trúc dữ liệu khác, ví dụ:
 
--   用多项式优化卷积形式的背包，来做一些字符串题．
--   很多递推类型的题背景都是排列组合或概率期望，可以更进一步用生成函数推导和解决，以及使用基于 FFT 的分治优化算法效率．
--   利用同余和环分析图上非简单路径在模意义下可能的权值和，并用带权并查集维护．
+-   Dùng đa thức để tối ưu hóa bài toán cái túi dạng tích chập nhằm giải một số bài toán về chuỗi ký tự.
+-   Rất nhiều bài toán dạng truy hồi có nền tảng là tổ hợp hoặc xác suất kỳ vọng, có thể suy luận và giải quyết sâu hơn bằng hàm sinh, cũng như sử dụng chia để trị dựa trên FFT để tối ưu hiệu quả thuật toán.
+-   Sử dụng đồng dư và chu trình để phân tích các tổng trọng số khả dĩ theo modulo của đường đi không đơn giản trên đồ thị, và duy trì bằng DSU có trọng số.
 
-此外，高中数学是信息学竞赛数学的基础，学好课本上的基本概念和性质能更好地帮助学习本章内容．
+Ngoài ra, toán học bậc trung học phổ thông là nền tảng của toán học trong thi đấu tin học; nắm vững các khái niệm và tính chất cơ bản trong sách giáo khoa sẽ giúp việc học nội dung chương này hiệu quả hơn.

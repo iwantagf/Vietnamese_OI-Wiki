@@ -1,24 +1,24 @@
 author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouuan
 
-bitset 常用于常规数据结构难以维护的判定、统计问题，而莫队可以维护常规数据结构难以维护的区间信息．把两者结合起来使用可以同时利用两者的优势．
+bitset thường được dùng cho các bài toán kiểm tra và thống kê khó duy trì bằng các cấu trúc dữ liệu thông thường, trong khi Mo's Algorithm có thể duy trì các thông tin trên đoạn khó duy trì bằng cấu trúc dữ liệu thông thường. Việc kết hợp cả hai giúp tận dụng đồng thời ưu điểm của cả hai phương pháp.
 
-## 例题 [「Ynoi2016」掉进兔子洞](https://www.luogu.com.cn/problem/P4688)
+## Bài tập ví dụ [「Ynoi2016」Rơi xuống hang thỏ](https://www.luogu.com.cn/problem/P4688)
 
-本题刚好符合上面提到的莫队配合 bitset 的特征．可以分别用 bitset 存储每个区间内出现过的所有权值，一组询问的答案即所有区间的长度和减去三者的交集元素个数 $\times 3$．
+Bài toán này hoàn toàn phù hợp với đặc điểm kết hợp Mo's Algorithm và bitset đã nêu ở trên. Ta có thể dùng bitset để lưu trữ tất cả các giá trị đã xuất hiện trong mỗi đoạn, khi đó đáp án của một bộ truy vấn chính là tổng độ dài của tất cả các đoạn trừ đi số lượng phần tử giao nhau của cả ba đoạn $\times 3$.
 
-但是在莫队中使用 bitset 也需要针对 bitset 的特性调整算法：
+Tuy nhiên, khi sử dụng bitset trong Mo's Algorithm, ta cũng cần điều chỉnh thuật toán cho phù hợp với đặc tính của bitset:
 
-1.  bitset 不能很好地处理同时出现多个相同权值的情况．我们可以把当前元素离散化后的权值与当前区间的出现次数之和作为往 bitset 中插入的对象．
-2.  我们平常使用莫队时，可能会不注意 4 种移动指针的方法顺序，所以指针移动的过程中可能会出现区间的左端点在右端点右边，区间长度为负值的情况，导致元素的个数为负数．这在其他情况下并没有什么影响，但是本题中在 bitset 中插入的元素与元素个数有关，所以我们需要注意 4 种移动指针的方法顺序，将左右指针分别往左边和右边移动的语句写在前面，避免往 bitset 中插入负数．
-3.  虽然 bitset 用空间小，但是仍然难以承受 $10 ^ 5 \times 10 ^ 5$ 的数据规模．所以我们需要将询问划分成常数块分别处理，保证空间刚好足够的情况下时间复杂度不变．
+1.  bitset không xử lý tốt trường hợp xuất hiện đồng thời nhiều phần tử có cùng giá trị. Ta có thể lấy tổng của giá trị đã rời rạc hóa của phần tử hiện tại và số lần xuất hiện của nó trong đoạn hiện tại làm đối tượng chèn vào bitset.
+2.  Khi sử dụng Mo's Algorithm thông thường, ta có thể không để ý đến thứ tự của 4 thao tác di chuyển con trỏ, nên trong quá trình di chuyển con trỏ có thể xảy ra trường hợp đầu mút trái nằm bên phải đầu mút phải, khiến độ dài đoạn bị âm và dẫn đến số lượng phần tử bị âm. Điều này không gây ảnh hưởng trong các trường hợp khác, nhưng trong bài toán này, phần tử được chèn vào bitset phụ thuộc vào số lượng phần tử, vì vậy ta cần chú ý thứ tự của 4 thao tác di chuyển con trỏ: viết các câu lệnh di chuyển con trỏ trái sang trái và con trỏ phải sang phải lên trước để tránh chèn số âm vào bitset.
+3.  Mặc dù bitset tốn ít bộ nhớ, nhưng vẫn khó có thể chịu được quy mô dữ liệu $10 ^ 5 \times 10 ^ 5$. Do đó, ta cần chia các truy vấn thành một số lượng hằng số các khối để xử lý riêng biệt, đảm bảo độ phức tạp thời gian không đổi trong khi bộ nhớ vừa đủ dùng.
 
-??? note "参考代码"
+??? note "Mã tham khảo"
     ```cpp
     --8<-- "docs/misc/code/mo-algo-with-bitset/mo-algo-with-bitset_1.cpp"
     ```
 
-## 习题
+## Bài tập luyện tập
 
--   [小清新人渣的本愿](https://www.luogu.com.cn/problem/P3674)
--   [「Ynoi2017」由乃的玉米田](https://www.luogu.com.cn/problem/P5355)
+-   [Ước nguyện của kẻ khốn nạn thanh thuần](https://www.luogu.com.cn/problem/P3674)
+-   [「Ynoi2017」Cánh đồng ngô của Yuno](https://www.luogu.com.cn/problem/P5355)
 -   [「Ynoi2011」WBLT](https://www.luogu.com.cn/problem/P5313)

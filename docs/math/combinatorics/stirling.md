@@ -1,36 +1,36 @@
-## 第二类斯特林数（Stirling Number）
+## Số Stirling loại hai (Stirling Number)
 
-??? note "为什么先介绍第二类斯特林数"
-    第二类斯特林数虽然称作「第二类」，但斯特林的相关著作和具体数学都先介绍它，而且它也比第一类斯特林数常用得多．
+??? note "Tại sao lại giới thiệu số Stirling loại hai trước"
+    Mặc dù được gọi là "loại hai", nhưng trong các công trình của Stirling cũng như cuốn *Concrete Mathematics*, nó đều được giới thiệu trước, hơn nữa nó cũng được sử dụng phổ biến hơn nhiều so với số Stirling loại một.
 
-**第二类斯特林数**（斯特林子集数）$\begin{Bmatrix}n\\ k\end{Bmatrix}$，也可记作 $S(n,k)$，表示将 $n$ 个两两不同的元素，划分为 $k$ 个互不区分的非空子集的方案数．
+**Số Stirling loại hai** (số tập con Stirling) $\begin{Bmatrix}n\\ k\end{Bmatrix}$, cũng có thể ký hiệu là $S(n,k)$, biểu thị số cách chia $n$ phần tử phân biệt từng đôi một thành $k$ tập con khác rỗng không phân biệt thứ tự.
 
-### 递推式
+### Công thức truy hồi
 
 $$
 \begin{Bmatrix}n\\ k\end{Bmatrix}=\begin{Bmatrix}n-1\\ k-1\end{Bmatrix}+k\begin{Bmatrix}n-1\\ k\end{Bmatrix}
 $$
 
-边界是 $\begin{Bmatrix}n\\ 0\end{Bmatrix}=[n=0]$．
+Điều kiện biên là $\begin{Bmatrix}n\\ 0\end{Bmatrix}=[n=0]$.
 
-考虑用组合意义来证明．
+Xét cách chứng minh bằng ý nghĩa tổ hợp.
 
-我们插入一个新元素时，有两种方案：
+Khi thêm một phần tử mới vào, có hai trường hợp:
 
--   将新元素单独放入一个子集，有 $\begin{Bmatrix}n-1\\ k-1\end{Bmatrix}$ 种方案；
--   将新元素放入一个现有的非空子集，有 $k\begin{Bmatrix}n-1\\ k\end{Bmatrix}$ 种方案．
+-   Đặt phần tử mới vào một tập con riêng biệt, có $\begin{Bmatrix}n-1\\ k-1\end{Bmatrix}$ cách;
+-   Đặt phần tử mới vào một trong các tập con khác rỗng hiện có, có $k\begin{Bmatrix}n-1\\ k\end{Bmatrix}$ cách.
 
-根据加法原理，将两式相加即可得到递推式．
+Theo quy tắc cộng, cộng hai biểu thức lại ta thu được công thức truy hồi.
 
-### 通项公式
+### Công thức tổng quát
 
 $$
 \begin{Bmatrix}n\\m\end{Bmatrix}=\sum\limits_{i=0}^m\dfrac{(-1)^{m-i}i^n}{i!(m-i)!}
 $$
 
-使用容斥原理证明该公式．设将 $n$ 个两两不同的元素，划分到 $i$ 个两两不同的集合（允许空集）的方案数为 $G_i$，将 $n$ 个两两不同的元素，划分到 $i$ 个两两不同的非空集合（不允许空集）的方案数为 $F_i$．
+Sử dụng nguyên lý bao hàm - loại trừ để chứng minh công thức này. Gọi $G_i$ là số cách chia $n$ phần tử phân biệt từng đôi một vào $i$ tập hợp phân biệt từng đôi một (cho phép tập rỗng), và $F_i$ là số cách chia $n$ phần tử phân biệt từng đôi một vào $i$ tập hợp khác rỗng phân biệt từng đôi một (không cho phép tập rỗng).
 
-显然
+Hiển nhiên
 
 $$
 \begin{aligned}
@@ -39,7 +39,7 @@ G_i&=\sum\limits_{j=0}^i\binom{i}{j}F_j
 \end{aligned}
 $$
 
-根据二项式反演
+Theo nghịch đảo nhị thức (Binomial Inversion)
 
 $$
 \begin{aligned}
@@ -49,21 +49,21 @@ F_i&=\sum\limits_{j=0}^{i}(-1)^{i-j}\binom{i}{j}G_j\\
 \end{aligned}
 $$
 
-考虑 $F_i$ 与 $\begin{Bmatrix}n\\i\end{Bmatrix}$ 的关系．第二类斯特林数要求集合之间互不区分，因此 $F_i$ 正好就是 $\begin{Bmatrix}n\\i\end{Bmatrix}$ 的 $i!$ 倍．于是
+Xét mối quan hệ giữa $F_i$ và $\begin{Bmatrix}n\\i\end{Bmatrix}$. Số Stirling loại hai yêu cầu các tập hợp không phân biệt với nhau, do đó $F_i$ chính bằng $i!$ lần $\begin{Bmatrix}n\\i\end{Bmatrix}$. Vậy
 
 $$
 \begin{Bmatrix}n\\m\end{Bmatrix}=\dfrac{F_m}{m!}=\sum\limits_{i=0}^m\dfrac{(-1)^{m-i}i^n}{i!(m-i)!}
 $$
 
-### 同一行第二类斯特林数的计算
+### Tính số Stirling loại hai trên cùng một hàng
 
-「同一行」的第二类斯特林数指的是，有着不同的 $i$，相同的 $n$ 的一系列 $\begin{Bmatrix}n\\i\end{Bmatrix}$．求出同一行的所有第二类斯特林数，就是对 $i=0..n$ 求出了将 $n$ 个不同元素划分为 $i$ 个非空集的方案数．
+Số Stirling loại hai "trên cùng một hàng" chỉ một dãy các giá trị $\begin{Bmatrix}n\\i\end{Bmatrix}$ có $i$ khác nhau nhưng cùng $n$. Tính tất cả số Stirling loại hai trên cùng một hàng chính là tính số cách chia $n$ phần tử phân biệt thành $i$ tập hợp khác rỗng với $i=0..n$.
 
-根据上面给出的通项公式，卷积计算即可．该做法的时间复杂度为 $O(n \log n)$．
+Dựa theo công thức tổng quát ở trên, ta chỉ cần tính bằng tích chập (convolution). Độ phức tạp thời gian của phương pháp này là $O(n \log n)$.
 
-下面的代码使用了名为 `poly` 的多项式类，仅供参考．
+Đoạn mã dưới đây sử dụng lớp đa thức có tên `poly`, chỉ mang tính chất tham khảo.
 
-??? note "实现"
+??? note "Cài đặt"
     ```cpp
     #ifndef _FEISTDLIB_POLY_
     #define _FEISTDLIB_POLY_
@@ -643,7 +643,7 @@ $$
     #endif
     ```
 
-???+ note "实现"
+???+ note "Cài đặt"
     ```cpp
     int main() {
       scanf("%d", &n);
@@ -662,21 +662,21 @@ $$
     }
     ```
 
-### 同一列第二类斯特林数的计算
+### Tính số Stirling loại hai trên cùng một cột
 
-「同一列」的第二类斯特林数指的是，有着不同的 $i$，相同的 $k$ 的一系列 $\begin{Bmatrix}i\\k\end{Bmatrix}$．求出同一列的所有第二类斯特林数，就是对 $i=0..n$ 求出了将 $i$ 个不同元素划分为 $k$ 个非空集的方案数．
+Số Stirling loại hai "trên cùng một cột" chỉ một dãy các giá trị $\begin{Bmatrix}i\\k\end{Bmatrix}$ có $i$ khác nhau nhưng cùng $k$. Tính tất cả số Stirling loại hai trên cùng một cột chính là tính số cách chia $i$ phần tử phân biệt thành $k$ tập hợp khác rỗng với $i=0..n$.
 
-利用指数型生成函数计算．
+Sử dụng hàm sinh hàm mũ (Exponential Generating Function - EGF) để tính.
 
-一个盒子装 $i$ 个物品且盒子非空的方案数是 $[i>0]$．我们可以写出它的指数型生成函数为 $F(x)=\sum\limits_{i=1}^{+\infty}\dfrac{x^i}{i!} = \mathrm{e}^x-1$．由之前所学可知 $F^k(x)$ 就是 $i$ 个有标号物品放到 $k$ 个有标号盒子里的指数型生成函数，那么除掉 $k!$ 就是 $i$ 个有标号物品放到 $k$ 个无标号盒子里的指数型生成函数．
+Số cách xếp $i$ vật vào một hộp sao cho hộp khác rỗng là $[i>0]$. Ta có thể viết hàm sinh hàm mũ của nó là $F(x)=\sum\limits_{i=1}^{+\infty}\dfrac{x^i}{i!} = \mathrm{e}^x-1$. Theo kiến thức đã học trước đó, $F^k(x)$ chính là hàm sinh hàm mũ của số cách xếp $i$ vật có nhãn vào $k$ hộp có nhãn, do đó chia cho $k!$ sẽ thu được hàm sinh hàm mũ của số cách xếp $i$ vật có nhãn vào $k$ hộp không nhãn.
 
-$\begin{Bmatrix}i\\k\end{Bmatrix}=\dfrac{\left[\dfrac{x^i}{i!}\right]F^k(x)}{k!}$，$O(n\log n)$ 计算多项式幂即可．
+$\begin{Bmatrix}i\\k\end{Bmatrix}=\dfrac{\left[\dfrac{x^i}{i!}\right]F^k(x)}{k!}$, chỉ cần tính lũy thừa đa thức trong $O(n\log n)$.
 
-另外，$\exp F(x)=\sum\limits_{i=0}^{+\infty}\dfrac{F^i(x)}{i!}$ 就是 $i$ 个有标号物品放到任意多个无标号盒子里的指数型生成函数（EXP 通过每项除以一个 $i!$ 去掉了盒子的标号）．这其实就是贝尔数的生成函数．
+Ngoài ra, $\exp F(x)=\sum\limits_{i=0}^{+\infty}\dfrac{F^i(x)}{i!}$ chính là hàm sinh hàm mũ của số cách xếp $i$ vật có nhãn vào số lượng tùy ý các hộp không nhãn ($\exp$ loại bỏ nhãn của các hộp bằng cách chia mỗi hạng tử cho $i!$). Đây thực chất chính là hàm sinh của số Bell (Bell numbers).
 
-这里涉及到很多「有标号」「无标号」的内容，注意辨析．
+Phần này liên quan đến nhiều khái niệm "có nhãn" và "không nhãn", cần chú ý phân biệt.
 
-???+ note "实现"
+???+ note "Cài đặt"
     ```cpp
     int main() {
       scanf("%d%d", &n, &k);
@@ -692,60 +692,60 @@ $\begin{Bmatrix}i\\k\end{Bmatrix}=\dfrac{\left[\dfrac{x^i}{i!}\right]F^k(x)}{k!}
     }
     ```
 
-## 第一类斯特林数（Stirling Number）
+## Số Stirling loại một (Stirling Number)
 
-**第一类斯特林数**（斯特林轮换数）$\begin{bmatrix}n\\ k\end{bmatrix}$，也可记作 $s(n,k)$，表示将 $n$ 个两两不同的元素，划分为 $k$ 个互不区分的非空轮换的方案数．
+**Số Stirling loại một** (số chu trình Stirling) $\begin{bmatrix}n\\ k\end{bmatrix}$, cũng có thể ký hiệu là $s(n,k)$, biểu thị số cách chia $n$ phần tử phân biệt từng đôi một thành $k$ chu trình (hoán vị vòng) khác rỗng không phân biệt thứ tự.
 
-一个轮换就是一个首尾相接的环形排列．我们可以写出一个轮换 $[A,B,C,D]$，并且我们认为 $[A,B,C,D]=[B,C,D,A]=[C,D,A,B]=[D,A,B,C]$，即，两个可以通过旋转而互相得到的轮换是等价的．注意，我们不认为两个可以通过翻转而相互得到的轮换等价，即 $[A,B,C,D]\neq[D,C,B,A]$．
+Một chu trình là một hoán vị vòng khép kín nối đầu với đuôi. Ta có thể viết một chu trình $[A,B,C,D]$, và ta quy ước $[A,B,C,D]=[B,C,D,A]=[C,D,A,B]=[D,A,B,C]$, tức là hai chu trình có thể thu được từ nhau bằng phép xoay vòng được coi là tương đương. Lưu ý, ta không coi hai chu trình có thể thu được từ nhau bằng phép lật ngược là tương đương, tức là $[A,B,C,D]\neq[D,C,B,A]$.
 
-### 递推式
+### Công thức truy hồi
 
 $$
 \begin{bmatrix}n\\ k\end{bmatrix}=\begin{bmatrix}n-1\\ k-1\end{bmatrix}+(n-1)\begin{bmatrix}n-1\\ k\end{bmatrix}
 $$
 
-边界是 $\begin{bmatrix}n\\ 0\end{bmatrix}=[n=0]$．
+Điều kiện biên là $\begin{bmatrix}n\\ 0\end{bmatrix}=[n=0]$.
 
-该递推式的证明可以考虑其组合意义．
+Có thể chứng minh công thức truy hồi này bằng ý nghĩa tổ hợp.
 
-我们插入一个新元素时，有两种方案：
+Khi thêm một phần tử mới vào, có hai trường hợp:
 
--   将该新元素置于一个单独的轮换中，共有 $\begin{bmatrix}n-1\\ k-1\end{bmatrix}$ 种方案；
--   将该元素插入到任何一个现有的轮换中，共有 $(n-1)\begin{bmatrix}n-1\\ k\end{bmatrix}$ 种方案．
+-   Đặt phần tử mới vào một chu trình riêng biệt, có tổng cộng $\begin{bmatrix}n-1\\ k-1\end{bmatrix}$ cách;
+-   Chèn phần tử đó vào bất kỳ chu trình hiện có nào, có tổng cộng $(n-1)\begin{bmatrix}n-1\\ k\end{bmatrix}$ cách.
 
-根据加法原理，将两式相加即可得到递推式．
+Theo quy tắc cộng, cộng hai biểu thức lại ta thu được công thức truy hồi.
 
-### 通项公式
+### Công thức tổng quát
 
-第一类斯特林数没有实用的通项公式．
+Số Stirling loại một không có công thức tổng quát hữu dụng nào.
 
-### 同一行第一类斯特林数的计算
+### Tính số Stirling loại một trên cùng một hàng
 
-类似第二类斯特林数，我们构造同行第一类斯特林数的生成函数，即
+Tương tự như số Stirling loại hai, ta xây dựng hàm sinh của số Stirling loại một trên cùng một hàng, tức là
 
 $F_n(x)=\sum\limits_{i=0}^n\begin{bmatrix}n\\i\end{bmatrix}x^i$
 
-根据递推公式，不难写出
+Dựa theo công thức truy hồi, không khó để viết ra
 
 $F_n(x)=(n-1)F_{n-1}(x)+xF_{n-1}(x)$
 
-于是
+Do đó
 
 $F_n(x)=\prod\limits_{i=0}^{n-1}(x+i)=\dfrac{(x+n-1)!}{(x-1)!}$
 
-这其实是 $x$ 的 $n$ 次上升阶乘幂，记作 $x^{\overline n}$．这个东西自然是可以暴力分治乘 $O(n\log^2n)$ 求出的，但用上升幂相关做法可以 $O(n\log n)$ 求出，详情见 [多项式平移 | 连续点值平移](../poly/shift.md#同一行第一类无符号-stirling-数)．
+Đây thực chất là lũy thừa tăng giai thừa (rising factorial) bậc $n$ của $x$, ký hiệu là $x^{\overline n}$. Biểu thức này tất nhiên có thể tính bằng cách chia để trị nhân đa thức trong $O(n\log^2n)$, nhưng sử dụng các phương pháp liên quan đến lũy thừa tăng có thể tính được trong $O(n\log n)$, xem chi tiết tại [Dịch chuyển đa thức | Dịch chuyển giá trị điểm liên tiếp](../poly/shift.md#同一行第一类无符号-stirling-数).
 
-### 同一列第一类斯特林数的计算
+### Tính số Stirling loại một trên cùng một cột
 
-仿照第二类斯特林数的计算，我们可以用指数型生成函数解决该问题．注意，由于递推公式和行有关，我们不能利用递推公式计算同列的第一类斯特林数．
+Tương tự như cách tính số Stirling loại hai, ta có thể giải quyết bài toán này bằng hàm sinh hàm mũ. Lưu ý rằng vì công thức truy hồi phụ thuộc vào hàng nên ta không thể dùng công thức truy hồi để tính số Stirling loại một trên cùng một cột.
 
-显然，单个轮换的指数型生成函数为
+Hiển nhiên, hàm sinh hàm mũ của một chu trình đơn lẻ là
 
 $F(x)=\sum\limits_{i=1}^n\dfrac{(i-1)!x^i}{i!}=\sum\limits_{i=1}^n\dfrac{x^i}{i}$
 
-它的 $k$ 次幂就是 $\begin{bmatrix}i\\k\end{bmatrix}$ 的指数型生成函数，$O(n\log n)$ 计算即可．
+Lũy thừa bậc $k$ của nó chính là hàm sinh hàm mũ của $\begin{bmatrix}i\\k\end{bmatrix}$, chỉ cần tính trong $O(n\log n)$.
 
-???+ note "实现"
+???+ note "Cài đặt"
     ```cpp
     int main() {
       scanf("%d%d", &n, &k);
@@ -762,63 +762,63 @@ $F(x)=\sum\limits_{i=1}^n\dfrac{(i-1)!x^i}{i!}=\sum\limits_{i=1}^n\dfrac{x^i}{i}
     }
     ```
 
-## 应用
+## Ứng dụng
 
-### 上升幂与普通幂的相互转化
+### Chuyển đổi qua lại giữa lũy thừa tăng và lũy thừa thông thường
 
-我们记上升阶乘幂 $x^{\overline{n}}=\prod_{k=0}^{n-1} (x+k)$．
+Ta ký hiệu lũy thừa tăng giai thừa $x^{\overline{n}}=\prod_{k=0}^{n-1} (x+k)$.
 
-则可以利用下面的恒等式将上升幂转化为普通幂：
+Khi đó có thể sử dụng hằng đẳng thức sau để chuyển đổi lũy thừa tăng thành lũy thừa thông thường:
 
 $$
 x^{\overline{n}}=\sum_{k} \begin{bmatrix}n\\ k\end{bmatrix} x^k
 $$
 
-如果将普通幂转化为上升幂，则有下面的恒等式：
+Nếu chuyển đổi lũy thừa thông thường thành lũy thừa tăng, ta có hằng đẳng thức sau:
 
 $$
 x^n=\sum_{k} \begin{Bmatrix}n\\ k\end{Bmatrix} (-1)^{n-k} x^{\overline{k}}
 $$
 
-### 下降幂与普通幂的相互转化
+### Chuyển đổi qua lại giữa lũy thừa giảm và lũy thừa thông thường
 
-我们记下降阶乘幂 $x^{\underline{n}}=\dfrac{x!}{(x-n)!}=\prod_{k=0}^{n-1} (x-k)$．
+Ta ký hiệu lũy thừa giảm giai thừa $x^{\underline{n}}=\dfrac{x!}{(x-n)!}=\prod_{k=0}^{n-1} (x-k)$.
 
-则可以利用下面的恒等式将普通幂转化为下降幂：
+Khi đó có thể sử dụng hằng đẳng thức sau để chuyển đổi lũy thừa thông thường thành lũy thừa giảm:
 
 $$
 x^n=\sum_{k} \begin{Bmatrix}n\\ k\end{Bmatrix} x^{\underline{k}}
 $$
 
-如果将下降幂转化为普通幂，则有下面的恒等式：
+Nếu chuyển đổi lũy thừa giảm thành lũy thừa thông thường, ta có hằng đẳng thức sau:
 
 $$
 x^{\underline{n}}=\sum_{k} \begin{bmatrix}n\\ k\end{bmatrix} (-1)^{n-k} x^k
 $$
 
-### 多项式下降阶乘幂表示与多项式点值表示的关系
+### Mối liên hệ giữa biểu diễn lũy thừa giảm giai thừa và biểu diễn giá trị điểm của đa thức
 
-在这里，多项式的下降阶乘幂表示就是用
+Ở đây, biểu diễn lũy thừa giảm giai thừa của đa thức chính là biểu diễn một đa thức dưới dạng
 
 $$
 f(x)=\sum\limits_{i=0}^nb_i{x^{\underline{i}}}
 $$
 
-的形式表示一个多项式，而点值表示就是用 $n+1$ 个点
+còn biểu diễn giá trị điểm là dùng $n+1$ điểm
 
 $$
 (i,a_i),i=0..n
 $$
 
-来表示一个多项式．
+để biểu diễn một đa thức.
 
-显然，下降阶乘幂 $b$ 和点值 $a$ 间满足这样的关系：
+Hiển nhiên, giữa lũy thừa giảm giai thừa $b$ và giá trị điểm $a$ thỏa mãn mối quan hệ sau:
 
 $$
 a_k=\sum\limits_{i=0}^{n}b_ik^{\underline{i}}
 $$
 
-即
+tức là
 
 $$
 \begin{aligned}
@@ -826,15 +826,15 @@ a_k&=\sum\limits_{i=0}^{n}\dfrac{b_ik!}{(k-i)!}\\\dfrac{a_k}{k!}&=\sum\limits_{i
 \end{aligned}
 $$
 
-这是一个卷积式，我们可以在 $O(n\log n)$ 的时间复杂度内完成点值和下降阶乘幂的互相转化．
+Đây là một biểu thức tích chập, ta có thể hoàn thành việc chuyển đổi qua lại giữa giá trị điểm và lũy thừa giảm giai thừa trong độ phức tạp thời gian $O(n\log n)$.
 
-## 习题
+## Bài tập
 
 -   [HDU3625 Examining the Rooms](https://acm.hdu.edu.cn/showproblem.php?pid=3625)
 -   [UOJ540 联合省选 2020 组合数问题](https://uoj.ac/problem/540)
 -   [UOJ269 清华集训 2016 如何优雅地求和](https://uoj.ac/problem/269)
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
 1.  [Stirling Number of the First Kind - Wolfram MathWorld](http://mathworld.wolfram.com/StirlingNumberoftheFirstKind.html)
 2.  [Stirling Number of the Second Kind - Wolfram MathWorld](http://mathworld.wolfram.com/StirlingNumberoftheSecondKind.html)

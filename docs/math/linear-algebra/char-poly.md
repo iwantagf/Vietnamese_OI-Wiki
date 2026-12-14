@@ -1,38 +1,38 @@
-特征的这部分只研究方阵，即矩阵 $A$ 对应的线性变换将 $n$ 个向量映射到 $n$ 个向量．
+Phần này về đặc trưng chỉ nghiên cứu ma trận vuông, tức là phép biến đổi tuyến tính tương ứng với ma trận $A$ ánh xạ $n$ vector thành $n$ vector.
 
-实际问题中经常需要重复变换，如果只用「矩阵 $A$ 对应的线性变换将单位阵 $I$ 变换为 $A$」的描述，就会很抽象．此时最好的办法是找「不动点」，即变换当中不动的部分．
+Trong các bài toán thực tế, ta thường xuyên cần thực hiện phép biến đổi lặp lại; nếu chỉ dùng mô tả "phép biến đổi tuyến tính tương ứng với ma trận $A$ biến ma trận đơn vị $I$ thành $A$" thì sẽ rất trừu tượng. Khi đó, cách tốt nhất là tìm "điểm bất động", tức là phần không thay đổi trong phép biến đổi.
 
-然而事实上，矩阵 $A$ 对应的线性变换很可能没有不动点，于是退而求其次，寻找共线或者类似于简单变形的部分．
+Tuy nhiên, trên thực tế, phép biến đổi tuyến tính tương ứng với ma trận $A$ rất có thể không có điểm bất động, nên ta đành lùi một bước để tìm những phần cùng phương hoặc tương tự như biến dạng đơn giản.
 
-## 特征值与特征向量
+## Trị riêng và vector riêng
 
-在矩阵 $A$ 对应的线性变换作用下，一些向量的方向不改变，只是伸缩了．
+Dưới tác dụng của phép biến đổi tuyến tính tương ứng với ma trận $A$, phương của một số vector không thay đổi mà chỉ bị co giãn.
 
-设 $V$ 是 $F$ 上的线性空间，$T$ 是 $V$ 上的线性变换．若存在 $F$ 中的 $\lambda$ 与 $V$ 中的 **非零向量** $\xi$，使得：
+Giả sử $V$ là không gian tuyến tính trên trường $F$, $T$ là một phép biến đổi tuyến tính trên $V$. Nếu tồn tại $\lambda \in F$ và **vector khác không** $\xi \in V$ sao cho:
 
 $$
 T\xi=\lambda\xi
 $$
 
-则称 $\lambda$ 为 $T$ 的一个 **特征值**，而 $\xi$ 为 $T$ 的 **属于特征值 $\lambda$ 的一个特征向量**．
+thì $\lambda$ được gọi là một **trị riêng** của $T$, còn $\xi$ được gọi là một **vector riêng ứng với trị riêng $\lambda$** của $T$.
 
-特征向量在同一直线上，在线性变换作用下保持方向不改变（压缩到零也认为是方向不改变）．特征向量不唯一，与特征向量共线的向量都是特征向量，但是规定零向量不是特征向量，拥有方向的向量自然是非零向量．特征向量的特征值就是它伸缩的倍数．
+Các vector riêng nằm trên cùng một đường thẳng sẽ giữ nguyên phương dưới tác dụng của phép biến đổi tuyến tính (bị nén về không cũng được coi là không đổi phương). Vector riêng không phải là duy nhất; mọi vector cùng phương với một vector riêng đều là vector riêng, nhưng theo quy ước vector không không phải là vector riêng, vì một vector có phương tự nhiên phải là vector khác không. Trị riêng của một vector riêng chính là hệ số co giãn của nó.
 
-在实际应用中，一般对于拥有相同特征值的特征向量，会选取一组基作为它们全体的代表．
+Trong ứng dụng thực tế, thông thường đối với các vector riêng có cùng trị riêng, người ta sẽ chọn một tập hợp cơ sở làm đại diện cho tất cả chúng.
 
-设 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 是 $V$ 的一组基，$T$ 在这组基下的矩阵为 $A$，即：
+Giả sử $\alpha_1,\alpha_2,\cdots,\alpha_n$ là một cơ sở của $V$, ma trận của $T$ dưới cơ sở này là $A$, tức là:
 
 $$
 T(\alpha_1,\alpha_2,\cdots,\alpha_n)=(\alpha_1,\alpha_2,\cdots,\alpha_n)A
 $$
 
-设 $\lambda_0$ 是 $T$ 的一个特征值，$\xi$ 为 $T$ 的属于特征值 $\lambda_0$ 的一个特征向量，且有非零向量 $X$ 满足：
+Giả sử $\lambda_0$ là một trị riêng của $T$, $\xi$ là một vector riêng của $T$ ứng với trị riêng $\lambda_0$, và có vector khác không $X$ thỏa mãn:
 
 $$
 \xi=(\alpha_1,\alpha_2,\cdots,\alpha_n)X
 $$
 
-于是有：
+Khi đó ta có:
 
 $$
 T\xi=\lambda_0\xi
@@ -54,13 +54,13 @@ $$
 (A-\lambda_0I)X=0
 $$
 
-所以相应的行列式也为 $0$．
+Do đó định thức tương ứng cũng bằng $0$.
 
-## 特征多项式
+## Đa thức đặc trưng
 
-考虑一个 $n\times n$ 的矩阵 $A$，其中 $n\geq 0\land n\in\mathbb{Z}$．设 $\lambda$ 为一个参量，矩阵 $\lambda I-A$ 称为 $A$ 的 **特征矩阵**．
+Xét một ma trận $A$ kích thước $n\times n$, trong đó $n\geq 0\land n\in\mathbb{Z}$. Đặt $\lambda$ là một tham số, ma trận $\lambda I-A$ được gọi là **ma trận đặc trưng** của $A$.
 
-特征矩阵的行列式称为 $A$ 的 **特征多项式**，展开为一个 $n$ 次多项式，根为 $A$ 的特征值，记为 $p_A(\lambda)$：
+Định thức của ma trận đặc trưng được gọi là **đa thức đặc trưng** của $A$, khi khai triển sẽ là một đa thức bậc $n$ có các nghiệm là trị riêng của $A$, ký hiệu là $p_A(\lambda)$:
 
 $$
 p_A(\lambda)=\det(\lambda I_n-A)=\begin{vmatrix}
@@ -71,61 +71,61 @@ p_A(\lambda)=\det(\lambda I_n-A)=\begin{vmatrix}
 \end{vmatrix}
 $$
 
-其中 $I_n$ 为一个 $n\times n$ 的单位矩阵．一些地方会定义为 $p_A(\lambda)=\det(A-\lambda I_n)$ 与我们的定义仅相差了一个符号 $(-1)^n$，但采用本文的定义得到的 $p_A(\lambda)$ 一定为首一多项式，而另外的定义则仅当 $n$ 为偶数时才是首一多项式．需要注意的是 $0\times 0$ 的矩阵行列式为 $1$ 是良定义的．
+Trong đó $I_n$ là ma trận đơn vị kích thước $n\times n$. Một số tài liệu định nghĩa là $p_A(\lambda)=\det(A-\lambda I_n)$, chỉ khác với định nghĩa của chúng ta một dấu $(-1)^n$; nhưng theo định nghĩa trong bài viết này, $p_A(\lambda)$ luôn là đa thức monic (hệ số cao nhất bằng $1$), còn định nghĩa kia chỉ là đa thức monic khi $n$ chẵn. Cần lưu ý rằng định thức của ma trận $0\times 0$ bằng $1$ là được định nghĩa tốt.
 
-相应于 $(\lambda_0 I-A)X=0$ 的非零解向量 $X$，称为 $A$ 的属于 $\lambda_0$ 的特征向量．
+Vector nghiệm khác không $X$ tương ứng với $(\lambda_0 I-A)X=0$ được gọi là vector riêng của $A$ ứng với $\lambda_0$.
 
-线性变换 $T$ 有特征值 $\lambda_0$ 等价于矩阵 $A$ 有特征值 $\lambda_0$．
+Phép biến đổi tuyến tính $T$ có trị riêng $\lambda_0$ tương đương với việc ma trận $A$ có trị riêng $\lambda_0$.
 
-线性变换 $T$ 有特征向量 $\xi$ 等价于矩阵 $A$ 有特征向量 $X$，其中有：
+Phép biến đổi tuyến tính $T$ có vector riêng $\xi$ tương đương với việc ma trận $A$ có vector riêng $X$, trong đó:
 
 $$
 \xi=(\alpha_1,\cdots,\alpha_n)X
 $$
 
-根据代数基本定理，特征多项式可以分解为：
+Theo Định lý cơ bản của Đại số, đa thức đặc trưng có thể phân tích thành:
 
 $$
 f(\lambda)=|\lambda I-A|={(\lambda-\lambda_1)}^{d_1}\cdots{(\lambda-\lambda_m)}^{d_m}
 $$
 
-称 $d_i$ 为特征值 $\lambda_i$ 的 **代数重数**．全体代数重数的和为空间维数 $n$．
+Ta gọi $d_i$ là **bội đại số** của trị riêng $\lambda_i$. Tổng tất cả các bội đại số bằng số chiều $n$ của không gian.
 
-### 求解矩阵的全部特征值及特征向量
+### Tìm toàn bộ trị riêng và vector riêng của ma trận
 
-分为以下步骤：
+Gồm các bước sau:
 
--   计算行列式 $|\lambda I-A|$．
--   求出多项式 $f(\lambda)=|\lambda I-A|$ 在域 $F$ 中的全部根，即 $A$ 的特征值．
--   对 $A$ 的每个特征值 $\lambda$，解齐次线性方程组 $(\lambda I-A)X=0$，求出它的一组基础解系 $X_1,\cdots,X_t$，则 $A$ 的属于 $\lambda$ 的全部特征向量为：
+-   Tính định thức $|\lambda I-A|$.
+-   Tìm tất cả các nghiệm của đa thức $f(\lambda)=|\lambda I-A|$ trong trường $F$, đó chính là các trị riêng của $A$.
+-   Với mỗi trị riêng $\lambda$ của $A$, giải hệ phương trình tuyến tính thuần nhất $(\lambda I-A)X=0$, tìm một hệ nghiệm cơ bản $X_1,\cdots,X_t$ của nó, khi đó toàn bộ vector riêng của $A$ ứng với $\lambda$ là:
 
 $$
 k_1X_1+k_2X_2+\cdots+k_tX_t
 $$
 
-该表达式中的 $k_i$ 不全为零．
+Trong biểu thức này, các hệ số $k_i$ không đồng thời bằng không.
 
--   线性变换 $T$ 的属于 $\lambda$ 的特征向量为：
+-   Các vector riêng của phép biến đổi tuyến tính $T$ ứng với $\lambda$ là:
 
 $$
 \xi_i=(\alpha_1,\cdots,\alpha_n)X_i
 $$
 
-因此，属于 $\lambda$ 的全部特征向量为：
+Do đó, toàn bộ vector riêng ứng với $\lambda$ là:
 
 $$
 k_1\xi_1+k_2\xi_2+\cdots+k_t\xi_t
 $$
 
-该表达式中的 $k_i$ 不全为零．
+Trong biểu thức này, các hệ số $k_i$ không đồng thời bằng không.
 
-特征值与特征向量是否存在，依赖于 $V$ 所在的域．
+Sự tồn tại của trị riêng và vector riêng phụ thuộc vào trường mà $V$ được xét trên đó.
 
-## 相似变换
+## Phép biến đổi đồng dạng
 
-### 引入
+### Dẫn nhập
 
-若 $n\times n$ 的矩阵 $A$ 为上三角矩阵如
+Nếu ma trận $A$ kích thước $n\times n$ là ma trận tam giác trên như
 
 $$
 A=
@@ -137,7 +137,7 @@ a_{1,1}&a_{1,2}&\cdots &a_{1,n}\\
 \end{bmatrix}
 $$
 
-那么
+thì
 
 $$
 \begin{aligned}
@@ -154,19 +154,19 @@ x-a_{1,1}&-a_{1,2}&\cdots &-a_{1,n}\\
 \end{aligned}
 $$
 
-可轻松求得，下三角矩阵也是类似的．但如果 $A$ 不属于这两种矩阵，则需要使用相似变换，使得矩阵变为容易求得特征多项式的形式．
+Ta có thể dễ dàng tính được; đối với ma trận tam giác dưới cũng tương tự. Nhưng nếu $A$ không thuộc hai dạng ma trận này, thì cần sử dụng phép biến đổi đồng dạng để đưa ma trận về dạng dễ tính đa thức đặc trưng.
 
-### 定义
+### Định nghĩa
 
-对于 $n\times n$ 的矩阵 $A$ 和 $B$，当存在 $n\times n$ 的可逆矩阵 $P$ 满足
+Đối với hai ma trận $A$ và $B$ kích thước $n\times n$, khi tồn tại ma trận khả nghịch $P$ kích thước $n\times n$ thỏa mãn
 
 $$
 B=P^{-1}AP
 $$
 
-则矩阵 $A$ 和 $B$ 相似，记变换 $A\mapsto P^{-1}AP$ 为相似变换．且 $A$ 和 $P^{-1}AP$ 有相同的特征多项式．
+thì hai ma trận $A$ và $B$ đồng dạng, gọi phép biến đổi $A\mapsto P^{-1}AP$ là phép biến đổi đồng dạng. Hơn nữa $A$ và $P^{-1}AP$ có cùng đa thức đặc trưng.
 
-考虑
+Xét
 
 $$
 \begin{aligned}
@@ -178,67 +178,67 @@ $$
 \end{aligned}
 $$
 
-得证，对于 $A\mapsto PAP^{-1}$ 也是一样的．另外 $p_A(0)=(-1)^n\cdot \det(A)$，因为 $p_A(0)=\det(-1\cdot I_nA)=\det(-1\cdot I_n)\cdot \det(A)$ 故 $\det(A)=\det(P^{-1}AP)$．
+Điều phải chứng minh, đối với $A\mapsto PAP^{-1}$ cũng tương tự. Ngoài ra $p_A(0)=(-1)^n\cdot \det(A)$, vì $p_A(0)=\det(-1\cdot I_nA)=\det(-1\cdot I_n)\cdot \det(A)$ nên $\det(A)=\det(P^{-1}AP)$.
 
-定理：相似矩阵有相同的特征多项式及特征值，反之不然．
+Định lý: Hai ma trận đồng dạng có cùng đa thức đặc trưng và trị riêng, điều ngược lại không đúng.
 
-定理表明，线性变换的矩阵的特征多项式与基的选取无关，而直接由线性变换决定，故可称之为线性变换的特征多项式．
+Định lý cho thấy đa thức đặc trưng của ma trận của một phép biến đổi tuyến tính không phụ thuộc vào việc chọn cơ sở, mà được quyết định trực tiếp bởi phép biến đổi tuyến tính đó, do vậy có thể gọi nó là đa thức đặc trưng của phép biến đổi tuyến tính.
 
-矩阵 $A$ 的特征多项式 $f(\lambda)=|\lambda I-A|$ 是一个首一的多项式．根据韦达定理，它的 $n-1$ 次系数为：
+Đa thức đặc trưng $f(\lambda)=|\lambda I-A|$ của ma trận $A$ là một đa thức monic. Theo định lý Viète, hệ số bậc $n-1$ của nó là:
 
 $$
 -(\lambda_1+\cdots+\lambda_n)=-(a_{11}+\cdots+a_{nn})=-tr A
 $$
 
-其中 $tr A$ 称为 $A$ 的迹，为 $A$ 的主对角线元素之和．
+Trong đó $tr A$ được gọi là vết (trace) của $A$, là tổng các phần tử trên đường chéo chính của $A$.
 
-根据韦达定理，特征多项式的常数项为：
+Theo định lý Viète, hệ số tự do của đa thức đặc trưng là:
 
 $$
 {(-1)}^n|A|={(-1)}^n(\lambda_1\cdots\lambda_n)
 $$
 
-定理：相似的矩阵有相同的迹．
+Định lý: Hai ma trận đồng dạng có cùng vết.
 
-### 换位公式
+### Công thức giao hoán
 
-定理：无论矩阵 $A$ 和矩阵 $B$ 是否方阵，只要乘法能进行，则矩阵 $AB$ 的迹等于矩阵 $BA$ 的迹．
+Định lý: Bất kể ma trận $A$ và ma trận $B$ có phải ma trận vuông hay không, chỉ cần phép nhân thực hiện được, thì vết của ma trận $AB$ bằng vết của ma trận $BA$.
 
-一种证法是直接展开，即证毕．另一种证法用到换位公式．
+Một cách chứng minh là khai triển trực tiếp, suy ra điều phải chứng minh. Một cách chứng minh khác sử dụng công thức giao hoán.
 
-定理：设 $A$ 为 $m$ 行 $n$ 列矩阵，设 $B$ 为 $n$ 行 $m$ 列矩阵，则有：
+Định lý: Giả sử $A$ là ma trận $m$ hàng $n$ cột, $B$ là ma trận $n$ hàng $m$ cột, khi đó:
 
 $$
 \lambda^n|\lambda I_m-AB|=\lambda^m|\lambda I_n-BA|
 $$
 
-该公式表明 $AB$ 与 $BA$ 有相同的非零特征值．
+Công thức này cho thấy $AB$ và $BA$ có cùng các trị riêng khác không.
 
-### 舒尔（Schur）引理
+### Bổ đề Schur
 
-任意的 $n$ 阶矩阵 $A$ 都相似于一个上三角阵，即存在满秩阵 $P$，使得 $P^{-1}AP$ 为上三角阵，它的主对角线上元素为 $A$ 的全部特征值．
+Mọi ma trận cấp $n$ bất kỳ $A$ đều đồng dạng với một ma trận tam giác trên, tức là tồn tại ma trận hạng đầy đủ $P$ sao cho $P^{-1}AP$ là ma trận tam giác trên, có các phần tử trên đường chéo chính là toàn bộ các trị riêng của $A$.
 
-推论：设 $A$ 的 $n$ 个特征值为 $\lambda_1,\cdots,\lambda_n$，$\phi(x)$ 为任一多项式，则矩阵多项式 $\phi(A)$ 的 $n$ 个特征值为：
+Hệ quả: Giả sử $n$ trị riêng của $A$ là $\lambda_1,\cdots,\lambda_n$, $\phi(x)$ là một đa thức bất kỳ, thì $n$ trị riêng của đa thức ma trận $\phi(A)$ là:
 
 $$
 \phi(\lambda_1),\cdots,\phi(\lambda_n)
 $$
 
-特别地，$kA$ 的特征值为 $k\lambda_1,\cdots,k\lambda_n$，$A^m$ 的特征值为 ${\lambda_1}^m,\cdots,{\lambda_n}^m$．
+Đặc biệt, các trị riêng của $kA$ là $k\lambda_1,\cdots,k\lambda_n$, các trị riêng của $A^m$ là ${\lambda_1}^m,\cdots,{\lambda_n}^m$.
 
-### 使用高斯消元进行相似变换
+### Sử dụng khử Gauss để thực hiện phép biến đổi đồng dạng
 
-可以对 $n\times n$ 的矩阵 $B$ 作高斯消元，其基本操作为初等行变换．
+Có thể thực hiện khử Gauss trên ma trận $B$ kích thước $n\times n$, với thao tác cơ bản là phép biến đổi sơ cấp theo hàng.
 
-在对矩阵使用上述操作（左乘初等矩阵）后再右乘其逆矩阵即相似变换，左乘为行变换，易发现右乘即列变换．
+Sau khi áp dụng thao tác trên cho ma trận (nhân bên trái với ma trận sơ cấp) rồi nhân bên phải với ma trận nghịch đảo của nó chính là phép biến đổi đồng dạng; nhân bên trái là phép biến đổi hàng, dễ thấy nhân bên phải chính là phép biến đổi cột.
 
-若能将矩阵通过相似变换变为上三角或下三角的形式，那么可以轻松求出其特征多项式．但若对主对角线上的元素应用变换 $A\mapsto T_{ij}(k)AT_{ij}(-k)$ 后会导致原本通过 $A\mapsto T_{ij}(k)A$ 将第 $i$ 行第 $j$ 列的元素消为零后右乘 $T_{ij}(-k)$ 即将 $A$ 的第 $i$ 列的 $-k$ 倍加到第 $j$ 列这一操作使得之前消为零的元素现在可能不为零，可能不能将其变为上三角或下三角形式．
+Nếu có thể đưa ma trận về dạng tam giác trên hoặc tam giác dưới thông qua phép biến đổi đồng dạng, thì có thể dễ dàng tính được đa thức đặc trưng của nó. Nhưng nếu áp dụng phép biến đổi $A\mapsto T_{ij}(k)AT_{ij}(-k)$ cho các phần tử trên đường chéo chính, thì sau khi đã khử phần tử ở hàng $i$ cột $j$ về $0$ bằng $A\mapsto T_{ij}(k)A$, việc nhân bên phải với $T_{ij}(-k)$ — tức là cộng $-k$ lần cột thứ $i$ của $A$ vào cột thứ $j$ — có thể làm cho các phần tử đã khử về $0$ trước đó trở nên khác không, dẫn đến việc không thể đưa ma trận về dạng tam giác trên hoặc tam giác dưới.
 
-后文将说明对次对角线上的元素应用变换后得到的矩阵依然可以轻松得到其特征多项式．
+Phần sau sẽ chỉ ra rằng sau khi áp dụng phép biến đổi cho các phần tử trên đường chéo dưới (subdiagonal), ma trận thu được vẫn có thể tính đa thức đặc trưng một cách dễ dàng.
 
-### 上 Hessenberg 矩阵
+### Ma trận Hessenberg trên
 
-对于 $n\gt 2$ 的形如
+Với $n\gt 2$, ma trận có dạng
 
 $$
 H=
@@ -251,11 +251,11 @@ H=
 \end{bmatrix}
 $$
 
-的矩阵我们称为上 Hessenberg 矩阵，其中 $\beta$ 为次对角线．
+được gọi là ma trận Hessenberg trên, trong đó $\beta$ là đường chéo dưới (ngay dưới đường chéo chính).
 
-我们使用相似变换将次对角线以下的元素消为零后即能得到上 Hessenberg 矩阵，而求出一个 $n\times n$ 上 Hessenberg 矩阵的特征多项式则可在 $O(n^3)$ 时间完成．
+Chúng ta sử dụng phép biến đổi đồng dạng để khử các phần tử bên dưới đường chéo dưới này về $0$, khi đó sẽ thu được ma trận Hessenberg trên, và việc tính đa thức đặc trưng của một ma trận Hessenberg trên $n\times n$ có thể hoàn thành trong thời gian $O(n^3)$.
 
-我们记 $H_i$ 为只保留 $H$ 的前 $i$ 行和前 $i$ 列的矩阵，记 $p_i(x)=\det(xI_i-H_i)$ 那么
+Ký hiệu $H_i$ là ma trận chỉ giữ lại $i$ hàng đầu tiên và $i$ cột đầu tiên của $H$, ký hiệu $p_i(x)=\det(xI_i-H_i)$, khi đó
 
 $$
 H_0=
@@ -281,7 +281,7 @@ H_2=
 p_2(x)=\det(xI_2-H_2)=(x-\alpha_2)p_1(x)-\beta_2h_{12}p_0(x)
 $$
 
-在计算行列式时我们一般选择按零最多的行或列余子式展开，余子式即删除了当前选择的元素所在行和列之后的矩阵，这里选择按最后一行展开，有
+Khi tính định thức, ta thường chọn khai triển theo định thức con của hàng hoặc cột có nhiều số không nhất; định thức con chính là ma trận sau khi xóa bỏ hàng và cột chứa phần tử đang chọn. Ở đây chọn khai triển theo hàng cuối cùng, ta có
 
 $$
 \begin{aligned}
@@ -301,7 +301,7 @@ x-\alpha_1&-h_{13}\\
 \end{aligned}
 $$
 
-观察并归纳，对 $2\leq i\leq n$ 有
+Quan sát và quy nạp, với $2\leq i\leq n$ ta có
 
 $$
 p_i(x)=(x-\alpha_i)p_{i-1}(x)-
@@ -312,35 +312,35 @@ p_i(x)=(x-\alpha_i)p_{i-1}(x)-
 p_{i-m-1}(x)
 $$
 
-至此完成了整个算法，该算法一般称为 Hessenberg 算法．
+Đến đây đã hoàn thành toàn bộ thuật toán, thuật toán này thường được gọi là thuật toán Hessenberg.
 
-## Cayley–Hamilton 定理
+## Định lý Cayley–Hamilton
 
-对于任意的 $n$ 阶矩阵 $A$，特征多项式为 $f(\lambda)=|\lambda I-A|$，则必有 $f(A)=0$．
+Đối với mọi ma trận cấp $n$ bất kỳ $A$, có đa thức đặc trưng là $f(\lambda)=|\lambda I-A|$, thì tất yếu có $f(A)=0$.
 
-对于线性变换 $T$ 有平行的结果：如果 $f(\lambda)$ 为 $T$ 的特征多项式，则 $f(T)$ 为零变换．
+Đối với phép biến đổi tuyến tính $T$ cũng có kết quả tương ứng: nếu $f(\lambda)$ là đa thức đặc trưng của $T$, thì $f(T)$ là phép biến đổi không.
 
-由本定理可知，对于任意的矩阵 $A$，必有可以使其零化的多项式．
+Từ định lý này có thể thấy, với mọi ma trận $A$ bất kỳ, tất yếu tồn tại đa thức có thể triệt tiêu nó.
 
-## 最小多项式
+## Đa thức tối tiểu
 
-设 $V$ 是一个 $n$ 维向量空间，由于线性变换对应的矩阵有 $n^2$ 个元素，一切线性变换构成 $n^2$ 维线性空间．
+Giả sử $V$ là một không gian vector $n$ chiều; vì ma trận tương ứng với phép biến đổi tuyến tính có $n^2$ phần tử, nên mọi phép biến đổi tuyến tính tạo thành một không gian tuyến tính $n^2$ chiều.
 
-对于一个特定的线性变换 $T$，从作用 $0$ 次到作用 $n^2$ 次，总共 $n^2+1$ 个线性变换，它们对应的矩阵一定线性相关．于是存在非零多项式 $f$，使得 $f(T)$ 为零变换，称变换 $T$ 满足多项式 $f$．在 $T$ 满足的所有多项式 $f$ 中，存在次数最低的．
+Đối với một phép biến đổi tuyến tính cụ thể $T$, từ tác dụng $0$ lần đến tác dụng $n^2$ lần, có tổng cộng $n^2+1$ phép biến đổi tuyến tính, các ma trận tương ứng với chúng nhất định phụ thuộc tuyến tính. Do đó tồn tại đa thức khác không $f$ sao cho $f(T)$ là phép biến đổi không, ta nói phép biến đổi $T$ thỏa mãn đa thức $f$. Trong tất cả các đa thức $f$ mà $T$ thỏa mãn, tồn tại đa thức có bậc thấp nhất.
 
-可以将矩阵 $A$ 零化的最小次数的首一多项式称为 $A$ 的最小多项式，记为 $m_A(\lambda)$．
+Đa thức monic có bậc nhỏ nhất có thể triệt tiêu ma trận $A$ được gọi là đa thức tối tiểu của $A$, ký hiệu là $m_A(\lambda)$.
 
-根据多项式的辗转相除法，最小多项式是唯一的，且可整除任一 $A$ 的零化多项式．特别地，最小多项式整除特征多项式．
+Theo thuật toán chia lấy dư đa thức (thuật toán Euclid), đa thức tối tiểu là duy nhất và chia hết mọi đa thức triệt tiêu $A$. Đặc biệt, đa thức tối tiểu chia hết đa thức đặc trưng.
 
-定理：不计重数时，矩阵 $A$ 的特征多项式 $f(\lambda)$ 与最小多项式 $m_A(\lambda)$ 有相同的根．
+Định lý: Nếu không tính bội, đa thức đặc trưng $f(\lambda)$ và đa thức tối tiểu $m_A(\lambda)$ của ma trận $A$ có cùng tập nghiệm.
 
-定理：矩阵 $A$ 的属于不同特征值的特征向量线性无关．
+Định lý: Các vector riêng của ma trận $A$ ứng với các trị riêng phân biệt thì độc lập tuyến tính.
 
-## 应用
+## Ứng dụng
 
-在信息学中我们一般考虑 $(\mathbb{Z}/m\mathbb{Z})^{n\times n}$ 上的矩阵，通常 $m$ 为素数，进行上述相似变换是简单的，当 $m$ 为合数时，可以考虑用类似辗转相除的方法实现．
+Trong tin học, chúng ta thường xét các ma trận trên $(\mathbb{Z}/m\mathbb{Z})^{n\times n}$. Thông thường $m$ là số nguyên tố, việc thực hiện phép biến đổi đồng dạng nêu trên rất đơn giản; khi $m$ là hợp số, có thể cân nhắc cài đặt bằng phương pháp tương tự thuật toán Euclid.
 
-??? note "实现"
+??? note "Cài đặt"
     ```cpp
     #include <cassert>
     #include <iostream>
@@ -461,11 +461,11 @@ $$
     }
     ```
 
-上述 Hessenberg 算法不具有数值的稳定性，所以 $\mathbb{R}^{n\times n}$ 上的矩阵在使用前需要其他算法进行调整或改用其他具有数值稳定性的算法．
+Thuật toán Hessenberg nêu trên không có tính ổn định số, vì vậy đối với ma trận trên $\mathbb{R}^{n\times n}$ trước khi sử dụng cần có các thuật toán khác để điều chỉnh hoặc chuyển sang dùng thuật toán khác có tính ổn định số.
 
-我们可以将特征多项式与常系数齐次线性递推联系起来，也可结合 Cayley–Hamilton 定理、多项式取模加速一些域上求矩阵幂次的算法．
+Chúng ta có thể liên hệ đa thức đặc trưng với truy hồi tuyến tính thuần nhất hệ số hằng, đồng thời cũng có thể kết hợp định lý Cayley–Hamilton và phép lấy dư đa thức để tăng tốc thuật toán tính lũy thừa ma trận trên một số trường.
 
-Cayley–Hamilton 定理指出
+Định lý Cayley–Hamilton chỉ ra rằng
 
 $$
 \begin{aligned}
@@ -474,11 +474,11 @@ p_A(A)&=A^n+c_1A^{n-1}+\cdots +c_{n-1}A+c_nI\\
 \end{aligned}
 $$
 
-其中 $O$ 为 $n\times n$ 的零矩阵，$A\in\mathbb{C}^{n\times n}$ 且 $p_A(x)=x^n+\sum_{i=1}^nc_ix^{n-i}\in\mathbb{C}[x]$ 为 $A$ 的特征多项式．
+Trong đó $O$ là ma trận không kích thước $n\times n$, $A\in\mathbb{C}^{n\times n}$ và $p_A(x)=x^n+\sum_{i=1}^nc_ix^{n-i}\in\mathbb{C}[x]$ là đa thức đặc trưng của $A$.
 
-若我们要求 $A^K$ 其中 $K$ 较大，那么可以求出 $f(x)=x^K\bmod{p_A(x)}$ 后利用 $f(A)=A^K$．
+Nếu chúng ta cần tính $A^K$ với $K$ khá lớn, thì có thể tính $f(x)=x^K\bmod{p_A(x)}$ rồi sử dụng $f(A)=A^K$.
 
-而 $\deg(f(x))\lt n$ 显然．我们令 $f(x)=\sum_{i=0}^{n-1}f_ix^i$ 且 $n=km$ 那么
+Mà hiển nhiên $\deg(f(x))\lt n$. Ta đặt $f(x)=\sum_{i=0}^{n-1}f_ix^i$ và $n=km$, khi đó
 
 $$
 \begin{aligned}
@@ -489,9 +489,9 @@ f_{km-1}x^{km-1}+\cdots +f_1x+f_0&=(\cdots (f_{km-1}x^{k-1}+\cdots +f_{k(m-1)})x
 \end{aligned}
 $$
 
-令 $k=\sqrt{n}$ 可以发现计算 $f(A)$ 大约需要 $O(\sqrt{n})$ 次矩阵与矩阵的乘法．
+Đặt $k=\sqrt{n}$, có thể thấy việc tính $f(A)$ cần khoảng $O(\sqrt{n})$ phép nhân ma trận với ma trận.
 
-## 参考文献
+## Tài liệu tham khảo
 
 -   Rizwana Rehman, Ilse C.F. Ipsen.[La Budde’s Method for Computing Characteristic Polynomials](https://ipsen.math.ncsu.edu/ps/charpoly3.pdf).
 -   Marshall Law.[Computing Characteristic Polynomials of Matrices of Structured Polynomials](http://summit.sfu.ca/system/files/iritems1/17301/etd10125_.pdf).

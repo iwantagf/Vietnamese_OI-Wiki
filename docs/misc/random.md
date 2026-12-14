@@ -1,70 +1,70 @@
-## 概述
+## Tổng quan
 
-要想使用随机化技巧，前提条件是能够快速生成随机数．本文将介绍生成随机数的常见方法．
+Để sử dụng các kỹ thuật ngẫu nhiên hóa, điều kiện tiên quyết là phải có khả năng sinh số ngẫu nhiên một cách nhanh chóng. Bài viết này sẽ giới thiệu các phương pháp phổ biến để sinh số ngẫu nhiên.
 
-### 随机数与伪随机数
+### Số ngẫu nhiên và số giả ngẫu nhiên
 
-说一个单独的数是「随机数」是无意义的，所以以下我们都默认讨论「随机数列」，即使提到「随机数」，指的也是「随机数列中的一个元素」．
+Việc nói một số đơn lẻ là «số ngẫu nhiên» là vô nghĩa, vì vậy dưới đây chúng ta mặc định thảo luận về «dãy số ngẫu nhiên», ngay cả khi nhắc đến «số ngẫu nhiên», cũng là chỉ «một phần tử trong dãy số ngẫu nhiên».
 
-现有的计算机的运算过程都是确定性的，因此，仅凭借算法来生成真正 **不可预测**、**不可重复** 的随机数列是不可能的．
+Quá trình tính toán của các máy tính hiện nay đều mang tính tất định, do đó, chỉ dựa vào thuật toán để sinh ra một dãy số ngẫu nhiên thực sự **không thể dự đoán**, **không thể lặp lại** là điều không thể.
 
-然而在绝大部分情况下，我们都不需要如此强的随机性，而只需要所生成的数列在统计学上具有随机数列的种种特征（比如均匀分布、互相独立等等）．这样的数列即称为 **伪随机数** 序列．
+Tuy nhiên, trong đại đa số trường hợp, chúng ta không cần tính ngẫu nhiên mạnh đến vậy, mà chỉ cần dãy số được sinh ra mang các đặc trưng thống kê của một dãy số ngẫu nhiên (chẳng hạn như phân phối đều, độc lập với nhau, v.v.). Dãy số như vậy được gọi là dãy **số giả ngẫu nhiên**.
 
-随机数与伪随机数在实际生活和算法中的应用举例：
+Ví dụ về ứng dụng của số ngẫu nhiên và số giả ngẫu nhiên trong đời sống thực tế và thuật toán:
 
--   抽样调查时往往只需使用伪随机数．这是因为我们本就只关心统计特征．
--   网络安全中往往要用到（比刚刚提到的伪随机数）更强的随机数．这是因为攻击者可能会利用可预测性做文章．
--   OI/ICPC 中用到的随机算法，基本都只需要伪随机数．这是因为，这些算法往往是通过引入随机数来把概率引入复杂度分析，从而降低复杂度．这本质上依然只利用了随机数的统计特征．
--   某些随机算法（例如 [Moser 算法](https://en.wikipedia.org/wiki/Algorithmic_Lov%C3%A1sz_local_lemma)）用到了随机数的熵相关的性质，因此必须使用真正的随机数．
+-   Khi khảo sát lấy mẫu, thường chỉ cần sử dụng số giả ngẫu nhiên. Điều này là do vốn dĩ chúng ta chỉ quan tâm đến các đặc trưng thống kê.
+-   Trong an ninh mạng thường phải dùng đến số ngẫu nhiên mạnh hơn (so với số giả ngẫu nhiên vừa nhắc đến). Nguyên nhân là kẻ tấn công có thể lợi dụng tính có thể dự đoán để khai thác lỗ hổng.
+-   Các thuật toán ngẫu nhiên dùng trong OI/ICPC về cơ bản đều chỉ cần số giả ngẫu nhiên. Bởi vì các thuật toán này thường đưa số ngẫu nhiên vào để lồng ghép xác suất vào quá trình phân tích độ phức tạp, từ đó giảm độ phức tạp. Về bản chất, điều này vẫn chỉ tận dụng các đặc trưng thống kê của số ngẫu nhiên.
+-   Một số thuật toán ngẫu nhiên (ví dụ [Thuật toán Moser](https://en.wikipedia.org/wiki/Algorithmic_Lov%C3%A1sz_local_lemma)) sử dụng các tính chất liên quan đến entropy của số ngẫu nhiên, do đó bắt buộc phải dùng số ngẫu nhiên thực sự.
 
-## 随机数生成方法
+## Các phương pháp sinh số ngẫu nhiên
 
 ### `rand`
 
-用于生成伪随机数，缺点是比较慢，使用时需要 `#include<cstdlib>`．
+Dùng để sinh số giả ngẫu nhiên, nhược điểm là khá chậm, khi sử dụng cần `#include<cstdlib>`.
 
-调用 `rand()` 函数会返回一个 `[0,RAND_MAX]` 中的随机非负整数，其中 `RAND_MAX` 是标准库中的一个宏，在 Linux 系统下 `RAND_MAX` 等于 $2^{31}-1$．可以用取模来限制所生成的数的大小．
+Gọi hàm `rand()` sẽ trả về một số nguyên không âm ngẫu nhiên trong `[0,RAND_MAX]`, trong đó `RAND_MAX` là một macro trong thư viện chuẩn, trên hệ thống Linux `RAND_MAX` bằng $2^{31}-1$. Có thể dùng phép lấy dư (modulo) để giới hạn độ lớn của số được sinh ra.
 
-使用 `rand()` 需要一个随机数种子，可以使用 `srand(seed)` 函数来将随机种子更改为 `seed`，当然不初始化也是可以的．
+Sử dụng `rand()` cần một hạt giống ngẫu nhiên (seed), có thể dùng hàm `srand(seed)` để đổi hạt giống ngẫu nhiên thành `seed`, tất nhiên không khởi tạo cũng được.
 
-同一程序使用相同的 `seed` 两次运行，在同一机器、同一编译器下，随机出的结果将会是相同的．
+Cùng một chương trình chạy hai lần với cùng một `seed`, trên cùng một máy, cùng một trình biên dịch, kết quả sinh ngẫu nhiên sẽ giống hệt nhau.
 
-有一个选择是使用当前系统时间来作为随机种子：`srand(time(nullptr))`．
-
-??? warning "Warning"
-    在 `Windows` 系统下 `rand()` 返回值的取值范围为 $\left[0,2^{15}\right)$（即 `RAND_MAX` 等于 $2^{15}-1$），当需要生成的数不小于 $2^{15}$ 时建议使用 `(rand() << 15 | rand())` 来生成更大的随机数．
-
-关于 `rand()` 和 `rand()%n` 的随机性：
-
--   C/C++ 标准并未对 `rand()` 所生成随机数的任何方面的质量做任何规定．
--   GCC 对 `rand()` 所采用的实现方式，保证了分布的均匀性等基本性质，但具有低位周期长度短等明显缺陷．（例如在笔者的机器上，`rand()%2` 所生成的序列的周期长约 $2\cdot 10^6$）
--   即使假设 `rand()` 是均匀随机的，`rand()%n` 也不能保证均匀性，因为 `[0,n)` 中的每个数在 `0%n,1%n,...,RAND_MAX%n` 中的出现次数可能不相同．严格保证均匀性的做法可参考 [Daniel Lemire, Fast Random Integer Generation in an Interval](https://arxiv.org/abs/1805.10941)．
-
-### 预定义随机数生成器
-
-定义了数个特别的流行算法．如没有特别说明，均定义于头文件 `<random>`．
+Một lựa chọn là sử dụng thời gian hệ thống hiện tại làm hạt giống ngẫu nhiên: `srand(time(nullptr))`.
 
 ??? warning "Warning"
-    预定义随机数生成器于 C++11 标准[^ref2]开始使用．
+    Trên hệ thống `Windows`, phạm vi giá trị trả về của `rand()` là $\left[0,2^{15}\right)$ (tức `RAND_MAX` bằng $2^{15}-1$), khi cần sinh số không nhỏ hơn $2^{15}$, khuyến nghị dùng `(rand() << 15 | rand())` để sinh ra số ngẫu nhiên lớn hơn.
 
-#### 梅森缠绕器
+Về tính ngẫu nhiên của `rand()` và `rand()%n`:
 
-梅森缠绕器（Mersenne Twister）由松本与西村于 1998 年提出[^ref3]，因其中一种实现 MT19937 具有梅森素数 $M_{19937} = 2^{19937} - 1$ 这么长的周期而得名．
+-   Chuẩn C/C++ không quy định bất kỳ điều gì về chất lượng của các số ngẫu nhiên được sinh ra bởi `rand()`.
+-   Cách cài đặt `rand()` của GCC đảm bảo các tính chất cơ bản như tính đồng đều của phân phối, nhưng có khuyết điểm rõ rệt như chu kỳ ở các bit thấp ngắn. (Ví dụ trên máy của tác giả, chu kỳ của dãy sinh bởi `rand()%2` dài khoảng $2\cdot 10^6$)
+-   Ngay cả khi giả sử `rand()` là ngẫu nhiên đều, `rand()%n` cũng không thể đảm bảo tính đồng đều, vì số lần xuất hiện của mỗi số trong `[0,n)` trong `0%n,1%n,...,RAND_MAX%n` có thể không giống nhau. Để đảm bảo nghiêm ngặt tính đồng đều, có thể tham khảo [Daniel Lemire, Fast Random Integer Generation in an Interval](https://arxiv.org/abs/1805.10941).
 
-从 C++11 开始，模板类 `std::mersenne_twister_engine` 实现基于如上方法的随机数生成器．因其使用起来十分复杂，通常实际使用的是该模板类的特化：`std::mt19937` 和 `std::mt19937_64`．其优点是随机数质量高，且速度比 `rand()` 快很多．
+### Bộ sinh số ngẫu nhiên định nghĩa sẵn
 
-`mt19937` 基于 32 位梅森缠绕器，由松本与西村于 1998 年提出[^ref3]，是一个随机数生成器类，效用同 `rand()`，随机数的范围同 `unsigned int` 类型的取值范围．使用时用其定义一个随机数生成器即可：`mt19937 myrand(seed)`，`seed` 可不填，不填 `seed` 则会使用默认随机种子．其重载了 `operator()`，需要生成随机数时调用 `myrand()` 即可返回一个随机数．
+Định nghĩa một số thuật toán phổ biến đặc biệt. Nếu không có chú thích gì thêm, tất cả đều được định nghĩa trong tệp tiêu đề `<random>`.
 
-另一个类似的生成器是 `mt19937_64`，基于 64 位梅森缠绕器，由松本与西村于 2000 年提出，使用方式同 `mt19937`，但随机数范围扩大到了 `unsigned long long` 类型的取值范围．
+??? warning "Warning"
+    Các bộ sinh số ngẫu nhiên định nghĩa sẵn bắt đầu được sử dụng từ chuẩn C++11[^ref2].
 
-??? note "代码示例"
+#### Mersenne Twister
+
+Mersenne Twister được Matsumoto và Nishimura đề xuất vào năm 1998[^ref3], được đặt tên như vậy vì một trong các cài đặt của nó là MT19937 có chu kỳ dài bằng số nguyên tố Mersenne $M_{19937} = 2^{19937} - 1$.
+
+Bắt đầu từ C++11, lớp mẫu `std::mersenne_twister_engine` cài đặt bộ sinh số ngẫu nhiên dựa trên phương pháp trên. Vì cách sử dụng nó rất phức tạp, trên thực tế người ta thường dùng các chuyên biệt hóa (specialization) của lớp mẫu này: `std::mt19937` và `std::mt19937_64`. Ưu điểm của nó là chất lượng số ngẫu nhiên cao và tốc độ nhanh hơn `rand()` rất nhiều.
+
+`mt19937` dựa trên Mersenne Twister 32-bit, được Matsumoto và Nishimura đề xuất năm 1998[^ref3], là một lớp bộ sinh số ngẫu nhiên có công dụng giống `rand()`, phạm vi số ngẫu nhiên giống phạm vi giá trị của kiểu `unsigned int`. Khi sử dụng chỉ cần dùng nó để định nghĩa một bộ sinh số ngẫu nhiên: `mt19937 myrand(seed)`, có thể bỏ qua `seed`, nếu không điền `seed` thì sẽ dùng hạt giống ngẫu nhiên mặc định. Nó nạp chồng `operator()`, khi cần sinh số ngẫu nhiên chỉ cần gọi `myrand()` là sẽ trả về một số ngẫu nhiên.
+
+Một bộ sinh tương tự khác là `mt19937_64`, dựa trên Mersenne Twister 64-bit, được Matsumoto và Nishimura đề xuất năm 2000, cách sử dụng giống `mt19937`, nhưng phạm vi số ngẫu nhiên được mở rộng đến phạm vi giá trị của kiểu `unsigned long long`.
+
+??? note "Mã minh họa"
     ```cpp
     --8<-- "docs/misc/code/random/random_1.cpp:core"
     ```
 
-#### 线性同余随机数生成器
+#### Bộ sinh số ngẫu nhiên đồng dư tuyến tính
 
-线性同余随机数生成器（简称 LCG）由 Thomson 和 Rotenberg 于 1958 年提出．其计算公式如下，其中 $A, C, M$ 为预定义常数：
+Bộ sinh số ngẫu nhiên đồng dư tuyến tính (viết tắt là LCG) được Thomson và Rotenberg đề xuất năm 1958. Công thức tính của nó như sau, trong đó $A, C, M$ là các hằng số định nghĩa sẵn:
 
 $$
 s_i \equiv \begin{cases}
@@ -73,55 +73,55 @@ s_{i-1} \times A + C & i \ge 1
 \end{cases}\pmod{M}
 $$
 
-从 C++11 开始，模板类 `std::linear_congruential_engine` 实现基于如上方法的随机数生成器，模板参数如下：
+Bắt đầu từ C++11, lớp mẫu `std::linear_congruential_engine` cài đặt bộ sinh số ngẫu nhiên dựa trên phương pháp trên, các tham số mẫu (template parameters) như sau:
 
 ```cpp
 template <class UIntType, UIntType A, UIntType C, UIntType M>
 class linear_congruential_engine;
 ```
 
-这里 `UIntType` 表示 $s$ 的类型，随后是三个常数．
+Ở đây `UIntType` biểu thị kiểu của $s$, tiếp theo là ba hằng số.
 
-随后 Lewis、Goodman 及 Miller 于 1969 年提出，取 $A = 7^{5} = 16807$、$C = 0$、$M = 2^{31} - 1 = 2147483647$ 时，此算法可以达到该模数下近乎最大的周期 $2^{31} - 2$（因为 $16807$ 是该模数下的 [原根](../math/number-theory/primitive-root.md)）且具有相对不错的统计特征．
+Sau đó Lewis, Goodman và Miller vào năm 1969 đã đề xuất rằng khi lấy $A = 7^{5} = 16807$, $C = 0$, $M = 2^{31} - 1 = 2147483647$, thuật toán này có thể đạt được chu kỳ gần như lớn nhất dưới modulo đó là $2^{31} - 2$ (vì $16807$ là [căn nguyên thủy](../math/number-theory/primitive-root.md) theo modulo đó) và có các đặc trưng thống kê tương đối tốt.
 
-之后于 1988 年，该参数的 LCG 由 Park 与 Miller 采纳为「最小标准」，只因其实现极其简单、易懂、高效、且质量相对不错．最后于 1993 年，Park、Miller 和 Stockmeyer 将参数 $A$ 改为 $48271$，成为较新的「最小标准」．两个版本的「最小标准」作为 `linear_congruential_engine` 的特化，也都于 C++11 中预定义，分别为 `minstd_rand0` 和 `minstd_rand`．具体而言：
+Sau đó vào năm 1988, LCG với bộ tham số này được Park và Miller chọn làm «Tiêu chuẩn tối thiểu» (Minimal Standard), đơn giản vì nó cài đặt cực kỳ đơn giản, dễ hiểu, hiệu quả và có chất lượng tương đối tốt. Cuối cùng vào năm 1993, Park, Miller và Stockmeyer đã đổi tham số $A$ thành $48271$, trở thành «Tiêu chuẩn tối thiểu» mới hơn. Hai phiên bản «Tiêu chuẩn tối thiểu» này, dưới dạng chuyên biệt hóa của `linear_congruential_engine`, cũng đều được định nghĩa sẵn trong C++11, lần lượt là `minstd_rand0` và `minstd_rand`. Cụ thể:
 
--   对于 `minstd_rand0`，$s_i$ 的类型为 `std::uint_fast32_t`，$A$ 取 $16807$，$C$ 取 $0$，$M$ 取 $2147483647$．
+-   Đối với `minstd_rand0`, kiểu của $s_i$ là `std::uint_fast32_t`, $A$ lấy $16807$, $C$ lấy $0$, $M$ lấy $2147483647$.
 
--   对于 `minstd_rand`，$s_i$ 的类型为 `std::uint_fast32_t`，$A$ 取 $48271$，$C$ 取 $0$，$M$ 取 $2147483647$．
+-   Đối với `minstd_rand`, kiểu của $s_i$ là `std::uint_fast32_t`, $A$ lấy $48271$, $C$ lấy $0$, $M$ lấy $2147483647$.
 
-使用方法也很简单．首先定义 `std::minstd_rand myrand(seed);`，其中 `seed` 为种子，不填时默认为 $1$．然后调用 `myrand()` 即可获得一个随机数．
+Cách sử dụng cũng rất đơn giản. Đầu tiên định nghĩa `std::minstd_rand myrand(seed);`, trong đó `seed` là hạt giống, nếu không điền mặc định là $1$. Sau đó gọi `myrand()` là có thể nhận được một số ngẫu nhiên.
 
-如果需要自定义该形式的随机数生成器，且 $A, C, M$ 不是常数，则还可以考虑手写实现．该方法实现难度低，但生成的随机序列周期长度较短（周期最大为 $M$，但大多数情况下都会比 $M$ 短）．
+Nếu cần tự định nghĩa bộ sinh số ngẫu nhiên dạng này và $A, C, M$ không phải là hằng số, thì cũng có thể cân nhắc tự viết cài đặt bằng tay. Phương pháp này có độ khó cài đặt thấp, nhưng độ dài chu kỳ của dãy ngẫu nhiên sinh ra khá ngắn (chu kỳ tối đa là $M$, nhưng trong phần lớn trường hợp đều ngắn hơn $M$).
 
-??? note "参考实现"
+??? note "Cài đặt tham khảo"
     ```cpp
     --8<-- "docs/misc/code/random/random_2.cpp"
     ```
 
-### 随机数引擎适配器
+### Bộ điều hợp động cơ số ngẫu nhiên
 
-在预定义随机数生成器的基础上，可以再次封装它，得到新的随机数生成器．具体类名和使用方法请参见 [伪随机数生成——随机数引擎适配器](https://zh.cppreference.com/cpp/numeric/random#.E9.9A.8F.E6.9C.BA.E6.95.B0.E5.BC.95.E6.93.8E.E9.80.82.E9.85.8D.E5.99.A8) 的列表．
+Trên cơ sở các bộ sinh số ngẫu nhiên định nghĩa sẵn, có thể đóng gói lại nó một lần nữa để thu được bộ sinh số ngẫu nhiên mới. Tên lớp cụ thể và cách sử dụng vui lòng xem danh sách tại [Sinh số giả ngẫu nhiên — Bộ điều hợp động cơ số ngẫu nhiên](https://zh.cppreference.com/cpp/numeric/random#.E9.9A.8F.E6.9C.BA.E6.95.B0.E5.BC.95.E6.93.8E.E9.80.82.E9.85.8D.E5.99.A8).
 
-下面的代码使用 `std::independent_bits_engine` 包装 `std::minstd_rand` 的输出．
+Đoạn mã dưới đây sử dụng `std::independent_bits_engine` để bao bọc đầu ra của `std::minstd_rand`.
 
 ```cpp
 --8<-- "docs/misc/code/random/random_3.cpp"
 ```
 
-### 非确定随机数的均匀分布整数随机数生成器
+### Bộ sinh số ngẫu nhiên số nguyên phân phối đều không tất định
 
-`random_device` 是一个基于硬件的均匀分布随机数生成器，**在熵池耗尽** 前可以高速生成随机数．该类在 C++11 定义，需要 `random` 头文件．由于熵池耗尽后性能急剧下降，所以建议用此方法生成 `mt19937` 等伪随机数的种子，而不是直接生成．
+`random_device` là một bộ sinh số ngẫu nhiên phân phối đều dựa trên phần cứng, có thể sinh số ngẫu nhiên tốc độ cao **trước khi bể entropy cạn kiệt**. Lớp này được định nghĩa trong C++11, cần tệp tiêu đề `random`. Do hiệu năng giảm mạnh sau khi bể entropy cạn kiệt, nên khuyến nghị dùng phương pháp này để sinh hạt giống cho các bộ giả ngẫu nhiên như `mt19937`, thay vì sinh trực tiếp.
 
-`random_device` 是非确定的均匀随机位生成器，尽管若不支持非确定随机数生成，则允许实现用伪随机数引擎实现．目前笔者尚未接到报告称 NOIP 评测机不支持基于硬件的均匀分布随机数生成．但出于保守考虑，建议使用该算法生成随机数种子．
+`random_device` là bộ sinh bit ngẫu nhiên đều không tất định, mặc dù nếu không hỗ trợ sinh số ngẫu nhiên không tất định thì cho phép cài đặt sử dụng động cơ giả ngẫu nhiên. Hiện tại tác giả chưa nhận được báo cáo nào cho rằng máy chấm NOIP không hỗ trợ sinh số ngẫu nhiên phân phối đều dựa trên phần cứng. Nhưng để thận trọng, khuyến nghị sử dụng thuật toán này để sinh hạt giống ngẫu nhiên.
 
-参考代码如下．
+Mã tham khảo như sau.
 
 ```cpp
 --8<-- "docs/misc/code/random/random_4.cpp"
 ```
 
-可能的输出如下．
+Đầu ra có thể như sau.
 
 ```plain
 0 : ********************
@@ -136,13 +136,13 @@ class linear_congruential_engine;
 9 : ********************
 ```
 
-### 随机数分布
+### Phân phối số ngẫu nhiên
 
-这里介绍的是要求生成的随机数遵从某一分布的随机数生成器，如 [离散均匀分布](https://en.wikipedia.org/wiki/Discrete_uniform_distribution)，[伯努利分布](https://en.wikipedia.org/wiki/Bernoulli_distribution)，[二项分布](https://en.wikipedia.org/wiki/Binomial_distribution)，[几何分布](https://en.wikipedia.org/wiki/Geometric_distribution)，[标准正态（高斯）分布](https://en.wikipedia.org/wiki/Normal_distribution)．
+Phần này giới thiệu các bộ sinh số ngẫu nhiên yêu cầu số sinh ra phải tuân theo một phân phối nhất định, chẳng hạn như [phân phối đều rời rạc](https://en.wikipedia.org/wiki/Discrete_uniform_distribution), [phân phối Bernoulli](https://en.wikipedia.org/wiki/Bernoulli_distribution), [phân phối nhị thức](https://en.wikipedia.org/wiki/Binomial_distribution), [phân phối hình học](https://en.wikipedia.org/wiki/Geometric_distribution), [phân phối chuẩn (Gauss)](https://en.wikipedia.org/wiki/Normal_distribution).
 
-具体类名请参见 [伪随机数生成——随机数分布](https://zh.cppreference.com/w/cpp/numeric/random#.E9.9A.8F.E6.9C.BA.E6.95.B0.E5.88.86.E5.B8.83) 的列表．
+Tên lớp cụ thể vui lòng xem danh sách tại [Sinh số giả ngẫu nhiên — Phân phối số ngẫu nhiên](https://zh.cppreference.com/w/cpp/numeric/random#.E9.9A.8F.E6.9C.BA.E6.95.B0.E5.88.86.E5.B8.83).
 
-下面的程序模拟了一个六面体骰子．
+Chương trình dưới đây mô phỏng một con xúc xắc sáu mặt.
 
 ```cpp
 --8<-- "docs/misc/code/random/random_5.cpp:header"
@@ -151,85 +151,85 @@ class linear_congruential_engine;
 --8<-- "docs/misc/code/random/random_5.cpp:main"
 ```
 
-### 其他实现方法
+### Các phương pháp cài đặt khác
 
-有时我们需要实现自己的随机数生成器．下面是一些常用的随机数生成方法．
+Đôi khi chúng ta cần tự cài đặt bộ sinh số ngẫu nhiên của riêng mình. Dưới đây là một số phương pháp sinh số ngẫu nhiên thường dùng.
 
 #### Xorshift
 
-Xorshift 系列随机数生成器由 George Marsaglia 于 2003 年提出，其主要基于异或一个数的移位这一种操作．在算法竞赛中常用的版本有 `xorshift32` 和 `xorshift64` 两种：
+Dòng bộ sinh số ngẫu nhiên Xorshift được George Marsaglia đề xuất vào năm 2003, chủ yếu dựa trên thao tác XOR một số với phép dịch bit của chính nó. Trong lập trình thi đấu, hai phiên bản thường dùng là `xorshift32` và `xorshift64`:
 
 ```cpp
 --8<-- "docs/misc/code/random/random_6.cpp:core"
 ```
 
-使用方法与前面介绍的大多数随机数生成器类似：首先定义随机数生成器 `xorshift32 rng32(seed)` 或 `xorshift64 rng64(seed)`，其中 `seed` 为种子，不填时使用默认种子；之后调用 `rng32()` 或 `rng64()` 即可获得随机数．这两个随机数生成器在种子不为 $0$ 时分别具有 $2^{32} - 1$ 和 $2^{64} - 1$ 的周期，因其实现极其简单，常将其和种子下发给选手生成大范围的数据以减少 I/O 开销．
+Cách sử dụng tương tự như phần lớn các bộ sinh số ngẫu nhiên đã giới thiệu ở trên: đầu tiên định nghĩa bộ sinh số ngẫu nhiên `xorshift32 rng32(seed)` hoặc `xorshift64 rng64(seed)`, trong đó `seed` là hạt giống, nếu không điền sẽ dùng hạt giống mặc định; sau đó gọi `rng32()` hoặc `rng64()` để nhận số ngẫu nhiên. Hai bộ sinh số ngẫu nhiên này khi hạt giống khác $0$ có chu kỳ lần lượt là $2^{32} - 1$ và $2^{64} - 1$; do cài đặt cực kỳ đơn giản nên thường được phát cùng với hạt giống cho thí sinh tự sinh dữ liệu phạm vi lớn nhằm giảm chi phí I/O.
 
 #### SplitMix
 
-SplitMix 系列随机数生成器由 Stelle，Lee 和 Flood 于 2014 年提出，并应用于 Java 8 的 `java.util.SplittableRandom` 类中．在算法竞赛界最常用的版本为 `splitmix64`：
+Dòng bộ sinh số ngẫu nhiên SplitMix được Stelle, Lee và Flood đề xuất vào năm 2014 và được sử dụng trong lớp `java.util.SplittableRandom` của Java 8. Trong cộng đồng lập trình thi đấu, phiên bản thường dùng nhất là `splitmix64`:
 
 ```cpp
 --8<-- "docs/misc/code/random/random_7.cpp:core"
 ```
 
-其最主要的用途是对一个已经求出的哈希值再次哈希，以防止被人通过精心构造的数据卡哈希表卡到超时：
+Công dụng chính nhất của nó là băm (hash) lại một giá trị hash đã tính sẵn, nhằm chống việc bị người khác dùng dữ liệu cố tình thiết kế đánh sập bảng băm (anti-hash test) dẫn đến quá thời gian (TLE):
 
 ```cpp
 --8<-- "docs/misc/code/random/random_8.cpp:core"
 ```
 
-其亦可用于生成随机数：首先定义 `splitmix64 rng64(seed)`，其中 `seed` 为种子，不填时使用默认种子；之后调用 `rng64()` 即可获得随机数．此时较为显然，该函数具有 $2^{64}$ 的周期（因为所有的大数都是奇数，所以 $x$ 具有 $2^{64}$ 的周期，且后面对 $z$ 的所有操作都是完全可逆的）．这也意味着即使你记不住如上的大参数，你也可以直接随便写几个足够大的奇数结合异或右移来达到相近的效果．
+Nó cũng có thể dùng để sinh số ngẫu nhiên: đầu tiên định nghĩa `splitmix64 rng64(seed)`, trong đó `seed` là hạt giống, nếu không điền sẽ dùng hạt giống mặc định; sau đó gọi `rng64()` để nhận số ngẫu nhiên. Lúc này khá hiển nhiên rằng hàm này có chu kỳ $2^{64}$ (vì tất cả các số lớn đều là số lẻ nên $x$ có chu kỳ $2^{64}$, và mọi thao tác tiếp theo trên $z$ đều hoàn toàn khả nghịch). Điều này cũng có nghĩa là ngay cả khi bạn không nhớ nổi các tham số lớn ở trên, bạn cũng có thể viết đại vài số lẻ đủ lớn kết hợp với phép XOR và dịch phải để đạt hiệu quả tương tự.
 
-#### 时滞斐波那契随机数生成器
+#### Bộ sinh số ngẫu nhiên Fibonacci trễ
 
-利用下式来生成随机数序列 $\{R_i\}$（其中 $0 < j < k$）：
+Sử dụng công thức sau để sinh dãy số ngẫu nhiên $\{R_i\}$ (với $0 < j < k$):
 
 $$
 R_i \equiv R_{i-j} \star R_{i-k} \bmod P
 $$
 
-这里的 $P$ 通常取 $2$ 的幂（常用 $2^{32}$ 或 $2^{64}$），$\star$ 表示二元运算符，可以使用加法，减法，乘法，异或．
+Ở đây $P$ thường lấy lũy thừa của $2$ (thường dùng $2^{32}$ hoặc $2^{64}$), $\star$ biểu thị toán tử hai ngôi, có thể dùng phép cộng, phép trừ, phép nhân, hoặc phép XOR.
 
-该方法较传统的线性同余随机数生成器而言，拥有更长的周期，但随机性受初始条件影响较大．
+Phương pháp này so với bộ sinh số ngẫu nhiên đồng dư tuyến tính truyền thống thì có chu kỳ dài hơn, nhưng tính ngẫu nhiên chịu ảnh hưởng khá lớn từ điều kiện ban đầu.
 
-??? note "参考实现"
+??? note "Cài đặt tham khảo"
     ```cpp
     --8<-- "docs/misc/code/random/random_9.cpp:core"
     ```
 
-值得一提的是，在 C++11 中，`std::subtract_with_carry_engine` 是这一类随机数生成器的其中一种实现，而 `std::ranlux24_base` 和 `std::ranlux48_base` 是该模板类的特化，`std::ranlux24` 和 `std::ranlux48` 则是在前者的基础上再套上一个适配器 `std::discard_block_engine` 得到．不过现在通常不再推荐使用它们．
+Đáng chú ý là trong C++11, `std::subtract_with_carry_engine` là một trong những cài đặt của loại bộ sinh số ngẫu nhiên này, còn `std::ranlux24_base` và `std::ranlux48_base` là các chuyên biệt hóa của lớp mẫu đó, `std::ranlux24` và `std::ranlux48` thì được tạo ra bằng cách bọc thêm một bộ điều hợp `std::discard_block_engine` lên trên chúng. Tuy nhiên hiện nay thường không còn khuyến nghị sử dụng chúng nữa.
 
-## 随机算法
+## Thuật toán ngẫu nhiên
 
-下面介绍在 C++ 标准中定义的一些依赖随机数生成的随机算法．
+Dưới đây giới thiệu một số thuật toán ngẫu nhiên được định nghĩa trong chuẩn C++ phụ thuộc vào việc sinh số ngẫu nhiên.
 
 ### `random_shuffle`
 
-`std::random_shuffle` 于 C++98 引入，用于随机打乱指定序列．使用时需要 `#include<algorithm>`，常用实现方法为 [Fisher-Yates 算法](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle)．
+`std::random_shuffle` được đưa vào từ C++98, dùng để xáo trộn ngẫu nhiên một dãy chỉ định. Khi sử dụng cần `#include<algorithm>`, phương pháp cài đặt thường dùng là [thuật toán Fisher-Yates](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle).
 
-使用时传入指定区间的首尾指针或迭代器（左闭右开）即可：`std::random_shuffle(first, last)` 或 `std::random_shuffle(first, last, myrand)`．
+Khi dùng chỉ cần truyền vào con trỏ hoặc iterator đầu và cuối của đoạn chỉ định (nửa khoảng đóng trái mở phải): `std::random_shuffle(first, last)` hoặc `std::random_shuffle(first, last, myrand)`.
 
-内部使用的随机数生成器默认为 `rand()`．当然也可以传入自定义的随机数生成器．
+Bộ sinh số ngẫu nhiên dùng bên trong mặc định là `rand()`. Tất nhiên cũng có thể truyền vào bộ sinh số ngẫu nhiên tự định nghĩa.
 
-关于 `random_shuffle` 的随机性：
+Về tính ngẫu nhiên của `random_shuffle`:
 
--   C++ 标准中要求 `random_shuffle` 在所有可能的排列中 **等概率** 随机选取，但 GCC[^note1]的默认标准库 libstdc++**并未** 严格执行．
--   GCC 中 `random_shuffle` 随机性上的缺陷的原因之一，是它使用了 `rand()%n` 这样的写法．如先前所述，这样生成的不是均匀随机的整数．
--   原因之二，是 `rand()` 的值域有限．如果所传入的区间长度超过 `RAND_MAX`，将存在某些排列 **不可能** 被产生[^ref1]．
+-   Trong chuẩn C++ yêu cầu `random_shuffle` phải chọn ngẫu nhiên với **xác suất bằng nhau** trong tất cả các hoán vị có thể, nhưng thư viện chuẩn mặc định libstdc++ của GCC[^note1] **không** thực hiện nghiêm ngặt điều này.
+-   Một trong những nguyên nhân gây ra khuyết điểm về tính ngẫu nhiên của `random_shuffle` trong GCC là nó sử dụng cách viết như `rand()%n`. Như đã trình bày trước đó, số nguyên sinh ra theo cách này không ngẫu nhiên đều.
+-   Nguyên nhân thứ hai là miền giá trị của `rand()` có giới hạn. Nếu độ dài đoạn truyền vào vượt quá `RAND_MAX`, sẽ tồn tại một số hoán vị **không thể nào** được sinh ra[^ref1].
 
 ??? warning "Warning"
-    `random_shuffle` 已于 C++14 标准中被弃用，于 C++17 标准中被移除．
+    `random_shuffle` đã bị loại bỏ dần (deprecated) trong chuẩn C++14 và bị xóa khỏi chuẩn C++17.
 
 ### `shuffle`
 
-`std::shuffle` 于 C++11 引入，效用同 `random_shuffle`．使用时需要 `#include<algorithm>`．
+`std::shuffle` được đưa vào từ C++11, công dụng giống `random_shuffle`. Khi sử dụng cần `#include<algorithm>`.
 
-区别在于必须使用自定义的随机数生成器：`std::shuffle(first, last, myrand)`．
+Điểm khác biệt là bắt buộc phải sử dụng bộ sinh số ngẫu nhiên tự định nghĩa: `std::shuffle(first, last, myrand)`.
 
-GCC[^note1]实现的 `shuffle` 符合 C++ 标准的要求，即在所有可能的排列中等概率随机选取．
+Cài đặt `shuffle` của GCC[^note1] tuân thủ yêu cầu của chuẩn C++, tức là chọn ngẫu nhiên với xác suất bằng nhau trong tất cả các hoán vị có thể.
 
-下面是用 `rand()` 及 `random_shuffle()` 编写的一个数据生成器．生成数据为 [「ZJOI2012」灾难](https://www.luogu.com.cn/problem/P2597) 的随机小数据．
+Dưới đây là một trình sinh test được viết bằng `rand()` và `random_shuffle()`. Dữ liệu được sinh ra là test nhỏ ngẫu nhiên cho bài [「ZJOI2012」Thảm họa](https://www.luogu.com.cn/problem/P2597).
 
 ```cpp
 --8<-- "docs/misc/code/random/random_10.cpp:header"
@@ -238,7 +238,7 @@ GCC[^note1]实现的 `shuffle` 符合 C++ 标准的要求，即在所有可能�
 --8<-- "docs/misc/code/random/random_10.cpp:main"
 ```
 
-下面是用 `mt19937` 及 `shuffle()` 编写的同一个数据生成器．
+Dưới đây là cùng trình sinh test đó được viết bằng `mt19937` và `shuffle()`.
 
 ```cpp
 --8<-- "docs/misc/code/random/random_11.cpp:header"
@@ -247,7 +247,7 @@ GCC[^note1]实现的 `shuffle` 符合 C++ 标准的要求，即在所有可能�
 --8<-- "docs/misc/code/random/random_11.cpp:main"
 ```
 
-下面是随机排列前十个正整数的一个实现．
+Dưới đây là một cài đặt hoán vị ngẫu nhiên mười số nguyên dương đầu tiên.
 
 ```cpp
 --8<-- "docs/misc/code/random/random_12.cpp:header"
@@ -258,11 +258,11 @@ GCC[^note1]实现的 `shuffle` 符合 C++ 标准的要求，即在所有可能�
 
 ### `sample`
 
-`std::sample` 于 C++17 引入，用于从序列里随机选择其中 $n$ 个元素，与 `shuffle` 后提取前 $n$ 个元素的主要区别在于选出来的元素输出后仍保持相对顺序．常用实现方法为 [蓄水池抽样法](https://en.wikipedia.org/wiki/Reservoir_sampling)．
+`std::sample` được đưa vào từ C++17, dùng để chọn ngẫu nhiên $n$ phần tử từ một dãy; điểm khác biệt chính so với việc `shuffle` rồi lấy $n$ phần tử đầu tiên là các phần tử được chọn ra sau khi xuất vẫn giữ nguyên thứ tự tương đối. Phương pháp cài đặt thường dùng là [lấy mẫu hồ chứa (Reservoir Sampling)](https://en.wikipedia.org/wiki/Reservoir_sampling).
 
-使用方法为 `std::sample(first, last, dest, n, myrand)`，其中 `[first, last)` 表示要采样的范围，`[dest, dest + n)` 表示要输出到的地方，`myrand` 是指定的随机数生成器．
+Cách sử dụng là `std::sample(first, last, dest, n, myrand)`, trong đó `[first, last)` biểu thị phạm vi cần lấy mẫu, `[dest, dest + n)` biểu thị nơi xuất kết quả, và `myrand` là bộ sinh số ngẫu nhiên được chỉ định.
 
-下面是从 11 个大写字母里随机抽取 4 个的实现．
+Dưới đây là cài đặt rút ngẫu nhiên 4 chữ cái trong 11 chữ cái viết hoa.
 
 ```cpp
 --8<-- "docs/misc/code/random/random_13.cpp:header"
@@ -271,12 +271,12 @@ GCC[^note1]实现的 `shuffle` 符合 C++ 标准的要求，即在所有可能�
 --8<-- "docs/misc/code/random/random_13.cpp:main"
 ```
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
 [^ref1]: [Don't use rand(): a guide to random number generators in C++](https://codeforces.com/blog/entry/61587)
 
-[^ref2]: [伪随机数生成 - cppreference.com](https://zh.cppreference.com/w/cpp/numeric/random#%E9%A2%84%E5%AE%9A%E4%B9%89%E9%9A%8F%E6%9C%BA%E6%95%B0%E7%94%9F%E6%88%90%E5%99%A8)
+[^ref2]: [Sinh số giả ngẫu nhiên - cppreference.com](https://zh.cppreference.com/w/cpp/numeric/random#%E9%A2%84%E5%AE%9A%E4%B9%89%E9%9A%8F%E6%9C%BA%E6%95%B0%E7%94%9F%E6%88%90%E5%99%A8)
 
 [^ref3]: [Mersenne Twister algorithm](https://en.wikipedia.org/wiki/Mersenne_Twister)
 
-[^note1]: 版本号为 GCC 9.2.0
+[^note1]: Số phiên bản là GCC 9.2.0

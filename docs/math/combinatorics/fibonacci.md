@@ -1,106 +1,106 @@
-斐波那契数列（The Fibonacci sequence，[OEIS A000045](http://oeis.org/A000045)）的定义如下：
+Dãy Fibonacci (The Fibonacci sequence, [OEIS A000045](http://oeis.org/A000045)) được định nghĩa như sau:
 
 $$
 F_0 = 0, F_1 = 1, F_n = F_{n-1} + F_{n-2}
 $$
 
-该数列的前几项如下：
+Một số hạng đầu tiên của dãy là:
 
 $$
 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, \dots
 $$
 
-## 卢卡斯数列
+## Dãy Lucas
 
-卢卡斯数列（The Lucas sequence，[OEIS A000032](http://oeis.org/A000032)）的定义如下：
+Dãy Lucas (The Lucas sequence, [OEIS A000032](http://oeis.org/A000032)) được định nghĩa như sau:
 
 $$
 L_0 = 2, L_1 = 1, L_n = L_{n-1} + L_{n-2}
 $$
 
-该数列的前几项如下：
+Một số hạng đầu tiên của dãy là:
 
 $$
 2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123, 199, \dots
 $$
 
-研究斐波那契数列，很多时候需要借助卢卡斯数列为工具．
+Khi nghiên cứu dãy Fibonacci, rất nhiều lúc ta cần sử dụng dãy Lucas làm công cụ hỗ trợ.
 
-## 斐波那契数列通项公式
+## Công thức số hạng tổng quát của dãy Fibonacci
 
-第 $n$ 个斐波那契数可以在 $\Theta (n)$ 的时间内使用递推公式计算．但我们仍有更快速的方法计算．
+Số Fibonacci thứ $n$ có thể được tính trong thời gian $\Theta (n)$ bằng công thức truy hồi. Tuy nhiên, chúng ta vẫn có những phương pháp tính nhanh hơn.
 
-### 解析解
+### Nghiệm giải tích
 
-解析解即公式解．我们有斐波那契数列的通项公式（Binet's Formula）：
+Nghiệm giải tích tức là lời giải dưới dạng công thức đóng. Ta có công thức số hạng tổng quát của dãy Fibonacci (Công thức Binet / Binet's Formula):
 
 $$
 F_n = \frac{\left(\frac{1 + \sqrt{5}}{2}\right)^n - \left(\frac{1 - \sqrt{5}}{2}\right)^n}{\sqrt{5}}
 $$
 
-这个公式容易用归纳法证明，也可以通过生成函数推导，或解方程得到．
+Công thức này dễ dàng chứng minh bằng quy nạp, hoặc suy ra thông qua hàm sinh, hay giải phương trình.
 
-当然你可能发现，这个公式分子的第二项总是小于 $1$，并且它以指数级的速度减小．因此我们可以把这个公式写成
+Tất nhiên bạn có thể nhận thấy rằng số hạng thứ hai ở tử số của công thức này luôn nhỏ hơn $1$ và giảm theo tốc độ hàm mũ. Do đó, ta có thể viết lại công thức này thành
 
 $$
 F_n = \left[\frac{\left(\frac{1 + \sqrt{5}}{2}\right)^n}{\sqrt{5}}\right]
 $$
 
-这里的中括号表示取离它最近的整数．
+Dấu ngoặc vuông ở đây biểu thị việc làm tròn đến số nguyên gần nhất.
 
-计算这两个公式要求极高的精确度，因此在实践中很少用到．但是请不要忽视！结合模意义下二次剩余和逆元的概念，在 OI 中使用这个公式仍是有用的．
+Việc tính toán theo hai công thức này đòi hỏi độ chính xác cực kỳ cao, nên trong thực tế ít được sử dụng. Tuy nhiên đừng xem nhẹ chúng! Kết hợp với khái niệm thặng dư bậc hai và nghịch đảo modulo, việc sử dụng công thức này trong OI vẫn rất hữu ích.
 
-### 卢卡斯数列通项公式
+### Công thức số hạng tổng quát của dãy Lucas
 
-我们有卢卡斯数列的通项公式：
+Ta có công thức số hạng tổng quát của dãy Lucas:
 
 $$
 L_n = \left(\frac{1 + \sqrt{5}}{2}\right)^n + \left(\frac{1 - \sqrt{5}}{2}\right)^n
 $$
 
-与斐波那契数列非常相似．事实上有：
+Rất giống với dãy Fibonacci. Thực tế ta có:
 
 $$
 \frac{L_n + F_n\sqrt{5}}{2} = \left(\frac{1 + \sqrt{5}}{2}\right)^n
 $$
 
-也就是说，$L_n$ 和 $F_n$ 恰好构成 $\left(\frac{1 + \sqrt{5}}{2}\right)^n$ 二项式展开再合并同类项后的分子系数．也就是说，Pell 方程
+Nói cách khác, $L_n$ và $F_n$ chính là các hệ số ở tử số sau khi khai triển nhị thức $\left(\frac{1 + \sqrt{5}}{2}\right)^n$ rồi gộp các hạng tử đồng dạng. Hay nói cách khác, toàn bộ các nghiệm nguyên không âm của phương trình Pell
 
 $$
 x^2-5y^2=\pm 4
 $$
 
-的全体非负整数解，恰好是
+chính xác là
 
 $$
 \frac{x_n + y_n\sqrt{5}}{2} = \frac{L_n + F_n\sqrt{5}}{2}
 $$
 
-恰好是卢卡斯数列和斐波那契数列，其中 $n$ 为奇数时右边为 $-4$，$n$ 为偶数时右边为 $4$．因此有
+tức là dãy Lucas và dãy Fibonacci, trong đó khi $n$ lẻ thì vế phải là $-4$, còn khi $n$ chẵn thì vế phải là $4$. Do đó ta có
 
 $$
 {L_n}^2-5{F_n}^2=4{\left(-1\right)}^n
 $$
 
-### 矩阵形式
+### Dạng ma trận
 
-斐波那契数列的递推可以用矩阵乘法的形式表达：
+Phép truy hồi của dãy Fibonacci có thể được biểu diễn dưới dạng nhân ma trận:
 
 $$
 \begin{bmatrix}F_{n-1} & F_{n} \cr\end{bmatrix} = \begin{bmatrix}F_{n-2} & F_{n-1} \cr\end{bmatrix} \begin{bmatrix}0 & 1 \cr 1 & 1 \cr\end{bmatrix}
 $$
 
-设 $P = \begin{bmatrix}0 & 1 \cr 1 & 1 \cr\end{bmatrix}$，我们得到
+Đặt $P = \begin{bmatrix}0 & 1 \cr 1 & 1 \cr\end{bmatrix}$, ta thu được
 
 $$
 \begin{bmatrix}F_n & F_{n+1} \cr\end{bmatrix} = \begin{bmatrix}F_0 & F_1 \cr\end{bmatrix} P^n
 $$
 
-于是我们可以用矩阵乘法在 $\Theta(\log n)$ 的时间内计算斐波那契数列．此外，前一节的公式也可通过矩阵对角化得到．
+Nhờ vậy, ta có thể dùng phép nhân ma trận để tính dãy Fibonacci trong thời gian $\Theta(\log n)$. Ngoài ra, công thức ở phần trước cũng có thể suy ra thông qua việc chéo hóa ma trận.
 
-### 快速倍增法
+### Phương pháp nhân đôi nhanh
 
-用上述方法可得以下等式：
+Từ phương pháp trên, ta có thể suy ra các đẳng thức sau:
 
 $$
 \begin{aligned}
@@ -109,7 +109,7 @@ F_{2k+1} &= F_{k+1}^2 + F_{k}^2
 \end{aligned}
 $$
 
-于是可以通过这样的方法快速计算两个相邻的斐波那契数（常数比矩乘小）．代码如下，返回值是一个二元组 $(F_n,F_{n+1})$．
+Do đó, ta có thể tính nhanh hai số Fibonacci liên tiếp bằng phương pháp này (hằng số nhỏ hơn so với nhân ma trận). Code như sau, giá trị trả về là một cặp $(F_n,F_{n+1})$.
 
 ```cpp
 pair<int, int> fib(int n) {
@@ -124,51 +124,51 @@ pair<int, int> fib(int n) {
 }
 ```
 
-## 性质
+## Tính chất
 
-斐波那契数列拥有许多有趣的性质，这里列举出一部分简单的性质：
+Dãy Fibonacci sở hữu rất nhiều tính chất thú vị, dưới đây liệt kê một số tính chất đơn giản:
 
-1.  卡西尼性质（Cassini's identity）：$F_{n-1} F_{n+1} - F_n^2 = (-1)^n$．
-2.  附加性质：$F_{n+k} = F_k F_{n+1} + F_{k-1} F_n$．
-3.  取上一条性质中 $k = n$，我们得到 $F_{2n} = F_n (F_{n+1} + F_{n-1})$．
-4.  由上一条性质可以归纳证明，$\forall k\in \mathbb{N},F_n|F_{nk}$．
-5.  当 $a\neq 2$ 时，上述性质可逆，即 $F_a|F_b\Rightarrow a|b$．$a=2$ 时不成立，因为 $F_2=1$ 整除任意 $F_b$，例如 $F_2|F_3$ 但 $2\nmid 3$．
-6.  GCD 性质：$(F_m, F_n) = F_{(m, n)}$．
-7.  以斐波那契数列相邻两项作为输入会使欧几里德算法达到最坏复杂度（具体参见 [维基 - 拉梅](https://en.wikipedia.org/wiki/Gabriel_Lam%C3%A9)）．
+1.  Đồng nhất thức Cassini (Cassini's identity): $F_{n-1} F_{n+1} - F_n^2 = (-1)^n$.
+2.  Tính chất cộng: $F_{n+k} = F_k F_{n+1} + F_{k-1} F_n$.
+3.  Chọn $k = n$ trong tính chất trên, ta được $F_{2n} = F_n (F_{n+1} + F_{n-1})$.
+4.  Từ tính chất trên có thể chứng minh bằng quy nạp rằng $\forall k\in \mathbb{N}, F_n \mid F_{nk}$.
+5.  Khi $a\neq 2$, tính chất trên có chiều đảo, tức là $F_a \mid F_b \Rightarrow a \mid b$. Khi $a=2$ thì không đúng, vì $F_2=1$ chia hết mọi $F_b$, ví dụ $F_2 \mid F_3$ nhưng $2\nmid 3$.
+6.  Tính chất GCD: $(F_m, F_n) = F_{(m, n)}$.
+7.  Việc lấy hai số hạng liên tiếp của dãy Fibonacci làm đầu vào sẽ khiến thuật toán Euclid rơi vào độ phức tạp tệ nhất (xem chi tiết tại [Wikipedia - Gabriel Lamé](https://en.wikipedia.org/wiki/Gabriel_Lam%C3%A9)).
 
-### 斐波那契数列与卢卡斯数列的关系
+### Mối quan hệ giữa dãy Fibonacci và dãy Lucas
 
-不难发现，关于卢卡斯数列与斐波那契数列的等式，与三角函数公式具有很高的相似性．比如：
+Không khó để nhận ra các đẳng thức liên quan đến dãy Lucas và dãy Fibonacci có sự tương đồng rất lớn với các công thức lượng giác. Ví dụ:
 
 $$
 \frac{L_n + F_n\sqrt{5}}{2} = \left(\frac{1 + \sqrt{5}}{2}\right)^n
 $$
 
-与
+rất giống với
 
 $$
 \cos nx + i\sin nx = \left(\cos x + i\sin x\right)^n
 $$
 
-很像．以及
+Và
 
 $$
 {L_n}^2-5{F_n}^2=4{\left(-1\right)}^n
 $$
 
-与
+rất giống với
 
 $$
 \cos^2 x + \sin^2 x = 1
 $$
 
-很像．因此，卢卡斯数列与余弦函数很像，而斐波那契数列与正弦函数很像．比如，根据
+Vì vậy, dãy Lucas rất giống hàm cosin, còn dãy Fibonacci rất giống hàm sin. Chẳng hạn, dựa vào
 
 $$
 \left(\frac{1 + \sqrt{5}}{2}\right)^m\left(\frac{1 + \sqrt{5}}{2}\right)^n = \left(\frac{1 + \sqrt{5}}{2}\right)^{m+n}
 $$
 
-可以得到两下标之和的等式：
+ta thu được đẳng thức tổng hai chỉ số:
 
 $$
 2L_{m+n}=5F_mF_n+L_mL_n
@@ -178,7 +178,7 @@ $$
 2F_{m+n}=F_mL_n+L_mF_n
 $$
 
-于是推论就有二倍下标的等式：
+Từ đó suy ra hệ quả là đẳng thức nhân đôi chỉ số:
 
 $$
 L_{2n}={L_n}^2-2{\left(-1\right)}^n
@@ -188,19 +188,19 @@ $$
 F_{2n}=F_nL_n
 $$
 
-这也是一种快速倍增下标的办法．同样地，也可以仿照三角函数的公式，比如奇偶性、和差化积、积化和差、半角、万能代换等等，推理出更多有关卢卡斯数列与斐波那契数列的相应等式．
+Đây cũng là một cách để nhân đôi nhanh chỉ số. Tương tự, ta cũng có thể mô phỏng theo các công thức lượng giác như tính chẵn lẻ, biến đổi tổng thành tích, tích thành tổng, công thức hạ bậc/góc chia đôi, phép thế vạn năng, v.v., để suy ra nhiều đẳng thức tương ứng khác liên quan đến dãy Lucas và dãy Fibonacci.
 
-## 斐波那契编码
+## Mã hóa Fibonacci
 
-我们可以利用斐波那契数列为正整数编码．根据 [齐肯多夫定理](https://zh.wikipedia.org/wiki/%E9%BD%8A%E8%82%AF%E5%A4%9A%E5%A4%AB%E5%AE%9A%E7%90%86)，任何自然数 $n$ 可以唯一地表示成一些斐波那契数的和：
+Chúng ta có thể dùng dãy Fibonacci để mã hóa các số nguyên dương. Theo [Định lý Zeckendorf](https://zh.wikipedia.org/wiki/%E9%BD%8A%E8%82%AF%E5%A4%9A%E5%A4%AB%E5%AE%9A%E7%90%86), mọi số tự nhiên $n$ đều có thể được biểu diễn một cách duy nhất dưới dạng tổng của một số số Fibonacci:
 
 $$
 N = F_{k_1} + F_{k_2} + \ldots + F_{k_r}
 $$
 
-并且 $k_1 \ge k_2 + 2,\ k_2 \ge k_3 + 2,\  \ldots,\  k_r \ge 2$（即不能使用两个相邻的斐波那契数）
+với $k_1 \ge k_2 + 2,\ k_2 \ge k_3 + 2,\  \ldots,\  k_r \ge 2$ (tức là không được sử dụng hai số Fibonacci liên tiếp).
 
-于是我们可以用 $d_0 d_1 d_2 \dots d_s 1$ 的编码表示一个正整数，其中 $d_i=1$ 则表示使用了 $F_{i+2}$．编码末位我们强制给它加一个 1（这样会出现两个相邻的 1），表示这一串编码结束．举几个例子：
+Do đó, ta có thể biểu diễn một số nguyên dương bằng mã $d_0 d_1 d_2 \dots d_s 1$, trong đó $d_i=1$ biểu thị có sử dụng $F_{i+2}$. Ở vị trí cuối cùng của mã, ta bắt buộc thêm một bit 1 (như vậy sẽ xuất hiện hai bit 1 đứng cạnh nhau) để đánh dấu kết thúc chuỗi mã hóa. Dưới đây là một vài ví dụ:
 
 $$
 \begin{aligned}
@@ -213,96 +213,96 @@ $$
 \end{aligned}
 $$
 
-给 $n$ 编码的过程可以使用贪心算法解决：
+Quá trình mã hóa $n$ có thể được giải quyết bằng thuật toán tham lam:
 
-1.  从大到小枚举斐波那契数 $F_i$，直到 $F_i\le n$．
-2.  把 $n$ 减掉 $F_i$，在编码的 $i-2$ 的位置上放一个 1（编码从左到右以 0 为起点）．
-3.  如果 $n$ 为正，回到步骤 1．
-4.  最后在编码末位添加一个 1，表示编码的结束位置．
+1.  Duyệt các số Fibonacci $F_i$ theo thứ tự từ lớn đến nhỏ cho đến khi $F_i\le n$.
+2.  Trừ $n$ đi $F_i$, đặt một bit 1 tại vị trí $i-2$ trong mã (mã được đánh chỉ số từ trái sang phải bắt đầu từ 0).
+3.  Nếu $n$ vẫn dương, quay lại bước 1.
+4.  Cuối cùng, thêm một bit 1 vào cuối mã để đánh dấu vị trí kết thúc mã.
 
-解码过程同理，先删掉末位的 1，对于编码为 1 的位置 $i$（编码从左到右以 0 为起点），累加一个 $F_{i+2}$ 到答案．最后的答案就是原数字．
+Quá trình giải mã thực hiện tương tự: trước tiên xóa bit 1 ở cuối, sau đó với mỗi vị trí $i$ có giá trị 1 trong mã (đánh chỉ số từ trái sang phải bắt đầu từ 0), cộng dồn $F_{i+2}$ vào kết quả. Kết quả cuối cùng chính là số ban đầu.
 
-## 模意义下周期性
+## Tính tuần hoàn theo modulo
 
-对于模 $m$ 意义下的斐波那契数列，可以容易地使用抽屉原理证明，该数列是有周期性的．由于斐波那契数每一项的计算都依赖于前两项的取值，所以需要用相邻斐波那契数组成的数对描述数列当前所处的状态．考虑模意义下前 $m^2+1$ 个斐波那契数对：
+Đối với dãy Fibonacci theo modulo $m$, ta có thể dễ dàng dùng nguyên lý Dirichlet (nguyên lý chuồng bồ câu) để chứng minh rằng dãy này có tính tuần hoàn. Vì giá trị của mỗi số hạng Fibonacci phụ thuộc vào hai số hạng liền trước, ta cần dùng cặp số gồm hai số Fibonacci liên tiếp để mô tả trạng thái hiện tại của dãy. Xét $m^2+1$ cặp số Fibonacci đầu tiên theo modulo $m$:
 
 $$
 (F_0,\ F_1),\ (F_1,\ F_2),\ \ldots,\ (F_{m^2},\ F_{m^2 + 1})
 $$
 
-模 $m$ 的剩余系大小为 $m$，这意味着至多只可能有 $m^2$ 种互不相同的数对．因此，在前 $m^2+1$ 个数对中必有两个相同的数对，于是从这两个数对可以往后生成相同的斐波那契数列．那么，斐波那契数列就是周期性的，且（最小正）周期不会超过 $m^2$．
+Hệ thặng dư modulo $m$ có kích thước là $m$, điều này có nghĩa là có tối đa $m^2$ cặp số đôi một khác nhau. Vì vậy, trong $m^2+1$ cặp số đầu tiên chắc chắn có hai cặp giống nhau, và từ hai cặp số này trở đi sẽ sinh ra cùng một dãy Fibonacci. Như vậy, dãy Fibonacci là tuần hoàn, và chu kỳ (dương nhỏ nhất) không vượt quá $m^2$.
 
-### Pisano 周期
+### Chu kỳ Pisano
 
-模 $m$ 意义下斐波那契数列的最小正周期称为 **Pisano 周期**（Pisano period，皮萨诺周期，[OEIS A001175](http://oeis.org/A001175)）．本文中用 $\pi(m)$ 表示模 $m$ 的 Pisano 周期．
+Chu kỳ dương nhỏ nhất của dãy Fibonacci theo modulo $m$ được gọi là **chu kỳ Pisano** (Pisano period, [OEIS A001175](http://oeis.org/A001175)). Trong bài viết này, ta ký hiệu $\pi(m)$ là chu kỳ Pisano theo modulo $m$.
 
-这一观察可以用于计算第 $n$ 项斐波那契数模 $m$ 的值．如果 $n$ 非常大，就需要计算斐波那契数模 $m$ 的周期．当然，只需要计算周期，不一定是最小正周期．
+Nhận xét này có thể được dùng để tính giá trị số Fibonacci thứ $n$ theo modulo $m$. Nếu $n$ rất lớn, ta cần tính chu kỳ của số Fibonacci theo modulo $m$. Tất nhiên, chỉ cần tính được một chu kỳ là đủ, không nhất thiết phải là chu kỳ dương nhỏ nhất.
 
-为此，有如下结论：
+Để làm được điều đó, ta có các kết quả sau:
 
-1.  对于互素的模数 $m_1,m_2$，有 $\pi(m_1m_2)=\operatorname{lcm}(\pi(m_1),\pi(m_2))$．
-2.  对于素数 $p$ 和正整数 $e$，有 $\pi(p^{e})\mid p^{e-1}\pi(p)$．
-3.  对于 $m=2^e~(e\in\mathbf N_+)$，有 $\pi(m)=3\cdot 2^{e-1}$．
-4.  对于 $m=5^e~(e\in\mathbf N_+)$，有 $\pi(m)=4\cdot 5^e$．
-5.  最后，对于素数 $p\equiv\pm1\pmod{10}$，有 $\pi(p)\mid(p-1)$；对于素数 $p\equiv\pm3\pmod{10}$，有 $\pi(p)\mid 2(p+1)$．
+1.  Với các modulo nguyên tố cùng nhau $m_1, m_2$, ta có $\pi(m_1m_2)=\operatorname{lcm}(\pi(m_1),\pi(m_2))$.
+2.  Với số nguyên tố $p$ và số nguyên dương $e$, ta có $\pi(p^{e})\mid p^{e-1}\pi(p)$.
+3.  Với $m=2^e~(e\in\mathbf N_+)$, ta có $\pi(m)=3\cdot 2^{e-1}$.
+4.  Với $m=5^e~(e\in\mathbf N_+)$, ta có $\pi(m)=4\cdot 5^e$.
+5.  Cuối cùng, với số nguyên tố $p\equiv\pm1\pmod{10}$, ta có $\pi(p)\mid(p-1)$; với số nguyên tố $p\equiv\pm3\pmod{10}$, ta có $\pi(p)\mid 2(p+1)$.
 
-综合这些情形，可以说明：模 $m$ 的 Pisano 周期不会超过 $6m$，等号当且仅当 $m = 2\times 5^e~(e\in\mathbf N_+)$ 时取得．
+Tổng hợp các trường hợp này, có thể chỉ ra rằng: chu kỳ Pisano theo modulo $m$ sẽ không vượt quá $6m$, dấu bằng xảy ra khi và chỉ khi $m = 2\times 5^e~(e\in\mathbf N_+)$.
 
-利用上述结论，可以基于素因数分解算法，得到如下快速计算 Pisano 周期的方法：
+Sử dụng các kết quả trên, dựa vào thuật toán phân tích thừa số nguyên tố, ta có thể thu được phương pháp tính nhanh chu kỳ Pisano như sau:
 
-??? example "参考代码"
+??? example "Code tham khảo"
     ```cpp
     --8<-- "docs/math/code/combinatorics/fibonacci/pisano_estimate.cpp:pisano"
     ```
 
-这样得到的周期可能只是 Pisano 周期的一个倍数．要得到精确的 Pisano 周期，可以进一步考察该周期的因数；或者，可以直接通过 [BSGS 算法](../number-theory/discrete-logarithm.md#大步小步算法) 以 $O(\sqrt{m})$ 的时间复杂度计算．
+Chu kỳ thu được theo cách này có thể chỉ là một bội số của chu kỳ Pisano. Để thu được chu kỳ Pisano chính xác, ta có thể tiếp tục xét các ước của chu kỳ đó; hoặc có thể tính trực tiếp bằng [Thuật toán BSGS](../number-theory/discrete-logarithm.md#大步小步算法) với độ phức tạp thời gian $O(\sqrt{m})$.
 
-### 证明
+### Chứng minh
 
-最后，本文简要证明上述关于 Pisano 周期的结论．值得说明的是，利用下文说明的方法，类似的结论可以推广到一般的二阶常系数线性齐次递推数列．尽管具体的常数有所差异，这些数列模 $m$ 的 Pisano 周期都是 $O(m)$ 的．
+Cuối cùng, bài viết này trình bày ngắn gọn chứng minh cho các kết luận về chu kỳ Pisano ở trên. Cần lưu ý rằng bằng phương pháp trình bày dưới đây, các kết luận tương tự có thể tổng quát hóa cho dãy truy hồi tuyến tính thuần nhất hệ số hằng bậc hai tổng quát. Mặc dù hằng số cụ thể có sự khác biệt, chu kỳ Pisano theo modulo $m$ của các dãy này đều là $O(m)$.
 
-第一个观察是：利用 [中国剩余定理](../number-theory/crt.md)，可以将讨论限制在素数幂模的情形．设 $m_1,m_2$ 是两个互素的模数．斐波那契数列在模 $m_1$ 下的周期是 $\pi(m_1)$ 及其倍数，在模 $m_2$ 下的周期是 $\pi(m_2)$ 及其倍数，所以它在模 $m_1m_2$ 下的最小正周期则恰为 $\pi(m_1)$ 和 $\pi(m_2)$ 的最小公倍数．这就是前文的结论 1．
+Nhận xét đầu tiên là: sử dụng [Định lý thặng dư Trung Hoa](../number-theory/crt.md), ta có thể thu hẹp phạm vi xét về trường hợp modulo là lũy thừa của số nguyên tố. Giả sử $m_1, m_2$ là hai modulo nguyên tố cùng nhau. Chu kỳ của dãy Fibonacci theo modulo $m_1$ là $\pi(m_1)$ và các bội của nó, theo modulo $m_2$ là $\pi(m_2)$ và các bội của nó, do đó chu kỳ dương nhỏ nhất của nó theo modulo $m_1m_2$ chính là bội chung nhỏ nhất của $\pi(m_1)$ và $\pi(m_2)$. Đây chính là kết luận 1 ở phần trước.
 
-另一个观察是：模 $m$ 下的 Pisano 周期，其实是最小的正整数 $k$，使得
+Một nhận xét khác là: chu kỳ Pisano theo modulo $m$ thực chất là số nguyên dương $k$ nhỏ nhất sao cho
 
 $$
 A^k = \begin{pmatrix} 1&1\\1&0 \end{pmatrix}^k \equiv I \pmod{m}.
 $$
 
-也就是说，它其实是矩阵 $A$ 在模 $m$ 下[^mod-m]的 [阶](../algebra/group-theory.md#阶)．
+Nói cách khác, nó chính là [cấp](../algebra/group-theory.md#阶) của ma trận $A$ theo modulo $m$[^mod-m].
 
-对于素数幂模 $m=p^e$ 的情形，可以通过经典的升幂论证联系到相应的素数模的情形．设 $k=\pi(p^e)$，就存在二阶方阵 $\Lambda$，使得
+Đối với trường hợp modulo lũy thừa số nguyên tố $m=p^e$, ta có thể liên hệ với trường hợp modulo số nguyên tố tương ứng thông qua lập luận nâng lũy thừa kinh điển. Đặt $k=\pi(p^e)$, khi đó tồn tại ma trận vuông cấp hai $\Lambda$ sao cho
 
 $$
 A^k = p^e\Lambda + I 
 $$
 
-成立．故而，由 [二项式定理](./combination.md#二项式定理) 可知
+thỏa mãn. Do đó, theo [Định lý nhị thức](./combination.md#二项式定理), ta có
 
 $$
 A^{kp} = (p^e\Lambda + I)^p = I + \sum_{i=1}^p\binom{p}{i}(p^e\Lambda)^i \equiv I\pmod{p^{e+1}}. 
 $$
 
-因此，由 [阶的性质](../number-theory/primitive-root.md#幂的循环结构)，有 $\pi(p^{e+1})\mid kp = p\pi(p^e)$．对 $e$ 归纳可知，$\pi(p^e)\mid p^{e-1}\pi(p)$ 总是成立．
+Vì vậy, theo [tính chất của cấp](../number-theory/primitive-root.md#幂的循环结构), ta có $\pi(p^{e+1})\mid kp = p\pi(p^e)$. Quy nạp theo $e$, ta biết $\pi(p^e)\mid p^{e-1}\pi(p)$ luôn đúng.
 
-对于素数模 $p$ 的情形，本文讨论两种证明方式．
+Đối với trường hợp modulo số nguyên tố $p$, bài viết này thảo luận hai cách chứng minh.
 
-=== "利用通项公式"
-    一种是利用斐波那契数列的通项公式：
+=== "Sử dụng công thức số hạng tổng quát"
+    Một cách là sử dụng công thức số hạng tổng quát của dãy Fibonacci:
     
     $$
     F_n = \dfrac{1}{\sqrt{5}}\left(\dfrac{1+\sqrt{5}}{2}\right)^n - \dfrac{1}{\sqrt{5}}\left(\dfrac{1-\sqrt{5}}{2}\right)^n.
     $$
     
-    将它用二项式定理展开，并消去根式项：
+    Khai triển bằng định lý nhị thức và triệt tiêu các hạng tử chứa căn:
     
     $$
     F_n = \dfrac{1}{2^{n-1}}\sum_{i=0}^{\lfloor(n-1)/2\rfloor}\binom{n}{2i+1}5^i.
     $$
     
-    对于 $p=2$，这一表达式无法直接取模，但可以验证对应的 Pisano 周期为 $\pi(2)=3$．对于 $p=5$，有 $F_n\equiv n\cdot 3^{n-1}\pmod{p}$，可以直接验证对应的 Pisano 周期为 $\pi(5)=20$．对于剩余的奇素模数，可以分为两种情形：
+    Với $p=2$, biểu thức này không thể lấy modulo trực tiếp, nhưng có thể kiểm chứng được chu kỳ Pisano tương ứng là $\pi(2)=3$. Với $p=5$, ta có $F_n\equiv n\cdot 3^{n-1}\pmod{p}$, có thể kiểm chứng trực tiếp chu kỳ Pisano tương ứng là $\pi(5)=20$. Với các modulo nguyên tố lẻ còn lại, có thể chia làm hai trường hợp:
     
-    -   如果 $p\equiv 1,4\pmod{5}$，就有
+    -   Nếu $p\equiv 1,4\pmod{5}$, thì
     
         $$
         \begin{aligned}
@@ -311,8 +311,8 @@ $$
         \end{aligned}
         $$
     
-        化简过程中，利用了如下结论：由 [Lucas 定理](../number-theory/lucas.md)，对于 $0 < k < p$ 都有 $\dbinom{p}{k}\equiv 0\pmod{p}$，而对于 $1 < k < p$ 都有 $\dbinom{p+1}{k}\equiv 0\pmod{p}$；由 [Fermat 小定理](../number-theory/fermat.md#费马小定理)，有 $2^{p-1}\equiv 5^{p-1}\equiv 1\pmod{p}$；对于 $p\equiv 1,4\pmod{5}$，都有 $p$ 是模 $5$ 的二次剩余，利用 [二次互反律](../number-theory/quad-residue.md#二次互反律)，也有 $5$ 是模 $p$ 的二次剩余，故而 $5^{(p-1)/2} \equiv 1\pmod{p}$．由此，有 $(F_p,F_{p+1}) \equiv (F_1,F_2) \pmod{p}$，所以 $(p-1)$ 是模 $p$ 的一个周期．所以，$\pi(p)\mid(p-1)$．
-    -   如果 $p\equiv 2,3\pmod{5}$，就有
+        Trong quá trình rút gọn, ta đã sử dụng các kết luận sau: theo [Định lý Lucas](../number-theory/lucas.md), với mọi $0 < k < p$ đều có $\dbinom{p}{k}\equiv 0\pmod{p}$, và với mọi $1 < k < p$ đều có $\dbinom{p+1}{k}\equiv 0\pmod{p}$; theo [Định lý nhỏ Fermat](../number-theory/fermat.md#费马小定理), ta có $2^{p-1}\equiv 5^{p-1}\equiv 1\pmod{p}$; với $p\equiv 1,4\pmod{5}$, thì $p$ là thặng dư bậc hai modulo $5$, áp dụng [Luật thuận nghịch bậc hai](../number-theory/quad-residue.md#二次互反律), $5$ cũng là thặng dư bậc hai modulo $p$, do đó $5^{(p-1)/2} \equiv 1\pmod{p}$. Từ đây, ta có $(F_p,F_{p+1}) \equiv (F_1,F_2) \pmod{p}$, nên $(p-1)$ là một chu kỳ theo modulo $p$. Vậy $\pi(p)\mid(p-1)$.
+    -   Nếu $p\equiv 2,3\pmod{5}$, thì
     
         $$
         \begin{aligned}
@@ -321,20 +321,20 @@ $$
         \end{aligned}
         $$
     
-        化简过程中，利用了如下结论：由 Lucas 定理，对于 $0 < k < p$ 和 $p < k < 2p$ 都有 $\dbinom{p}{k}\equiv 0\pmod{p}$，以及 $\dbinom{2p}{p}\equiv 2\pmod{p}$，而对于 $1 < k < p$ 和 $p + 1 < k < 2p$ 都有 $\dbinom{p}{k}\equiv 0\pmod{p}$，以及 $\dbinom{2p+1}{p}\equiv 2\pmod{p}$；由 Fermat 小定理，有 $2^{p-1}\equiv 5^{p-1}\equiv 1\pmod{p}$；对于 $p\equiv 2,3\pmod{5}$，都有 $p$ 是模 $5$ 的二次非剩余，利用二次互反律，也有 $5$ 是模 $p$ 的二次非剩余，故而 $5^{(p-1)/2} \equiv -1\pmod{p}$．由此，有 $(F_{2p},F_{2p+1}) \equiv (F_{-2},F_{-1}) \pmod{p}$，所以 $2(p+1)$ 是模 $p$ 的一个周期．所以，$\pi(p)\mid 2(p+1)$．
+        Trong quá trình rút gọn, ta đã sử dụng các kết luận sau: theo Định lý Lucas, với mọi $0 < k < p$ và $p < k < 2p$ đều có $\dbinom{p}{k}\equiv 0\pmod{p}$, cùng với $\dbinom{2p}{p}\equiv 2\pmod{p}$, và với mọi $1 < k < p$ và $p + 1 < k < 2p$ đều có $\dbinom{p}{k}\equiv 0\pmod{p}$, cùng với $\dbinom{2p+1}{p}\equiv 2\pmod{p}$; theo Định lý nhỏ Fermat, ta có $2^{p-1}\equiv 5^{p-1}\equiv 1\pmod{p}$; với $p\equiv 2,3\pmod{5}$, thì $p$ là bất thặng dư bậc hai modulo $5$, áp dụng Luật thuận nghịch bậc hai, $5$ cũng là bất thặng dư bậc hai modulo $p$, do đó $5^{(p-1)/2} \equiv -1\pmod{p}$. Từ đây, ta có $(F_{2p},F_{2p+1}) \equiv (F_{-2},F_{-1}) \pmod{p}$, nên $2(p+1)$ là một chu kỳ theo modulo $p$. Vậy $\pi(p)\mid 2(p+1)$.
     
-    这就完成了证明．这一方法的局限性在于它高度依赖于斐波那契数列的通项公式，所以较难直接推广到一般的情形．
+    Như vậy chứng minh hoàn tất. Hạn chế của phương pháp này là nó phụ thuộc rất nhiều vào công thức số hạng tổng quát của dãy Fibonacci, nên khó mở rộng trực tiếp cho trường hợp tổng quát.
 
-=== "利用扩域"
-    另一种证明方式则是试图直接计算矩阵 $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ 的阶．它的 [特征多项式](../linear-algebra/char-poly.md) 是 $f(x) = x^2-x-1$，对应的判别式为 $\Delta = 5$．对于模 $p=5$，有 $\Delta\equiv 0\pmod{5}$，矩阵 $A$ 有两个相同特征值 $\lambda=3$，且不能对角化，需要单独计算．对于模 $p\equiv 1,4\pmod{5}$，由二次互反律可知，判别式 $\Delta=5$ 是模 $p$ 的二次剩余，矩阵 $A$ 在域 $\mathbf F_p$ 内有两个相异特征值 $\lambda_1\neq\lambda_2$，矩阵 $A$ 的阶就是 $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$，必然整除 $|\mathbf F_p^\times|=p-1$．对于模 $p\equiv 2,3\pmod{5}$，由二次互反律可知，判别式 $\Delta=5$ 是模 $p$ 的二次非剩余，矩阵 $A$ 在域 $\mathbf F_p$ 内没有特征值，而只有在 [扩域](../algebra/field-theory.md#域的扩张) $\mathbf F_p[\sqrt{5}]$ 内才有两个相异特征值 $\lambda_1\neq\lambda_2$，由于 Frobenius 自同态 $x\mapsto x^p$ 将两根交换，有 $\lambda_2=\lambda_1^p$，故而 $\lambda_1^{p+1}=\lambda_2^{p+1}=\lambda_1\lambda_2=-1$，亦即 $\lambda_1^{2(p+1)}=\lambda_2^{2(p+1)}=1$，由此，矩阵 $A$ 的阶就是 $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$，必然整除 $2(p+1)$．这就得到了与前种方法一致的结论．
+=== "Sử dụng mở rộng trường"
+    Một cách chứng minh khác là tìm cách tính trực tiếp cấp của ma trận $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$. [Đa thức đặc trưng](../linear-algebra/char-poly.md) của nó là $f(x) = x^2-x-1$, với biệt thức tương ứng là $\Delta = 5$. Với modulo $p=5$, ta có $\Delta\equiv 0\pmod{5}$, ma trận $A$ có hai giá trị riêng bằng nhau $\lambda=3$ và không thể chéo hóa, cần tính riêng. Với modulo $p\equiv 1,4\pmod{5}$, theo luật thuận nghịch bậc hai, biệt thức $\Delta=5$ là thặng dư bậc hai modulo $p$, ma trận $A$ có hai giá trị riêng phân biệt $\lambda_1\neq\lambda_2$ trong trường $\mathbf F_p$, cấp của ma trận $A$ chính là $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, chắc chắn chia hết $|\mathbf F_p^\times|=p-1$. Với modulo $p\equiv 2,3\pmod{5}$, theo luật thuận nghịch bậc hai, biệt thức $\Delta=5$ là bất thặng dư bậc hai modulo $p$, ma trận $A$ không có giá trị riêng trong trường $\mathbf F_p$, mà chỉ có hai giá trị riêng phân biệt $\lambda_1\neq\lambda_2$ trong [mở rộng trường](../algebra/field-theory.md#域的扩张) $\mathbf F_p[\sqrt{5}]$. Do tự đồng cấu Frobenius $x\mapsto x^p$ hoán đổi hai nghiệm, ta có $\lambda_2=\lambda_1^p$, suy ra $\lambda_1^{p+1}=\lambda_2^{p+1}=\lambda_1\lambda_2=-1$, hay $\lambda_1^{2(p+1)}=\lambda_2^{2(p+1)}=1$. Từ đó, cấp của ma trận $A$ chính là $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, chắc chắn chia hết $2(p+1)$. Kết quả này hoàn toàn trùng khớp với phương pháp trước.
 
-综上，对于不同的情形，相应地有：
+Tóm lại, đối với các trường hợp khác nhau, ta tương ứng có:
 
--   $\pi(2^e)=\dfrac{3}{2}\cdot 2^e,~\dfrac{1}{4}\pi(5^e)=5^e$．
--   当 $p\equiv\pm1\pmod{10}$ 时，$\pi(p^e) \mid (p-1)p^{e-1}$，所以 $\pi(p^e)\le p^e$．
--   当 $p\equiv\pm3\pmod{10}$ 时，$\dfrac{1}{4}\pi(p^e) \mid \dfrac{p+1}{2}p^{e-1}$，所以 $\dfrac{1}{4}\pi(p^e)\le p^e$．
+-   $\pi(2^e)=\dfrac{3}{2}\cdot 2^e,~\dfrac{1}{4}\pi(5^e)=5^e$.
+-   Khi $p\equiv\pm1\pmod{10}$, $\pi(p^e) \mid (p-1)p^{e-1}$, nên $\pi(p^e)\le p^e$.
+-   Khi $p\equiv\pm3\pmod{10}$, $\dfrac{1}{4}\pi(p^e) \mid \dfrac{p+1}{2}p^{e-1}$, nên $\dfrac{1}{4}\pi(p^e)\le p^e$.
 
-所以，利用结论 1，对于一般的模数 $m=\prod_i p_i^{e_i}$，有
+Vì vậy, áp dụng kết luận 1, với modulo tổng quát $m=\prod_i p_i^{e_i}$, ta có
 
 $$
 \begin{aligned}
@@ -349,22 +349,22 @@ $$
 \end{aligned}
 $$
 
-这就说明了斐波那契数列模 $m$ 的 Pisano 周期总是不超过 $6m$，而且等号当且仅当在 $m=2\cdot 5^e$ 处取得．
+Điều này chứng tỏ chu kỳ Pisano của dãy Fibonacci theo modulo $m$ luôn không vượt quá $6m$, hơn nữa dấu bằng xảy ra khi và chỉ khi $m=2\cdot 5^e$.
 
-## 习题
+## Bài tập
 
 -   [SPOJ - Euclid Algorithm Revisited](http://www.spoj.com/problems/MAIN74/)
 -   [SPOJ - Fibonacci Sum](http://www.spoj.com/problems/FIBOSUM/)
 -   [HackerRank - Is Fibo](https://www.hackerrank.com/challenges/is-fibo/problem)
 -   [Project Euler - Even Fibonacci numbers](https://www.hackerrank.com/contests/projecteuler/challenges/euler002/problem)
--   [洛谷 P4000 斐波那契数列](https://www.luogu.com.cn/problem/P4000)
+-   [Luogu P4000 Dãy Fibonacci](https://www.luogu.com.cn/problem/P4000)
 
-## 参考文献与注释
+## Tài liệu tham khảo và chú thích
 
 -   [Fibonacci sequence - Wikipedia](https://en.wikipedia.org/wiki/Fibonacci_sequence)
 -   [Zeckendorf's theorem - Wikipedia](https://en.wikipedia.org/wiki/Zeckendorf%27s_theorem)
 -   [Pisano period - Wikipedia](https://en.wikipedia.org/wiki/Pisano_period)
 
-**本页面主要译自博文 [Числа Фибоначчи](http://e-maxx.ru/algo/fibonacci_numbers) 与其英文翻译版 [Fibonacci Numbers](https://cp-algorithms.com/algebra/fibonacci-numbers.html)．其中俄文版版权协议为 Public Domain + Leave a Link；英文版版权协议为 CC-BY-SA 4.0．内容有改动．**
+**Trang này chủ yếu được dịch từ bài viết [Числа Фибоначчи](http://e-maxx.ru/algo/fibonacci_numbers) và bản dịch tiếng Anh [Fibonacci Numbers](https://cp-algorithms.com/algebra/fibonacci-numbers.html). Trong đó, bản tiếng Nga có giấy phép bản quyền là Public Domain + Leave a Link; bản tiếng Anh có giấy phép bản quyền là CC-BY-SA 4.0. Nội dung có sửa đổi.**
 
-[^mod-m]: 严格来说，它是矩阵 $A$ 在一般线性群 $GL_2(\mathbf Z_m)$ 中的阶．
+[^mod-m]: Nói chính xác hơn, đó là cấp của ma trận $A$ trong nhóm tuyến tính tổng quát $GL_2(\mathbf Z_m)$.

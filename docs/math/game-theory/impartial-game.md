@@ -1,102 +1,102 @@
 author: cutekibry, woruo27, tinjyu, 2008verser, Backl1ght, billchenchina, Enter-tainer, FFjet, Ir1d, Molmin, orzAtalod, ouuan, SaMiiKaaaa, SamZhangQingChuan, Tiphereth-A, chu-yuehan
 
-前置知识：[博弈论简介](./intro.md)
+Kiến thức tiên quyết: [Giới thiệu Lý thuyết trò chơi](./intro.md)
 
-本文讨论 [公平组合游戏](./intro.md#公平组合博弈)．
+Bài viết này thảo luận về [Trò chơi tổ hợp công bằng](./intro.md#公平组合博弈).
 
-公平组合游戏中，最基础也最重要的是正常 Nim 游戏．Sprague–Grundy 定理指出，所有正常规则的公平组合游戏都等价于一个单堆 Nim 游戏．由此，可以发展出 Sprague–Grundy 函数和 Nim 数的概念，它们完全地刻画了一个正常规则的公平组合游戏．因此，本文首先建立了正常 Nim 游戏的结论和 Sprague–Grundy 理论．随后，本文讨论了算法竞赛中常见的一些公平组合游戏．
+Trong các trò chơi tổ hợp công bằng, cơ bản nhất và quan trọng nhất là trò chơi Nim thông thường. Định lý Sprague–Grundy chỉ ra rằng mọi trò chơi tổ hợp công bằng theo quy tắc thông thường đều tương đương với một trò chơi Nim một đống. Từ đó, có thể phát triển khái niệm hàm Sprague–Grundy và số Nim, chúng mô tả hoàn toàn một trò chơi tổ hợp công bằng theo quy tắc thông thường. Do đó, bài viết này trước tiên thiết lập các kết luận của trò chơi Nim thông thường và lý thuyết Sprague–Grundy. Tiếp theo, bài viết thảo luận về một số trò chơi tổ hợp công bằng thường gặp trong lập trình thi đấu.
 
-最后，本文简单地讨论了反常 Nim 游戏．反常游戏比正常游戏复杂得多，也很少在算法竞赛中出现．本文提到的游戏，如果没有特别说明，均默认为正常的公平组合游戏．
+Cuối cùng, bài viết thảo luận sơ lược về trò chơi Nim ngược (Misère Nim). Trò chơi ngược phức tạp hơn nhiều so với trò chơi thông thường và cũng rất ít khi xuất hiện trong lập trình thi đấu. Các trò chơi được đề cập trong bài viết này, nếu không có giải thích đặc biệt, đều mặc định là trò chơi tổ hợp công bằng theo quy tắc thông thường.
 
-???+ info "「状态」、「局面」与「游戏」"
-    本文会交替地使用这三个词语．在博弈论中，游戏的状态（state）通常包括到游戏的某一时刻为止，所有可能与游戏有关的信息．在一般的情形下，游戏的状态通常包括双方玩家过往的行动、已经实现的随机变量值、双方已知信息的内容等．游戏的局面（position）相对来说并非博弈论的标准术语，通常指在游戏的某一时刻，双方玩家面对的局势，例如棋类游戏中各棋子的位置等．仅对于公平组合游戏（或更一般的零和、确定、完美信息游戏）而言，由于游戏不涉及随机性，且玩家未来的行动集合与收益函数均与到达当前局面的历史路径（即之前双方的行为）无关，所以，游戏的状态（state）和局面（position）没有区别，且都可以看作博弈图上的一个结点（node）．由于一个游戏（game）总是可以由它的初始局面描述，所以有时也会直接使用「局面」一词代指游戏本身．
+???+ info "“Trạng thái”, “Thế cờ” và “Trò chơi”"
+    Bài viết này sẽ sử dụng luân phiên ba thuật ngữ này. Trong lý thuyết trò chơi, trạng thái (state) của một trò chơi thường bao gồm tất cả các thông tin có thể liên quan đến trò chơi tính đến một thời điểm nào đó. Trong trường hợp tổng quát, trạng thái của trò chơi thường bao gồm các hành động trước đó của cả hai người chơi, giá trị của các biến ngẫu nhiên đã được thực hiện, nội dung thông tin mà hai bên đã biết, v.v. Thế cờ (position) của trò chơi tương đối không phải là thuật ngữ chuẩn của lý thuyết trò chơi, thường chỉ tình thế mà hai người chơi đối mặt tại một thời điểm nào đó, ví dụ như vị trí của các quân cờ trong trò chơi cờ, v.v. Chỉ đối với trò chơi tổ hợp công bằng (hoặc tổng quát hơn là trò chơi tổng bằng không, tất định, thông tin hoàn hảo), do trò chơi không liên quan đến tính ngẫu nhiên, và tập hành động tương lai cũng như hàm lợi ích của người chơi đều không phụ thuộc vào đường đi lịch sử dẫn đến thế cờ hiện tại (tức là hành vi của hai bên trước đó), nên trạng thái (state) và thế cờ (position) của trò chơi không có sự khác biệt, và đều có thể coi là một đỉnh (node) trên đồ thị trò chơi. Vì một trò chơi (game) luôn có thể được mô tả bởi trạng thái ban đầu của nó, nên đôi khi người ta cũng dùng trực tiếp từ “thế cờ” để chỉ chính trò chơi đó.
 
-## Nim 游戏
+## Trò chơi Nim
 
-Nim 游戏的规则很简单：
+Quy tắc của trò chơi Nim rất đơn giản:
 
-???+ abstract "Nim 游戏"
-    共有 $n$ 堆石子，第 $i$ 堆有 $a_i$ 枚石子．两名玩家轮流取走任意一堆中的任意多枚石子，但不能不取．取走最后一枚石子的玩家获胜．
+???+ abstract "Trò chơi Nim"
+    Có $n$ đống sỏi, đống thứ $i$ có $a_i$ viên sỏi. Hai người chơi luân phiên lấy đi một số lượng viên sỏi tùy ý từ một đống bất kỳ, nhưng không được phép không lấy. Người lấy được viên sỏi cuối cùng sẽ thắng.
 
-容易验证，Nim 游戏是正常规则的公平组合游戏．
+Dễ dàng kiểm chứng rằng trò chơi Nim là một trò chơi tổ hợp công bằng theo quy tắc thông thường.
 
-???+ example "例子"
-    举个例子．当前，有 $3$ 堆石子，石子的数量分别为 $2,5,4$．那么，可以取走第 $1$ 堆中的 $2$ 枚石子，局面就变成了 $0, 5, 4$；也可以取走第 $2$ 堆的 $4$ 枚石子，局面就变成了 $2, 1, 4$．如果某一时刻的局面变为了 $0, 0, 5$，且轮到玩家甲行动，那么甲可以取走第 $3$ 堆的 $5$ 枚石子，也就是取走最后一枚石子，此时甲获胜．
+???+ example "Ví dụ"
+    Lấy một ví dụ. Hiện tại có $3$ đống sỏi, số lượng viên sỏi lần lượt là $2,5,4$. Khi đó, có thể lấy đi $2$ viên sỏi ở đống thứ $1$, thế cờ trở thành $0, 5, 4$; cũng có thể lấy đi $4$ viên sỏi ở đống thứ $2$, thế cờ trở thành $2, 1, 4$. Nếu tại một thời điểm nào đó thế cờ trở thành $0, 0, 5$ và đến lượt người chơi A hành động, thì A có thể lấy đi $5$ viên sỏi ở đống thứ $3$, tức là lấy đi viên sỏi cuối cùng, khi đó A thắng.
 
-### 博弈图和状态
+### Đồ thị trò chơi và trạng thái
 
-Nim 游戏中，局面可能的变化可以用博弈图来描述．
+Trong trò chơi Nim, những thay đổi có thể xảy ra của thế cờ có thể được mô tả bằng đồ thị trò chơi.
 
-将每一个可能的状态都看作是图中的一个结点，并将状态向它的后继状态（即通过一次操作可以达到的状态）连边，就得到一个有向无环图，这就是博弈图．图是无环的，因为 Nim 游戏中，每次操作，石子的总数量都是严格减少的．
+Xem mỗi trạng thái có thể có như một đỉnh trong đồ thị, và nối cạnh có hướng từ trạng thái đó đến các trạng thái kế tiếp của nó (tức là trạng thái có thể đạt được qua một bước đi), ta sẽ thu được một đồ thị có hướng không chu trình (DAG), đó chính là đồ thị trò chơi. Đồ thị không có chu trình vì trong trò chơi Nim, sau mỗi lần thao tác, tổng số viên sỏi đều giảm nghiêm ngặt.
 
-???+ example "例子"
-    例如，对于初始局面有 $3$ 堆石子，且每堆石子的数量分别为 $1,1,2$ 的 Nim 游戏，可以绘制如下的博弈图：
+???+ example "Ví dụ"
+    Ví dụ, đối với trò chơi Nim có thế cờ ban đầu gồm $3$ đống sỏi với số lượng viên sỏi mỗi đống lần lượt là $1,1,2$, có thể vẽ đồ thị trò chơi như sau:
     
-    ![博弈图的例子](./images/nim.svg)
+    ![Ví dụ về đồ thị trò chơi](./images/nim.svg)
     
-    马上就会提到，图中的红色结点表示必胜状态，黑色结点表示必败状态．
+    Như sẽ đề cập ngay sau đây, các đỉnh màu đỏ trong hình biểu thị trạng thái tất thắng, còn các đỉnh màu đen biểu thị trạng thái tất bại.
 
-由于 Nim 游戏是公平组合游戏，每个玩家是否有必胜策略，只取决于当前游戏所处的状态，而与玩家的身份无关．因此，所有状态可以分为（先手）**必胜状态** 和（先手）**必败状态**，分别记为 $\mathcal N$ 态和 $\mathcal P$ 态[^n-vs-p]．这个定义适用于所有公平组合游戏．
+Do trò chơi Nim là trò chơi tổ hợp công bằng, việc mỗi người chơi có chiến lược tất thắng hay không chỉ phụ thuộc vào trạng thái hiện tại của trò chơi mà không phụ thuộc vào danh tính người chơi. Vì vậy, tất cả các trạng thái có thể được chia thành **trạng thái tất thắng** (cho người đi trước) và **trạng thái tất bại** (cho người đi trước), ký hiệu lần lượt là trạng thái $\mathcal N$ và trạng thái $\mathcal P$[^n-vs-p]. Định nghĩa này áp dụng cho mọi trò chơi tổ hợp công bằng.
 
-通过下述引理，可以归纳地将所有状态标记为必胜状态和必败状态：
+Thông qua bổ đề dưới đây, ta có thể quy nạp để đánh dấu tất cả các trạng thái thành trạng thái tất thắng và trạng thái tất bại:
 
-???+ note "引理"
-    正常规则的公平组合游戏中，
+???+ note "Bổ đề"
+    Trong trò chơi tổ hợp công bằng theo quy tắc thông thường:
     
-    1.  没有后继状态的状态是必败状态 $\mathcal P$，
-    2.  一个状态是必胜状态 $\mathcal N$ 当且仅当存在至少一个它的后继状态为必败状态 $\mathcal P$，
-    3.  一个状态是必败状态 $\mathcal P$ 当且仅当它的所有后继状态均为必胜状态 $\mathcal N$．
+    1. Trạng thái không có trạng thái kế tiếp là trạng thái tất bại $\mathcal P$,
+    2. Một trạng thái là trạng thái tất thắng $\mathcal N$ khi và chỉ khi tồn tại ít nhất một trạng thái kế tiếp của nó là trạng thái tất bại $\mathcal P$,
+    3. Một trạng thái là trạng thái tất bại $\mathcal P$ khi và chỉ khi tất cả các trạng thái kế tiếp của nó đều là trạng thái tất thắng $\mathcal N$.
 
-??? note "证明"
-    对于第一条，如果玩家当前已经没有可选的行动，那么玩家已经输掉了游戏．
+??? note "Chứng minh"
+    Đối với điều thứ nhất, nếu người chơi hiện tại không còn hành động nào có thể chọn, thì người chơi đó đã thua trò chơi.
     
-    对于第二条，如果该状态至少有一个后继状态为必败状态，那么玩家可以操作到该必败状态；此时，对手面临了先手必败状态，玩家自己就获得了胜利．
+    Đối với điều thứ hai, nếu trạng thái đó có ít nhất một trạng thái kế tiếp là trạng thái tất bại, thì người chơi có thể thao tác để chuyển sang trạng thái tất bại đó; lúc này, đối thủ phải đối mặt với trạng thái tất bại cho người đi trước, và bản thân người chơi giành chiến thắng.
     
-    对于第三条，如果不存在一个后继状态为必败状态，那么无论如何，玩家只能操作到必胜状态；此时，对手面临了先手必胜状态，玩家自己就输掉了游戏．
+    Đối với điều thứ ba, nếu không tồn tại trạng thái kế tiếp nào là trạng thái tất bại, thì dù thế nào đi nữa, người chơi chỉ có thể thao tác sang trạng thái tất thắng; lúc này, đối thủ đối mặt với trạng thái tất thắng cho người đi trước, và bản thân người chơi thua cuộc.
 
-所有公平组合游戏中，博弈图都是有向无环图．所以，通过这三条性质，可以在绘制出博弈图后，在 $O(|V|+|E|)$ 的时间内，计算出每个状态是必胜状态还是必败状态．其中，$|V|$ 为博弈图的状态数目，$|E|$ 为边数，即所有状态可以采取的行动的数量的总和．
+Trong mọi trò chơi tổ hợp công bằng, đồ thị trò chơi đều là đồ thị có hướng không chu trình. Do đó, bằng ba tính chất này, sau khi dựng được đồ thị trò chơi, ta có thể tính được mỗi trạng thái là trạng thái tất thắng hay trạng thái tất bại trong thời gian $O(|V|+|E|)$. Trong đó, $|V|$ là số lượng trạng thái của đồ thị trò chơi, $|E|$ là số cạnh, tức là tổng số lượng hành động có thể thực hiện ở tất cả các trạng thái.
 
-这一引理可以推广到反常游戏和有向图可能有环的情形．相关讨论详见 [有向图游戏](#有向图游戏) 一节．
+Bổ đề này có thể mở rộng cho trò chơi ngược và trường hợp đồ thị có hướng có thể có chu trình. Thảo luận chi tiết xem tại mục [Trò chơi trên đồ thị có hướng](#有向图游戏).
 
-### Nim 和
+### Tổng Nim
 
-继续考察 Nim 游戏．
+Tiếp tục khảo sát trò chơi Nim.
 
-通过绘制博弈图，可以求出某一局面是否是先手必胜．但是，这样做需要 $\Omega(\prod_{i=1}^n(a_i+1))$ 的时间，复杂度过高，无法实际应用．实际上，可以发现 Nim 游戏的状态是否先手必胜，只与当前局面的石子数目的 Nim 和有关．
+Bằng cách vẽ đồ thị trò chơi, ta có thể tìm ra một thế cờ nào đó có phải là tất thắng cho người đi trước hay không. Tuy nhiên, làm như vậy cần thời gian $\Omega(\prod_{i=1}^n(a_i+1))$, độ phức tạp quá cao nên không thể áp dụng vào thực tế. Thực tế, có thể nhận thấy trạng thái của trò chơi Nim có tất thắng cho người đi trước hay không chỉ liên quan đến Tổng Nim của số lượng sỏi ở thế cờ hiện tại.
 
-???+ abstract "Nim 和"
-    自然数 $a_1,a_2,\cdots,a_n$ 的 **Nim 和**（Nim sum）定义为 $a_1\oplus a_2\oplus\cdots\oplus a_n$．
+???+ abstract "Tổng Nim"
+    **Tổng Nim** (Nim sum) của các số tự nhiên $a_1,a_2,\cdots,a_n$ được định nghĩa là $a_1\oplus a_2\oplus\cdots\oplus a_n$.
 
-所谓 Nim 和，就是 [异或运算](../bit.md#位运算)．
+Tổng Nim chính là [phép toán XOR](../bit.md#位运算).
 
-???+ note "定理"
-    Nim 游戏中，状态 $(a_1,a_2,\cdots,a_n)$ 是必败状态 $\mathcal P$，当且仅当 Nim 和
+???+ note "Định lý"
+    Trong trò chơi Nim, trạng thái $(a_1,a_2,\cdots,a_n)$ là trạng thái tất bại $\mathcal P$ khi và chỉ khi Tổng Nim
     
     $$
     a_1\oplus a_2\oplus\cdots\oplus a_n = 0.
     $$
 
-??? note "证明"
-    对所有可能的状态应用归纳法：
+??? note "Chứng minh"
+    Áp dụng phép quy nạp trên tất cả các trạng thái có thể có:
     
-    1.  如果 $a_i=0$ 对所有 $i=1,\cdots,n$ 都成立，该状态没有后继状态，且 Nim 和等于 $0$，命题成立．
-    2.  如果 $k = a_1\oplus a_2\oplus\cdots\oplus a_n\neq 0$，那么，需要证明该状态是必胜状态．也就是说，需要构造一个合法移动，使得后继状态为必败状态；由归纳假设，只需要证明后继状态满足 $a'_1\oplus a'_2\oplus\cdots\oplus a'_n=0$．利用 Nim 和（即异或）的性质，这等价于说，存在第 $i$ 堆石子，从中拿走若干枚石子后，数量可以变为 $a_i\oplus k$，亦即 $a_i>a_i\oplus k$．
+    1. Nếu $a_i=0$ đúng với mọi $i=1,\cdots,n$, trạng thái này không có trạng thái kế tiếp và Tổng Nim bằng $0$, mệnh đề đúng.
+    2. Nếu $k = a_1\oplus a_2\oplus\cdots\oplus a_n\neq 0$, khi đó cần chứng minh trạng thái này là trạng thái tất thắng. Tức là cần xây dựng một nước đi hợp lệ sao cho trạng thái kế tiếp là trạng thái tất bại; theo giả thiết quy nạp, chỉ cần chứng minh trạng thái kế tiếp thỏa mãn $a'_1\oplus a'_2\oplus\cdots\oplus a'_n=0$. Sử dụng tính chất của Tổng Nim (tức phép XOR), điều này tương đương với việc tồn tại đống sỏi thứ $i$, sau khi lấy đi một số viên sỏi từ đó, số lượng có thể biến thành $a_i\oplus k$, tức là $a_i>a_i\oplus k$.
     
-        实际上，设 $k$ 的二进制表示中，最高位的 $1$ 是第 $d$ 位．那么，一定存在某个 $a_i$，使得它的二进制第 $d$ 位是 $1$．对于相应的石子堆，就一定有 $a_i>a_i\oplus k$，因为 $a_i\oplus k$ 中第 $d$ 位为 $0$，更高位和 $a_i$ 一样．
-    3.  如果 $a_1\oplus a_2\oplus\cdots\oplus a_n= 0$，那么，需要证明该状态是必败状态．由归纳假设可知，只要证明它的所有后继状态的 Nim 和都不是 $0$．这是必然的，任何合法移动将 $a_i$ 变为 $a'_i\neq a_i$，就必然会使得 Nim 和变为 $a'_i\oplus a_i\neq 0$．
+        Thực tế, gọi bit $1$ cao nhất trong biểu diễn nhị phân của $k$ là bit thứ $d$. Khi đó, chắc chắn tồn tại một $a_i$ nào đó có bit thứ $d$ trong biểu diễn nhị phân là $1$. Đối với đống sỏi tương ứng đó, chắc chắn có $a_i>a_i\oplus k$, vì bit thứ $d$ của $a_i\oplus k$ bằng $0$, còn các bit cao hơn giống với $a_i$.
+    3. Nếu $a_1\oplus a_2\oplus\cdots\oplus a_n= 0$, khi đó cần chứng minh trạng thái này là trạng thái tất bại. Theo giả thiết quy nạp, chỉ cần chứng minh Tổng Nim của tất cả các trạng thái kế tiếp của nó đều khác $0$. Điều này là tất yếu, mọi nước đi hợp lệ làm biến đổi $a_i$ thành $a'_i\neq a_i$ chắc chắn sẽ làm cho Tổng Nim biến thành $a'_i\oplus a_i\neq 0$.
 
-由此，可以在 $O(n)$ 时间内判断 Nim 游戏的一个状态是否为先手必胜状态．
+Từ đó, có thể phán đoán một trạng thái của trò chơi Nim có phải là trạng thái tất thắng cho người đi trước hay không trong thời gian $O(n)$.
 
-## Sprague–Grundy 理论
+## Lý thuyết Sprague–Grundy
 
-Sprague–Grundy 理论指出，所有正常规则的公平组合游戏都等价于单堆 Nim 游戏．这一结论主要应用的场景，就是游戏由多个相互独立的子游戏组成的情形．此时，可以计算子游戏的 SG 函数值的 Nim 和来判定游戏状态．如果游戏本身没有这样的结构，那么，判定必胜状态和必败状态只需要应用前文 [博弈图](#博弈图和状态) 一节的引理．
+Lý thuyết Sprague–Grundy chỉ ra rằng mọi trò chơi tổ hợp công bằng theo quy tắc thông thường đều tương đương với một trò chơi Nim một đống. Kịch bản ứng dụng chủ yếu của kết luận này là trường hợp trò chơi bao gồm nhiều trò chơi con độc lập với nhau. Lúc này, ta có thể tính Tổng Nim của các giá trị hàm SG của các trò chơi con để phán đoán trạng thái trò chơi. Nếu bản thân trò chơi không có cấu trúc như vậy, thì việc phán đoán trạng thái tất thắng và trạng thái tất bại chỉ cần áp dụng bổ đề ở mục [Đồ thị trò chơi](#博弈图和状态) phía trên.
 
-### 游戏的记法
+### Ký hiệu trò chơi
 
-前文已经说明，所有公平组合游戏都可以用博弈图描述．由于博弈图中，每个状态的性质只由它的后继状态决定，所以，可以将博弈图中的一个状态 $S$ 用它的后继状态的集合来表示．
+Phần trước đã giải thích rằng mọi trò chơi tổ hợp công bằng đều có thể được mô tả bằng đồ thị trò chơi. Vì trong đồ thị trò chơi, tính chất của mỗi trạng thái chỉ được quyết định bởi các trạng thái kế tiếp của nó, nên có thể biểu diễn một trạng thái $S$ trong đồ thị trò chơi bằng tập hợp các trạng thái kế tiếp của nó.
 
-???+ example "例子（续）"
-    以上文的博弈图为例，可以得到如下状态表示：
+???+ example "Ví dụ (tiếp)"
+    Lấy đồ thị trò chơi ở trên làm ví dụ, ta có thể thu được biểu diễn trạng thái như sau:
     
     $$
     \begin{aligned}
@@ -109,20 +109,20 @@ Sprague–Grundy 理论指出，所有正常规则的公平组合游戏都等价
     \end{aligned}
     $$
     
-    其中，$S_{0,1,0}=S_{0,0,1}$．
+    Trong đó, $S_{0,1,0}=S_{0,0,1}$.
 
-一个游戏可以用它的初始状态表示．
+Một trò chơi có thể được biểu diễn bằng trạng thái ban đầu của nó.
 
-尽管公平游戏的表示可能相当复杂，单堆 Nim 游戏相对来说简单很多．只有一堆石子，石子数量为 $n$ 时，它可以表示为
+Mặc dù biểu diễn của trò chơi công bằng có thể khá phức tạp, nhưng trò chơi Nim một đống tương đối đơn giản hơn nhiều. Khi chỉ có một đống sỏi và số lượng viên sỏi là $n$, nó có thể được biểu diễn là
 
 $$
 *0 = \{\},~*n = \{*m : m<n,~m\in\mathbf N\} = \{*0,*1,\cdots,*(n-1)\}.
 $$
 
-其中，记号 $*n$ 表示石子数量为 $n$ 时的单堆 Nim 游戏（的初始状态）．
+Trong đó, ký hiệu $*n$ biểu thị (trạng thái ban đầu của) trò chơi Nim một đống khi số lượng viên sỏi là $n$.
 
-???+ example "例子（续）"
-    利用这一记号，上面的例子中的状态可以简单地表示为
+???+ example "Ví dụ (tiếp)"
+    Sử dụng ký hiệu này, các trạng thái trong ví dụ trên có thể được biểu diễn đơn giản là
     
     $$
     S_{0,0,0} = *0,~
@@ -132,136 +132,136 @@ $$
     S_{0,1,2} = \{*1, *2, \{*1\}\}.
     $$
 
-在随后的讨论中，记号 $T\in S$ 应当理解为状态 $T$ 是状态 $S$ 的后继状态．
+Trong các thảo luận tiếp theo, ký hiệu $T\in S$ nên được hiểu là trạng thái $T$ là trạng thái kế tiếp của trạng thái $S$.
 
-### 游戏的和与等价
+### Tổng và sự tương đương của trò chơi
 
-游戏的等价关系，依赖于游戏的和[^more-sums]的概念．
+Quan hệ tương đương của trò chơi phụ thuộc vào khái niệm tổng của trò chơi[^more-sums].
 
-???+ note "游戏的和"
-    游戏 $G$ 和 $H$ 的 **和**（sum），或称 **游戏组合**（combined game），记作 $G+H$，是指游戏
+???+ note "Tổng của trò chơi"
+    **Tổng** (sum), hay còn gọi là **tổ hợp trò chơi** (combined game), của trò chơi $G$ và $H$, ký hiệu là $G+H$, là trò chơi
     
     $$
     G + H = \{g + H : g \in G\} \cup \{G + h : h \in H\}.
     $$
 
-游戏的和，可以理解为由两个同时进行且互不干扰的子游戏组成的游戏，玩家在每一步能且只能选择其中一个子游戏移动一步，且游戏在两个子游戏都无法移动时结束．游戏的和的概念，可以推广到任意多个游戏的情形，且满足结合律和交换律——也就是说，多个游戏组合的结果，和组合进行的次序以及游戏的顺序都无关．Nim 游戏就是多个单堆 Nim 游戏的和．
+Tổng của trò chơi có thể được hiểu là trò chơi bao gồm hai trò chơi con diễn ra đồng thời và không can thiệp lẫn nhau, người chơi ở mỗi bước chỉ có thể và bắt buộc phải chọn một trong hai trò chơi con để đi một bước, và trò chơi kết thúc khi cả hai trò chơi con đều không thể đi được nữa. Khái niệm tổng của trò chơi có thể mở rộng cho trường hợp số lượng trò chơi tùy ý, và thỏa mãn tính chất kết hợp và giao hoán — nói cách khác, kết quả tổ hợp nhiều trò chơi không phụ thuộc vào thứ tự thực hiện phép tổ hợp cũng như thứ tự của các trò chơi. Trò chơi Nim chính là tổng của nhiều trò chơi Nim một đống.
 
-一个观察是，尽管单堆 Nim 游戏中，除了没有石子的情形，都是先手必胜状态，但是这些不同的单堆 Nim 游戏在和其他的单堆 Nim 游戏组合起来时，得到的游戏并不相同．比如，游戏 $*n$ 只有在和另一个 $*n$ 组合时，才能得到一个必败游戏；和所有其他的单堆 Nim 游戏 $*n'\neq *n$ 组合，得到的游戏都是必胜游戏．
+Một quan sát là, mặc dù trong trò chơi Nim một đống, ngoại trừ trường hợp không có sỏi, tất cả đều là trạng thái tất thắng cho người đi trước, nhưng những trò chơi Nim một đống khác nhau này khi tổ hợp với các trò chơi Nim một đống khác lại tạo ra các trò chơi không giống nhau. Ví dụ, trò chơi $*n$ chỉ khi tổ hợp với một $*n$ khác mới thu được một trò chơi tất bại; khi tổ hợp với tất cả các trò chơi Nim một đống khác $*n'\neq *n$, trò chơi thu được đều là trò chơi tất thắng.
 
-这个观察带来的启示是，可以通过考察与其他游戏的和来研究某个游戏的性质．这就引出了游戏的等价的概念．
+Gợi ý từ quan sát này là có thể nghiên cứu tính chất của một trò chơi thông qua việc khảo sát tổng của nó với các trò chơi khác. Điều này dẫn đến khái niệm sự tương đương của trò chơi.
 
-???+ abstract "游戏的等价关系"
-    如果对于所有游戏 $H$，游戏 $G_1+H$ 和 $G_2+H$ 都同处于必败状态或必胜状态，那么，称游戏 $G_1$ 和 $G_2$  **等价**（equivalent），记作 $G_1\approx G_2$．
+???+ abstract "Quan hệ tương đương của trò chơi"
+    Nếu với mọi trò chơi $H$, trò chơi $G_1+H$ và $G_2+H$ đều cùng ở trạng thái tất bại hoặc cùng ở trạng thái tất thắng, thì ta nói trò chơi $G_1$ và $G_2$ **tương đương** (equivalent), ký hiệu là $G_1\approx G_2$.
 
-容易验证，这样定义的 $\approx$ 确实是全体公平游戏上的 [等价关系](../order-theory.md#二元关系)．
+Dễ dàng kiểm chứng rằng $\approx$ được định nghĩa như vậy thực sự là một [quan hệ tương đương](../order-theory.md#二元关系) trên toàn bộ các trò chơi công bằng.
 
-### Sprague–Grundy 函数
+### Hàm Sprague–Grundy
 
-对 Nim 游戏的分析说明，不同的单堆 Nim 游戏互不等价．但是，所有的公平游戏都等价于某个单堆 Nim 游戏．由此，可以给每个公平游戏都分配一个数字，这就是 Sprague–Grundy 函数．
+Phân tích về trò chơi Nim chỉ ra rằng các trò chơi Nim một đống khác nhau thì không tương đương với nhau. Tuy nhiên, mọi trò chơi công bằng đều tương đương với một trò chơi Nim một đống nào đó. Từ đó, ta có thể gán cho mỗi trò chơi công bằng một con số, đó chính là hàm Sprague–Grundy.
 
-为了证明这些结论，首先需要建立关于游戏等价关系的两个引理．第一，将必败游戏和任何游戏组合到一起，都和原来的游戏等价．
+Để chứng minh các kết luận này, trước tiên cần thiết lập hai bổ đề về quan hệ tương đương của trò chơi. Thứ nhất, tổ hợp một trò chơi tất bại với bất kỳ trò chơi nào đều tương đương với trò chơi ban đầu.
 
-???+ note "引理 1"
-    对于游戏 $G$ 和任何必败游戏 $A\in\mathcal P$，都有 $G\approx G + A$．
+???+ note "Bổ đề 1"
+    Với trò chơi $G$ và bất kỳ trò chơi tất bại $A\in\mathcal P$ nào, ta đều có $G\approx G + A$.
 
-??? note "证明"
-    按照定义，只需要证明对于任何游戏 $H$，游戏 $G+H$ 和 $G+A+H$ 都同处于必败状态或必胜状态．
+??? note "Chứng minh"
+    Theo định nghĩa, chỉ cần chứng minh rằng với bất kỳ trò chơi $H$ nào, trò chơi $G+H$ và $G+A+H$ đều cùng ở trạng thái tất bại hoặc cùng ở trạng thái tất thắng.
     
-    如果游戏 $G+H$ 有必胜策略，那么，游戏 $G+A+H$ 也有必胜策略．如果对手在子游戏 $A$ 中进行了移动，就在子游戏 $A$ 中进行移动，将它恢复至必败状态；否则，按照游戏 $G+H$ 中的必胜策略移动．这样一定能保证最终的胜利．
+    Nếu trò chơi $G+H$ có chiến lược tất thắng, thì trò chơi $G+A+H$ cũng có chiến lược tất thắng. Nếu đối thủ thực hiện nước đi trong trò chơi con $A$, thì ta cũng thực hiện nước đi trong trò chơi con $A$ để khôi phục nó về trạng thái tất bại; ngược lại, ta đi theo chiến lược tất thắng trong trò chơi $G+H$. Làm như vậy chắc chắn đảm bảo chiến thắng cuối cùng.
     
-    如果游戏 $G+H$ 是必败游戏，那么，游戏 $G+A+H$ 也同样是必败游戏．因为无论这一回合进行的是子游戏 $G+H$ 还是子游戏 $A$ 中的移动，对手都可以在下一回合将相应子游戏恢复至必败状态．最终，先手玩家一定无法获胜．
+    Nếu trò chơi $G+H$ là trò chơi tất bại, thì trò chơi $G+A+H$ cũng là trò chơi tất bại. Vì bất kể lượt này thực hiện nước đi ở trò chơi con $G+H$ hay trò chơi con $A$, đối thủ đều có thể ở lượt tiếp theo khôi phục trò chơi con tương ứng về trạng thái tất bại. Cuối cùng, người đi trước chắc chắn không thể thắng.
 
-第二，两个游戏等价，当且仅当它们的和是必败游戏．这一引理提供了证明两个游戏等价的方法．
+Thứ hai, hai trò chơi tương đương khi và chỉ khi tổng của chúng là trò chơi tất bại. Bổ đề này cung cấp phương pháp để chứng minh hai trò chơi tương đương.
 
-???+ note "引理 2"
-    游戏 $G$ 和 $G'$ 等价，当且仅当 $G+G'\in\mathcal P$ 是必败游戏．
+???+ note "Bổ đề 2"
+    Trò chơi $G$ và $G'$ tương đương khi và chỉ khi $G+G'\in\mathcal P$ là trò chơi tất bại.
 
-??? note "证明"
-    如果游戏 $G$ 和 $G'$ 等价，那么，$G+G'$ 与 $G+G$ 同时必胜或同时必败，而游戏 $G+G$ 是必败游戏．这是因为，对于先手玩家的任何操作，后手玩家都可以在另一个子游戏中采取相同的行动，最后一定是先手玩家无法移动．
+??? note "Chứng minh"
+    Nếu trò chơi $G$ và $G'$ tương đương, thì $G+G'$ và $G+G$ cùng tất thắng hoặc cùng tất bại, mà trò chơi $G+G$ là trò chơi tất bại. Đó là vì với bất kỳ thao tác nào của người đi trước, người đi sau đều có thể thực hiện hành động giống hệt ở trò chơi con kia, cuối cùng chắc chắn người đi trước sẽ không thể di chuyển được nữa.
     
-    反过来，如果 $G+G'$ 是必败游戏，那么，由引理 1 可知，$G\approx G+(G+G') = (G+G)+G' \approx G'$．
+    Ngược lại, nếu $G+G'$ là trò chơi tất bại, thì theo Bổ đề 1, $G\approx G+(G+G') = (G+G)+G' \approx G'$.
 
-利用这些引理，可以得到如下定理：
+Sử dụng các bổ đề này, ta thu được định lý sau:
 
-???+ note "定理（Sprague–Grundy）"
-    对于任何一个（有限）公平游戏 $G$，都存在 $n\in\mathbf N$，使得 $G\approx *n$ 成立．
+???+ note "Định lý (Sprague–Grundy)"
+    Với bất kỳ trò chơi công bằng (hữu hạn) $G$ nào, đều tồn tại $n\in\mathbf N$ sao cho $G\approx *n$.
 
-??? note "证明"
-    要证明定理的结论，可以应用数学归纳法．设游戏 $G = \{G_1,G_2,\cdots,G_k\}$．根据归纳假设可知，存在 $n_1,n_2,\cdots,n_k$ 使得 $G_i\approx *n_i$，那么，可以考察游戏
+??? note "Chứng minh"
+    Để chứng minh kết luận của định lý, có thể áp dụng quy nạp toán học. Giả sử trò chơi $G = \{G_1,G_2,\cdots,G_k\}$. Theo giả thiết quy nạp, tồn tại $n_1,n_2,\cdots,n_k$ sao cho $G_i\approx *n_i$, khi đó có thể xét trò chơi
     
     $$
     G' = \{*n_1,*n_2,\cdots,*n_k\}.
     $$
     
-    将要证明的是，$G'\approx *m$，其中，$m=\operatorname{mex}\{n_1,n_2,\cdots,n_k\}$ 是没有出现在集合中的最小自然数．
+    Điều cần chứng minh là $G'\approx *m$, trong đó $m=\operatorname{mex}\{n_1,n_2,\cdots,n_k\}$ là số tự nhiên nhỏ nhất không xuất hiện trong tập hợp.
     
-    第一步，需要说明 $G\approx G'$．根据引理 2，只需要证明游戏 $G+G'$ 是必败游戏．不妨假设 $G\neq *0$．如果先手玩家选择 $G_i$，那么后手玩家就可以选择 $*n_i$；反过来，如果先手玩家选择了 $*n_i$，后手玩家就可以选择 $G_i$．总之，在这两步操作后，游戏变为 $G_i+*n_i$，根据引理 2 和 $G_i\approx *n_i$，这是必败游戏．这就证明了 $G\approx G'$．
+    Bước thứ nhất, cần chỉ ra $G\approx G'$. Theo Bổ đề 2, chỉ cần chứng minh trò chơi $G+G'$ là trò chơi tất bại. Không mất tính tổng quát, giả sử $G\neq *0$. Nếu người đi trước chọn $G_i$, thì người đi sau có thể chọn $*n_i$; ngược lại, nếu người đi trước chọn $*n_i$, người đi sau có thể chọn $G_i$. Tóm lại, sau hai bước thao tác này, trò chơi trở thành $G_i+*n_i$, theo Bổ đề 2 và $G_i\approx *n_i$, đây là trò chơi tất bại. Điều này chứng minh $G\approx G'$.
     
-    第二步，需要说明 $G'\approx*m$．根据引理 2，只需要证明 $G'+*m$ 是必败游戏．不妨假设 $G'\neq *0$．如果先手玩家选择了 $*n_i\in *m$，那么根据 $m$ 的定义，后手玩家就可以选择 $*n_i\in G'$，将游戏局面变为 $*n_i + *n_i\in\mathcal P$，先手必败．如果先手玩家选择了 $*n_i\in G'$ 且 $n_i<m$，那么，后手玩家可以选择 $*n_i\in *m$，游戏局面同样变为 $*n_i+*n_i\in\mathcal P$，先手必败．最后，如果先手玩家选择了 $*n_i\in G'$ 且 $n_i>m$，那么，后手玩家可以选择 $*m\in *n_i$，游戏局面变为 $*m+*m\in\mathcal P$，先手必败．这就证明了 $G'\approx *m$．
+    Bước thứ hai, cần chỉ ra $G'\approx*m$. Theo Bổ đề 2, chỉ cần chứng minh $G'+*m$ là trò chơi tất bại. Không mất tính tổng quát, giả sử $G'\neq *0$. Nếu người đi trước chọn $*n_i\in *m$, thì theo định nghĩa của $m$, người đi sau có thể chọn $*n_i\in G'$, đưa thế cờ về $*n_i + *n_i\in\mathcal P$, người đi trước tất bại. Nếu người đi trước chọn $*n_i\in G'$ và $n_i<m$, thì người đi sau có thể chọn $*n_i\in *m$, thế cờ cũng trở thành $*n_i+*n_i\in\mathcal P$, người đi trước tất bại. Cuối cùng, nếu người đi trước chọn $*n_i\in G'$ và $n_i>m$, thì người đi sau có thể chọn $*m\in *n_i$, thế cờ trở thành $*m+*m\in\mathcal P$, người đi trước tất bại. Điều này chứng minh $G'\approx *m$.
     
-    由等价关系的传递性可知，$G\approx *m$．这就完成了归纳，证明所有游戏 $G$ 都等价于一个单堆 Nim 游戏．
+    Theo tính bắc cầu của quan hệ tương đương, ta có $G\approx *m$. Như vậy hoàn thành phép quy nạp, chứng minh mọi trò chơi $G$ đều tương đương với một trò chơi Nim một đống.
 
-这一结论说明，可以为每一个公平游戏 $G$ 都分配一个自然数 $n$，使得 $G\approx *n$．
+Kết luận này chỉ ra rằng có thể gán cho mỗi trò chơi công bằng $G$ một số tự nhiên $n$ sao cho $G\approx *n$.
 
-???+ abstract "Nim 数"
-    一个公平游戏 $G$ 对应的 **Nim 数**（nimber）就是使得 $G\approx *n$ 成立的唯一自然数 $n$．
+???+ abstract "Số Nim"
+    **Số Nim** (nimber) tương ứng với một trò chơi công bằng $G$ chính là số tự nhiên duy nhất $n$ thỏa mãn $G\approx *n$.
 
-这个将公平游戏映射到 Nim 数的函数称为 **Sprague–Grundy 函数**（Sprague–Grundy function），简称 **SG 函数**，记作 $\operatorname{SG}(\cdot)$．由于每个公平游戏的状态都是另一个公平游戏，所以，对于公平游戏的每一个状态都可以计算相应的 Nim 数，也称为相应的 SG 函数值．
+Hàm ánh xạ trò chơi công bằng sang số Nim này được gọi là **hàm Sprague–Grundy** (Sprague–Grundy function), gọi tắt là **hàm SG**, ký hiệu là $\operatorname{SG}(\cdot)$. Vì mỗi trạng thái của trò chơi công bằng đều là một trò chơi công bằng khác, nên với mỗi trạng thái của trò chơi công bằng đều có thể tính được số Nim tương ứng, còn gọi là giá trị hàm SG tương ứng.
 
-根据本节定理的证明过程可知，Sprague–Grundy 函数可以递归地计算如下：
+Theo quá trình chứng minh định lý trong mục này, hàm Sprague–Grundy có thể được tính đệ quy như sau:
 
-???+ note "推论"
-    公平游戏 $G$ 中的一个状态 $x$ 对应的 Sprague–Grundy 函数值 $\operatorname{SG}(x)$ 满足
+???+ note "Hệ quả"
+    Giá trị hàm Sprague–Grundy $\operatorname{SG}(x)$ tương ứng với một trạng thái $x$ trong trò chơi công bằng $G$ thỏa mãn
     
     $$
     \operatorname{SG}(x) = \operatorname{mex}\{\operatorname{SG}(x'): x'\in x\}.
     $$
     
-    其中，$\operatorname{mex}(A):=\min\{n\in\mathbf N:n\notin A\}$ 是没有出现在集合 $A$ 中的最小自然数．
+    Trong đó, $\operatorname{mex}(A):=\min\{n\in\mathbf N:n\notin A\}$ là số tự nhiên nhỏ nhất không xuất hiện trong tập hợp $A$.
 
-也就是说，一个状态的 SG 函数值，等于它的所有后继状态的 SG 函数值的 $\operatorname{mex}$ 值．
+Nói cách khác, giá trị hàm SG của một trạng thái bằng giá trị $\operatorname{mex}$ của tập các giá trị hàm SG của tất cả các trạng thái kế tiếp của nó.
 
-利用 SG 函数值（即 Nim 数），可以判断一个状态是否为先手必胜状态．
+Sử dụng giá trị hàm SG (tức số Nim), ta có thể phán đoán một trạng thái có phải là trạng thái tất thắng cho người đi trước hay không.
 
-???+ note "推论"
-    公平游戏 $G$ 中的一个状态 $x$ 是先手必胜状态，当且仅当 $\operatorname{SG}(x)\neq 0$．
+???+ note "Hệ quả"
+    Một trạng thái $x$ trong trò chơi công bằng $G$ là trạng thái tất thắng cho người đi trước khi và chỉ khi $\operatorname{SG}(x)\neq 0$.
 
-最后，游戏的和的 SG 函数值，就是子游戏的 SG 函数值的 Nim 和（即异或）．
+Cuối cùng, giá trị hàm SG của tổng các trò chơi chính là Tổng Nim (tức phép XOR) của các giá trị hàm SG của các trò chơi con.
 
-???+ note "定理（Sprague–Grundy）"
-    对于公平游戏 $G_1,G_2,\cdots,G_n$，有
+???+ note "Định lý (Sprague–Grundy)"
+    Với các trò chơi công bằng $G_1,G_2,\cdots,G_n$, ta có
     
     $$
     \operatorname{SG}(G_1+ G_2+\cdots + G_n) = \operatorname{SG}(G_1)\oplus \operatorname{SG}(G_2)\oplus\cdots\oplus\operatorname{SG}(G_n).
     $$
 
-??? note "证明"
-    因为 $*a_1+ *a_2 + \cdots + *a_n$ 就是石子数量为 $(a_1,a_2,\cdots,a_n)$ 的 Nim 游戏，所以，根据 Nim 游戏的结论可知，游戏
+??? note "Chứng minh"
+    Vì $*a_1+ *a_2 + \cdots + *a_n$ chính là trò chơi Nim có số sỏi là $(a_1,a_2,\cdots,a_n)$, nên theo kết luận của trò chơi Nim, trò chơi
     
     $$
     *a_1+ *a_2 + \cdots + *a_n + *(a_1\oplus a_2\oplus\cdots\oplus a_n)
     $$
     
-    是先手必败的．根据引理 2，有
+    là tất bại cho người đi trước. Theo Bổ đề 2, ta có
     
     $$
     *a_1+ *a_2 + \cdots + *a_n \approx *(a_1\oplus a_2\oplus\cdots\oplus a_n).
     $$
     
-    所以，有
+    Do đó, ta có
     
     $$
     \operatorname{SG}(*a_1 + *a_2 + \cdots + *a_n) = a_1\oplus a_2\oplus\cdots\oplus a_n.
     $$
     
-    设 $a_i=\operatorname{SG}(G_i)$，就有 $G_i\approx *a_i$，那么，利用 $\approx$ 的代数性质，有
+    Đặt $a_i=\operatorname{SG}(G_i)$, ta có $G_i\approx *a_i$, khi đó, sử dụng tính chất đại số của $\approx$, ta có
     
     $$
     (G_1+ G_2+\cdots + G_n) + (*a_1 + *a_2 + \cdots + *a_n) = \sum_{i=1}^n(G_i+*a_i) \in\mathcal P.
     $$
     
-    所以，就有
+    Vì vậy, ta có
     
     $$
     \begin{aligned}
@@ -271,282 +271,282 @@ $$
     \end{aligned}
     $$
 
-利用这一定理，在计算游戏的和的 SG 函数值时，可以大幅简化计算．
+Sử dụng định lý này, khi tính giá trị hàm SG của tổng các trò chơi, ta có thể đơn giản hóa phép tính đi rất nhiều.
 
-由此，可以总结出 SG 函数值的计算方法：
+Từ đó, có thể tổng kết phương pháp tính giá trị hàm SG:
 
--   对于多个独立的游戏，可以分别计算它们的 SG 函数值，再求 Nim 和；
--   对于单个游戏，每个状态的 SG 函数值都是它的所有后继状态的 SG 函数值的 $\operatorname{mex}$ 值；
--   特别地，终止状态（即没有后继状态的状态）的 SG 函数值为 $\operatorname{mex}\varnothing = 0$．
+- Với nhiều trò chơi độc lập, có thể tính riêng giá trị hàm SG của chúng, sau đó tính Tổng Nim;
+- Với một trò chơi đơn lẻ, giá trị hàm SG của mỗi trạng thái đều là giá trị $\operatorname{mex}$ của tập giá trị hàm SG của tất cả các trạng thái kế tiếp của nó;
+- Đặc biệt, giá trị hàm SG của trạng thái kết thúc (tức trạng thái không có trạng thái kế tiếp) là $\operatorname{mex}\varnothing = 0$.
 
-### Nim 数
+### Số Nim
 
-所有的公平游戏都唯一对应一个 Nim 数．（有限）Nim 数的集合就是自然数集 $\mathbf N$．但是，它的代数性质和自然数集不同．具体来说，Nim 数上可以定义 Nim 和 $\oplus$、Nim 积 $\otimes$ 两种运算：
+Mọi trò chơi công bằng đều tương ứng duy nhất với một số Nim. Tập hợp các số Nim (hữu hạn) chính là tập số tự nhiên $\mathbf N$. Tuy nhiên, tính chất đại số của nó khác với tập số tự nhiên. Cụ thể, trên số Nim có thể định nghĩa hai phép toán là Tổng Nim $\oplus$ và Tích Nim $\otimes$:
 
-???+ abstract "Nim 数的运算"
-    对于 Nim 数 $a,b$，可以定义：
+???+ abstract "Phép toán trên số Nim"
+    Với các số Nim $a,b$, có thể định nghĩa:
     
-    -   Nim 和 $a\oplus b=\operatorname{mex}(\{a'\oplus b:a'<a,~a'\in\mathbf N\}\cup\{a\oplus b':b'<b,~b'\in\mathbf N\})$，
-    -   Nim 积 $a\otimes b=\operatorname{mex}(\{(a'\otimes b)\oplus(a\otimes b')\oplus(a'\otimes b'):a'<a,~b'<b,~a',b'\in\mathbf N\})$．
+    - Tổng Nim $a\oplus b=\operatorname{mex}(\{a'\oplus b:a'<a,~a'\in\mathbf N\}\cup\{a\oplus b':b'<b,~b'\in\mathbf N\})$,
+    - Tích Nim $a\otimes b=\operatorname{mex}(\{(a'\otimes b)\oplus(a\otimes b')\oplus(a'\otimes b'):a'<a,~b'<b,~a',b'\in\mathbf N\})$.
 
-全体 Nim 数在运算 $\oplus$ 和 $\otimes$ 下构成一个特征为 $2$ 的 [域](../algebra/basic.md#域)．而且，这些运算以及它们的逆运算，对于前 $2^{2^n}$ 个 Nim 数是封闭的；这就得到一系列大小为 $2^{2^n}$ 的 [有限域](../algebra/field-theory.md#有限域) $\mathbf F_{2^{2^n}}$．
+Toàn bộ các số Nim dưới phép toán $\oplus$ và $\otimes$ tạo thành một [trường](../algebra/basic.md#域) có đặc số $2$. Hơn nữa, các phép toán này cùng với các phép toán nghịch đảo của chúng là đóng đối với $2^{2^n}$ số Nim đầu tiên; điều này tạo thành một dãy các [trường hữu hạn](../algebra/field-theory.md#有限域) $\mathbf F_{2^{2^n}}$ có kích thước $2^{2^n}$.
 
-## 常见的公平游戏
+## Các trò chơi công bằng thường gặp
 
-尽管 Sprague–Grundy 理论完全解决了公平游戏的问题，但是，处理实际的公平游戏时，直接应用 Sprague–Grundy 定理计算效率仍然不高．比如，Nim 游戏中，暴力计算 Sprague–Grundy 值的复杂度是指数级的．因此，往往需要打表猜测具体公平游戏的结论．
+Mặc dù lý thuyết Sprague–Grundy giải quyết hoàn toàn bài toán về trò chơi công bằng, nhưng khi xử lý các trò chơi công bằng thực tế, việc áp dụng trực tiếp định lý Sprague–Grundy để tính toán vẫn có hiệu suất không cao. Ví dụ, trong trò chơi Nim, độ phức tạp của việc tính vét cạn giá trị Sprague–Grundy là hàm mũ. Vì vậy, thường cần phải lập bảng giá trị (viết chương trình chạy thử) để dự đoán kết luận của một trò chơi công bằng cụ thể.
 
-本节列举了一些常见的公平游戏及其结论．叙述结论时，本节只给出了必胜和必败状态的判断法则．至于必胜策略，就是进行恰当的操作，使得留给对手的局面恰好为必败状态．由于算法竞赛中经常出现这些游戏的变体，所以，掌握每个游戏的结论的证明过程也很重要．
+Mục này liệt kê một số trò chơi công bằng thường gặp và kết luận của chúng. Khi trình bày kết luận, mục này chỉ đưa ra quy tắc phán đoán trạng thái tất thắng và trạng thái tất bại. Còn về chiến lược tất thắng, đó là thực hiện thao tác thích hợp sao cho thế cờ để lại cho đối thủ đúng là trạng thái tất bại. Do trong lập trình thi đấu thường xuyên xuất hiện các biến thể của những trò chơi này, nên việc nắm vững quá trình chứng minh kết luận của mỗi trò chơi cũng rất quan trọng.
 
-???+ info "本节结论的证明方法"
-    本节结论的证明都是验证性的．对于一个游戏，结论中会描述它的先手必败状态和先手必胜状态．证明中，只需要验证从一个先手必败状态出发，只能得到先手必胜状态；而从先手必胜状态出发，总能得到至少一个先手必败状态．要将这些证明改写为严格的证明，需要建立博弈图，然后对博弈图上的状态应用数学归纳法，而这些验证的步骤就是其中的归纳部分．
+???+ info "Phương pháp chứng minh các kết luận trong mục này"
+    Chứng minh của các kết luận trong mục này đều mang tính kiểm chứng. Đối với một trò chơi, trong kết luận sẽ mô tả trạng thái tất bại cho người đi trước và trạng thái tất thắng cho người đi trước của nó. Trong chứng minh, chỉ cần kiểm chứng rằng xuất phát từ một trạng thái tất bại cho người đi trước, chỉ có thể thu được trạng thái tất thắng cho người đi trước; còn xuất phát từ một trạng thái tất thắng cho người đi trước, luôn có thể thu được ít nhất một trạng thái tất bại cho người đi trước. Để viết lại các chứng minh này thành chứng minh chặt chẽ, cần xây dựng đồ thị trò chơi, sau đó áp dụng quy nạp toán học trên các trạng thái của đồ thị trò chơi, và các bước kiểm chứng này chính là phần bước quy nạp trong đó.
 
-### Bachet 游戏
+### Trò chơi Bachet
 
-相较于单堆 Nim 游戏，Bachet 游戏限制了每次可以取走的石子的数量．
+So với trò chơi Nim một đống, trò chơi Bachet giới hạn số lượng viên sỏi có thể lấy đi trong mỗi lần.
 
-???+ abstract "Bachet 游戏"
-    有一堆石子，共计 $n$ 枚．两名玩家轮流取走至少 $1$ 枚、至多 $k$ 枚石子．取走最后一枚石子的玩家获胜．
+???+ abstract "Trò chơi Bachet"
+    Có một đống sỏi, tổng cộng $n$ viên. Hai người chơi luân phiên lấy đi ít nhất $1$ viên, nhiều nhất $k$ viên sỏi. Người lấy được viên sỏi cuối cùng sẽ thắng.
 
-对此，有如下结论：
+Về trò chơi này, có kết luận sau:
 
-???+ note "定理"
-    游戏先手必败，当且仅当 $n\equiv 0\pmod {k+1}$．
+???+ note "Định lý"
+    Trò chơi tất bại cho người đi trước khi và chỉ khi $n\equiv 0\pmod {k+1}$.
 
-??? note "证明一"
-    当 $n\not\equiv 0\pmod {k+1}$ 时，只要取走 $n\bmod{(k+1)}\in[1,k]$ 枚石子，就能保证对手处于必败状态．因此，此时是先手必胜状态．
+??? note "Chứng minh 1"
+    Khi $n\not\equiv 0\pmod {k+1}$, chỉ cần lấy đi $n\bmod{(k+1)}\in[1,k]$ viên sỏi là có thể đảm bảo đối thủ rơi vào trạng thái tất bại. Do đó, lúc này là trạng thái tất thắng cho người đi trước.
     
-    反过来，当 $n\equiv 0\pmod {k+1}$ 时，要么已经没有选择，要么自己取走 $k'$ 枚石子后，对手紧接着可以取走 $k+1-k'$ 枚石子，让自己回到必败状态．
+    Ngược lại, khi $n\equiv 0\pmod {k+1}$, hoặc là đã không còn lựa chọn nào, hoặc sau khi mình lấy đi $k'$ viên sỏi, đối thủ ngay lập tức có thể lấy đi $k+1-k'$ viên sỏi để đưa mình trở lại trạng thái tất bại.
 
-??? note "证明二"
-    作为 Sprague–Grundy 定理的应用，可以计算 $f(n)$ 为只剩下 $n$ 枚石子时，对应局面的 SG 函数值．
+??? note "Chứng minh 2"
+    Như một ứng dụng của định lý Sprague–Grundy, có thể tính $f(n)$ là giá trị hàm SG của thế cờ tương ứng khi chỉ còn lại $n$ viên sỏi.
     
-    对于 $n\le k$，可以归纳地证明 $f(n)=n$．这与单堆 Nim 游戏相同，因为取走石子数目的限制没有发挥作用．对于 $n>k$，需要证明 $f(n)=n\bmod{(k+1)}$．由于每次可以取走 $1$ 到 $k$ 枚石子，有
+    Với $n\le k$, có thể chứng minh bằng quy nạp $f(n)=n$. Điều này giống với trò chơi Nim một đống, vì giới hạn số sỏi lấy đi chưa phát huy tác dụng. Với $n>k$, cần chứng minh $f(n)=n\bmod{(k+1)}$. Do mỗi lần có thể lấy đi từ $1$ đến $k$ viên sỏi, ta có
     
     $$
     f(n) = \operatorname{mex}\{f(n-k),f(n-k+1),\cdots,f(n-1)\}.
     $$
     
-    由归纳假设，这遍历了模 $k+1$ 的全体余数，除了 $n\bmod{(k+1)}$．因此，就有 $f(n) = n\bmod{(k+1)}$．
+    Theo giả thiết quy nạp, tập hợp này duyệt qua toàn bộ các số dư modulo $k+1$, ngoại trừ $n\bmod{(k+1)}$. Do đó, ta có $f(n) = n\bmod{(k+1)}$.
 
-### Moore's Nim-k 游戏
+### Trò chơi Moore's Nim-k
 
-相较于 Nim 游戏，Moore's Nim-$k$ 游戏允许一次性从至多 $k$ 个石子堆中取石子．
+So với trò chơi Nim, trò chơi Moore's Nim-$k$ cho phép lấy sỏi từ tối đa $k$ đống sỏi trong một lần.
 
-???+ abstract "Moore's Nim-$k$ 游戏"
-    共有 $n$ 堆石子，第 $i$ 堆有 $a_i$ 枚石子．两名玩家轮流取走至少 $1$ 堆、至多 $k$ 堆中的任意多枚石子，但不能不取．取走最后一枚石子的玩家获胜．
+???+ abstract "Trò chơi Moore's Nim-$k$"
+    Có $n$ đống sỏi, đống thứ $i$ có $a_i$ viên sỏi. Hai người chơi luân phiên chọn ít nhất $1$ đống, nhiều nhất $k$ đống và lấy đi số lượng viên sỏi tùy ý từ mỗi đống đã chọn, nhưng không được phép không lấy. Người lấy được viên sỏi cuối cùng sẽ thắng.
 
-对此，有如下结论：
+Về trò chơi này, có kết luận sau:
 
-???+ note "定理"
-    将每一堆石子的数目都表示为二进制数，并对每个数位 $d$，都统计有多少堆石子数目的第 $d$ 位是 $1$，并计算这个数目对于 $(k+1)$ 的余数．如果对于每个数位，这个余数都等于 $0$，那么先手必败；否则，先手必胜．
+???+ note "Định lý"
+    Biểu diễn số lượng viên sỏi của mỗi đống dưới dạng số nhị phân, và với mỗi vị trí bit $d$, thống kê xem có bao nhiêu đống sỏi có bit thứ $d$ của số lượng sỏi là $1$, sau đó tính số dư của số lượng đó khi chia cho $(k+1)$. Nếu với mọi vị trí bit, số dư này đều bằng $0$, thì người đi trước tất bại; ngược lại, người đi trước tất thắng.
 
-??? note "证明"
-    仿照 Nim 游戏的结论的证明，很容易证明本结论．设 $d$ 为余数不为 $0$ 的最高二进制位，且对应的余数为 $k'\le k$．那么，必胜策略为，在石子数目二进制第 $d$ 位为 $1$ 的石子堆中，选择 $k'$ 堆，并选择移走的石子数目恰好使得对手局面中，每个数位的余数都是 $0$．唯一需要说明的是，最后取走石子数量的选择总是可行的．
+??? note "Chứng minh"
+    Mô phỏng theo chứng minh kết luận của trò chơi Nim, rất dễ chứng minh kết luận này. Gọi $d$ là bit nhị phân cao nhất có số dư khác $0$, và số dư tương ứng là $k'\le k$. Khi đó, chiến lược tất thắng là trong số các đống sỏi có bit nhị phân thứ $d$ bằng $1$, chọn ra $k'$ đống, và chọn số lượng viên sỏi lấy đi sao cho trong thế cờ của đối thủ, số dư ở mọi vị trí bit đều bằng $0$. Điều duy nhất cần giải thích là việc lựa chọn số lượng sỏi lấy đi cuối cùng luôn khả thi.
     
-    实际上，只要将选定的 $k'$ 堆石子的第 $d$ 位都变为 $0$，就能使得结果中，第 $d$ 位余数变为 $0$；由于更高位不变，这些堆的更低位可以任意设置．对于更低的数位，从高到低依次处理：设已选定 $c$ 堆，其余堆在该位的余数为 $r$．如果 $c\ge k+1-r$，就将选定堆中恰好 $k+1-r$ 堆的该位设为 $1$；否则，有 $c+r\le k$，就再选定 $r$ 个该位为 $1$ 的堆，将它们的该位变为 $0$，并将原先选定堆的该位都设为 $0$．这样，选定的堆数始终不超过 $k$．
+    Thực tế, chỉ cần biến bit thứ $d$ của $k'$ đống đã chọn thành $0$ là có thể làm cho số dư ở bit thứ $d$ trong kết quả trở thành $0$; do các bit cao hơn không đổi, các bit thấp hơn của những đống này có thể thiết lập tùy ý. Đối với các bit thấp hơn, xử lý lần lượt từ cao xuống thấp: giả sử đã chọn $c$ đống, số dư của các đống còn lại tại bit đó là $r$. Nếu $c\ge k+1-r$, thì đặt bit đó của đúng $k+1-r$ đống trong các đống đã chọn thành $1$; ngược lại, có $c+r\le k$, thì chọn thêm $r$ đống có bit đó bằng $1$, biến bit đó của chúng thành $0$, và đặt bit đó của các đống đã chọn ban đầu đều thành $0$. Như vậy, số đống được chọn luôn không vượt quá $k$.
 
-### 阶梯 Nim 游戏
+### Trò chơi Nim bậc thang
 
-阶梯 Nim 游戏稍微复杂一些，它允许石子在相邻的堆之间移动．
+Trò chơi Nim bậc thang (Staircase Nim) phức tạp hơn một chút, nó cho phép di chuyển sỏi giữa các đống liền kề nhau.
 
-???+ abstract "阶梯 Nim 游戏"
-    共有 $n$ 堆石子，第 $i$ 堆有 $a_i$ 枚石子．两名玩家轮流操作，每次操作中，要么取走第 $1$ 堆石子中的任意多枚，要么将第 $i>1$ 堆石子中的任意多枚移动到第 $i-1$ 堆，但不能不做任何操作．取走最后一枚石子的玩家获胜．
+???+ abstract "Trò chơi Nim bậc thang"
+    Có $n$ đống sỏi, đống thứ $i$ có $a_i$ viên sỏi. Hai người chơi luân phiên thao tác, trong mỗi lần thao tác, hoặc lấy đi một số lượng viên sỏi tùy ý từ đống thứ $1$, hoặc chuyển một số lượng viên sỏi tùy ý từ đống thứ $i>1$ sang đống thứ $i-1$, nhưng không được phép không làm gì. Người lấy được viên sỏi cuối cùng sẽ thắng.
 
-对此，有如下结论：
+Về trò chơi này, có kết luận sau:
 
-???+ note "定理"
-    游戏先手必败，当且仅当奇数堆石子数量的 Nim 和 $a_1\oplus a_3\oplus\cdots\oplus a_{n-1+(n\bmod 2)}=0$．
+???+ note "Định lý"
+    Trò chơi tất bại cho người đi trước khi và chỉ khi Tổng Nim của số lượng sỏi ở các đống lẻ $a_1\oplus a_3\oplus\cdots\oplus a_{n-1+(n\bmod 2)}=0$.
 
-??? note "证明"
-    任何玩家将偶数堆的石子移动到奇数堆时，对手都可以将这些石子继续移动到下一个偶数堆（或移走），因此，这样的移动不会影响奇数堆的局面．此时，每一个奇数堆向下移动到相邻的偶数堆（或移走）都可以看作独立的单堆 Nim 游戏．根据 Sprague–Grundy 定理关于游戏的和的结论，阶梯 Nim 游戏的 SG 函数值，是这些子游戏的 SG 函数值的 Nim 和．这就得到上述结论．
+??? note "Chứng minh"
+    Khi bất kỳ người chơi nào chuyển sỏi từ đống chẵn sang đống lẻ, đối thủ đều có thể tiếp tục chuyển số sỏi đó sang đống chẵn tiếp theo (hoặc lấy đi), do đó, nước đi như vậy không làm ảnh hưởng đến thế cờ của các đống lẻ. Lúc này, việc chuyển sỏi từ mỗi đống lẻ xuống đống chẵn liền kề (hoặc lấy đi) đều có thể được coi là các trò chơi Nim một đống độc lập. Theo kết luận của định lý Sprague–Grundy về tổng của các trò chơi, giá trị hàm SG của trò chơi Nim bậc thang là Tổng Nim của giá trị hàm SG của các trò chơi con này. Từ đó thu được kết luận trên.
 
-### Fibonacci Nim 游戏
+### Trò chơi Fibonacci Nim
 
-Fibonacci Nim 游戏类似 Bachet 游戏，只有一堆石子，且限制了每次取走的数量．与 Bachet 游戏不同，Fibonacci Nim 游戏中，每次取走的数量的限制是动态的．
+Trò chơi Fibonacci Nim tương tự như trò chơi Bachet, chỉ có một đống sỏi và giới hạn số lượng lấy đi mỗi lần. Khác với trò chơi Bachet, trong trò chơi Fibonacci Nim, giới hạn về số lượng lấy đi mỗi lần là động.
 
-???+ abstract "Fibonacci Nim 游戏"
-    有一堆石子，共计 $n$ 枚．两名玩家轮流取石子．第一个行动的玩家不限制取走的石子数目，但是不能取完石子；随后，每次取走的石子数目不得超过上次（指对手回合）取走的石子数目的二倍．每次取走的石子的数目不得为 $0$．取走最后一枚石子的玩家获胜．
+???+ abstract "Trò chơi Fibonacci Nim"
+    Có một đống sỏi, tổng cộng $n$ viên. Hai người chơi luân phiên lấy sỏi. Người hành động đầu tiên không bị giới hạn số lượng viên sỏi lấy đi, nhưng không được lấy hết; sau đó, mỗi lần số lượng viên sỏi lấy đi không được vượt quá hai lần số lượng viên sỏi đã lấy ở lần trước (tức lượt của đối thủ). Số lượng viên sỏi lấy đi mỗi lần không được bằng $0$. Người lấy được viên sỏi cuối cùng sẽ thắng.
 
-对此，有如下结论：
+Về trò chơi này, có kết luận sau:
 
-???+ note "定理"
-    游戏开始时，先手必败，当且仅当石子数目 $n$ 是 [Fibonacci 数](../combinatorics/fibonacci.md)．
+???+ note "Định lý"
+    Khi trò chơi bắt đầu, người đi trước tất bại khi và chỉ khi số lượng viên sỏi $n$ là [số Fibonacci](../combinatorics/fibonacci.md).
 
-??? note "证明"
-    设 $q$ 为当前局面可移走石子数量的限额（quota）．那么，第一回合中，$q=n-1$；而之后的回合中，$q$ 是上次（对手）移走的石子数目的二倍．考察剩余石子数目 $n$ 的 [Fibonacci 编码](../combinatorics/fibonacci.md#斐波那契编码)，也就是将 $n$ 唯一地分解为一系列不相邻的、正的 Fibonacci 数的和．需要证明的是，当前状态是必胜状态，当且仅当 $q$ 大于等于 $n$ 的分解中的最小 Fibonacci 数．
+??? note "Chứng minh"
+    Gọi $q$ là hạn mức (quota) số lượng viên sỏi có thể lấy đi ở thế cờ hiện tại. Khi đó, ở lượt đầu tiên, $q=n-1$; còn ở các lượt sau, $q$ bằng hai lần số lượng viên sỏi đã lấy đi ở lần trước (của đối thủ). Xét [mã hóa Fibonacci](../combinatorics/fibonacci.md#斐波那契编码) của số lượng viên sỏi còn lại $n$, tức là phân tích $n$ một cách duy nhất thành tổng của một dãy các số Fibonacci dương không kề nhau. Điều cần chứng minh là trạng thái hiện tại là trạng thái tất thắng khi và chỉ khi $q$ lớn hơn hoặc bằng số Fibonacci nhỏ nhất trong phân tích của $n$.
     
-    必胜策略是：如果可以，移走所有剩余石子；否则，移走分解中最小的 Fibonacci 数．由于分解中，次小的 Fibonacci 数一定严格大于最小的 Fibonacci 数的两倍，所以，只要处于必胜状态的当前回合取不走所有石子，对手在下一回合也取不走次小的 Fibonacci 数（也就是下一回合最小的 Fibonacci 数），对手一定处于必败状态．
+    Chiến lược tất thắng là: nếu có thể, lấy hết toàn bộ số sỏi còn lại; nếu không, lấy đi số Fibonacci nhỏ nhất trong phân tích. Do trong phân tích, số Fibonacci nhỏ thứ hai chắc chắn lớn hơn nghiêm ngặt hai lần số Fibonacci nhỏ nhất, nên hễ ở lượt hiện tại đang ở trạng thái tất thắng mà không thể lấy hết toàn bộ số sỏi, thì đối thủ ở lượt tiếp theo cũng không thể lấy hết được số Fibonacci nhỏ thứ hai (tức là số Fibonacci nhỏ nhất ở lượt tiếp theo), đối thủ chắc chắn rơi vào trạng thái tất bại.
     
-    反过来，如果当前处于必败状态，那么，设当前取走的数目为 $k$，它一定严格小于当前分解中的最小 Fibonacci 数 $F$．假设下一回合最小的 Fibonacci 数是 $F'$，它一定也是 $F - k$ 对应的分解中最小的 Fibonacci 数．如果 $F'\le 2$，那么，由 $k\ge 1$ 可知下一回合的限额 $2k\ge 2\ge F'$，已是必胜状态．否则，设 $F'=F''+F'''$ 且 $F''>F'''$，也就是说，$F''',F'',F'$ 是 Fibonacci 数列中相邻三项．如果 $k<F''$，那么，利用 Fibonacci 编码计算 $k + (F-k)$ 时，不需要进位，自然得不到 $F$．所以，一定有 $k\ge F''$．这就说明，下一回合的限额 $2k>F''+F'''=F'$，是必胜状态．
+    Ngược lại, nếu hiện tại đang ở trạng thái tất bại, thì gọi số lượng lấy đi ở lượt hiện tại là $k$, nó chắc chắn nhỏ hơn nghiêm ngặt số Fibonacci nhỏ nhất $F$ trong phân tích hiện tại. Giả sử số Fibonacci nhỏ nhất ở lượt tiếp theo là $F'$, nó chắc chắn cũng là số Fibonacci nhỏ nhất trong phân tích tương ứng của $F - k$. Nếu $F'\le 2$, thì từ $k\ge 1$ suy ra hạn mức ở lượt tiếp theo là $2k\ge 2\ge F'$, đã là trạng thái tất thắng. Nếu không, đặt $F'=F''+F'''$ với $F''>F'''$, nói cách khác $F''',F'',F'$ là ba số hạng liên tiếp trong dãy số Fibonacci. Nếu $k<F''$, thì khi dùng mã hóa Fibonacci để tính $k + (F-k)$, sẽ không cần nhớ sang hàng kế tiếp, đương nhiên không thể thu được $F$. Vì vậy, chắc chắn phải có $k\ge F''$. Điều này chứng tỏ hạn mức ở lượt tiếp theo $2k>F''+F'''=F'$, là trạng thái tất thắng.
 
-### Wythoff 游戏
+### Trò chơi Wythoff
 
-Wythoff 游戏允许同时从多堆石子中移除，但是要求每堆移除相同数量的石子．
+Trò chơi Wythoff cho phép lấy sỏi từ nhiều đống cùng lúc, nhưng yêu cầu mỗi đống phải lấy đi cùng một số lượng viên sỏi.
 
-???+ abstract "Wythoff 游戏"
-    有两堆石子，分别有 $a_1$ 和 $a_2$ 枚石子．两名玩家轮流从其中一堆或两堆中取石子，不能不取，但要求从两堆都取石子时，取走的石子数量必须相同．取走最后一枚石子的玩家获胜．
+???+ abstract "Trò chơi Wythoff"
+    Có hai đống sỏi, lần lượt có $a_1$ và $a_2$ viên sỏi. Hai người chơi luân phiên lấy sỏi từ một hoặc cả hai đống, không được phép không lấy, nhưng yêu cầu khi lấy từ cả hai đống thì số lượng viên sỏi lấy đi phải bằng nhau. Người lấy được viên sỏi cuối cùng sẽ thắng.
 
-对此，有如下结论：
+Về trò chơi này, có kết luận sau:
 
-???+ note "定理"
-    不妨设 $a_1\le a_2$，那么，先手必败，当且仅当 $a_1 = \lfloor(a_2-a_1)\phi\rfloor$，其中，$\phi=(\sqrt{5}+1)/2$ 是黄金分割比．
+???+ note "Định lý"
+    Không mất tính tổng quát, giả sử $a_1\le a_2$, khi đó, người đi trước tất bại khi và chỉ khi $a_1 = \lfloor(a_2-a_1)\phi\rfloor$, trong đó $\phi=(\sqrt{5}+1)/2$ là tỷ lệ vàng.
 
-为了证明这一结论，需要用到如下引理：
+Để chứng minh kết luận này, cần sử dụng các bổ đề sau:
 
-???+ abstract "Beatty 序列"
-    设 $r > 1$ 为无理数．它生成的 Beatty 序列是 $\mathcal B_r = \{\lfloor kr\rfloor : k \in\mathbf N_+\}$．
+???+ abstract "Dãy Beatty"
+    Cho $r > 1$ là số vô tỷ. Dãy Beatty sinh bởi nó là $\mathcal B_r = \{\lfloor kr\rfloor : k \in\mathbf N_+\}$.
 
-???+ note "Rayleigh 定理"
-    设 $r,s > 1$ 是两个无理数，且 $\dfrac{1}{r}+\dfrac{1}{s}=1$．那么，序列 $\mathcal B_r$ 和 $\mathcal B_s$ 构成正整数集 $\mathbf N_+$ 的一个分划．此时，它们也称为互补的 Beatty 序列．
+???+ note "Định lý Rayleigh"
+    Cho $r,s > 1$ là hai số vô tỷ thỏa mãn $\dfrac{1}{r}+\dfrac{1}{s}=1$. Khi đó, dãy $\mathcal B_r$ và $\mathcal B_s$ tạo thành một phân hoạch của tập số nguyên dương $\mathbf N_+$. Lúc này, chúng còn được gọi là các dãy Beatty bù nhau.
 
-??? note "证明"
-    设 $\mathcal A_r=\{kr:k\in\mathbf N_+\}$．考虑将集合 $\mathcal A=\mathcal A_r\cup\mathcal A_s$ 里的元素排序得到序列 $\{a_i\}_{i\in\mathbf N_+}$．只需要证明 $i=\lfloor a_i\rfloor$ 对所有 $i\in\mathbf N_+$ 都成立，就能得到 $\mathcal B_r\cup\mathcal B_s$ 是正整数集 $\mathbf N_+$ 的一个分划．
+??? note "Chứng minh"
+    Đặt $\mathcal A_r=\{kr:k\in\mathbf N_+\}$. Xét việc sắp xếp các phần tử trong tập $\mathcal A=\mathcal A_r\cup\mathcal A_s$ để thu được dãy $\{a_i\}_{i\in\mathbf N_+}$. Chỉ cần chứng minh $i=\lfloor a_i\rfloor$ đúng với mọi $i\in\mathbf N_+$, thì sẽ thu được $\mathcal B_r\cup\mathcal B_s$ là một phân hoạch của tập số nguyên dương $\mathbf N_+$.
     
-    首先，证明序列里没有重复的元素．假设不然，存在 $k,\ell\in\mathbf N_+$ 使得 $kr=\ell s$ 成立．那么，有
+    Trước tiên, chứng minh trong dãy không có phần tử trùng lặp. Giả sử ngược lại, tồn tại $k,\ell\in\mathbf N_+$ sao cho $kr=\ell s$. Khi đó, ta có
     
     $$
     \dfrac{\ell}{k} = \dfrac{r}{s} = r - 1.
     $$
     
-    但是，等式左侧是有理数，等式右侧是无理数，矛盾．因此，序列的数字各不相同．
+    Tuy nhiên, vế trái của đẳng thức là số hữu tỷ, vế phải của đẳng thức là số vô tỷ, mâu thuẫn. Do đó, các số trong dãy đôi một khác nhau.
     
-    然后，证明集合 $\mathcal A$ 中小于等于 $a_i$ 的数恰有 $\lfloor a_i\rfloor$ 个．不妨设 $a_i\in\mathcal A_r$，即 $a_i=kr$，那么，对集合 $\mathcal A_r$ 和 $\mathcal A_s$ 中的元素分别计数，就得到集合 $\mathcal A$ 中小于等于 $a_i$ 的元素恰有
+    Tiếp theo, chứng minh trong tập $\mathcal A$ có đúng $\lfloor a_i\rfloor$ số nhỏ hơn hoặc bằng $a_i$. Không mất tính tổng quát, giả sử $a_i\in\mathcal A_r$, tức là $a_i=kr$, khi đó, đếm riêng các phần tử trong tập $\mathcal A_r$ và $\mathcal A_s$, ta thu được số lượng phần tử nhỏ hơn hoặc bằng $a_i$ trong tập $\mathcal A$ đúng bằng
     
     $$
-    k + \left\lfloor\dfrac{kr}{s}\right\rfloor = k + \lfloor k(r-1)\rfloor = \lfloor kr\rfloor = \lfloor a_i\rfloor
+    k + \left\lfloor\dfrac{kr}{s}\right\rfloor = k + \lfloor k(r-1)\rfloor = \lfloor kr\rfloor = \lfloor a_i\rfloor.
     $$
     
-    个．进而，由于序列 $\{a_i\}$ 是严格递增的，小于等于 $a_i$ 的数恰有 $i$ 个．这就得到 $i=\lfloor a_i\rfloor$．
+    Hơn nữa, do dãy $\{a_i\}$ tăng nghiêm ngặt, số lượng số nhỏ hơn hoặc bằng $a_i$ đúng bằng $i$. Từ đó suy ra $i=\lfloor a_i\rfloor$.
 
-由此，可以得到前述结论的证明．
+Từ đây, có thể thu được chứng minh cho kết luận vừa nêu.
 
-??? note "Wythoff 游戏结论的证明"
-    对于定理所述的所有 $a_1 < a_2$ 且先手必败的状态 $(a_1,a_2)$，令 $k = a_2 - a_1 \in\mathbf N_+$，都有 $a_1=\lfloor k\phi\rfloor$ 且 $a_2=\lfloor k(\phi+1)\rfloor$．由于 $\phi$ 是黄金分割比，所以 $\dfrac{1}{\phi}+\dfrac{1}{\phi+1}=1$．由 Rayleigh 定理可知，序列 $\{\lfloor k\phi\rfloor\}$ 和 $\{\lfloor k(\phi+1)\rfloor\}$ 构成正整数集 $\mathbf N_+$ 的一个分划．这其实说明，所有 $a_1 < a_2$ 且先手必败的状态 $(a_1,a_2)$ 中，分量 $a_1$ 和 $a_2$ 恰取遍全体正整数一次，且它们的差 $a_2-a_1$ 也恰取遍全体正整数一次．
+??? note "Chứng minh kết luận trò chơi Wythoff"
+    Với mọi trạng thái $(a_1,a_2)$ thỏa mãn $a_1 < a_2$ và người đi trước tất bại được nêu trong định lý, đặt $k = a_2 - a_1 \in\mathbf N_+$, ta đều có $a_1=\lfloor k\phi\rfloor$ và $a_2=\lfloor k(\phi+1)\rfloor$. Do $\phi$ là tỷ lệ vàng, nên $\dfrac{1}{\phi}+\dfrac{1}{\phi+1}=1$. Theo định lý Rayleigh, dãy $\{\lfloor k\phi\rfloor\}$ và $\{\lfloor k(\phi+1)\rfloor\}$ tạo thành một phân hoạch của tập số nguyên dương $\mathbf N_+$. Điều này thực chất chỉ ra rằng trong tất cả các trạng thái $(a_1,a_2)$ có $a_1 < a_2$ và người đi trước tất bại, các thành phần $a_1$ và $a_2$ duyệt qua toàn bộ các số nguyên dương đúng một lần, và hiệu của chúng $a_2-a_1$ cũng duyệt qua toàn bộ các số nguyên dương đúng một lần.
     
-    由于 Wythoff 游戏中，一次合法的操作要么保持分量之一不变，要么保持分量之差不变，所以，从一个先手必败状态开始，确实无法通过一次合法的操作得到另一个先手必败状态．反过来，对于任何先手必胜状态 $(a_1,a_2)$，不妨设 $a_1\le a_2$，并令 $k=a_2-a_1$．如果 $a_1>\lfloor k\phi\rfloor$，那么，先手玩家可以从两堆石子各取 $(a_1 - \lfloor k\phi\rfloor)$ 枚，将局面变为必败状态．否则，由于 $(a_1,a_2)$ 是先手必胜状态，有 $a_1 < \lfloor k\phi\rfloor$，从而 $k\ge 1$．由前一段的结论（以及必败状态 $(0,0)$），对于这个 $a_1$ 必然存在唯一一个必败状态 $(a_1,a_2')$（这里不要求 $a_1\le a_2'$）．进而，如果 $a_1 \ge a_2'$，显然有 $a_2' \le a_1 < a_2$；否则，如果 $a_1 < a_2'$，那么，可以取 $k'=a_2'-a_1$ 使得 $a_1=\lfloor k'\phi\rfloor$，又有 $a_1 < \lfloor k\phi\rfloor$，故而 $k' < k$，因此 $a_2'=a_1 + k' < a_1+k = a_2$．所以，只要 $a_1 < \lfloor k\phi\rfloor$，就一定有 $a_2' < a_2$，先手玩家只需要从第二堆石子中取走 $(a_2-a'_2)$ 枚石子就可以使得局面变为必败状态．
+    Do trong trò chơi Wythoff, một thao tác hợp lệ hoặc giữ nguyên một trong hai thành phần, hoặc giữ nguyên hiệu của hai thành phần, nên bắt đầu từ một trạng thái tất bại cho người đi trước, quả thực không thể thu được một trạng thái tất bại cho người đi trước khác qua một thao tác hợp lệ. Ngược lại, với bất kỳ trạng thái tất thắng cho người đi trước $(a_1,a_2)$ nào, không mất tính tổng quát giả sử $a_1\le a_2$ và đặt $k=a_2-a_1$. Nếu $a_1>\lfloor k\phi\rfloor$, thì người đi trước có thể lấy đi $(a_1 - \lfloor k\phi\rfloor)$ viên sỏi ở mỗi đống để đưa thế cờ về trạng thái tất bại. Nếu không, do $(a_1,a_2)$ là trạng thái tất thắng cho người đi trước, nên $a_1 < \lfloor k\phi\rfloor$, suy ra $k\ge 1$. Theo kết luận ở đoạn trước (cũng như trạng thái tất bại $(0,0)$), ứng với $a_1$ này tất yếu tồn tại duy nhất một trạng thái tất bại $(a_1,a_2')$ (ở đây không yêu cầu $a_1\le a_2'$). Hơn nữa, nếu $a_1 \ge a_2'$, hiển nhiên có $a_2' \le a_1 < a_2$; ngược lại, nếu $a_1 < a_2'$, thì có thể lấy $k'=a_2'-a_1$ sao cho $a_1=\lfloor k'\phi\rfloor$, lại có $a_1 < \lfloor k\phi\rfloor$, do đó $k' < k$, suy ra $a_2'=a_1 + k' < a_1+k = a_2$. Vì vậy, hễ $a_1 < \lfloor k\phi\rfloor$, thì chắc chắn có $a_2' < a_2$, người đi trước chỉ cần lấy đi $(a_2-a'_2)$ viên sỏi từ đống thứ hai là có thể làm cho thế cờ trở thành trạng thái tất bại.
 
-### 翻硬币游戏
+### Trò chơi lật đồng xu
 
-翻硬币游戏也是一类常见的公平组合游戏．
+Trò chơi lật đồng xu (Coin Turning) cũng là một lớp các trò chơi tổ hợp công bằng thường gặp.
 
-???+ abstract "翻硬币游戏"
-    设 $(S,\preceq)$ 是一个 [良基偏序集](../order-theory.md)，映射 $f:S\rightarrow\mathcal P\mathcal PS$ 满足对于所有 $s\in S$，集合 $f(s)$ 都非空，对于 $T\in f(s)$ 都有 $s\in T$，而且对于所有 $t\in T$，都有 $t\preceq s$．集合 $S$ 的每个元素处都有一枚硬币，可能正面朝上也可能背面朝上．玩家轮流行动，选择一枚正面朝上的硬币 $s$ 和集合 $T\in f(s)$，并将集合 $T$ 中所有硬币翻转．将所有硬币都翻转到背面朝上的玩家获胜．
+???+ abstract "Trò chơi lật đồng xu"
+    Cho $(S,\preceq)$ là một [tập sắp thứ tự bộ phận có nền tốt](../order-theory.md), ánh xạ $f:S\rightarrow\mathcal P\mathcal PS$ thỏa mãn với mọi $s\in S$, tập $f(s)$ đều khác rỗng, với mọi $T\in f(s)$ đều có $s\in T$, và với mọi $t\in T$, đều có $t\preceq s$. Tại mỗi phần tử của tập $S$ đều có một đồng xu, có thể đang ngửa hoặc đang sấp. Người chơi luân phiên hành động, chọn một đồng xu đang ngửa $s$ và một tập $T\in f(s)$, sau đó lật tất cả các đồng xu trong tập $T$. Người chơi lật được tất cả các đồng xu về mặt sấp sẽ thắng.
 
-翻硬币游戏其实是一大类游戏．取决于具体的偏序集 $S$ 和映射 $f$ 的选择，翻硬币游戏的具体形式也有所不同．游戏描述中，映射 $f$ 需要满足的条件是在说，每次玩家选择翻转硬币的集合 $T$ 中，一定存在一枚正面朝上的硬币 $s$，使得集合 $T$ 中其余元素都排在 $s$ 前面．这保证了游戏可以在若干步后终止．
+Trò chơi lật đồng xu thực chất là một lớp trò chơi lớn. Tùy thuộc vào việc lựa chọn cụ thể tập thứ tự bộ phận $S$ và ánh xạ $f$, hình thức cụ thể của trò chơi lật đồng xu cũng có sự khác biệt. Trong mô tả trò chơi, điều kiện mà ánh xạ $f$ cần thỏa mãn có nghĩa là trong tập $T$ các đồng xu mà người chơi chọn để lật mỗi lần, chắc chắn tồn tại một đồng xu đang ngửa $s$ sao cho các phần tử còn lại trong tập $T$ đều đứng trước $s$. Điều này đảm bảo trò chơi có thể kết thúc sau một số hữu hạn bước.
 
-???+ example "例子"
-    1.  设 $S=\{1,2,\cdots,n\}$ 且 $f(s)=\{\{t,s\}:t \le s\}$．这相当于说，有一排 $n$ 枚硬币，每次翻转一枚正面朝上的硬币，并且可以选择一枚它左侧的硬币翻转．
-    2.  设 $S=\{1,2,\cdots,n\}$ 且 $f(s)=\{[t,s]:t \le s\}$．这相当于说，有一排 $n$ 枚硬币，每次翻转一段连续的硬币，但是必须保证这些硬币中最右侧的那枚硬币在翻转前是正面朝上的．
-    3.  设 $S=\{1,2,\cdots,n\}^2$ 且 $f(s)=\{\{s\}\}$．这相当于说，有 $n$ 行 $n$ 列硬币，每次只能翻转一枚正面朝上的硬币．
-    4.  设 $S$ 是一棵有根树的结点集合，且 $f(s)$ 是顶点 $s$ 到树根的路径经过的结点集合的子集中，所有包含 $s$ 自身的子集的集合．这相当于说，有一棵有根树，每个结点处放置一枚硬币，每次翻转一枚正面朝上的硬币，并且可以选择它的若干个祖先结点处的硬币翻转．
+???+ example "Ví dụ"
+    1. Cho $S=\{1,2,\cdots,n\}$ và $f(s)=\{\{t,s\}:t \le s\}$. Điều này tương đương với việc có một hàng $n$ đồng xu, mỗi lần lật một đồng xu đang ngửa, và có thể chọn thêm một đồng xu ở bên trái nó để lật cùng.
+    2. Cho $S=\{1,2,\cdots,n\}$ và $f(s)=\{[t,s]:t \le s\}$. Điều này tương đương với việc có một hàng $n$ đồng xu, mỗi lần lật một đoạn liên tiếp các đồng xu, nhưng phải đảm bảo đồng xu nằm ở ngoài cùng bên phải trong số các đồng xu đó đang ngửa trước khi lật.
+    3. Cho $S=\{1,2,\cdots,n\}^2$ và $f(s)=\{\{s\}\}$. Điều này tương đương với việc có $n$ hàng $n$ cột đồng xu, mỗi lần chỉ có thể lật một đồng xu đang ngửa.
+    4. Cho $S$ là tập hợp các đỉnh của một cây có gốc, và $f(s)$ là tập hợp tất cả các tập con chứa chính $s$ của tập hợp các đỉnh nằm trên đường đi từ đỉnh $s$ đến gốc cây. Điều này tương đương với việc có một cây có gốc, tại mỗi đỉnh đặt một đồng xu, mỗi lần lật một đồng xu đang ngửa, và có thể chọn lật thêm các đồng xu ở một số đỉnh tổ tiên của nó.
 
-尽管翻硬币游戏种类繁多，但是它们的求解思路是一致的．对于翻硬币游戏 $(S,f)$，设 $G_s$ 为只有元素 $s$ 处的硬币正面朝上的局面．这些局面称为基础局面．那么，任意一个局面 $G$ 都可以看作是这些基础局面对应的游戏的和．也就是说，以下结论成立：
+Mặc dù các loại trò chơi lật đồng xu rất đa dạng, nhưng hướng giải quyết của chúng là giống nhau. Đối với trò chơi lật đồng xu $(S,f)$, gọi $G_s$ là thế cờ chỉ có đồng xu tại vị trí phần tử $s$ đang ngửa. Những thế cờ này được gọi là thế cờ cơ bản. Khi đó, bất kỳ một thế cờ $G$ nào cũng có thể được coi là tổng của các trò chơi tương ứng với các thế cờ cơ bản này. Nói cách khác, kết luận sau đây là đúng:
 
-???+ note "定理"
-    对于翻硬币游戏 $(S,f)$ 和局面 $G$，设其中正面朝上的硬币所处位置的集合为 $H(G)\subseteq S$．那么，局面 $G$ 的 SG 函数值就是
+???+ note "Định lý"
+    Đối với trò chơi lật đồng xu $(S,f)$ và thế cờ $G$, gọi tập hợp các vị trí có đồng xu đang ngửa trong đó là $H(G)\subseteq S$. Khi đó, giá trị hàm SG của thế cờ $G$ chính là
     
     $$
     \operatorname{SG}(G) = \bigoplus_{s\in H(G)}\operatorname{SG}(G_s).
     $$
 
-??? note "证明"
-    考虑一个相关的游戏：一个局面 $G'$ 中，集合 $S$ 的每个元素处都放置有若干枚石子；玩家每次行动时，都可以取走 $s$ 处的一枚石子，并选取集合 $T\in f(s)$，再在集合 $T\setminus\{s\}$ 中的各个元素处均放置一枚石子．对于这类游戏，仍然可以定义基础局面 $G'_s$，即仅在位置 $s$ 处放置有一枚石子的局面．这类游戏中，每个局面均为其所有石子对应基础局面的和．这是因为只要放置新石子时将它对应到取走的石子上，就可以将游戏过程中出现的每枚石子都对应到初始局面中的各个石子上，进而对应初始局面不同石子的子游戏进程互不干扰，整个游戏就可以看作是这些子游戏的和．由于相同位置石子对应基础局面的 SG 值是一样的，所以利用异或值的特性可知，局面 $G'$ 的 SG 值仅由各堆石子数量的奇偶性决定，而与具体数量无关．因此，对于游戏局面 $G'$，如果记其石子数量为奇数的位置集合为 $H(G')$，那么，本段的分析可以总结为公式：
+??? note "Chứng minh"
+    Xét một trò chơi liên quan: trong một thế cờ $G'$, tại mỗi phần tử của tập $S$ đều đặt một số lượng viên sỏi; mỗi lần người chơi hành động, có thể lấy đi một viên sỏi tại $s$, chọn tập $T\in f(s)$, rồi đặt thêm một viên sỏi vào mỗi phần tử trong tập $T\setminus\{s\}$. Đối với loại trò chơi này, vẫn có thể định nghĩa thế cờ cơ bản $G'_s$, tức là thế cờ chỉ đặt một viên sỏi tại vị trí $s$. Trong loại trò chơi này, mỗi thế cờ đều là tổng các thế cờ cơ bản tương ứng với tất cả các viên sỏi của nó. Đó là vì chỉ cần khi đặt viên sỏi mới ta gắn nó tương ứng với viên sỏi đã lấy đi, thì có thể gắn mỗi viên sỏi xuất hiện trong quá trình chơi tương ứng với từng viên sỏi trong thế cờ ban đầu, từ đó tiến trình trò chơi con ứng với các viên sỏi khác nhau ở thế cờ ban đầu không can thiệp lẫn nhau, toàn bộ trò chơi có thể xem là tổng của các trò chơi con này. Vì giá trị SG của thế cờ cơ bản ứng với các viên sỏi ở cùng một vị trí là giống nhau, nên sử dụng tính chất của giá trị XOR ta biết được giá trị SG của thế cờ $G'$ chỉ quyết định bởi tính chẵn lẻ của số lượng sỏi ở mỗi đống, mà không phụ thuộc vào số lượng cụ thể. Do đó, đối với thế cờ trò chơi $G'$, nếu ký hiệu tập hợp các vị trí có số lượng sỏi là số lẻ là $H(G')$, thì phân tích trong đoạn này có thể tóm tắt thành công thức:
     
     $$
     \operatorname{SG}(G') = \bigoplus_{s\in H(G')} \operatorname{SG}(G'_s).
     $$
     
-    由此，下文只需要建立游戏 $G'$ 与游戏 $G$ 的等价性就可以证明定理中的公式．
+    Từ đó, phần dưới đây chỉ cần thiết lập tính tương đương giữa trò chơi $G'$ và trò chơi $G$ là có thể chứng minh công thức trong định lý.
     
-    需要说明的是，对于新游戏的局面 $G'$ 与翻硬币游戏的局面 $G$，只要 $G'$ 中石子数量为奇数的位置与 $G$ 中硬币正面朝上的位置相同，就有 $G'$ 与 $G$ 等价．根据 [Sprague–Grundy 函数](#spraguegrundy-函数) 一节的引理 2，这等价于证明局面 $G+G'$ 是必败状态．后手玩家的胜利策略很简单：如果先手玩家选择取走 $s$ 处的石子且该处不止一枚石子，那么后手玩家直接模仿先手玩家的行为；否则，后手玩家选择和先手玩家同样的 $s$ 和 $T\in f(s)$，但是选择和先手玩家不同的子游戏，即先手取石子后手就翻硬币，先手翻硬币后手就取石子．无论先手玩家如何操作，后手玩家都可以继续操作，并保证残余局面中石子数量为奇数的位置与硬币正面朝上的位置相同．这样，游戏必然结束在先手玩家没有合法操作时，因此，先手必败．定理由此得证．
+    Điều cần giải thích là đối với thế cờ $G'$ của trò chơi mới và thế cờ $G$ của trò chơi lật đồng xu, hễ các vị trí có số sỏi lẻ trong $G'$ trùng với các vị trí có đồng xu ngửa trong $G$, thì $G'$ và $G$ tương đương. Theo Bổ đề 2 của mục [Hàm Sprague–Grundy](#spraguegrundy-函数), điều này tương đương với việc chứng minh thế cờ $G+G'$ là trạng thái tất bại. Chiến lược chiến thắng của người đi sau rất đơn giản: nếu người đi trước chọn lấy đi một viên sỏi tại $s$ và tại đó có nhiều hơn một viên sỏi, thì người đi sau trực tiếp bắt chước hành động của người đi trước; ngược lại, người đi sau chọn cùng $s$ và $T\in f(s)$ như người đi trước, nhưng chọn trò chơi con khác với người đi trước, tức là người đi trước lấy sỏi thì người đi sau lật đồng xu, người đi trước lật đồng xu thì người đi sau lấy sỏi. Bất kể người đi trước thao tác thế nào, người đi sau đều có thể tiếp tục thao tác, và đảm bảo trong thế cờ còn lại, các vị trí có số sỏi lẻ trùng với các vị trí có đồng xu ngửa. Như vậy, trò chơi chắc chắn kết thúc khi người đi trước không còn thao tác hợp lệ, do đó, người đi trước tất bại. Định lý từ đó được chứng minh.
 
-利用这一结论，判断某一局面是否必胜，只需要计算其中所有正面朝上的硬币对应的基础局面的 SG 函数值，再求 Nim 和即可．这些基础局面的 SG 函数值也不难计算，因为它们的后继局面已经由映射 $f$ 给出，且后继局面的 SG 值可以归纳地计算：
+Sử dụng kết luận này, để phán đoán một thế cờ có tất thắng hay không, chỉ cần tính giá trị hàm SG của các thế cờ cơ bản tương ứng với tất cả các đồng xu đang ngửa trong đó, rồi tính Tổng Nim là được. Giá trị hàm SG của các thế cờ cơ bản này cũng không khó tính, vì các thế cờ kế tiếp của chúng đã được cho bởi ánh xạ $f$, và giá trị SG của các thế cờ kế tiếp có thể được tính bằng quy nạp:
 
 $$
 \operatorname{SG}(G_s) = \operatorname{mex}\limits_{T\in f(s)}\bigoplus_{t\in T\setminus\{s\}}\operatorname{SG}(G_t).
 $$
 
-这相当于提供了一个基础局面 SG 函数值的递推公式．
+Điều này tương đương với việc cung cấp một công thức truy hồi cho giá trị hàm SG của các thế cờ cơ bản.
 
-### 二分图博弈
+### Trò chơi trên đồ thị hai phía
 
-前置知识：[二分图最大匹配](../../graph/graph-matching/bigraph-match.md)
+Kiến thức tiên quyết: [Cặp ghép cực đại trên đồ thị hai phía](../../graph/graph-matching/bigraph-match.md)
 
-本节的最后，讨论二分图博弈．尽管这个游戏常称作二分图博弈，但是它的描述和结论的证明都与二分图的结构无关，所以，它的结论实际上对于一般的无向图都成立．但是，一般图的最大匹配较为复杂，所以这一结论常出现在二分图的题目中．
+Cuối mục này, ta thảo luận về trò chơi trên đồ thị hai phía (Bipartite Graph Game). Mặc dù trò chơi này thường được gọi là trò chơi trên đồ thị hai phía, nhưng mô tả và chứng minh kết luận của nó đều không liên quan đến cấu trúc đồ thị hai phía, nên kết luận của nó thực tế đúng với mọi đồ thị vô hướng tổng quát. Tuy nhiên, cặp ghép cực đại trên đồ thị tổng quát tương đối phức tạp, nên kết luận này thường xuất hiện trong các bài toán về đồ thị hai phía.
 
-???+ abstract "二分图博弈"
-    两个玩家轮流行动．每个玩家面临的局面都由一个无向图 $G=(V,E)$ 和它的一个顶点 $v\in V$ 构成．在一名玩家的回合中，若当前局面为 $(G,v)$，则该玩家必须选择一个与 $v$ 相邻的顶点 $u$．随后，将顶点 $v$ 及其所有关联边从图 $G$ 中删除，得到残余图 $G'$．新的局面即为 $(G',u)$，交由下一位玩家．若某位玩家在其回合开始时，当前顶点 $v$ 在图中没有相邻顶点（即不存在合法选择），则该玩家无法行动，并因此输掉游戏．
+???+ abstract "Trò chơi trên đồ thị hai phía"
+    Hai người chơi luân phiên hành động. Thế cờ mà mỗi người chơi đối mặt được cấu thành bởi một đồ thị vô hướng $G=(V,E)$ và một đỉnh $v\in V$ của nó. Trong lượt của một người chơi, nếu thế cờ hiện tại là $(G,v)$, thì người chơi đó bắt buộc phải chọn một đỉnh $u$ kề với $v$. Sau đó, xóa đỉnh $v$ và tất cả các cạnh liên thuộc với nó khỏi đồ thị $G$, thu được đồ thị phần dư $G'$. Thế cờ mới là $(G',u)$, chuyển giao cho người chơi tiếp theo. Nếu khi bắt đầu lượt của một người chơi nào đó, đỉnh $v$ hiện tại không có đỉnh kề trong đồ thị (tức không tồn tại lựa chọn hợp lệ), thì người chơi đó không thể hành động, và do đó thua trò chơi.
 
-对此，有如下结论：
+Về trò chơi này, có kết luận sau:
 
-???+ note "定理"
-    游戏先手必胜，当且仅当顶点 $v$ 是图 $G$ 的最大匹配关键点，也就是说，在图 $G$ 的所有最大匹配中，顶点 $v$ 都是匹配点．
+???+ note "Định lý"
+    Trò chơi tất thắng cho người đi trước khi và chỉ khi đỉnh $v$ là đỉnh thiết yếu trong cặp ghép cực đại của đồ thị $G$, nói cách khác, trong mọi cặp ghép cực đại của đồ thị $G$, đỉnh $v$ đều là đỉnh được ghép.
 
-??? note "证明"
-    首先，设顶点 $v$ 是图 $G$ 的最大匹配关键点．设 $G$ 的一个最大匹配为 $M$．此时，先手可以将局面移动到在 $M$ 中与顶点 $v$ 匹配的顶点 $u$．由于顶点 $v$ 出现在所有图 $G$ 的最大匹配中，所以，残余图 $G'$ 的最大匹配的大小至多是 $|M|-1$；而且将 $M$ 去掉边 $(u,v)$ 就能得到图 $G'$ 的一个大小为 $|M|-1$ 的匹配 $M'$：结合这两点就知道，$M'$ 是图 $G'$ 的一个最大匹配．但是，后手玩家所处的局面中，顶点 $u$ 并不是匹配 $M'$ 的一个匹配点．因此，后手玩家必然处于一个必败状态．
+??? note "Chứng minh"
+    Trước tiên, giả sử đỉnh $v$ là đỉnh thiết yếu trong cặp ghép cực đại của đồ thị $G$. Gọi một cặp ghép cực đại của $G$ là $M$. Lúc này, người đi trước có thể chuyển thế cờ đến đỉnh $u$ được ghép với đỉnh $v$ trong $M$. Do đỉnh $v$ xuất hiện trong mọi cặp ghép cực đại của đồ thị $G$, nên kích thước cặp ghép cực đại của đồ thị phần dư $G'$ tối đa là $|M|-1$; hơn nữa, bỏ cạnh $(u,v)$ khỏi $M$ sẽ thu được một cặp ghép $M'$ có kích thước $|M|-1$ của đồ thị $G'$: kết hợp hai điều này ta biết được $M'$ là một cặp ghép cực đại của đồ thị $G'$. Tuy nhiên, trong thế cờ mà người đi sau đối mặt, đỉnh $u$ không phải là một đỉnh được ghép của cặp ghép $M'$. Do đó, người đi sau tất yếu rơi vào một trạng thái tất bại.
     
-    反过来，假设存在最大匹配 $M$ 使得 $v$ 是未匹配点．由于 $M$ 不含顶点 $v$，它也是残余图 $G'$ 的一个最大匹配；因此，$G'$ 的任何最大匹配 $N$ 都是 $G$ 的一个不含顶点 $v$ 的最大匹配．与顶点 $v$ 相邻的顶点 $u$ 一定是 $N$ 的匹配点；否则，就可以将边 $(u,v)$ 添加到 $N$ 中，得到 $G$ 的一个更大的匹配．这说明 $u$ 是 $G'$ 的最大匹配关键点．因此，无论先手怎么选择，后手都处于一个必胜状态．
+    Ngược lại, giả sử tồn tại cặp ghép cực đại $M$ sao cho $v$ là đỉnh chưa được ghép. Do $M$ không chứa đỉnh $v$, nó cũng là một cặp ghép cực đại của đồ thị phần dư $G'$; do đó, bất kỳ cặp ghép cực đại $N$ nào của $G'$ đều là một cặp ghép cực đại không chứa đỉnh $v$ của $G$. Đỉnh $u$ kề với đỉnh $v$ chắc chắn là đỉnh được ghép của $N$; nếu không, ta có thể thêm cạnh $(u,v)$ vào $N$ để thu được một cặp ghép lớn hơn của $G$. Điều này chứng tỏ $u$ là đỉnh thiết yếu trong cặp ghép cực đại của $G'$. Vì vậy, bất kể người đi trước chọn thế nào, người đi sau đều ở trong trạng thái tất thắng.
 
-求出二分图最大匹配关键点的算法详见 [二分图最大匹配页面](../../graph/graph-matching/bigraph-match.md#最大匹配关键点)．
+Thuật toán tìm các đỉnh thiết yếu trong cặp ghép cực đại của đồ thị hai phía xem tại [trang Cặp ghép cực đại trên đồ thị hai phía](../../graph/graph-matching/bigraph-match.md#最大匹配关键点).
 
-另外，二分图博弈还有一个变体：
+Ngoài ra, trò chơi trên đồ thị hai phía còn có một biến thể:
 
-???+ abstract "二分图博弈的变体"
-    设 $G=(V,E)$ 是一个无向图，且图的每个顶点上都放置了一枚石子．两名玩家轮流行动取走石子．游戏开始时，先手玩家可以取走任何一枚石子；后续的回合中，每名玩家取走石子的顶点必须与上一回合中对方取走石子的顶点相邻．最先无法取走石子的玩家输掉游戏．
+???+ abstract "Biến thể của trò chơi trên đồ thị hai phía"
+    Cho $G=(V,E)$ là một đồ thị vô hướng, và trên mỗi đỉnh của đồ thị đều đặt một viên sỏi. Hai người chơi luân phiên hành động lấy sỏi. Khi bắt đầu trò chơi, người đi trước có thể lấy đi một viên sỏi bất kỳ; trong các lượt tiếp theo, đỉnh mà mỗi người chơi lấy sỏi bắt buộc phải kề với đỉnh mà đối phương đã lấy sỏi ở lượt trước. Người chơi đầu tiên không thể lấy sỏi sẽ thua trò chơi.
 
-显然，这个变体相当于在前文所述二分图博弈中，让先手玩家选择初始局面，然后从后手玩家开始二分图博弈．因此，这个变体中，先手玩家必败，当且仅当每个顶点都是最大匹配关键点，亦即图 $G$ 存在 [完美匹配](../../graph/graph-matching/graph-match.md#定义)．
+Hiển nhiên, biến thể này tương đương với việc trong trò chơi trên đồ thị hai phía nêu trên, để người đi trước chọn thế cờ ban đầu, sau đó bắt đầu trò chơi trên đồ thị hai phía từ người đi sau. Do đó, trong biến thể này, người đi trước tất bại khi và chỉ khi mọi đỉnh đều là đỉnh thiết yếu trong cặp ghép cực đại, tức là đồ thị $G$ tồn tại [cặp ghép hoàn hảo](../../graph/graph-matching/graph-match.md#定义).
 
-## 反常 Nim 游戏
+## Trò chơi Nim ngược
 
-本节讨论反常 Nim 游戏的求解．
+Mục này thảo luận về cách giải trò chơi Nim ngược (Misère Nim).
 
-???+ abstract "反常 Nim 游戏"
-    共有 $n$ 堆石子，第 $i$ 堆有 $a_i$ 枚石子．两名玩家轮流取走任意一堆中的任意多枚石子，但不能不取．取走最后一枚石子的玩家失败．
+???+ abstract "Trò chơi Nim ngược"
+    Có $n$ đống sỏi, đống thứ $i$ có $a_i$ viên sỏi. Hai người chơi luân phiên lấy đi một số lượng viên sỏi tùy ý từ một đống bất kỳ, nhưng không được phép không lấy. Người lấy được viên sỏi cuối cùng sẽ thua.
 
-对此，有如下结论：
+Về trò chơi này, có kết luận sau:
 
-???+ note "定理"
-    反常 Nim 游戏中，状态 $(a_1,a_2,\cdots,a_n)$ 是必败状态 $\mathcal P$，当且仅当
+???+ note "Định lý"
+    Trong trò chơi Nim ngược, trạng thái $(a_1,a_2,\cdots,a_n)$ là trạng thái tất bại $\mathcal P$ khi và chỉ khi
     
-    1.  存在 $i$ 使得 $a_i>1$，且 Nim 和 $a_1\oplus a_2\oplus\cdots\oplus a_n=0$，或者
-    2.  对于所有 $i$ 都有 $a_i\le 1$，且剩余的非空石子堆数是奇数．
+    1. Tồn tại $i$ sao cho $a_i>1$, và Tổng Nim $a_1\oplus a_2\oplus\cdots\oplus a_n=0$, hoặc
+    2. Với mọi $i$ đều có $a_i\le 1$, và số đống sỏi khác rỗng còn lại là số lẻ.
 
-??? note "证明"
-    由于无法操作是先手必胜态 $\mathcal N$，所以，可以归纳地证明，如果每堆石子都至多一枚，那么非空石子堆数是奇数就对应着先手必败态 $\mathcal P$，非空石子堆数是偶数就对应着先手必胜态 $\mathcal N$．
+??? note "Chứng minh"
+    Do không thể thao tác là trạng thái tất thắng cho người đi trước $\mathcal N$, nên có thể chứng minh quy nạp rằng nếu mỗi đống sỏi đều có tối đa một viên, thì số đống sỏi khác rỗng là số lẻ tương ứng với trạng thái tất bại $\mathcal P$, còn số đống sỏi khác rỗng là số chẵn tương ứng với trạng thái tất thắng $\mathcal N$.
     
-    接下来，考察有些堆石子的数量严格大于 $1$ 的情况．
+    Tiếp theo, khảo sát trường hợp có một số đống sỏi có số lượng lớn hơn nghiêm ngặt $1$.
     
-    情形 A：如果只有一堆石子的数量严格大于 $1$，那么，此时 Nim 和一定不为 $0$．而且，先手玩家可以选择转移到全部堆的石子数量均不超过 $1$ 的局面，并且可以控制剩余的非空石子堆数的奇偶性．因此，此时为先手必胜态 $\mathcal N$．
+    Trường hợp A: Nếu chỉ có một đống sỏi có số lượng lớn hơn nghiêm ngặt $1$, khi đó Tổng Nim chắc chắn khác $0$. Hơn nữa, người đi trước có thể chọn chuyển sang thế cờ mà số lượng sỏi ở tất cả các đống đều không vượt quá $1$, và có thể khống chế tính chẵn lẻ của số đống sỏi khác rỗng còn lại. Do đó, lúc này là trạng thái tất thắng $\mathcal N$.
     
-    情形 B：现在，有不止一堆石子的数量严格大于 $1$，那么，无论怎么操作，下一个局面中，都至少有一堆石子的数量严格大于 $1$．根据归纳假设，下一局面中，先手必败对应着 Nim 和为零，先手必胜对应着 Nim 和不为零．这与正常 Nim 游戏的归纳假设完全相同．因此，重复 Nim 游戏的论证，就能知道，当前局面同样符合 Nim 和为零对应先手必败状态的结论．
+    Trường hợp B: Hiện tại, có nhiều hơn một đống sỏi có số lượng lớn hơn nghiêm ngặt $1$, khi đó, bất kể thao tác thế nào, trong thế cờ tiếp theo đều có ít nhất một đống sỏi có số lượng lớn hơn nghiêm ngặt $1$. Theo giả thiết quy nạp, trong thế cờ tiếp theo, tất bại tương ứng với Tổng Nim bằng không, tất thắng tương ứng với Tổng Nim khác không. Điều này hoàn toàn giống với giả thiết quy nạp của trò chơi Nim thông thường. Do đó, lặp lại lập luận của trò chơi Nim, ta biết được thế cờ hiện tại cũng tuân theo kết luận Tổng Nim bằng không tương ứng với trạng thái tất bại cho người đi trước.
 
-## 有向图游戏
+## Trò chơi trên đồ thị có hướng
 
-本文讨论的公平组合游戏，要求同一局面不能出现两次，也不存在平局的可能性．因此，对应的博弈图总是有向无环图．本节放宽了这一限制，讨论如何在一般的有向图上判定各个状态是先手必胜、先手必败或平局．
+Các trò chơi tổ hợp công bằng được thảo luận trong bài viết này yêu cầu cùng một thế cờ không thể xuất hiện hai lần, và cũng không có khả năng hòa. Do đó, đồ thị trò chơi tương ứng luôn là đồ thị có hướng không chu trình. Mục này nới lỏng hạn chế đó, thảo luận cách phán đoán từng trạng thái trên một đồ thị có hướng tổng quát là tất thắng cho người đi trước, tất bại cho người đi trước hay hòa.
 
-有向图游戏的规则和其他的公平组合游戏大体一致：从起始状态出发，轮流沿着有向图的边移动一步，直到无路可走．根据游戏是正常规则还是反常规则，无法移动的玩家分别是败者和胜者．在这样的游戏里，每个状态的胜负情况共有三种可能性：先手必胜、先手必败、平局．平局中游戏永远不会终止．尽管稍微复杂一些，但是关于必败状态和必胜状态的 [引理](#博弈图和状态) 依然成立，而剩下的状态就是平局状态：
+Quy tắc của trò chơi trên đồ thị có hướng về cơ bản giống với các trò chơi tổ hợp công bằng khác: xuất phát từ trạng thái ban đầu, luân phiên di chuyển một bước dọc theo cạnh của đồ thị có hướng, cho đến khi hết đường đi. Tùy theo trò chơi tuân theo quy tắc thông thường hay quy tắc ngược, người chơi không thể di chuyển lần lượt là người thua hoặc người thắng. Trong trò chơi như vậy, tình huống thắng thua của mỗi trạng thái có tổng cộng ba khả năng: tất thắng cho người đi trước, tất bại cho người đi trước, hòa. Trong thế hòa, trò chơi không bao giờ kết thúc. Mặc dù phức tạp hơn một chút, nhưng [Bổ đề](#博弈图和状态) về trạng thái tất bại và trạng thái tất thắng vẫn đúng, và các trạng thái còn lại chính là trạng thái hòa:
 
--   如果一个状态有后继状态，那么它先手必胜，当且仅当后继状态之一是必败状态；
--   如果一个状态有后继状态，那么它先手必败，当且仅当所有后继状态都是必胜状态；
--   如果一个状态无法分类为必胜状态和必败状态，那么它就是平局状态．
+- Nếu một trạng thái có trạng thái kế tiếp, thì nó tất thắng cho người đi trước khi và chỉ khi một trong các trạng thái kế tiếp là trạng thái tất bại;
+- Nếu một trạng thái có trạng thái kế tiếp, thì nó tất bại cho người đi trước khi và chỉ khi tất cả các trạng thái kế tiếp đều là trạng thái tất thắng;
+- Nếu một trạng thái không thể phân loại thành trạng thái tất thắng hoặc trạng thái tất bại, thì nó chính là trạng thái hòa.
 
-要将所有状态分类为这三种状态，只需要采用类似 [拓扑排序](../../graph/topo.md) 的思路：
+Để phân loại tất cả các trạng thái thành ba trạng thái này, chỉ cần áp dụng ý tưởng tương tự như [Sắp xếp Topo](../../graph/topo.md):
 
-1.  初始化时，记录所有状态的出度，将所有出度为零的状态压入队列，并根据游戏是正常规则或是反常规则分别设为必败状态或必胜状态．
-2.  弹出队首状态．如果是必败状态，则将所有尚未判断的前驱状态设为必胜状态；否则，当前状态是必胜状态，将它的所有前驱状态的出度减一，并将出度为零的前驱状态设为必败状态．将可以判断是必胜或必败状态的前驱状态压入队列．
-3.  算法在队列为空时终止．尚未判断为必胜或必败状态的状态均为平局状态．
+1. Khi khởi tạo, ghi nhận bậc ra của tất cả các trạng thái, đẩy tất cả các trạng thái có bậc ra bằng không vào hàng đợi, và tùy theo trò chơi là quy tắc thông thường hay quy tắc ngược mà gán lần lượt là trạng thái tất bại hoặc trạng thái tất thắng.
+2. Lấy trạng thái ở đầu hàng đợi ra. Nếu là trạng thái tất bại, thì gán tất cả các trạng thái tiền nhiệm chưa được xác định của nó là trạng thái tất thắng; ngược lại, trạng thái hiện tại là trạng thái tất thắng, giảm bậc ra của tất cả các trạng thái tiền nhiệm của nó đi một, và gán các trạng thái tiền nhiệm có bậc ra bằng không là trạng thái tất bại. Đẩy các trạng thái tiền nhiệm đã có thể xác định là trạng thái tất thắng hoặc tất bại vào hàng đợi.
+3. Thuật toán kết thúc khi hàng đợi rỗng. Các trạng thái chưa được xác định là trạng thái tất thắng hoặc tất bại đều là trạng thái hòa.
 
-这一算法可以在 $O(|V|+|E|)$ 时间内将所有状态分类．
+Thuật toán này có thể phân loại tất cả các trạng thái trong thời gian $O(|V|+|E|)$.
 
-## 例题
+## Bài tập ví dụ
 
-本节讨论一些典型的例题．
+Mục này thảo luận một số bài tập ví dụ điển hình.
 
 ???+ example "[Luogu P2148 \[SDOI2009\] E&D](https://www.luogu.com.cn/problem/P2148)"
-    有 $2n$ 堆石子．对于 $k=1,2,\cdots,n$，石子堆 $2k-1$ 和 $2k$ 分为一组．两名玩家轮流操作，每次选择一组石子堆，将其中一堆移走，并将另一堆分为非空的两堆，放到该组石子堆所在的两个位置．如果所有石子堆都只有一枚石子，当前玩家就没有合法操作，输掉游戏．给定每堆石子的数量 $\{a_i\}_{i=1}^{2n}$，问是否为先手必胜状态．
+    Có $2n$ đống sỏi. Với $k=1,2,\cdots,n$, đống sỏi $2k-1$ và $2k$ được chia thành một cặp. Hai người chơi luân phiên thao tác, mỗi lần chọn một cặp đống sỏi, bỏ đi một đống trong đó, và chia đống còn lại thành hai đống khác rỗng, đặt vào hai vị trí của cặp đống sỏi đó. Nếu tất cả các đống sỏi đều chỉ có một viên sỏi, người chơi hiện tại sẽ không có thao tác hợp lệ và thua trò chơi. Cho số lượng viên sỏi mỗi đống $\{a_i\}_{i=1}^{2n}$, hỏi trạng thái ban đầu có phải là tất thắng cho người đi trước hay không.
 
-??? note "解答"
-    显然，不同组石子堆的游戏相互独立，所以，只要计算每组游戏的 SG 函数值，就能计算出整个游戏的 SG 值，进而判断是否为必胜状态．关键在于如何计算每组石子堆的 SG 函数值．这并不容易．解决这类博弈论问题的常见思路是打表．设一组石子堆中石子数量分别为 $(i,j)$ 时，SG 值为 $f(i,j)$．那么，写一个暴力打表的程序，就得到如下结果：
+??? note "Lời giải"
+    Hiển nhiên, trò chơi của các cặp đống sỏi khác nhau là độc lập với nhau, nên chỉ cần tính giá trị hàm SG của từng cặp trò chơi, là có thể tính được giá trị SG của toàn bộ trò chơi, từ đó phán đoán xem có phải là trạng thái tất thắng hay không. Mấu chốt nằm ở việc làm thế nào để tính giá trị hàm SG của mỗi cặp đống sỏi. Điều này không dễ. Hướng tiếp cận phổ biến để giải các bài toán lý thuyết trò chơi loại này là viết chương trình thử để lập bảng giá trị. Gọi giá trị SG khi số lượng sỏi trong một cặp đống sỏi lần lượt là $(i,j)$ là $f(i,j)$. Khi đó, viết một chương trình vét cạn để lập bảng, ta thu được kết quả như sau:
     
     ```text
     0 1 0 2 0 1 0 3 0 1 0 2 0 1 0 4 
@@ -567,7 +567,7 @@ $$
     4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4
     ```
     
-    这个表很具有规律性．有一个简单的观察：表格分成若干个 $2\times 2$ 的矩阵，且左上角处总是 $0$，而其余三个值总是一样的．于是，不妨将这个表格压缩，将每个 $2\times 2$ 的矩阵都压缩为除了左上角之外那个共同的数值：
+    Bảng này có tính quy luật rất cao. Có một quan sát đơn giản: bảng được chia thành nhiều ma trận $2\times 2$, và ở góc trên bên trái luôn là $0$, còn ba giá trị còn lại luôn giống nhau. Thế là, ta có thể nén bảng này lại, nén mỗi ma trận $2\times 2$ thành giá trị chung ngoài góc trên bên trái:
     
     ```text
     1 2 1 3 1 2 1 4 
@@ -580,7 +580,7 @@ $$
     4 4 4 4 4 4 4 4 
     ```
     
-    可以发现，这个压缩的表格是前面完整表格相同位置的值加一．其实问题已经解决了．设下标从 $0$ 开始，那么表格中 $(i,j)$ 处的值 $g(i,j)$ 可以由如下递推公式给出：
+    Có thể phát hiện rằng bảng đã nén này chính là giá trị ở cùng vị trí trong bảng đầy đủ phía trước cộng thêm một. Thực ra bài toán đã được giải quyết. Giả sử chỉ số bắt đầu từ $0$, khi đó giá trị tại $(i,j)$ trong bảng $g(i,j)$ có thể được cho bởi công thức truy hồi sau:
     
     $$
     g(i,j) =
@@ -590,41 +590,41 @@ $$
     \end{cases}
     $$
     
-    要求的 SG 函数 $f(i,j)=g(i-1,j-1)$．利用这一递推公式，算法可以在 $O(\log\max\{i,j\})$ 时间内求出 $f(i,j)$ 的取值．
+    Hàm SG cần tìm là $f(i,j)=g(i-1,j-1)$. Sử dụng công thức truy hồi này, thuật toán có thể tính được giá trị của $f(i,j)$ trong thời gian $O(\log\max\{i,j\})$.
     
-    当然，可以通过简单的归纳法得到 $g(i,j)$ 其实就是将 $i$ 和 $j$ 反复同时除以 $2$ 得到两个偶数的最少次数．换句话说，它就是 $i$ 与 $j$ 的按位或中末尾连续 $1$ 的个数．由此，也可以直接利用 `__builtin_ctz(~(i | j))` 算出该值．
+    Tất nhiên, thông qua phép quy nạp đơn giản, ta có thể thấy $g(i,j)$ thực chất là số lần ít nhất để chia đồng thời $i$ và $j$ cho $2$ lặp đi lặp lại nhằm thu được hai số chẵn. Nói cách khác, nó chính là số lượng bit $1$ liên tiếp ở cuối trong phép OR theo bit của $i$ và $j$. Từ đó, cũng có thể dùng trực tiếp `__builtin_ctz(~(i | j))` để tính ra giá trị này.
     
-    这类题目中，只要通过打表观察的方法得到 SG 函数表达式，它都很容易通过归纳法证明，因而解题的关键在于以某种形式获得这些结论而非推导．例如，已知结论后，本题中的递推关系可以归纳证明如下．设 $S_k$ 为将 $k$ 枚石子分成非空的两堆能得到的局面的 SG 值集合，那么，$f(i,j) = \operatorname{mex}(S_i \cup S_j)$．故而，$S_k$ 有递推关系：
+    Trong các bài toán loại này, chỉ cần tìm được biểu thức hàm SG thông qua phương pháp lập bảng quan sát, thì nó đều rất dễ chứng minh bằng quy nạp, do đó mấu chốt để giải bài nằm ở việc thu được các kết luận này bằng một hình thức nào đó chứ không phải suy diễn. Ví dụ, sau khi đã biết kết luận, quan hệ truy hồi trong bài toán này có thể được chứng minh quy nạp như sau. Gọi $S_k$ là tập hợp các giá trị SG của các thế cờ có thể thu được khi chia $k$ viên sỏi thành hai đống khác rỗng, khi đó, $f(i,j) = \operatorname{mex}(S_i \cup S_j)$. Do vậy, $S_k$ có quan hệ truy hồi:
     
     $$
     S_k = \{\operatorname{mex}(S_i \cup S_j) : i + j = k,~i,j\in\mathbf N_+\}.
     $$
     
-    需要证明的是，$d\in S_k$ 当且仅当 $(k-1)$ 的二进制表示中第 $d$ 位（最低位是第 $0$ 位）是 $1$．
+    Điều cần chứng minh là $d\in S_k$ khi và chỉ khi bit thứ $d$ (bit thấp nhất là bit thứ $0$) trong biểu diễn nhị phân của $(k-1)$ là $1$.
     
-    利用数学归纳法．归纳起点 $S_1=\varnothing$ 显然成立．假设命题对小于 $k$ 的正整数都成立．那么，$d\in S_k$，当且仅当存在 $i,j\in\mathbf N_+$ 使得 $i+j=k$，$(i-1)$ 和 $(j-1)$ 两个数的第 $d$ 位均为 $0$，且对于每个 $d' < d$，两者的第 $d'$ 位至少有一个为 $1$．显然，存在这样一种拆分，当且仅当只考虑第 $0\sim d$ 位的部分，即模 $2^{d+1}$ 时，$(k-1)=(i-1)+(j-1)+1$ 的取值范围为 $[2^d,2^{d+1})$．这一条件就等价于 $(k-1)$ 的第 $d$ 位是 $1$．由此，归纳步骤成立．原命题得证．
+    Sử dụng quy nạp toán học. Cơ sở quy nạp $S_1=\varnothing$ hiển nhiên đúng. Giả sử mệnh đề đúng với các số nguyên dương nhỏ hơn $k$. Khi đó, $d\in S_k$ khi và chỉ khi tồn tại $i,j\in\mathbf N_+$ sao cho $i+j=k$, bit thứ $d$ của cả hai số $(i-1)$ và $(j-1)$ đều bằng $0$, và với mọi $d' < d$, bit thứ $d'$ của hai số đó có ít nhất một bit bằng $1$. Hiển nhiên, tồn tại một cách tách như vậy khi và chỉ khi chỉ xét phần các bit từ $0\sim d$, tức là theo modulo $2^{d+1}$, miền giá trị của $(k-1)=(i-1)+(j-1)+1$ là $[2^d,2^{d+1})$. Điều kiện này tương đương với việc bit thứ $d$ của $(k-1)$ là $1$. Từ đó, bước quy nạp đúng. Mệnh đề ban đầu được chứng minh.
 
-??? note "参考代码"
+??? note "Mã tham khảo"
     ```cpp
     --8<-- "docs/math/code/impartial-game/impartial-game-1.cpp"
     ```
 
-???+ example "[Luogu P5675 \[GZOI2017\] 取石子游戏](https://www.luogu.com.cn/problem/P5675)"
-    有 $n$ 堆石子，第 $i$ 堆有 $a_i$ 枚．两人玩 Nim 游戏．现在，可以任意指定若干堆石子作为初始局面，并指定其中一堆石子要求先手玩家首轮必须从中取走石子，但不能指定取走石子的数目．问有多少种指定方式，使得先手无法获得胜利．数据满足 $n,a_i\le 200$．
+???+ example "[Luogu P5675 \[GZOI2017\] Trò chơi lấy sỏi](https://www.luogu.com.cn/problem/P5675)"
+    Có $n$ đống sỏi, đống thứ $i$ có $a_i$ viên. Hai người chơi trò chơi Nim. Hiện tại, có thể chỉ định tùy ý một số đống sỏi làm thế cờ ban đầu, và chỉ định một đống sỏi trong số đó yêu cầu người chơi đi trước ở lượt đầu tiên bắt buộc phải lấy sỏi từ đống này, nhưng không được chỉ định số lượng viên sỏi lấy đi. Hỏi có bao nhiêu cách chỉ định sao cho người đi trước không thể giành chiến thắng. Dữ liệu thỏa mãn $n,a_i\le 200$.
 
-??? note "解答"
-    这类问题需要结合常见游戏的结论与其他知识求解．假设指定先手必须取走第 $i$ 堆石子，且指定的所有石子堆数量 Nim 和为 $v$，那么，先手无法获得胜利，当且仅当 $a_i \le a_i\oplus v$，也就是说，第 $i$ 堆石子数量 $a_i$ 不超过除第 $i$ 堆外剩余石子堆数量 Nim 和 $a_i\oplus v$．由于数据范围很小，直接枚举指定首轮取石子的堆；枚举到第 $i$ 堆时，剩余每个堆选或不选，得到不同 Nim 和的方案数可以通过 DP 计算出来，将最后得到的方案数中大于等于 $a_i$ 的部分加总起来即可．
+??? note "Lời giải"
+    Các bài toán loại này cần kết hợp kết luận của các trò chơi thường gặp với các kiến thức khác để giải. Giả sử chỉ định người đi trước bắt buộc phải lấy ở đống sỏi thứ $i$, và Tổng Nim của số lượng tất cả các đống sỏi được chỉ định là $v$, khi đó, người đi trước không thể giành chiến thắng khi và chỉ khi $a_i \le a_i\oplus v$, nói cách khác, số lượng sỏi $a_i$ của đống thứ $i$ không vượt quá Tổng Nim $a_i\oplus v$ của số lượng các đống sỏi còn lại ngoại trừ đống thứ $i$. Do giới hạn dữ liệu rất nhỏ, ta trực tiếp duyệt qua đống sỏi được chỉ định để lấy ở lượt đầu tiên; khi duyệt đến đống thứ $i$, mỗi đống còn lại chọn hoặc không chọn, số cách để thu được các Tổng Nim khác nhau có thể được tính bằng Quy hoạch động (DP), cộng tổng số cách thu được trong phần lớn hơn hoặc bằng $a_i$ lại là được.
 
-??? note "参考代码"
+??? note "Mã tham khảo"
     ```cpp
     --8<-- "docs/math/code/impartial-game/impartial-game-2.cpp"
     ```
 
-???+ example "[Luogu P2599 \[ZJOI2009\] 取石子游戏](https://www.luogu.com.cn/problem/P2599)"
-    有 $n$ 堆石子，第 $i$ 堆有 $a_i$ 枚．两人轮流取走石子，每次都只能从最左或最右的两堆中选择一堆取走任意枚石子，但不能不取．取走最后一枚石子的玩家胜利．问先手是否必胜．
+???+ example "[Luogu P2599 \[ZJOI2009\] Trò chơi lấy sỏi](https://www.luogu.com.cn/problem/P2599)"
+    Có $n$ đống sỏi, đống thứ $i$ có $a_i$ viên. Hai người chơi luân phiên lấy sỏi, mỗi lần chỉ có thể chọn một trong hai đống ở ngoài cùng bên trái hoặc ngoài cùng bên phải để lấy đi một số lượng viên sỏi tùy ý, nhưng không được phép không lấy. Người lấy được viên sỏi cuối cùng sẽ thắng. Hỏi người đi trước có tất thắng hay không.
 
-??? note "解答"
-    由于本题中并不存在相互独立的子游戏，所以这道题目原则上只用到 [判断必败和必胜状态的引理](#博弈图和状态)．从最简单的情形开始分析．当 $n\le 2$ 时，就是 Nim 游戏．当 $n \ge 3$ 时，问题变得复杂．但是，由于可操作的石子堆只能是两端的石子堆，不妨设它们中石子数量分别为 $x$ 和 $y$．进一步地，设 $f(x,y)$ 为先手必胜状态的指示函数，即先手必胜时 $f(x,y)=1$，否则 $f(x,y)=0$．容易发现，$f(x,y)$ 的取值满足递推关系：$f(x,y)=0$，当且仅当对于所有 $s < x$ 和 $t < y$ 都有 $f(x,t)=f(s,y)=1$．递推起点在 $x=0$ 或 $y=0$ 时，此时，游戏已经不足 $n$ 堆石子，需要进一步考虑中间石子堆的数量．因此，不妨暂时假设 $f(x,0)$ 和 $f(0,y)$ 是已知的，考虑如何从它们的取值推出所有 $f(x,y)$ 的取值．这并不困难．考虑下标集合为 $\mathbf N\times\mathbf N$ 的无穷大矩阵，求 $f(x,y)$ 相当于向里面填 $0$ 和 $1$，需要满足的条件是，每行和每列都至多一个 $0$，且如果同行和同列中之前的位置都没有出现过 $0$，该位置一定是 $0$．每行中 $0$ 的位置实际上定义了一个从行号 $x$ 到列号 $y$ 的函数．简单尝试几个例子（即打表）之后就可以发现，如果设使得 $f(x,0)=0$ 的唯一的 $x$ 是 $x_0$，使得 $f(0,y)=0$ 的唯一的 $y$ 是 $y_0$，那么，对于任何正整数 $x$，使得 $f(x,y)=0$ 成立的
+??? note "Lời giải"
+    Do trong bài này không tồn tại các trò chơi con độc lập với nhau, nên về nguyên tắc bài này chỉ sử dụng [bổ đề phán đoán trạng thái tất bại và tất thắng](#博弈图和状态). Bắt đầu phân tích từ những trường hợp đơn giản nhất. Khi $n\le 2$, đó chính là trò chơi Nim. Khi $n \ge 3$, bài toán trở nên phức tạp. Tuy nhiên, do các đống sỏi có thể thao tác chỉ có thể là hai đống ở hai đầu, không mất tính tổng quát đặt số lượng sỏi trong chúng lần lượt là $x$ và $y$. Sâu hơn nữa, đặt $f(x,y)$ là hàm chỉ thị trạng thái tất thắng cho người đi trước, tức là khi người đi trước tất thắng thì $f(x,y)=1$, ngược lại $f(x,y)=0$. Dễ dàng nhận thấy giá trị của $f(x,y)$ thỏa mãn quan hệ truy hồi: $f(x,y)=0$ khi và chỉ khi với mọi $s < x$ và $t < y$ đều có $f(x,t)=f(s,y)=1$. Điểm bắt đầu truy hồi là khi $x=0$ hoặc $y=0$, lúc này, trò chơi chỉ còn ít hơn $n$ đống sỏi, cần xét tiếp số lượng các đống sỏi ở giữa. Vì vậy, tạm thời giả sử $f(x,0)$ và $f(0,y)$ đã biết, xét xem làm thế nào để suy ra tất cả các giá trị $f(x,y)$ từ giá trị của chúng. Điều này không khó. Xét ma trận vô hạn có tập chỉ số là $\mathbf N\times\mathbf N$, việc tìm $f(x,y)$ tương đương với việc điền $0$ và $1$ vào trong đó, điều kiện cần thỏa mãn là mỗi hàng và mỗi cột có tối đa một số $0$, và nếu các vị trí trước đó trong cùng hàng và cùng cột đều chưa từng xuất hiện số $0$, thì vị trí đó chắc chắn là $0$. Vị trí của số $0$ trong mỗi hàng thực chất định nghĩa một hàm từ chỉ số hàng $x$ đến chỉ số cột $y$. Sau khi thử đơn giản vài ví dụ (tức lập bảng), có thể phát hiện ra rằng nếu đặt $x_0$ là $x$ duy nhất sao cho $f(x,0)=0$, và đặt $y_0$ là $y$ duy nhất sao cho $f(0,y)=0$, thì với bất kỳ số nguyên dương $x$ nào, giá trị $y$ sao cho $f(x,y)=0$ là
     
     $$
     y = \begin{cases}
@@ -635,69 +635,69 @@ $$
     \end{cases}
     $$
     
-    也就是说，只要知道 $x_0$ 和 $y_0$，就可以在 $O(1)$ 时间内计算出任意 $f(x,y)$ 的值，判断当前状态是否为先手必胜状态．而 $x_0$ 和 $y_0$ 可以递归计算．例如，$x_0$ 是使得 $f(x,0)=0$ 的唯一解，但同时，$f(x,0)$ 的取值可以通过移除最右侧石子堆后，只考虑剩下的 $n-1$ 堆石子来计算；也就是说，只考虑前 $n-1$ 堆石子，同样可以计算一个 $f_{1,n-1}(x,y)$，那么，显然有 $f(x,0)=f_{1,n-1}(x,a_{n-1})$；类似地，移除最左侧石子堆并计算得出 $f_{2,n}(x,y)$ 后，就得到 $f(0,y)=f_{2,n}(a_2,y)$．当然，内层的函数 $f_{1,n-1}(x,y)$ 和 $f_{2,n}(x,y)$ 的计算依赖于更内层的函数．这是典型的 [区间 DP](../../dp/interval.md)．每层只需要维护相应函数的 $x_0$ 和 $y_0$ 即可．
+    Nói cách khác, chỉ cần biết $x_0$ và $y_0$, ta có thể tính được giá trị của $f(x,y)$ bất kỳ trong thời gian $O(1)$, phán đoán trạng thái hiện tại có phải là trạng thái tất thắng cho người đi trước hay không. Còn $x_0$ và $y_0$ có thể được tính đệ quy. Ví dụ, $x_0$ là nghiệm duy nhất làm cho $f(x,0)=0$, nhưng đồng thời, giá trị của $f(x,0)$ có thể được tính bằng cách bỏ đi đống sỏi ngoài cùng bên phải, chỉ xét $n-1$ đống sỏi còn lại; nói cách khác, chỉ xét $n-1$ đống sỏi đầu tiên, cũng có thể tính được một hàm $f_{1,n-1}(x,y)$, khi đó hiển nhiên có $f(x,0)=f_{1,n-1}(x,a_{n-1})$; tương tự, sau khi bỏ đi đống sỏi ngoài cùng bên trái và tính được $f_{2,n}(x,y)$, ta thu được $f(0,y)=f_{2,n}(a_2,y)$. Tất nhiên, việc tính toán các hàm lớp trong $f_{1,n-1}(x,y)$ và $f_{2,n}(x,y)$ phụ thuộc vào các hàm ở lớp trong hơn nữa. Đây là [Quy hoạch động khoảng](../../dp/interval.md) điển hình. Mỗi tầng chỉ cần duy trì $x_0$ và $y_0$ của hàm tương ứng là được.
 
-??? note "参考代码"
+??? note "Mã tham khảo"
     ```cpp
     --8<-- "docs/math/code/impartial-game/impartial-game-3.cpp"
     ```
 
-## 习题
+## Bài tập luyện tập
 
-首先是一些模板题．它们是对本页面的结论的简单应用：
+Đầu tiên là một số bài tập mẫu. Chúng là các ứng dụng đơn giản của các kết luận trong trang này:
 
--   [Luogu P2197【模板】Nim 游戏](https://www.luogu.com.cn/problem/P2197)
--   [Luogu P2252 \[SHOI2002\] 取石子游戏](https://www.luogu.com.cn/problem/P2252)
--   [Luogu P2594 \[ZJOI2009\] 染色游戏](https://www.luogu.com.cn/problem/P2594)
--   [Luogu P3185 \[HNOI2007\] 分裂游戏](https://www.luogu.com.cn/problem/P3185)
--   [Luogu P3480 \[POI 2009\] KAM-Pebbles](https://www.luogu.com.cn/problem/P3480)
--   [Luogu P4101 \[HEOI2014\] 人人尽说江南好](https://www.luogu.com.cn/problem/P4101)
--   [Luogu P4279 \[SHOI2008\] 小约翰的游戏](https://www.luogu.com.cn/problem/P4279)
--   [Luogu P6487 \[COCI 2010/2011 #4\] HRPA](https://www.luogu.com.cn/problem/P6487)
--   [Luogu P6560 \[SBCOI2020\] 时光的流逝](https://www.luogu.com.cn/problem/P6560)
--   [Luogu P7589 黑白棋（2021 CoE-II B）](https://www.luogu.com.cn/problem/P7589)
--   [AtCoder Regular Contest 168 B - Arbitrary Nim](https://atcoder.jp/contests/arc168/tasks/arc168_b)
+- [Luogu P2197【Mẫu】Trò chơi Nim](https://www.luogu.com.cn/problem/P2197)
+- [Luogu P2252 \[SHOI2002\] Trò chơi lấy sỏi](https://www.luogu.com.cn/problem/P2252)
+- [Luogu P2594 \[ZJOI2009\] Trò chơi tô màu](https://www.luogu.com.cn/problem/P2594)
+- [Luogu P3185 \[HNOI2007\] Trò chơi phân tách](https://www.luogu.com.cn/problem/P3185)
+- [Luogu P3480 \[POI 2009\] KAM-Pebbles](https://www.luogu.com.cn/problem/P3480)
+- [Luogu P4101 \[HEOI2014\] Mọi người đều khen Giang Nam đẹp](https://www.luogu.com.cn/problem/P4101)
+- [Luogu P4279 \[SHOI2008\] Trò chơi của Tiểu John](https://www.luogu.com.cn/problem/P4279)
+- [Luogu P6487 \[COCI 2010/2011 #4\] HRPA](https://www.luogu.com.cn/problem/P6487)
+- [Luogu P6560 \[SBCOI2020\] Dòng chảy thời gian](https://www.luogu.com.cn/problem/P6560)
+- [Luogu P7589 Cờ vây đen trắng (2021 CoE-II B)](https://www.luogu.com.cn/problem/P7589)
+- [AtCoder Regular Contest 168 B - Arbitrary Nim](https://atcoder.jp/contests/arc168/tasks/arc168_b)
 
-然后是一些思维性更强或更为综合的题目：
+Tiếp theo là một số bài tập đòi hỏi tư duy cao hơn hoặc mang tính tổng hợp hơn:
 
--   [Luogu P2490 \[SDOI2011\] 黑白棋](https://www.luogu.com.cn/problem/P2490)
--   [Luogu P3179 \[HAOI2015\] 数组游戏](https://www.luogu.com.cn/problem/P3179)
--   [Luogu P5363 \[SDOI2019\] 移动金币](https://www.luogu.com.cn/problem/P5363)
--   [Luogu P5970 \[POI 2016\] Nim z utrudnieniem](https://www.luogu.com.cn/problem/P5970)
--   [Luogu P6791 \[SNOI2020\] 取石子](https://www.luogu.com.cn/problem/P6791)
--   [Luogu P7864「EVOI-RD1」摘叶子](https://www.luogu.com.cn/problem/P7864)
--   [Luogu P8347「Wdoi-6」另一侧的月](https://www.luogu.com.cn/problem/P8347)
--   [AtCoder Grand Contest 002 E - Candy Piles](https://atcoder.jp/contests/agc002/tasks/agc002_e)
--   [AtCoder Grand Contest 010 F - Tree Game](https://atcoder.jp/contests/agc010/tasks/agc010_f)
--   [AtCoder Grand Contest 017 D - Game on Tree](https://atcoder.jp/contests/agc017/tasks/agc017_d)
--   [AtCoder Beginner Contest 278 G - Generalized Subtraction Game](https://atcoder.jp/contests/abc278/tasks/abc278_g)
--   [SPOJ COT3 - Combat on a tree](https://www.spoj.com/problems/COT3/)
--   [Codeforces 494 E. Sharti](https://codeforces.com/problemset/problem/494/E)
--   [Codeforces 1149 E. Election Promises](https://www.luogu.com.cn/problem/CF1149E)
--   [Codeforces 1451 F. Nullify The Matrix](https://codeforces.com/problemset/problem/1451/F)
--   [Codeforces 1704 F. Colouring Game](https://codeforces.com/problemset/problem/1704/F)
+- [Luogu P2490 \[SDOI2011\] Cờ đen trắng](https://www.luogu.com.cn/problem/P2490)
+- [Luogu P3179 \[HAOI2015\] Trò chơi mảng](https://www.luogu.com.cn/problem/P3179)
+- [Luogu P5363 \[SDOI2019\] Di chuyển đồng xu vàng](https://www.luogu.com.cn/problem/P5363)
+- [Luogu P5970 \[POI 2016\] Nim z utrudnieniem](https://www.luogu.com.cn/problem/P5970)
+- [Luogu P6791 \[SNOI2020\] Lấy sỏi](https://www.luogu.com.cn/problem/P6791)
+- [Luogu P7864「EVOI-RD1」Hái lá](https://www.luogu.com.cn/problem/P7864)
+- [Luogu P8347「Wdoi-6」Mặt trăng phía bên kia](https://www.luogu.com.cn/problem/P8347)
+- [AtCoder Grand Contest 002 E - Candy Piles](https://atcoder.jp/contests/agc002/tasks/agc002_e)
+- [AtCoder Grand Contest 010 F - Tree Game](https://atcoder.jp/contests/agc010/tasks/agc010_f)
+- [AtCoder Grand Contest 017 D - Game on Tree](https://atcoder.jp/contests/agc017/tasks/agc017_d)
+- [AtCoder Beginner Contest 278 G - Generalized Subtraction Game](https://atcoder.jp/contests/abc278/tasks/abc278_g)
+- [SPOJ COT3 - Combat on a tree](https://www.spoj.com/problems/COT3/)
+- [Codeforces 494 E. Sharti](https://codeforces.com/problemset/problem/494/E)
+- [Codeforces 1149 E. Election Promises](https://www.luogu.com.cn/problem/CF1149E)
+- [Codeforces 1451 F. Nullify The Matrix](https://codeforces.com/problemset/problem/1451/F)
+- [Codeforces 1704 F. Colouring Game](https://codeforces.com/problemset/problem/1704/F)
 
-最后是一些二分图博弈的题目．由于需要用到一些二分图匹配的算法，故将它们单独列出：
+Cuối cùng là một số bài tập về trò chơi trên đồ thị hai phía. Do cần sử dụng một số thuật toán cặp ghép trên đồ thị hai phía, nên chúng được liệt kê riêng:
 
--   [Luogu P4136 谁能赢呢？](https://www.luogu.com.cn/problem/P4136)
--   [Luogu P4617 \[COCI 2017/2018 #5\] Planinarenje](https://www.luogu.com.cn/problem/P4617)
--   [Luogu P4055 \[JSOI2009\] 游戏](https://www.luogu.com.cn/problem/P4055)
--   [Luogu P1971 \[NOI2011\] 兔兔与蛋蛋游戏](https://www.luogu.com.cn/problem/P1971)
--   [Codeforces 1147 F. Zigzag Game](https://codeforces.com/problemset/problem/1147/F)
+- [Luogu P4136 Ai có thể thắng?](https://www.luogu.com.cn/problem/P4136)
+- [Luogu P4617 \[COCI 2017/2018 #5\] Planinarenje](https://www.luogu.com.cn/problem/P4617)
+- [Luogu P4055 \[JSOI2009\] Trò chơi](https://www.luogu.com.cn/problem/P4055)
+- [Luogu P1971 \[NOI2011\] Trò chơi Thỏ và Trứng](https://www.luogu.com.cn/problem/P1971)
+- [Codeforces 1147 F. Zigzag Game](https://codeforces.com/problemset/problem/1147/F)
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
--   [（转载）Nim 游戏博弈（收集完全版）by exponent - 博客园](http://www.cnblogs.com/exponent/articles/2141477.html)
--   [\[组合游戏与博弈论\]【学习笔记】by Candy? - 博客园](https://www.cnblogs.com/candy99/p/6548836.html)
--   [Nim - Wikipedia](https://en.wikipedia.org/wiki/Nim)
--   [Sprague–Grundy theorem - Wikipedia](https://en.wikipedia.org/wiki/Sprague%E2%80%93Grundy_theorem)
--   [Nimber - Wikipedia](https://en.wikipedia.org/wiki/Nimber)
--   [Beatty Sequence - Wikipedia](https://en.wikipedia.org/wiki/Beatty_sequence)
--   [Games on arbitrary graphs - CP Algorithms](https://cp-algorithms.com/game_theory/games_on_graphs.html)
--   [算法学习笔记（74): 二分图博弈 by Pecco - 知乎](https://zhuanlan.zhihu.com/p/359334008)
--   Conway, John H. On numbers and games. AK Peters/CRC Press, 2000.
--   Berlekamp, Elwyn R., John H. Conway, and Richard K. Guy. Winning ways for your mathematical plays, volume 1-4. AK Peters/CRC Press, 2001-2004.
+- [(Chuyển đăng) Lý thuyết trò chơi Nim (Bản sưu tầm đầy đủ) by exponent - Cnblogs](http://www.cnblogs.com/exponent/articles/2141477.html)
+- [\[Trò chơi tổ hợp và Lý thuyết trò chơi\]【Ghi chép học tập】by Candy? - Cnblogs](https://www.cnblogs.com/candy99/p/6548836.html)
+- [Nim - Wikipedia](https://en.wikipedia.org/wiki/Nim)
+- [Sprague–Grundy theorem - Wikipedia](https://en.wikipedia.org/wiki/Sprague%E2%80%93Grundy_theorem)
+- [Nimber - Wikipedia](https://en.wikipedia.org/wiki/Nimber)
+- [Beatty Sequence - Wikipedia](https://en.wikipedia.org/wiki/Beatty_sequence)
+- [Games on arbitrary graphs - CP Algorithms](https://cp-algorithms.com/game_theory/games_on_graphs.html)
+- [Ghi chép học tập thuật toán (74): Trò chơi trên đồ thị hai phía by Pecco - Zhihu](https://zhuanlan.zhihu.com/p/359334008)
+- Conway, John H. On numbers and games. AK Peters/CRC Press, 2000.
+- Berlekamp, Elwyn R., John H. Conway, and Richard K. Guy. Winning ways for your mathematical plays, volume 1-4. AK Peters/CRC Press, 2001-2004.
 
-[^n-vs-p]: 「$\mathcal N$ 态」和「$\mathcal P$ 态」这两个名称分别表示「下一名玩家胜利」（Next player wins）和「前一名玩家胜利」（Previous player wins）．
+[^n-vs-p]: Hai tên gọi “trạng thái $\mathcal N$” và “trạng thái $\mathcal P$” lần lượt biểu thị “người chơi tiếp theo thắng” (Next player wins) và “người chơi trước đó thắng” (Previous player wins).
 
-[^more-sums]: 本文讨论的「和」都是 **长规则**（long rule）下的 **析取和**（disjunctive sum）．这也是最常见的一种游戏组合方式．除此之外，还有其他可能的游戏组合方式．关于它们的详细讨论，可以参考 Conway, John H. On numbers and games. AK Peters/CRC Press, 2000. 一书的第 14 章．
+[^more-sums]: Các phép “tổng” được thảo luận trong bài viết này đều là **tổng tách rời** (disjunctive sum) theo **quy tắc dài** (long rule). Đây cũng là cách tổ hợp trò chơi phổ biến nhất. Ngoài ra, còn có các cách tổ hợp trò chơi khác có thể có. Để biết thêm thảo luận chi tiết về chúng, có thể tham khảo Chương 14 của cuốn sách Conway, John H. On numbers and games. AK Peters/CRC Press, 2000.

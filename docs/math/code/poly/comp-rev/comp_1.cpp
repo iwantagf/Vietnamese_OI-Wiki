@@ -78,7 +78,7 @@ void TransposedInvFFT(uint a[], int n, const uint root[]) {
   Butterfly(a, n, root);
 }
 
-// 形式幂级数复合，求出 f(g) mod x^n 要求 g(0) = 0
+// Hợp chuỗi lũy thừa hình thức, tính f(g) mod x^n với điều kiện g(0) = 0
 std::vector<uint> FPSComp(std::vector<uint> f, std::vector<uint> g, int n) {
   assert(g.empty() || g[0] == 0);
   int N = 1;
@@ -162,7 +162,7 @@ std::vector<uint> TaylorShift(std::vector<uint> f, uint c) {
   return f;
 }
 
-// 多项式复合，求出 f(g) mod x^n
+// Hợp đa thức, tính f(g) mod x^n
 std::vector<uint> PolyComp(const std::vector<uint>& f,
                            const std::vector<uint>& g, int n) {
   if (g.empty() || g[0] == 0) return FPSComp(f, g, n);

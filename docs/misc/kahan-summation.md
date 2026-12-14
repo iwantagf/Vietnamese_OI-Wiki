@@ -1,28 +1,28 @@
-## 引入
+## Giới thiệu
 
-**Kahan 求和** 算法，又名补偿求和或进位求和算法，是一个用来 **降低有限精度浮点数序列累加值误差** 的算法．它主要用一个单独变量（常用变量名为 $c$）累积误差．
+Thuật toán **tổng Kahan** (Kahan summation), còn gọi là tổng bù (compensated summation) hay tổng nhớ (carry summation), là một thuật toán dùng để **giảm sai số khi tính tổng dãy số thực dấu phẩy động có độ chính xác hữu hạn**. Thuật toán này chủ yếu sử dụng một biến riêng biệt (thường đặt tên là $c$) để tích lũy sai số.
 
-该算法主要由 William Kahan 于 1960 年代发现．因为 Ivo Babuška 也曾独立提出了一个类似的算法，Kahan 求和算法又名为 Kahan–Babuška 求和算法．
+Thuật toán này chủ yếu được phát hiện bởi William Kahan vào thập niên 1960. Vì Ivo Babuška cũng từng đề xuất độc lập một thuật toán tương tự, nên thuật toán tổng Kahan còn có tên là thuật toán tổng Kahan–Babuška.
 
-## 舍入误差
+## Sai số làm tròn
 
-在计算机程序中，需要用有限位数近似表示实数，如今的大多数计算机都使用 [IEEE-754](https://en.wikipedia.org/wiki/IEEE_754) 规定的浮点数作这种近似表示．对于 $\frac{1}{3}$，由于有限位数无法精确表示它，因此在使用 IEEE-754 表示法时，必须四舍五入一部分数值（round）．这种 **舍入误差**（Rounding off error）是浮点计算的一个特征．
+Trong các chương trình máy tính, số thực cần được biểu diễn xấp xỉ bằng số lượng bit hữu hạn; ngày nay hầu hết máy tính đều sử dụng số dấu phẩy động theo chuẩn [IEEE-754](https://en.wikipedia.org/wiki/IEEE_754) để thực hiện biểu diễn xấp xỉ này. Với $\frac{1}{3}$, do số bit hữu hạn không thể biểu diễn chính xác giá trị này, nên khi sử dụng biểu diễn IEEE-754, bắt buộc phải làm tròn (round) một phần giá trị. Loại **sai số làm tròn** (Rounding off error) này là một đặc trưng của phép tính dấu phẩy động.
 
-在浮点加法计算中，交换律（commutativity）成立，但结合律（associativity）不成立．也就是说，$a+b = b+a$ 但 $(a+b)+c \neq a+(b+c)$．因此，计算浮点序列的和时，可以从左到右逐个累加，也可以在原有顺序上，将它们两两分成一对．第二种算法会相对较慢并需要更多内存，也常被一些语言的特定求和函数使用，但结果相对更准确．
+Trong phép cộng dấu phẩy động, tính chất giao hoán (commutativity) vẫn đúng, nhưng tính chất kết hợp (associativity) không còn đúng. Nói cách khác, $a+b = b+a$ nhưng $(a+b)+c \neq a+(b+c)$. Do đó, khi tính tổng một dãy số dấu phẩy động, ta có thể cộng dồn lần lượt từ trái sang phải, hoặc giữ nguyên thứ tự rồi ghép chúng thành từng cặp. Thuật toán thứ hai sẽ chậm hơn tương đối và cần nhiều bộ nhớ hơn, cũng thường được dùng bởi các hàm tính tổng đặc thù của một số ngôn ngữ, nhưng kết quả thu được lại chính xác hơn.
 
-为了得到更准确的浮点累加结果，我们需要使用 Kahan 求和算法．
+Để thu được kết quả cộng dồn dấu phẩy động chính xác hơn, chúng ta cần sử dụng thuật toán tổng Kahan.
 
-在计算 $S_{new}=S_{old}+a$（$a$ 为浮点序列的一个数值）时，定义实际计算加入 $S$ 的值为 $a_{eff}=S_{new}-S_{old}$, 如果 $a_{eff}$ 比 $a$ 大，则证明有向上舍入误差；如果 $a_{eff}$ 比 $a$ 小，则证明有向下舍入误差．则舍入误差定义为 $E_{roundoff} = a_{eff} - a$．那么用来纠正这部分舍入误差的值就为 $a-a_{eff}$, 即 $E_{roundoff}$ 的负值．定义 $c$ 是对丢失的低位进行运算补偿的变量，就可以得到 $c_{new} = c_{old} + (a - a_{eff})$．
+Khi tính $S_{new}=S_{old}+a$ (với $a$ là một giá trị trong dãy số dấu phẩy động), định nghĩa giá trị thực tế được cộng thêm vào $S$ là $a_{eff}=S_{new}-S_{old}$. Nếu $a_{eff}$ lớn hơn $a$, chứng tỏ có sai số làm tròn lên; nếu $a_{eff}$ nhỏ hơn $a$, chứng tỏ có sai số làm tròn xuống. Khi đó, sai số làm tròn được định nghĩa là $E_{roundoff} = a_{eff} - a$. Vậy giá trị dùng để hiệu chỉnh phần sai số làm tròn này là $a-a_{eff}$, tức giá trị đối của $E_{roundoff}$. Định nghĩa $c$ là biến dùng để bù lại phần bit thấp bị mất trong phép toán, ta thu được $c_{new} = c_{old} + (a - a_{eff})$.
 
-## 过程
+## Quy trình
 
-Kahan 求和算法主要用一个单独变量累积误差．如下方参考代码所示，$sum$ 为最终返回的累加结果．$c$ 是对丢失的低位进行运算补偿的变量（其被舍去的部分），也是 Kahan 求和算法中的必要变量．
+Thuật toán tổng Kahan chủ yếu sử dụng một biến riêng biệt để tích lũy sai số. Như trong mã tham khảo bên dưới, $sum$ là kết quả cộng dồn cuối cùng được trả về. $c$ là biến bù cho phần bit thấp bị mất (phần bị làm tròn bỏ đi), đồng thời là biến bắt buộc trong thuật toán tổng Kahan.
 
-因为 $sum$ 大，$y$ 小，所以 $y$ 的低位数丢失．$(t - sum)$ 抵消了 $y$ 的高阶部分，减去 $y$ 则会恢复负值（$y$ 的低阶部分）．因此代数值中 $c$ 始终为零．在下一轮迭代中，丢失的低位部分会被更新添加到 $y$．
+Do $sum$ lớn và $y$ nhỏ, nên các bit thấp của $y$ bị mất. Phép tính $(t - sum)$ triệt tiêu phần bậc cao của $y$, và khi trừ đi $y$ sẽ khôi phục lại giá trị âm của phần bậc thấp của $y$. Về mặt đại số, $c$ luôn bằng $0$. Ở vòng lặp tiếp theo, phần bit thấp bị mất đó sẽ được cập nhật và cộng thêm vào $y$.
 
-## 实现
+## Cài đặt
 
-??? note "参考代码"
+??? note "Mã tham khảo"
     ```cpp
     float kahanSum(vector<float> nums) {
       float sum = 0.0f;
@@ -37,23 +37,23 @@ Kahan 求和算法主要用一个单独变量累积误差．如下方参考代�
     }
     ```
 
-## 习题
+## Bài tập
 
-在 OI 中，Kahan 求和主要作为辅助工具存在，为计算结果提供误差更小的值．
+Trong OI, tổng Kahan chủ yếu đóng vai trò là công cụ hỗ trợ, giúp cung cấp giá trị có sai số nhỏ hơn cho kết quả tính toán.
 
-???+ note "例题 [CodeForces Contest 800 Problem A. Voltage Keepsake](https://codeforces.com/contest/800/problem/A)"
-    有 $n$ 个同时使用的设备．第 $i$ 个设备每秒使用 $a_{i}$ 单位的电量．这种用法是连续的．也就是说，在 $\lambda$ 秒内，设备将使用 $\lambda \times a_{i}$ 单位的电量．第 $i$ 个设备当前存储了 $b_{i}$ 单位的电量．所有设备都可以存储任意数量的电量．有一个可以插入任何单个设备的充电器．充电器每秒会为设备增加 $p$ 个单位的电量．这种充电是连续的．也就是说，如果将设备插入 $\lambda$ 秒，它将获得 $\lambda \times p$ 单位的电量．我们可以在任意时间单位内（包括实数）切换哪个设备正在充电（切换所需时间忽略不计）．求其中一个设备达到 $0$ 单位电量前，可以使用这些设备的最长时间．
+???+ note "Bài tập ví dụ [CodeForces Contest 800 Problem A. Voltage Keepsake](https://codeforces.com/contest/800/problem/A)"
+    Có $n$ thiết bị được sử dụng đồng thời. Thiết bị thứ $i$ tiêu thụ $a_{i}$ đơn vị điện năng mỗi giây. Việc tiêu thụ này diễn ra liên tục. Nói cách khác, trong $\lambda$ giây, thiết bị sẽ tiêu thụ $\lambda \times a_{i}$ đơn vị điện năng. Thiết bị thứ $i$ hiện đang lưu trữ $b_{i}$ đơn vị điện năng. Tất cả các thiết bị đều có thể lưu trữ lượng điện năng tùy ý. Có một bộ sạc có thể cắm vào bất kỳ thiết bị đơn lẻ nào. Bộ sạc sẽ bổ sung $p$ đơn vị điện năng mỗi giây cho thiết bị đó. Việc sạc này diễn ra liên tục. Nói cách khác, nếu cắm sạc vào thiết bị trong $\lambda$ giây, thiết bị sẽ nhận được $\lambda \times p$ đơn vị điện năng. Chúng ta có thể chuyển đổi thiết bị đang sạc tại bất kỳ đơn vị thời gian nào (bao gồm cả số thực), với thời gian chuyển đổi coi như không đáng kể. Hãy tìm thời gian tối đa có thể sử dụng các thiết bị này trước khi một trong số chúng cạn về $0$ đơn vị điện năng.
 
-???+ note "例题 [CodeForces Contest 504 Problem B. Misha and Permutations Summation](https://codeforces.com/problemset/problem/504/B)"
-    定义数字 $0, 1, \cdots, (n - 1)$ 的两个排列 $p$ 和 $q$ 的和为 $Perm((Ord(p)+Ord(q))\bmod n!)$，其中 $Perm(x)$ 是数字 $0, 1, \cdots, (n-1)$ 的第 $x$ 个字典排列（从零开始计数），$Ord(p)$ 是排列 $p$ 的字典序号．例如，$Perm(0) = (0, 1, \cdots , n - 2, n - 1)$，$Perm(n! - 1) = (n - 1, n-2,\cdots, 1,0)$．Misha 有两个排列 $p$ 和 $q$，找到它们的总和．
+???+ note "Bài tập ví dụ [CodeForces Contest 504 Problem B. Misha and Permutations Summation](https://codeforces.com/problemset/problem/504/B)"
+    Định nghĩa tổng của hai hoán vị $p$ và $q$ gồm các số $0, 1, \cdots, (n - 1)$ là $Perm((Ord(p)+Ord(q))\bmod n!)$, trong đó $Perm(x)$ là hoán vị thứ $x$ theo thứ tự từ điển (đánh số từ $0$) của các số $0, 1, \cdots, (n-1)$, còn $Ord(p)$ là số thứ tự từ điển của hoán vị $p$. Ví dụ, $Perm(0) = (0, 1, \cdots , n - 2, n - 1)$ và $Perm(n! - 1) = (n - 1, n-2,\cdots, 1,0)$. Misha có hai hoán vị $p$ và $q$, hãy tìm tổng của chúng.
 
-## 编程语言的求和
+## Phép tính tổng trong các ngôn ngữ lập trình
 
-Python 的标准库指定了精确舍入求和的 [fsum](https://docs.python.org/3/library/math.html#math.fsum) 函数可用于返回可迭代对象中值的准确浮点总和，它用 Shewchuk 算法跟踪多个中间部分和，避免精度损失．
+Thư viện chuẩn của Python cung cấp hàm tính tổng làm tròn chính xác [fsum](https://docs.python.org/3/library/math.html#math.fsum), có thể dùng để trả về tổng dấu phẩy động chính xác của các giá trị trong một đối tượng lặp (iterable); hàm này sử dụng thuật toán Shewchuk để theo dõi nhiều tổng bộ phận trung gian nhằm tránh mất độ chính xác.
 
-Julia 语言中，[sum](https://docs.julialang.org/en/v1/base/collections/#Base.sum) 函数的默认实现是成对求和，以获得高精度和良好的性能．同时外部库函数 [sum\_kbn](http://www.jlhub.com/julia/manual/en/function/sum_kbn) 为需要更高精度的情况提供了 Neumaier 变体的实现，具体可见 [KahanSummation.jl](https://github.com/JuliaMath/KahanSummation.jl)．
+Trong ngôn ngữ Julia, cài đặt mặc định của hàm [sum](https://docs.julialang.org/en/v1/base/collections/#Base.sum) là tính tổng theo cặp nhằm đạt độ chính xác cao và hiệu năng tốt. Đồng thời, hàm thư viện ngoài [sum\_kbn](http://www.jlhub.com/julia/manual/en/function/sum_kbn) cung cấp cài đặt của biến thể Neumaier cho các trường hợp cần độ chính xác cao hơn; chi tiết có thể xem tại [KahanSummation.jl](https://github.com/JuliaMath/KahanSummation.jl).
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
 1.  [Kahan\_summation\_algorithm - Wikipedia](https://en.wikipedia.org/wiki/Kahan_summation_algorithm)
 2.  [Kahan summation - Rosetta Code](https://rosettacode.org/wiki/Kahan_summation)

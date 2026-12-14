@@ -1,102 +1,102 @@
-算法竞赛中有时会用到 [随机化算法](../../misc/rand-technique.md)，这些算法的正确性与时空复杂度通常依赖于「某些随机事件发生的概率很小」这一前提．例如，快速排序的复杂度依赖于「所选的 `pivot` 元素几乎是最小或最大元素」这一事件较少发生．
+Trong lập trình thi đấu đôi khi ta sử dụng các [thuật toán ngẫu nhiên hóa](../../misc/rand-technique.md). Tính đúng đắn cũng như độ phức tạp thời gian và không gian của những thuật toán này thường phụ thuộc vào tiền đề rằng «xác suất xảy ra một số biến cố ngẫu nhiên nào đó là rất nhỏ». Ví dụ, độ phức tạp của thuật toán sắp xếp nhanh (Quick Sort) phụ thuộc vào việc biến cố «phần tử `pivot` được chọn gần như là phần tử nhỏ nhất hoặc lớn nhất» ít khi xảy ra.
 
-本文将简要介绍一些用于分析随机化算法的工具并给出几个简单应用的例子．
+Bài viết này sẽ giới thiệu sơ lược một số công cụ dùng để phân tích thuật toán ngẫu nhiên hóa và đưa ra vài ví dụ áp dụng đơn giản.
 
 ## Union Bound
 
-记 $A_1, \cdots, A_m$ 为随机事件，则
+Ký hiệu $A_1, \cdots, A_m$ là các biến cố ngẫu nhiên, khi đó
 
 $$
 P\left\{ \bigcup_{i=1}^m A_i \right\} \leq \sum_{i=1}^m P\{A_i\}
 $$
 
-即：一组事件中至少一个发生的概率，不超过每一个的发生概率之和．
+Tức là: xác suất để ít nhất một biến cố trong một nhóm các biến cố xảy ra không vượt quá tổng xác suất xảy ra của từng biến cố.
 
-实际上，这一结论还可以稍作加强：
+Thực tế, kết luận này còn có thể làm chặt hơn một chút:
 
--   一组事件中至少一者发生的概率，**不小于** 每一个的发生概率之和，减掉每两个同时发生的概率之和．
--   一组事件中至少一者发生的概率，**不超过** 每一个的发生概率之和，减掉每两个同时发生的概率之和，加上每三个同时发生的概率之和．
+-   Xác suất để ít nhất một biến cố xảy ra **không nhỏ hơn** tổng xác suất xảy ra của từng biến cố, trừ đi tổng xác suất xảy ra đồng thời của từng cặp hai biến cố.
+-   Xác suất để ít nhất một biến cố xảy ra **không vượt quá** tổng xác suất xảy ra của từng biến cố, trừ đi tổng xác suất xảy ra đồng thời của từng cặp hai biến cố, cộng với tổng xác suất xảy ra đồng thời của từng bộ ba biến cố.
 -   ……
 
-随着层数越来越多，交替出现的上界和下界也越来越紧．这一系列结论形式上类似容斥原理，证明过程也和容斥类似，这里略去．
+Khi số tầng tăng lên, các cận trên và cận dưới xuất hiện xen kẽ nhau cũng ngày càng chặt hơn. Chuỗi kết luận này có dạng tương tự như nguyên lý bao hàm - loại trừ, và quá trình chứng minh cũng tương tự bao hàm - loại trừ, xin được lược bỏ ở đây.
 
-## Markov 不等式
+## Bất đẳng thức Markov
 
-设 $X$ 是一个取值非负的随机变量，则对任意正实数 $a$ 有
+Giả sử $X$ là một biến ngẫu nhiên nhận giá trị không âm, khi đó với mọi số thực dương $a$, ta có
 
 $$
 P\{ X \geq a \} \leq \frac{EX}{a}
 $$
 
-事实上，由于 Markov 不等式本身并没有用到随机变量除期望外的与分布有关的任何信息，因此直接应用这个不等式得到的约束通常很松．
+Trên thực tế, vì bản thân bất đẳng thức Markov không sử dụng bất kỳ thông tin nào liên quan đến phân phối của biến ngẫu nhiên ngoài kỳ vọng, nên ràng buộc thu được khi áp dụng trực tiếp bất đẳng thức này thường rất lỏng.
 
-### 证明
+### Chứng minh
 
-记 $I$ 为事件 $X \geq a$ 的示性函数，则有
+Ký hiệu $I$ là hàm chỉ thị của biến cố $X \geq a$, khi đó ta có
 
 $$
 I \leq \frac{X}{a}
 $$
 
-进而
+Suy ra
 
 $$
 P\{ X \geq a \} = EI \leq E \left[ \frac{X}{a} \right] = \frac{EX}{a}
 $$
 
-## Chebyshev 不等式
+## Bất đẳng thức Chebyshev
 
-设 $X$ 是一随机变量，则对任意的 $a > 0$ 都有
+Giả sử $X$ là một biến ngẫu nhiên, khi đó với mọi $a > 0$ ta đều có
 
 $$
 P \{ |X - EX| \geq a \} \leq \frac{DX}{a^2}
 $$
 
-特别地，当 $a$ 取 $k\sigma$ 时有
+Đặc biệt, khi lấy $a = k\sigma$ thì ta có
 
 $$
 P \{ |X - EX| \geq k\sigma \} \leq \frac{1}{k^2}
 $$
 
-其中 $\sigma$ 是 $X$ 的标准差．
+trong đó $\sigma$ là độ lệch chuẩn của $X$.
 
-### 证明
+### Chứng minh
 
-由已知，有
+Từ giả thiết, ta có
 
 $$
 P \{ |X - EX| \geq a \} = P \{ (X - EX)^2 \geq a^2 \}
 $$
 
-注意到 $(X - EX)^2$ 非负，故由 Markov 不等式可知
+Lưu ý rằng $(X - EX)^2$ không âm, do đó theo bất đẳng thức Markov ta suy ra
 
 $$
 P \{ (X - EX)^2 \geq a^2 \} \leq \frac{E(X - EX)^2}{a^2} = \frac{DX}{a^2}
 $$
 
-## Chernoff 不等式
+## Bất đẳng thức Chernoff
 
-一般的 Chernoff 不等式可以从直接对随机变量 $\mathrm{e}^{tX}$ 应用 Markov 不等式得出：
+Bất đẳng thức Chernoff tổng quát có thể được suy ra trực tiếp bằng cách áp dụng bất đẳng thức Markov cho biến ngẫu nhiên $\mathrm{e}^{tX}$:
 
-设 $X$ 是一随机变量，则对任意的 $t > 0$ 都有
+Giả sử $X$ là một biến ngẫu nhiên, khi đó với mọi $t > 0$ ta đều có
 
 $$
 P\{ X \geq a \} = P\{ \mathrm{e}^{tX} \geq \mathrm{e}^{ta} \} \leq \frac{E \mathrm{e}^{tX}}{\mathrm{e}^{ta}}
 $$
 
-类似地，当 $t < 0$ 时有
+Tương tự, khi $t < 0$ ta có
 
 $$
 P\{ X \leq a \} = P\{ \mathrm{e}^{tX} \geq \mathrm{e}^{ta} \} \leq \frac{E \mathrm{e}^{tX}}{\mathrm{e}^{ta}}
 $$
 
-### Poisson 试验之和的 Chernoff 不等式
+### Bất đẳng thức Chernoff cho tổng các phép thử Poisson
 
-算法竞赛中涉及的随机变量通常没有那么「一般」，可以用概率论中的 Poisson 试验描述．
+Các biến ngẫu nhiên thường gặp trong lập trình thi đấu không quá «tổng quát» như vậy, mà có thể được mô tả bằng phép thử Poisson trong lý thuyết xác suất.
 
-所谓 Poisson 试验，是指只有两种可能结果的随机试验．
+Phép thử Poisson là phép thử ngẫu nhiên chỉ có hai kết quả có thể xảy ra.
 
-一次 Poisson 试验的结果可以用取值为 $0$ 或 $1$ 的随机变量 $X$ 刻画，其概率分布为
+Kết quả của một phép thử Poisson có thể được biểu diễn bởi biến ngẫu nhiên $X$ nhận giá trị $0$ hoặc $1$, với phân phối xác suất là
 
 $$
 P\{ X = i \} = \begin{cases}
@@ -105,125 +105,125 @@ P\{ X = i \} = \begin{cases}
 \end{cases}
 $$
 
-对于 Poisson 试验，我们有如下结论：
+Đối với phép thử Poisson, ta có kết luận sau:
 
-对于 $n$ 个独立的 Poisson 试验 $X_1, X_2, \cdots, X_n$，记 $X = \sum_{i=1}^{n} X_i$ 以及 $\mu = EX$，则对任意 $0 < \epsilon < 1$ 有
+Với $n$ phép thử Poisson độc lập $X_1, X_2, \cdots, X_n$, ký hiệu $X = \sum_{i=1}^{n} X_i$ và $\mu = EX$, khi đó với mọi $0 < \epsilon < 1$ ta có
 
 $$
 P\left\{ |X - \mu| \geq \epsilon \mu \right\} \leq 2 \exp\left( - \frac{1}{3} \mu \epsilon^2 \right)
 $$
 
-## Hoeffding 不等式
+## Bất đẳng thức Hoeffding
 
-若 $X_1, \cdots, X_n$ 为互相独立的实随机变量且 $X_i\in [a_i,b_i]$，记随机变量 $X=\sum\limits_{i=1}^n X_i$，则
+Nếu $X_1, \cdots, X_n$ là các biến ngẫu nhiên thực độc lập lẫn nhau và $X_i\in [a_i,b_i]$, ký hiệu biến ngẫu nhiên $X=\sum\limits_{i=1}^n X_i$, khi đó
 
 $$
 P\{ |X - EX| \geq \epsilon \} \leq 2\exp \left( \frac {-2\epsilon^2}{\sum\limits_{i=1}^n (b_i-a_i)^2} \right)
 $$
 
-Chernoff 不等式和 Hoeffding 不等式都限制了随机变量偏离其期望值的程度．这两个不等式的证明过程较为冗长，有兴趣的同学可以查阅 Probability and Computing 一书中的相关章节．
+Cả bất đẳng thức Chernoff và bất đẳng thức Hoeffding đều giới hạn mức độ sai lệch của biến ngẫu nhiên so với giá trị kỳ vọng của nó. Quá trình chứng minh hai bất đẳng thức này khá dài dòng, bạn đọc quan tâm có thể tham khảo các chương liên quan trong cuốn sách *Probability and Computing*.
 
-从经验上讲，如果 $EX$ 不太接近 $a_1+\cdots+a_n$，则该不等式给出的界往往相对比较紧；如果非常接近的话（例如在 [UOJ #72 全新做法](https://matthew99.blog.uoj.ac/blog/5511) 中），给出的界则往往很松，此时更好的选择是使用 Chernoff 不等式．
+Theo kinh nghiệm, nếu $EX$ không quá gần $a_1+\cdots+a_n$, thì cận mà bất đẳng thức này đưa ra thường tương đối chặt; còn nếu rất gần (ví dụ như trong [cách giải hoàn toàn mới cho UOJ #72](https://matthew99.blog.uoj.ac/blog/5511)), cận đưa ra thường rất lỏng, lúc này lựa chọn tốt hơn là sử dụng bất đẳng thức Chernoff.
 
-## 应用举例
+## Ví dụ áp dụng
 
-### 例：随机撒点估算圆周率
+### Ví dụ: Ước lượng số pi bằng cách rải điểm ngẫu nhiên
 
-考虑下列估计圆周率 $\pi$ 的精确值的算法：
+Xét thuật toán ước lượng giá trị chính xác của số pi ($\pi$) sau đây:
 
-在正方形区域 $[-1, 1]^2$ 内随机生成 $n$ 个点，记其中落入单位圆盘 $x^2 + y^2 \leq 1$ 的点数为 $m$，则可以取 $\dfrac{4m}{n}$ 为 $\pi$ 的近似值．
+Trong miền hình vuông $[-1, 1]^2$, sinh ngẫu nhiên $n$ điểm, ký hiệu số điểm rơi vào hình tròn đơn vị $x^2 + y^2 \leq 1$ là $m$, khi đó có thể lấy $\dfrac{4m}{n}$ làm giá trị xấp xỉ của $\pi$.
 
-问题：若要保证上述算法以至少 $(1 - \delta)$ 的概率返回相对误差不超过 $\epsilon$ 的结果，$n$ 应该如何取定？
+Bài toán: Nếu muốn đảm bảo thuật toán trên trả về kết quả có sai số tương đối không vượt quá $\epsilon$ với xác suất ít nhất $(1 - \delta)$, thì nên chọn $n$ như thế nào?
 
-??? note "解答"
-    记 $X_i$ 表示事件「随机生成的第 $i$ 个点在单位圆内」的示性函数，则圆内总点数 $X = \sum_{i=1}^{n} X_i$．我们需要找到一个合适的 $n$ 使得
+??? note "Lời giải"
+    Ký hiệu $X_i$ là hàm chỉ thị của biến cố «điểm thứ $i$ được sinh ngẫu nhiên nằm trong hình tròn đơn vị», khi đó tổng số điểm trong hình tròn là $X = \sum_{i=1}^{n} X_i$. Ta cần tìm một giá trị $n$ thích hợp sao cho
     
     $$
     P\left\{ \left| \frac{4X}{n} - \pi \right| \geq \epsilon \pi \right\} \leq \delta
     $$
     
-    上式等价于
+    Bất đẳng thức trên tương đương với
     
     $$
     P\left\{ \left| X - \frac{\pi}{4}n \right| \geq \epsilon \cdot \frac{\pi}{4}n  \right\} \leq \delta
     $$
     
-    根据 Chernoff 不等式，我们只需令
+    Theo bất đẳng thức Chernoff, ta chỉ cần đặt
     
     $$
     2 \exp\left( - \frac{1}{3} \epsilon^2 \cdot \frac{\pi}{4}n \right) \leq \delta
     $$
     
-    即可，由此可解得
+    là được, từ đó giải ra
     
     $$
     n \geq \frac{12}{\pi} \epsilon^{-2} \ln \frac{2}{\delta}
     $$
     
-    即当 $n = \Omega(\epsilon^{-2} \ln \frac{1}{\delta})$ 时可以达到需要的准确率．
+    Tức là khi $n = \Omega(\epsilon^{-2} \ln \frac{1}{\delta})$ thì có thể đạt được độ chính xác mong muốn.
 
-### 例：抽奖问题
+### Ví dụ: Bài toán rút thăm trúng thưởng
 
-一个箱子里有 $n$ 个球，其中恰有 $k$ 个球对应着大奖．你要进行若干次独立、等概率的随机抽取，每次抽完之后会把球放回箱子．请问抽多少次能保证以至少 $(1 - \epsilon)$ 的概率，满足 **每一个** 奖球都被抽到至少一次？
+Trong một chiếc hộp có $n$ quả bóng, trong đó có đúng $k$ quả bóng tương ứng với giải thưởng lớn. Bạn sẽ thực hiện một số lần rút ngẫu nhiên độc lập với xác suất bằng nhau, sau mỗi lần rút sẽ bỏ lại quả bóng vào hộp. Hỏi cần rút bao nhiêu lần để đảm bảo với xác suất ít nhất $(1 - \epsilon)$, **mỗi** quả bóng trúng thưởng đều được rút trúng ít nhất một lần?
 
-??? note "解答"
-    假如只有一个奖球，则抽取 $M=n\log\epsilon^{-1}$ 次即可保证，因为 $M$ 次全不中的概率
+??? note "Lời giải"
+    Giả sử chỉ có một quả bóng trúng thưởng, thì chỉ cần rút $M=n\log\epsilon^{-1}$ lần là đảm bảo, vì xác suất để cả $M$ lần đều không trúng là
     
     $$
     \Big(1-\dfrac 1n\Big)^{n\log\epsilon^{-1}}\leq e^{\log\epsilon}=\epsilon
     $$
     
-    现在有 $k>1$ 个奖球，那么根据 Union Bound，我们只需保证每个奖球被漏掉的概率都不超过 $\dfrac \epsilon k$ 即可．于是答案是 $n \log \dfrac{k}{\epsilon}$．
+    Bây giờ có $k>1$ quả bóng trúng thưởng, theo Union Bound, ta chỉ cần đảm bảo xác suất mỗi quả bóng trúng thưởng bị bỏ sót đều không vượt quá $\dfrac \epsilon k$ là được. Do đó đáp án là $n \log \dfrac{k}{\epsilon}$.
 
-### 例：随机选取一半元素
+### Ví dụ: Chọn ngẫu nhiên một nửa số phần tử
 
-给出一个算法，从 $n$ 个元素中等概率随机选取一个大小为 $\dfrac{n}{2}$ 的子集，保证 $n$ 是偶数．你能使用的唯一的随机源是一枚均匀硬币，同时请你尽量减少抛硬币的次数（不要求最少）．
+Hãy đưa ra một thuật toán chọn ngẫu nhiên với xác suất đều một tập con có kích thước $\dfrac{n}{2}$ từ $n$ phần tử, đảm bảo $n$ là số chẵn. Nguồn ngẫu nhiên duy nhất bạn có thể sử dụng là một đồng xu đồng chất, đồng thời hãy cố gắng giảm thiểu số lần tung đồng xu (không yêu cầu ít nhất).
 
-??? note "解法"
-    首先可以想到这样的算法：
+??? note "Lời giải"
+    Trước tiên có thể nghĩ đến thuật toán sau:
     
-    -   通过抛 $n$ 次硬币，可以从所有子集中等概率随机选一个．
-    -   不断重复这一过程，直到选出的子集大小恰好为 $\dfrac n2$．
-        -   注意到大小为 $\dfrac n2$ 的子集至少占所有子集的 $\dfrac 1n$，因此重复次数的期望值 $\leq n$．
+    -   Thông qua việc tung đồng xu $n$ lần, có thể chọn ngẫu nhiên với xác suất đều một tập con trong tất cả các tập con.
+    -   Lặp lại liên tục quá trình này cho đến khi kích thước của tập con được chọn đúng bằng $\dfrac n2$.
+        -   Lưu ý rằng các tập con có kích thước $\dfrac n2$ chiếm ít nhất $\dfrac 1n$ tổng số tập con, do đó giá trị kỳ vọng của số lần lặp lại $\leq n$.
     
-    这一算法期望至多需要抛 $n^2$ 次硬币．
+    Thuật toán này cần tung đồng xu kỳ vọng tối đa $n^2$ lần.
     
-    另一个算法：
+    Một thuật toán khác:
     
-    -   我们可以通过抛期望至多 $2\lceil\log_2 n\rceil$ 次硬币来实现随机 $n$ 选 1．
-        -   具体方法：随机生成 $\lceil\log_2 n\rceil$ 位的二进制数，如果大于等于 $n$ 则重新随机，否则选择对应编号（编号从 0 开始）的元素并结束过程．
-    -   然后我们从所有元素中选一个，再从剩下的元素中再选一个，以此类推，直到选出 $\dfrac n2$ 个元素为止．
+    -   Ta có thể thực hiện việc chọn ngẫu nhiên 1 trong $n$ phần tử bằng cách tung đồng xu kỳ vọng tối đa $2\lceil\log_2 n\rceil$ lần.
+        -   Cách làm cụ thể: sinh ngẫu nhiên một số nhị phân $\lceil\log_2 n\rceil$ bit, nếu lớn hơn hoặc bằng $n$ thì sinh lại ngẫu nhiên, ngược lại chọn phần tử tương ứng với chỉ số đó (chỉ số bắt đầu từ 0) và kết thúc quá trình.
+    -   Sau đó ta chọn một phần tử từ tất cả các phần tử, rồi chọn tiếp một phần tử từ các phần tử còn lại, cứ thế tiếp tục cho đến khi chọn đủ $\dfrac n2$ phần tử.
     
-    这一算法期望至多需要抛 $n\lceil\log_2 n\rceil$ 次硬币．
+    Thuật toán này cần tung đồng xu kỳ vọng tối đa $n\lceil\log_2 n\rceil$ lần.
     
-    将两个算法缝合起来：
+    Kết hợp hai thuật toán lại với nhau:
     
-    -   先用第一个算法随机得到一个子集．
-    -   如果该子集大小不到 $\dfrac n2$，则利用第二个算法不断添加元素，直到将大小补到 $\dfrac n2$．
-    -   如果该子集大小超过 $\dfrac n2$，则利用第二个算法不断删除元素，直到将大小削到 $\dfrac n2$．
+    -   Đầu tiên dùng thuật toán thứ nhất để thu được ngẫu nhiên một tập con.
+    -   Nếu kích thước tập con đó chưa đạt $\dfrac n2$, thì dùng thuật toán thứ hai để thêm dần các phần tử vào cho đến khi bù đủ kích thước $\dfrac n2$.
+    -   Nếu kích thước tập con đó vượt quá $\dfrac n2$, thì dùng thuật toán thứ hai để xóa dần các phần tử đi cho đến khi giảm về kích thước $\dfrac n2$.
     
-    尝试分析第二、第三步所需的操作次数（即添加/删除元素的次数）：
+    Thử phân tích số lần thao tác (tức số lần thêm/xóa phần tử) cần thiết ở bước thứ hai và thứ ba:
     
-    -   记 01 随机变量 $X_i$ 表示 $i$ 是否被选入初始的子集，令 $X:=X_1+\cdots+X_n$ 表示子集大小，则第二、第三步所需的操作次数等于 $\big|X-\mathrm{E}[X]\big|$．在 Hoeffding 不等式中取 $t=c\cdot\sqrt n$（其中 $c$ 为任意常数），得到 $\mathrm{Pr}\Big[\big|X-\mathrm{E}[X]\big|\geq t\Big]\leq 2\mathrm{e}^{-c^2}$．也就是说，允许 $\Theta(\sqrt n)$ 级别的偏移，就能得到任意小的常数级失败概率．
+    -   Ký hiệu biến ngẫu nhiên 0-1 $X_i$ cho biết phần tử $i$ có được chọn vào tập con ban đầu hay không, đặt $X:=X_1+\cdots+X_n$ là kích thước tập con, khi đó số lần thao tác cần thiết ở bước thứ hai và thứ ba bằng $\big|X-\mathrm{E}[X]\big|$. Trong bất đẳng thức Hoeffding, chọn $t=c\cdot\sqrt n$ (với $c$ là hằng số tùy ý), ta thu được $\mathrm{Pr}\Big[\big|X-\mathrm{E}[X]\big|\geq t\Big]\leq 2\mathrm{e}^{-c^2}$. Nói cách khác, chỉ cần cho phép độ lệch ở mức $\Theta(\sqrt n)$ là có thể đạt được xác suất thất bại ở mức hằng số nhỏ tùy ý.
     
-    至此我们已经说明：该算法可以以很大概率保证抛硬币次数在 $n+\Theta(\sqrt n\log n)$ 以内．
+    Đến đây ta đã chứng minh được: thuật toán này có thể đảm bảo với xác suất rất lớn rằng số lần tung đồng xu nằm trong khoảng $n+\Theta(\sqrt n\log n)$.
     
-    -   其中 $n$ 来自获得初始子集的抛硬币次数；$\Theta(\sqrt n\log n)$ 是 $\Theta(\sqrt n)$ 次添加/删除元素的总开销．
+    -   Trong đó $n$ đến từ số lần tung đồng xu để thu được tập con ban đầu; $\Theta(\sqrt n\log n)$ là tổng chi phí của $\Theta(\sqrt n)$ lần thêm/xóa phần tử.
     
-    ??? note "计算期望复杂度"
-        我们再从另一个角度分析，尝试计算该算法的期望抛硬币次数．
+    ??? note "Tính độ phức tạp kỳ vọng"
+        Ta phân tích lại từ một góc độ khác, thử tính số lần tung đồng xu kỳ vọng của thuật toán này.
         
-        用 Hoeffding 不等式求第二、第三步中操作次数期望值的上界：
+        Dùng bất đẳng thức Hoeffding để tìm cận trên cho giá trị kỳ vọng của số lần thao tác ở bước thứ hai và thứ ba:
         
         $$
         E|X - EX| = \int_0^\infty P\{ |X - E[X]| \geq t \} \mathrm{d}t \leq 
         2 \int_0^\infty \exp \left(-\frac {t^2}{n}\right) \mathrm{d}t=\sqrt{\pi n}
         $$
         
-        从而第二、第三步所需抛硬币次数的期望值不超过 $\sqrt{\pi n}\cdot2\lceil\log_2 n\rceil$．
+        Từ đó giá trị kỳ vọng của số lần tung đồng xu cần thiết ở bước thứ hai và thứ ba không vượt quá $\sqrt{\pi n}\cdot2\lceil\log_2 n\rceil$.
         
-        综上，该算法期望至多需要抛 $n+2\sqrt{\pi n}\lceil\log_2 n\rceil$ 次硬币．
+        Tóm lại, thuật toán này cần tung đồng xu kỳ vọng tối đa $n+2\sqrt{\pi n}\lceil\log_2 n\rceil$ lần.
 
-### 练习：Balls and Bins
+### Bài tập: Balls and Bins
 
-$n$ 个球独立随机地扔到 $n$ 个盒子里，试证明：球最多的盒子中的球数以 $1 - \dfrac{1}{n}$ 的概率不少于 $\Omega \left( \dfrac{\log n}{\log \log n} \right)$．
+Ném $n$ quả bóng một cách độc lập và ngẫu nhiên vào $n$ chiếc hộp, hãy chứng minh rằng: số bóng trong chiếc hộp nhiều bóng nhất không ít hơn $\Omega \left( \dfrac{\log n}{\log \log n} \right)$ với xác suất $1 - \dfrac{1}{n}$.

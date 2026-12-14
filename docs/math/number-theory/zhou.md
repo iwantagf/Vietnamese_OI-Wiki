@@ -1,91 +1,91 @@
 author: Early0v0
 
-## 前置知识
+## Kiến thức nền tảng
 
--   [积性函数](./basic.md#积性函数)
+-   [Hàm nhân tính](./basic.md#积性函数)
 
-## 定义
+## Định nghĩa
 
-洲阁筛是一种能在亚线性时间复杂度内求出大多数积性函数前缀和的筛法．
+Sàng Châu Các là một thuật toán sàng có thể tính tổng tiền tố của phần lớn các hàm nhân tính với độ phức tạp thời gian dưới tuyến tính (sublinear).
 
-下面将以求解 $\displaystyle\sum_{i=1}^nf(i)$ 为例，具体阐述洲阁筛的原理．
+Dưới đây sẽ lấy việc tính $\displaystyle\sum_{i=1}^nf(i)$ làm ví dụ để trình bày cụ thể nguyên lý của Sàng Châu Các.
 
-## 约定
+## Quy ước
 
--   $\mathbb P$ 表示质数集，$p_i$ 表示第 $i$ 个质数．
--   $m$ 表示 $\sqrt n$ 内的质数个数．
+-   $\mathbb P$ biểu thị tập hợp các số nguyên tố, $p_i$ biểu thị số nguyên tố thứ $i$.
+-   $m$ biểu thị số lượng số nguyên tố không vượt quá $\sqrt n$.
 
-## 要求
+## Yêu cầu
 
-当 $p\in\mathbb P,c\in\mathbb N$ 时，$f(p^c)$ 为一个关于 $p$ 的低阶多项式．
+Khi $p\in\mathbb P,c\in\mathbb N$, $f(p^c)$ là một đa thức bậc thấp theo $p$.
 
-## 思想
+## Ý tưởng
 
--   对于任意 $[1,n]$ 内的整数，其至多只有一个 $>\sqrt n$ 的质因子．
--   利用 $\left\lfloor\dfrac ni\right\rfloor(i\in[1,n]\cap\mathbb N)$ 只有 $\sqrt n$ 级别个取值的性质来降低时间复杂度．
+-   Đối với mọi số nguyên trong $[1,n]$, nó có tối đa một ước nguyên tố $>\sqrt n$.
+-   Tận dụng tính chất $\left\lfloor\dfrac ni\right\rfloor(i\in[1,n]\cap\mathbb N)$ chỉ có khoảng $\sqrt n$ giá trị khác nhau để giảm độ phức tạp thời gian.
 
-## 过程
+## Quá trình
 
-将 $[1,n]$ 内的所有整数按是否有 $>\sqrt n$ 的质因子分为两类：
+Chia tất cả các số nguyên trong $[1,n]$ thành hai loại dựa trên việc chúng có ước nguyên tố $>\sqrt n$ hay không:
 
 $$
 \sum_{i=1}^nf(i)=\sum_{i=1}^n\left[\exists d\in(\sqrt n,n]\cap\mathbb P,d\mid i\right]f(i)+\sum_{i=1}^n\left[\forall d\in(\sqrt n,n]\cap\mathbb P,d\nmid i\right]f(i)
 $$
 
-对于前半部分，枚举最大质因子，根据积性函数的性质可以转换：
+Đối với nửa đầu, duyệt ước nguyên tố lớn nhất, theo tính chất của hàm nhân tính ta có thể biến đổi thành:
 
 $$
 \sum_{i=1}^nf(i)=\sum_{i=1}^{\sqrt n}f(i)\cdot\left(\sum_{d=\lfloor\sqrt n\rfloor+1}^{\lfloor\frac ni\rfloor}[d\in\mathbb P]f(d)\right)+\sum_{i=1}^n\left[\forall d\in(\sqrt n,n]\cap\mathbb P,d\nmid i\right]f(i)
 $$
 
-前后部分可以分别计算．
+Hai phần trước và sau có thể được tính riêng biệt.
 
 ### Part 1
 
-> 计算 $\displaystyle\sum_{i=1}^{\sqrt n}f(i)\cdot\left(\sum_{d=\lfloor\sqrt n\rfloor+1}^{\lfloor\frac ni\rfloor}[d\in\mathbb P]f(d)\right)$．
+> Tính $\displaystyle\sum_{i=1}^{\sqrt n}f(i)\cdot\left(\sum_{d=\lfloor\sqrt n\rfloor+1}^{\lfloor\frac ni\rfloor}[d\in\mathbb P]f(d)\right)$.
 
-考虑枚举 $i$，然后 $O(1)$ 计算括号内部分．
+Xét việc duyệt $i$, sau đó tính phần trong ngoặc trong $O(1)$.
 
-记 $\displaystyle g(t,l)=\sum_{i=1}^l[\forall j\in[1,t],\gcd(i,p_j)=1]f(i)$，即 $[1,l]$ 中与 $p_1,p_2,\dots,p_t$ 均互质的数的 $f$ 值之和．
+Đặt $\displaystyle g(t,l)=\sum_{i=1}^l[\forall j\in[1,t],\gcd(i,p_j)=1]f(i)$, tức là tổng các giá trị $f$ của những số trong $[1,l]$ nguyên tố cùng nhau với tất cả $p_1,p_2,\dots,p_t$.
 
-这样 Part 1 的计算就变成了 $\displaystyle\sum_{i=1}^{\sqrt n}f(i)\cdot\left(g\left(m,\left\lfloor\frac ni\right\rfloor\right)-1\right)$．
+Khi đó, phép tính của Part 1 trở thành $\displaystyle\sum_{i=1}^{\sqrt n}f(i)\cdot\left(g\left(m,\left\lfloor\frac ni\right\rfloor\right)-1\right)$.
 
-边界 $g(0,l)=\sum_{i=1}^lf(i)$，转移 $g(t,l)=g(t-1,l)-f(p_t)\cdot g\left(t-1,\left\lfloor\frac l{p_t}\right\rfloor\right)$．
+Trường hợp cơ sở $g(0,l)=\sum_{i=1}^lf(i)$, công thức chuyển trạng thái $g(t,l)=g(t-1,l)-f(p_t)\cdot g\left(t-1,\left\lfloor\frac l{p_t}\right\rfloor\right)$.
 
-$l$ 共有 $\sqrt n$ 级别种取值，对于每种取值则需要枚举其质因子，所以复杂度为 $\displaystyle O\left(\frac{\sqrt n}{\ln\sqrt n}\cdot\sqrt n\right)= O\left(\frac n{\log n}\right)$，需要优化．
+$l$ có tổng cộng khoảng $\sqrt n$ giá trị khác nhau, với mỗi giá trị cần duyệt các ước nguyên tố của nó, nên độ phức tạp là $\displaystyle O\left(\frac{\sqrt n}{\ln\sqrt n}\cdot\sqrt n\right)= O\left(\frac n{\log n}\right)$, cần được tối ưu.
 
-注意到 $p_{t+1}>l$ 时符合条件的数只有 $1$，所以此时 $g(t,l)=f(1)=1$．
+Lưu ý rằng khi $p_{t+1}>l$, số thỏa mãn điều kiện chỉ có $1$, nên lúc này $g(t,l)=f(1)=1$.
 
-代入递推式可得：当 $p_t^2>l$ 时，$g(t,l)=g(t-1,l)-f(p_t)$．
+Thay vào công thức truy hồi ta được: khi $p_t^2>l$, $g(t,l)=g(t-1,l)-f(p_t)$.
 
-所以一旦发现 $p_t^2>l$ 就停止转移，记此时的 $t$ 为 $t_l$，则 $\forall t>t_l,g(t,l)=g(t_l,l)-\sum_{i=t_l+1}^{t}f(p_i)$．
+Vì vậy, một khi phát hiện $p_t^2>l$ thì dừng chuyển trạng thái, ký hiệu $t$ lúc này là $t_l$, khi đó $\forall t>t_l,g(t,l)=g(t_l,l)-\sum_{i=t_l+1}^{t}f(p_i)$.
 
-预处理质数的 $f$ 值前缀和即可快速求出 $g$，时间复杂度优化至 $O\left(\dfrac{n^{\frac34}}{\log n}\right)$．
+Tiền xử lý mảng cộng dồn (Prefix Sum) giá trị $f$ của các số nguyên tố là có thể tính nhanh $g$, độ phức tạp thời gian được tối ưu xuống $O\left(\dfrac{n^{\frac34}}{\log n}\right)$.
 
 ### Part 2
 
-> 计算 $\displaystyle\sum_{i=1}^n\left[\forall d\in(\sqrt n,n]\cap\mathbb P,d\nmid i\right]f(i)$．
+> Tính $\displaystyle\sum_{i=1}^n\left[\forall d\in(\sqrt n,n]\cap\mathbb P,d\nmid i\right]f(i)$.
 
-记 $\displaystyle h(t,l)=\sum_{i=1}^l\left[i=\prod_{j=t}^mp_j^{c_j},c_j\in\mathbb N\right]f(i)$，即 $[1,l]$ 中所有只含 $p_t,p_{t+1},\dots,p_m$ 质因子的数的 $f$ 值之和．
+Đặt $\displaystyle h(t,l)=\sum_{i=1}^l\left[i=\prod_{j=t}^mp_j^{c_j},c_j\in\mathbb N\right]f(i)$, tức là tổng các giá trị $f$ của tất cả các số trong $[1,l]$ chỉ chứa các ước nguyên tố $p_t,p_{t+1},\dots,p_m$.
 
-Part 2 即为求 $h(1,n)$．
+Part 2 chính là tính $h(1,n)$.
 
-边界 $h(m+1,l)=1$，转移 $\displaystyle h(t,l)=h(t+1,l)+\sum_{c\in\mathbb N^*}f(p_t^c)\cdot h\left(t+1,\left\lfloor\frac l{p_t^c}\right\rfloor\right)$．
+Trường hợp cơ sở $h(m+1,l)=1$, công thức chuyển trạng thái $\displaystyle h(t,l)=h(t+1,l)+\sum_{c\in\mathbb N^*}f(p_t^c)\cdot h\left(t+1,\left\lfloor\frac l{p_t^c}\right\rfloor\right)$.
 
-$l$ 共有 $\sqrt n$ 级别种取值，所以直接转移复杂度为 $\displaystyle O\left(\sqrt n\cdot\frac{\sqrt n}{\ln\sqrt n}\right)= O\left(\frac n{\log n}\right)$，需要优化．
+$l$ có tổng cộng khoảng $\sqrt n$ giá trị khác nhau, nên độ phức tạp nếu chuyển trạng thái trực tiếp là $\displaystyle O\left(\sqrt n\cdot\frac{\sqrt n}{\ln\sqrt n}\right)= O\left(\frac n{\log n}\right)$, cần được tối ưu.
 
-与 $g$ 的优化方式类似，注意到 $p_t>l$ 时，能用 $p_t,p_{t+1},\dots,p_m$ 组成的数只有 $1$，此时的 $h(t,l)=f(1)=1$．
+Tương tự cách tối ưu của $g$, lưu ý rằng khi $p_t>l$, số có thể tạo thành từ $p_t,p_{t+1},\dots,p_m$ chỉ có $1$, lúc này $h(t,l)=f(1)=1$.
 
-类似地，推出 $\forall p_t^2>l,h(t,l)=h(t+1,l)+f(p_t)$．
+Tương tự, suy ra $\forall p_t^2>l,h(t,l)=h(t+1,l)+f(p_t)$.
 
-所以一旦发现 $p_t^2>l$ 就停止转移，记此时的 $t$ 为 $t_l$，之后用到 $h$ 时，把此时的 $h$ 值加上 $\displaystyle\sum_{i=p_{t_l}}^{\min(l,\sqrt n)}[i\in\mathbb P]f(i)$ 即可．
+Vì vậy, một khi phát hiện $p_t^2>l$ thì dừng chuyển trạng thái, ký hiệu $t$ lúc này là $t_l$, sau đó khi cần dùng đến $h$, chỉ cần cộng thêm $\displaystyle\sum_{i=p_{t_l}}^{\min(l,\sqrt n)}[i\in\mathbb P]f(i)$ vào giá trị $h$ lúc này là được.
 
-时间复杂度优化至 $O\left(\dfrac{n^{\frac34}}{\log n}\right)$．
+Độ phức tạp thời gian được tối ưu xuống $O\left(\dfrac{n^{\frac34}}{\log n}\right)$.
 
-### 求和
+### Tính tổng
 
-算出了 Part 1 和 Part 2 的答案，将其相加即为 $\displaystyle\sum_{i=1}^nf(i)$．
+Sau khi tính được đáp án của Part 1 và Part 2, cộng chúng lại chính là $\displaystyle\sum_{i=1}^nf(i)$.
 
-## 参考
+## Tài liệu tham khảo
 
-[积性函数线性筛/杜教筛/洲阁筛学习笔记 | Bill Yang's Blog](https://blog.bill.moe/multiplicative-function-sieves-notes)
+[Ghi chú học tập Sàng tuyến tính hàm nhân tính / Sàng Đỗ Giáo / Sàng Châu Các | Bill Yang's Blog](https://blog.bill.moe/multiplicative-function-sieves-notes)

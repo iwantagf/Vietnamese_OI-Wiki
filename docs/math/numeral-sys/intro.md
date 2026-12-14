@@ -1,12 +1,12 @@
 ???+ warning "Warning"
-    此处讨论的不是 [number system](https://en.wikipedia.org/wiki/Number#Classification)，数学中的数字系统（number system）指的是一类集合，如整数集 $\mathbf{Z}$、复数集 $\mathbf{C}$ 等．
+    Nội dung ở đây không bàn về [number system](https://en.wikipedia.org/wiki/Number#Classification); trong toán học, hệ thống số (number system) dùng để chỉ một loại tập hợp, chẳng hạn như tập số nguyên $\mathbf{Z}$, tập số phức $\mathbf{C}$, v.v.
 
-**数字系统**（numeral system），又称 **记数系统**，指的是用以表示数字的书写系统，如 [印度–阿拉伯数字系统](https://en.wikipedia.org/wiki/Hindu%E2%80%93Arabic_numeral_system)、[罗马数字](https://en.wikipedia.org/wiki/Roman_numerals)、[苏州码子](https://en.wikipedia.org/wiki/Suzhou_numerals) 等．数字系统是我们给数做编码的工具．
+**Hệ thống chữ số** (numeral system), còn gọi là **hệ ghi số**, dùng để chỉ hệ thống chữ viết dùng để biểu diễn các con số, chẳng hạn như [Hệ thống chữ số Ấn Độ–Ả Rập](https://en.wikipedia.org/wiki/Hindu%E2%80%93Arabic_numeral_system), [Số La Mã](https://en.wikipedia.org/wiki/Roman_numerals), [Chữ số Tô Châu](https://en.wikipedia.org/wiki/Suzhou_numerals), v.v. Hệ thống chữ số là công cụ giúp chúng ta mã hóa các con số.
 
-一般来说，一个数字系统下的数字都是一串符号，同时有一套规则将这串符号和对应的数一一对应起来，例如罗马数字 $\text{XLII}$、二进制数 $101010_{(2)}$ 和十进制数 $42$ 均能对应到相同的数．
+Thông thường, một con số trong một hệ thống chữ số là một chuỗi các ký hiệu, đồng thời có một bộ quy tắc ánh xạ một-một chuỗi ký hiệu này với giá trị số tương ứng. Chẳng hạn, số La Mã $\text{XLII}$, số nhị phân $101010_{(2)}$ và số thập phân $42$ đều tương ứng với cùng một giá trị số.
 
-算法竞赛中，我们一般只关注不同数字系统间的转化关系，详见 [进位制](./base.md)．
+Trong lập trình thi đấu, chúng ta thường chỉ quan tâm đến mối quan hệ chuyển đổi giữa các hệ thống chữ số khác nhau; xem chi tiết tại [Hệ cơ số](./base.md).
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
 -   [Numeral system - Wikipedia](https://en.wikipedia.org/wiki/Numeral_system)

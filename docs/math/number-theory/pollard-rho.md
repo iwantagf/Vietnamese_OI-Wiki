@@ -1,26 +1,26 @@
-## 引入
+## Giới thiệu
 
-给定一个正整数 $N \in \mathbf{N}_{+}$，试快速找到它的一个 [非平凡因数](./basic.md)．
+Cho một số nguyên dương $N \in \mathbf{N}_{+}$, hãy tìm nhanh một [ước không tầm thường](./basic.md) của nó.
 
-考虑朴素算法，因数是成对分布的，$N$ 的所有因数可以分成两块，即 $[2, \sqrt N]$ 和 $[\sqrt N+1,N)$．只需要把 $[2, \sqrt N]$ 里的数遍历一遍，再根据除法就可以找出至少两个因数了．这个方法的时间复杂度为 $O(\sqrt N)$．
+Xét thuật toán ngây thơ: các ước phân bố thành từng cặp, tất cả các ước của $N$ có thể chia làm hai phần, tức $[2, \sqrt N]$ và $[\sqrt N+1,N)$. Chỉ cần duyệt qua các số trong $[2, \sqrt N]$, rồi dựa vào phép chia là có thể tìm ra ít nhất hai ước. Độ phức tạp thời gian của phương pháp này là $O(\sqrt N)$.
 
-当 $N\ge10^{18}$ 时，这个算法的运行时间我们是无法接受的，希望有更优秀的算法．一种想法是通过随机的方法，猜测一个数是不是 $N$ 的因数，如果运气好可以在 $O(1)$ 的时间复杂度下求解答案，但是对于 $N\ge10^{18}$ 的数据，成功猜测的概率是 $\frac{1}{10^{18}}$，期望猜测的次数是 $10^{18}$．如果是在 $[2,\sqrt N]$ 里进行猜测，成功率会大一些．我们希望有方法来优化猜测．
+Khi $N\ge10^{18}$, thời gian chạy của thuật toán này là không thể chấp nhận được, ta mong muốn có thuật toán tối ưu hơn. Một ý tưởng là dùng phương pháp ngẫu nhiên, đoán xem một số có phải là ước của $N$ hay không; nếu may mắn thì có thể tìm ra đáp án trong độ phức tạp thời gian $O(1)$, nhưng với dữ liệu $N\ge10^{18}$, xác suất đoán trúng là $\frac{1}{10^{18}}$ và số lần đoán kỳ vọng là $10^{18}$. Nếu đoán trong khoảng $[2,\sqrt N]$ thì tỷ lệ thành công sẽ lớn hơn một chút. Ta mong muốn có cách để tối ưu hóa việc đoán này.
 
-## 朴素算法
+## Thuật toán ngây thơ
 
-最简单的算法是遍历 $[2, \sqrt N]$．
+Thuật toán đơn giản nhất là duyệt $[2, \sqrt N]$.
 
 === "C++"
     ```cpp
     vector<int> breakdown(int N) {
       vector<int> result;
       for (int i = 2; i * i <= N; i++) {
-        if (N % i == 0) {  // 如果 i 能够整除 N，说明 i 为 N 的一个质因子．
+        if (N % i == 0) {  // Nếu i chia hết N thì i là một ước nguyên tố của N.
           while (N % i == 0) N /= i;
           result.push_back(i);
         }
       }
-      if (N != 1) {  // 说明再经过操作之后 N 留下了一个素数
+      if (N != 1) {  // Chứng tỏ sau khi thực hiện các phép chia, N còn lại một số nguyên tố
         result.push_back(N);
       }
       return result;
@@ -32,124 +32,124 @@
     def breakdown(N):
         result = []
         for i in range(2, int(sqrt(N)) + 1):
-            if N % i == 0:  # 如果 i 能够整除 N，说明 i 为 N 的一个质因子．
+            if N % i == 0:  # Nếu i chia hết N thì i là một ước nguyên tố của N.
                 while N % i == 0:
                     N //= i
                 result.append(i)
-        if N != 1:  # 说明再经过操作之后 N 留下了一个素数
+        if N != 1:  # Chứng tỏ sau khi thực hiện các phép chia, N còn lại một số nguyên tố
             result.append(N)
         return result
     ```
 
-我们能够证明 `result` 中的所有元素即为 `N` 的全体素因数．
+Ta có thể chứng minh toàn bộ các phần tử trong `result` chính là tất cả các ước nguyên tố của `N`.
 
-??? note "证明 `result` 中的元素即为 $N$ 的全体素因数"
-    首先考察 `N` 的变化．当循环进行到 `i` 结束时，由于刚执行结束 `while(N % i == 0) N /= i` 部分，`i` 不再整除 `N`．而且，每次除去一个因子，都能够保证 `N` 仍整除 $N$．这两点保证了，当循环进行到 `i` 开始时，`N` 是 $N$ 的一个因子，且不被任何小于 `i` 的整数整除．
+??? note "Chứng minh các phần tử trong `result` chính là tất cả các ước nguyên tố của $N$"
+    Trước hết xét sự thay đổi của `N`. Khi vòng lặp kết thúc tại `i`, do vừa thực hiện xong phần `while(N % i == 0) N /= i` nên `i` không còn chia hết `N` nữa. Hơn nữa, mỗi lần chia bớt một ước đều đảm bảo `N` vẫn chia hết $N$. Hai điều này đảm bảo rằng khi vòng lặp bắt đầu tại `i`, `N` là một ước của $N$ và không chia hết cho bất kỳ số nguyên nào nhỏ hơn `i`.
     
-    其次证明 `result` 中的元素均为 $N$ 的因子．当循环进行到 `i` 时，能够在 `result` 中存入 `i` 的条件是 `N % i == 0`，这说明 `i` 整除 `N`，且已经说明 `N` 是 $N$ 的因子，故而有 `i` 是 $N$ 的因子．当对 `i` 的循环结束时，若 `N` 不为一，也会存入 `result`．此时它根据前文，也必然是 $N$ 的一个因子．
+    Tiếp theo chứng minh các phần tử trong `result` đều là ước của $N$. Khi vòng lặp đến `i`, điều kiện để lưu `i` vào `result` là `N % i == 0`, điều này cho thấy `i` chia hết `N`, mà đã chứng minh `N` là ước của $N$, suy ra `i` là ước của $N$. Khi vòng lặp theo `i` kết thúc, nếu `N` khác $1$ thì cũng sẽ được lưu vào `result`. Khi đó theo lập luận trên, nó cũng tất yếu là một ước của $N$.
     
-    其次证明 `result` 中均为素数．我们假设存在一个在 `result` 中的合数 $K$，则必然存在大于一且不超过 $\sqrt K$ 的 `i`，满足 `i` 是 $K$ 的一个因子．这样的 $K$ 不可能作为循环中的某个 `i` 存入 `result`，因为第一段已经说明，当循环到 $K$ 时，`N` 不被任何小于 $K$ 的 `i` 整除．这样的 $K$ 也不可能在循环结束后加入，因为循环退出的条件是 `i * i > N`，故而已经遍历完了所有不超过 $\sqrt K$ 的 `i`，而且据上文所说，这些 `i` 绝不能整除目前的 `N`，亦即 $K$．
+    Tiếp theo chứng minh mọi phần tử trong `result` đều là số nguyên tố. Giả sử tồn tại một hợp số $K$ nằm trong `result`, khi đó tất yếu tồn tại `i` lớn hơn $1$ và không vượt quá $\sqrt K$ thỏa mãn `i` là một ước của $K$. Một số $K$ như vậy không thể được lưu vào `result` với tư cách là một `i` nào đó trong vòng lặp, vì đoạn đầu đã chỉ ra rằng khi vòng lặp chạy đến $K$, `N` không chia hết cho bất kỳ `i` nào nhỏ hơn $K$. Một số $K$ như vậy cũng không thể được thêm vào sau khi vòng lặp kết thúc, vì điều kiện thoát vòng lặp là `i * i > N`, tức là đã duyệt qua toàn bộ các `i` không vượt quá $\sqrt K$, và theo lập luận ở trên, các `i` này tuyệt đối không thể chia hết `N` hiện tại, tức là $K$.
     
-    最后证明，所有 $N$ 的素因子必然出现在 `result` 中．不妨假设 $p$ 是 $N$ 的一个素因子，但并没有出现在 `result` 中．根据上文的讨论，$p$ 不可能是循环中出现过的 `i`．设 `i` 是退出循环前最后的 `i`，则 `i` 严格小于 $p$，而退出循环后的 `N` 不被之前的 `i` 整除，故而 $p$ 整除 `N`．所以最后的 `N` 大于一，则根据前文所述，它必然是素数，则 `N` 就等于 $p$，必会在最后加入 `result`，与假设矛盾．
+    Cuối cùng chứng minh mọi ước nguyên tố của $N$ tất yếu phải xuất hiện trong `result`. Giả sử $p$ là một ước nguyên tố của $N$ nhưng không xuất hiện trong `result`. Theo phân tích trên, $p$ không thể là một `i` đã xuất hiện trong vòng lặp. Gọi `i` là giá trị `i` cuối cùng trước khi thoát vòng lặp, thì `i` nhỏ hơn hẳn $p$, mà `N` sau khi thoát vòng lặp không chia hết cho các `i` trước đó, nên $p$ chia hết `N`. Do đó `N` cuối cùng lớn hơn $1$, theo lập luận ở trên thì nó tất yếu là số nguyên tố, suy ra `N` chính bằng $p$ và chắc chắn được thêm vào `result` ở bước cuối, mâu thuẫn với giả thiết.
 
-值得指出的是，如果开始已经打了一个素数表的话，时间复杂度将从 $O(\sqrt N)$ 下降到 $O(\frac {\sqrt{N}} {\ln N})$．去 [筛法](./sieve.md) 处查阅更多打表的信息．
+Cần lưu ý rằng, nếu ban đầu đã lập sẵn một bảng số nguyên tố, độ phức tạp thời gian sẽ giảm từ $O(\sqrt N)$ xuống $O(\frac {\sqrt{N}} {\ln N})$. Xem thêm thông tin về lập bảng tại [Sàng nguyên tố](./sieve.md).
 
-例题：[CF 1445C](https://codeforces.com/problemset/problem/1445/C)
+Bài tập ví dụ: [CF 1445C](https://codeforces.com/problemset/problem/1445/C)
 
-## Pollard Rho 算法
+## Thuật toán Pollard Rho
 
-### 引入
+### Giới thiệu
 
-利用暴力算法获得一个非平凡因子的复杂度为 $O(p)=O(\sqrt N)$，这里，$p$ 是 $N$ 的最小素因子．而下面要介绍的 Pollard Rho 算法是一种随机化算法，可以在 $O(\sqrt p)=O(N^{1/4})$ 的期望复杂度获得一个非平凡因子（**注意**！非平凡因子不一定是素因子）．
+Độ phức tạp để tìm một ước không tầm thường bằng thuật toán vét cạn là $O(p)=O(\sqrt N)$, trong đó $p$ là ước nguyên tố nhỏ nhất của $N$. Trong khi đó, thuật toán Pollard Rho được giới thiệu dưới đây là một thuật toán ngẫu nhiên hóa, có thể tìm được một ước không tầm thường với độ phức tạp kỳ vọng $O(\sqrt p)=O(N^{1/4})$ (**Lưu ý**: ước không tầm thường không nhất thiết phải là ước nguyên tố).
 
-它的核心想法是，对于一个随机自映射 $f: \mathbf Z_p \rightarrow \mathbf Z_p$，从任何一点 $x_1$ 出发，迭代计算 $x_n = f(x_{n-1})$，将在 $O(\sqrt p)$ 期望时间内进入循环．如果能够找到 $x_i \equiv x_j \pmod p$，则 $p$ 整除 $\gcd(|x_i-x_j|, N)$，这一最大公约数就是 $N$ 的一个非平凡因子．
+Ý tưởng cốt lõi của nó là: với một tự ánh xạ ngẫu nhiên $f: \mathbf Z_p \rightarrow \mathbf Z_p$, xuất phát từ bất kỳ điểm nào $x_1$, tính lặp $x_n = f(x_{n-1})$, dãy sẽ đi vào chu trình trong thời gian kỳ vọng $O(\sqrt p)$. Nếu tìm được $x_i \equiv x_j \pmod p$, thì $p$ chia hết $\gcd(|x_i-x_j|, N)$, và ước chung lớn nhất này chính là một ước không tầm thường của $N$.
 
-要理解进入循环的期望时间为 $O(\sqrt p)$，可以从生日悖论中获得启发．
+Để hiểu tại sao thời gian kỳ vọng để đi vào chu trình là $O(\sqrt p)$, ta có thể lấy cảm hứng từ nghịch lý ngày sinh.
 
-### 生日悖论
+### Nghịch lý ngày sinh
 
-不考虑出生年份（假设每年都是 365 天），问：一个房间中至少多少人，才能使其中两个人生日相同的概率达到 $50\%$？
+Không xét năm sinh (giả sử mỗi năm đều có 365 ngày), hỏi: một căn phòng cần ít nhất bao nhiêu người để xác suất có hai người trùng ngày sinh nhật đạt $50\%$?
 
-解：假设一年有 $n$ 天，房间中有 $k$ 人，用整数 $1, 2,\dots, k$ 给这些人编号．假定每个人的生日均匀分布于 $n$ 天之中，且两个人的生日相互独立．
+Giải: Giả sử một năm có $n$ ngày, trong phòng có $k$ người, đánh số những người này bằng các số nguyên $1, 2,\dots, k$. Giả sử ngày sinh của mỗi người phân bố đều trong $n$ ngày và ngày sinh của hai người bất kỳ độc lập với nhau.
 
-设 $k$ 个人生日互不相同为事件 $A$，则事件 $A$ 的概率为
+Gọi biến cố $k$ người có ngày sinh đôi một khác nhau là $A$, khi đó xác suất của biến cố $A$ là
 
 $$
 P(A)=\prod_{i=0}^{k-1}\frac{n-i}{n}
 $$
 
-至少有两个人生日相同的概率为 $P(\overline A)=1-P(A)$．根据题意可知 $P(\overline A)\ge\frac{1}{2}$，那么就有
+Xác suất có ít nhất hai người trùng ngày sinh là $P(\overline A)=1-P(A)$. Theo đề bài ta có $P(\overline A)\ge\frac{1}{2}$, tức là
 
 $$
 P(A)=\prod_{i=0}^{k-1}\frac{n-i}{n} \le \frac{1}{2}
 $$
 
-由不等式 $1+x\le \mathrm{e}^x$ 可得
+Từ bất đẳng thức $1+x\le \mathrm{e}^x$, ta có
 
 $$
 P(A) \le \prod_{i=1}^{k-1}\exp\left({-\frac{i}{n}}\right)=\exp \left({-\frac{k(k-1)}{2n}}\right)
 $$
 
-因此
+Do đó
 
 $$
 \exp\left({-\dfrac{k(k-1)}{2n}}\right) \le \frac{1}{2}\implies P(A) \le \frac{1}{2}
 $$
 
-将 $n=365$ 代入，解得 $k\geq 23$．所以一个房间中至少 $23$ 人，使其中两个人生日相同的概率达到 $50\%$，但这个数学事实十分反直觉，故称之为一个悖论．
+Thay $n=365$ vào, giải ra được $k\geq 23$. Vì vậy một căn phòng có ít nhất $23$ người thì xác suất để có hai người trùng ngày sinh đạt $50\%$; vì sự thật toán học này rất trái với trực giác nên người ta gọi nó là một nghịch lý.
 
-当 $k>56$，$n=365$ 时，出现两个人同一天生日的概率将大于 $99\%$[^ref1]．那么在一年有 $n$ 天的情况下，当房间中有 $\frac{1}{2}(\sqrt{8n\ln 2+1}+1)\approx \sqrt{2n\ln 2}$ 个人时，至少有两个人的生日相同的概率约为 $50\%$．
+Khi $k>56$, $n=365$, xác suất xuất hiện hai người sinh cùng ngày sẽ lớn hơn $99\%$[^ref1]. Tổng quát, trong trường hợp một năm có $n$ ngày, khi trong phòng có $\frac{1}{2}(\sqrt{8n\ln 2+1}+1)\approx \sqrt{2n\ln 2}$ người thì xác suất có ít nhất hai người trùng ngày sinh là khoảng $50\%$.
 
-类似地可以计算，随机均匀地选取一列生日，首次获得重复生日需要的人数的期望也是 $O(\sqrt n)$．设这一人数为 $X$，则
+Tương tự, có thể tính được rằng khi chọn ngẫu nhiên đều một dãy các ngày sinh, kỳ vọng của số người cần thiết để lần đầu tiên gặp ngày sinh trùng lặp cũng là $O(\sqrt n)$. Gọi số người này là $X$, ta có
 
 $$
 E(X) = \sum_{x=0}^{n}P(X\ge x+1) = \sum_{x=0}^n\frac{n!}{(n-x)!n^x} = \sqrt{\frac{\pi n}{2}}+\frac23+o(1).
 $$
 
-这启发我们，如果可以随机选取一列数字，出现重复数字需要的抽样规模的期望也是 $O(\sqrt n)$ 的．
+Điều này gợi ý cho chúng ta rằng, nếu có thể chọn ngẫu nhiên một dãy số, kỳ vọng về kích thước mẫu cần thiết để xuất hiện số trùng lặp cũng là $O(\sqrt n)$.
 
-### 利用最大公约数求出一个约数
+### Dùng ước chung lớn nhất để tìm một ước
 
-实际构建一列模 $p$ 的随机数列并不现实，因为 $p$ 正是需要求的．所以，我们通过 $f(x)=(x^2+c)\bmod N$ 来生成一个伪随机数序列 $\{x_i\}$：随机取一个 $x_1$，令 $x_2=f(x_1),\ x_3=f(x_2),\ \dots,\ x_i=f(x_{i-1})$，其中 $c\in[1,N)$ 是一个随机选取的常数．
+Trên thực tế, việc xây dựng một dãy số ngẫu nhiên theo modulo $p$ là không khả thi vì $p$ chính là thứ ta đang cần tìm. Do đó, ta dùng $f(x)=(x^2+c)\bmod N$ để sinh ra một dãy số giả ngẫu nhiên $\{x_i\}$: chọn ngẫu nhiên một $x_1$, đặt $x_2=f(x_1),\ x_3=f(x_2),\ \dots,\ x_i=f(x_{i-1})$, trong đó $c\in[1,N)$ là một hằng số được chọn ngẫu nhiên.
 
-这里选取的函数容易计算，且往往可以生成相当随机的序列．但它并不是完全随机的．举个例子，设 $N=50,\ c=6,\ x_1=1$，$f(x)$ 生成的数据为
+Hàm được chọn ở đây dễ tính và thường tạo ra được dãy khá ngẫu nhiên. Tuy nhiên nó không hoàn toàn ngẫu nhiên. Lấy ví dụ, đặt $N=50,\ c=6,\ x_1=1$, dữ liệu do $f(x)$ sinh ra là
 
 $$
 1, 7, 5, 31, 17, 45, 31, 17, 45, 31,\dots
 $$
 
-可以发现数据在 $x_4$ 以后都在 $31,17,45$ 之间循环．如果将这些数如下图一样排列起来，会发现这个图像酷似一个 $\rho$，算法也因此得名 rho．
+Có thể thấy dữ liệu từ sau $x_4$ trở đi đều lặp lại quanh $31,17,45$. Nếu sắp xếp các số này như hình dưới đây, sẽ thấy hình dạng này rất giống chữ $\rho$, thuật toán cũng từ đó mà có tên là rho.
 
 ![pollard-rho](./images/pollard-rho.svg)
 
-更重要的是，这样的函数确实提供了 $\mathbf Z_p$ 上一个自映射．也就是说，它满足性质：如果 $x\equiv y\pmod p$，则 $f(x)\equiv f(y)\pmod p$．
+Quan trọng hơn, một hàm như vậy thực sự cung cấp một tự ánh xạ trên $\mathbf Z_p$. Nghĩa là nó thỏa mãn tính chất: nếu $x\equiv y\pmod p$, thì $f(x)\equiv f(y)\pmod p$.
 
-???+ note "证明"
-    若 $x\equiv y\pmod p$，则 $x^2+c\equiv y^2+c\pmod p$．注意到，$f(x)=x^2+c-k_xN$，这里 $k_x$ 是一个依赖于 $x$ 的整数，且 $p\mid N$，所以有 $f(x)\equiv x^2+c\pmod p$，因而 $f(x)\equiv f(y)\pmod p$．
+???+ note "Chứng minh"
+    Nếu $x\equiv y\pmod p$, thì $x^2+c\equiv y^2+c\pmod p$. Lưu ý rằng $f(x)=x^2+c-k_xN$, trong đó $k_x$ là một số nguyên phụ thuộc vào $x$, và $p\mid N$, nên ta có $f(x)\equiv x^2+c\pmod p$, do đó $f(x)\equiv f(y)\pmod p$.
 
-作为 $\mathbf Z_p$ 上的伪随机自映射反复迭代得到的序列，$\{x_n\bmod p\}$ 在 $O(\sqrt p)$ 的期望时间内就会出现重复．只要我们观察到这样的重复 $x_i\equiv x_j\pmod p$，就可以根据 $\gcd(|x_i-x_j|,N)$ 求出一个 $N$ 的非平凡因子．注意到，由于 $p$ 未知，我们并没有办法直接判断重复的发生，一个简单的判断方法正是 $\gcd(|x_i-x_j|,N)$ 严格大于一．
+Là một dãy thu được bằng cách lặp lại tự ánh xạ giả ngẫu nhiên trên $\mathbf Z_p$, $\{x_n\bmod p\}$ sẽ xuất hiện lặp lại trong thời gian kỳ vọng $O(\sqrt p)$. Chỉ cần quan sát được sự lặp lại $x_i\equiv x_j\pmod p$ như vậy, ta có thể dựa vào $\gcd(|x_i-x_j|,N)$ để tìm ra một ước không tầm thường của $N$. Lưu ý rằng do chưa biết $p$, ta không có cách nào kiểm tra trực tiếp sự lặp lại; một cách kiểm tra đơn giản chính là xem $\gcd(|x_i-x_j|,N)$ có lớn hơn hẳn $1$ hay không.
 
-这一算法并不是总能成功的，因为 $\gcd(|x_i-x_j|,N)$ 可能等于 $N$．也就是说，$x_i\equiv x_j\pmod N$．此时，$\{x_n\bmod p\}$ 首次发生重复时，恰好 $\{x_n\}$ 也发生重复了．我们没有得到一个非平凡因子．而且，$\{x_n\}$ 开始循环后，再继续迭代也没有意义了，因为之后只会重复这一循环．该算法应输出分解失败，需要更换 $f(x)$ 中选取的 $c$ 重新分解．
+Thuật toán này không phải lúc nào cũng thành công, vì $\gcd(|x_i-x_j|,N)$ có thể bằng $N$. Tức là $x_i\equiv x_j\pmod N$. Khi đó, lúc $\{x_n\bmod p\}$ lần đầu tiên bị trùng, vừa khéo $\{x_n\}$ cũng bị trùng theo. Ta không thu được ước không tầm thường nào. Hơn nữa, sau khi $\{x_n\}$ bắt đầu đi vào chu trình, việc tiếp tục lặp cũng không còn ý nghĩa gì vì sau đó chỉ lặp lại chu trình này mà thôi. Thuật toán cần báo phân tích thất bại, và phải đổi hằng số $c$ được chọn trong $f(x)$ để phân tích lại.
 
-根据上文分析，理论上，任何满足 $\forall x \equiv y \pmod p, f(x) \equiv f(y) \pmod p$，且能够保证一定伪随机性的函数 $f(x)$（例如某些多项式函数）都可以用在此处．实践中，主要使用 $f(x)=x^2+c\ (c\neq 0,-2)$．[^pseudo]
+Theo phân tích ở trên, về mặt lý thuyết, bất kỳ hàm $f(x)$ nào thỏa mãn $\forall x \equiv y \pmod p, f(x) \equiv f(y) \pmod p$ và đảm bảo được tính giả ngẫu nhiên nhất định (ví dụ một số hàm đa thức) đều có thể dùng ở đây. Trong thực tế, chủ yếu sử dụng $f(x)=x^2+c\ (c\neq 0,-2)$.[^pseudo]
 
-### 实现
+### Cài đặt
 
-我们需要实现的算法，能够在迭代过程中快速判断 $\{x_n\bmod p\}$ 是否已经出现重复．将 $f$ 看成以 $\mathbf Z_p$ 为顶点的有向图上的边，我们实际要实现的是一个判环算法．只是将判等改为了判断 $\gcd(|x_i-x_j|,N)$ 是否大于一．
+Thuật toán chúng ta cần cài đặt phải có khả năng kiểm tra nhanh trong quá trình lặp xem $\{x_n\bmod p\}$ đã xuất hiện trùng lặp hay chưa. Coi $f$ như các cạnh trên đồ thị có hướng có tập đỉnh là $\mathbf Z_p$, thực chất thứ ta cần cài đặt là một thuật toán phát hiện chu trình. Chỉ là đổi phép kiểm tra bằng nhau thành kiểm tra xem $\gcd(|x_i-x_j|,N)$ có lớn hơn $1$ hay không.
 
-#### Floyd 判环
+#### Phát hiện chu trình Floyd
 
-假设两个人在赛跑，A 的速度快，B 的速度慢，经过一定时间后，A 一定会和 B 相遇，且相遇时 A 跑过的总距离减去 B 跑过的总距离一定是圈长的倍数．
+Giả sử có hai người đang chạy đua, A chạy nhanh và B chạy chậm; sau một khoảng thời gian nhất định, A chắc chắn sẽ gặp B, và khi gặp nhau, tổng quãng đường A chạy được trừ đi tổng quãng đường B chạy được chắc chắn là bội của độ dài vòng chạy.
 
-设 $a=f(0),b=f(f(0))$，每一次更新 $a=f(a),b=f(f(b))$，只要检查在更新过程中 $a$ 和 $b$ 是否相等，如果相等了，那么就出现了环．
+Đặt $a=f(0),b=f(f(0))$, mỗi lần cập nhật $a=f(a),b=f(f(b))$, chỉ cần kiểm tra trong quá trình cập nhật xem $a$ và $b$ có bằng nhau không; nếu bằng nhau thì đã xuất hiện chu trình.
 
-我们每次令 $d=\gcd(|x_i-x_j|,N)$，判断 $d$ 是否满足 $1< d< N$，若满足则可直接返回 $d$．如果 $d=N$，则说明 $\{x_i\}$ 已经形成环，在形成环时就不能再继续操作了，直接返回 $N$ 本身，并且在后续操作里调整随机常数 $c$，重新分解．
+Mỗi lần ta gán $d=\gcd(|x_i-x_j|,N)$, kiểm tra xem $d$ có thỏa mãn $1< d< N$ không; nếu thỏa mãn có thể trả về trực tiếp $d$. Nếu $d=N$, chứng tỏ $\{x_i\}$ đã tạo thành chu trình, khi đã tạo chu trình thì không thể thao tác tiếp được nữa, trả về trực tiếp chính $N$, và ở bước sau điều chỉnh hằng số ngẫu nhiên $c$ để phân tích lại.
 
-??? note "基于 Floyd 判环的 Pollard Rho 算法"
+??? note "Thuật toán Pollard Rho dựa trên phát hiện chu trình Floyd"
     === "C++"
         ```cpp
         ll Pollard_Rho(ll N) {
-          if (N == 4) return 2;  // 因为一开始跳了两步，所以需要特判一下 4
+          if (N == 4) return 2;  // Vì lúc đầu nhảy hai bước nên cần xử lý riêng trường hợp 4
           ll c = rand() % (N - 1) + 1;
           ll t = f(0, c, N);
           ll r = f(f(0, c, N), c, N);
@@ -170,7 +170,7 @@ $$
         
         def Pollard_Rho(N):
             if N == 4:
-                return 2  # 因为一开始跳了两步，所以需要特判一下 4
+                return 2  # Vì lúc đầu nhảy hai bước nên cần xử lý riêng trường hợp 4
             c = random.randint(1, N - 1)
             t = f(0, c, N)
             r = f(f(0, c, N), c, N)
@@ -183,23 +183,23 @@ $$
             return N
         ```
 
-#### Brent 判环
+#### Phát hiện chu trình Brent
 
-实际上，Floyd 判环算法可以有常数上的改进．Brent 判环从 $k=1$ 开始递增 $k$，在第 $k$ 轮，让 A 等在原地，B 向前移动 $2^k$ 步，如果在过程中 B 遇到了 A，则说明已经得到环，否则让 A 瞬移到 B 的位置，然后继续下一轮．
+Trên thực tế, thuật toán phát hiện chu trình Floyd có thể được cải tiến về mặt hằng số. Thuật toán phát hiện chu trình Brent tăng dần $k$ bắt đầu từ $k=1$; ở lượt thứ $k$, giữ A đứng yên tại chỗ, cho B tiến lên phía trước $2^k$ bước; nếu trong quá trình đó B gặp A thì chứng tỏ đã tìm được chu trình, ngược lại dịch chuyển tức thời A tới vị trí của B, rồi tiếp tục lượt tiếp theo.
 
-可以证明[^brent]，这样得到环之前需要调用 $f$ 的次数永远不大于 Floyd 判环算法．原论文中的测试表明，Brent 判环需要的平均时间相较于 Floyd 判环减少了 $24\%$．
+Có thể chứng minh[^brent] rằng số lần gọi $f$ trước khi tìm thấy chu trình theo cách này không bao giờ lớn hơn thuật toán phát hiện chu trình Floyd. Các thử nghiệm trong bài báo gốc cho thấy thời gian trung bình của phát hiện chu trình Brent giảm $24\%$ so với phát hiện chu trình Floyd.
 
-#### 倍增优化
+#### Tối ưu hóa bằng nhân đôi
 
-无论是 Floyd 判环还是 Brent 判环，迭代次数都是 $O(\sqrt p)$ 的．但是每次迭代都用 $\gcd$ 判断是否成环会拖慢算法运行速度．可以用乘法累积减少求 $\gcd$ 的次数．
+Dù là phát hiện chu trình Floyd hay phát hiện chu trình Brent thì số lần lặp đều là $O(\sqrt p)$. Tuy nhiên, việc dùng $\gcd$ ở mỗi lần lặp để kiểm tra có tạo chu trình hay không sẽ làm chậm tốc độ chạy của thuật toán. Ta có thể dùng phép nhân tích lũy để giảm số lần tính $\gcd$.
 
-简单来说，如果 $\gcd(a,N)>1$，那么 $\gcd(ab\bmod N,N)=\gcd(ab,N)>1$ 对于任意 $b\in\mathbf N_+$ 都成立．也就是说，如果计算得到 $\gcd(\prod |x_i-x_j| \bmod N,N)>1$，那么必然有其中一对 $(x_i,x_j)$ 满足 $\gcd(|x_i-x_j|,N)>1$．如果该乘积在某一时刻得到零，则分解失败，退出并返回 $N$ 本身．
+Nói một cách đơn giản, nếu $\gcd(a,N)>1$, thì $\gcd(ab\bmod N,N)=\gcd(ab,N)>1$ đúng với mọi $b\in\mathbf N_+$. Nghĩa là, nếu tính được $\gcd(\prod |x_i-x_j| \bmod N,N)>1$, thì tất yếu có một cặp $(x_i,x_j)$ trong đó thỏa mãn $\gcd(|x_i-x_j|,N)>1$. Nếu tích này tại một thời điểm nào đó bằng $0$, thì phân tích thất bại, thoát ra và trả về chính $N$.
 
-如果每 $k$ 对计算一次 $\gcd$，则算法复杂度降低到 $O(\sqrt p+k^{-1}\sqrt p\log N)$，这里，$\log N$ 为单次计算 $\gcd$ 的开销．注意到 $k$ 和 $\log N$ 大致同阶时，可以得到 $O(\sqrt p)$ 的期望复杂度．具体实现中，大多选取 $k=127$．
+Nếu cứ mỗi $k$ cặp mới tính $\gcd$ một lần, thì độ phức tạp thuật toán giảm xuống $O(\sqrt p+k^{-1}\sqrt p\log N)$, trong đó $\log N$ là chi phí cho một lần tính $\gcd$. Nhận thấy khi $k$ và $\log N$ xấp xỉ cùng bậc, ta thu được độ phức tạp kỳ vọng $O(\sqrt p)$. Trong cài đặt thực tế, đa số chọn $k=127$.
 
-这里提供 Brent 判环且加上倍增优化的 Pollard Rho 算法实现．
+Dưới đây cung cấp cài đặt thuật toán Pollard Rho sử dụng phát hiện chu trình Brent kết hợp tối ưu hóa bằng nhân đôi.
 
-??? note "实现"
+??? note "Cài đặt"
     === "C++"
         ```cpp
         ll Pollard_Rho(ll x) {
@@ -212,7 +212,7 @@ $$
             for (step = 1; step <= goal; ++step) {
               t = f(t, c, x);
               val = val * abs(t - s) % x;
-              // 如果 val 为 0，退出重新分解
+              // Nếu val bằng 0, thoát ra để phân tích lại
               if (!val) return x;
               if (step % 127 == 0) {
                 ll d = gcd(val, x);
@@ -240,7 +240,7 @@ $$
                     t = f(t, c, x)
                     val = val * abs(t - s) % x
                     if val == 0:
-                        return x  # 如果 val 为 0，退出重新分解
+                        return x  # Nếu val bằng 0, thoát ra để phân tích lại
                     if step % 127 == 0:
                         d = gcd(val, x)
                         if d > 1:
@@ -253,24 +253,24 @@ $$
                 val = 1
         ```
 
-#### 复杂度
+#### Độ phức tạp
 
-Pollard Rho 算法中的期望迭代次数为 $O(\sqrt p)$，这里 $p$ 是 $N$ 的最小素因子．具体实现无论是采用 Floyd 判环还是 Brent 判环，如果不使用倍增优化，期望复杂度都是 $O(\sqrt p\log N)$；在加上倍增优化后，可以近似得到 $O(\sqrt p)$ 的期望复杂度．
+Số lần lặp kỳ vọng trong thuật toán Pollard Rho là $O(\sqrt p)$, với $p$ là ước nguyên tố nhỏ nhất của $N$. Trong cài đặt cụ thể, dù dùng phát hiện chu trình Floyd hay phát hiện chu trình Brent, nếu không dùng tối ưu hóa bằng nhân đôi thì độ phức tạp kỳ vọng đều là $O(\sqrt p\log N)$; sau khi thêm tối ưu hóa bằng nhân đôi, có thể đạt được xấp xỉ độ phức tạp kỳ vọng $O(\sqrt p)$.
 
-值得一提的是，前文分析基于的是完全随机的自映射函数，但 Pollard Rho 算法实际使用的是伪随机函数，所以该算法并没有严格的复杂度分析，实践中通常跑得较快．
+Đáng nói là phân tích ở trên dựa trên hàm tự ánh xạ hoàn toàn ngẫu nhiên, nhưng thuật toán Pollard Rho thực tế lại sử dụng hàm giả ngẫu nhiên, nên thuật toán này không có phân tích độ phức tạp chặt chẽ, nhưng trong thực tế thường chạy khá nhanh.
 
-#### 例题：求一个数的最大素因子
+#### Bài tập ví dụ: Tìm ước nguyên tố lớn nhất của một số
 
-例题：[P4718【模板】Pollard-Rho 算法](https://www.luogu.com.cn/problem/P4718)
+Bài tập ví dụ: [P4718【Mẫu】Thuật toán Pollard-Rho](https://www.luogu.com.cn/problem/P4718)
 
-对于一个数 $n$，用 [Miller–Rabin 算法](./prime.md#millerrabin-素性测试) 判断是否为素数，如果是就可以直接返回了，否则用 Pollard Rho 算法找一个因子 $p$，将 $n$ 除去因子 $p$．再递归分解 $n$ 和 $p$，用 Miller–Rabin 判断是否出现质因子，并用 max\_factor 更新就可以求出最大质因子了．由于这个题目的数据过于庞大，用 Floyd 判环的方法是不够的，这里采用倍增优化的方法．
+Với một số $n$, dùng [thuật toán Miller–Rabin](./prime.md#millerrabin-素性测试) để kiểm tra xem có phải số nguyên tố hay không; nếu đúng thì có thể trả về trực tiếp, ngược lại dùng thuật toán Pollard Rho tìm một ước $p$, chia $n$ cho ước $p$. Sau đó phân tích đệ quy $n$ và $p$, dùng Miller–Rabin kiểm tra xem có xuất hiện ước nguyên tố không, rồi cập nhật bằng max\_factor là có thể tìm được ước nguyên tố lớn nhất. Vì dữ liệu của bài này quá lớn, phương pháp phát hiện chu trình Floyd không đủ nhanh, nên ở đây áp dụng phương pháp tối ưu hóa bằng nhân đôi.
 
-??? note "实现"
+??? note "Cài đặt"
     ```cpp
     --8<-- "docs/math/code/pollard-rho/pollard-rho_1.cpp"
     ```
 
-## 参考资料与链接
+## Tài liệu tham khảo và liên kết
 
 [^ref1]: <https://en.wikipedia.org/wiki/Birthday_problem#Reverse_problem>
 

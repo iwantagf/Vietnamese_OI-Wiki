@@ -29,7 +29,7 @@ int solve(int n, int m) {
   int res = 0;
   for (int i = 1, j; i <= min(n, m); i = j + 1) {
     j = min(n / (n / i), m / (m / i));
-    res += (mu[j] - mu[i - 1]) * (n / i) * (m / i);  // 代推出来的式子
+    res += (mu[j] - mu[i - 1]) * (n / i) * (m / i);  // Thay vào công thức đã suy ra
   }
   return res;
 }
@@ -37,14 +37,14 @@ int solve(int n, int m) {
 int main() {
   cin.tie(nullptr)->sync_with_stdio(false);
   int T, a, b, c, d, k;
-  init();  // 预处理mu数组
+  init();  // Tiền xử lý mảng mu
   cin >> T;
   for (int i = 1; i <= T; i++) {
     cin >> a >> b >> c >> d >> k;
-    // 根据容斥原理，1<=x<=b&&1<=y<=d范围中的答案数减去1<=x<=b&&1<=y<=c-1范围中的答案数和
-    //   1<=x<=a-1&&1<=y<=d范围中的答案数再加上1<=x<=a-1&&1<=y<=c-1范围中的答案数
-    //   即可得到a<=x<=b&&c<=y<=d范围中的答案数
-    // 这一步如果不懂可以画坐标图进行理解
+    // Theo nguyên lý bao hàm - loại trừ, số đáp án trong phạm vi 1<=x<=b&&1<=y<=d trừ đi số đáp án trong phạm vi 1<=x<=b&&1<=y<=c-1 và
+    //   số đáp án trong phạm vi 1<=x<=a-1&&1<=y<=d, rồi cộng thêm số đáp án trong phạm vi 1<=x<=a-1&&1<=y<=c-1
+    //   sẽ thu được số đáp án trong phạm vi a<=x<=b&&c<=y<=d
+    // Nếu chưa hiểu bước này, bạn có thể vẽ hệ trục tọa độ để dễ hình dung
     cout << solve(b / k, d / k) - solve(b / k, (c - 1) / k) -
                 solve((a - 1) / k, d / k) + solve((a - 1) / k, (c - 1) / k)
          << '\n';

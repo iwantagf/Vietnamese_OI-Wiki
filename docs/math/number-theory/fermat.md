@@ -1,97 +1,97 @@
 author: PeterlitsZo, Tiphereth-A
 
-本文讨论费马小定理、欧拉定理及其扩展．这些定理解决了任意模数下任意大指数的幂的计算问题．
+Bài viết này trình bày Định lý nhỏ Fermat, Định lý Euler và phiên bản mở rộng của chúng. Các định lý này giải quyết bài toán tính lũy thừa với số mũ lớn tùy ý dưới modulo tùy ý.
 
-## 费马小定理
+## Định lý nhỏ Fermat
 
-**费马小定理**（Fermat's little theorem）是数论中最基础的定理之一．它也是 [Fermat 素性测试](./prime.md#fermat-素性测试) 的理论基础．
+**Định lý nhỏ Fermat** (Fermat's little theorem) là một trong những định lý cơ bản nhất của lý thuyết số. Nó cũng là cơ sở lý thuyết của [Kiểm tra nguyên tố Fermat](./prime.md#fermat-素性测试).
 
-???+ note "费马小定理"
-    设 $p$ 是素数．对于任意整数 $a$ 且 $p\nmid a$，都成立 $a^{p-1}\equiv 1\pmod p$．
+???+ note "Định lý nhỏ Fermat"
+    Giả sử $p$ là số nguyên tố. Với mọi số nguyên $a$ thỏa mãn $p\nmid a$, ta đều có $a^{p-1}\equiv 1\pmod p$.
 
-???+ note "定理"
-    设 $p$ 是素数．对于任意整数 $a$，都成立 $a^{p}\equiv a\pmod p$．
+???+ note "Định lý"
+    Giả sử $p$ là số nguyên tố. Với mọi số nguyên $a$, ta đều có $a^{p}\equiv a\pmod p$.
 
-这两个同余关系在 $p\nmid a$ 时是等价的；而在 $p\mid a$ 时，$a^p\equiv 0\equiv a\pmod p$ 平凡地成立．因此，这两个命题是等价的．这两个命题常常都称作费马小定理．
+Hai quan hệ đồng dư này tương đương khi $p\nmid a$; còn khi $p\mid a$, $a^p\equiv 0\equiv a\pmod p$ hiển nhiên đúng. Do đó, hai mệnh đề này tương đương nhau. Cả hai mệnh đề đều thường được gọi là Định lý nhỏ Fermat.
 
-??? note "证明一"
-    设 $p$ 是素数，且 $p\nmid a$．首先证明：对于 $i=1,2,\cdots,p-1$，余数 $ia \bmod p$ 各不相同．反证法．如果有 $1\le i < j < p$ 使得
+??? note "Chứng minh 1"
+    Giả sử $p$ là số nguyên tố và $p\nmid a$. Trước hết chứng minh rằng: với $i=1,2,\cdots,p-1$, các số dư $ia \bmod p$ đôi một khác nhau. Chứng minh bằng phản chứng. Giả sử tồn tại $1\le i < j < p$ sao cho
     
     $$
     ia \bmod p = ja \bmod p \iff (j-i)a\equiv 0.\pmod p
     $$
     
-    但是，$(j-i)$ 和 $a$ 都不是 $p$ 的倍数，这显然矛盾．
+    Tuy nhiên, cả $(j-i)$ và $a$ đều không phải là bội của $p$, điều này rõ ràng mâu thuẫn.
     
-    换句话说，这些余数是 $\{1,2,\cdots,p-1\}$ 的一个排列．因此，有
+    Nói cách khác, các số dư này là một hoán vị của $\{1,2,\cdots,p-1\}$. Do đó, ta có
     
     $$
     \prod_{i=1}^{p-1}i = \prod_{i=1}^{p-1}(ia\bmod p) \equiv \prod_{i=1}^{p-1}ia = a^{p-1}\prod_{i=1}^{p-1}i.\pmod p
     $$
     
-    这说明
+    Điều này suy ra
     
     $$
     (a^{p-1}-1)\prod_{i=1}^{p-1}i \equiv 0. \pmod{p}
     $$
     
-    也就是说，等式左侧是 $p$ 的倍数，但是 $i=1,2,\cdots, p-1$ 都不是 $p$ 的倍数，所以，只能有 $p\mid (a^{p-1}-1)$，亦即费马小定理成立．
+    Tức là vế trái của đẳng thức là bội của $p$, nhưng với mọi $i=1,2,\cdots, p-1$ đều không phải là bội của $p$, do đó bắt buộc phải có $p\mid (a^{p-1}-1)$, nghĩa là Định lý nhỏ Fermat đúng.
 
-??? note "证明二"
-    注意到费马小定理的第二种表述对于所有 $a\in\mathbf N$ 都成立，因此，可以考虑使用数学归纳法．负整数的情形容易转化为非负整数的情形．
+??? note "Chứng minh 2"
+    Nhận thấy phát biểu thứ hai của Định lý nhỏ Fermat đúng với mọi $a\in\mathbf N$, do đó ta có thể nghĩ đến việc sử dụng quy nạp toán học. Trường hợp số nguyên âm dễ dàng quy về trường hợp số nguyên không âm.
     
-    归纳起点为 $0^p\equiv 0\pmod p$，显然成立．假设它对于 $a\in\mathbf N$ 成立，需要证明的是，它对于 $a+1$ 也成立．由二项式定理可知
+    Bước cơ sở là $0^p\equiv 0\pmod p$, hiển nhiên đúng. Giả sử định lý đúng với $a\in\mathbf N$, ta cần chứng minh định lý cũng đúng với $a+1$. Theo định lý nhị thức Newton, ta có
     
     $$
     (a+1)^p=a^p+\binom{p}{1}a^{p-1}+\binom{p}{2}a^{p-2}+\cdots +\binom{p}{p-1}a+1.
     $$
     
-    除了首尾两项，组合数的表达式 $\dbinom{p}{k} = \dfrac{p!}{k!(p-k)!}$ 中，$p$ 都能整除分子，而不能整除分母，因此，这些系数对于 $k\neq 0,p$ 都是 $p$ 的倍数．因此，有
+    Ngoại trừ hai số hạng đầu và cuối, trong biểu thức tổ hợp $\dbinom{p}{k} = \dfrac{p!}{k!(p-k)!}$, $p$ chia hết tử số nhưng không chia hết mẫu số, do đó các hệ số này với $k\neq 0,p$ đều là bội của $p$. Vì vậy, ta có
     
     $$
     (a+1)^p \equiv a^p + 1\equiv a + 1. \pmod{p}
     $$
     
-    其中，第二步应用了归纳假设．因此，利用数学归纳法可知，费马小定理成立．
+    Trong đó, bước thứ hai áp dụng giả thiết quy nạp. Do đó, theo quy nạp toán học, Định lý nhỏ Fermat đúng.
 
-费马小定理的逆命题并不成立．即使对于所有与 $n$ 互素的 $a$，都有 $a^{n-1}\equiv 1\pmod n$，$n$ 也未必是素数．相关讨论详见 [Fermat 素性测试](./prime.md#fermat-素性测试) 一节．
+Định lý đảo của Định lý nhỏ Fermat không đúng. Ngay cả khi với mọi $a$ nguyên tố cùng nhau với $n$ đều có $a^{n-1}\equiv 1\pmod n$, thì $n$ cũng chưa chắc là số nguyên tố. Thảo luận chi tiết xem tại mục [Kiểm tra nguyên tố Fermat](./prime.md#fermat-素性测试).
 
-## 欧拉定理
+## Định lý Euler
 
-**欧拉定理**（Euler's theorem）将费马小定理推广到了一般模数的情形，但仍然要求底数与模数互素．
+**Định lý Euler** (Euler's theorem) tổng quát hóa Định lý nhỏ Fermat cho trường hợp modulo tổng quát, nhưng vẫn yêu cầu cơ số và modulo phải nguyên tố cùng nhau.
 
-???+ note "欧拉定理"
-    对于整数 $m>0$ 和整数 $a$，且 $\gcd(a,m)=1$，有 $a^{\varphi(m)}\equiv 1\pmod{m}$，其中，$\varphi(\cdot)$ 为 [欧拉函数](./euler-totient.md)．
+???+ note "Định lý Euler"
+    Với số nguyên $m>0$ và số nguyên $a$ thỏa mãn $\gcd(a,m)=1$, ta có $a^{\varphi(m)}\equiv 1\pmod{m}$, trong đó $\varphi(\cdot)$ là [Hàm Euler](./euler-totient.md).
 
-??? note "证明"
-    与费马小定理的证明一类似，仍然是取一个与 $m$ 互质的数列，再进行操作．考虑集合
+??? note "Chứng minh"
+    Tương tự chứng minh 1 của Định lý nhỏ Fermat, ta vẫn lấy một dãy các số nguyên tố cùng nhau với $m$ rồi thực hiện biến đổi. Xét tập hợp
     
     $$
     R = \{r\in\mathbf N : 0 < r < m,~\gcd(r,m)=1\}.
     $$
     
-    这是模 $m$ 的 [既约剩余系](./basic.md#同余类与剩余系)．根据欧拉函数的定义可知，$|R|=\varphi(m)$．类似上文，将它们乘以 $a$ 相当于对该集合重新排列：
+    Đây là [hệ thặng dư thu gọn](./basic.md#同余类与剩余系) modulo $m$. Theo định nghĩa của hàm Euler, ta có $|R|=\varphi(m)$. Tương tự như trên, nhân các phần tử với $a$ tương đương với việc hoán vị tập hợp này:
     
     $$
     R = \{ar\bmod m: r\in R\}.
     $$
     
-    这是因为，容易验证 $\gcd(ar,m)=1$ 且不同的 $r_1,r_2\in R$ 对应的 $ar_1\bmod m$ 和 $ar_2\bmod m$ 也一定不同．因此，有
+    Điều này là do ta dễ dàng kiểm tra được $\gcd(ar,m)=1$ và với hai phần tử khác nhau $r_1,r_2\in R$ thì $ar_1\bmod m$ và $ar_2\bmod m$ cũng nhất định khác nhau. Do đó, ta có
     
     $$
     \prod_{r\in R}r \equiv \prod_{r\in R}ar = a^{\varphi(m)}\prod_{r\in R}r. \pmod{m}
     $$
     
-    再次重复之前的论证，消去 $\prod_{r\in R}r$，就得到 $a^{\varphi(m)}\equiv 1\pmod m$．
+    Lặp lại lập luận trước đó, rút gọn $\prod_{r\in R}r$, ta thu được $a^{\varphi(m)}\equiv 1\pmod m$.
 
-对于素数 $p$，有 $\varphi(p)=p-1$，因此，费马小定理是欧拉定理的一个特例．另外，欧拉定理中的指数 $\varphi(m)$ 在一般情形下并非使得该式成立的最小指数．它可以改进到 $\lambda(m)$，其中，$\lambda(\cdot)$ 是 [Carmichael 函数](./primitive-root.md#carmichael-函数)．关于相关结论的代数背景，可以参考 [整数同余类的乘法群](../algebra/ring-theory.md#应用整数同余类的乘法群) 一节．
+Với số nguyên tố $p$, ta có $\varphi(p)=p-1$, do đó Định lý nhỏ Fermat là một trường hợp đặc biệt của Định lý Euler. Ngoài ra, số mũ $\varphi(m)$ trong Định lý Euler nhìn chung không phải là số mũ nhỏ nhất làm cho đẳng thức này đúng. Nó có thể được cải tiến xuống $\lambda(m)$, trong đó $\lambda(\cdot)$ là [Hàm Carmichael](./primitive-root.md#carmichael-函数). Về bối cảnh đại số của các kết quả liên quan, có thể tham khảo mục [Nhóm nhân của các lớp đồng dư số nguyên](../algebra/ring-theory.md#应用整数同余类的乘法群).
 
-## 扩展欧拉定理
+## Định lý Euler mở rộng
 
-扩展欧拉定理[^ex-euler]进一步将结论推广到了底数与指数不互素的情形．由此，它彻底解决了任意模数下任意底数的幂次计算问题，将它们转化为指数小于 $2\varphi(m)$ 的情形，从而可以通过 [快速幂](../binary-exponentiation.md) 在 $O(\log\varphi(m))$ 时间内计算．
+Định lý Euler mở rộng[^ex-euler] tiếp tục tổng quát hóa kết luận sang trường hợp cơ số và modulo không nguyên tố cùng nhau. Nhờ đó, nó giải quyết triệt để bài toán tính lũy thừa với cơ số tùy ý dưới modulo tùy ý, đưa chúng về trường hợp số mũ nhỏ hơn $2\varphi(m)$, từ đó có thể tính bằng [Lũy thừa nhị phân](../binary-exponentiation.md) trong thời gian $O(\log\varphi(m))$.
 
-???+ note "扩展欧拉定理"
-    对于任意正整数 $m$、整数 $a$ 和非负整数 $k$，有
+???+ note "Định lý Euler mở rộng"
+    Với mọi số nguyên dương $m$, số nguyên $a$ và số nguyên không âm $k$, ta có
     
     $$
     a^k \equiv \begin{cases}
@@ -101,58 +101,58 @@ author: PeterlitsZo, Tiphereth-A
     \end{cases} \pmod m
     $$
 
-第二种情形是在说，如果 $k < \varphi(m)$，那么，就无需继续降幂，直接应用快速幂即可；而第三种和第一种情形的最大区别是，通过取余降幂之后，是否需要加上一项 $\varphi(m)$．当然，将第一种情形合并进入第二、三种情形也是正确的．
+Trường hợp thứ hai có nghĩa là nếu $k < \varphi(m)$ thì không cần tiếp tục hạ bậc số mũ, chỉ cần áp dụng trực tiếp lũy thừa nhị phân; còn điểm khác biệt lớn nhất giữa trường hợp thứ ba và trường hợp thứ nhất là sau khi lấy dư để hạ bậc số mũ, có cần cộng thêm một lượng $\varphi(m)$ hay không. Tất nhiên, việc gộp trường hợp thứ nhất vào trường hợp thứ hai và thứ ba cũng vẫn đúng.
 
-### 直观理解
+### Hiểu trực quan
 
-在严格证明定理之前，可以首先直观理解定理的含义．
+Trước khi chứng minh chặt chẽ định lý, ta có thể hiểu trực quan ý nghĩa của định lý trước.
 
 ![fermat1](./images/fermat.svg)
 
-考虑余数 $a^k\bmod m$ 随着 $k$ 增大而变化的情况．由于余数的取值一定在区间 $[0,m)$ 内，而 $k$ 有无限多个．将 $a^k\bmod m \mapsto a^{k+1}\bmod m$ 看作这些余数结点之间的有向边．那么，一定可以构成如图所示的循环．
+Xét sự thay đổi của số dư $a^k\bmod m$ khi $k$ tăng dần. Vì giá trị của số dư nhất định nằm trong nửa khoảng $[0,m)$, trong khi $k$ có vô hạn giá trị. Coi $a^k\bmod m \mapsto a^{k+1}\bmod m$ là các cạnh có hướng giữa các nút số dư này. Khi đó, chúng nhất định tạo thành chu trình như hình minh họa.
 
-扩展欧拉定理说明，这些循环可能是纯循环（第一种情形）或者混循环（第二、三种情形）．纯循环中，没有结点存在两个前驱，而混循环中就会出现这样的情形．因此，对于一般的情况，只需要能够求出循环节的长度和进入循环节之前的长度，就可以利用这个性质进行降幂．
+Định lý Euler mở rộng chỉ ra rằng các chu trình này có thể là chu trình thuần túy (trường hợp thứ nhất) hoặc chu trình hỗn hợp (trường hợp thứ hai và thứ ba). Trong chu trình thuần túy, không có nút nào có hai nút tiền nhiệm, còn trong chu trình hỗn hợp thì xuất hiện trường hợp như vậy. Do đó, với trường hợp tổng quát, chỉ cần tìm được độ dài của chu kỳ và độ dài đoạn trước khi đi vào chu kỳ là có thể lợi dụng tính chất này để hạ bậc số mũ.
 
-### 严格证明
+### Chứng minh chặt chẽ
 
-本节给出扩展欧拉定理的严格证明．
+Mục này trình bày chứng minh chặt chẽ cho Định lý Euler mở rộng.
 
-??? note "证明"
-    首先说明，存在 $k_0\in\mathbf N$，使得整数 $a$ 和 $m':=\dfrac{m}{\gcd(a^{k_0},m)}$ 互素．为此，设 $\nu_p(n)$ 是整数 $n$ 的质因数分解中素数 $p$ 的幂次，那么，不妨取
+??? note "Chứng minh"
+    Trước hết chứng minh tồn tại $k_0\in\mathbf N$ sao cho số nguyên $a$ và $m':=\dfrac{m}{\gcd(a^{k_0},m)}$ nguyên tố cùng nhau. Để làm điều đó, đặt $\nu_p(n)$ là số mũ của số nguyên tố $p$ trong phân tích thừa số nguyên tố của số nguyên $n$, khi đó ta có thể chọn
     
     $$
     k_0 = \max\left\{\left\lceil\dfrac{\nu_p(m)}{\nu_p(a)}\right\rceil : \nu_p(a)>0\right\}.
     $$
     
-    因为 $m$ 中所有和 $a$ 的公共素因子的幂次都已经包含在 $a^{k_0}$ 中，所以，$a$ 就与 $m$ 中剩下的因子 $m'=\dfrac{m}{\gcd(a^{k_0},m)}$ 互素．
+    Vì số mũ của tất cả các thừa số nguyên tố chung giữa $m$ và $a$ đều đã nằm trong $a^{k_0}$, nên $a$ nguyên tố cùng nhau với thừa số còn lại của $m$ là $m'=\dfrac{m}{\gcd(a^{k_0},m)}$.
     
-    进而，对 $k\ge k_0$ 考察同余关系
+    Tiếp theo, với $k\ge k_0$, xét quan hệ đồng dư
     
     $$
     b\equiv a^k. \pmod m
     $$
     
-    由于 $\gcd(a^{k_0},m)=\gcd(a^k,m)\mid b$，所以，将等式两侧（包括模数）同时除以 $\gcd(a^{k_0},m)$，就有
+    Do $\gcd(a^{k_0},m)=\gcd(a^k,m)\mid b$, nên khi chia cả hai vế của đẳng thức (bao gồm cả modulo) cho $\gcd(a^{k_0},m)$, ta có
     
     $$
     \dfrac{b}{\gcd(a^{k_0},m)} \equiv \dfrac{a^{k_0}}{\gcd(a^{k_0},m)}\cdot a^{k-k_0}. \pmod{m'}
     $$
     
-    此时，因为 $a$ 与模数 $m'$ 互素，可以直接应用欧拉定理，得到
+    Lúc này, vì $a$ và modulo $m'$ nguyên tố cùng nhau, ta có thể áp dụng trực tiếp Định lý Euler, thu được
     
     $$
     \dfrac{b}{\gcd(a^{k_0},m)} \equiv \dfrac{a^{k_0}}{\gcd(a^{k_0},m)}\cdot a^{(k-k_0)\bmod\varphi(m')}. \pmod{m'}
     $$
     
-    因此，再将因子 $\gcd(a^{k_0},m)$ 乘回去，就得到
+    Do đó, nhân ngược thừa số $\gcd(a^{k_0},m)$ trở lại, ta thu được
     
     $$
     b \equiv a^{k_0}\cdot a^{(k-k_0)\bmod\varphi(m')} = a^{k_0 + (k-k_0)\bmod\varphi(m')}. \pmod{m}
     $$
     
-    这就得到了扩展欧拉定理的形式．式子说明，循环节的长度是 $\varphi(m')$，而进入循环节之前的长度为 $k_0$．
+    Như vậy ta đã thu được dạng của Định lý Euler mở rộng. Công thức cho thấy độ dài của chu kỳ là $\varphi(m')$, và độ dài đoạn trước khi đi vào chu kỳ là $k_0$.
     
-    此处得到的参数比扩展欧拉定理中的更紧，但是相对来说，这些参数的计算并不容易．可以说明，这些参数可以放宽到扩展欧拉定理中的情形．首先，利用 [欧拉函数的表达式](./euler-totient.md) 可知，因为 $m'\mid m$，所以 $\varphi(m')\mid\varphi(m)$．也就是说，$\varphi(m)$ 也是它的循环节．其次，$k_0$ 也可以放宽到 $\varphi(m)$．这是因为对于所有 $m\in\mathbf N_+$ 和任意 $p\mid m$，都有
+    Các tham số thu được ở đây chặt hơn so với trong Định lý Euler mở rộng, nhưng nhìn chung việc tính các tham số này không dễ. Ta có thể chứng minh rằng các tham số này có thể nới lỏng thành trường hợp trong Định lý Euler mở rộng. Trước hết, sử dụng [biểu thức của hàm Euler](./euler-totient.md), ta biết vì $m'\mid m$ nên $\varphi(m')\mid\varphi(m)$. Nói cách khác, $\varphi(m)$ cũng là một chu kỳ của nó. Thứ hai, $k_0$ cũng có thể nới lỏng thành $\varphi(m)$. Điều này là do với mọi $m\in\mathbf N_+$ và mọi $p\mid m$, ta đều có
     
     $$
     \begin{aligned}
@@ -162,20 +162,20 @@ author: PeterlitsZo, Tiphereth-A
     \end{aligned}
     $$
     
-    其中，第二行的不等式利用了二项式展开，并只保留常数项和一次项．因此，有
+    Trong đó, bất đẳng thức ở dòng thứ hai sử dụng khai triển nhị thức Newton và chỉ giữ lại số hạng hằng số và số hạng bậc nhất. Do đó, ta có
     
     $$
     k_0 \le \max\{\nu_p(m):p\in\mathbf P\}\le \varphi(m).
     $$
     
-    这就完全证明了所述结论．
+    Điều này hoàn tất việc chứng minh kết luận đã nêu.
 
-## 例题
+## Bài tập ví dụ
 
-本节通过一道例题展示扩展欧拉定理的一个经典应用——计算任意模数下的幂塔．**幂塔**（power tower）指形如 $A\uparrow(B\uparrow(C\uparrow(D\uparrow\cdots)))$ 的式子，其中，$\uparrow$ 是 Knuth 箭头记号，而 $A,B,C,D,\cdots$ 是一系列非负整数．
+Mục này trình bày một ứng dụng kinh điển của Định lý Euler mở rộng thông qua một bài tập ví dụ — tính tháp lũy thừa dưới modulo tùy ý. **Tháp lũy thừa** (power tower) chỉ biểu thức có dạng $A\uparrow(B\uparrow(C\uparrow(D\uparrow\cdots)))$, trong đó $\uparrow$ là ký hiệu mũi tên Knuth, và $A,B,C,D,\cdots$ là một dãy các số nguyên không âm.
 
 ???+ example "[Library Checker - Tetration Mod](https://judge.yosupo.jp/problem/tetration_mod)"
-    $T$ 组测试．每组测试中，给定 $A,B,M$，求 $(A\uparrow\uparrow B)\bmod M$．其中，$A\uparrow\uparrow B$ 表示由 $B$ 个 $A$ 组成的幂塔．或者，形式化地，定义
+    Có $T$ bộ test. Trong mỗi bộ test, cho $A,B,M$, tính $(A\uparrow\uparrow B)\bmod M$. Trong đó, $A\uparrow\uparrow B$ biểu thị tháp lũy thừa gồm $B$ số $A$. Hoặc định nghĩa một cách hình thức:
     
     $$
     A \uparrow\uparrow B =
@@ -185,38 +185,38 @@ author: PeterlitsZo, Tiphereth-A
     \end{cases}
     $$
     
-    规定 $0^0=1$．
+    Quy ước $0^0=1$.
 
-??? note "解答"
-    利用 $A\uparrow\uparrow B$ 的定义，递归计算即可．要计算 $(A\uparrow\uparrow B)\bmod M$，只需要应用扩展欧拉定理，计算 $(A\uparrow\uparrow(B-1))\bmod\varphi(M)$．由于 $\varphi(\varphi(n)) \le n/2$ 对所有 $n\ge 2$ 都成立，所以，递归过程一定在 $O(\log M)$ 步内完成．应用扩展欧拉定理时，需要区分当前的计算结果是否严格小于当前模数．为此，只需要在取余的时候多判断一步即可．另外，需要注意边界情况的处理．
+??? note "Lời giải"
+    Sử dụng định nghĩa của $A\uparrow\uparrow B$ và tính bằng đệ quy. Để tính $(A\uparrow\uparrow B)\bmod M$, chỉ cần áp dụng Định lý Euler mở rộng để tính $(A\uparrow\uparrow(B-1))\bmod\varphi(M)$. Do $\varphi(\varphi(n)) \le n/2$ đúng với mọi $n\ge 2$, quá trình đệ quy chắc chắn kết thúc trong $O(\log M)$ bước. Khi áp dụng Định lý Euler mở rộng, cần phân biệt xem kết quả tính toán hiện tại có nhỏ hơn hẳn modulo hiện tại hay không. Để làm điều này, chỉ cần kiểm tra thêm một bước khi lấy dư. Ngoài ra, cần chú ý xử lý các trường hợp biên.
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     --8<-- "docs/math/code/fermat/tetration.cpp"
     ```
 
-??? warning "取模技巧正确性证明"
-    本实现利用
+??? warning "Chứng minh tính đúng đắn của kỹ thuật lấy modulo"
+    Cài đặt này sử dụng
     
     $$
     r_m(v) = \begin{cases} v\bmod m, &\text{if }v < m, \\ v \bmod m + m, &\text{if }v \ge m\end{cases}
     $$
     
-    代替取模，相当于同时记录了余数信息 $v\bmod m$ 和越界信息 $v \ge m$．扩展欧拉定理只能说明，当指数的余数信息和越界信息都正确时，取幂能够得到正确的余数信息；但是，越界信息的正确性无法保证．例如，在计算 $r_6(2^4)$ 时，指数需要对 $\varphi(6)=2$ 取模，而 $r_2(4)=2$（即余数为 $0$ 且越界），进行取幂后将得到 $r_6(2^2) = 4$；与正确答案 $r_6(2^4) = 10$ 相比，模 $6$ 的余数正确，但是越界信息丢失．但可以证明，尽管越界信息可能丢失，余数信息却总是正确的．因此，基于这一取模技巧的取幂算法也总是正确的．
+    thay cho phép lấy modulo thông thường, tương đương với việc đồng thời lưu thông tin số dư $v\bmod m$ và thông tin vượt ngưỡng $v \ge m$. Định lý Euler mở rộng chỉ đảm bảo rằng khi cả thông tin số dư và thông tin vượt ngưỡng của số mũ đều đúng thì phép tính lũy thừa mới cho ra thông tin số dư đúng; tuy nhiên, tính đúng đắn của thông tin vượt ngưỡng lại không được đảm bảo. Ví dụ, khi tính $r_6(2^4)$, số mũ cần lấy modulo theo $\varphi(6)=2$, mà $r_2(4)=2$ (tức số dư là $0$ và có vượt ngưỡng), sau khi tính lũy thừa sẽ thu được $r_6(2^2) = 4$; so với đáp án đúng $r_6(2^4) = 10$, số dư modulo $6$ là đúng, nhưng thông tin vượt ngưỡng bị mất. Tuy nhiên, có thể chứng minh rằng mặc dù thông tin vượt ngưỡng có thể bị mất, thông tin số dư vẫn luôn đúng. Do đó, thuật toán tính lũy thừa dựa trên kỹ thuật lấy modulo này cũng luôn đúng.
     
-    考虑算法的迭代过程．假设从最内层开始向外层函数回溯，第一次越界信息错误发生在计算 $r_m(a^k)$ 时．$k<\varphi(m)$ 时指数精确，不会出错，故设 $k\ge\varphi(m)$；此时 $k\ge k\bmod\varphi(m)+\varphi(m)$，即取模只会低估指数，越界信息不会凭空产生，出错的唯一可能是本应记录越界而实际未记录，即
+    Xét quá trình lặp của thuật toán. Giả sử khi quay lui từ tầng trong cùng ra các hàm tầng ngoài, lỗi thông tin vượt ngưỡng đầu tiên xảy ra khi tính $r_m(a^k)$. Khi $k<\varphi(m)$ thì số mũ chính xác, không thể sai sót, do đó giả sử $k\ge\varphi(m)$; lúc này $k\ge k\bmod\varphi(m)+\varphi(m)$, tức là việc lấy modulo chỉ đánh giá thấp số mũ đi, thông tin vượt ngưỡng không thể tự nhiên sinh ra, khả năng sai duy nhất là lẽ ra phải ghi nhận vượt ngưỡng nhưng thực tế lại không ghi nhận, tức là
     
     $$
     a^{k\bmod\varphi(m)+\varphi(m)} < m \le a^{k}.
     $$
     
-    该不等式只能在 $a \ge 2$ 时成立，所以左侧表达式不小于 $2^{\varphi(m)}$．但是，$2^{\varphi(m)} < m$ 只会发生在 $m = 6$ 时．[^phi-ineq]代入上式，就得到 $a^{k\bmod 2 + 2} < 6 \le a^{k}$．左侧表达式中，若 $k$ 是偶数，则指数是 $2$，有 $a = 2$ 且 $k \ge 4$；若 $k$ 是奇数，则指数是 $3$，无解．综上，丢失越界信息只发生在 $m=6,~a=2$ 且 $k\ge 4$ 是偶数时．
+    Bất đẳng thức này chỉ có thể xảy ra khi $a \ge 2$, nên biểu thức vế trái không nhỏ hơn $2^{\varphi(m)}$. Tuy nhiên, $2^{\varphi(m)} < m$ chỉ xảy ra khi $m = 6$.[^phi-ineq] Thay vào bất đẳng thức trên, ta được $a^{k\bmod 2 + 2} < 6 \le a^{k}$. Ở biểu thức vế trái, nếu $k$ chẵn thì số mũ là $2$, suy ra $a = 2$ và $k \ge 4$; nếu $k$ lẻ thì số mũ là $3$, vô nghiệm. Tóm lại, việc mất thông tin vượt ngưỡng chỉ xảy ra khi $m=6,~a=2$ và $k\ge 4$ là số chẵn.
     
-    下面说明，这一情形下丢失越界信息并不影响后续计算．只考虑 $a_i\ge 2$ 的非平凡情形（$a_i\le 1$ 时幂值不超过 $1$，不会越界）．内层模数为 $6$，故回溯一层后的模数 $m_1$ 满足 $\varphi(m_1)=6$，只能是 $7,9,14,18$ 之一．回溯到该层时，需要计算 $r_{m_1}(a_1^{k_1})$，而 $k_1$ 本应为 $10$，实际为 $4$．但对所有 $a_1$ 和这些 $m_1$，都有 $a_1^{4}\equiv a_1^{10}\pmod {m_1}$．为说明这一点，注意到前文扩展欧拉定理的 [证明](#严格证明) 中已经得到：对任何 $a$ 和 $m$，幂次余数 $a^k\bmod m$ 进入循环节之前的长度 $k_0$ 都不超过 $\nu_+(m):=\max\{\nu_p(m) : p\mid m\}$，且循环节长度整除 $\varphi(m)$．而 $\nu_+(m_1)\le 2$，故 $k_1=4$ 已进入循环节，且它与 $10$ 相差 $\varphi(m_1)=6$，亦即上式总成立．所以余数信息正确．再看越界信息．由于内层真实值为 $2^k\ge 16>10$，故 $a_1^{2^k}\ge a_1^{10}\ge m_1$，本层总应该标记越界．但本层只会返回 $a_1^4$ 是否越界；唯一出错的可能是 $a_1^4<m_1$，即只能有 $a_1=2,~m_1=18$．其余情形的越界信息已正确标记，继续回溯自然正确．而 $a_1=2,~m_1=18$ 时，本应返回 $34$，实际返回 $16$，需再回溯一层，此时 $m_2$ 只能是 $19,27,38,54$ 之一．此时总有 $\nu_+(m_2)\le 3 < 16$ 且 $34-16=\varphi(m_2)$，余数信息正确；且 $a_2^{16}\ge m_2$ 恒成立，越界信息也正确．所以此时结果正确，后续回溯也必然正确．
+    Dưới đây chứng minh rằng trong trường hợp này, việc mất thông tin vượt ngưỡng không ảnh hưởng đến các phép tính tiếp theo. Chỉ xét các trường hợp không tầm thường $a_i\ge 2$ (khi $a_i\le 1$ thì giá trị lũy thừa không vượt quá $1$, không bao giờ vượt ngưỡng). Modulo ở tầng trong là $6$, nên modulo $m_1$ sau khi quay lui một tầng thỏa mãn $\varphi(m_1)=6$, chỉ có thể là một trong các giá trị $7,9,14,18$. Khi quay lui đến tầng này, cần tính $r_{m_1}(a_1^{k_1})$, trong đó $k_1$ đáng lẽ phải là $10$, nhưng thực tế lại là $4$. Nhưng với mọi $a_1$ và các giá trị $m_1$ này, ta đều có $a_1^{4}\equiv a_1^{10}\pmod {m_1}$. Để thấy điều này, chú ý rằng trong phần [Chứng minh](#严格证明) Định lý Euler mở rộng ở trên ta đã có: với mọi $a$ và $m$, độ dài $k_0$ trước khi số dư lũy thừa $a^k\bmod m$ đi vào chu kỳ đều không vượt quá $\nu_+(m):=\max\{\nu_p(m) : p\mid m\}$, và độ dài chu kỳ là ước của $\varphi(m)$. Mà $\nu_+(m_1)\le 2$, nên $k_1=4$ đã đi vào chu kỳ, và nó cách $10$ đúng $\varphi(m_1)=6$, tức là đồng dư thức trên luôn đúng. Do đó thông tin số dư là đúng. Tiếp theo xét thông tin vượt ngưỡng. Vì giá trị thực ở tầng trong là $2^k\ge 16>10$, nên $a_1^{2^k}\ge a_1^{10}\ge m_1$, tầng này luôn phải đánh dấu vượt ngưỡng. Nhưng tầng này chỉ trả về việc $a_1^4$ có vượt ngưỡng hay không; khả năng sai duy nhất là $a_1^4<m_1$, tức chỉ có thể là $a_1=2,~m_1=18$. Các trường hợp còn lại đều đã đánh dấu vượt ngưỡng đúng, tiếp tục quay lui tự nhiên sẽ đúng. Còn khi $a_1=2,~m_1=18$, lẽ ra phải trả về $34$, thực tế trả về $16$, cần quay lui thêm một tầng nữa, lúc này $m_2$ chỉ có thể là một trong các giá trị $19,27,38,54$. Lúc này luôn có $\nu_+(m_2)\le 3 < 16$ và $34-16=\varphi(m_2)$, nên thông tin số dư đúng; hơn nữa $a_2^{16}\ge m_2$ luôn đúng, nên thông tin vượt ngưỡng cũng đúng. Do đó kết quả lúc này đúng, và các bước quay lui tiếp theo tất yếu cũng đúng.
     
-    由于各层模数严格递减，$m=6$ 至多出现一次．综上，利用该取模技巧计算多层幂次时，每一层的余数信息都是正确的，至多只有两层的越界信息是错误的．注意，证明中没有假定各层取幂的底数相同，故结论对不同底数的情形也成立．
+    Vì modulo ở các tầng giảm nghiêm ngặt nên $m=6$ xuất hiện tối đa một lần. Tóm lại, khi sử dụng kỹ thuật lấy modulo này để tính lũy thừa nhiều tầng, thông tin số dư ở mọi tầng đều đúng, và tối đa chỉ có hai tầng bị sai thông tin vượt ngưỡng. Chú ý rằng trong chứng minh không giả sử cơ số ở các tầng lấy lũy thừa giống nhau, nên kết luận cũng đúng cho trường hợp các cơ số khác nhau.
 
-## 习题
+## Bài tập
 
 -   [Luogu P5091【模板】扩展欧拉定理](https://www.luogu.com.cn/problem/P5091)
 -   [Codeforces 906 D. Power Tower](https://codeforces.com/problemset/problem/906/D)
@@ -225,12 +225,12 @@ author: PeterlitsZo, Tiphereth-A
 -   [Luogu P3934 \[Ynoi Easy Round 2016\] 炸脖龙 I](https://www.luogu.com.cn/problem/P3934)
 -   [Luogu P6736「Wdsr-2」白泽教育](https://www.luogu.com.cn/problem/P6736)
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
 -   [Fermat's little theorem - Wikipedia](https://en.wikipedia.org/wiki/Fermat%27s_little_theorem)
 -   [Euler's theorem - Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_theorem)
 -   Hardy, Godfrey Harold, and Edward Maitland Wright. An introduction to the theory of numbers. Oxford university press, 1979.
 
-[^ex-euler]: 这一名字主要出现在算法竞赛圈中，而并非该结论的通用名称．
+[^ex-euler]: Tên gọi này chủ yếu xuất hiện trong giới lập trình thi đấu, chứ không phải tên gọi phổ biến chung cho kết quả này.
 
-[^phi-ineq]: 根据 Kendall, R. and Osborn, R. (1965) Two Simple Lower Bounds for the Euler ϕ-Function. Texas Journal of Science, 17, 324-326 一文，对于 $m > 6$ 总有 $\varphi(m)\ge\sqrt{m}$．直接计算可知，对于 $m\ge 16$，总有 $\sqrt{m}\ge\log_2m$．因此，不等式 $\varphi(m)\ge\log_2m$ 对 $m\ge 16$ 都成立．其余可逐一验证．
+[^phi-ineq]: Theo bài báo Kendall, R. and Osborn, R. (1965) Two Simple Lower Bounds for the Euler ϕ-Function. Texas Journal of Science, 17, 324-326, với $m > 6$ ta luôn có $\varphi(m)\ge\sqrt{m}$. Tính toán trực tiếp cho thấy với $m\ge 16$, luôn có $\sqrt{m}\ge\log_2m$. Do đó, bất đẳng thức $\varphi(m)\ge\log_2m$ đúng với mọi $m\ge 16$. Các trường hợp còn lại có thể kiểm tra từng trường hợp một.

@@ -1,16 +1,16 @@
 author: sshwy, ComeIntoCalm
 
-序列 $a$ 的指数生成函数（exponential generating function，EGF）定义为形式幂级数：
+Hàm sinh mũ (exponential generating function, EGF) của dãy $a$ được định nghĩa là chuỗi lũy thừa hình thức:
 
 $$
 \hat{F}(x)=\sum_{n}a_n \frac{x^n}{n!}
 $$
 
-## 基本运算
+## Các phép toán cơ bản
 
-指数生成函数的加减法与普通生成函数是相同的，也就是对应项系数相加．
+Phép cộng và phép trừ của hàm sinh mũ giống với hàm sinh thường, tức là cộng các hệ số của những số hạng tương ứng.
 
-考虑指数生成函数的乘法运算．对于两个序列 $a,b$，设它们的指数生成函数分别为 $\hat{F}(x),\hat{G}(x)$，那么
+Xét phép nhân của hàm sinh mũ. Với hai dãy $a, b$, đặt hàm sinh mũ của chúng lần lượt là $\hat{F}(x), \hat{G}(x)$, khi đó
 
 $$
 \begin{aligned}
@@ -21,74 +21,74 @@ $$
 \end{aligned}
 $$
 
-因此 $\hat{F}(x)\hat{G}(x)$ 是序列
+Do đó $\hat{F}(x)\hat{G}(x)$ là hàm sinh mũ của dãy
 
 $$
 \left\langle \sum_{i=0}^n \binom{n}{i}a_ib_{n-i} \right\rangle
 $$
 
-的指数生成函数．
+.
 
-## 封闭形式
+## Dạng đóng
 
-我们同样考虑指数生成函数的封闭形式．
+Tương tự, chúng ta cũng xét dạng đóng của hàm sinh mũ.
 
-序列 $\langle 1,1,1,\cdots\rangle$ 的指数生成函数是：
+Hàm sinh mũ của dãy $\langle 1,1,1,\cdots\rangle$ là:
 
 $$
 \hat{F}(x) = \sum_{n \ge 0}\frac{x^n}{n!} = \mathrm{e}^x
 $$
 
-因为你将 $\mathrm{e}^x$ 在 $x = 0$ 处泰勒展开就得到了它的无穷级数形式．
+Bởi vì khi khai triển Taylor hàm $\mathrm{e}^x$ tại $x = 0$, ta thu được đúng dạng chuỗi vô hạn của nó.
 
-类似地，等比数列 $\langle 1,p,p^2,\cdots\rangle$ 的指数生成函数是：
+Tương tự, hàm sinh mũ của cấp số nhân $\langle 1,p,p^2,\cdots\rangle$ là:
 
 $$
 \hat{F}(x) = \sum_{n\ge 0}\frac{p^nx^n}{n!}=\mathrm{e}^{px}
 $$
 
-## 指数生成函数与普通生成函数
+## Hàm sinh mũ và hàm sinh thường
 
-如何理解指数生成函数？我们定义序列 $a$ 的指数生成函数是：
+Làm thế nào để hiểu về hàm sinh mũ? Chúng ta định nghĩa hàm sinh mũ của dãy $a$ là:
 
 $$
 F(x)=\sum_{n\ge 0}a_n\frac{x^n}{n!}
 $$
 
-但 $F(x)$ 实际上也是序列 $\left\langle \dfrac{a_n}{n!} \right\rangle$ 的普通生成函数．
+Nhưng thực tế $F(x)$ cũng chính là hàm sinh thường của dãy $\left\langle \dfrac{a_n}{n!} \right\rangle$.
 
-这两种理解没有任何问题．也就是说，不同的生成函数只是对问题理解方式的转变．
+Cả hai cách hiểu này đều hoàn toàn đúng đắn. Nói cách khác, các loại hàm sinh khác nhau chỉ là sự thay đổi trong cách tiếp cận và nhìn nhận bài toán.
 
-## EGF 中多项式 exp 的组合意义
+## Ý nghĩa tổ hợp của $\exp$ đa thức trong EGF
 
-如果您还没有学习多项式 exp 请先跳过这里，这是由 exp 理解引出的意义，从某种意义上来说可以加深对 EGF 的理解．
+Nếu bạn chưa học về $\exp$ đa thức thì hãy tạm bỏ qua phần này; đây là ý nghĩa được rút ra từ việc hiểu bản chất của $\exp$, và ở một góc độ nào đó nó giúp hiểu sâu hơn về EGF.
 
-EGF 中 $f^n(x)$ 的 $f$ 默认是一个 EGF，那么我们首先考虑任意两个 EGF 的乘积
+Trong EGF, hàm $f$ trong $f^n(x)$ mặc định là một EGF, vậy trước tiên hãy xét tích của hai EGF bất kỳ
 
 $$
 \hat{H}(x) = \hat{F}(x)\hat{G}(x) = \sum_{n\geq 0} \left[ \sum_{i = 0}^n\binom {n}{i}f_ig_{n-i} \right] \frac{x^n}{n!}
 $$
 
-对于两个 EGF 相乘得到的 $[x^k]\hat{H}(x)$，实际上是一个卷积．而如果考虑多个 EGF 相乘得到的 $[x^k]\hat{H}(x)$，实际上就是对每个 EGF 选择一项 $x^{a_i}$ 使得 $\sum_ia_i=k$ 时每种情况系数的和．
-从集合的角度来理解就是把 $n$ 个有标号元素划分为 $k>0$ 个有标号集合的方案数．
+Đối với $[x^k]\hat{H}(x)$ thu được từ tích của hai EGF, thực chất đó là một phép tích chập. Còn nếu xét $[x^k]\hat{H}(x)$ thu được từ tích của nhiều EGF, thực chất đó là tổng các hệ số của mọi trường hợp chọn một số hạng $x^{a_i}$ từ mỗi EGF sao cho $\sum_i a_i = k$.
+Hiểu theo góc độ tập hợp thì đó là số cách chia $n$ phần tử có nhãn thành $k > 0$ tập hợp có nhãn.
 
-> 如果 $k=0$ 则系数显然为原 EGF 各项常数的积，但是多项式 $\exp$ 中某些要求导致 $\exp$ 的 $f(x)$ 常数项必须为 $0$，具体的原因在下文中会做出一些说明．
+> Nếu $k=0$ thì hệ số hiển nhiên là tích các hằng số của từng EGF ban đầu, nhưng một số yêu cầu trong $\exp$ đa thức dẫn đến việc số hạng tự do của $f(x)$ trong $\exp$ bắt buộc phải bằng $0$, nguyên nhân cụ thể sẽ được giải thích thêm ở bên dưới.
 
-多项式系数定义（具体请参考排列组合一栏中的多项式系数组合意义）里是默认集合有序的，但是 $\exp(f(x))$ 中 $f^k(x)$，$k$ 个 $f(x)$ 相乘得到的 EGF 相同，而集合划分显然是无序的，因此其系数应该乘上 $\dfrac{1}{k!}$．
+Trong định nghĩa hệ số đa thức (xem chi tiết tại phần ý nghĩa tổ hợp của hệ số đa thức trong mục Tổ hợp), các tập hợp mặc định là có thứ tự; nhưng trong $f^k(x)$ của $\exp(f(x))$, $k$ hàm $f(x)$ nhân với nhau có cùng một EGF, trong khi phép phân hoạch tập hợp hiển nhiên là không có thứ tự, do đó hệ số của nó cần phải nhân thêm $\dfrac{1}{k!}$.
 
-设 $F_k(n)$ 为 $n$ 个有标号元素划分成 $k$ 个非空无序集合（因为是 $\exp$ 所以有非空要求）的情况，$f_i$ 为 $i$ 个元素组成一个集合时，$i$ 个元素的有限集上特定组合结构的数量（是原有的 EGF，对这一个集合元素计数的方案，仅仅与该集合大小有关），那么 $F_k(n)$
+Đặt $F_k(n)$ là số cách chia $n$ phần tử có nhãn thành $k$ tập hợp khác rỗng không có thứ tự (vì là $\exp$ nên có điều kiện khác rỗng), $f_i$ là số lượng cấu trúc tổ hợp xác định trên tập hữu hạn gồm $i$ phần tử khi $i$ phần tử tạo thành một tập hợp (chính là EGF ban đầu, số cách đếm cho một tập hợp phần tử này chỉ phụ thuộc vào kích thước của tập hợp đó), khi đó $F_k(n)$ là:
 
 $$
 F_k(n)=\frac{n!}{k!}\sum_{\sum_{i}^ka_i=n}\prod_{j=1}^{k}\frac{f_{a_j}}{a_j!}
 $$
 
-设 $f_n$ 的 EGF 为 $\hat{F}(x)$，即：
+Đặt EGF của $f_n$ là $\hat{F}(x)$, tức là:
 
 $$
 \hat{F}(x) = \sum_{n \geq 0} f_n\frac{x^n}{n!}
 $$
 
-设 $F_k(n)$ 的 EGF 为 $G_k(x)$，则：
+Đặt EGF của $F_k(n)$ là $G_k(x)$, ta có:
 
 $$
 \begin{aligned}
@@ -99,17 +99,17 @@ G_k(x)&=\sum_{n \geq 0} F_k(n)\frac{x^n}{n!}\\
 \end{aligned}
 $$
 
-对于所有的 $k \geq 0$：
+Với mọi $k \geq 0$:
 
 $$
 \sum_{k \geq 0}G_k(x) = \sum_{k \geq 0}\frac{\hat{F}^k(x)}{k!} = \exp{\hat{F}(x)}
 $$
 
-上面是从组合角度直接列式理解，我们也可以从递推方面来证明 $\exp(f(x))$ 和 $f(x)$ 两者间的关系．
+Ở trên là cách lập công thức trực tiếp từ góc độ tổ hợp, chúng ta cũng có thể chứng minh mối quan hệ giữa $\exp(f(x))$ và $f(x)$ thông qua truy hồi.
 
-同样设 $F_k(n)$ 为 $n$ 个有标号元素划分成 $k$ 个非空集合（无标号）的情况，$g_i$ 为 $i$ 个元素组成一个集合内部的方案数（意义同上文中的 $f_i$），并令 $G(x)$ 为 $\{g_i\}$ 的 EGF，$H_k(x)$ 为 $\{F_k(n)\}$ 的 EGF．
+Tương tự, đặt $F_k(n)$ là số cách chia $n$ phần tử có nhãn thành $k$ tập hợp khác rỗng (không có nhãn), $g_i$ là số phương án bên trong một tập hợp gồm $i$ phần tử (ý nghĩa giống $f_i$ ở trên), và đặt $G(x)$ là EGF của $\{g_i\}$, $H_k(x)$ là EGF của $\{F_k(n)\}$.
 
-$n$ 个元素中取出 $i$ 个元素作为一个单独划分出去的集合共有 $g_i$ 种方案，剩下的 $n-i$ 个元素构成 $k-1$ 个集合共 $F_{k-1}(n-i)$ 种方案，但最后的划分方案中，一个方案里的每个集合都会被枚举为单独划分出去的集合，所以重复计算了 $k$ 次，故还需要除以 $k$．
+Trong $n$ phần tử, lấy ra $i$ phần tử để tạo thành một tập hợp tách riêng thì có $g_i$ cách, $n-i$ phần tử còn lại tạo thành $k-1$ tập hợp có $F_{k-1}(n-i)$ cách; nhưng trong một phương án phân hoạch cuối cùng, mỗi tập hợp trong đó đều có thể được chọn làm tập hợp tách riêng, nên đã bị đếm lặp $k$ lần, do đó cần phải chia cho $k$.
 
 $$
 \begin{aligned}
@@ -120,9 +120,9 @@ H_k(x) &= \sum_{n\ge 0}\cfrac{x^n}{n!}F_k(n)\\
 \end{aligned}
 $$
 
-上界是由非空集合划分推出的 $n-(k-1)\geq i$（前 $k-1$ 个集合每个集合最少有一个元素），但是如果超过枚举上界涉及的 $F_{k-1}(n-i)$ 设为 $0$，那么就没有影响．
+Cận trên $n-(k-1)\geq i$ được suy ra từ phép phân hoạch thành các tập hợp khác rỗng ($k-1$ tập hợp trước đó mỗi tập có ít nhất một phần tử), nhưng nếu đặt các giá trị $F_{k-1}(n-i)$ vượt quá cận trên này bằng $0$ thì sẽ không có ảnh hưởng gì.
 
-得到递推式之后可递归展开，边界为 $k=1$ 时 $H_1(x)=G(x)$．
+Sau khi có công thức truy hồi, ta có thể khai triển đệ quy với điều kiện biên khi $k=1$ là $H_1(x)=G(x)$.
 
 $$
 \begin{aligned}
@@ -134,7 +134,7 @@ H_k(x) &= \cfrac{1}{k}\cdot   H_{k-1}(x)G(x)\\
 \end{aligned}
 $$
 
-同样的有：
+Tương tự ta có:
 
 $$
 \begin{aligned}
@@ -142,152 +142,152 @@ $$
 \end{aligned}
 $$
 
-显然 **定义成划分为非空集合**（$g_0=0$）是符合本身的意义的，如果 **包含空集**（$g_0=1$），那么对应 $[x^n]G^k$ 中就会有 $[x^n]G^y,y>k$ 的贡献（在至少一个 $G$ 中选择常数项），有计重，得不到所求量．
+Hiển nhiên **định nghĩa phân hoạch thành các tập hợp khác rỗng** ($g_0=0$) là phù hợp với ý nghĩa vốn có của nó; nếu **bao gồm cả tập rỗng** ($g_0=1$), thì trong $[x^n]G^k$ tương ứng sẽ có đóng góp từ $[x^n]G^y, y>k$ (chọn số hạng tự do trong ít nhất một hàm $G$), gây ra việc đếm lặp và không thu được đại lượng cần tìm.
 
-从递推式的角度讲，多个 EGF 的乘积也可以看作一个类似于背包的组合（合并两组计数对象的过程）．
+Xét từ góc độ công thức truy hồi, tích của nhiều EGF cũng có thể được xem như một tổ hợp tương tự như bài toán cái túi (quá trình gộp hai nhóm đối tượng đếm).
 
-总结多项式 $\exp$ 的意义就是：**有标号元素构成的集合的生成集族有多少种情况**，或划分为任意个非空子集的总方案数．
+Tóm lại, ý nghĩa của $\exp$ đa thức chính là: **có bao nhiêu họ tập hợp sinh bởi tập các phần tử có nhãn**, hay tổng số cách phân hoạch thành một số lượng bất kỳ các tập con khác rỗng.
 
-## 排列与圆排列
+## Hoán vị và hoán vị vòng tròn
 
-长度为 $n$ 的排列数的指数生成函数是
+Hàm sinh mũ của số lượng hoán vị độ dài $n$ là
 
 $$
 \hat{P}(x)=\sum_{n\ge 0}\frac{n!x^n}{n!}=\sum_{n\ge 0}x^n=\frac{1}{1-x}
 $$
 
-圆排列的定义是把 $1,2,\cdots,n$ 排成一个环的方案数．也就是说，旋转前后的方案等价（但翻转不等价）．
+Hoán vị vòng tròn được định nghĩa là số cách xếp $1,2,\cdots,n$ thành một vòng tròn. Nghĩa là các cách xếp trước và sau khi xoay là tương đương nhau (nhưng phép lật thì không tương đương).
 
-$n$ 个数的圆排列数显然是 $(n-1)!$．因此 $n$ 个数的圆排列数的指数生成函数是
+Số hoán vị vòng tròn của $n$ số hiển nhiên là $(n-1)!$. Do đó hàm sinh mũ của số hoán vị vòng tròn $n$ phần tử là
 
 $$
 \hat{Q}(x)=\sum_{n\ge 1}\frac{(n-1)!x^n}{n!}=\sum_{n\ge 1}\frac{x^n}{n}=-\ln(1-x)=\ln\left( \frac{1}{1-x} \right)
 $$
 
-也就是说 $\exp \hat{Q}(x)=\hat{P}(x)$．但这只是数学层面的推导．我们该怎样直观理解：圆排列数的 EGF 的 $\exp$ 是排列数的 EGF？
+Tức là $\exp \hat{Q}(x)=\hat{P}(x)$. Nhưng đây mới chỉ là phép suy diễn ở mặt toán học. Làm thế nào để chúng ta hiểu một cách trực quan rằng: $\exp$ của EGF số hoán vị vòng tròn chính là EGF của số hoán vị?
 
-一个排列，是由若干个置换环构成的．例如 $p=[4,3,2,5,1]$ 有两个置换环：
+Một hoán vị được cấu thành từ một số chu trình hoán vị. Ví dụ $p=[4,3,2,5,1]$ có hai chu trình hoán vị:
 
 ![](./images/p1.svg)
 
-（也就是说我们从 $p_i$ 向 $i$ 连有向边）
+(Nghĩa là ta nối một cạnh có hướng từ $p_i$ tới $i$)
 
-而不同的置换环，会导出不同的排列．例如将第二个置换环改成
+Còn các chu trình hoán vị khác nhau sẽ tạo ra các hoán vị khác nhau. Ví dụ nếu đổi chu trình hoán vị thứ hai thành
 
 ![](./images/p2.svg)
 
-那么它对应的排列就是 $[5,3,2,1,4]$．
+Thì hoán vị tương ứng của nó chính là $[5,3,2,1,4]$.
 
-也就是说，长度为 $n$ 的排列的方案数是
+Nghĩa là, số cách tạo hoán vị độ dài $n$ bằng số cách:
 
-1.  把 $1,2,\cdots,n$ 分成若干个集合
-2.  每个集合形成一个置换环
+1.  Chia $1,2,\cdots,n$ thành một số tập hợp
+2.  Mỗi tập hợp tạo thành một chu trình hoán vị
 
-的方案数．而一个集合的数形成置换环的方案数显然就是这个集合大小的圆排列方案数．因此长度为 $n$ 的排列的方案数就是：把 $1,2,\cdots,n$ 分成若干个集合，每个集合的圆排列方案数之积．
+Mà số cách các phần tử trong một tập hợp tạo thành một chu trình hoán vị hiển nhiên chính là số hoán vị vòng tròn có kích thước bằng kích thước tập hợp đó. Do đó số hoán vị độ dài $n$ chính là: chia $1,2,\cdots,n$ thành một số tập hợp, rồi lấy tích số hoán vị vòng tròn của mỗi tập hợp.
 
-这就是多项式 $\exp$ 的直观理解．
+Đây chính là cách hiểu trực quan của $\exp$ đa thức.
 
-推广之
+Mở rộng ra:
 
--   如果 $n$ 个点 **带标号** 生成树的 EGF 是 $\hat{F}(x)$，那么 $n$ 个点 **带标号** 生成森林的 EGF 就是 $\exp \hat{F}(x)$——直观理解为，将 $n$ 个点分成若干个集合，每个集合构成一个生成树的方案数之积．
--   如果 $n$ 个点带标号无向连通图的 EGF 是 $\hat{F}(x)$，那么 $n$ 个点带标号无向图的 EGF 就是 $\exp \hat{F}(x)$，后者可以很容易计算得到
+-   Nếu EGF của cây khung **có nhãn** trên $n$ đỉnh là $\hat{F}(x)$, thì EGF của rừng khung **có nhãn** trên $n$ đỉnh chính là $\exp \hat{F}(x)$ — hiểu một cách trực quan là chia $n$ đỉnh thành một số tập hợp, mỗi tập hợp tạo thành một cây khung rồi nhân số cách lại với nhau.
+-   Nếu EGF của đồ thị vô hướng liên thông có nhãn trên $n$ đỉnh là $\hat{F}(x)$, thì EGF của đồ thị vô hướng có nhãn trên $n$ đỉnh chính là $\exp \hat{F}(x)$, đại lượng sau có thể tính được rất dễ dàng:
 
     $$
     \exp \hat{F}(x)=\sum_{n\ge 0}2^{\binom{n}{2}}\frac{x^n}{n!}
     $$
 
-    因此要计算前者，只需要一次多项式 $\ln$ 即可．
+    Do đó để tính đại lượng đầu tiên, ta chỉ cần một lần lấy $\ln$ đa thức là đủ.
 
-接下来我们来看一些指数生成函数的应用．
+Tiếp theo chúng ta hãy xem một số ứng dụng của hàm sinh mũ.
 
-## 应用
+## Ứng dụng
 
-### 错排数
+### Số hoán vị không điểm cố định (Derangement)
 
-???+ note "错排数"
-    定义长度为 $n$ 的一个错排是满足 $p_i\ne i$ 的排列．
+???+ note "Số hoán vị không điểm cố định (Derangement)"
+    Định nghĩa một hoán vị không điểm cố định độ dài $n$ là một hoán vị thỏa mãn $p_i\ne i$.
     
-    求错排数的指数生成函数．
+    Tìm hàm sinh mũ của số hoán vị không điểm cố định.
 
-从置换环的角度看，错排是不含自环的排列，其置换环的长度均大于 $1$．这些置换环的指数生成函数是
+Nhìn từ góc độ chu trình hoán vị, hoán vị không điểm cố định là hoán vị không chứa khuyên (tự vòng), tức là độ dài mọi chu trình hoán vị của nó đều lớn hơn $1$. Hàm sinh mũ của các chu trình hoán vị này là
 
 $$
 \sum_{n\ge 2}\frac{x^n}{n}=-\ln\left(1-x\right)-x
 $$
 
-因此错排数的指数生成函数就是 $\exp(-\ln(1-x)-x)$．
+Do đó hàm sinh mũ của số hoán vị không điểm cố định chính là $\exp(-\ln(1-x)-x)$.
 
-### 不动点
+### Điểm cố định
 
-???+ note "[不动点](https://www.51nod.com/Html/Challenge/Problem.html#problemId=1728)"
-    题意：求有多少个映射 $f:\{1,2,\cdots,n\}\to \{1,2,\cdots,n\}$，使得
+???+ note "[Điểm cố định](https://www.51nod.com/Html/Challenge/Problem.html#problemId=1728)"
+    Đề bài: Đếm số ánh xạ $f:\{1,2,\cdots,n\}\to \{1,2,\cdots,n\}$ sao cho
     
     $$
     \underbrace{f\circ f\circ\cdots\circ f}_{k}=\underbrace{f\circ f\circ\cdots\circ f}_{k-1}
     $$
     
-    $nk\le 2\times 10^6,1\le k\le 3$．
+    $nk\le 2\times 10^6,1\le k\le 3$.
 
-考虑 $i$ 向 $f(i)$ 连边．相当于我们从任意一个 $i$ 走 $k$ 步和走 $k-1$ 步到达的是同一个点．也就是说基环树的环是自环且深度不超过 $k$（根结点深度为 $1$）．把这个基环树当成有根树是一样的．因此我们的问题转化为：$n$ 个点带标号，深度不超过 $k$ 的有根树森林的计数．
+Xét việc nối cạnh có hướng từ $i$ tới $f(i)$. Điều kiện bài toán tương đương với việc từ một điểm $i$ bất kỳ, đi $k$ bước và đi $k-1$ bước sẽ đến cùng một đỉnh. Tức là chu trình của đồ thị giả cây (pseudotree) là khuyên (tự vòng) và độ sâu không vượt quá $k$ (nút gốc có độ sâu là $1$). Việc coi đồ thị giả cây này như một cây có gốc là hoàn toàn tương đương. Do đó bài toán của chúng ta quy về: đếm số rừng cây có gốc gồm $n$ đỉnh có nhãn với độ sâu không vượt quá $k$.
 
-考虑 $n$ 个点带标号深度不超过 $k$ 的有根树，假设它的生成函数是：
+Xét cây có gốc gồm $n$ đỉnh có nhãn có độ sâu không vượt quá $k$, giả sử hàm sinh của nó là:
 
 $$
 \hat{F_k}(x)=\sum_{n\ge 0}f_{n,k}\frac{x^n}{n!}
 $$
 
-考虑递推求 $\hat{F_k}(x)$．深度不超过 $k$ 的有根树，实际上就是深度不超过 $k-1$ 的若干棵有根树，把它们的根结点全部连到一个结点上去．因此
+Xét cách tính $\hat{F_k}(x)$ bằng truy hồi. Một cây có gốc độ sâu không vượt quá $k$ thực chất là một số cây có gốc có độ sâu không vượt quá $k-1$, nối toàn bộ các nút gốc của chúng vào một nút chung. Do đó
 
 $$
 \hat{F_k}(x)=x\exp \hat{F}_{k-1}(x)
 $$
 
-那么答案的指数生成函数就是 $\exp \hat{F}_k(x)$．求它的第 $n$ 项即可．
+Khi đó hàm sinh mũ của đáp án chính là $\exp \hat{F}_k(x)$. Ta chỉ cần tìm hệ số của số hạng thứ $n$ của nó.
 
 ### Lust
 
 ???+ note "[Lust](https://codeforces.com/contest/891/problem/E)"
-    给你一个 $n$ 个数的序列 $a_1,a_2,\cdots,a_n$，和一个初值为 $0$ 的变量 $s$，要求你重复以下操作 $k$ 次：
+    Cho bạn một dãy gồm $n$ số $a_1,a_2,\cdots,a_n$ và một biến $s$ có giá trị ban đầu là $0$. Yêu cầu bạn lặp lại thao tác sau $k$ lần:
     
-    -   在 $1,2,\cdots,n$ 中等概率随机选择一个 $x$．
-    -   令 $s$ 加上 $\prod_{i\ne x}a_i$．
-    -   令 $a_x$ 减一．
+    -   Chọn ngẫu nhiên với xác suất đều một số $x$ trong $1,2,\cdots,n$.
+    -   Cộng thêm $\prod_{i\ne x}a_i$ vào $s$.
+    -   Giảm $a_x$ đi $1$.
     
-    求 $k$ 次操作后 $s$ 的期望．
+    Tính kỳ vọng của $s$ sau $k$ lần thao tác.
     
-    $1\le n\le 5000,1\le k\le 10^9,0\le a_i\le 10^9$．
+    $1\le n\le 5000,1\le k\le 10^9,0\le a_i\le 10^9$.
 
-假设 $k$ 次操作后 $a_i$ 减少了 $b_i$，那么实际上
+Giả sử sau $k$ lần thao tác, $a_i$ bị giảm đi $b_i$, khi đó thực tế
 
 $$
 s=\prod_{i=1}^n a_i-\prod_{i=1}^n(a_i- b_i)
 $$
 
-因此实际上我们的问题转化为，求 $k$ 次操作后 $\prod_{i=1}^n (a_i- b_i)$ 的期望．
+Do đó bài toán thực chất quy về tính kỳ vọng của $\prod_{i=1}^n (a_i- b_i)$ sau $k$ lần thao tác.
 
-不妨考虑计算每种方案的 $\prod_{i=1}^n (a_i- b_i)$ 的和，最后除以 $n^k$．
+Ta có thể tính tổng của $\prod_{i=1}^n (a_i- b_i)$ trên mọi phương án, rồi cuối cùng chia cho $n^k$.
 
-而 $k$ 次操作序列中，要使得 $i$ 出现了 $b_i$ 次的方案数是
+Mà trong dãy $k$ thao tác, số cách để $i$ xuất hiện đúng $b_i$ lần là
 
 $$
 \frac{k!}{b_1!b_2!\cdots b_n!}
 $$
 
-这与指数生成函数乘法的系数类似．
+Điều này tương tự với hệ số của phép nhân các hàm sinh mũ.
 
-设 $a_j$ 的指数生成函数是
+Đặt hàm sinh mũ của $a_j$ là
 
 $$
 F_j(x)=\sum_{i\ge 0}(a_j-i)\frac{x^i}{i!}
 $$
 
-那么答案就是
+Khi đó đáp án chính là
 
 $$
 [x^k]\prod_{j=1}^nF_j(x)
 $$
 
-为了快速计算答案，我们需要将 $F_j(x)$ 转化为封闭形式：
+Để tính nhanh đáp án, chúng ta cần chuyển $F_j(x)$ về dạng đóng:
 
 $$
 \begin{aligned}
@@ -297,13 +297,13 @@ F_j(x)&=\sum_{i\ge 0}a_j\frac{x^i}{i!}-\sum_{i\ge 1}\frac{x^i}{(i-1)!}\\
 \end{aligned}
 $$
 
-因此我们得到
+Từ đó ta thu được
 
 $$
 \prod_{j=1}^nF_j(x)=\mathrm{e}^{nx}\prod_{j=1}^n(a_j-x)
 $$
 
-其中 $\prod_{j=1}^n(a_j-x)$ 是一个 $n$ 次多项式，可以暴力计算出来．假设它的展开式是 $\sum_{i=0}^nc_ix^i$，那么
+Trong đó $\prod_{j=1}^n(a_j-x)$ là một đa thức bậc $n$, có thể tính trực tiếp bằng vét cạn. Giả sử khai triển của nó là $\sum_{i=0}^nc_ix^i$, khi đó
 
 $$
 \begin{aligned}
@@ -314,4 +314,4 @@ $$
 \end{aligned}
 $$
 
-计算这个多项式的 $x^k$ 项系数即可．
+Chỉ cần tính hệ số của số hạng $x^k$ trong đa thức này là được.

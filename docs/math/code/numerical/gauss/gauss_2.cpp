@@ -4,10 +4,10 @@
 #include <vector>
 
 // --8<-- [start:core]
-std::bitset<1010> matrix[2010];  // 增广矩阵，0 位置为常数
+std::bitset<1010> matrix[2010];  // Ma trận mở rộng, vị trí 0 là hằng số
 
-// n 为未知数个数，m 为方程个数，返回方程组的解
-// 多解 / 无解返回空的 vector
+// n là số ẩn, m là số phương trình, trả về nghiệm của hệ phương trình
+// Trả về vector rỗng nếu có vô số nghiệm / vô nghiệm
 std::vector<bool> GaussJordanElimination(int n, int m) {
   for (int i = 1; i <= n; i++) {
     int cur = i;
@@ -17,7 +17,7 @@ std::vector<bool> GaussJordanElimination(int n, int m) {
     for (int j = 1; j <= m; j++)
       if (i != j && matrix[j].test(i)) matrix[j] ^= matrix[i];
   }
-  // 剩余行的系数均为 0，常数项为 1 时无解
+  // Các hàng còn lại có hệ số đều bằng 0; nếu hạng tử tự do bằng 1 thì vô nghiệm
   for (int i = n + 1; i <= m; i++)
     if (matrix[i].test(0)) return std::vector<bool>(0);
   std::vector<bool> ans(n + 1);

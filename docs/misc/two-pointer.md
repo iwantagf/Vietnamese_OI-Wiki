@@ -1,29 +1,29 @@
-本页面将简要介绍双指针．
+Trang này sẽ giới thiệu ngắn gọn về kỹ thuật hai con trỏ (Two Pointers).
 
-## 引入
+## Giới thiệu
 
-双指针是一种简单而又灵活的技巧和思想，单独使用可以轻松解决一些特定问题，和其他算法结合也能发挥多样的用处．
+Hai con trỏ là một kỹ thuật và tư tưởng đơn giản nhưng rất linh hoạt; khi sử dụng độc lập có thể dễ dàng giải quyết một số bài toán nhất định, và khi kết hợp với các thuật toán khác cũng mang lại nhiều công dụng đa dạng.
 
-双指针顾名思义，就是同时使用两个指针，在序列、链表结构上指向的是位置，在树、图结构中指向的是节点，通过同向或相向移动来维护、统计信息．
+Đúng như tên gọi, hai con trỏ là việc sử dụng đồng thời hai con trỏ: trên cấu trúc dãy số hoặc danh sách liên kết thì trỏ tới vị trí, còn trên cấu trúc cây hoặc đồ thị thì trỏ tới nút, thông qua việc di chuyển cùng chiều hoặc ngược chiều để duy trì và thống kê thông tin.
 
-接下来我们来看双指针的几个具体使用方法．
+Tiếp theo, chúng ta sẽ xem xét một số cách sử dụng cụ thể của kỹ thuật hai con trỏ.
 
-## 维护区间信息
+## Duy trì thông tin đoạn
 
-如果不和其他数据结构结合使用，双指针维护区间信息的最简单模式就是维护具有一定单调性，新增和删去一个元素都很方便处理的信息，就比如正数的和、正整数的积等等．
+Nếu không kết hợp với các cấu trúc dữ liệu khác, mô hình đơn giản nhất của việc dùng hai con trỏ để duy trì thông tin đoạn là duy trì những thông tin có tính đơn điệu nhất định và dễ dàng xử lý khi thêm hoặc xóa một phần tử, chẳng hạn như tổng các số dương, tích các số nguyên dương, v.v.
 
-### 例题 1
+### Ví dụ 1
 
-???+ note "例题 1 [leetcode 713. 乘积小于 K 的子数组](https://leetcode-cn.com/problems/subarray-product-less-than-k/)"
-    给定一个长度为 $n$ 的正整数数组 $\mathit{nums}$ 和整数 $k$，找出该数组内乘积小于 $k$ 的连续子数组的个数．
+???+ note "Ví dụ 1 [leetcode 713. Subarray Product Less Than K](https://leetcode-cn.com/problems/subarray-product-less-than-k/)"
+    Cho một mảng số nguyên dương $\mathit{nums}$ có độ dài $n$ và một số nguyên $k$, hãy tìm số lượng mảng con liên tiếp trong mảng đó có tích nhỏ hơn $k$.
     
-    其中，$1 \leq n \leq 3 \times 10^4, 1 \leq nums[i] \leq 1000, 0 \leq k \leq 10^6$．
+    Trong đó, $1 \leq n \leq 3 \times 10^4, 1 \leq nums[i] \leq 1000, 0 \leq k \leq 10^6$.
 
-#### 过程
+#### Quá trình
 
-设两个指针分别为 $l,r$，另外设置一个变量 $\mathit{tmp}$ 记录 $[l,r]$ 内所有数的乘积．最开始 $l,r$ 都在最左面，先向右移动 $r$，直到第一次发现 $\mathit{tmp}\geq k$，这时就固定 $r$，右移 $l$，直到 $\mathit{tmp}\lt k$．那么对于每个 $r$，$l$ 是它能延展到的左边界，由于正整数乘积的单调性，此时以 $r$ 为右端点的满足题目条件的区间个数为 $r-l+1$ 个．
+Đặt hai con trỏ lần lượt là $l, r$, ngoài ra đặt thêm một biến $\mathit{tmp}$ để lưu tích của tất cả các số trong đoạn $[l, r]$. Ban đầu cả $l, r$ đều ở vị trí ngoài cùng bên trái. Trước tiên, dịch chuyển $r$ sang phải cho đến lần đầu tiên phát hiện $\mathit{tmp} \geq k$, lúc này cố định $r$ và dịch chuyển $l$ sang phải cho đến khi $\mathit{tmp} \lt k$. Khi đó, với mỗi $r$, $l$ chính là biên trái xa nhất mà nó có thể mở rộng tới. Nhờ tính đơn điệu của tích các số nguyên dương, lúc này số lượng đoạn có đầu mút phải là $r$ thỏa mãn điều kiện đề bài là $r - l + 1$ đoạn.
 
-#### 实现
+#### Cài đặt
 
 ```cpp
 int numSubarrayProductLessThanK(vector<int>& nums, int k) {
@@ -38,34 +38,34 @@ int numSubarrayProductLessThanK(vector<int>& nums, int k) {
 }
 ```
 
-使用双指针维护区间信息也可以与其他数据结构比如差分、单调队列、线段树、主席树等等结合使用．另外将双指针技巧融入算法的还有莫队，莫队中将询问离线排序后，一般也都是用两个指针记录当前要处理的区间，随着指针一步步移动逐渐更新区间信息．
+Việc sử dụng hai con trỏ để duy trì thông tin đoạn cũng có thể kết hợp với các cấu trúc dữ liệu khác như mảng hiệu (Difference Array), hàng đợi đơn điệu, cây phân đoạn (Segment Tree), cây phân đoạn bền bỉ (Persistent Segment Tree), v.v. Ngoài ra, một thuật toán khác cũng lồng ghép kỹ thuật hai con trỏ là Mo's Algorithm: trong Mo's Algorithm, sau khi sắp xếp ngoại tuyến các truy vấn, thông thường cũng dùng hai con trỏ để ghi nhận đoạn hiện tại cần xử lý, và cập nhật dần thông tin đoạn theo từng bước di chuyển của con trỏ.
 
-### 例题 2
+### Ví dụ 2
 
-接下来看一道在树上使用双指针并结合树上差分的例题：
+Tiếp theo, hãy xem một bài toán ví dụ sử dụng hai con trỏ trên cây kết hợp với mảng hiệu trên cây:
 
-???+ note "例题 2 [luogu P3066 Running Away From the Barn G](https://www.luogu.com.cn/problem/P3066)"
-    给定一棵 $n$ 个点的有根树，边有边权，节点从 1 至 $n$ 编号，1 号节点是这棵树的根．再给出一个参数 $t$，对于树上的每个节点 $u$，请求出 $u$ 的子树中有多少节点满足该节点到 $u$ 的距离不大于 $t$．数据范围：$1\leq n \leq 2\times 10^5,1 \leq t \leq 10^{18},1 \leq p_i \lt i,1 \leq w_i \leq 10^{12}$
+???+ note "Ví dụ 2 [luogu P3066 Running Away From the Barn G](https://www.luogu.com.cn/problem/P3066)"
+    Cho một cây có gốc gồm $n$ đỉnh, các cạnh có trọng số, các nút được đánh số từ 1 đến $n$, nút số 1 là gốc của cây. Cho thêm một tham số $t$. Với mỗi nút $u$ trên cây, hãy tính xem trong cây con của $u$ có bao nhiêu nút thỏa mãn khoảng cách từ nút đó đến $u$ không lớn hơn $t$. Giới hạn dữ liệu: $1 \leq n \leq 2 \times 10^5, 1 \leq t \leq 10^{18}, 1 \leq p_i \lt i, 1 \leq w_i \leq 10^{12}$.
 
-#### 过程
+#### Quá trình
 
-从根开始用 dfs 遍历整棵树，使用一个栈来记录根到当前节点的树链，设一个指针 $u$ 指向当前节点，另一个指针 $p$ 指向与 $u$ 距离不大于 $t$ 的节点中深度最小的节点．记录到根的距离，每次二分查找确定 $p$．此时 $u$ 对 $p$ 到 $u$ 路径上的所有节点都有一个贡献，可以用树上差分来记录．  
-注意不能直接暴力移动 $p$，否则时间复杂度可能会退化至 $O(n^2)$．
+Bắt đầu từ gốc, dùng DFS duyệt toàn bộ cây, sử dụng một ngăn xếp để lưu chuỗi cây từ gốc đến nút hiện tại. Đặt một con trỏ $u$ trỏ tới nút hiện tại, con trỏ còn lại $p$ trỏ tới nút có độ sâu nhỏ nhất trong số các nút có khoảng cách tới $u$ không lớn hơn $t$. Lưu lại khoảng cách tới gốc, mỗi lần dùng tìm kiếm nhị phân để xác định $p$. Lúc này $u$ đóng góp 1 đơn vị cho tất cả các nút trên đường đi từ $p$ đến $u$, có thể dùng mảng hiệu trên cây để ghi nhận.  
+Lưu ý không thể di chuyển $p$ một cách vét cạn trực tiếp, nếu không độ phức tạp thời gian có thể bị suy biến thành $O(n^2)$.
 
-### 习题
+### Bài tập
 
-[leetcode 1438. 绝对差不超过限制的最长连续子数组](https://leetcode-cn.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/)
+[leetcode 1438. Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode-cn.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/)
 
-## 子序列匹配
+## Khớp dãy con
 
-???+ note "例题 3 [leetcode 524. 通过删除字母匹配到字典里最长单词](https://leetcode-cn.com/problems/longest-word-in-dictionary-through-deleting/)"
-    给定一个字符串 $s$ 和一个字符串数组 $\mathit{dictionary}$ 作为字典，找出并返回字典中最长的字符串，该字符串可以通过删除 $s$ 中的某些字符得到．
+???+ note "Ví dụ 3 [leetcode 524. Longest Word in Dictionary through Deleting](https://leetcode-cn.com/problems/longest-word-in-dictionary-through-deleting/)"
+    Cho một chuỗi $s$ và một mảng chuỗi $\mathit{dictionary}$ làm từ điển, hãy tìm và trả về chuỗi dài nhất trong từ điển sao cho chuỗi đó có thể thu được bằng cách xóa một số ký tự trong $s$.
 
-### 过程
+### Quá trình
 
-此类问题需要将字符串 $s$ 与 $t$ 进行匹配，判断 $t$ 是否为 $s$ 的子序列．解决这种问题只需先将两个指针一个 $i$ 放在 $s$ 开始位置，一个 $j$ 放在 $t$ 开始位置，如果 $s[i]=t[j]$ 说明 $t$ 的第 $j$ 位已经在 $s$ 中找到了第一个对应，可以进而检测后面的部分了，那么 $i$ 和 $j$ 同时加一．如果上述等式不成立，则 $t$ 的第 $j$ 位仍然没有被匹配上，所以只给 $i$ 加一，在 $s$ 的后面部分再继续寻找．最后，如果 $j$ 已经移到了超尾位置，说明整个字符串都可以被匹配上，也就是 $t$ 是 $s$ 的一个子序列，否则不是．
+Dạng bài này yêu cầu khớp chuỗi $s$ với chuỗi $t$, kiểm tra xem $t$ có phải là dãy con của $s$ hay không. Để giải quyết vấn đề này, chỉ cần đặt hai con trỏ: một con trỏ $i$ ở vị trí bắt đầu của $s$, và một con trỏ $j$ ở vị trí bắt đầu của $t$. Nếu $s[i] = t[j]$, điều đó cho thấy vị trí thứ $j$ của $t$ đã tìm được ký tự tương ứng đầu tiên trong $s$ và có thể tiếp tục kiểm tra phần phía sau, do đó tăng đồng thời cả $i$ và $j$ lên 1. Nếu đẳng thức trên không đúng, nghĩa là vị trí thứ $j$ của $t$ vẫn chưa được khớp, nên chỉ tăng $i$ lên 1 để tiếp tục tìm kiếm ở phần phía sau của $s$. Cuối cùng, nếu $j$ đã di chuyển đến vị trí vượt quá cuối chuỗi, chứng tỏ toàn bộ chuỗi đều có thể khớp được, tức là $t$ là một dãy con của $s$; ngược lại thì không phải.
 
-### 实现
+### Cài đặt
 
 ```cpp
 string findLongestWord(string s, vector<string>& dictionary) {
@@ -88,28 +88,28 @@ string findLongestWord(string s, vector<string>& dictionary) {
 }
 ```
 
-这种两个指针指向不同对象然后逐步比对的方法还可以用在一些 dp 中．
+Phương pháp dùng hai con trỏ trỏ vào các đối tượng khác nhau rồi đối chiếu từng bước như thế này còn có thể áp dụng trong một số bài toán quy hoạch động (DP).
 
-## 利用序列有序性
+## Tận dụng tính có thứ tự của dãy
 
-很多时候在序列上使用双指针之所以能够正确地达到目的，是因为序列的某些性质，最常见的就是利用序列的有序性．
+Trong nhiều trường hợp, việc sử dụng hai con trỏ trên dãy có thể đạt được mục đích một cách chính xác là nhờ vào một số tính chất của dãy, phổ biến nhất là tận dụng tính có thứ tự của dãy.
 
-???+ note "例题 4 [leetcode 167. 两数之和 II - 输入有序数组](https://leetcode-cn.com/problems/two-sum-ii-input-array-is-sorted/)"
-    给定一个已按照 **升序排列** 的整数数组 `numbers`，请你从数组中找出两个数满足相加之和等于目标数 `target`．
+???+ note "Ví dụ 4 [leetcode 167. Two Sum II - Input Array Is Sorted](https://leetcode-cn.com/problems/two-sum-ii-input-array-is-sorted/)"
+    Cho một mảng số nguyên `numbers` đã được **sắp xếp tăng dần**, hãy tìm hai số trong mảng thỏa mãn tổng của chúng bằng số mục tiêu `target`.
 
-### 过程
+### Quá trình
 
-这种问题也是双指针的经典应用了，虽然二分也很方便，但时间复杂度上多一个 $\log{n}$，而且代码不够简洁．
+Dạng bài này cũng là một ứng dụng kinh điển của hai con trỏ. Mặc dù tìm kiếm nhị phân cũng rất thuận tiện, nhưng độ phức tạp thời gian sẽ nhiều hơn một thừa số $\log{n}$, hơn nữa mã nguồn cũng không đủ ngắn gọn.
 
-接下来介绍双指针做法：既然要找到两个数，且这两个数不能在同一位置，那其位置一定是一左一右．由于两数之和固定，那么两数之中的小数越大，大数越小．考虑到这些性质，那我们不妨从两边接近它们．
+Tiếp theo, xin giới thiệu cách làm bằng hai con trỏ: vì cần tìm hai số và hai số này không thể ở cùng một vị trí, nên vị trí của chúng chắc chắn là một bên trái, một bên phải. Do tổng hai số cố định, nên số nhỏ trong hai số càng lớn thì số lớn càng nhỏ. Xét các tính chất này, ta có thể tiếp cận chúng từ hai phía.
 
-首先假定答案就是 1 和 n，如果发现 $num[1]+num[n]\gt \mathit{target}$，说明我们需要将其中的一个元素变小，而 $\mathit{num}[1]$ 已经不能再变小了，所以我们把指向 $n$ 的指针减一，让大数变小．
+Trước tiên giả sử đáp án chính là 1 và $n$. Nếu phát hiện $num[1] + num[n] \gt \mathit{target}$, điều đó có nghĩa là ta cần làm cho một trong hai phần tử nhỏ đi, mà $\mathit{num}[1]$ đã không thể nhỏ hơn được nữa, nên ta giảm con trỏ trỏ tới $n$ đi 1 để làm số lớn nhỏ lại.
 
-同理如果发现 $num[1]+num[n]\lt \mathit{target}$，说明我们要将其中的一个元素变大，但 $\mathit{num}[n]$ 已经不能再变大了，所以将指向 1 的指针加一，让小数变大．
+Tương tự, nếu phát hiện $num[1] + num[n] \lt \mathit{target}$, nghĩa là ta cần làm cho một trong hai phần tử lớn lên, nhưng $\mathit{num}[n]$ đã không thể lớn hơn được nữa, nên tăng con trỏ trỏ tới 1 lên 1 để làm số nhỏ lớn lên.
 
-推广到一般情形，如果此时我们两个指针分别指在 $l,r$ 上，且 $l\lt r$, 如果 $num[l]+num[r]\gt \mathit{target}$，就将 $r$ 减一，如果 $num[l]+num[r]\lt \mathit{target}$，就将 $l$ 加一．这样 $l$ 不断右移，$r$ 不断左移，最后两者各逼近到一个答案．
+Tổng quát hóa cho trường hợp chung: nếu lúc này hai con trỏ của chúng ta lần lượt trỏ tại $l, r$ với $l \lt r$, nếu $num[l] + num[r] \gt \mathit{target}$ thì giảm $r$ đi 1; nếu $num[l] + num[r] \lt \mathit{target}$ thì tăng $l$ lên 1. Cứ như vậy, $l$ liên tục dịch sang phải, $r$ liên tục dịch sang trái, cuối cùng cả hai sẽ tiến tới một đáp án.
 
-### 实现
+### Cài đặt
 
 ```cpp
 vector<int> twoSum(vector<int>& numbers, int target) {
@@ -129,23 +129,23 @@ vector<int> twoSum(vector<int>& numbers, int target) {
 }
 ```
 
-在归并排序中，在 $O(n+m)$ 时间内合并两个有序数组，也是保证数组的有序性条件下使用的双指针法．
+Trong sắp xếp trộn (Merge Sort), việc hợp nhất hai mảng đã sắp xếp trong thời gian $O(n + m)$ cũng là phương pháp hai con trỏ được sử dụng dựa trên điều kiện đảm bảo tính có thứ tự của mảng.
 
-### 习题
+### Bài tập
 
-[leetcode 15. 三数之和](https://leetcode-cn.com/problems/3sum/)
+[leetcode 15. 3Sum](https://leetcode-cn.com/problems/3sum/)
 
-## 在单向链表中找环
+## Tìm chu trình trong danh sách liên kết đơn
 
-### 过程
+### Quá trình
 
-在单向链表中找环也是有多种办法，不过快慢双指针方法是其中最为简洁的方法之一，接下来介绍这种方法．
+Cũng có nhiều cách để tìm chu trình trong danh sách liên kết đơn, tuy nhiên phương pháp hai con trỏ nhanh - chậm là một trong những cách ngắn gọn nhất. Sau đây là phần giới thiệu phương pháp này.
 
-首先两个指针都指向链表的头部，令一个指针一次走一步，另一个指针一次走两步，如果它们相遇了，证明有环，否则无环，时间复杂度 $O(n)$．
+Đầu tiên, cả hai con trỏ đều trỏ tới đầu danh sách liên kết. Cho một con trỏ mỗi lần đi 1 bước, con trỏ còn lại mỗi lần đi 2 bước; nếu chúng gặp nhau thì chứng tỏ có chu trình, ngược lại là không có chu trình. Độ phức tạp thời gian là $O(n)$.
 
-如果有环，怎么找到环的起点呢？
+Nếu có chu trình, làm thế nào để tìm điểm bắt đầu của chu trình?
 
-我们列出式子来观察一下，设相遇时，慢指针一共走了 $k$ 步，在环上走了 $l$ 步（快慢指针在环上相遇时，慢指针一定没走完一圈）．快指针走了 $2k$ 步，设环长为 $C$，则有
+Hãy viết ra biểu thức để quan sát: giả sử khi gặp nhau, con trỏ chậm đã đi tổng cộng $k$ bước, và đi được $l$ bước trên chu trình (khi con trỏ nhanh và con trỏ chậm gặp nhau trên chu trình, con trỏ chậm chắc chắn chưa đi hết một vòng). Con trỏ nhanh đã đi $2k$ bước. Gọi độ dài chu trình là $C$, ta có:
 
 $$
 \begin{align}
@@ -154,12 +154,12 @@ $$
 \end{align}
 $$
 
-第一次相遇时 $n$ 取最小正整数 1．也就是说 $k=C$．那么利用这个等式，可以在两个指针相遇后，将其中一个指针移到表头，让两者都一步一步走，再度相遇的位置即为环的起点．
+Ở lần gặp nhau đầu tiên, $n$ nhận giá trị nguyên dương nhỏ nhất là 1, tức là $k = C$. Như vậy, tận dụng đẳng thức này, sau khi hai con trỏ gặp nhau, ta có thể đưa một trong hai con trỏ về đầu danh sách và cho cả hai cùng đi từng bước một; vị trí gặp lại nhau chính là điểm bắt đầu của chu trình.
 
-### 实现
+### Cài đặt
 
 ```cpp
 --8<-- "docs/misc/code/two-pointer/two-pointer_1.cpp:core"
 ```
 
-时间复杂度 $O(n)$．
+Độ phức tạp thời gian $O(n)$.

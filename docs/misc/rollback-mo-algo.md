@@ -1,43 +1,43 @@
 author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouuan, YOYO-UIAT
 
-## 引入
+## Giới thiệu
 
-有些题目在区间转移时，可能会出现增加或者删除无法实现的问题．在只有增加不可实现或者只有删除不可实现时，就可以使用回滚莫队在 $O(n \sqrt m)$ 的时间内解决问题．回滚莫队的核心思想就是：既然只能实现一个操作，那么就只使用一个操作，剩下的交给回滚解决．
+Trong một số bài toán, khi chuyển dịch đoạn, có thể gặp trường hợp thao tác thêm phần tử hoặc xóa phần tử không thể thực hiện được. Khi chỉ có thao tác thêm không thực hiện được hoặc chỉ có thao tác xóa không thực hiện được, ta có thể sử dụng Rollback Mo's Algorithm để giải quyết bài toán trong thời gian $O(n \sqrt m)$. Tư tưởng cốt lõi của Rollback Mo's Algorithm là: nếu chỉ thực hiện được một thao tác, thì ta chỉ sử dụng đúng thao tác đó, phần còn lại giao cho thao tác quay lui (rollback) xử lý.
 
-回滚莫队分为只使用增加操作的回滚莫队和只使用删除操作的回滚莫队．以下仅介绍只使用增加操作的回滚莫队，只使用删除操作的回滚莫队和只使用增加操作的回滚莫队只在算法实现上有一点区别，故不再赘述．
+Rollback Mo's Algorithm được chia thành Rollback Mo's Algorithm chỉ sử dụng thao tác thêm và Rollback Mo's Algorithm chỉ sử dụng thao tác xóa. Dưới đây chỉ trình bày Rollback Mo's Algorithm chỉ sử dụng thao tác thêm; Rollback Mo's Algorithm chỉ sử dụng thao tác xóa chỉ khác một chút ở phần cài đặt thuật toán nên sẽ không trình bày lại.
 
-## 例题 [JOISC 2014 Day1 历史研究](https://loj.ac/problem/2874)
+## Bài tập ví dụ [JOISC 2014 Day1 Nghiên cứu lịch sử](https://loj.ac/problem/2874)
 
-给你一个长度为 $n$ 的数组 $A$ 和 $m$ 个询问 $(1 \leq n, m \leq 10^5)$，每次询问一个区间 $[L, R]$ 内重要度最大的数字，要求 **输出其重要度**．一个数字 $i$ 重要度的定义为 $i$ 乘上 $i$ 在区间内出现的次数．
+Cho một mảng $A$ có độ dài $n$ và $m$ truy vấn $(1 \leq n, m \leq 10^5)$, mỗi truy vấn yêu cầu tìm số có độ quan trọng lớn nhất trong đoạn $[L, R]$, và **in ra độ quan trọng của nó**. Độ quan trọng của một số $i$ được định nghĩa là $i$ nhân với số lần xuất hiện của $i$ trong đoạn.
 
-本题增加元素时容易更新答案，删除元素时则较难．因为如果增加会影响答案，那么新答案必定是刚刚增加的数字的重要度，而如果删除过后区间重要度最大的数字改变，很难确定新的重要度最大的数字是哪个．所以，普通的莫队很难解决这个问题．
+Trong bài toán này, việc cập nhật đáp án khi thêm phần tử rất dễ, nhưng khi xóa phần tử lại khá khó. Bởi vì nếu việc thêm phần tử làm thay đổi đáp án, thì đáp án mới chắc chắn là độ quan trọng của số vừa được thêm vào; ngược lại, nếu sau khi xóa mà số có độ quan trọng lớn nhất trong đoạn bị thay đổi, rất khó để xác định số có độ quan trọng lớn nhất mới là số nào. Do đó, Mo's Algorithm thông thường rất khó giải quyết bài toán này.
 
-## 过程
+## Quy trình
 
--   对原序列分块．以左端点所属块编号为第一关键字、右端点为第二关键字，将询问按升序排序．
--   按顺序处理询问：
-    -   如果询问左端点所属块 $B$ 和上一个询问左端点所属块不同，那么将莫队区间的左端点初始化为 $B$ 的右端点加 $1$, 将莫队区间的右端点初始化为 $B$ 的右端点；
-    -   如果询问的左右端点所属的块相同，那么直接扫描区间回答询问；
-    -   如果询问的左右端点所属的块不同：
-        -   如果询问的右端点大于莫队区间的右端点，那么不断扩展右端点直至莫队区间的右端点等于询问的右端点；
-        -   不断扩展莫队区间的左端点直至莫队区间的左端点等于询问的左端点；
-        -   回答询问；
-        -   撤销莫队区间左端点的改动，使莫队区间的左端点回滚到 $B$ 的右端点加 $1$．
+-   Chia khối dãy ban đầu. Sắp xếp các truy vấn theo thứ tự tăng dần với khóa chính là chỉ số khối chứa đầu mút trái, và khóa phụ là đầu mút phải.
+-   Xử lý lần lượt các truy vấn:
+    -   Nếu khối $B$ chứa đầu mút trái của truy vấn hiện tại khác với khối chứa đầu mút trái của truy vấn trước đó, thì khởi tạo đầu mút trái của đoạn Mo's Algorithm bằng đầu mút phải của $B$ cộng $1$, và khởi tạo đầu mút phải của đoạn Mo's Algorithm bằng đầu mút phải của $B$;
+    -   Nếu đầu mút trái và đầu mút phải của truy vấn nằm trong cùng một khối, thì duyệt trực tiếp đoạn đó để trả lời truy vấn;
+    -   Nếu đầu mút trái và đầu mút phải của truy vấn nằm ở hai khối khác nhau:
+        -   Nếu đầu mút phải của truy vấn lớn hơn đầu mút phải của đoạn Mo's Algorithm, thì liên tục mở rộng đầu mút phải cho đến khi đầu mút phải của đoạn Mo's Algorithm bằng với đầu mút phải của truy vấn;
+        -   Liên tục mở rộng đầu mút trái của đoạn Mo's Algorithm cho đến khi đầu mút trái của đoạn Mo's Algorithm bằng với đầu mút trái của truy vấn;
+        -   Trả lời truy vấn;
+        -   Hoàn tác các thay đổi ở đầu mút trái của đoạn Mo's Algorithm, đưa đầu mút trái của đoạn Mo's Algorithm quay lui về lại đầu mút phải của $B$ cộng $1$.
 
-## 复杂度证明
+## Chứng minh độ phức tạp
 
-假设回滚莫队的分块大小是 $b$：
+Giả sử kích thước khối của Rollback Mo's Algorithm là $b$:
 
--   对于左、右端点在同一个块内的询问，可以在 $O(b)$ 时间内计算；
--   对于其他询问，考虑左端点在相同块内的询问，它们的右端点单调递增，移动右端点的时间复杂度是 $O(n)$，而左端点单次询问的移动不超过 $b$，因为有 $\frac{n}{b}$ 个块，所以总复杂度是 $O(mb+\frac{n^2}{b})$，取 $b=\frac{n}{\sqrt{m}}$ 最优，时间复杂度为 $O(n\sqrt{m})$．
+-   Đối với các truy vấn có đầu mút trái và phải nằm trong cùng một khối, có thể tính trong thời gian $O(b)$;
+-   Đối với các truy vấn khác, xét các truy vấn có đầu mút trái nằm trong cùng một khối, đầu mút phải của chúng tăng đơn điệu, nên độ phức tạp thời gian di chuyển đầu mút phải là $O(n)$, còn đầu mút trái trong mỗi truy vấn di chuyển không quá $b$. Vì có $\frac{n}{b}$ khối nên tổng độ phức tạp là $O(mb+\frac{n^2}{b})$, chọn $b=\frac{n}{\sqrt{m}}$ là tối ưu, độ phức tạp thời gian là $O(n\sqrt{m})$.
 
-## 实现
+## Cài đặt
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     --8<-- "docs/misc/code/rollback-mo-algo/rollback-mo-algo_1.cpp"
     ```
 
-## 参考资料
+## Tài liệu tham khảo
 
--   [回滚莫队及其简单运用 | Parsnip's Blog](https://www.cnblogs.com/Parsnip/p/10969989.html)
+-   [Rollback Mo's Algorithm và ứng dụng đơn giản | Parsnip's Blog](https://www.cnblogs.com/Parsnip/p/10969989.html)

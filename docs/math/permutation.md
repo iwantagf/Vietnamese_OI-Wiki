@@ -1,30 +1,30 @@
 author: 2008verser, aofall, CoelacanthusHex, Early0v0, Great-designer, Marcythm, Persdre, shuzhouliu, Tiphereth-A, Enter-tainer, gavinliu266, gi-b716, hjsjhn, Ir1d, MegaOwIer, wjy-yy, c-forrest
 
-置换和排列是各类问题中都很常见的概念．
+Phép thế và hoán vị là những khái niệm rất phổ biến trong nhiều dạng bài toán khác nhau.
 
-???+ warning "本文讨论的不是排列数"
-    本文讨论的主题是全排列，而不是排列组合中的排列数．排列数的相关内容应当参考 [排列组合](./combinatorics/combination.md)．
+???+ warning "Bài viết này không bàn về số chỉnh hợp"
+    Chủ đề của bài viết này là hoán vị (toàn phần), không phải số chỉnh hợp trong tổ hợp. Để biết thêm về số chỉnh hợp, bạn nên tham khảo [Tổ hợp](./combinatorics/combination.md).
 
-???+ info "约定"
-    本文中如果不加说明，总是讨论有限的集合．
+???+ info "Quy ước"
+    Nếu không có giải thích gì thêm, bài viết này luôn xét các tập hợp hữu hạn.
 
-## 定义
+## Định nghĩa
 
-一个集合 $X$ 到自身的双射（即一一对应）$\sigma$ 称为 $X$ 的一个 **置换**（permutation）．如果集合 $X$ 上还具有 [全序](./order-theory.md#二元关系) 关系，则它的一个置换也常称作一个 **（全）排列**．这个全序关系称为集合上的自然顺序．
+Một song ánh (tức tương ứng một-một) $\sigma$ từ tập hợp $X$ vào chính nó được gọi là một **phép thế** (permutation) của $X$. Nếu trên tập hợp $X$ còn có quan hệ [thứ tự toàn phần](./order-theory.md#二元关系), thì một phép thế của nó cũng thường được gọi là một **hoán vị** (permutation). Quan hệ thứ tự toàn phần này được gọi là thứ tự tự nhiên trên tập hợp.
 
-??? info "「置换」与「排列」"
-    在中文语境下，「置换」通常指改变元素顺序，而「排列」通常指将元素排成一列．当元素之间存在自然的顺序时，这两个概念是一回事：「排列」可以看作「置换」的结果；而相较于元素的自然顺序，「排列」中元素的顺序就指定了「置换」．因为本文使用「排列」一词时，总假定集合上存在自然顺序，故而本文中不会特意区分这两个概念．
+??? info "«Phép thế» và «Hoán vị»"
+    Trong ngữ cảnh tiếng Trung, «phép thế» (置换) thường chỉ việc thay đổi thứ tự các phần tử, còn «hoán vị» (排列) thường chỉ việc sắp xếp các phần tử thành một hàng. Khi giữa các phần tử tồn tại một thứ tự tự nhiên, hai khái niệm này là một: «hoán vị» có thể xem là kết quả của «phép thế»; ngược lại, so với thứ tự tự nhiên của các phần tử, thứ tự các phần tử trong «hoán vị» chính là cách xác định «phép thế». Vì khi dùng từ «hoán vị» trong bài viết này luôn ngầm định tập hợp có sẵn thứ tự tự nhiên, nên bài viết sẽ không cố ý phân biệt hai khái niệm này.
     
-    当然，没有自然顺序的元素也可以进行「排列」．这种「排列」常常出现在组合计数问题中．这超出了本文讨论的范畴．
+    Tất nhiên, các phần tử không có thứ tự tự nhiên vẫn có thể thực hiện «sắp xếp / hoán vị». Loại sắp xếp này thường xuất hiện trong các bài toán đếm tổ hợp và nằm ngoài phạm vi thảo luận của bài viết này.
 
-设集合 $X$ 的大小是 $n$，那么，$X$ 上的全体置换的数目就是 $n!$．特别地，$0!=1$，即空集合上有且只有一个置换，也就是空置换．
+Giả sử kích thước của tập hợp $X$ là $n$, khi đó tổng số phép thế trên $X$ là $n!$. Đặc biệt, $0!=1$, tức là trên tập rỗng có duy nhất một phép thế, đó là phép thế rỗng.
 
-???+ info "记号"
-    置换讨论的是元素间的对应关系，而并不关心元素具体是什么．因而，当讨论大小为 $n$ 的集合时，通常假定讨论的集合就是 $\{1,2,\cdots,n\}$；当集合上需要自然顺序的时候，通常假定使用自然数上的自然顺序．
+???+ info "Ký hiệu"
+    Phép thế xét mối quan hệ tương ứng giữa các phần tử mà không quan tâm cụ thể các phần tử là gì. Do đó, khi thảo luận về một tập hợp có kích thước $n$, người ta thường giả sử tập hợp đang xét là $\{1,2,\cdots,n\}$; và khi cần thứ tự tự nhiên trên tập hợp, thường giả sử sử dụng thứ tự tự nhiên của các số tự nhiên.
 
-## 表示方法
+## Cách biểu diễn
 
-置换有多种表示方法．这里，以如下置换为例，讨论不同的置换表示方法．
+Có nhiều cách để biểu diễn một phép thế. Ở đây, ta lấy phép thế sau làm ví dụ để thảo luận về các cách biểu diễn khác nhau:
 
 $$
 \sigma(1) = 2,\
@@ -35,9 +35,9 @@ $$
 \sigma(6) = 1.
 $$
 
-### 双行记号
+### Ký hiệu hai dòng
 
-集合 $X=\{x_1,x_2,\cdots,x_n\}$ 上的置换可以表示为
+Phép thế trên tập hợp $X=\{x_1,x_2,\cdots,x_n\}$ có thể được biểu diễn dưới dạng
 
 $$
 \sigma=\begin{pmatrix}x_1&x_2&\cdots&x_n\\
@@ -45,9 +45,9 @@ x_{p_1}&x_{p_2}&\cdots&x_{p_n}
 \end{pmatrix}.
 $$
 
-它表示置换 $\sigma$ 将元素 $x_i$ 映射到 $x_{p_i}$．这里，当然需要 $X=\{x_{p_1},x_{p_2},\cdots,x_{p_n}\}$．置换的双行记号表示中，首行的元素出现顺序并不重要，重要的是两行之间的对应关系．
+Cách viết này biểu thị phép thế $\sigma$ ánh xạ phần tử $x_i$ tới $x_{p_i}$. Tất nhiên, ở đây cần có $X=\{x_{p_1},x_{p_2},\cdots,x_{p_n}\}$. Trong biểu diễn ký hiệu hai dòng của phép thế, thứ tự xuất hiện của các phần tử ở dòng đầu tiên không quan trọng, điều quan trọng là mối quan hệ tương ứng giữa hai dòng.
 
-比如说，前文的例子可以按照双行记号写作
+Ví dụ, phép thế ở trên có thể được viết theo ký hiệu hai dòng là
 
 $$
 \sigma=
@@ -57,7 +57,7 @@ $$
 \end{pmatrix},
 $$
 
-当然，也可以写作
+tất nhiên cũng có thể viết là
 
 $$
 \sigma=
@@ -67,303 +67,303 @@ $$
 \end{pmatrix}.
 $$
 
-### 单行记号
+### Ký hiệu một dòng
 
-很多时候，集合 $X$ 上有自然顺序．如果在双行记号中默认首行按照自然的顺序书写，并省略首行，那么，置换可以表示为
+Trong nhiều trường hợp, tập hợp $X$ có sẵn thứ tự tự nhiên. Nếu trong ký hiệu hai dòng ta mặc định viết dòng đầu tiên theo thứ tự tự nhiên và lược bỏ dòng đầu đó đi, thì phép thế có thể được biểu diễn là
 
 $$
 \sigma=\sigma(1)\sigma(2)\cdots\sigma(n).
 $$
 
-这更像自然语言中排列的概念．所以，有时也用「排列」称呼这个有序组．
+Cách viết này gần với khái niệm hoán vị trong ngôn ngữ tự nhiên hơn. Vì vậy, đôi khi người ta cũng gọi bộ có thứ tự này là «hoán vị».
 
-前文的例子利用单行记号可以写作
+Ví dụ ở trên khi viết bằng ký hiệu một dòng sẽ là
 
 $$
 \sigma=265431.
 $$
 
-这种单行的记号，常用来比较不同排列的大小．
+Ký hiệu một dòng này thường được dùng để so sánh thứ tự giữa các hoán vị khác nhau.
 
-### 轮换表示
+### Biểu diễn xích
 
-置换还有一种更为紧凑的表达方式，称为置换的轮换表示．它将置换表示为一系列不相交的轮换的乘积．下面描述将给定置换写成轮换表示的步骤．
+Phép thế còn có một cách biểu diễn gọn gàng hơn, gọi là biểu diễn xích của phép thế. Cách này biểu diễn phép thế thành tích của một loạt các xích rời nhau. Dưới đây là các bước để viết một phép thế cho trước dưới dạng biểu diễn xích.
 
-给定一个置换 $\sigma$，可以通过如下步骤写成轮换表示：
+Cho một phép thế $\sigma$, ta có thể viết dưới dạng biểu diễn xích qua các bước sau:
 
-1.  如果 $X$ 中还有未曾写下的元素，就写下一个左括号，并写下任意一个这样的元素；
-2.  当前一个写下的元素是 $x$ 时，
-    -   如果 $\sigma(x)$ 已经在前面写下过，就写上右括号，并返回步骤 1；
-    -   如果 $\sigma(x)$ 还没有写下过，就写下 $\sigma(x)$，并继续步骤 2；
-3.  重复上述步骤，直到 $X$ 的所有元素都已经写下为止．
+1.  Nếu trong $X$ vẫn còn phần tử chưa được viết ra, hãy viết một dấu ngoặc mở, rồi viết một phần tử bất kỳ trong số đó;
+2.  Khi phần tử vừa viết trước đó là $x$:
+    -   Nếu $\sigma(x)$ đã được viết trước đó, hãy viết dấu ngoặc đóng và quay lại bước 1;
+    -   Nếu $\sigma(x)$ chưa được viết trước đó, hãy viết $\sigma(x)$ và tiếp tục bước 2;
+3.  Lặp lại các bước trên cho đến khi tất cả các phần tử của $X$ đều đã được viết ra.
 
-每一对括号中，都是一个轮换．括号中的元素个数，称为对应轮换的长度．实践中，常常省略掉长度为一的轮换．
+Mỗi cặp dấu ngoặc là một xích (cycle). Số lượng phần tử trong ngoặc được gọi là độ dài của xích tương ứng. Trong thực tế, người ta thường lược bỏ các xích có độ dài bằng một.
 
-前文的例子利用轮换表示可以写作
+Ví dụ ở trên khi viết bằng biểu diễn xích sẽ là
 
 $$
 \sigma=(126)(35)(4)=(126)(35).
 $$
 
-恒等变换中所有的轮换长度都是一，常常记作 $(1)$ 而不是全部省略．
+Trong phép biến đổi đồng nhất, mọi xích đều có độ dài bằng một, thường được ký hiệu là $(1)$ thay vì lược bỏ toàn bộ.
 
-## 复合
+## Phép hợp
 
-置换的复合就是映射的复合．置换的复合也常常称作置换的乘法．
+Phép hợp của hai phép thế chính là phép hợp của hai ánh xạ. Phép hợp của hai phép thế cũng thường được gọi là phép nhân hai phép thế.
 
-给定两个置换
+Cho hai phép thế
 
 $$
 \sigma=\begin{pmatrix}x_1&x_2&\cdots&x_n\\ x_{p_1}&x_{p_2}&\cdots&x_{p_n}\end{pmatrix},\ \pi=\begin{pmatrix}x_{p_1}&x_{p_2}&\cdots&x_{p_n}\\ x_{q_1}&x_{q_2}&\cdots&x_{q_n}\end{pmatrix},
 $$
 
-那么，它们的乘积 $\pi\circ\sigma$ 就是
+khi đó, tích của chúng $\pi\circ\sigma$ là
 
 $$
 \pi\circ\sigma=\begin{pmatrix}x_1&x_2&\cdots&x_n\\
 x_{q_1}&x_{q_2}&\cdots&x_{q_n}\end{pmatrix}.
 $$
 
-简单来说就是先经过 $\sigma$ 的映射，再经过 $\pi$ 的映射．注意在上面的双行记号中，内层映射 $\sigma$ 的第二行的顺序和外层映射 $\pi$ 的第一行的顺序一致．
+Nói một cách đơn giản, đầu tiên đi qua ánh xạ $\sigma$, sau đó đi qua ánh xạ $\pi$. Lưu ý rằng trong ký hiệu hai dòng ở trên, thứ tự ở dòng thứ hai của ánh xạ bên trong $\sigma$ khớp với thứ tự ở dòng thứ nhất của ánh xạ bên ngoài $\pi$.
 
-因为置换 $\sigma$ 和 $\pi$ 本质是两个映射，所以 $(\pi\circ\sigma)(x)=\pi(\sigma(x))$．置换的复合的运算顺序是自右向左的．置换的乘法并不满足交换律，所以使用错误的顺序计算可能会导致错误的结果．
+Vì phép thế $\sigma$ và $\pi$ về bản chất là hai ánh xạ, nên $(\pi\circ\sigma)(x)=\pi(\sigma(x))$. Thứ tự thực hiện phép hợp hai phép thế là từ phải sang trái. Phép nhân phép thế không có tính chất giao hoán, vì vậy tính toán sai thứ tự có thể dẫn đến kết quả sai.
 
-同一置换的连续多次复合称作置换的幂，可以使用 [快速幂](./binary-exponentiation.md#多次置换) 加速计算．
+Việc hợp liên tiếp nhiều lần cùng một phép thế được gọi là lũy thừa của phép thế, có thể dùng [Lũy thừa nhanh](./binary-exponentiation.md#多次置换) để tăng tốc tính toán.
 
-### 逆置换
+### Phép thế nghịch đảo
 
-因为置换是双射，所以置换总有相应的逆置换．
+Vì phép thế là một song ánh, nên mọi phép thế luôn có phép thế nghịch đảo tương ứng.
 
-给定置换
+Cho phép thế
 
 $$
 \sigma=\begin{pmatrix}x_1&x_2&\cdots&x_n\\ x_{p_1}&x_{p_2}&\cdots&x_{p_n}\end{pmatrix},
 $$
 
-它的逆置换就是
+phép thế nghịch đảo của nó là
 
 $$
 \sigma^{-1}=\begin{pmatrix}x_{p_1}&x_{p_2}&\cdots&x_{p_n}\\x_1&x_2&\cdots&x_n\end{pmatrix}.
 $$
 
-在轮换表示中，只要对每个轮换取逆，就能得到原来的置换的逆；而对每个轮换取逆，只要把元素的书写顺序倒过来就可以了．比如说，上文中的例子 $\sigma$ 的逆置换的轮换表示是
+Trong biểu diễn xích, chỉ cần lấy nghịch đảo của từng xích là sẽ thu được nghịch đảo của phép thế ban đầu; mà để lấy nghịch đảo của một xích, ta chỉ cần đảo ngược thứ tự viết các phần tử trong xích đó. Ví dụ, biểu diễn xích của phép thế nghịch đảo của $\sigma$ trong ví dụ trên là
 
 $$
 \sigma^{-1} = (621)(53) = (162)(35).
 $$
 
-给定 $1\sim n$ 的一个排列，它与每个元素在该排列中所处位置构成的序列互为逆排列．
+Cho một hoán vị của $1\sim n$, nó và dãy vị trí xuất hiện của từng phần tử trong hoán vị đó là hai hoán vị nghịch đảo của nhau.
 
-## 轮换
+## Xích
 
-**轮换**（cycle）本身是特殊的置换．轮换的特性是，从轮换中的任何一点 $x$ 出发，都能通过反复应用置换 $\sigma$ 得到轮换中的任何一点 $y$．长度为 $k$ 的轮换也称作 **$k$‑轮换**（$k$-cycle）．反复应用 $k$‑轮换 $k$ 次，将得到恒等变换，即每个元素都回到了最开始的位置．
+Bản thân **xích** (cycle) là một phép thế đặc biệt. Đặc trưng của xích là từ bất kỳ phần tử $x$ nào trong xích, ta đều có thể thu được bất kỳ phần tử $y$ nào khác trong xích đó bằng cách áp dụng lặp lại phép thế $\sigma$. Một xích có độ dài $k$ còn được gọi là **$k$-xích** ($k$-cycle). Áp dụng lặp lại một $k$-xích đúng $k$ lần sẽ thu được phép biến đổi đồng nhất, tức là mọi phần tử đều quay trở về vị trí ban đầu.
 
-置换的轮换表示可以看作将置换写成这些特殊置换（即轮换）的乘积，因而置换的轮换表示也可以看作是置换的 **轮换分解**（cycle decomposition）．对于每个置换，它分解成轮换乘积的方式在不计顺序后都是唯一的．轮换可以看作是构成置换的基本单元．
+Biểu diễn xích của một phép thế có thể được xem như việc viết phép thế đó thành tích của các phép thế đặc biệt này (tức các xích), do đó biểu diễn xích còn được gọi là **phân tích xích** (cycle decomposition) của phép thế. Đối với mỗi phép thế, cách phân tích nó thành tích các xích là duy nhất (nếu không xét thứ tự của các xích). Xích có thể được xem là đơn vị cơ bản cấu thành nên phép thế.
 
-置换的轮换分解有着清晰的几何意义．如果将集合 $X$ 上的置换中的每个有序对 $(x,\sigma(x))$ 都看成以 $X$ 为顶点的有向图的边，那么这些轮换就是这个图上面的环路．如果置换 $\sigma$ 能够分解为 $m$ 个轮换，就意味着对应的有向图中共计有 $m$ 个环路（包括自环）．这些环路自然互不相交．
+Phân tích xích của một phép thế có ý nghĩa hình học rất rõ ràng. Nếu xem mỗi cặp có thứ tự $(x,\sigma(x))$ trong phép thế trên tập $X$ như một cạnh của đồ thị có hướng với tập đỉnh là $X$, thì các xích chính là các chu trình trên đồ thị này. Nếu phép thế $\sigma$ có thể phân tích thành $m$ xích, điều đó có nghĩa là đồ thị có hướng tương ứng có tổng cộng $m$ chu trình (bao gồm cả khuyên). Các chu trình này tự nhiên rời nhau từng đôi một.
 
-### 不动点
+### Điểm bất động
 
-$1$‑轮换中的元素就是置换的 **不动点**（fixed point）．对于集合 $X$ 上的置换 $\sigma$，通常用 $X^\sigma$ 表示 $\sigma$ 的不动点集合，即 $X^\sigma=\{x\in X:\sigma(x)=x\}$．
+Các phần tử nằm trong $1$-xích chính là **điểm bất động** (fixed point) của phép thế. Đối với phép thế $\sigma$ trên tập hợp $X$, người ta thường dùng $X^\sigma$ để ký hiệu tập hợp các điểm bất động của $\sigma$, tức là $X^\sigma=\{x\in X:\sigma(x)=x\}$.
 
-### 对换
+### Phép chuyển vị
 
-$2$‑轮换也称作 **对换**（transposition）．也就是说，对换就是只交换了一对元素位置的置换．它的轮换表示是 $(x_ix_j)$，表示它交换了 $x_i$ 和 $x_j$ 的位置．
+$2$-xích còn được gọi là **phép chuyển vị** (transposition). Nói cách khác, phép chuyển vị là phép thế chỉ hoán đổi vị trí của đúng một cặp phần tử. Biểu diễn xích của nó là $(x_ix_j)$, biểu thị việc nó đổi chỗ $x_i$ và $x_j$ cho nhau.
 
-任何置换都可以写作一系列对换的乘积．这相当于说，任何顺序的排列都可以通过一系列交换两个元素的操作恢复成指定的正序排列．这正是基于交换的排序算法在做的事情．
+Mọi phép thế đều có thể được viết thành tích của một loạt các phép chuyển vị. Điều này tương đương với việc: mọi hoán vị ở thứ tự bất kỳ đều có thể khôi phục về thứ tự tăng dần chuẩn thông qua một loạt các thao tác đổi chỗ hai phần tử. Đây chính là điều mà các thuật toán sắp xếp dựa trên phép đổi chỗ thực hiện.
 
-更进一步，[冒泡排序算法](../basic/bubble-sort.md) 的正确性其实说明，任何置换都可以写作一系列相邻对换的乘积．这里的 **相邻对换**（adjacent transposition）指的是只交换相邻元素的对换．
+Hơn thế nữa, tính đúng đắn của [thuật toán sắp xếp nổi bọt (Bubble Sort)](../basic/bubble-sort.md) thực chất cho thấy mọi phép thế đều có thể viết thành tích của một loạt các phép chuyển vị kề nhau. Ở đây, **phép chuyển vị kề nhau** (adjacent transposition) chỉ phép chuyển vị chỉ đổi chỗ hai phần tử nằm liền kề nhau.
 
-## 性质
+## Tính chất
 
-在应用中，常常需要关注单个置换的性质．
+Trong các ứng dụng, ta thường cần quan tâm đến tính chất của từng phép thế riêng lẻ.
 
-### 奇偶性
+### Tính chẵn lẻ
 
-将轮换分解成对换的方式并不是唯一的．比如，
+Cách phân tích một xích thành các phép chuyển vị không phải là duy nhất. Ví dụ:
 
 $$
 (123)=(13)(12)=(12)(23)=(12)(13)(12)(13).
 $$
 
-但是，置换分解成一系列对换时，需要的对换的数目的奇偶性是固定的．一个置换的对换分解的数目的奇偶性也称作置换的 **奇偶性**（parity）．
+Tuy nhiên, khi phân tích một phép thế thành một loạt các phép chuyển vị, tính chẵn lẻ của số lượng phép chuyển vị cần dùng là cố định. Tính chẵn lẻ của số lượng phép chuyển vị trong một phân tích phép thế được gọi là **tính chẵn lẻ** (parity) của phép thế đó.
 
-能够分解成偶数个对换的乘积的置换叫做偶置换，能够分解成奇数个对换的乘积的置换叫做奇置换．当 $n\ge2$ 时，$n$ 元置换中奇置换和偶置换的数目相同．
+Phép thế có thể phân tích thành tích của một số chẵn các phép chuyển vị được gọi là phép thế chẵn, còn phép thế phân tích thành tích của một số lẻ các phép chuyển vị được gọi là phép thế lẻ. Khi $n\ge2$, trong các phép thế $n$ phần tử, số lượng phép thế chẵn và số lượng phép thế lẻ bằng nhau.
 
-### 符号
+### Dấu
 
-根据置换的奇偶性，还可以定义置换的 **符号**（sign），记作 $\operatorname{sgn}\sigma$．偶置换的符号定义为 $+1$，奇置换的符号定义为 $-1$．
+Dựa vào tính chẵn lẻ của phép thế, ta có thể định nghĩa **dấu** (sign) của phép thế, ký hiệu là $\operatorname{sgn}\sigma$. Dấu của phép thế chẵn được định nghĩa là $+1$, dấu của phép thế lẻ được định nghĩa là $-1$.
 
-置换的乘积的符号，等于它们的符号的乘积，即
+Dấu của tích hai phép thế bằng tích dấu của chúng, tức là
 
 $$
 \operatorname{sgn}(\pi\circ\sigma)=\operatorname{sgn}
 \pi\cdot\operatorname{sgn}\sigma.
 $$
 
-也就是说，两个奇偶性相同的置换的复合是偶置换，两个奇偶性不同的置换的复合是奇置换．这一结论，从对换分解的角度看是显然的．
+Nói cách khác, hợp của hai phép thế cùng tính chẵn lẻ là một phép thế chẵn, còn hợp của hai phép thế khác tính chẵn lẻ là một phép thế lẻ. Kết luận này là hiển nhiên khi nhìn từ góc độ phân tích thành các phép chuyển vị.
 
-特别地，单次对换必然改变置换的奇偶性．因此，虽然同一置换分解成对换的方式不唯一，但所需对换数目的奇偶性是确定的．
+Đặc biệt, một phép chuyển vị đơn lẻ chắc chắn sẽ làm thay đổi tính chẵn lẻ của phép thế. Vì vậy, mặc dù cách phân tích cùng một phép thế thành các phép chuyển vị không duy nhất, nhưng tính chẵn lẻ của số lượng phép chuyển vị cần thiết là xác định.
 
-置换的符号出现在 [行列式的 Leibniz 展开](./linear-algebra/determinant.md#全排列方法定义) 中．
+Dấu của phép thế xuất hiện trong [khai triển Leibniz của định thức](./linear-algebra/determinant.md#全排列方法定义).
 
-### 置换的阶
+### Bậc của phép thế
 
-置换的 **阶**（order）是指满足如下条件的最小正整数 $a$：重复该置换 $a$ 次后，所有元素都回到了原位．即
+**Bậc** (order) của một phép thế là số nguyên dương $a$ nhỏ nhất thỏa mãn điều kiện: sau khi lặp lại phép thế đó $a$ lần, tất cả các phần tử đều quay trở lại vị trí ban đầu. Tức là
 
 $$
 \operatorname{ord}\sigma=\min\{a\in\mathbf N_+:\sigma^a=(1)\}.
 $$
 
-有限集合上，所有置换的阶都是有限的．这意味着，从起始顺序出发，只要重复按照固定模式打乱给定序列，在有限时间内，总可以将排列恢复原样．
+Trên một tập hợp hữu hạn, bậc của mọi phép thế đều là hữu hạn. Điều này có nghĩa là xuất phát từ thứ tự ban đầu, chỉ cần lặp lại việc xáo trộn một dãy theo một quy luật cố định, trong một thời gian hữu hạn ta luôn có thể đưa dãy về lại trạng thái ban đầu.
 
-### 置换的型
+### Dạng của phép thế
 
-将 $n$ 个元素的置换做轮换分解，置换的 **型**（cycle type）就是分解中轮换长度的可重集合．这些轮换的长度构成了 $n$ 的一个整数分拆．如果得到的分解中长度为 $k$ 的轮换共计 $\alpha_k$ 个，那么置换的型常记作
+Khi phân tích xích một phép thế gồm $n$ phần tử, **dạng** (cycle type) của phép thế chính là đa tập hợp (multiset) chứa độ dài các xích trong phân tích đó. Độ dài các xích này tạo thành một phân hoạch số nguyên của $n$. Nếu trong phân tích thu được có tổng cộng $\alpha_k$ xích độ dài $k$, thì dạng của phép thế thường được ký hiệu là
 
 $$
 1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n},
 $$
 
-且这些指数满足 $\sum_{k=1}^nk\alpha_k=n$．
+và các số mũ này thỏa mãn $\sum_{k=1}^nk\alpha_k=n$.
 
-给定置换的型，不同的置换的数目为
+Với một dạng phép thế cho trước, số lượng các phép thế khác nhau có dạng đó là
 
 $$
 \frac{n!}{1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}\alpha_1!\alpha_2!\cdots\alpha_n!}.
 $$
 
-??? note "分析"
-    这是因为，给定任何 $1\sim n$ 的排列，都可以按照置换的型分割成相应的轮换分解．但是，长度相同的轮换之间的顺序并不影响置换，所以总数需要除以 $\prod_k\alpha_k!$．另外，同一轮换内部实际是圆排列，起点的选取也不影响置换，所以需要除以 $\prod_kk^{\alpha_k}$．这就得到上式．
+??? note "Phân tích"
+    Điều này là do với bất kỳ hoán vị nào của $1\sim n$, ta đều có thể chia nó thành phân tích xích tương ứng theo dạng phép thế đã cho. Tuy nhiên, thứ tự giữa các xích có cùng độ dài không làm thay đổi phép thế, nên tổng số cách cần chia cho $\prod_k\alpha_k!$. Ngoài ra, bên trong cùng một xích thực chất là một hoán vị vòng tròn, việc chọn điểm bắt đầu cũng không làm thay đổi phép thế, nên cần chia tiếp cho $\prod_kk^{\alpha_k}$. Từ đó ta thu được công thức trên.
 
-如果仅仅给定置换分解成的轮换个数 $k$，则不同的置换的数目为 [第一类斯特林数](./combinatorics/stirling.md#第一类斯特林数stirling-number) $\begin{bmatrix}n\\ k\end{bmatrix}$．不同的型的个数为 $n$ 的 [分拆数](./combinatorics/partition.md)  $p_n$．
+Nếu chỉ cho trước số lượng xích $k$ trong phân tích của phép thế, thì số lượng các phép thế khác nhau là [Số Stirling loại một](./combinatorics/stirling.md#第一类斯特林数stirling-number) $\begin{bmatrix}n\\ k\end{bmatrix}$. Số lượng các dạng khác nhau chính là [số phân hoạch](./combinatorics/partition.md) $p_n$ của $n$.
 
-从置换的型，可以方便地确定置换的阶和奇偶性等性质．
+Từ dạng của phép thế, ta có thể dễ dàng xác định các tính chất như bậc và tính chẵn lẻ của phép thế đó.
 
-因为 $k$‑轮换的阶是 $k$，不同的轮换又互不相交，所以置换 $\sigma$ 的阶就是
+Vì bậc của một $k$-xích là $k$ và các xích khác nhau thì rời nhau, nên bậc của phép thế $\sigma$ chính là
 
 $$
 \operatorname{lcm}\{k:\alpha_k>0\}.
 $$
 
-同样地，因为 $k$‑轮换的奇偶性与 $k$ 的奇偶性相反，所以置换 $\sigma$ 的奇偶性就是
+Tương tự, vì tính chẵn lẻ của một $k$-xích ngược với tính chẵn lẻ của $k$, nên tính chẵn lẻ của phép thế $\sigma$ chính là tính chẵn lẻ của
 
 $$
-\sum_k(k-1)\alpha_k=\sum_{k}k\alpha_k-\sum_{k}\alpha_k=n-c(\sigma)
+\sum_k(k-1)\alpha_k=\sum_{k}k\alpha_k-\sum_{k}\alpha_k=n-c(\sigma).
 $$
 
-的奇偶性．这里，$c(\sigma)$ 是轮换的个数（包括 $1$‑轮换，即不动点）．
+Ở đây, $c(\sigma)$ là số lượng các xích (bao gồm cả $1$-xích, tức các điểm bất động).
 
-置换的型在 [Pólya 计数](./combinatorics/polya.md) 中有重要作用．
+Dạng của phép thế đóng vai trò quan trọng trong [định lý đếm Pólya](./combinatorics/polya.md).
 
-## 排列相关
+## Các vấn đề liên quan đến hoán vị
 
-如果集合 $X$ 本身具有自然顺序，此时置换 $\sigma$ 常称作排列，并用单行记号
+Nếu bản thân tập hợp $X$ có thứ tự tự nhiên, khi đó phép thế $\sigma$ thường được gọi là hoán vị và được biểu diễn bằng ký hiệu một dòng
 
 $$
-\sigma(1)\sigma(2)\cdots\sigma(n)
+\sigma(1)\sigma(2)\cdots\sigma(n).
 $$
 
-表示．注意不要同轮换混淆．
+Lưu ý không nhầm lẫn cách viết này với xích.
 
-### 逆序数
+### Số nghịch thế
 
-在一个排列中，如果某一个较大的数排在某一个较小的数前面，就说这两个数构成一个 **逆序**（inversion）或反序．这里的比较是在自然顺序下进行的．
+Trong một hoán vị, nếu có một số lớn hơn đứng trước một số nhỏ hơn, ta nói hai số đó tạo thành một **nghịch thế** (inversion). Phép so sánh ở đây được thực hiện theo thứ tự tự nhiên.
 
-在一个排列里出现的逆序的总个数，叫做这个排列的 **逆序数**．排列的逆序数是它恢复成正序序列所需要做相邻对换的最少次数．因而，排列的逆序数的奇偶性和相应的置换的奇偶性一致．这可以作为置换的奇偶性的等价定义．
+Tổng số nghịch thế xuất hiện trong một hoán vị được gọi là **số nghịch thế** của hoán vị đó. Số nghịch thế của một hoán vị chính là số lần thực hiện phép chuyển vị kề nhau tối thiểu cần thiết để đưa hoán vị đó về dãy tăng dần. Do đó, tính chẵn lẻ của số nghịch thế trùng với tính chẵn lẻ của phép thế tương ứng. Điều này có thể được dùng làm định nghĩa tương đương cho tính chẵn lẻ của phép thế.
 
-求解逆序数的算法，可以使用 [归并排序](../basic/merge-sort.md#逆序对) 或 [树状数组](../ds/fenwick.md#全局逆序对全局二维偏序)，时间复杂度均为 $O(n\log n)$．两种算法的解释详见对应章节，这里给出它们的参考实现．
+Thuật toán tìm số nghịch thế có thể sử dụng [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md#逆序对) hoặc [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md#全局逆序对全局二维偏序), cả hai đều có độ phức tạp thời gian là $O(n\log n)$. Phần giải thích của hai thuật toán xem chi tiết tại các chương tương ứng, dưới đây là cài đặt tham khảo của chúng.
 
-??? example "参考实现"
-    === "归并排序"
+??? example "Cài đặt tham khảo"
+    === "Sắp xếp trộn (Merge Sort)"
         ```cpp
         --8<-- "docs/math/code/permutation/inversion_2.cpp"
         ```
     
-    === "树状数组"
+    === "Cây chỉ số nhị phân (Fenwick Tree / BIT)"
         ```cpp
         --8<-- "docs/math/code/permutation/inversion_1.cpp"
         ```
 
-### 顺序
+### Thứ tự
 
-排列之间是可以比较大小的．因为每个单行记号就是一个字符串，排列的顺序就是这个字符串上的 [字典序](../string/basic.md#字典序)．
+Các hoán vị có thể so sánh lớn nhỏ với nhau. Vì mỗi ký hiệu một dòng là một chuỗi, nên thứ tự của các hoán vị chính là [thứ tự từ điển](../string/basic.md#字典序) trên chuỗi đó.
 
-在 C++ 标准库头文件 `<algorithm>` 中可以使用 `prev_permutation` 和 `next_permutation` 分别找到当前排列按照字典序的上一个和下一个排列．
+Trong thư viện chuẩn C++, tệp tiêu đề `<algorithm>` cung cấp `prev_permutation` và `next_permutation` để lần lượt tìm hoán vị liền trước và liền sau của hoán vị hiện tại theo thứ tự từ điển.
 
-### 排名
+### Thứ hạng
 
-将 $n$ 个元素的排列按照字典序从小到大列举出来，则某一排列在这个序列中的位次就是该排列的排名．它建立了排列和正整数之间的一一对应，常常用于排列相关问题的状态压缩．
+Khi liệt kê tất cả các hoán vị của $n$ phần tử theo thứ tự từ điển từ nhỏ đến lớn, vị trí của một hoán vị trong dãy này chính là thứ hạng của hoán vị đó. Nó thiết lập một tương ứng một-một giữa các hoán vị và các số nguyên dương, thường được dùng để nén trạng thái trong các bài toán liên quan đến hoán vị.
 
-在中文竞赛圈，这个排名常称作排列的「康托展开」，但这种名称并不规范．更为严谨的说法是，一个排列的排名的 **康托展开**（Cantor expansion），对应着该排列的 **Lehmer 码**（Lehmer code）．
+Trong cộng đồng lập trình thi đấu tiếng Trung, thứ hạng này thường được gọi là «Khai triển Cantor» (康托展开) của hoán vị, nhưng tên gọi này không hoàn toàn chuẩn xác. Cách nói chặt chẽ hơn là: **khai triển Cantor** (Cantor expansion) của thứ hạng một hoán vị tương ứng với **mã Lehmer** (Lehmer code) của hoán vị đó.
 
-??? info "关于「康托展开」"
-    正如名字所暗示的那样，康托展开是指一种将自然数展开为数列的方法．它可以看作是一种特殊的进制，也叫做 [阶乘进制](./numeral-sys/base.md#混合基数进制)．这种进制中，不同的数位对应的底数（radix）并不相同．比如，十进制数 $463_{10}$ 可以在阶乘进制中表示为
+??? info "Về «Khai triển Cantor»"
+    Đúng như tên gọi, khai triển Cantor chỉ một phương pháp khai triển số tự nhiên thành một dãy số. Nó có thể được xem là một hệ cơ số đặc biệt, còn gọi là [hệ cơ số giai thừa](./numeral-sys/base.md#混合基数进制). Trong hệ cơ số này, các hàng chữ số khác nhau có cơ số (radix) không giống nhau. Chẳng hạn, số thập phân $463_{10}$ có thể biểu diễn trong hệ cơ số giai thừa là
     
     $$
     463_{10}=341010_{!}.
     $$
     
-    它表示如下含义
+    Nó mang ý nghĩa sau
     
     $$
     463=3\times 5!+4\times 4!+1\times 3!+0\times 2!+1\times 1!+0\times 0!.
     $$
     
-    康托研究过这类混合底数的进制，故而自然数在这种进制下的数码表示也常称作自然数的康托展开．
+    Cantor từng nghiên cứu loại hệ cơ số hỗn hợp này, do đó biểu diễn chữ số của số tự nhiên trong hệ cơ số này cũng thường được gọi là khai triển Cantor của số tự nhiên.
 
-??? example "示例"
-    不熟悉排名的计算方法的读者，可以通过这个简单的例子理解下面的算法的基本思路．
+??? example "Ví dụ"
+    Bạn đọc chưa quen với cách tính thứ hạng có thể thông qua ví dụ đơn giản này để hiểu ý tưởng cơ bản của thuật toán bên dưới.
     
-    要计算排列 $\sigma=452631$ 的排名，就是要计算有多少排列的字典序小于 $\sigma$，再加一．这里的思想类似于 [数位 DP](../dp/number.md)，都是逐位讨论．
+    Để tính thứ hạng của hoán vị $\sigma=452631$, ta cần đếm xem có bao nhiêu hoán vị có thứ tự từ điển nhỏ hơn $\sigma$, rồi cộng thêm $1$. Tư tưởng ở đây tương tự như [Quy hoạch động chữ số](../dp/number.md), đều xét từng vị trí một.
     
-    -   第 $1$ 位的选取要小于 $\sigma$，只能取自 $\{1,2,3\}$，后面 $5$ 位可以任意选取，共 $3\times 5!$ 个可选的排列；
-    -   如果第 $1$ 位也选择 $4$，那么第 $2$ 位的选取要小于 $\sigma$，只能取自 $\{1,2,3\}$（这里，$4$ 已经选过了），后面的 $4$ 位可以任意选取，共 $3\times 4!$ 个可选的排列；
-    -   类似地，前 $2$ 位的选取和 $\sigma$ 相同时，第 $3$ 位的选取要小于 $\sigma$，只能取自 $\{1\}$，后面的 $3$ 位可以任意选取，共 $1\times 3!$ 个可选的排列；
-    -   前 $3$ 位的选取和 $\sigma$ 相同时，第 $4$ 位的选取要小于 $\sigma$，只能取自 $\{1,3\}$，后面的 $2$ 位可以任意选取，共 $2\times 2!$ 个可选的排列；
-    -   前 $4$ 位的选取和 $\sigma$ 相同时，第 $5$ 位的选取要小于 $\sigma$，只能取自 $\{1\}$，后面的 $1$ 位可以任意选取，共 $1\times 1!$ 个可选的排列；
-    -   前 $5$ 位的选取和 $\sigma$ 相同时，第 $6$ 位的选择无法得到比 $\sigma$ 更小的排列，所以共 $0\times 0!$ 个可选的排列．
+    -   Để vị trí thứ $1$ nhỏ hơn $\sigma$, chỉ có thể chọn từ $\{1,2,3\}$, $5$ vị trí sau có thể chọn tùy ý, có tổng cộng $3\times 5!$ hoán vị thỏa mãn;
+    -   Nếu vị trí thứ $1$ cũng chọn $4$, thì vị trí thứ $2$ cần chọn nhỏ hơn $\sigma$, chỉ có thể chọn từ $\{1,2,3\}$ (ở đây $4$ đã được chọn rồi), $4$ vị trí sau có thể chọn tùy ý, có tổng cộng $3\times 4!$ hoán vị thỏa mãn;
+    -   Tương tự, khi $2$ vị trí đầu giống $\sigma$, vị trí thứ $3$ cần nhỏ hơn $\sigma$, chỉ có thể chọn từ $\{1\}$, $3$ vị trí sau có thể chọn tùy ý, có tổng cộng $1\times 3!$ hoán vị thỏa mãn;
+    -   Khi $3$ vị trí đầu giống $\sigma$, vị trí thứ $4$ cần nhỏ hơn $\sigma$, chỉ có thể chọn từ $\{1,3\}$, $2$ vị trí sau có thể chọn tùy ý, có tổng cộng $2\times 2!$ hoán vị thỏa mãn;
+    -   Khi $4$ vị trí đầu giống $\sigma$, vị trí thứ $5$ cần nhỏ hơn $\sigma$, chỉ có thể chọn từ $\{1\}$, $1$ vị trí sau có thể chọn tùy ý, có tổng cộng $1\times 1!$ hoán vị thỏa mãn;
+    -   Khi $5$ vị trí đầu giống $\sigma$, không có cách chọn nào ở vị trí thứ $6$ tạo ra hoán vị nhỏ hơn $\sigma$, nên có tổng cộng $0\times 0!$ hoán vị thỏa mãn.
     
-    因此，排列 $\sigma$ 的排名为
+    Do đó, thứ hạng của hoán vị $\sigma$ là
     
     $$
     1+3\times 5!+3\times 4!+1\times 3!+2\times 2!+1\times 1!+0\times 0!=444.
     $$
     
-    对于不同的排列，关键的点在于确定阶乘前面的系数．实际上，这些系数正是排在该位置之后却小于该位置元素的元素数目．
+    Đối với các hoán vị khác nhau, điểm mấu chốt nằm ở việc xác định các hệ số đứng trước giai thừa. Thực tế, các hệ số này chính là số lượng phần tử đứng sau vị trí đang xét nhưng lại có giá trị nhỏ hơn phần tử tại vị trí đó.
 
-从例子中可以知道，求解给定排列的排名的算法，可以分为两步：
+Từ ví dụ trên có thể thấy, thuật toán tìm thứ hạng của một hoán vị cho trước có thể chia thành hai bước:
 
-1.  将给定的长度为 $n$ 的排列转化为它的 Lehmer 码，即长度为 $n$ 的序列 $L_\sigma$，其中，第 $i$ 位是
+1.  Chuyển hoán vị độ dài $n$ cho trước thành mã Lehmer của nó, tức là dãy $L_\sigma$ độ dài $n$, trong đó phần tử thứ $i$ là
 
     $$
     L_\sigma(i)=\#\{j>i:\sigma(j)<\sigma(i)\},
     $$
 
-    也就是在排列中，排在第 $i$ 位后面，但是却比 $\sigma(i)$ 小的元素个数．它等于尚未使用的元素中给定元素的排名（减一）．
+    tức là số lượng phần tử trong hoán vị đứng sau vị trí thứ $i$ nhưng lại nhỏ hơn $\sigma(i)$. Nó bằng thứ hạng (trừ đi $1$) của phần tử đã cho trong tập các phần tử chưa được sử dụng.
 
-2.  将 Lehmer 码看作是自然数的康托展开，求出原来的自然数，并加一．也就是说，最终的排名等于
+2.  Xem mã Lehmer như khai triển Cantor của một số tự nhiên, tính ra số tự nhiên ban đầu rồi cộng thêm $1$. Nói cách khác, thứ hạng cuối cùng bằng
 
     $$
     \operatorname{rank}\sigma=1+L_\sigma(1)(n-1)!+L_\sigma(2)(n-2)!+\cdots+L_\sigma(n)0!.
     $$
 
-要求解这一问题的逆问题，即给定排名求解相应的排列，只要将上述过程反过来操作即可．在这一过程中求得的 Lehmer 码中的数字之和，就是排列的逆序数．
+Để giải bài toán ngược lại, tức cho trước thứ hạng và tìm hoán vị tương ứng, chỉ cần thực hiện ngược lại quá trình trên. Tổng các chữ số trong mã Lehmer thu được trong quá trình này chính là số nghịch thế của hoán vị.
 
-编程实现时，关键是要能够快速计算「尚未使用的元素中给定元素的排名」（求排名时）和「尚未使用的元素中给定排名的元素」（求排列时），这些都可以通过 [树状数组](../ds/fenwick.md) 或 [线段树](../ds/seg.md) 等数据结构维护．正反操作的时间复杂度均为 $O(n\log n)$．
+Khi cài đặt, điểm mấu chốt là phải tính nhanh được «thứ hạng của một phần tử cho trước trong số các phần tử chưa sử dụng» (khi tìm thứ hạng) và «phần tử có thứ hạng cho trước trong số các phần tử chưa sử dụng» (khi tìm hoán vị). Những thao tác này đều có thể duy trì bằng các cấu trúc dữ liệu như [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md) hoặc [Cây phân đoạn (Segment Tree)](../ds/seg.md). Độ phức tạp thời gian cho cả chiều xuôi và chiều ngược đều là $O(n\log n)$.
 
-??? example "参考实现"
-    === "求给定排列的排名"
+??? example "Cài đặt tham khảo"
+    === "Tìm thứ hạng của hoán vị cho trước"
         ```cpp
         --8<-- "docs/math/code/permutation/perm_rank.cpp"
         ```
     
-    === "求给定排名的排列"
+    === "Tìm hoán vị có thứ hạng cho trước"
         ```cpp
         --8<-- "docs/math/code/permutation/rank_perm.cpp"
         ```
 
-## 参考资料与注释
+## Tài liệu tham khảo và chú thích
 
 -   [Permutation - Wikipedia](https://en.wikipedia.org/wiki/Permutation)
 -   [Lehmer code - Wikipedia](https://en.wikipedia.org/wiki/Lehmer_code)

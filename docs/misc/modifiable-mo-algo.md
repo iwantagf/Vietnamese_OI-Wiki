@@ -1,18 +1,18 @@
 author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouuan, renbaoshuo, Lixuannan
 
-请确保您已经会普通莫队算法了．如果您还不会，请先阅读前面的 [普通莫队算法](./mo-algo.md)．
+Hãy đảm bảo bạn đã nắm vững thuật toán Mo's Algorithm cơ bản. Nếu bạn chưa biết, hãy đọc trước bài [Mo's Algorithm cơ bản](./mo-algo.md).
 
-## 特点
+## Đặc điểm
 
-普通莫队是不能带修改的．
+Mo's Algorithm cơ bản không hỗ trợ các thao tác cập nhật (sửa đổi).
 
-可以像 DP 一样增加一维 **时间维**，记录操作时间，使算法支持修改．
+Giống như trong Quy hoạch động (DP), ta có thể thêm một chiều **thời gian** để ghi lại thời điểm thao tác, giúp thuật toán hỗ trợ cập nhật.
 
-时间维表示经历的修改次数．
+Chiều thời gian biểu thị số lần cập nhật đã trải qua.
 
-即把询问 $[l,r]$ 变成 $[l,r,\text{time}]$．
+Tức là biến truy vấn $[l,r]$ thành $[l,r,\text{time}]$.
 
-那么我们的坐标也可以在时间维上移动，即 $[l,r,\text{time}]$ 多了一维可以移动的方向，可以变成：
+Khi đó, tọa độ của chúng ta cũng có thể di chuyển trên chiều thời gian, tức là $[l,r,\text{time}]$ có thêm một chiều để di chuyển, có thể biến đổi thành:
 
 -   $[l-1,r,\text{time}]$
 -   $[l+1,r,\text{time}]$
@@ -21,33 +21,33 @@ author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouu
 -   $[l,r,\text{time}-1]$
 -   $[l,r,\text{time}+1]$
 
-这样的转移也是 $O(1)$ 的，但是我们排序又多了一个关键字，再搞搞就行了．
+Các bước chuyển trạng thái như vậy cũng chỉ tốn $O(1)$, nhưng khi sắp xếp ta có thêm một khóa nữa, chỉ cần xử lý thêm một chút là được.
 
-可以用和普通莫队类似的方法排序转移，做到 $O(n^{5/3})$．
+Ta có thể sử dụng phương pháp sắp xếp và chuyển trạng thái tương tự như Mo's Algorithm cơ bản để đạt độ phức tạp $O(n^{5/3})$.
 
-这一次我们排序的方式是以 $n^{2/3}$ 为一块，分成了 $n^{1/3}$ 块，第一关键字是左端点所在块，第二关键字是右端点所在块，第三关键字是时间．
+Lần này, cách sắp xếp của chúng ta là chia thành các khối kích thước $n^{2/3}$ (tổng cộng $n^{1/3}$ khối), với khóa thứ nhất là chỉ số khối chứa đầu mút trái, khóa thứ hai là chỉ số khối chứa đầu mút phải, và khóa thứ ba là thời gian.
 
-???+ note "最优块长以及时间复杂度分析"
-    我们设序列长为 $n$，$m$ 个询问，$t$ 个修改．
+???+ note "Kích thước khối tối ưu và phân tích độ phức tạp thời gian"
+    Giả sử dãy có độ dài $n$, có $m$ truy vấn và $t$ lần cập nhật.
     
-    带修莫队排序的第二关键字是右端点所在块编号，不同于普通莫队．
+    Khóa thứ hai trong cách sắp xếp của Mo's Algorithm có cập nhật là chỉ số khối chứa đầu mút phải, khác với Mo's Algorithm cơ bản.
     
-    想一想，如果不把右端点分块：
+    Hãy thử nghĩ xem, nếu không chia khối cho đầu mút phải:
     
-    -   乱序的右端点对于每个询问会移动 $n$ 次．
-    -   有序的右端点会带来乱序的时间，每次询问会移动 $t$ 次．
+    -   Đầu mút phải không theo thứ tự sẽ di chuyển $n$ lần cho mỗi truy vấn.
+    -   Đầu mút phải có thứ tự sẽ kéo theo thời gian bị xáo trộn, khiến mỗi truy vấn phải di chuyển $t$ lần trên chiều thời gian.
     
-    无论哪一种情况，带来的时间开销都无法接受．
+    Dù là trường hợp nào, chi phí thời gian phát sinh đều không thể chấp nhận được.
     
-    接下来分析时间复杂度．
+    Tiếp theo, ta phân tích độ phức tạp thời gian.
     
-    设块长为 $s$，则有 $\dfrac{n}{s}$ 个块．对于块 $i$ 和块 $j$，记有 $q_{i,j}$ 个询问的左端点位于块 $i$，右端点位于块 $j$．
+    Đặt kích thước khối là $s$, khi đó có $\dfrac{n}{s}$ khối. Với cặp khối $i$ và khối $j$, gọi $q_{i,j}$ là số truy vấn có đầu mút trái nằm trong khối $i$ và đầu mút phải nằm trong khối $j$.
     
-    每「组」左右端点不换块的询问 $(i,j)$，端点每次移动 $O(s)$ 次，时间单调递增，$O(t)$．
+    Trong mỗi "nhóm" các truy vấn $(i,j)$ mà đầu mút trái và phải không đổi khối, mỗi lần di chuyển đầu mút tốn $O(s)$ và thời gian tăng đơn điệu nên tốn $O(t)$.
     
-    左右端点换块的时间忽略不计．
+    Thời gian chuyển khối của hai đầu mút trái và phải là không đáng kể.
     
-    表示一下就是：
+    Biểu diễn bằng công thức sẽ là:
     
     $$
     \begin{aligned}
@@ -57,50 +57,50 @@ author: StudyingFather, Backl1ght, countercurrent-time, Ir1d, greyqz, MicDZ, ouu
     \end{aligned}
     $$
     
-    考虑求导求此式极小值．设 $f(s)=ms+\dfrac{n^2t}{s^2}$．那 $f'(s)=m-\dfrac{2n^2t}{s^3}=0$．
+    Xét việc lấy đạo hàm để tìm giá trị cực tiểu của biểu thức này. Đặt $f(s)=ms+\dfrac{n^2t}{s^2}$. Khi đó $f'(s)=m-\dfrac{2n^2t}{s^3}=0$.
     
-    得 $s=\sqrt[3]{\dfrac{2n^2t}{m}}=\dfrac{2^{1/3}n^{2/3}t^{1/3}}{m^{1/3}}=s_0$．
+    Suy ra $s=\sqrt[3]{\dfrac{2n^2t}{m}}=\dfrac{2^{1/3}n^{2/3}t^{1/3}}{m^{1/3}}=s_0$.
     
-    也就是当块长取 $\dfrac{n^{2/3}t^{1/3}}{m^{1/3}}$ 时有最优时间复杂度 $O\left(n^{2/3}m^{2/3}t^{1/3}\right)$．
+    Nghĩa là khi chọn kích thước khối bằng $\dfrac{n^{2/3}t^{1/3}}{m^{1/3}}$, ta thu được độ phức tạp thời gian tối ưu là $O\left(n^{2/3}m^{2/3}t^{1/3}\right)$.
     
-    常说的 $O\left(n^{5/3}\right)$ 便是把 $n,m,t$ 当做同数量级的时间复杂度．
+    Độ phức tạp $O\left(n^{5/3}\right)$ thường được nhắc đến chính là khi coi $n,m,t$ có cùng bậc độ lớn.
     
-    实际操作中还是推荐设定 $n^{2/3}$ 为块长．
+    Trong thực tế cài đặt, vẫn khuyến nghị chọn $n^{2/3}$ làm kích thước khối.
 
-## 例题
+## Bài tập ví dụ
 
-???+ note "例题 [「国家集训队」数颜色/维护队列](https://www.luogu.com.cn/problem/P1903)"
-    题目大意：给你一个序列，M 个操作，有两种操作：
+???+ note "Bài tập ví dụ [「Đội tuyển Quốc gia」Đếm màu / Bảo trì hàng đợi](https://www.luogu.com.cn/problem/P1903)"
+    Tóm tắt đề bài: Cho bạn một dãy số và M thao tác thuộc hai loại:
     
-    1.  修改序列上某一位的数字
-    2.  询问区间 $[l,r]$ 中数字的种类数（多个相同的数字只算一个）
+    1.  Sửa đổi số tại một vị trí nào đó trên dãy
+    2.  Truy vấn số lượng giá trị phân biệt trong đoạn $[l,r]$ (nhiều số giống nhau chỉ tính là một)
 
-如果没有操作 1（修改），就能用普通莫队解决．
+Nếu không có thao tác 1 (sửa đổi), ta có thể giải bằng Mo's Algorithm cơ bản.
 
-但是题目还带单点修改，所以用 **带修改的莫队**．
+Tuy nhiên, đề bài còn có thao tác cập nhật điểm, nên ta sử dụng **Mo's Algorithm có cập nhật**.
 
-### 过程
+### Quy trình
 
-先考虑普通莫队的做法：
+Trước hết xét cách làm của Mo's Algorithm cơ bản:
 
--   每次扩大区间时，每加入一个数字，则统计它已经出现的次数，如果加入前这种数字出现次数为 $0$，则说明这是一种新的数字，答案 $+1$．然后这种数字的出现次数 $+1$．
--   每次减小区间时，每删除一个数字，则统计它删除后的出现次数，如果删除后这种数字出现次数为 $0$，则说明这种数字已经从当前的区间内删光了，也就是当前区间减少了一种颜色，答案 $-1$．然后这种数字的出现次数 $-1$．
+-   Mỗi khi mở rộng đoạn, với mỗi số được thêm vào, ta kiểm tra số lần nó đã xuất hiện; nếu trước khi thêm số lần xuất hiện của số này bằng $0$, điều đó có nghĩa đây là một giá trị mới, đáp án $+1$. Sau đó tăng số lần xuất hiện của số này thêm $1$.
+-   Mỗi khi thu hẹp đoạn, với mỗi số bị xóa đi, ta kiểm tra số lần xuất hiện của nó sau khi xóa; nếu sau khi xóa số lần xuất hiện của số này bằng $0$, điều đó có nghĩa giá trị này đã bị xóa hết khỏi đoạn hiện tại, tức là đoạn hiện tại giảm đi một màu, đáp án $-1$. Sau đó giảm số lần xuất hiện của số này đi $1$.
 
-现在再来考虑修改：
+Bây giờ xét đến thao tác cập nhật:
 
--   单点修改，把某一位的数字修改掉．假如我们是从一个经历修改次数为 $i$ 的询问转移到一个经历修改次数为 $j$ 的询问上，且 $i<j$，我们就需要把第 $i+1$ 个到第 $j$ 个修改强行加上．
--   假如 $j<i$，则需要把第 $i$ 个到第 $j+1$ 个修改强行还原．
+-   Cập nhật điểm là sửa đổi số tại một vị trí nào đó. Giả sử chúng ta chuyển từ một truy vấn đã trải qua $i$ lần cập nhật sang một truy vấn đã trải qua $j$ lần cập nhật với $i<j$, ta cần áp dụng lần lượt các thao tác cập nhật từ thứ $i+1$ đến thứ $j$.
+-   Nếu $j<i$, ta cần hoàn tác lần lượt các thao tác cập nhật từ thứ $i$ về thứ $j+1$.
 
-怎么强行加上一个修改呢？假设一个修改是修改第 $pos$ 个位置上的颜色，原本 $pos$ 上的颜色为 $a$，修改后颜色为 $b$，还假设当前莫队的区间扩展到了 $[l,r]$．
+Làm thế nào để áp dụng một thao tác cập nhật? Giả sử một thao tác cập nhật sửa màu tại vị trí $pos$, màu ban đầu tại $pos$ là $a$, màu sau khi sửa là $b$, và giả sử đoạn hiện tại của Mo's Algorithm đang mở rộng đến $[l,r]$.
 
--   加上这个修改：我们首先判断 $pos$ 是否在区间 $[l,r]$ 内．如果是，我们等于从区间中删掉颜色 $a$，加上颜色 $b$，并且当前颜色序列的第 $pos$ 项的颜色改成 $b$．如果不在区间 $[l,r]$ 内，我们就直接修改当前颜色序列的第 $pos$ 项为 $b$．
--   还原这个修改：等于加上一个修改第 $pos$ 项、把颜色 $b$ 改成颜色 $a$ 的修改．
+-   Áp dụng thao tác cập nhật này: Trước tiên ta kiểm tra xem $pos$ có nằm trong đoạn $[l,r]$ hay không. Nếu có, việc này tương đương với xóa màu $a$ khỏi đoạn, thêm màu $b$ vào đoạn, đồng thời đổi màu tại vị trí $pos$ của dãy màu hiện tại thành $b$. Nếu không nằm trong đoạn $[l,r]$, ta chỉ cần sửa trực tiếp phần tử thứ $pos$ của dãy màu hiện tại thành $b$.
+-   Hoàn tác thao tác cập nhật này: Tương đương với việc áp dụng một thao tác sửa phần tử thứ $pos$ từ màu $b$ thành màu $a$.
 
-因此这道题就这样用带修改莫队轻松解决啦！
+Nhờ vậy, bài toán này đã được giải quyết dễ dàng bằng Mo's Algorithm có cập nhật!
 
-### 实现
+### Cài đặt
 
-??? note "参考代码"
+??? note "Code tham khảo"
     ```cpp
     --8<-- "docs/misc/code/modifiable-mo-algo/modifiable-mo-algo_1.cpp"
     ```

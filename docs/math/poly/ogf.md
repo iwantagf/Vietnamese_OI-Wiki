@@ -1,81 +1,81 @@
 author: sshwy
 
-序列 $a$ 的普通生成函数（ordinary generating function，OGF）定义为形式幂级数：
+Hàm sinh thông thường (ordinary generating function, OGF) của một dãy $a$ được định nghĩa là chuỗi lũy thừa hình thức:
 
 $$
 F(x)=\sum_{n}a_n x^n
 $$
 
-$a$ 既可以是有穷序列，也可以是无穷序列．常见的例子（假设 $a$ 以 $0$ 为起点）：
+$a$ có thể là dãy hữu hạn hoặc vô hạn. Các ví dụ thường gặp (giả sử $a$ bắt đầu từ chỉ số $0$):
 
-1.  序列 $a=\langle 1,2,3\rangle$ 的普通生成函数是 $1+2x+3x^2$．
-2.  序列 $a=\langle 1,1,1,\cdots\rangle$ 的普通生成函数是 $\sum_{n\ge 0}x^n$．
-3.  序列 $a=\langle 1,2,4,8,16,\cdots\rangle$ 的生成函数是 $\sum_{n\ge 0}2^nx^n$．
-4.  序列 $a=\langle 1,3,5,7,9,\cdots\rangle$ 的生成函数是 $\sum_{n\ge 0}(2n+1)x^n$．
+1.  Hàm sinh thông thường của dãy $a=\langle 1,2,3\rangle$ là $1+2x+3x^2$.
+2.  Hàm sinh thông thường của dãy $a=\langle 1,1,1,\cdots\rangle$ là $\sum_{n\ge 0}x^n$.
+3.  Hàm sinh của dãy $a=\langle 1,2,4,8,16,\cdots\rangle$ là $\sum_{n\ge 0}2^nx^n$.
+4.  Hàm sinh của dãy $a=\langle 1,3,5,7,9,\cdots\rangle$ là $\sum_{n\ge 0}(2n+1)x^n$.
 
-换句话说，如果序列 $a$ 有通项公式，那么它的普通生成函数的系数就是通项公式．
+Nói cách khác, nếu dãy $a$ có công thức tổng quát, thì hệ số của hàm sinh thông thường của nó chính là công thức tổng quát đó.
 
-## 基本运算
+## Các phép toán cơ bản
 
-考虑两个序列 $a,b$ 的普通生成函数，分别为 $F(x),G(x)$．那么有
+Xét hàm sinh thông thường của hai dãy $a,b$, lần lượt là $F(x),G(x)$. Khi đó ta có
 
 $$
 F(x)\pm G(x)=\sum_n (a_n\pm b_n)x^n
 $$
 
-因此 $F(x)\pm G(x)$ 是序列 $\langle a_n\pm b_n\rangle$ 的普通生成函数．
+Do đó $F(x)\pm G(x)$ là hàm sinh thông thường của dãy $\langle a_n\pm b_n\rangle$.
 
-考虑乘法运算，也就是卷积：
+Xét phép nhân, tức là phép tích chập (convolution):
 
 $$
 F(x)G(x)=\sum_n x^n \sum_{i=0}^na_ib_{n-i}
 $$
 
-因此 $F(x)G(x)$ 是序列 $\langle \sum_{i=0}^n a_ib_{n-i} \rangle$ 的普通生成函数．
+Do đó $F(x)G(x)$ là hàm sinh thông thường của dãy $\langle \sum_{i=0}^n a_ib_{n-i} \rangle$.
 
-## 封闭形式
+## Dạng đóng
 
-运用生成函数时，我们不会一直使用形式幂级数，而会适时转化为封闭形式，以便化简．
+Khi sử dụng hàm sinh, chúng ta không phải lúc nào cũng dùng chuỗi lũy thừa hình thức, mà sẽ chuyển đổi sang dạng đóng (closed form) vào thời điểm thích hợp để thuận tiện cho việc rút gọn.
 
-例如 $\langle 1,1,1,\cdots\rangle$ 的普通生成函数 $F(x)=\sum_{n\ge 0}x^n$，我们可以发现
+Ví dụ với hàm sinh thông thường $F(x)=\sum_{n\ge 0}x^n$ của dãy $\langle 1,1,1,\cdots\rangle$, ta có thể nhận thấy
 
 $$
 F(x)x+1=F(x)
 $$
 
-那么解这个方程得到
+Giải phương trình này ta thu được
 
 $$
 F(x)=\frac{1}{1-x}
 $$
 
-这就是 $\sum_{n\ge 0}x^n$ 的封闭形式．
+Đây chính là dạng đóng của $\sum_{n\ge 0}x^n$.
 
-考虑等比数列 $\langle 1,p,p^2,p^3,p^4,\cdots\rangle$ 的生成函数 $F(x)=\sum_{n\ge 0}p^nx^n$，有
+Xét hàm sinh $F(x)=\sum_{n\ge 0}p^nx^n$ của cấp số nhân $\langle 1,p,p^2,p^3,p^4,\cdots\rangle$, ta có
 
 $$
 \begin{aligned}F(x)px+1 &=F(x)\\F(x) &=\frac{1}{1-px}\end{aligned}
 $$
 
-等比数列的封闭形式与展开形式是常用的变换手段．
+Dạng đóng và dạng khai triển của cấp số nhân là những phép biến đổi thường xuyên được sử dụng.
 
-???+ note "小练习"
-    请求出下列数列的普通生成函数（形式幂级数形式和封闭形式）．难度是循序渐进的．
+???+ note "Bài tập nhỏ"
+    Hãy tìm hàm sinh thông thường (dưới dạng chuỗi lũy thừa hình thức và dạng đóng) của các dãy số sau. Độ khó tăng dần.
     
-    1.  $a=\langle 0,1,1,1,1,\cdots\rangle$．
-    2.  $a=\langle 1,0,1,0,1,\cdots \rangle$．
-    3.  $a=\langle 1,2,3,4,\cdots \rangle$．
-    4.  $a_n=\binom{m}{n}$（$m$ 是常数，$n\ge 0$）．
-    5.  $a_n=\binom{m+n}{n}$（$m$ 是常数，$n\ge 0$）．
+    1.  $a=\langle 0,1,1,1,1,\cdots\rangle$.
+    2.  $a=\langle 1,0,1,0,1,\cdots \rangle$.
+    3.  $a=\langle 1,2,3,4,\cdots \rangle$.
+    4.  $a_n=\binom{m}{n}$ ($m$ là hằng số, $n\ge 0$).
+    5.  $a_n=\binom{m+n}{n}$ ($m$ là hằng số, $n\ge 0$).
 
-??? note "答案"
-    第一个：
+??? note "Đáp án"
+    Câu thứ nhất:
     
     $$
     F(x)=\sum_{n\ge 1}x^n=\dfrac{x}{1-x}
     $$
     
-    第二个：
+    Câu thứ hai:
     
     $$
     \begin{aligned}
@@ -85,29 +85,29 @@ $$
     \end{aligned}
     $$
     
-    第三个（求导）：
+    Câu thứ ba (lấy đạo hàm):
     
     $$
     \begin{aligned}F(x)&=\sum_{n\ge 0}(n+1)x^n\\&=\sum_{n\ge 1}nx^{n-1}\\&=\sum_{n\ge 0}(x^n)'\\&=\left(\frac{1}{1-x}\right)'\\&=\frac{1}{(1-x)^2}\end{aligned}
     $$
     
-    第四个（二项式定理）：
+    Câu thứ tư (định lý nhị thức):
     
     $$
     F(x)=\sum_{n\ge 0}\binom{m}{n}x^n=(1+x)^m
     $$
     
-    第五个：
+    Câu thứ năm:
     
     $$
     F(x)=\sum_{n\ge 0}\binom{m+n}{n}x^n=\frac{1}{(1-x)^{m+1}}
     $$
     
-    可以使用归纳法证明．
+    Có thể chứng minh bằng quy nạp.
     
-    首先当 $m=0$ 时，有 $F(x)=\dfrac{1}{1-x}$．
+    Trước hết khi $m=0$, ta có $F(x)=\dfrac{1}{1-x}$.
     
-    而当 $m>0$ 时，有
+    Còn khi $m>0$, ta có
     
     $$
     \begin{aligned}
@@ -119,27 +119,27 @@ $$
     \end{aligned}
     $$
 
-## 斐波那契数列的生成函数
+## Hàm sinh của dãy Fibonacci
 
-接下来我们来推导斐波那契数列的生成函数．
+Tiếp theo, chúng ta sẽ suy diễn hàm sinh của dãy Fibonacci.
 
-斐波那契数列定义为 $a_0=0,a_1=1,a_n=a_{n-1}+a_{n-2}\;(n>1)$．设它的普通生成函数是 $F(x)$，那么根据它的递推式，我们可以类似地列出关于 $F(x)$ 的方程：
+Dãy Fibonacci được định nghĩa là $a_0=0,a_1=1,a_n=a_{n-1}+a_{n-2}\;(n>1)$. Giả sử hàm sinh thông thường của nó là $F(x)$, khi đó dựa vào công thức truy hồi của nó, ta có thể lập một phương trình tương tự theo $F(x)$:
 
 $$
 F(x)=xF(x)+x^2F(x)-a_0x+a_1x+a_0
 $$
 
-那么解得
+Giải ra ta được
 
 $$
 F(x)=\frac{x}{1-x-x^2}
 $$
 
-那么接下来的问题是，如何求出它的展开形式？
+Vậy câu hỏi tiếp theo là, làm thế nào để tìm dạng khai triển của nó?
 
-### 展开方式一
+### Cách khai triển thứ nhất
 
-不妨将 $x+x^2$ 当作一个整体，那么可以得到
+Ta có thể coi $x+x^2$ như một khối thống nhất, khi đó thu được
 
 $$
 \begin{aligned}
@@ -151,29 +151,29 @@ F(x) &= \dfrac{x}{1-(x+x^2)} \\
 \end{aligned}
 $$
 
-最后一步中，令 $n=k+i+1$ 并更换求和顺序．由此，可以得到通项公式：
+Ở bước cuối cùng, đặt $n=k+i+1$ và đổi thứ tự lấy tổng. Từ đó, ta thu được công thức tổng quát:
 
 $$
 a_n = \sum_{i=0}^{\lfloor(n-1)/2\rfloor}\binom{n-i-1}{i}.
 $$
 
-这并不是我们熟知的有关黄金分割比的形式．
+Đây chưa phải là dạng liên quan đến tỷ lệ vàng mà chúng ta quen thuộc.
 
-### 展开方式二
+### Cách khai triển thứ hai
 
-考虑求解一个待定系数的方程：
+Xét việc giải một phương trình hệ số bất định:
 
 $$
 \frac{A}{1-ax}+\frac{B}{1-bx}= \frac{x}{1-x-x^2}
 $$
 
-通分得到
+Quy đồng mẫu số ta được
 
 $$
 \frac{A-Abx+B-aBx}{(1-ax)(1-bx)} = \frac{x}{1-x-x^2}
 $$
 
-待定项系数相等，我们得到
+Đồng nhất hệ số các số hạng tương ứng, ta được
 
 $$
 \begin{cases}
@@ -184,7 +184,7 @@ ab=-1
 \end{cases}
 $$
 
-解得
+Giải ra ta được
 
 $$
 \begin{cases}
@@ -195,30 +195,30 @@ b=\frac{1-\sqrt{5}}{2}
 \end{cases}
 $$
 
-那么我们根据等比数列的展开式，就可以得到斐波那契数列的通项公式：
+Khi đó dựa vào công thức khai triển của cấp số nhân, ta có thể thu được công thức tổng quát của dãy Fibonacci:
 
 $$
 \frac{x}{1-x-x^2}=\sum_{n\ge 0}x^n
 \frac{1}{\sqrt{5}}\left( \left(\frac{1+\sqrt{5}}{2}\right)^n-\left(\frac{1-\sqrt{5}}{2}\right)^n \right)
 $$
 
-这也称为斐波那契数列的另一个封闭形式（$\frac{x}{1-x-x^2}$ 是一个封闭形式）．
+Đây cũng được gọi là một dạng đóng khác của dãy Fibonacci ($\frac{x}{1-x-x^2}$ là một dạng đóng).
 
-对于任意多项式 $P(x),Q(x)$，生成函数 $\dfrac{P(x)}{Q(x)}$ 的展开式都可以使用上述方法求出．实际运用时，我们往往先求出 $Q(x)$ 的根，把分母表示为 $\prod (1-p_ix)^{d_i}$ 的形式，然后再求分子．
+Đối với hai đa thức bất kỳ $P(x),Q(x)$, dạng khai triển của hàm sinh $\dfrac{P(x)}{Q(x)}$ đều có thể tìm được bằng phương pháp trên. Khi áp dụng thực tế, ta thường tìm nghiệm của $Q(x)$ trước, biểu diễn mẫu số dưới dạng $\prod (1-p_ix)^{d_i}$, rồi sau đó mới tìm tử số.
 
-当分母因式分解后有重根时，每有一个重根就要多一个分式，如考虑生成函数
+Khi mẫu số sau khi phân tích thành nhân tử có nghiệm bội, cứ mỗi nghiệm bội sẽ có thêm một phân thức, chẳng hạn xét công thức tổng quát cho hệ số của hàm sinh
 
 $$
 G(x)=\frac{1}{(1-x)(1-2x)^2}
 $$
 
-的系数的通项公式，那么有
+khi đó ta có
 
 $$
 G(x)=\frac{c_0}{1-x}+\frac{c_1}{1-2x}+\frac{c_2}{(1-2x)^2}
 $$
 
-解得
+Giải ra ta được
 
 $$
 \begin{cases}
@@ -228,106 +228,106 @@ c_2&=2
 \end{cases}
 $$
 
-那么
+Khi đó
 
 $$
 [x^n]G(x)=1-2^{n+1}+(n+1)\cdot 2^{n+1}
 $$
 
-## 牛顿二项式定理
+## Định lý nhị thức Newton
 
-我们重新定义组合数的运算：
+Ta định nghĩa lại phép toán tổ hợp:
 
 $$
 \binom{r}{k}=\frac{r^{\underline{k}}}{k!}\quad(r\in\mathbf{C},k\in\mathbf{N})
 $$
 
-注意 $r$ 的范围是复数域．在这种情况下，对于 $\alpha\in\mathbf{C}$，有
+Chú ý phạm vi của $r$ là trường số phức. Trong trường hợp này, với $\alpha\in\mathbf{C}$, ta có
 
 $$
 (1+x)^{\alpha}=\sum_{n\ge 0}\binom{\alpha}{n}x^n
 $$
 
-二项式定理其实是牛顿二项式定理的一个特殊情况．
+Định lý nhị thức thực chất là một trường hợp đặc biệt của định lý nhị thức Newton.
 
-## 卡特兰数的生成函数
+## Hàm sinh của số Catalan
 
-参考 [Catalan 数形式的代数推演](../combinatorics/catalan.md#代数推演)．
+Tham khảo [Biến đổi đại số cho số Catalan](../combinatorics/catalan.md#代数推演).
 
-## 应用
+## Ứng dụng
 
-接下来给出一些例题，来介绍生成函数在 OI 中的具体应用．
+Dưới đây là một số bài tập ví dụ để giới thiệu ứng dụng cụ thể của hàm sinh trong OI.
 
-### 食物
+### Thức ăn
 
-???+ note "[食物](https://hydro.ac/p/bzoj-P3028)"
-    在许多不同种类的食物中选出 $n$ 个，每种食物的限制如下：
+???+ note "[Thức ăn](https://hydro.ac/p/bzoj-P3028)"
+    Chọn ra $n$ món từ rất nhiều loại thức ăn khác nhau, giới hạn của từng loại thức ăn như sau:
     
-    1.  承德汉堡：偶数个
-    2.  可乐：0 个或 1 个
-    3.  鸡腿：0 个，1 个或 2 个
-    4.  蜜桃多：奇数个
-    5.  鸡块：4 的倍数个
-    6.  包子：0 个，1 个，2 个或 3 个
-    7.  土豆片炒肉：不超过一个．
-    8.  面包：3 的倍数个
+    1.  Hamburger Thừa Đức: số lượng chẵn
+    2.  Coca: 0 hoặc 1 lon
+    3.  Đùi gà: 0, 1 hoặc 2 cái
+    4.  Nước đào: số lượng lẻ
+    5.  Gà viên: số lượng là bội của 4
+    6.  Bánh bao: 0, 1, 2 hoặc 3 cái
+    7.  Thịt xào khoai tây thái lát: không quá một phần.
+    8.  Bánh mì: số lượng là bội của 3
     
-    每种食物都是以「个」为单位，只要总数加起来是 $n$ 就算一种方案．对于给出的 $n$ 你需要计算出方案数，对 $10007$ 取模．
+    Mỗi loại thức ăn đều tính theo đơn vị "cái/phần", chỉ cần tổng số lượng cộng lại bằng $n$ thì được tính là một cách chọn. Với $n$ cho trước, bạn cần tính số cách chọn, lấy phần dư theo modulo $10007$.
 
-这是一道经典的生成函数题．对于一种食物，我们可以设 $a_n$ 表示这种食物选 $n$ 个的方案数，并求出它的生成函数．而两种食物一共选 $n$ 个的方案数的生成函数，就是它们生成函数的卷积．多种食物选 $n$ 个的方案数的生成函数也是它们生成函数的卷积．
+Đây là một bài toán hàm sinh kinh điển. Đối với một loại thức ăn, ta có thể đặt $a_n$ biểu thị số cách chọn $n$ phần thức ăn loại đó và tìm hàm sinh của nó. Khi đó hàm sinh của số cách chọn tổng cộng $n$ phần từ hai loại thức ăn chính là tích chập của hai hàm sinh của chúng. Hàm sinh của số cách chọn tổng cộng $n$ phần từ nhiều loại thức ăn cũng là tích chập các hàm sinh của chúng.
 
-知道方案数可以用卷积表示后，就能构造生成函数（标号对应题目中食物的标号）：
+Sau khi biết số cách chọn có thể biểu diễn bằng tích chập, ta có thể xây dựng hàm sinh (chỉ số tương ứng với chỉ số của thức ăn trong đề bài):
 
-1.  $\displaystyle\sum_{n\ge 0}x^{2n}=\dfrac{1}{1-x^2}$．
-2.  $1+x$．
-3.  $1+x+x^2=\dfrac{1-x^3}{1-x}$．
-4.  $\dfrac{x}{1-x^2}$．
-5.  $\displaystyle \sum_{n\ge 0}x^{4n}=\dfrac{1}{1-x^4}$．
-6.  $1+x+x^2+x^3=\dfrac{1-x^4}{1-x}$．
-7.  $1+x$．
-8.  $\dfrac{1}{1-x^3}$．
+1.  $\displaystyle\sum_{n\ge 0}x^{2n}=\dfrac{1}{1-x^2}$.
+2.  $1+x$.
+3.  $1+x+x^2=\dfrac{1-x^3}{1-x}$.
+4.  $\dfrac{x}{1-x^2}$.
+5.  $\displaystyle \sum_{n\ge 0}x^{4n}=\dfrac{1}{1-x^4}$.
+6.  $1+x+x^2+x^3=\dfrac{1-x^4}{1-x}$.
+7.  $1+x$.
+8.  $\dfrac{1}{1-x^3}$.
 
-那么全部乘起来，得到答案的生成函数：
+Nhân tất cả lại với nhau, ta thu được hàm sinh của đáp án:
 
 $$
 F(x)=\frac{(1+x)(1-x^3)x(1-x^4)(1+x)}{(1-x^2)(1-x)(1-x^2)(1-x^4)(1-x)(1-x^3)}
 =\frac{x}{(1-x)^4}
 $$
 
-然后将它转化为展开形式（使用封闭形式练习中第五个练习）：
+Sau đó chuyển nó sang dạng khai triển (sử dụng bài tập thứ năm trong phần bài tập dạng đóng):
 
 $$
 F(x)=\sum_{n\ge 1}\binom{n+2}{n-1}x^n
 $$
 
-因此答案就是 $\dbinom{n+2}{n-1}=\dbinom{n+2}{3}$．
+Do đó đáp án chính là $\dbinom{n+2}{n-1}=\dbinom{n+2}{3}$.
 
 ### Sweet
 
 ???+ note "[「CEOI2004」Sweet](https://hydro.ac/p/bzoj-P3027)"
-    有 $n$ 堆糖果．不同的堆里糖果的种类不同（即同一个堆里的糖果种类是相同的，不同的堆里的糖果的种类是不同的）．第 $i$ 个堆里有 $m_i$ 个糖果．现在要吃掉至少 $a$ 个糖果，但不超过 $b$ 个．求有多少种方案．
+    Có $n$ đống kẹo. Loại kẹo ở các đống khác nhau là khác nhau (tức là các viên kẹo trong cùng một đống thì cùng loại, còn các viên kẹo ở các đống khác nhau thì khác loại). Đống thứ $i$ có $m_i$ viên kẹo. Hiện tại cần ăn ít nhất $a$ viên kẹo, nhưng không vượt quá $b$ viên. Hỏi có bao nhiêu cách ăn.
     
-    两种方案不同当且仅当吃的个数不同，或者吃的糖果中，某一种糖果的个数在两个方案中不同．
+    Hai cách ăn được coi là khác nhau khi và chỉ khi tổng số kẹo ăn là khác nhau, hoặc có một loại kẹo nào đó mà số lượng viên được ăn ở hai cách là khác nhau.
     
-    $n\le 10,0\le a\le b\le 10^7,m_i\le 10^6$．
+    $n\le 10,0\le a\le b\le 10^7,m_i\le 10^6$.
 
-在第 $i$ 堆吃 $j$ 个糖果的方案数（显然为 1）的生成函数为
+Hàm sinh của số cách ăn $j$ viên kẹo ở đống thứ $i$ (hiển nhiên bằng 1) là
 
 $$
 F_i(x)=\sum_{j=0}^{m_i}x^j=\frac{1-x^{m_i+1}}{1-x}
 $$
 
-因此总共吃 $i$ 个糖果的方案数的生成函数就是
+Do đó hàm sinh của số cách ăn tổng cộng $i$ viên kẹo chính là
 
 $$
 G(x)=\prod_{i=1}^n F_i(x)=(1-x)^{-n}\prod_{i=1}^n(1-x^{m_i+1})
 $$
 
-现在我们要求的是 $\sum_{i=a}^b[x^i]G(x)$．
+Hiện tại giá trị ta cần tìm là $\sum_{i=a}^b[x^i]G(x)$.
 
-由于 $n\le 10$，因此我们可以暴力展开 $\prod_{i=1}^n(1-x^{m_i+1})$（最多只有 $2^n$ 项）．
+Do $n\le 10$, ta có thể duyệt vét cạn để khai triển $\prod_{i=1}^n(1-x^{m_i+1})$ (tối đa chỉ có $2^n$ số hạng).
 
-然后对 $(1-x)^{-n}$ 使用牛顿二项式定理：
+Sau đó áp dụng định lý nhị thức Newton cho $(1-x)^{-n}$:
 
 $$
 \begin{aligned}
@@ -337,7 +337,7 @@ $$
 \end{aligned}
 $$
 
-我们枚举 $\prod_{i=1}^n(1-x^{m_i+1})$ 中 $x^k$ 项的系数，假设为 $c_k$．那么它和 $(1-x)^{-n}$ 相乘后，对答案的贡献就是
+Ta duyệt qua hệ số của số hạng $x^k$ trong $\prod_{i=1}^n(1-x^{m_i+1})$, giả sử là $c_k$. Khi đó sau khi nhân với $(1-x)^{-n}$, đóng góp của nó vào đáp án là
 
 $$
 c_k\sum_{i=a-k}^{b-k}\binom{n-1+i}{i}=c_k\left(
@@ -346,6 +346,6 @@ c_k\sum_{i=a-k}^{b-k}\binom{n-1+i}{i}=c_k\left(
 \right)
 $$
 
-这样就能在 $O(b)$ 时间内求出答案．
+Như vậy có thể tìm ra đáp án trong thời gian $O(b)$.
 
-时间复杂度 $O(2^n+b)$．
+Độ phức tạp thời gian $O(2^n+b)$.

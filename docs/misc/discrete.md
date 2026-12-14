@@ -1,66 +1,66 @@
 author: GavinZhengOI, PlanariaIce
 
-## 简介
+## Giới thiệu
 
-离散化是一种数据处理的技巧，本质上可以看成是一种 [哈希](../string/hash.md#hash-的思想)，其保证数据在哈希以后仍然保持原来的 [全/偏序](../math/order-theory.md#偏序集) 关系．
+Rời rạc hóa (Discretization) là một kỹ thuật xử lý dữ liệu, về bản chất có thể xem như một dạng [Hash](../string/hash.md#hash-的思想), đảm bảo dữ liệu sau khi băm vẫn giữ nguyên quan hệ [thứ tự toàn phần/bán phần](../math/order-theory.md#偏序集) ban đầu.
 
-通俗地说，若数据数值太大或类型不支持，无法方便地用作数组下标，且只有元素的相对大小关系影响最终结果，就可以按排名处理数据，这就是离散化．
+Nói một cách dễ hiểu, nếu giá trị của dữ liệu quá lớn hoặc kiểu dữ liệu không hỗ trợ để dùng trực tiếp làm chỉ số mảng một cách thuận tiện, đồng thời chỉ có quan hệ lớn nhỏ tương đối giữa các phần tử ảnh hưởng đến kết quả cuối cùng, thì ta có thể xử lý dữ liệu theo thứ hạng; đó chính là rời rạc hóa.
 
-用来离散化的可以是大整数、浮点数、字符串等等．
+Dữ liệu dùng để rời rạc hóa có thể là số nguyên lớn, số thực dấu phẩy động, xâu ký tự, v.v.
 
-## 实现
+## Cài đặt
 
-将数组离散化后查询是常见的应用场景．
+Rời rạc hóa mảng rồi thực hiện truy vấn là một tình huống ứng dụng phổ biến.
 
-### 方法一
+### Phương pháp 1
 
-通常原数组中会有重复的元素，一般把相同的元素离散化为相同的数据．
+Thông thường trong mảng ban đầu sẽ có các phần tử trùng lặp; nói chung ta sẽ rời rạc hóa các phần tử giống nhau thành cùng một giá trị.
 
-方法如下：
+Cách thực hiện như sau:
 
-1.  创建原数组的副本．
+1.  Tạo một bản sao của mảng ban đầu.
 
-2.  将副本中的值从小到大排序．
+2.  Sắp xếp các giá trị trong bản sao theo thứ tự tăng dần.
 
-3.  将排序好的副本去重．
+3.  Loại bỏ các phần tử trùng lặp trong bản sao đã sắp xếp.
 
-4.  查找原数组的每一个元素在副本中的位置，位置即为排名，将其作为离散化后的值．
+4.  Tìm vị trí của từng phần tử trong mảng ban đầu ở bản sao; vị trí đó chính là thứ hạng, dùng nó làm giá trị sau khi rời rạc hóa.
 
 ```cpp
-// arr[i] 为初始数组,下标范围为 [1, n]
+// arr[i] là mảng ban đầu, phạm vi chỉ số là [1, n]
 
-for (int i = 1; i <= n; ++i)  // step 1
+for (int i = 1; i <= n; ++i)  // bước 1
   tmp[i] = arr[i];
-std::sort(tmp + 1, tmp + n + 1);                          // step 2
-int len = std::unique(tmp + 1, tmp + n + 1) - (tmp + 1);  // step 3
-for (int i = 1; i <= n; ++i)                              // step 4
+std::sort(tmp + 1, tmp + n + 1);                          // bước 2
+int len = std::unique(tmp + 1, tmp + n + 1) - (tmp + 1);  // bước 3
+for (int i = 1; i <= n; ++i)                              // bước 4
   arr[i] = std::lower_bound(tmp + 1, tmp + len + 1, arr[i]) - tmp;
 ```
 
-参考实现中使用的 STL 算法可参考 [STL 算法](../lang/csl/algorithm.md)．
+Các thuật toán STL được sử dụng trong phần cài đặt tham khảo có thể xem tại [Thuật toán STL](../lang/csl/algorithm.md).
 
-同样，我们也可以离散化 [std::vector](../lang/csl/sequence-container.md#vector)：
+Tương tự, chúng ta cũng có thể rời rạc hóa [std::vector](../lang/csl/sequence-container.md#vector):
 
 ```cpp
 // std::vector<int> arr;
-std::vector<int> tmp(arr);  // tmp 是 arr 的一个副本
+std::vector<int> tmp(arr);  // tmp là một bản sao của arr
 std::sort(tmp.begin(), tmp.end());
 tmp.erase(std::unique(tmp.begin(), tmp.end()), tmp.end());
 for (int i = 0; i < n; ++i)
   arr[i] = std::lower_bound(tmp.begin(), tmp.end(), arr[i]) - tmp.begin();
 ```
 
-### 方法二
+### Phương pháp 2
 
-根据题目要求，有时候会把相同的元素根据输入顺序离散化为不同的数据．
+Tùy theo yêu cầu của bài toán, đôi khi các phần tử giống nhau sẽ được rời rạc hóa thành các giá trị khác nhau dựa theo thứ tự nhập vào.
 
-此时再用 `std::lower_bound()` 函数实现就有些困难了，需要换一种思路：
+Lúc này, việc tiếp tục dùng hàm `std::lower_bound()` để cài đặt sẽ hơi khó khăn, cần đổi sang một hướng tiếp cận khác:
 
-1.  创建原数组的副本，同时记录每个元素出现的位置．
+1.  Tạo bản sao của mảng ban đầu, đồng thời ghi lại vị trí xuất hiện của mỗi phần tử.
 
-2.  将副本按值从小到大排序，当值相同时，按出现顺序从小到大排序．
+2.  Sắp xếp bản sao theo giá trị tăng dần; khi giá trị bằng nhau, sắp xếp theo thứ tự xuất hiện tăng dần.
 
-3.  将离散化后的数字放回原数组．
+3.  Đặt các số sau khi rời rạc hóa trở lại mảng ban đầu.
 
 ```cpp
 struct Data {
@@ -68,27 +68,27 @@ struct Data {
 
   bool operator<(const Data& o) const {
     if (val == o.val)
-      return idx < o.idx;  // 当值相同时，先出现的元素离散化后的值更小
+      return idx < o.idx;  // Khi giá trị bằng nhau, phần tử xuất hiện trước có giá trị sau rời rạc hóa nhỏ hơn
     return val < o.val;
   }
-} tmp[MAXN];  // 也可以使用 std::pair
+} tmp[MAXN];  // Cũng có thể dùng std::pair
 
 for (int i = 1; i <= n; ++i) tmp[i] = Data{i, arr[i]};
 std::sort(tmp + 1, tmp + n + 1);
 for (int i = 1; i <= n; ++i) arr[tmp[i].idx] = i;
 ```
 
-### 复杂度
+### Độ phức tạp
 
-对于方法一，去重复杂度为 $O(n)$，排序复杂度为 $O(n \log n)$，最后的 $n$ 次查找复杂度为 $O(n \log n)$．
+Đối với phương pháp 1, độ phức tạp loại bỏ phần tử trùng lặp là $O(n)$, độ phức tạp sắp xếp là $O(n \log n)$, và $n$ lần tìm kiếm cuối cùng có độ phức tạp $O(n \log n)$.
 
-对于方法二，排序复杂度为 $O(n \log n)$．
+Đối với phương pháp 2, độ phức tạp sắp xếp là $O(n \log n)$.
 
-故两种方法的总时间复杂度都为 $O(n \log n)$．
+Do đó, tổng độ phức tạp thời gian của cả hai phương pháp đều là $O(n \log n)$.
 
-空间复杂度为 $O(n)$．
+Độ phức tạp không gian là $O(n)$.
 
-## 习题
+## Bài tập
 
--   [\[HAOI2014\] 贴海报](https://www.luogu.com.cn/problem/P3740)
--   [\[NOI2015\] 程序自动分析](https://www.luogu.com.cn/problem/P1955)
+-   [\[HAOI2014\] Dán áp phích](https://www.luogu.com.cn/problem/P3740)
+-   [\[NOI2015\] Phân tích chương trình tự động](https://www.luogu.com.cn/problem/P1955)

@@ -1,7 +1,7 @@
-???+ warning "注意"
-    下文中的欧拉数特指 Eulerian number．注意与 Euler number，以及 Euler's number（指与欧拉相关的数学常数例如 $\gamma$ 或 $\mathrm{e}$）作区分．
+???+ warning "Lưu ý"
+    Số Eulerian trong bài viết này chỉ riêng Eulerian number. Lưu ý phân biệt với Euler number cũng như Euler's number (chỉ các hằng số toán học liên quan đến Euler, chẳng hạn như $\gamma$ hoặc $\mathrm{e}$).
 
-在组合数学中，**欧拉数**（Eulerian Number）是从 $1$ 到 $n$ 中正好满足 $m$ 个元素大于前一个元素（具有 $m$ 个「上升」的排列）条件的排列 **个数**．定义为：
+Trong toán học tổ hợp, **số Eulerian** (Eulerian Number) là **số lượng** các hoán vị từ $1$ đến $n$ thỏa mãn điều kiện có đúng $m$ phần tử lớn hơn phần tử đứng ngay trước nó (tức là hoán vị có $m$ lần «tăng»). Định nghĩa là:
 
 $$
 A(n, m) = 
@@ -13,47 +13,47 @@ A(n, m) =
 \right\rangle
 $$
 
-例如，从数字 $1$ 到 $3$ 一共有 $4$ 种排列使得恰好有一个元素比前一个元素大：
+Ví dụ, với các số từ $1$ đến $3$, có tổng cộng $4$ hoán vị sao cho có đúng một phần tử lớn hơn phần tử đứng trước nó:
 
-| 排列  | 满足条件的相邻元素 | 个数 |
-| ----- | ------------------ | ---- |
-| 1 2 3 | 1, 2 & 2, 3        | 2    |
-| 1 3 2 | 1, 3               | 1    |
-| 2 1 3 | 1, 3               | 1    |
-| 2 3 1 | 2, 3               | 1    |
-| 3 1 2 | 1, 2               | 1    |
-| 3 2 1 |                    | 0    |
+| Hoán vị | Các cặp phần tử kề nhau thỏa mãn | Số lượng |
+| ------- | -------------------------------- | -------- |
+| 1 2 3   | 1, 2 & 2, 3                      | 2        |
+| 1 3 2   | 1, 3                             | 1        |
+| 2 1 3   | 1, 3                             | 1        |
+| 2 3 1   | 2, 3                             | 1        |
+| 3 1 2   | 1, 2                             | 1        |
+| 3 2 1   |                                  | 0        |
 
-所以按照 $A(n, m)$ 定义：如果 $n$ 等于 $3$，$m$ 等于 $1$，欧拉数值为 $4$，表示共有 $4$ 个有 $1$ 个元素大于前一个元素的排列．
+Do đó theo định nghĩa $A(n, m)$: nếu $n$ bằng $3$ và $m$ bằng $1$, giá trị số Eulerian là $4$, biểu thị có tổng cộng $4$ hoán vị có $1$ phần tử lớn hơn phần tử đứng trước nó.
 
-当 $n$ 和 $m$ 较小时，可以直接得到欧拉数：
+Khi $n$ và $m$ nhỏ, ta có thể thu được trực tiếp số Eulerian:
 
-| $A(n, m)$ | 满足要求的排列                               | 个数 |
-| --------- | -------------------------------------------- | ---- |
-| $A(1, 0)$ | $(1)$                                        | 1    |
-| $A(2, 0)$ | $(2, 1)$                                     | 1    |
-| $A(2, 1)$ | $(1, 2)$                                     | 1    |
-| $A(3, 0)$ | $(3, 2, 1)$                                  | 1    |
-| $A(3, 1)$ | $(1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2)$ | 4    |
-| $A(3, 2)$ | $(1, 2, 3)$                                  | 1    |
+| $A(n, m)$ | Các hoán vị thỏa mãn yêu cầu                 | Số lượng |
+| --------- | -------------------------------------------- | -------- |
+| $A(1, 0)$ | $(1)$                                        | 1        |
+| $A(2, 0)$ | $(2, 1)$                                     | 1        |
+| $A(2, 1)$ | $(1, 2)$                                     | 1        |
+| $A(3, 0)$ | $(3, 2, 1)$                                  | 1        |
+| $A(3, 1)$ | $(1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2)$ | 4        |
+| $A(3, 2)$ | $(1, 2, 3)$                                  | 1        |
 
-## 公式
+## Công thức
 
-可以用递推或递归计算欧拉数．
+Có thể tính số Eulerian bằng truy hồi hoặc đệ quy.
 
-首先，当 $m = 0$ 时，只有降序的排列满足条件，即此时欧拉数为 $1$．$n = 0$ 时也是如此：唯一的空排列没有「上升」，所以 $A(0, 0) = 1$．
+Trước hết, khi $m = 0$, chỉ có hoán vị giảm dần thỏa mãn điều kiện, tức là lúc này số Eulerian bằng $1$. Khi $n = 0$ cũng vậy: hoán vị rỗng duy nhất không có lần «tăng» nào, nên $A(0, 0) = 1$.
 
-其次，当 $m \ge 1$ 且 $m \ge n$ 时，由于 $n$ 个元素的排列至多有 $n - 1$ 个「上升」，没有满足条件的排列，即此时欧拉数为 $0$．
+Tiếp theo, khi $m \ge 1$ và $m \ge n$, vì một hoán vị gồm $n$ phần tử có tối đa $n - 1$ lần «tăng», nên không có hoán vị nào thỏa mãn điều kiện, tức là lúc này số Eulerian bằng $0$.
 
-最后，考虑在 $n-1$ 的排列的基础上插入 $n$ 从而得到 $n$ 的排列，由于插入 $n$ 至多使上升数增加 $1$，所以 $A(n, m)$ 可以仅从 $A(n-1, m-1)$ 处和 $A(n-1, m)$ 处转移得到．
+Cuối cùng, xét việc chèn $n$ vào một hoán vị độ dài $n-1$ để thu được hoán vị độ dài $n$. Vì việc chèn $n$ làm số lần tăng tăng thêm tối đa $1$, nên $A(n, m)$ chỉ có thể được chuyển trạng thái từ $A(n-1, m-1)$ và $A(n-1, m)$.
 
-考虑 $n$ 插入的位置：当 $p_{i-1} < p_{i}$ 时，若将 $n$ 插到 $p_{i}$ 之前，即将 $n$ 插入到「上升」中，排列的上升数不变；此外，将 $n$ 插在排列之前，该数也不变；否则，若将 $n$ 插到其余位置，排列的上升数增加 $1$．
+Xét vị trí chèn $n$: khi $p_{i-1} < p_{i}$, nếu chèn $n$ vào ngay trước $p_{i}$, tức là chèn $n$ vào giữa một cặp «tăng», thì số lần tăng của hoán vị không đổi; ngoài ra, khi chèn $n$ vào đầu hoán vị, số lần tăng cũng không đổi; ngược lại, nếu chèn $n$ vào các vị trí còn lại, số lần tăng của hoán vị tăng thêm $1$.
 
-考虑从 $A(n-1, m-1)$ 转移到 $A(n, m)$，此时需要使上升数增加 $1$，此时不能将 $n$ 插在「上升」中或者排列开头，共有 $n - (m-1) - 1 = n-m$ 种方案．
+Xét việc chuyển từ $A(n-1, m-1)$ sang $A(n, m)$: lúc này cần làm số lần tăng tăng thêm $1$, do đó không thể chèn $n$ vào giữa một cặp «tăng» hoặc vào đầu hoán vị, nên có tổng cộng $n - (m-1) - 1 = n-m$ cách.
 
-考虑从 $A(n-1, m)$ 转移到 $A(n, m)$，此时需要上升数保持不变，只能将 $n$ 插在「上升」中或者排列开头，共 $m+1$ 种方案．
+Xét việc chuyển từ $A(n-1, m)$ sang $A(n, m)$: lúc này cần giữ nguyên số lần tăng, nên chỉ có thể chèn $n$ vào giữa một cặp «tăng» hoặc vào đầu hoán vị, có tổng cộng $m+1$ cách.
 
-综上所述，有
+Tổng hợp lại, ta có
 
 $$
 A(n, m) = \begin{cases}
@@ -63,7 +63,7 @@ A(n, m) = \begin{cases}
 \end{cases}
 $$
 
-## 实现
+## Cài đặt
 
 === "C++"
     ```cpp
@@ -87,7 +87,7 @@ $$
         )
     ```
 
-## 习题
+## Bài tập
 
 -   [CF1349F1 Slime and Sequences (Easy Version)](https://codeforces.com/problemset/problem/1349/F1)
 -   [CF1349F2 Slime and Sequences (Hard Version)](https://codeforces.com/problemset/problem/1349/F2)

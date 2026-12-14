@@ -1,11 +1,11 @@
-本章将介绍离线算法（Offline Algorithm）的思想、常见算法及优化．
+Chương này sẽ giới thiệu tư tưởng, các thuật toán phổ biến và tối ưu hóa của thuật toán ngoại tuyến (Offline Algorithm).
 
-离线算法是基于「**求解前已知所有数据**」这一假设来设计的，适用于有多组询问的题目．相对的还有 [在线算法](https://en.wikipedia.org/wiki/Online_algorithm)（Online Algorithm）．
+Thuật toán ngoại tuyến được thiết kế dựa trên giả định "**đã biết toàn bộ dữ liệu trước khi giải**", phù hợp với các bài toán có nhiều truy vấn. Ngược lại là [thuật toán trực tuyến](https://en.wikipedia.org/wiki/Online_algorithm) (Online Algorithm).
 
-例如 [选择排序](../basic/selection-sort.md) 必须知道数组的全局最小元素才能执行，所以是离线算法，而 [插入排序](../basic/insertion-sort.md) 可以动态接收数据并排序，无需在执行前知道全部数据，所以是在线算法．
+Ví dụ, [sắp xếp chọn](../basic/selection-sort.md) phải biết phần tử nhỏ nhất toàn cục của mảng mới có thể thực hiện được, nên là thuật toán ngoại tuyến; trong khi [sắp xếp chèn](../basic/insertion-sort.md) có thể nhận dữ liệu động và sắp xếp mà không cần biết toàn bộ dữ liệu trước khi thực thi, nên là thuật toán trực tuyến.
 
-对于相同的问题，在设计难度等方面，离线算法往往优于在线算法．为了阻止选手使用离线算法，有时题目会「强制在线」，常见的有需要前一个询问的答案才能得到下一个询问的参数（[交互题](../contest/problems.md#交互题) 与 [通信题](../contest/problems.md#通信题) 也属于此类）．
+Đối với cùng một bài toán, về mặt độ khó thiết kế và các khía cạnh khác, thuật toán ngoại tuyến thường ưu việt hơn thuật toán trực tuyến. Để ngăn thí sinh sử dụng thuật toán ngoại tuyến, đôi khi đề bài sẽ "bắt buộc trực tuyến" (forced online), phổ biến nhất là cần đáp án của truy vấn trước mới có thể tính được tham số của truy vấn tiếp theo ([bài tương tác](../contest/problems.md#交互题) và [bài truyền thông](../contest/problems.md#通信题) cũng thuộc loại này).
 
-离线算法的常见思路包括将询问统一求解（如 [CDQ 分治](./cdq-divide.md)）、通过一个询问的答案求出另外相似询问的答案（如 [整体二分](./parallel-binsearch.md) 和 [莫队算法](./mo-algo-intro.md)）等．
+Các hướng tiếp cận phổ biến của thuật toán ngoại tuyến bao gồm giải đồng loạt các truy vấn (như [Chia để trị CDQ](./cdq-divide.md)), suy ra đáp án của các truy vấn tương tự từ đáp án của một truy vấn (như [Tìm kiếm nhị phân song song](./parallel-binsearch.md) và [Mo's Algorithm](./mo-algo-intro.md)), v.v.
 
-由于离线算法是一种思想而并不是某种具体的算法，因此它会搭配各种各样的数据结构或算法一起使用，与之相关的题目种类也更为繁杂．
+Vì thuật toán ngoại tuyến là một tư tưởng chứ không phải một thuật toán cụ thể nào, nên nó thường được kết hợp cùng nhiều loại cấu trúc dữ liệu hoặc thuật toán khác nhau, và các dạng bài tập liên quan cũng đa dạng, phức tạp hơn nhiều.

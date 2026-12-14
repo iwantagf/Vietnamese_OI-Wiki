@@ -1,38 +1,38 @@
 author: Xeonacid, nocriz, ZnPdCo
 
-## 简介
+## Giới thiệu
 
-沃尔什变换（Walsh Transform）[^note1]是在频谱分析上作为离散傅里叶变换的替代方案的一种方法，在信号处理中应用很广泛．FFT 是 double 类型的，但是 Walsh 把信号在不同振荡频率方波下拆解，因此所有的系数都是绝对值大小相同的整数，这使得不需要作浮点数的乘法运算，提高了运算速度．
+Biến đổi Walsh (Walsh Transform)[^note1] là một phương pháp thay thế cho phép biến đổi Fourier rời rạc trong phân tích phổ, được ứng dụng rộng rãi trong xử lý tín hiệu. FFT sử dụng kiểu `double`, nhưng phép biến đổi Walsh phân tách tín hiệu thành các sóng vuông ở các tần số dao động khác nhau, do đó tất cả các hệ số đều là số nguyên có giá trị tuyệt đối bằng nhau. Điều này giúp không cần thực hiện phép nhân số thực dấu phẩy động, làm tăng tốc độ tính toán.
 
-所以，FWT 和 FFT 的核心思想应该是相同的，都是对数组的变换．我们记对数组 $A$ 进行快速沃尔什变换后得到的结果为 $FWT[A]$．
+Vì vậy, tư tưởng cốt lõi của FWT và FFT là giống nhau, đều là phép biến đổi trên mảng. Ta ký hiệu kết quả thu được sau khi thực hiện biến đổi Walsh nhanh trên mảng $A$ là $FWT[A]$.
 
-那么 FWT 核心思想就是：
+Tư tưởng cốt lõi của FWT như sau:
 
-我们需要一个新序列 $C$，由序列 $A$ 和序列 $B$ 经过某运算规则得到，即 $C = A \cdot B$；
+Ta cần một dãy mới $C$, thu được từ dãy $A$ và dãy $B$ thông qua một quy tắc tính toán nào đó, tức là $C = A \cdot B$;
 
-我们先正向得到序列 $FWT[A], FWT[B]$，再根据 $FWT[C]=FWT[A] \cdot FWT[B]$ 在 $O(n)$ 的时间复杂度内求出 $FWT[C]$，其中 $\cdot$ 是序列对应位置相乘；
+Đầu tiên ta tính thuận để thu được dãy $FWT[A], FWT[B]$, sau đó dựa vào $FWT[C]=FWT[A] \cdot FWT[B]$ để tính $FWT[C]$ trong độ phức tạp thời gian $O(n)$, trong đó $\cdot$ là phép nhân từng vị trí tương ứng của hai dãy;
 
-然后逆向运算得到原序列 $C$．时间复杂度为 $O(n \log{n})$．
+Sau đó thực hiện phép toán ngược để thu được dãy $C$ ban đầu. Độ phức tạp thời gian là $O(n \log{n})$.
 
-在算法竞赛中，FWT 是用于解决对下标进行位运算卷积问题的方法．
+Trong lập trình thi đấu, FWT là phương pháp dùng để giải quyết bài toán tích chập phép toán bit trên chỉ số.
 
-公式：$C_{i} = \sum_{i=j \oplus k}A_{j} B_{k}$
+Công thức: $C_{i} = \sum_{i=j \oplus k}A_{j} B_{k}$
 
-（其中 $\oplus$ 是二元位运算中的某一种）
+(trong đó $\oplus$ là một phép toán bit hai ngôi nào đó)
 
-下面我们举 $\cup$（按位或）、$\cap$（按位与）和 $\oplus$（按位异或）为例．
+Dưới đây ta lấy $\cup$ (OR theo bit), $\cap$ (AND theo bit) và $\oplus$ (XOR theo bit) làm ví dụ.
 
-## FWT 的运算
+## Các phép toán của FWT
 
-### 或运算
+### Phép toán OR
 
-如果有 $k=i\cup j$，那么 $i$ 的二进制位为 $1$ 的位置和 $j$ 的二进制位为 $1$ 的位置肯定是 $k$ 的二进制位为 $1$ 的位置的子集．
+Nếu có $k=i\cup j$, thì tập hợp các vị trí bit $1$ trong biểu diễn nhị phân của $i$ và tập hợp các vị trí bit $1$ trong biểu diễn nhị phân của $j$ chắc chắn là tập con của tập hợp các vị trí bit $1$ trong biểu diễn nhị phân của $k$.
 
-现在要得到 $FWT[C] = FWT[A] \cdot FWT[B]$，我们就要构造这个 FWT 的规则．
+Bây giờ để có được $FWT[C] = FWT[A] \cdot FWT[B]$, ta cần xây dựng quy tắc cho FWT này.
 
-我们按照定义，显然可以构造 $FWT[A]_i = A'_i = \sum_{i=i\cup j}A_{j}$，来表示 $j$ 满足二进制中 $1$ 为 $i$ 的子集．
+Theo định nghĩa, hiển nhiên ta có thể xây dựng $FWT[A]_i = A'_i = \sum_{i=i\cup j}A_{j}$, để biểu thị các $j$ thỏa mãn tập bit $1$ trong biểu diễn nhị phân là tập con của $i$.
 
-那么有：
+Khi đó ta có:
 
 $$
 \begin{aligned}
@@ -43,33 +43,33 @@ FWT[A]_i\cdot FWT[B]_i&=\left(\sum_{i\cup j=i} A_j\right)\left(\sum_{i\cup k=i} 
 \end{aligned}
 $$
 
-那么我们接下来看 $FWT[A]$ 怎么求．
+Tiếp theo ta xem làm thế nào để tính $FWT[A]$.
 
-首先肯定不能枚举了，复杂度为 $O(n^2)$．既然不能整体枚举，我们就考虑分治．
+Đầu tiên chắc chắn không thể duyệt trâu được vì độ phức tạp là $O(n^2)$. Vì không thể duyệt toàn bộ, ta nghĩ đến chia để trị.
 
-我们把整个区间二分，其实二分区间之后，下标写成二进制形式是有规律可循的．
+Ta chia đôi toàn bộ đoạn, thực chất sau khi chia đôi đoạn, nếu viết chỉ số dưới dạng nhị phân sẽ thấy có quy luật.
 
-我们令 $A_0$ 表示 $A$ 的前一半，$A_1$ 表示区间的后一半，那么 $A_0$ 就是 A 下标最大值的最高位为 $0$，它的子集就是它本身的子集（因为最高位为 $0$ 了），但是 $A_1$ 的最高位是 $1$，它满足条件的子集不仅仅是它本身，还包括最高位为 $0$ 的子集，即
+Ta gọi $A_0$ là nửa đầu của $A$, $A_1$ là nửa sau của đoạn, khi đó $A_0$ có bit cao nhất của chỉ số lớn nhất trong $A$ bằng $0$, tập con của nó chính là tập con của bản thân nó (vì bit cao nhất bằng $0$), nhưng $A_1$ có bit cao nhất là $1$, tập con thỏa mãn điều kiện của nó không chỉ có bản thân nó, mà còn bao gồm cả tập con có bit cao nhất bằng $0$, tức là
 
 $$
 FWT[A] = merge(FWT[A_0], FWT[A_0] + FWT[A_1])
 $$
 
-其中 merge 表示像字符串拼接一样把两个数组拼起来，$+$ 就是普通加法，表示对应二进制位相加．
+Trong đó `merge` biểu thị việc ghép hai mảng lại với nhau giống như nối chuỗi, $+$ là phép cộng thông thường, biểu thị cộng các vị trí nhị phân tương ứng.
 
-这样我们就通过二分能在 $O(\log{n})$ 的时间复杂度内完成拼接，每次拼接的时候要完成一次运算，也就是说在 $O(n\log{n})$ 的时间复杂度内得到了 $FWT[A]$．
+Như vậy thông qua việc chia đôi, ta có thể hoàn thành việc ghép trong $O(\log{n})$ tầng, mỗi lần ghép thực hiện một phép toán, tức là thu được $FWT[A]$ trong độ phức tạp thời gian $O(n\log{n})$.
 
-接下来就是反演了，其实反演是很简单的，既然知道了 $A_0$ 本身的子集是它自己（$A_0 = FWT[A_0]$），$A_1$ 的子集是 $FWT[A_0] + FWT[A_1]$，那就很简单地得出反演的递推式了：
+Tiếp theo là phép biến đổi ngược, thực ra biến đổi ngược rất đơn giản, vì đã biết tập con của bản thân $A_0$ là chính nó ($A_0 = FWT[A_0]$), tập con của $A_1$ là $FWT[A_0] + FWT[A_1]$, nên có thể dễ dàng suy ra công thức truy hồi của phép biến đổi ngược:
 
 $$
 UFWT[A'] = merge(UFWT[A_0'], UFWT[A_1'] - UFWT[A_0'])
 $$
 
-下面我们给出代码实现．容易发现顺变换和逆变换可以合并为一个函数，顺变换时 $\text{type}=1$，逆变换时 $\text{type}=-1$．
+Dưới đây là cài đặt code. Dễ thấy phép biến đổi thuận và biến đổi ngược có thể gộp thành một hàm, khi biến đổi thuận thì $\text{type}=1$, khi biến đổi ngược thì $\text{type}=-1$.
 
-???+ note "实现"
+???+ note "Cài đặt"
     ```cpp
-    void Or(ll *a, ll type) {  // 迭代实现，常数更小
+    void Or(ll *a, ll type) {  // Cài đặt lặp, hằng số nhỏ hơn
       for (ll x = 2; x <= n; x <<= 1) {
         ll k = x >> 1;
         for (ll i = 0; i < n; i += x) {
@@ -81,9 +81,9 @@ $$
     }
     ```
 
-### 与运算
+### Phép toán AND
 
-与运算类比或运算可以得到类似结论
+Tương tự như phép toán OR, đối với phép toán AND ta có thể thu được kết luận tương tự:
 
 $$
 FWT[A] = merge(FWT[A_0] + FWT[A_1], FWT[A_1])
@@ -93,9 +93,9 @@ $$
 UFWT[A'] = merge(UFWT[A_0'] - UFWT[A_1'], UFWT[A_1'])
 $$
 
-下面我们给出代码实现．顺变换时 $\text{type}=1$，逆变换时 $\text{type}=-1$．
+Dưới đây là cài đặt code. Khi biến đổi thuận $\text{type}=1$, khi biến đổi ngược $\text{type}=-1$.
 
-???+ note "实现"
+???+ note "Cài đặt"
     ```cpp
     void And(ll *a, ll type) {
       for (ll x = 2; x <= n; x <<= 1) {
@@ -109,15 +109,15 @@ $$
     }
     ```
 
-### 异或运算
+### Phép toán XOR
 
-异或的卷积是基于如下原理：
+Tích chập XOR dựa trên nguyên lý sau:
 
-若我们令 $x\circ y$ 表示 $x\cap y$ 中 $1$ 数量的奇偶性，即 $x\circ y=\text{popcnt}(x\cap y)\bmod 2$，那么容易有 $(x\circ y)\oplus (x\circ z)=x\circ(y\oplus z)$．
+Nếu ta đặt $x\circ y$ biểu thị tính chẵn lẻ của số lượng bit $1$ trong $x\cap y$, tức là $x\circ y=\text{popcnt}(x\cap y)\bmod 2$, thì dễ dàng có $(x\circ y)\oplus (x\circ z)=x\circ(y\oplus z)$.
 
-对于 $FWT[A]$ 的运算其实也很好得到．
+Phép tính đối với $FWT[A]$ thực ra cũng rất dễ thu được.
 
-设 $FWT[A]_i=\sum_{i\circ j=0}A_j-\sum_{i\circ j=1}A_j$．我们来证一下 $FWT[C] = FWT[A] \cdot FWT[B]$ 的正确性：
+Đặt $FWT[A]_i=\sum_{i\circ j=0}A_j-\sum_{i\circ j=1}A_j$. Hãy chứng minh tính đúng đắn của $FWT[C] = FWT[A] \cdot FWT[B]$:
 
 $$
 \begin{aligned}
@@ -128,33 +128,33 @@ FWT[A]_iFWT[B]_i&=\left(\sum_{i\circ j=0}A_j-\sum_{i\circ j=1}A_j\right)\left(\s
 \end{aligned}
 $$
 
-来看看怎么快速计算 $A,B$ 的值，依旧是分治：
+Hãy xem làm thế nào để tính nhanh giá trị của $A, B$, vẫn là chia để trị:
 
-对于 $i$ 在当前位为 $0$ 的子数列 $FWT[A_0]$，进行 $\circ$ 运算时发现它和 $0$ 计算或和 $1$ 计算结果都不会变（因为 $0\cap 0=0,0\cap1=0$），所以 $FWT[A]=\sum_{i\circ j=0}A_j-\sum_{i\circ j=1}A_j$ 中的 $\sum_{i\circ j=1}A_j=0$．
+Đối với dãy con $FWT[A_0]$ mà $i$ có bit hiện tại bằng $0$, khi thực hiện phép toán $\circ$ thấy rằng nó tính với $0$ hay tính với $1$ kết quả đều không đổi (vì $0\cap 0=0,0\cap1=0$), do đó trong $FWT[A]=\sum_{i\circ j=0}A_j-\sum_{i\circ j=1}A_j$ có $\sum_{i\circ j=1}A_j=0$.
 
-对于 $i$ 在当前位为 $1$ 的子数列 $A_1$，进行 $\circ$ 运算时发现它和 $0$ 计算结果是 $0$，和 $1$ 计算结果是 $1$（因为 $1\cap 0=0,1\cap1=1$）．
+Đối với dãy con $A_1$ mà $i$ có bit hiện tại bằng $1$, khi thực hiện phép toán $\circ$ thấy rằng nó tính với $0$ cho kết quả là $0$, tính với $1$ cho kết quả là $1$ (vì $1\cap 0=0,1\cap1=1$).
 
-综上，有：
+Tổng hợp lại, ta có:
 
 $$
 FWT[A]=merge((FWT[A_0]+FWT[A_1])-0, FWT[A_0]-FWT[A_1])
 $$
 
-也就是：
+Tức là:
 
 $$
 FWT[A] = merge(FWT[A_0] + FWT[A_1], FWT[A_0] - FWT[A_1])
 $$
 
-逆变换易得：
+Dễ dàng suy ra biến đổi ngược:
 
 $$
 UFWT[A'] = merge(\frac{UFWT[A_0'] + UFWT[A_1']}{2}, \frac{UFWT[A_0'] - UFWT[A_1']}{2})
 $$
 
-给出代码，顺变换时 $\text{type}=1$，逆变换时 $\text{type}=\frac{1}{2}$．
+Dưới đây là code, khi biến đổi thuận $\text{type}=1$, khi biến đổi ngược $\text{type}=\frac{1}{2}$.
 
-???+ note "实现"
+???+ note "Cài đặt"
     ```cpp
     void Xor(ll *a, ll type) {
       for (ll x = 2; x <= n; x <<= 1) {
@@ -171,11 +171,11 @@ $$
     }
     ```
 
-### 同或运算
+### Phép toán XNOR
 
-类比异或运算给出公式：
+Tương tự phép toán XOR, ta đưa ra công thức:
 
-$FWT[A]_{i} = \sum_{C_1}A_{j} - \sum_{C_2}A_{j}$（$C_1$ 表示 $i$ 与 $j$ 的二进制表示中同为 $0$ 的位数为偶数，$C_2$ 表示该位数为奇数）
+$FWT[A]_{i} = \sum_{C_1}A_{j} - \sum_{C_2}A_{j}$ ($C_1$ biểu thị số lượng vị trí bit cùng bằng $0$ trong biểu diễn nhị phân của $i$ và $j$ là số chẵn, $C_2$ biểu thị số lượng vị trí đó là số lẻ)
 
 $$
 FWT[A] = merge(FWT[A_1] - FWT[A_0], FWT[A_1] + FWT[A_0])
@@ -185,57 +185,57 @@ $$
 UFWT[A'] = merge(\frac{UFWT[A_1'] - UFWT[A_0']}{2}, \frac{UFWT[A_1'] + UFWT[A_0']}{2})
 $$
 
-## 另一个角度的 FWT
+## FWT dưới một góc nhìn khác
 
-我们设 $c(i,j)$ 是 $A_j$ 对 $FWT[A]_i$ 的贡献系数．我们可以重新描述 FWT 变换的过程：
+Ta đặt $c(i,j)$ là hệ số đóng góp của $A_j$ vào $FWT[A]_i$. Ta có thể mô tả lại quá trình biến đổi FWT:
 
 $$
 FWT[A]_i = \sum_{j=0}^{n-1} c(i,j) A_j
 $$
 
-因为有：
+Vì có:
 
 $$
 FWT[A]_i\cdot FWT[B]_i=FWT[C]_i
 $$
 
-所以我们可以通过简单的证明得到：$c(i,j)c(i,k)=c(i,j\odot k)$．其中 $\odot$ 是任意一种位运算．
+Nên qua một phép chứng minh đơn giản ta có thể thu được: $c(i,j)c(i,k)=c(i,j\odot k)$. Trong đó $\odot$ là một phép toán bit bất kỳ.
 
-同时，$c$ 函数还有一个重要的性质，它可以按位处理．
+Đồng thời, hàm $c$ còn có một tính chất quan trọng, đó là nó có thể xử lý theo từng bit.
 
-举个例子，我们变换的时候：
+Lấy ví dụ, khi ta biến đổi:
 
 $$
 FWT[A]_i = \sum_{j=0}^{n-1} c(i,j) A_j
 $$
 
-这么做是比较劣的，我们将其拆分：
+Làm như vậy khá chậm, ta tách nó ra:
 
 $$
 FWT[A]_i = \sum_{j=0}^{n/2-1} c(i,j) A_j+\sum_{j=n/2}^{n-1} c(i,j) A_j
 $$
 
-考虑前面的式子和后面的式子 $i,j$ 的区别，发现只有最高位不同．
+Xét sự khác biệt giữa $i, j$ ở biểu thức trước và biểu thức sau, thấy rằng chỉ khác nhau ở bit cao nhất.
 
-所以我们将 $i,j$ 去除最高位的值为 $i',j'$，并记 $i_0$ 为 $i$ 的最高位．有：
+Do đó ta đặt giá trị của $i, j$ sau khi bỏ đi bit cao nhất là $i', j'$, và ký hiệu $i_0$ là bit cao nhất của $i$. Ta có:
 
 $$
 FWT[A]_i = c(i_0,0)\sum_{j=0}^{n/2-1} c(i',j') A_j+c(i_0,1)\sum_{j=n/2}^{n-1} c(i',j') A_j
 $$
 
-如果 $i_0=0$，则有：
+Nếu $i_0=0$, thì ta có:
 
 $$
 FWT[A]_i = c(0,0)\sum_{j=0}^{n/2-1} c(i',j') A_j+c(0,1)\sum_{j=n/2}^{n-1} c(i',j') A_j
 $$
 
-$i_0=1$ 则有：
+Nếu $i_0=1$ thì ta có:
 
 $$
 FWT[A]_i = c(1,0)\sum_{j=0}^{n/2-1} c(i',j') A_j+c(1,1)\sum_{j=n/2}^{n-1} c(i',j') A_j
 $$
 
-也就是说，我们只需要：
+Nói cách khác, ta chỉ cần 4 số:
 
 $$
 \begin{bmatrix}
@@ -244,21 +244,21 @@ c(1,0) & c(1,1)
 \end{bmatrix}
 $$
 
-四个数就可以完成变换了．我们称这个矩阵为位矩阵．
+là có thể hoàn thành phép biến đổi. Ta gọi ma trận này là ma trận bit.
 
-若要作逆变换，则需要上面位矩阵的逆矩阵．
+Nếu muốn thực hiện biến đổi ngược, cần có ma trận nghịch đảo của ma trận bit trên.
 
-若逆矩阵为 $c^{-1}$，可以通过类似操作得到原数：
+Nếu ma trận nghịch đảo là $c^{-1}$, ta có thể thu được số ban đầu thông qua thao tác tương tự:
 
 $$
 A_i = \sum_{j=0}^n c^{-1}(i,j) FWT[A]_j
 $$
 
-逆矩阵不一定存在，比如如果有一排 $0$ 或者一列 $0$ 那么这个矩阵就没有逆，我们在构造时需要格外小心．
+Ma trận nghịch đảo không nhất thiết phải tồn tại, ví dụ nếu có một hàng toàn $0$ hoặc một cột toàn $0$ thì ma trận này không có nghịch đảo, khi xây dựng ta cần đặc biệt cẩn thận.
 
-### 按位或
+### OR theo bit
 
-我们可以构造：
+Ta có thể xây dựng:
 
 $$
 \begin{bmatrix}
@@ -267,7 +267,7 @@ $$
 \end{bmatrix}
 $$
 
-这样满足 $c(i,j)c(i,k)=c(i,j\cup k)$．我们发现，这和我们前面推出的 $FWT[A]=\text{merge}(FWT[A_0], FWT[A_0]+FWT[A_1])$ 一模一样！同理，下面也是一个满足这个条件的矩阵，但我们一般使用上面这个：
+Như vậy thỏa mãn $c(i,j)c(i,k)=c(i,j\cup k)$. Ta thấy điều này giống hệt với $FWT[A]=\text{merge}(FWT[A_0], FWT[A_0]+FWT[A_1])$ mà ta đã suy ra ở trên! Tương tự, dưới đây cũng là một ma trận thỏa mãn điều kiện này, nhưng thông thường ta sử dụng ma trận ở trên:
 
 $$
 \begin{bmatrix}
@@ -276,7 +276,7 @@ $$
 \end{bmatrix}
 $$
 
-虽然下面这个矩阵也满足 $c(i,j)c(i,k)=c(i,j\cup k)$，但这个矩阵存在一排 $0$，不存在逆，所以不合法：
+Mặc dù ma trận dưới đây cũng thỏa mãn $c(i,j)c(i,k)=c(i,j\cup k)$, nhưng ma trận này tồn tại một hàng toàn $0$, không có nghịch đảo, nên không hợp lệ:
 
 $$
 \begin{bmatrix}
@@ -285,7 +285,7 @@ $$
 \end{bmatrix}
 $$
 
-若要作逆变换，则需要对矩阵求逆，以 **最上面** 这个矩阵为例，得：
+Nếu muốn thực hiện biến đổi ngược, cần tìm nghịch đảo của ma trận, lấy ma trận **trên cùng** làm ví dụ, ta được:
 
 $$
 \begin{bmatrix}
@@ -294,11 +294,11 @@ $$
 \end{bmatrix}
 $$
 
-然后按照顺变换的方法，把逆变换矩阵代入即可．
+Sau đó làm theo phương pháp biến đổi thuận, thay ma trận biến đổi ngược vào là được.
 
-### 按位与
+### AND theo bit
 
-我们可以构造：
+Ta có thể xây dựng:
 
 $$
 \begin{bmatrix}
@@ -307,9 +307,9 @@ $$
 \end{bmatrix}
 $$
 
-这样满足 $c(i,j)c(i,k)=c(i,j\cap k)$．
+Như vậy thỏa mãn $c(i,j)c(i,k)=c(i,j\cap k)$.
 
-逆矩阵：
+Ma trận nghịch đảo:
 
 $$
 \begin{bmatrix}
@@ -318,9 +318,9 @@ $$
 \end{bmatrix}
 $$
 
-### 按位异或
+### XOR theo bit
 
-我们可以构造：
+Ta có thể xây dựng:
 
 $$
 \begin{bmatrix}
@@ -329,9 +329,9 @@ $$
 \end{bmatrix}
 $$
 
-这样满足 $c(i,j)c(i,k)=c(i,j\oplus k)$．
+Như vậy thỏa mãn $c(i,j)c(i,k)=c(i,j\oplus k)$.
 
-逆矩阵：
+Ma trận nghịch đảo:
 
 $$
 \begin{bmatrix}
@@ -340,43 +340,43 @@ $$
 \end{bmatrix}
 $$
 
-## FWT 是线性变换
+## FWT là phép biến đổi tuyến tính
 
-FWT 是线性变换．也就是说，它满足：
+FWT là phép biến đổi tuyến tính. Nghĩa là nó thỏa mãn:
 
 $$
 FWT[A+B]=FWT[A]+FWT[B]
 $$
 
-以及：
+Cũng như:
 
 $$
 FWT[c\cdot A]=c\cdot FWT[A]
 $$
 
-## K 维 FWT
+## FWT K chiều
 
-其实位运算的本质是对一个 $n$ 维 $\{0,1\}$ 向量的运算．或运算就是每一维取 $\max$．且运算就是每一维取 $\min$．异或运算则是每一维对应相加再 $\bmod 2$．
+Thực chất bản chất của phép toán bit là phép toán trên một vector $\{0,1\}$ có $n$ chiều. Phép toán OR là lấy $\max$ trên từng chiều. Phép toán AND là lấy $\min$ trên từng chiều. Còn phép toán XOR là cộng tương ứng trên từng chiều rồi $\bmod 2$.
 
-位运算有个特点：向量的每一位都是独立的．
+Phép toán bit có một đặc điểm: mỗi chiều của vector là độc lập với nhau.
 
-我们把 $\{0,1\}$ 扩展到 $[0,K)\cap \mathbf{Z}$ 也就是扩展到 $K$ 进制，看看会得到什么？
+Ta mở rộng $\{0,1\}$ lên $[0,K)\cap \mathbf{Z}$, tức là mở rộng sang hệ cơ số $K$, xem sẽ thu được gì?
 
-### max 运算
+### Phép toán max
 
-我们将 $\cup$ 运算拓展到 $K$ 进制，定义 $i\cup j$ 表示按位取 $\max$，有：
+Ta mở rộng phép toán $\cup$ sang hệ cơ số $K$, định nghĩa $i\cup j$ biểu thị lấy $\max$ theo từng vị trí, ta có:
 
 $$
 c(i,j)c(i,k)=c(i,j\cup k)
 $$
 
-若 $j=k$，那么上式又是：
+Nếu $j=k$, thì biểu thức trên lại là:
 
 $$
 c(i,j)c(i,j)=c(i,j)
 $$
 
-也就是说，每一行的 $1$ 只能在 $0$ 前面，否则不合法．手玩一下可以发现一组合法构造：
+Nghĩa là trên mỗi hàng, các số $1$ chỉ có thể đứng trước các số $0$, nếu không sẽ không hợp lệ. Thử tính tay một chút ta có thể tìm ra một cách xây dựng hợp lệ:
 
 $$
 \begin{bmatrix}
@@ -387,7 +387,7 @@ $$
 \end{bmatrix}
 $$
 
-求逆可得：
+Tìm nghịch đảo ta được:
 
 $$
 \begin{bmatrix}
@@ -398,21 +398,21 @@ $$
 \end{bmatrix}
 $$
 
-### min 运算
+### Phép toán min
 
-我们将 $\cap$ 运算拓展到 $K$ 进制，定义 $i\cap j$ 表示按位取 $\min$，有：
+Ta mở rộng phép toán $\cap$ sang hệ cơ số $K$, định nghĩa $i\cap j$ biểu thị lấy $\min$ theo từng vị trí, ta có:
 
 $$
 c(i,j)c(i,k)=c(i,j\cap k)
 $$
 
-若 $j=k$，那么上式又是：
+Nếu $j=k$, thì biểu thức trên lại là:
 
 $$
 c(i,j)c(i,j)=c(i,j)
 $$
 
-也就是说，每一行的 $1$ 只能在 $0$ 后面，否则不合法．手玩一下可以发现一组合法构造：
+Nghĩa là trên mỗi hàng, các số $1$ chỉ có thể đứng sau các số $0$, nếu không sẽ không hợp lệ. Thử tính tay một chút ta có thể tìm ra một cách xây dựng hợp lệ:
 
 $$
 \begin{bmatrix}
@@ -423,7 +423,7 @@ $$
 \end{bmatrix}
 $$
 
-求逆可得：
+Tìm nghịch đảo ta được:
 
 $$
 \begin{bmatrix}
@@ -434,25 +434,25 @@ $$
 \end{bmatrix}
 $$
 
-前两者用得比较少，用得比较多的是：
+Hai phép toán trên ít được dùng hơn, phép toán được dùng nhiều hơn là:
 
-### 不进位加法
+### Phép cộng không nhớ
 
-我们将 $\oplus$ 运算拓展到 $K$ 进制，定义 $i\oplus j$ 表示按位相加再 $\bmod K$，有：
+Ta mở rộng phép toán $\oplus$ sang hệ cơ số $K$, định nghĩa $i\oplus j$ biểu thị phép cộng theo từng vị trí rồi $\bmod K$, ta có:
 
 $$
 c(i,j)c(i,k)=c(i,j\oplus k)
 $$
 
-我们构造 $c(i,j)=\omega_{K}^j$，就可以满足要求了：
+Ta xây dựng $c(i,j)=\omega_{K}^j$ là có thể thỏa mãn yêu cầu:
 
 $$
 \omega_{K}^j\omega_{K}^k=\omega_{K}^{j\oplus k}
 $$
 
-但是每一行都一样矩阵也没有逆，所以我们可以构造 $c(i,j)=\omega_{K}^{(i-1)j}$ 即可．
+Nhưng nếu mọi hàng đều giống nhau thì ma trận sẽ không có nghịch đảo, nên ta có thể xây dựng $c(i,j)=\omega_{K}^{(i-1)j}$ là được.
 
-有下面这个矩阵：
+Ta có ma trận dưới đây:
 
 $$
 \begin{bmatrix}
@@ -465,7 +465,7 @@ $$
 \end{bmatrix}
 $$
 
-此即为 [范德蒙德矩阵](https://en.wikipedia.org/wiki/Vandermonde_matrix)，求逆可得：
+Đây chính là [Ma trận Vandermonde](https://en.wikipedia.org/wiki/Vandermonde_matrix), tìm nghịch đảo ta được:
 
 $$
 \frac{1}{K}\begin{bmatrix}
@@ -478,9 +478,9 @@ $$
 \end{bmatrix}
 $$
 
-如果我们题目给出的模数是存在单位根的，我们就可以简单实现．
+Nếu modulo mà đề bài cho có tồn tại căn đơn vị, ta có thể cài đặt một cách đơn giản.
 
-但是 **单位根在模意义下可能不存在**，所以我们考虑扩域，就是人为地定义一个 $x$，满足 $x^K=1$，然后直接把 $x$ 代入计算，这样每个数都是一个关于 $x$ 的 $K-1$ 次多项式．我们只需要在 $\bmod {x^K-1}$ 下计算即可．那么矩阵可以这么表示：
+Nhưng **căn đơn vị theo modulo có thể không tồn tại**, vì vậy ta xét đến mở rộng trường, tức là định nghĩa một $x$ sao cho $x^K=1$, rồi thay trực tiếp $x$ vào để tính toán, khi đó mỗi số là một đa thức bậc $K-1$ theo biến $x$. Ta chỉ cần tính toán theo $\bmod {x^K-1}$ là được. Khi đó ma trận có thể biểu diễn như sau:
 
 $$
 \begin{bmatrix}
@@ -493,40 +493,40 @@ $$
 \end{bmatrix}
 $$
 
-但是这么做可能会存在零因子，也就是 **一个数有多种表示方法**，我们无法确定一个数的真实值．
+Nhưng làm như vậy có thể tồn tại ước của không, tức là **một số có nhiều cách biểu diễn**, ta không thể xác định được giá trị thực sự của một số.
 
-我们考虑不 $\bmod {x^K-1}$ 了，我们 $\bmod$ 分圆多项式 $\Phi_{K}(x)$，它满足 $x$ 的阶为 $K$，且在 $\mathbb{Q}$ 上不可约．所以我们定义上面的计算是在 $\bmod {\Phi_{K}(x)}$ 下进行即可．
+Ta nghĩ đến việc không lấy $\bmod {x^K-1}$ nữa, mà lấy $\bmod$ đa thức chia đường tròn $\Phi_{K}(x)$, nó thỏa mãn bậc của $x$ là $K$ và bất khả quy trên $\mathbb{Q}$. Do đó ta chỉ cần định nghĩa phép tính trên được thực hiện theo $\bmod {\Phi_{K}(x)}$ là được.
 
-还有一个问题是，$\bmod \Phi_{K}(x)$ 常数大（因为 $\Phi$ 本身就是一个多项式）．但是因为 $\Phi_{K}(x)\mid x^K-1$，我们只需要在计算时 $\bmod x^K -1$，最后再 $\bmod \Phi_{K}(x)$ 即可．
+Còn một vấn đề nữa là $\bmod \Phi_{K}(x)$ có hằng số lớn (vì bản thân $\Phi$ là một đa thức). Nhưng vì $\Phi_{K}(x)\mid x^K-1$, ta chỉ cần lấy $\bmod x^K -1$ trong lúc tính toán, cuối cùng mới lấy $\bmod \Phi_{K}(x)$ là được.
 
-## 例题
+## Bài tập ví dụ
 
 ???+ note "[「CF 1103E」Radix sum](https://www.luogu.com.cn/problem/CF1103E)"
-    给定一个长度为 $n$ 的序列 $a_1,a_2,...,a_n$，对于每一个 $p \in [0,n-1]$，求满足下列条件的整数序列 $i_1,i_2,...,i_n$ 的方案数，对 $2^{58}$ 取模：
+    Cho một dãy số $a_1,a_2,...,a_n$ có độ dài $n$. Với mỗi $p \in [0,n-1]$, hãy tính số cách chọn dãy số nguyên $i_1,i_2,...,i_n$ thỏa mãn các điều kiện sau, lấy kết quả theo modulo $2^{58}$:
     
-    -   $\forall j \in [1,n] , i_j \in [1,n]$；
-    -   $\sum\limits_{j=1}^n a_{i_j} = p$，这里的加法定义为十进制不进位加法．
+    -   $\forall j \in [1,n] , i_j \in [1,n]$;
+    -   $\sum\limits_{j=1}^n a_{i_j} = p$, phép cộng ở đây được định nghĩa là phép cộng không nhớ trong hệ thập phân.
     
     $n\le10^5,a_i\le10^5$
     
-    ??? note "题解"
-        我们可以想到 dp：设计状态 $f_{i,s}$ 表示考虑到第 $i$ 个数，当前加法状态为 $s$．因为 FWT 变换是线性的，可以先变换为 FWT 点值表示法，然后变成自己的 $n$ 次幂，最后再变换回来．
+    ??? note "Lời giải"
+        Ta có thể nghĩ đến quy hoạch động (DP): thiết kế trạng thái $f_{i,s}$ biểu thị khi xét đến số thứ $i$, trạng thái phép cộng hiện tại là $s$. Vì phép biến đổi FWT là tuyến tính, ta có thể biến đổi trước sang dạng biểu diễn điểm-giá trị FWT, sau đó nâng lên lũy thừa bậc $n$ của chính nó, cuối cùng biến đổi ngược trở lại.
         
-        上面是平凡的，但是题目给出了模数 $2^{58}$．发现没有单位根，所以考虑扩域．
+        Phần trên là tầm thường, nhưng đề bài cho modulo $2^{58}$. Nhận thấy không có căn đơn vị, nên ta xét mở rộng trường.
         
-        这里的分圆多项式 $\Phi_{10}(x)=x^4-x^3+x^2-x+1$．
+        Đa thức chia đường tròn ở đây là $\Phi_{10}(x)=x^4-x^3+x^2-x+1$.
         
-        UFWT 时需要除以进制 $10$，但 $10$ 在 $2^{58}$ 下没有逆元．实际上，$5$ 在 $2^{58}$ 下有逆元：$57646075230342349$，只需再除以 $2$ 即可．设已经除以了 $5$ 的答案为 $x$，真正的答案为 $y$，也就是 $2^5y\equiv x\pmod{2^{64}}$，显然，我们有 $y\equiv \frac{x}{2^5}\pmod{2^{64-5}}$，也就是 $y\equiv \frac{x}{2^5}\pmod{2^{59}}$，所以直接将最后的答案除以 $2^5$ 即可．虽然出题人不知道为什么要模 $2^{58}$，但再取下模即可．
+        Khi UFWT cần chia cho cơ số $10$, nhưng $10$ không có nghịch đảo theo modulo $2^{58}$. Thực tế, $5$ có nghịch đảo theo modulo $2^{58}$ là $57646075230342349$, chỉ cần chia thêm cho $2$ nữa là được. Gọi đáp án đã chia cho $5$ là $x$, đáp án thực sự là $y$, tức là $2^5y\equiv x\pmod{2^{64}}$, hiển nhiên ta có $y\equiv \frac{x}{2^5}\pmod{2^{64-5}}$, tức là $y\equiv \frac{x}{2^5}\pmod{2^{59}}$, nên chỉ cần lấy đáp án cuối cùng chia cho $2^5$ là được. Dù không biết tại sao tác giả đề bài lại chọn modulo $2^{58}$, nhưng chỉ cần lấy modulo thêm lần nữa là xong.
 
 ???+ note "[【CF103329F】【XXII Opencup, Grand Prix of XiAn】The Struggle](https://codeforces.com/gym/103329/problem/F)"
-    给出一个椭圆 $E$，其中所有整点的坐标均在 $[1,4 \cdot 10^6]$ 之间．求 $\sum_{(x,y) \in E} (x \oplus y)^{33}x^{-2}y^{-1} \mod 10^9+7$ 的值．
+    Cho một hình elip $E$, trong đó tọa độ của tất cả các điểm nguyên đều nằm trong đoạn $[1,4 \cdot 10^6]$. Tính giá trị của $\sum_{(x,y) \in E} (x \oplus y)^{33}x^{-2}y^{-1} \mod 10^9+7$.
     
-    ??? note "题解"
-        这是一道比较不裸的题，出题人提供了详细的英文题解，具体请见 [此链接](https://codeforces.com/blog/entry/96518)．
+    ??? note "Lời giải"
+        Đây là một bài toán khá không tầm thường, tác giả đề bài đã cung cấp lời giải chi tiết bằng tiếng Anh, chi tiết xem tại [liên kết này](https://codeforces.com/blog/entry/96518).
 
-## 参考资料
+## Tài liệu tham khảo
 
--   [桃酱的算法笔记](https://zhuanlan.zhihu.com/p/41867199)
--   [ZnPdCo 的博客](https://znpdco.github.io/%E7%AE%97%E6%B3%95/2024/05/07/FWT.html)
+-   [Ghi chú thuật toán của Đào Tương (桃酱)](https://zhuanlan.zhihu.com/p/41867199)
+-   [Blog của ZnPdCo](https://znpdco.github.io/%E7%AE%97%E6%B3%95/2024/05/07/FWT.html)
 
-[^note1]: [维基百科](https://zh.wikipedia.org/zh-cn/%E6%B2%83%E7%88%BE%E4%BB%80%E8%BD%89%E6%8F%9B)
+[^note1]: [Wikipedia](https://zh.wikipedia.org/zh-cn/%E6%B2%83%E7%88%BE%E4%BB%80%E8%BD%89%E6%8F%9B)

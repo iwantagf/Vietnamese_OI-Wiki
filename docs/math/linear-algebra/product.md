@@ -1,46 +1,46 @@
-本文介绍向量之间的简单运算．
+Bài viết này giới thiệu các phép toán cơ bản giữa các vectơ.
 
-在本文之前，特别说明一下翻译的相关问题．由于历史原因，数学学科和物理学科关于「inner product」和「outer product」两个词汇有着五花八门的翻译．
+Trước khi vào nội dung chính, cần lưu ý về vấn đề dịch thuật ngữ. Do nguyên nhân lịch sử, trong toán học và vật lý tồn tại nhiều cách dịch khác nhau cho hai thuật ngữ «inner product» và «outer product».
 
-在物理学科，一般翻译成「标积」和「矢积」，表示运算的结果为标量和矢量．高中数学课本上「数量积」和「向量积」也采用了这种意译的办法．
+Trong vật lý, chúng thường được dịch là «tích vô hướng» (标积) và «tích hữu hướng» (矢积), biểu thị kết quả của phép toán là một đại lượng vô hướng hay một vectơ. Sách giáo khoa toán trung học phổ thông cũng sử dụng cách dịch theo nghĩa này với tên gọi «tích số lượng» (数量积) và «tích vectơ» (向量积).
 
-在数学学科，通常也可以翻译成「内积」和「外积」，是两个名词的直译．「点乘」和「叉乘」是根据运算符号得来的俗称，这种俗称也很常见．
+Trong toán học, người ta cũng thường dịch trực tiếp hai danh từ này là «tích trong» (内积) và «tích ngoài» (外积). Ngoài ra, «tích chấm» (点乘) và «tích chéo» (叉乘) là những tên gọi thông tục dựa trên ký hiệu của phép toán, và các cách gọi này cũng rất phổ biến.
 
-在「点乘」运算中，经常省略运算的点符号，在线性代数中更是会直接看作矩阵乘法，不写点符号．
+Trong phép «nhân chấm», dấu chấm của phép toán thường được lược bỏ; trong đại số tuyến tính, phép toán này thậm chí còn được xem trực tiếp như phép nhân ma trận mà không viết dấu chấm.
 
-## 内积
+## Tích trong
 
-内积的概念 **对于任意维数的向量都适用**．
+Khái niệm tích trong **áp dụng được cho vectơ ở mọi số chiều**.
 
-### 定义
+### Định nghĩa
 
-内积有不同但等价的定义方法，下面介绍其中一些．
+Tích trong có nhiều cách định nghĩa khác nhau nhưng tương đương nhau, dưới đây giới thiệu một số cách định nghĩa đó.
 
-#### 几何定义
+#### Định nghĩa hình học
 
-在 $n$ 维欧氏空间 $\mathbf{R}^n$ 下，已知两个向量 $\boldsymbol{a}, \boldsymbol{b}$，它们的夹角为 $\theta$，那么：
+Trong không gian Euclid $n$ chiều $\mathbf{R}^n$, cho hai vectơ $\boldsymbol{a}, \boldsymbol{b}$ có góc giữa chúng là $\theta$, khi đó:
 
 $$
 \boldsymbol{a} \cdot \boldsymbol{b} = |\boldsymbol{a}| |\boldsymbol{b}| \cos \theta
 $$
 
-就是这两个向量的 **内积**，也叫 **点积** 或 **数量积**．其中称 $|\boldsymbol{b}|\cos \theta$ 为 $\boldsymbol{b}$ 在 $\boldsymbol{a}$ 方向上的投影．内积的几何意义即为：内积 $\boldsymbol{a} \cdot \boldsymbol{b}$ 等于 $\boldsymbol{a}$ 的模与 $\boldsymbol{b}$ 在 $\boldsymbol{a}$ 方向上的投影的乘积．
+là **tích trong** của hai vectơ này, còn gọi là **tích chấm** hoặc **tích vô hướng**. Trong đó, $|\boldsymbol{b}|\cos \theta$ được gọi là hình chiếu của $\boldsymbol{b}$ lên phương của $\boldsymbol{a}$. Ý nghĩa hình học của tích trong là: tích trong $\boldsymbol{a} \cdot \boldsymbol{b}$ bằng độ dài của $\boldsymbol{a}$ nhân với hình chiếu của $\boldsymbol{b}$ lên phương của $\boldsymbol{a}$.
 
-#### 代数定义
+#### Định nghĩa đại số
 
-在 $n$ 维欧氏空间 $\mathbf{R}^n$ 下，已知两个向量 $\boldsymbol{a} = (a_1, a_2, \dots, a_n), \boldsymbol{b} = (b_1, b_2, \dots, b_n)$，那么：
+Trong không gian Euclid $n$ chiều $\mathbf{R}^n$, cho hai vectơ $\boldsymbol{a} = (a_1, a_2, \dots, a_n), \boldsymbol{b} = (b_1, b_2, \dots, b_n)$, khi đó:
 
 $$
 \boldsymbol{a} \cdot \boldsymbol{b} = \sum_{i = 1}^{n} a_i b_i
 $$
 
-就是这两个向量的 **内积**，也叫 **点积** 或 **数量积**．内积的几何定义与代数定义在欧氏空间下是等价的，而后者更方便使用．
+là **tích trong** của hai vectơ này, còn gọi là **tích chấm** hoặc **tích vô hướng**. Định nghĩa hình học và định nghĩa đại số của tích trong là tương đương nhau trong không gian Euclid, trong đó định nghĩa đại số thuận tiện hơn khi sử dụng.
 
-若不引起混淆，可以省略内积的点号．如果在向量的右上角有上角标 $2$，表示向量与自身内积的简写，即 **向量模长的平方**，省略模长记号．该上角标 $2$ 不可以理解为向量的平方，这是因为，向量内积的结果为标量，不存在除了 $2$ 以外任何个数的向量的内积．同理，向量模长平方的平方，不可以简写为上角标 $4$，而是必须将上角标 $2$ 的结果视为一个整体，以此类推．
+Nếu không gây nhầm lẫn, có thể lược bỏ dấu chấm của tích trong. Nếu ở góc trên bên phải của vectơ có chỉ số trên $2$, điều đó biểu thị cách viết tắt cho tích trong của vectơ với chính nó, tức là **bình phương độ dài của vectơ** (lược bỏ ký hiệu độ dài). Chỉ số trên $2$ này không được hiểu là bình phương của một vectơ, bởi vì kết quả của tích trong hai vectơ là một đại lượng vô hướng, không tồn tại tích trong của số lượng vectơ nào khác ngoài $2$. Tương tự, bình phương của bình phương độ dài vectơ không được viết tắt là chỉ số trên $4$, mà phải coi kết quả có chỉ số trên $2$ như một chỉnh thể, cứ thế suy rộng ra.
 
-### 性质
+### Tính chất
 
-可以发现，内积得到的结果是一个标量，其特别之处在于，它是关于两个向量分别都线性的双线性运算．具体而言，内积满足：
+Có thể thấy kết quả thu được của tích trong là một đại lượng vô hướng, và điểm đặc biệt của nó là phép toán song tuyến tính đối với từng vectơ. Cụ thể, tích trong thỏa mãn:
 
 $$
 \begin{aligned}
@@ -51,47 +51,47 @@ $$
 \end{aligned}
 $$
 
-内积还满足交换律，即：
+Tích trong còn thỏa mãn tính chất giao hoán, tức là:
 
 $$
 \boldsymbol{a} \cdot \boldsymbol{b} = \boldsymbol{b} \cdot \boldsymbol{a}
 $$
 
-### 应用
+### Ứng dụng
 
-下面介绍内积运算的一些常见应用．
+Dưới đây giới thiệu một số ứng dụng thường gặp của phép toán tích trong.
 
-1.  判定两向量垂直：
+1.  Kiểm tra hai vectơ vuông góc:
 
     $$
     \boldsymbol{a} \perp \boldsymbol{b} \iff \boldsymbol{a} \cdot \boldsymbol{b} = 0
     $$
 
-    即互相垂直的两个向量的内积，结果为 $0$；向量与零向量内积，结果为 $0$．如果使用内积为零作为垂直的定义，则可以得出零向量与任何向量都垂直．
+    Tức là tích trong của hai vectơ vuông góc với nhau bằng $0$; tích trong của một vectơ bất kỳ với vectơ không bằng $0$. Nếu dùng điều kiện tích trong bằng không làm định nghĩa cho tính vuông góc, có thể suy ra vectơ không vuông góc với mọi vectơ.
 
-2.  判定两向量共线：
+2.  Kiểm tra hai vectơ cùng phương:
 
     $$
     \exists\lambda \in \mathbf{R} (\boldsymbol{a} = \lambda \boldsymbol{b}) \iff |\boldsymbol{a} \cdot \boldsymbol{b}| = |\boldsymbol{a}| |\boldsymbol{b}|
     $$
 
-3.  计算向量的模：
+3.  Tính độ dài (mô-đun) của vectơ:
 
     $$
     |\boldsymbol a| = \sqrt{\boldsymbol{a} \cdot \boldsymbol{a}}
     $$
 
-4.  计算两向量的夹角：
+4.  Tính góc giữa hai vectơ:
 
     $$
     \theta = \arccos \frac{\boldsymbol{a} \cdot \boldsymbol{b}}{|\boldsymbol a| |\boldsymbol b|}
     $$
 
-## 二阶与三阶行列式
+## Định thức cấp 2 và cấp 3
 
-二阶与三阶行列式，可以作为行列式的较为简单的情形特殊定义．在微积分的最后一个部分场论部分，格林公式用到了二阶行列式，高斯公式用到了点乘，斯托克斯公式用到了三阶行列式．
+Định thức cấp 2 và cấp 3 có thể được định nghĩa riêng như những trường hợp tương đối đơn giản của định thức. Trong phần cuối cùng của giải tích là lý thuyết trường, công thức Green sử dụng định thức cấp 2, công thức Gauss sử dụng phép nhân chấm, còn công thức Stokes sử dụng định thức cấp 3.
 
-二阶行列式可以视为四元函数，其定义为：
+Định thức cấp 2 có thể xem như hàm bốn biến, được định nghĩa là:
 
 $$
 \begin{vmatrix}
@@ -100,7 +100,7 @@ $$
 \end{vmatrix}=ad-bc
 $$
 
-三阶行列式可以视为九元函数，其定义为：
+Định thức cấp 3 có thể xem như hàm chín biến, được định nghĩa là:
 
 $$
 \begin{vmatrix}
@@ -110,34 +110,34 @@ $$
 \end{vmatrix}=aei+dhc+gbf-ahf-dbi-gec
 $$
 
-一种特殊的记忆方法是采用「对角线法则」，对角线法则只适用于二阶与三阶行列式．
+Một cách ghi nhớ đặc biệt là sử dụng «quy tắc đường chéo»; quy tắc đường chéo chỉ áp dụng được cho định thức cấp 2 và cấp 3.
 
-特别注意：四阶行列式展开后共有 24 项，并且副对角线一项的符号为正．如果强行应用三阶行列式的「对角线法则」，不仅项数不够，副对角线一项的符号也不正确，因此三阶行列式的「对角线法则」不适用于更高阶的行列式，更高阶的行列式也不适合使用直接展开法计算．
+Đặc biệt lưu ý: định thức cấp 4 sau khi khai triển có tổng cộng 24 số hạng, hơn nữa dấu của số hạng trên đường chéo phụ là dấu dương. Nếu cố áp dụng «quy tắc đường chéo» của định thức cấp 3 thì không những số lượng số hạng không đủ mà dấu của số hạng trên đường chéo phụ cũng không đúng. Vì vậy, «quy tắc đường chéo» của định thức cấp 3 không áp dụng được cho định thức bậc cao hơn, và định thức bậc cao hơn cũng không thích hợp để tính bằng phương pháp khai triển trực tiếp.
 
-## 外积
+## Tích ngoài
 
-外积是 **三维向量特有的运算**．
+Tích ngoài là **phép toán đặc trưng của vectơ ba chiều**.
 
-在物理学中，三维向量为默认与空间位置相关的向量，一律采用粗体表示．然而，物理学中与相对论相关的四维向量不会采用粗体，而是使用特殊的记号与下标．
+Trong vật lý, vectơ ba chiều mặc định là vectơ gắn với vị trí không gian và đều được ký hiệu bằng chữ in đậm. Tuy nhiên, vectơ bốn chiều liên quan đến thuyết tương đối trong vật lý không dùng chữ in đậm mà sử dụng ký hiệu và chỉ số đặc biệt.
 
-在线性代数中，所有的向量都会用粗体表示，由于麻烦，并且线性代数中大多为向量与矩阵的运算，很难造成歧义，在手写时可以省略向量记号不写．
+Trong đại số tuyến tính, tất cả các vectơ đều được viết bằng chữ in đậm; vì viết như vậy khá bất tiện và trong đại số tuyến tính phần lớn là phép toán giữa vectơ và ma trận nên khó gây nhầm lẫn, khi viết tay có thể lược bỏ ký hiệu vectơ.
 
-### 定义
+### Định nghĩa
 
-外积有不同但等价的定义方法，下面介绍其中一些．
+Tích ngoài có nhiều cách định nghĩa khác nhau nhưng tương đương nhau, dưới đây giới thiệu một số cách định nghĩa đó.
 
-#### 几何定义
+#### Định nghĩa hình học
 
-在三维欧氏空间 $\mathbf{R}^3$ 下，定义向量 $\boldsymbol{a}, \boldsymbol{b}$ 的外积为一个向量，记为 $\boldsymbol{a} \times \boldsymbol{b}$，其模与方向定义如下：
+Trong không gian Euclid ba chiều $\mathbf{R}^3$, định nghĩa tích ngoài của hai vectơ $\boldsymbol{a}, \boldsymbol{b}$ là một vectơ, ký hiệu là $\boldsymbol{a} \times \boldsymbol{b}$, với độ dài và hướng được xác định như sau:
 
-1.  $|\boldsymbol{a} \times \boldsymbol{b}| = |\boldsymbol{a}| |\boldsymbol{b}| \sin \langle \boldsymbol{a}, \boldsymbol{b} \rangle$；
-2.  $\boldsymbol{a} \times \boldsymbol{b}$ 与 $\boldsymbol{a}, \boldsymbol{b}$ 都垂直，且 $\boldsymbol{a}, \boldsymbol{b}, \boldsymbol{a} \times \boldsymbol{b}$ 的方向符合右手法则．
+1.  $|\boldsymbol{a} \times \boldsymbol{b}| = |\boldsymbol{a}| |\boldsymbol{b}| \sin \langle \boldsymbol{a}, \boldsymbol{b} \rangle$;
+2.  $\boldsymbol{a} \times \boldsymbol{b}$ vuông góc với cả $\boldsymbol{a}$ và $\boldsymbol{b}$, đồng thời hướng của $\boldsymbol{a}, \boldsymbol{b}, \boldsymbol{a} \times \boldsymbol{b}$ tuân theo quy tắc bàn tay phải.
 
-注意到外积的模，联想到三角形面积计算公式 $S=\frac{1}{2}ab\sin C$，可以发现外积的几何意义是：**$|\boldsymbol{a} \times \boldsymbol{b}|$ 是以 $\boldsymbol{a}, \boldsymbol{b}$ 为邻边的平行四边形的面积**．
+Để ý đến độ dài của tích ngoài, liên hệ với công thức tính diện tích tam giác $S=\frac{1}{2}ab\sin C$, có thể thấy ý nghĩa hình học của tích ngoài là: **$|\boldsymbol{a} \times \boldsymbol{b}|$ là diện tích hình bình hành nhận $\boldsymbol{a}, \boldsymbol{b}$ làm hai cạnh kề**.
 
-#### 代数定义
+#### Định nghĩa đại số
 
-在三维欧氏空间 $\mathbf{R}^3$ 下，定义向量 $\boldsymbol{a} = (x_1, y_1, z_1), \boldsymbol{b} = (x_2, y_2, z_2)$ 的外积为一个向量 $\boldsymbol{c}$，记作 $\boldsymbol{c} = \boldsymbol{a} \times \boldsymbol{b}$，其结果可以使用三阶行列式表示：
+Trong không gian Euclid ba chiều $\mathbf{R}^3$, định nghĩa tích ngoài của hai vectơ $\boldsymbol{a} = (x_1, y_1, z_1), \boldsymbol{b} = (x_2, y_2, z_2)$ là một vectơ $\boldsymbol{c}$, ký hiệu $\boldsymbol{c} = \boldsymbol{a} \times \boldsymbol{b}$, kết quả của nó có thể biểu diễn bằng định thức cấp 3:
 
 $$
 \begin{vmatrix}
@@ -147,7 +147,7 @@ $$
 \end{vmatrix}
 $$
 
-其中 $\boldsymbol{i}, \boldsymbol{j}, \boldsymbol{k}$ 表示朝向为坐标轴 $x, y, z$ 的单位向量，并写在对应坐标处．展开得
+Trong đó $\boldsymbol{i}, \boldsymbol{j}, \boldsymbol{k}$ biểu thị các vectơ đơn vị hướng theo các trục tọa độ $x, y, z$ và được đặt ở vị trí tọa độ tương ứng. Khai triển ta được:
 
 $$
 \begin{aligned}
@@ -157,9 +157,9 @@ $$
 \end{aligned}
 $$
 
-### 性质
+### Tính chất
 
-1.  外积是关于两个向量分别都线性的双线性运算．具体而言，外积满足：
+1.  Tích ngoài là phép toán song tuyến tính theo từng vectơ. Cụ thể, tích ngoài thỏa mãn:
 
     $$
     \begin{aligned}
@@ -170,15 +170,15 @@ $$
     \end{aligned}
     $$
 
-    前两行性质亦可称为分配律，即外积对于向量加法满足乘法分配律．
+    Hai dòng đầu còn có thể gọi là tính chất phân phối, tức là tích ngoài thỏa mãn tính chất phân phối đối với phép cộng vectơ.
 
-2.  外积满足反交换律，即：
+2.  Tích ngoài thỏa mãn tính chất phản giao hoán, tức là:
 
     $$
     \boldsymbol a \times \boldsymbol b=-\boldsymbol b \times \boldsymbol a
     $$
 
-3.  根据上文内积与外积的几何定义：
+3.  Theo định nghĩa hình học của tích trong và tích ngoài ở trên:
 
     $$
     \begin{aligned}
@@ -188,55 +188,55 @@ $$
     \end{aligned}
     $$
 
-    可以写出恒等式：
+    Ta có thể viết được đẳng thức:
 
     $$
     (\boldsymbol a\times \boldsymbol b) \cdot (\boldsymbol a\times \boldsymbol b) = |\boldsymbol a|^2 |\boldsymbol b|^2-{(\boldsymbol a \cdot \boldsymbol b)}^2
     $$
 
-4.  外积满足 Jacobi 恒等式：
+4.  Tích ngoài thỏa mãn đẳng thức Jacobi:
 
     $$
     \boldsymbol a \times (\boldsymbol b \times \boldsymbol c) + \boldsymbol b \times (\boldsymbol c \times \boldsymbol a) + \boldsymbol c \times (\boldsymbol a \times \boldsymbol b) = \boldsymbol 0
     $$
 
-### 应用
+### Ứng dụng
 
-下面介绍外积运算的一些常见应用．
+Dưới đây giới thiệu một số ứng dụng thường gặp của phép toán tích ngoài.
 
-1.  判定两向量是否共线：
+1.  Kiểm tra hai vectơ có cùng phương hay không:
 
     $$
     \exists\lambda \in \mathbf{R} (\boldsymbol{a} = \lambda \boldsymbol{b}) \iff \boldsymbol{a} \times \boldsymbol{b} = \boldsymbol{0}
     $$
 
-    即共线的两个三维向量的外积，结果为 $\boldsymbol 0$；三维向量与自身外积，结果为 $\boldsymbol 0$；三维向量与零向量外积，结果为 $\boldsymbol 0$．若使用外积为零作为两向量共线的定义，则可以得出零向量与任何向量都共线．
+    Tức là tích ngoài của hai vectơ ba chiều cùng phương bằng $\boldsymbol 0$; tích ngoài của một vectơ ba chiều với chính nó bằng $\boldsymbol 0$; tích ngoài của một vectơ ba chiều với vectơ không bằng $\boldsymbol 0$. Nếu dùng điều kiện tích ngoài bằng không làm định nghĩa cho hai vectơ cùng phương, có thể suy ra vectơ không cùng phương với mọi vectơ.
 
-2.  计算两向量张成的平行四边形面积：
+2.  Tính diện tích hình bình hành dựng trên hai vectơ:
 
     $$
     S \langle \boldsymbol a, \boldsymbol b \rangle = |\boldsymbol a \times \boldsymbol b|
     $$
 
-#### 二维向量的情形
+#### Trường hợp vectơ hai chiều
 
-对于二维向量，无法计算外积，但是仍然可以计算两向量张成的平行四边形面积：
+Đối với vectơ hai chiều, không thể tính trực tiếp tích ngoài, nhưng vẫn có thể tính diện tích hình bình hành dựng trên hai vectơ đó:
 
-记 $\boldsymbol{a} = (m, n), \boldsymbol{b} = (p, q)$，将平面直角坐标系扩充为空间直角坐标系，原平面位于新坐标系的 $xOy$ 平面，原本的坐标 $(m, n)$ 和 $(p, q)$ 变为 $(m, n, 0)$ 和 $(p, q, 0)$．
+Ký hiệu $\boldsymbol{a} = (m, n), \boldsymbol{b} = (p, q)$. Mở rộng hệ tọa độ Đề-các vuông góc phẳng thành hệ tọa độ Đề-các vuông góc trong không gian sao cho mặt phẳng ban đầu nằm trên mặt phẳng $xOy$ của hệ tọa độ mới; khi đó tọa độ $(m, n)$ và $(p, q)$ ban đầu trở thành $(m, n, 0)$ và $(p, q, 0)$.
 
-那么两个向量的外积为 $(0, 0, mq - np)$，因此平行四边形的面积为 $|mq - np|$，可以视为二阶行列式运算结果的绝对值．
+Khi ấy, tích ngoài của hai vectơ là $(0, 0, mq - np)$, do đó diện tích hình bình hành là $|mq - np|$, có thể xem là giá trị tuyệt đối của kết quả phép tính định thức cấp 2.
 
-此时，根据右手法则和 $z$ 坐标的符号，可以推断出 $\boldsymbol b$ 相对于 $\boldsymbol a$ 的方向，若在逆时针方向则 $z$ 坐标为正值，反之为负值，简记为 **顺负逆正**．
+Lúc này, dựa vào quy tắc bàn tay phải và dấu của tọa độ $z$, có thể suy ra chiều của $\boldsymbol b$ so với $\boldsymbol a$: nếu theo chiều ngược kim đồng hồ thì tọa độ $z$ mang giá trị dương, ngược lại là giá trị âm, thường nhớ ngắn gọn là **thuận âm nghịch dương**.
 
-## 混合积
+## Tích hỗn tạp
 
-与外积一样，向量的混合积是 **三维向量特有的运算**．
+Cũng giống như tích ngoài, tích hỗn tạp của các vectơ là **phép toán đặc trưng của vectơ ba chiều**.
 
-### 定义
+### Định nghĩa
 
-设 $\boldsymbol a, \boldsymbol b, \boldsymbol c$ 是三维空间中的三个向量，则 $(\boldsymbol a \times \boldsymbol b) \cdot \boldsymbol c$ 称为三个向量 $\boldsymbol a, \boldsymbol b, \boldsymbol c$ 的混合积，记作 $[\boldsymbol a \boldsymbol b \boldsymbol c]$ 或 $(\boldsymbol a, \boldsymbol b, \boldsymbol c)$ 或 $(\boldsymbol a \boldsymbol b \boldsymbol c)$ 或 $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c)$．混合积的绝对值 $|(\boldsymbol a \times \boldsymbol b) \cdot \boldsymbol c|$ 的几何意义表示以 $\boldsymbol a, \boldsymbol b, \boldsymbol c$ 为棱的平行六面体的体积．
+Cho $\boldsymbol a, \boldsymbol b, \boldsymbol c$ là ba vectơ trong không gian ba chiều, khi đó $(\boldsymbol a \times \boldsymbol b) \cdot \boldsymbol c$ được gọi là tích hỗn tạp của ba vectơ $\boldsymbol a, \boldsymbol b, \boldsymbol c$, ký hiệu là $[\boldsymbol a \boldsymbol b \boldsymbol c]$, $(\boldsymbol a, \boldsymbol b, \boldsymbol c)$, $(\boldsymbol a \boldsymbol b \boldsymbol c)$ hoặc $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c)$. Giá trị tuyệt đối $|(\boldsymbol a \times \boldsymbol b) \cdot \boldsymbol c|$ của tích hỗn tạp có ý nghĩa hình học là thể tích của hình hộp nhận $\boldsymbol a, \boldsymbol b, \boldsymbol c$ làm ba cạnh.
 
-向量的混合积可以使用三阶行列式表示：
+Tích hỗn tạp của vectơ có thể biểu diễn bằng định thức cấp 3:
 
 $$
 \begin{aligned}
@@ -250,9 +250,9 @@ $$
 \end{aligned}
 $$
 
-### 性质
+### Tính chất
 
-1.  混合积关于三个向量都分别线性，具体而言，有：
+1.  Tích hỗn tạp có tính tuyến tính theo từng vectơ trong cả ba vectơ. Cụ thể, ta có:
 
     $$
     \begin{aligned}
@@ -262,58 +262,58 @@ $$
     \end{aligned}
     $$
 
-2.  混合积具有反对称性，交换两个向量的位置会使混合积变成其相反数，因此有：
+2.  Tích hỗn tạp có tính phản đối xứng: đổi chỗ hai vectơ sẽ làm tích hỗn tạp đổi dấu thành số đối của nó, do đó ta có:
 
     $$
     \det(\boldsymbol a, \boldsymbol b, \boldsymbol c) = \det(\boldsymbol b, \boldsymbol c, \boldsymbol a) = \det(\boldsymbol c, \boldsymbol a, \boldsymbol b) = -\det(\boldsymbol b, \boldsymbol a, \boldsymbol c) = -\det(\boldsymbol a, \boldsymbol c, \boldsymbol b)= -\det(\boldsymbol c, \boldsymbol b, \boldsymbol a)
     $$
 
-    据此还可以得到内积与外积有如下关系：
+    Từ đó còn có thể suy ra mối liên hệ giữa tích trong và tích ngoài như sau:
 
     $$
     (\boldsymbol a \times \boldsymbol b) \cdot \boldsymbol c = \boldsymbol a \cdot (\boldsymbol b \times \boldsymbol c)
     $$
 
-### 应用
+### Ứng dụng
 
-向量的混合积有如下常见应用．
+Tích hỗn tạp của vectơ có những ứng dụng thường gặp sau.
 
-1.  计算四面体 $ABCD$ 的体积：
+1.  Tính thể tích tứ diện $ABCD$:
 
     $$
     V=\frac{1}{6}\left|\det(\overrightarrow{AB}, \overrightarrow{AC}, \overrightarrow{AD})\right|
     $$
 
-2.  判定 $\boldsymbol a, \boldsymbol b, \boldsymbol c$ 是否共面；
+2.  Kiểm tra xem $\boldsymbol a, \boldsymbol b, \boldsymbol c$ có đồng phẳng hay không;
 
-    三个三维向量 $\boldsymbol a, \boldsymbol b, \boldsymbol c$ 共面的充分必要条件是 $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c)=0$．
+    Điều kiện cần và đủ để ba vectơ ba chiều $\boldsymbol a, \boldsymbol b, \boldsymbol c$ đồng phẳng là $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c)=0$.
 
-3.  判定 $\boldsymbol a, \boldsymbol b, \boldsymbol c$ 构成的坐标系的手性；
+3.  Xác định tính thuận tay của hệ tọa độ tạo bởi $\boldsymbol a, \boldsymbol b, \boldsymbol c$;
 
-    混合积 $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c)$ 的符号是正还是负，取决于 $\boldsymbol a \times \boldsymbol b$ 与 $\boldsymbol c$ 形成的夹角是锐角还是钝角，即指向 $\boldsymbol a$ 与 $\boldsymbol b$ 张成平面的同侧还是异侧，这相当于 $\boldsymbol a, \boldsymbol b, \boldsymbol c$ 三个向量依序构成右手系还是左手系．具体而言：
+    Dấu của tích hỗn tạp $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c)$ là dương hay âm phụ thuộc vào góc tạo bởi $\boldsymbol a \times \boldsymbol b$ và $\boldsymbol c$ là góc nhọn hay góc tù, tức là chúng hướng về cùng một phía hay hai phía khác nhau của mặt phẳng căng bởi $\boldsymbol a$ và $\boldsymbol b$; điều này tương đương với việc ba vectơ $\boldsymbol a, \boldsymbol b, \boldsymbol c$ theo thứ tự đó tạo thành hệ thuận tay phải hay hệ thuận tay trái. Cụ thể:
 
-    -   $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c) < 0$ 等价于 $\boldsymbol a, \boldsymbol b, \boldsymbol c$ 依序构成左手系；
-    -   $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c) > 0$ 等价于 $\boldsymbol a, \boldsymbol b, \boldsymbol c$ 依序构成右手系．
+    -   $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c) < 0$ tương đương với $\boldsymbol a, \boldsymbol b, \boldsymbol c$ theo thứ tự tạo thành hệ thuận tay trái;
+    -   $\det(\boldsymbol a, \boldsymbol b, \boldsymbol c) > 0$ tương đương với $\boldsymbol a, \boldsymbol b, \boldsymbol c$ theo thứ tự tạo thành hệ thuận tay phải.
 
-## 二重外积
+## Tích ngoài kép
 
-三维向量的混合积是内积与外积的混搭，具有轮换对称性．三维向量和三维向量的外积还是三维向量，那么外积的外积是否存在相关结论？
+Tích hỗn tạp của vectơ ba chiều là sự kết hợp giữa tích trong và tích ngoài, có tính đối xứng hoán vị vòng quanh. Tích ngoài của hai vectơ ba chiều vẫn là một vectơ ba chiều, vậy tích ngoài của tích ngoài có kết luận liên quan nào không?
 
-先证明一个引理．
+Trước tiên ta chứng minh một bổ đề.
 
 $$
 (\boldsymbol a \times \boldsymbol b)\times \boldsymbol a = (\boldsymbol a \cdot \boldsymbol a) \boldsymbol b - (\boldsymbol a \cdot \boldsymbol b) \boldsymbol a
 $$
 
-证明：由右手定则，$\boldsymbol a \times \boldsymbol b$ 与 $\boldsymbol a$ 和 $\boldsymbol b$ 都垂直，待证等式左端与 $\boldsymbol a \times \boldsymbol b$ 垂直，因此待证等式左端与 $\boldsymbol a$ 和 $\boldsymbol b$ 共面．
+Chứng minh: Theo quy tắc bàn tay phải, $\boldsymbol a \times \boldsymbol b$ vuông góc với cả $\boldsymbol a$ và $\boldsymbol b$, còn vế trái của đẳng thức cần chứng minh vuông góc với $\boldsymbol a \times \boldsymbol b$, do đó vế trái của đẳng thức cần chứng minh đồng phẳng với $\boldsymbol a$ và $\boldsymbol b$.
 
-因此可以假设：
+Vì vậy có thể giả sử:
 
 $$
 (\boldsymbol a \times \boldsymbol b)\times \boldsymbol a = \lambda \boldsymbol a + \mu \boldsymbol b
 $$
 
-根据混合积的相关结论，上式两端同时对于 $\boldsymbol a$ 和 $\boldsymbol b$ 分别做内积，有：
+Dựa vào các kết luận liên quan đến tích hỗn tạp, thực hiện tích trong hai vế của đẳng thức trên lần lượt với $\boldsymbol a$ và $\boldsymbol b$, ta có:
 
 $$
 \begin{aligned}
@@ -323,13 +323,13 @@ $$
 \end{aligned}
 $$
 
-由前文推出的恒等式：
+Từ đẳng thức đã suy ra ở phần trước:
 
 $$
 (\boldsymbol a \times \boldsymbol b) \cdot (\boldsymbol a \times \boldsymbol b) = |\boldsymbol a|^2|\boldsymbol b|^2-(\boldsymbol a \cdot \boldsymbol b)^2
 $$
 
-可以解得：
+Có thể giải ra được:
 
 $$
 \begin{aligned}
@@ -338,25 +338,25 @@ $$
 \end{aligned}
 $$
 
-证毕．
+Điều phải chứng minh.
 
-在上文的证明中提到，$\boldsymbol a \times \boldsymbol b$ 与任意向量叉乘，得到的向量与 $\boldsymbol a$ 和 $\boldsymbol b$ 共面．接下来证明 **二重外积** 的结论：
+Trong chứng minh ở trên có đề cập rằng kết quả khi lấy tích chéo của $\boldsymbol a \times \boldsymbol b$ với một vectơ bất kỳ sẽ đồng phẳng với $\boldsymbol a$ và $\boldsymbol b$. Tiếp theo, ta chứng minh kết luận của **tích ngoài kép**:
 
 $$
 (\boldsymbol a\times \boldsymbol b)\times \boldsymbol c=(\boldsymbol a \cdot \boldsymbol c)\boldsymbol b - (\boldsymbol b \cdot \boldsymbol c)\boldsymbol a
 $$
 
-上述共面性有助于二重外积结论的记忆．可见，上文的引理为二重外积的特殊情况．
+Tính đồng phẳng nói trên giúp dễ ghi nhớ kết luận của tích ngoài kép. Có thể thấy bổ đề ở trên chính là trường hợp đặc biệt của tích ngoài kép.
 
-证明：这里只需考虑三个向量均为非零且不共线的情况，其他特例为显然的．
+Chứng minh: Ở đây chỉ cần xét trường hợp cả ba vectơ đều khác không và không cùng phương, các trường hợp đặc biệt khác là hiển nhiên.
 
-三维向量 $\boldsymbol a$，$\boldsymbol b$ 和 $\boldsymbol a \times \boldsymbol b$ 不共面，因此可以假设：
+Ba vectơ ba chiều $\boldsymbol a$, $\boldsymbol b$ và $\boldsymbol a \times \boldsymbol b$ không đồng phẳng, do đó có thể giả sử:
 
 $$
 \boldsymbol c = \alpha \boldsymbol a + \beta \boldsymbol b + \gamma(\boldsymbol a \times \boldsymbol b)
 $$
 
-所以有：
+Suy ra:
 
 $$
 \begin{aligned}
@@ -365,7 +365,7 @@ $$
 \end{aligned}
 $$
 
-根据上文的引理有：
+Theo bổ đề ở trên ta có:
 
 $$
 \begin{aligned}
@@ -376,7 +376,7 @@ $$
 \end{aligned}
 $$
 
-因此有：
+Do đó ta có:
 
 $$
 \begin{aligned}
@@ -386,9 +386,9 @@ $$
 \end{aligned}
 $$
 
-证毕．
+Điều phải chứng minh.
 
-根据外积的反交换性，可以得到二重外积的两个公式：
+Dựa vào tính phản giao hoán của tích ngoài, có thể thu được hai công thức của tích ngoài kép:
 
 $$
 \begin{aligned}
@@ -397,15 +397,15 @@ $$
 \end{aligned}
 $$
 
-可见，二重外积对于运算顺序有着严格的要求．
+Có thể thấy, tích ngoài kép có yêu cầu nghiêm ngặt về thứ tự thực hiện phép toán.
 
-借助混合积与二重外积，还可以证明拉格朗日的恒等式．
+Nhờ tích hỗn tạp và tích ngoài kép, ta còn có thể chứng minh đẳng thức Lagrange:
 
 $$
 (\boldsymbol a \times \boldsymbol b) \cdot (\boldsymbol c \times \boldsymbol d)=(\boldsymbol a \cdot \boldsymbol c)(\boldsymbol b \cdot \boldsymbol d)-(\boldsymbol a \cdot \boldsymbol d)(\boldsymbol b \cdot \boldsymbol c)
 $$
 
-证明：
+Chứng minh:
 
 $$
 \begin{aligned}
@@ -417,10 +417,10 @@ $$
 \end{aligned}
 $$
 
-可见，前文的恒等式
+Có thể thấy, đẳng thức ở phần trước
 
 $$
 (\boldsymbol a \times \boldsymbol b) \cdot (\boldsymbol a \times \boldsymbol b) = |\boldsymbol a|^2|\boldsymbol b|^2 - (\boldsymbol a \cdot \boldsymbol b)^2
 $$
 
-是拉格朗日的恒等式的特殊情形．
+là trường hợp đặc biệt của đẳng thức Lagrange.
