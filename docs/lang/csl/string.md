@@ -6,7 +6,7 @@ author: johnvp22, Ir1d
 
 ## Tại sao nên sử dụng `string`
 
-Ngôn ngữ C cung cấp các thao tác trên xâu ký tự, nhưng chỉ có thể cài đặt xâu bằng mảng ký tự. Trong khi đó, `string` là một lớp đơn giản, dễ sử dụng và được dùng rộng rãi trong các kỳ thi OI. So với các container STL khác, hằng số thời gian của `string` có thể coi là rất tốt, cơ bản tương đương với mảng ký tự.
+Ngôn ngữ C cung cấp các thao tác trên string, nhưng chỉ có thể cài đặt string bằng mảng ký tự. Trong khi đó, `string` là một lớp đơn giản, dễ sử dụng và được dùng rộng rãi trong các kỳ thi OI. So với các container STL khác, hằng số thời gian của `string` có thể coi là rất tốt, cơ bản tương đương với mảng ký tự.
 
 ### `string` có thể cấp phát bộ nhớ động
 
@@ -14,7 +14,7 @@ Giống như nhiều container STL khác, `string` có thể cấp phát bộ nh
 
 ### `string` nạp chồng toán tử cộng và các toán tử so sánh
 
-Toán tử cộng của `string` có thể nối trực tiếp hai xâu ký tự hoặc một xâu với một ký tự. Tương tự `std::vector`, `string` nạp chồng các toán tử so sánh và cũng so sánh theo thứ tự từ điển, vì vậy có thể gọi trực tiếp `std::sort` để sắp xếp nhiều xâu ký tự.
+Toán tử cộng của `string` có thể nối trực tiếp hai string hoặc một string với một ký tự. Tương tự `std::vector`, `string` nạp chồng các toán tử so sánh và cũng so sánh theo thứ tự từ điển, vì vậy có thể gọi trực tiếp `std::sort` để sắp xếp nhiều string.
 
 ## Cách sử dụng
 
@@ -28,7 +28,7 @@ std::string s;
 
 ### Chuyển sang mảng char
 
-Ngôn ngữ C cũng có nhiều hàm xử lý xâu, nhưng tham số đều là kiểu con trỏ char. Để thuận tiện khi sử dụng, `string` có hai hàm thành viên có thể tự chuyển đổi sang con trỏ char — `data()`/`c_str()` (trước C++11, `c_str()` đảm bảo có ký tự rỗng ở cuối, còn `data()` không đảm bảo; từ C++11 trở đi hành vi của cả hai là như nhau[^string1]), ví dụ:
+Ngôn ngữ C cũng có nhiều hàm xử lý string, nhưng tham số đều là kiểu con trỏ char. Để thuận tiện khi sử dụng, `string` có hai hàm thành viên có thể tự chuyển đổi sang con trỏ char — `data()`/`c_str()` (trước C++11, `c_str()` đảm bảo có ký tự rỗng ở cuối, còn `data()` không đảm bảo; từ C++11 trở đi hành vi của cả hai là như nhau[^string1]), ví dụ:
 
 ```cpp
 printf("%s", s);          // Không đảm bảo biên dịch thành công, hành vi không xác định
@@ -47,16 +47,16 @@ printf("s 的长度为 %zu", strlen(s.c_str()));
 ```
 
 ???+ note "Độ phức tạp của các hàm này"
-    Độ phức tạp của `strlen()` luôn tỷ lệ tuyến tính với độ dài xâu.
+    Độ phức tạp của `strlen()` luôn tỷ lệ tuyến tính với độ dài string.
     
     C++98 không quy định độ phức tạp của `size()` và `length()`, còn C++11 quy định chúng có độ phức tạp hằng số. Tuy nhiên, trên các trình biên dịch phổ biến, ngay cả ở C++98 thì độ phức tạp của hai hàm này cũng là hằng số.
 
 ???+ warning "Warning"
     Kiểu trả về của cả ba hàm này (cũng như hàm `find` sẽ đề cập bên dưới) đều là `size_t` (`unsigned long`). Do đó, các giá trị trả về này không hỗ trợ so sánh hay tính toán trực tiếp với số âm; bạn nên ép kiểu khi cần thiết.
 
-### Tìm vị trí xuất hiện đầu tiên của một ký tự (hoặc xâu)
+### Tìm vị trí xuất hiện đầu tiên của một ký tự (hoặc string) { #tìm-vị-trí-xuất-hiện-đầu-tiên-của-một-ký-tự-hoặc-xâu }
 
-`find(str,pos)` có thể tìm vị trí xuất hiện đầu tiên của một ký tự/xâu trong xâu kể từ vị trí `pos` (bao gồm `pos`; nếu không truyền tham số cho `pos` thì mặc định là `0`). Nếu không xuất hiện, hàm trả về `string::npos` (được định nghĩa là `-1`, nhưng kiểu vẫn là `size_t`/`unsigned long`).
+`find(str,pos)` có thể tìm vị trí xuất hiện đầu tiên của một ký tự/string trong string kể từ vị trí `pos` (bao gồm `pos`; nếu không truyền tham số cho `pos` thì mặc định là `0`). Nếu không xuất hiện, hàm trả về `string::npos` (được định nghĩa là `-1`, nhưng kiểu vẫn là `size_t`/`unsigned long`).
 
 Ví dụ:
 
@@ -80,9 +80,9 @@ Kết quả:
 在 s 中自 pos 位置起字符串 u 第一次出现在 6 位置
 ```
 
-### Cắt xâu con
+### Cắt substring { #cắt-xâu-con }
 
-Hàm `substr(pos, len)` trả về xâu gồm tối đa `len` ký tự được cắt bắt đầu từ vị trí `pos` (nếu độ dài hậu tố bắt đầu từ `pos` nhỏ hơn `len` thì cắt toàn bộ hậu tố đó).
+Hàm `substr(pos, len)` trả về string gồm tối đa `len` ký tự được cắt bắt đầu từ vị trí `pos` (nếu độ dài hậu tố bắt đầu từ `pos` nhỏ hơn `len` thì cắt toàn bộ hậu tố đó).
 
 Ví dụ:
 
@@ -101,9 +101,9 @@ Kết quả:
 从字符串 t 的第二位开始的最多三个字符构成的子串是 I
 ```
 
-### Chèn/xóa ký tự (hoặc xâu)
+### Chèn/xóa ký tự (hoặc string) { #chènxóa-ký-tự-hoặc-xâu }
 
-`insert(index,count,ch)` và `insert(index,str)` là các hàm chèn khá phổ biến. Chúng lần lượt biểu thị việc chèn liên tiếp `count` lần ký tự `ch` và chèn xâu `str` tại vị trí `index`.
+`insert(index,count,ch)` và `insert(index,str)` là các hàm chèn khá phổ biến. Chúng lần lượt biểu thị việc chèn liên tiếp `count` lần ký tự `ch` và chèn string `str` tại vị trí `index`.
 
 Hàm `erase(index,count)` sẽ xóa `count` ký tự bắt đầu từ vị trí `index` (bao gồm `index`; nếu không truyền tham số cho `count` thì biểu thị xóa tất cả các ký tự từ vị trí `index` trở về sau).
 
@@ -129,9 +129,9 @@ Kết quả:
 在字符串 s 的第八位处连续插入 3 次字符 u 后得到的字符串是 OI Wiki!!!
 ```
 
-### Thay thế ký tự (hoặc xâu)
+### Thay thế ký tự (hoặc string) { #thay-thế-ký-tự-hoặc-xâu }
 
-`replace(pos,count,str)` và `replace(first,last,str)` là các hàm thay thế khá phổ biến. Chúng lần lượt biểu thị việc thay thế xâu con gồm `count` ký tự bắt đầu từ vị trí `pos` bằng `str`, và thay thế xâu con bắt đầu từ `first` (bao gồm) đến `last` (không bao gồm) bằng `str`, trong đó `first` và `last` đều là iterator.
+`replace(pos,count,str)` và `replace(first,last,str)` là các hàm thay thế khá phổ biến. Chúng lần lượt biểu thị việc thay thế substring gồm `count` ký tự bắt đầu từ vị trí `pos` bằng `str`, và thay thế substring bắt đầu từ `first` (bao gồm) đến `last` (không bao gồm) bằng `str`, trong đó `first` và `last` đều là iterator.
 
 Ví dụ:
 

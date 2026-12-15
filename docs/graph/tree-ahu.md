@@ -46,9 +46,9 @@ Do đó, sau khi chuyển đổi bài toán đẳng cấu cây không gốc sang
 
 Nếu có một thuật toán giải quyết bài toán đẳng cấu cây có gốc trong thời gian $O(\left|V\right|)$, thì theo phương pháp trên, ta cũng có thể giải quyết bài toán đẳng cấu cây không gốc trong thời gian $O(\left|V\right|)$.
 
-## Thuật toán AHU ngây thơ
+## Thuật toán AHU naive { #thuật-toán-ahu-ngây-thơ }
 
-Thuật toán AHU ngây thơ dựa trên thứ tự dấu ngoặc.
+Thuật toán AHU naive dựa trên thứ tự dấu ngoặc.
 
 ### Nguyên lý 1
 
@@ -102,11 +102,11 @@ Lấy $NAME$ của cây con có gốc tại nút $r$ làm $NAME$ của nút $r$,
 
 ### Chứng minh độ phức tạp
 
-Đối với một cây có gốc gồm $n$ nút, giả sử nó có dạng chuỗi (đường thẳng), khi đó độ dài tên của nút có thể lên tới $n$, nên độ phức tạp của thuật toán ASSIGN-NAME là một hằng số lần của $1+2+\cdots+n$, tức là $\Theta(n^2)$. Từ đó, độ phức tạp của thuật toán AHU ngây thơ là $O(n^2)$.
+Đối với một cây có gốc gồm $n$ nút, giả sử nó có dạng chuỗi (đường thẳng), khi đó độ dài tên của nút có thể lên tới $n$, nên độ phức tạp của thuật toán ASSIGN-NAME là một hằng số lần của $1+2+\cdots+n$, tức là $\Theta(n^2)$. Từ đó, độ phức tạp của thuật toán AHU naive là $O(n^2)$.
 
 ## Thuật toán AHU tối ưu
 
-Nhược điểm của thuật toán AHU ngây thơ là độ dài $NAME$ của cây có thể quá lớn, chúng ta có thể tối ưu điểm này.
+Nhược điểm của thuật toán AHU naive là độ dài $NAME$ của cây có thể quá lớn, chúng ta có thể tối ưu điểm này.
 
 ### Nguyên lý 1
 
@@ -120,18 +120,18 @@ Trong cùng một tầng, $NAME$ của một nút có thể được định dan
 
 ### Hệ quả
 
-Chúng ta có thể thay thế $NAME$ ban đầu của nút bằng thứ hạng của nó trong tầng, sau đó thay việc ghép chuỗi $NAME$ của các nút bằng việc thêm phần tử vào mảng.
+Chúng ta có thể thay thế $NAME$ ban đầu của nút bằng thứ hạng của nó trong tầng, sau đó thay việc ghép string $NAME$ của các nút bằng việc thêm phần tử vào mảng.
 
-Việc dùng số nguyên và mảng để thay thế cho chuỗi ký tự như vậy vừa không làm ảnh hưởng đến tính đúng đắn của thuật toán, vừa giảm đáng kể độ phức tạp của thuật toán.
+Việc dùng số nguyên và mảng để thay thế cho string như vậy vừa không làm ảnh hưởng đến tính đúng đắn của thuật toán, vừa giảm đáng kể độ phức tạp của thuật toán.
 
 ### Chứng minh độ phức tạp
 
-Trước hết, nhận thấy rằng tổng độ dài của các $NAME$ thu được từ việc ghép ở tầng thứ $i$ chính là tổng số nút con của các nút ở tầng thứ $i$, tức là tổng số nút ở tầng thứ $i+1$, sau đây ký hiệu là $L_i$. Bước tiếp theo của thuật toán sẽ coi các $NAME$ này như các chuỗi (mảng) và sắp xếp chúng, sau đó thay thế chúng bằng thứ hạng của chúng trong tầng (tức là ánh xạ lại thành một số). Bổ đề sau đây cho biết độ phức tạp của việc sắp xếp $m$ chuỗi có tổng độ dài $L$:
+Trước hết, nhận thấy rằng tổng độ dài của các $NAME$ thu được từ việc ghép ở tầng thứ $i$ chính là tổng số nút con của các nút ở tầng thứ $i$, tức là tổng số nút ở tầng thứ $i+1$, sau đây ký hiệu là $L_i$. Bước tiếp theo của thuật toán sẽ coi các $NAME$ này như các string (mảng) và sắp xếp chúng, sau đó thay thế chúng bằng thứ hạng của chúng trong tầng (tức là ánh xạ lại thành một số). Bổ đề sau đây cho biết độ phức tạp của việc sắp xếp $m$ string có tổng độ dài $L$:
 
 1.  Chúng ta có thể sử dụng Sắp xếp cơ số (Radix Sort) để hoàn thành việc sắp xếp trong thời gian $O(L+|\Sigma|)$, trong đó $|\Sigma|$ là kích thước của bảng chữ cái. (Có một số chi tiết cài đặt, xem tài liệu tham khảo)
-2.  Chúng ta có thể sử dụng Sắp xếp nhanh (Quicksort) để hoàn thành việc sắp xếp trong thời gian $O(L \log m)$. Ý tưởng sơ lược của chứng minh là chiều cao cây đệ quy của Quicksort là $O(\log m)$, và độ phức tạp để so sánh trực tiếp hai chuỗi có độ dài $\ell_1$ và $\ell_2$ là $O(\min\{\ell_1,\ell_2\})$.
+2.  Chúng ta có thể sử dụng Sắp xếp nhanh (Quicksort) để hoàn thành việc sắp xếp trong thời gian $O(L \log m)$. Ý tưởng sơ lược của chứng minh là chiều cao cây đệ quy của Quicksort là $O(\log m)$, và độ phức tạp để so sánh trực tiếp hai string có độ dài $\ell_1$ và $\ell_2$ là $O(\min\{\ell_1,\ell_2\})$.
 
-Trong thuật toán AHU, kích thước bảng chữ cái của các chuỗi ở tầng thứ $i$ tối đa bằng số nút ở tầng thứ $i+1$, tức là $L_i$, vì vậy độ phức tạp của Sắp xếp cơ số là tuyến tính. Dựa vào $\sum_i L_i=O(n)$, và cộng độ phức tạp của mỗi tầng lại, có thể thấy rằng nếu sử dụng Sắp xếp cơ số cho chuỗi, thì tổng độ phức tạp của thuật toán là $T(n)=O(n)$. Tương tự, nếu dùng Quicksort để sắp xếp chuỗi, thì $T(n)=O(n \log n)$.
+Trong thuật toán AHU, kích thước bảng chữ cái của các string ở tầng thứ $i$ tối đa bằng số nút ở tầng thứ $i+1$, tức là $L_i$, vì vậy độ phức tạp của Sắp xếp cơ số là tuyến tính. Dựa vào $\sum_i L_i=O(n)$, và cộng độ phức tạp của mỗi tầng lại, có thể thấy rằng nếu sử dụng Sắp xếp cơ số cho string, thì tổng độ phức tạp của thuật toán là $T(n)=O(n)$. Tương tự, nếu dùng Quicksort để sắp xếp string, thì $T(n)=O(n \log n)$.
 
 ## Bài tập ví dụ
 
@@ -148,4 +148,4 @@ Tóm tắt đề bài: Cho hai cây không gốc, hãy kiểm tra xem hai cây c
 
 Phần lớn nội dung bài viết này được dịch từ [Paper](http://wwwmayr.in.tum.de/konferenzen/Jass08/courses/1/smal/Smal_Paper.pdf) và [Slide](https://logic.pdmi.ras.ru/~smal/files/smal_jass08_slides.pdf). Các chứng minh trong tài liệu tham khảo sẽ đầy đủ và chặt chẽ hơn, bài viết này đã lược giản một phần.
 
-Về phân tích độ phức tạp của thuật toán AHU cũng như thuật toán sắp xếp cơ số cho chuỗi trong thời gian tuyến tính, có thể tham khảo mục 3.2 Radix sorting và Example 3.2 trong cuốn The Design and Analysis of Computer Algorithms.
+Về phân tích độ phức tạp của thuật toán AHU cũng như thuật toán sắp xếp cơ số cho string trong thời gian tuyến tính, có thể tham khảo mục 3.2 Radix sorting và Example 3.2 trong cuốn The Design and Analysis of Computer Algorithms.

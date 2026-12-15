@@ -8,7 +8,7 @@
     
     Dữ liệu thỏa mãn: tổng số thao tác $1 \leq n \leq 10^5$, $1 \leq k, x_0, x_1 \leq 39989$, $1 \leq y_0, y_1 \leq 10^9$.
 
-Chúng ta nhận thấy Cây phân đoạn (Segment Tree) truyền thống không thể duy trì tốt thông tin như vậy. Trong tình huống này, **Li Chao Tree** (Cây phân đoạn Li Chao) ra đời.
+Chúng ta nhận thấy Segment Tree truyền thống không thể duy trì tốt thông tin như vậy. Trong tình huống này, **Li Chao Tree** (Segment Tree Li Chao) ra đời.
 
 ## Quá trình
 
@@ -20,15 +20,15 @@ Ta có thể chuyển bài toán về việc duy trì các thao tác sau:
 ???+ warning "Lưu ý"
     Khi đoạn thẳng vuông góc với trục $x$, sẽ xảy ra trường hợp chia cho $0$. Giả sử hai đầu mút của đoạn thẳng lần lượt là $(x,y_0)$ và $(x,y_1)$ với $y_0<y_1$, khi đó ta thêm hàm bậc nhất $f(x)=0\cdot x+y_1$ có miền xác định là $[x,x]$.
 
-Khi gặp thao tác cập nhật đoạn, theo phương pháp quen thuộc của Cây phân đoạn để giải quyết các bài toán trên đoạn, ta gán cho mỗi nút một nhãn lười (lazy tag). Nhãn lười của mỗi nút $i$ là một đoạn thẳng, ký hiệu là $l_i$, biểu thị việc cần dùng $l_i$ để cập nhật toàn bộ đoạn mà nút đó đại diện.
+Khi gặp thao tác cập nhật đoạn, theo phương pháp quen thuộc của Segment Tree để giải quyết các bài toán trên đoạn, ta gán cho mỗi nút một lazy tag. Lazy tag của mỗi nút $i$ là một đoạn thẳng, ký hiệu là $l_i$, biểu thị việc cần dùng $l_i$ để cập nhật toàn bộ đoạn mà nút đó đại diện.
 
-Bây giờ ta cần thêm một đoạn thẳng $f$, xét một đoạn trên Cây phân đoạn được đoạn thẳng mới $f$ phủ hoàn toàn. Nếu đoạn đó chưa có nhãn, ta gắn trực tiếp nhãn cập nhật bằng đoạn thẳng này.
+Bây giờ ta cần thêm một đoạn thẳng $f$, xét một đoạn trên Segment Tree được đoạn thẳng mới $f$ phủ hoàn toàn. Nếu đoạn đó chưa có nhãn, ta gắn trực tiếp nhãn cập nhật bằng đoạn thẳng này.
 
 Nếu đoạn đó đã có nhãn rồi, vì các nhãn khó gộp lại với nhau, ta chỉ có thể đẩy nhãn xuống dưới. Tuy nhiên, các nút con cũng có nhãn riêng của chúng và cũng có thể xảy ra xung đột, nên ta phải đẩy nhãn xuống một cách đệ quy.
 
 ![](images/li-chao-tree-1.svg)
 
-Như hình vẽ, dựa vào việc giá trị của đoạn thẳng mới $f$ có lớn hơn nhãn cũ $g$ hay không, ta có thể chia đoạn hiện tại thành hai đoạn con. Trong đó **chắc chắn có một đoạn con nằm hoàn toàn trong nửa trái hoặc nửa phải**, nói cách khác, trong hai đoạn thẳng, chắc chắn có một đoạn thẳng chỉ có thể trở thành đáp án của nửa trái, hoặc chỉ có thể trở thành đáp án của nửa phải. Ta dùng đoạn thẳng này cập nhật đệ quy xuống cây con tương ứng, còn đoạn thẳng kia dùng làm nhãn lười để cập nhật toàn bộ đoạn hiện tại; điều này đảm bảo độ phức tạp của việc đẩy nhãn đệ quy. Một đoạn thẳng chỉ bị đẩy xuống khi nó chỉ có thể trở thành đáp án của nửa trái hoặc nửa phải, nên không cần lo lắng về việc bỏ sót đoạn thẳng nào.
+Như hình vẽ, dựa vào việc giá trị của đoạn thẳng mới $f$ có lớn hơn nhãn cũ $g$ hay không, ta có thể chia đoạn hiện tại thành hai đoạn con. Trong đó **chắc chắn có một đoạn con nằm hoàn toàn trong nửa trái hoặc nửa phải**, nói cách khác, trong hai đoạn thẳng, chắc chắn có một đoạn thẳng chỉ có thể trở thành đáp án của nửa trái, hoặc chỉ có thể trở thành đáp án của nửa phải. Ta dùng đoạn thẳng này cập nhật đệ quy xuống cây con tương ứng, còn đoạn thẳng kia dùng làm lazy tag để cập nhật toàn bộ đoạn hiện tại; điều này đảm bảo độ phức tạp của việc đẩy nhãn đệ quy. Một đoạn thẳng chỉ bị đẩy xuống khi nó chỉ có thể trở thành đáp án của nửa trái hoặc nửa phải, nên không cần lo lắng về việc bỏ sót đoạn thẳng nào.
 
 Cụ thể, gọi trung điểm của đoạn hiện tại là $m$, ta đem giá trị của đoạn thẳng mới $f$ tại trung điểm so sánh với giá trị của đoạn thẳng tối ưu cũ $g$ tại trung điểm.
 
@@ -40,7 +40,7 @@ Nếu đoạn thẳng mới $f$ tốt hơn, thì hoán đổi $f$ và $g$. Bây 
 
 Ngoài ba trường hợp trên, còn một trường hợp nữa là $f$ và $g$ cắt nhau đúng tại trung điểm; khi cài đặt có thể gộp vào trường hợp tại trung điểm $f$ không tốt bằng $g$, sau đó đẩy đệ quy về phía đầu mút mà $f$ tốt hơn.
 
-Cuối cùng gán $g$ làm nhãn lười của đoạn hiện tại.
+Cuối cùng gán $g$ làm lazy tag của đoạn hiện tại.
 
 Đẩy nhãn xuống:
 
@@ -84,13 +84,13 @@ Chia nhỏ đoạn thẳng:
     }
     ```
 
-Chú ý rằng nhãn lười không tương đương với đoạn thẳng có giá trị lớn nhất tại trung điểm của đoạn.
+Chú ý rằng lazy tag không tương đương với đoạn thẳng có giá trị lớn nhất tại trung điểm của đoạn.
 
 ![](images/li-chao-tree-2.svg)
 
 Như hình vẽ, sau khi thêm đoạn thẳng màu vàng, chỉ có nhãn của nút màu đỏ được cập nhật, còn nhãn của các nút màu xanh lá vẫn chưa thay đổi. Nhưng tại trung điểm của các đoạn màu xanh lá thứ hai, thứ ba và thứ tư, rõ ràng đoạn thẳng màu vàng có giá trị lớn nhất.
 
-Khi truy vấn, ta có thể vận dụng tư tưởng giữ cố định nhãn (persistent tag), so sánh các đoạn thẳng được gắn nhãn trong tất cả các đoạn trên Cây phân đoạn chứa $x$ (không quá $O(\log n)$ đoạn) để rút ra đáp án cuối cùng.
+Khi truy vấn, ta có thể vận dụng tư tưởng giữ cố định nhãn (persistent tag), so sánh các đoạn thẳng được gắn nhãn trong tất cả các đoạn trên Segment Tree chứa $x$ (không quá $O(\log n)$ đoạn) để rút ra đáp án cuối cùng.
 
 Truy vấn:
 
@@ -115,7 +115,7 @@ Từ mô tả trên có thể thấy, độ phức tạp thời gian của truy 
 
 ## Hợp nhất
 
-Tương tự như việc hợp nhất Cây phân đoạn thông thường, ta định nghĩa quy trình sau để hợp nhất hai nút $u,v$ của Li Chao Tree, và lấy $u$ làm gốc mới.
+Tương tự như việc hợp nhất Segment Tree thông thường, ta định nghĩa quy trình sau để hợp nhất hai nút $u,v$ của Li Chao Tree, và lấy $u$ làm gốc mới.
 
 1.  Nếu $v$ rỗng, kết thúc quy trình.
 

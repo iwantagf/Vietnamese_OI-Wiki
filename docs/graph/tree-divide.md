@@ -29,7 +29,7 @@ Xin lưu ý rằng sau khi chọn lại nút gốc nhất định phải tính l
     
     $n\le 40000,k\le 20000,w_i\le 1000$
 
-Do ở đây cần truy vấn số lượng cặp đỉnh trên cây có khoảng cách nằm trong đoạn $[0,k]$, nên ta sử dụng Cây phân đoạn (Segment Tree) để hỗ trợ duy trì và truy vấn.
+Do ở đây cần truy vấn số lượng cặp đỉnh trên cây có khoảng cách nằm trong đoạn $[0,k]$, nên ta sử dụng Segment Tree để hỗ trợ duy trì và truy vấn.
 
 ??? note "Code tham khảo"
     ```cpp
@@ -74,7 +74,7 @@ Ta thấy rằng khi một đỉnh có nhiều nút con với $\mathit{size}$ g�
 
 Nếu đồ thị này là một cây nhị phân, ta có thể tránh được nhược điểm khi áp dụng chia để trị theo cạnh trên đồ thị hình sao ở trên. Vì vậy ta nghĩ đến việc chuyển một cây nhiều nhánh thành cây nhị phân.
 
-Hiển nhiên, ta chỉ cần dựng cây giống như cách dựng cây phân đoạn (Segment Tree) là được. Như thế này:
+Hiển nhiên, ta chỉ cần dựng cây giống như cách dựng Segment Tree là được. Như thế này:
 
 ![Dựng cây](./images/tree-divide2.svg)
 

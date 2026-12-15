@@ -1,6 +1,6 @@
 Phương pháp ký hiệu hóa (symbolic method) là một phương pháp chuyển đổi nhanh chóng các đối tượng tổ hợp thành hàm sinh. Chúng ta sẽ xem xét các phép toán cụ thể được định nghĩa trên tập hợp, từ đó suy ra các phép toán hàm sinh tương ứng.
 
-Ta gọi một lớp tổ hợp (hoặc gọi tắt là lớp) là $(\mathcal{A},\lvert \cdot \rvert)$, trong đó $\mathcal{A}$ là tập hợp các đối tượng tổ hợp, còn hàm $\lvert \cdot \rvert$ ánh xạ mỗi đối tượng tổ hợp tới một số nguyên không âm, thường được gọi là hàm kích thước. Lưu ý rằng số nguyên không âm này phải hữu hạn. Ví dụ, đối với xâu ký tự có bảng chữ cái $\lbrace 0,1\rbrace$, ta có thể đặt độ dài xâu làm hàm kích thước của nó; đối với cây hoặc đồ thị, có thể đặt số lượng đỉnh làm hàm kích thước, nhưng điều này không phải tuyệt đối, cũng có thể đặt hàm kích thước của một số đỉnh đặc biệt bằng $0$, v.v.
+Ta gọi một lớp tổ hợp (hoặc gọi tắt là lớp) là $(\mathcal{A},\lvert \cdot \rvert)$, trong đó $\mathcal{A}$ là tập hợp các đối tượng tổ hợp, còn hàm $\lvert \cdot \rvert$ ánh xạ mỗi đối tượng tổ hợp tới một số nguyên không âm, thường được gọi là hàm kích thước. Lưu ý rằng số nguyên không âm này phải hữu hạn. Ví dụ, đối với string có bảng chữ cái $\lbrace 0,1\rbrace$, ta có thể đặt độ dài string làm hàm kích thước của nó; đối với cây hoặc đồ thị, có thể đặt số lượng đỉnh làm hàm kích thước, nhưng điều này không phải tuyệt đối, cũng có thể đặt hàm kích thước của một số đỉnh đặc biệt bằng $0$, v.v.
 
 Bài viết này là bản tóm lược dựa trên chương 1 của cuốn sách Analytic Combinatorics.
 
@@ -203,8 +203,8 @@ trong đó $\operatorname{Exp}$ là hàm mũ Pólya, còn gọi là biến đổ
     
     Các hệ số đầu tiên của OGF tương ứng là `1 2 3 5 7 11 15 22 30 42` (bỏ qua số hạng hằng số), chính là OEIS [A000041](https://oeis.org/A000041).
 
-???+ note "Bài tập ví dụ [Luogu P4389. Ba lô của công chúa Phó](https://www.luogu.com.cn/problem/P4389)"
-    **Đề bài**: Cho $n$ loại mặt hàng có thể tích lần lượt là $v_1,\dots ,v_n$ và số nguyên dương $m$, tính số cách xếp đầy ba lô có thể tích $1,2,\dots,m$ (số lượng mỗi mặt hàng không giới hạn, có thể có nhiều loại mặt hàng khác nhau cùng thể tích) theo modulo $998244353$. Ràng buộc $1\leq n,m\leq 10^5$ và $1\leq v_i\leq m$.
+???+ note "Bài tập ví dụ [Luogu P4389. Túi của công chúa Phó](https://www.luogu.com.cn/problem/P4389)"
+    **Đề bài**: Cho $n$ loại mặt hàng có thể tích lần lượt là $v_1,\dots ,v_n$ và số nguyên dương $m$, tính số cách xếp đầy túi có thể tích $1,2,\dots,m$ (số lượng mỗi mặt hàng không giới hạn, có thể có nhiều loại mặt hàng khác nhau cùng thể tích) theo modulo $998244353$. Ràng buộc $1\leq n,m\leq 10^5$ và $1\leq v_i\leq m$.
     
     **Lời giải**: Gọi lớp tổ hợp của các mặt hàng là $\mathcal{A}$, kết quả cần tìm chính là các hệ số của OGF tương ứng với $\operatorname{MSET}(\mathcal{A})$.
 
@@ -280,7 +280,7 @@ $$
 trong đó $\mathbf{S}$ là quan hệ tương đương, ta nói $(\alpha_1,\dots,\alpha_n)\mathbf{S}(\beta_1,\dots,\beta_n)$ khi và chỉ khi tồn tại một phép dịch vòng $\tau$ bất kỳ sao cho với mọi $j$ đều thỏa mãn $\beta_j=\alpha_{\tau(j)}$.
 
 ???+ note "Ví dụ"
-    Để đơn giản ta cho $\texttt{a},\texttt{b}$ đều là các ký tự có kích thước $1$, ở đây chỉ liệt kê các xâu có kích thước $3$ và $4$:
+    Để đơn giản ta cho $\texttt{a},\texttt{b}$ đều là các ký tự có kích thước $1$, ở đây chỉ liệt kê các string có kích thước $3$ và $4$:
     
     $$
     \operatorname{CYC}(\lbrace \texttt{a},\texttt{b}\rbrace)_3=\lbrace \texttt{aaa}\rbrace +\lbrace \texttt{aab}\rbrace+\lbrace \texttt{abb}\rbrace+\lbrace \texttt{bbb}\rbrace

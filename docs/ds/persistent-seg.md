@@ -1,9 +1,9 @@
-## Cây Chủ tịch
+## Persistent Segment Tree trên miền giá trị { #cây-chủ-tịch }
 
-Tên đầy đủ của Cây Chủ tịch là Cây phân đoạn giá trị bền bỉ (Persistent Segment Tree trên miền giá trị), tham khảo [thảo luận trên Zhihu](https://www.zhihu.com/question/59195374).
+Trong tài liệu tiếng Trung, cấu trúc này còn được gọi là 主席树. Xem [thảo luận trên Zhihu](https://www.zhihu.com/question/59195374).
 
-???+ warning "Về Cây phân đoạn hàm (Functional Segment Tree)"
-    **Cây phân đoạn hàm** là cây phân đoạn sử dụng tư duy lập trình hàm. Trong tư duy lập trình hàm, các phép tính máy tính được xem như các hàm toán học, và tránh các trạng thái hoặc biến có thể thay đổi. Không khó để nhận ra rằng cây phân đoạn hàm là [bền bỉ hoàn toàn](persistent.md#bền-bỉ-hoàn-toàn-fully-persistent).
+???+ warning "Về Functional Segment Tree"
+    **Functional Segment Tree** là Segment Tree sử dụng tư duy lập trình hàm. Trong tư duy lập trình hàm, các phép tính máy tính được xem như các hàm toán học, và tránh các trạng thái hoặc biến có thể thay đổi. Không khó để nhận ra rằng Functional Segment Tree là [fully persistent](persistent.md#bền-bỉ-hoàn-toàn-fully-persistent).
 
 ## Giới thiệu
 
@@ -11,10 +11,10 @@ Trước tiên, xét bài toán sau: Cho dãy $a$ gồm $n$ số nguyên, với 
 
 Bạn sẽ giải quyết bài toán này như thế nào?
 
-Một phương án khả thi là: sử dụng Cây Chủ tịch.
-Ý tưởng chính của Cây Chủ tịch là: lưu lại các phiên bản lịch sử sau mỗi thao tác chèn, nhằm phục vụ việc truy vấn phần tử nhỏ thứ $k$ trên đoạn.
+Một phương án khả thi là: sử dụng Persistent Segment Tree.
+Ý tưởng chính của Persistent Segment Tree là: lưu lại các phiên bản lịch sử sau mỗi thao tác chèn, nhằm phục vụ việc truy vấn phần tử nhỏ thứ $k$ trên đoạn.
 
-Lưu bằng cách nào? Đơn giản thô sơ một chút thì mỗi lần tạo một cây phân đoạn mới.  
+Lưu bằng cách nào? Đơn giản thô sơ một chút thì mỗi lần tạo một Segment Tree mới.  
 Thế thì bộ nhớ chẳng nổ tung mất sao?
 
 ## Giải thích
@@ -24,22 +24,22 @@ Quan sát cho thấy, số lượng nút bị thay đổi trong mỗi thao tác 
 ![](./images/persistent-seg.svg)
 
 Chỉ có $O(\log{n})$ nút bị thay đổi, tạo thành một chuỗi, nghĩa là số nút bị thay đổi mỗi lần = chiều cao của cây.  
-Lưu ý rằng Cây Chủ tịch không thể sử dụng cách lưu trữ kiểu heap, tức là không thể dùng $x\times 2$ và $x\times 2+1$ để biểu diễn con trái và con phải, mà phải cấp phát nút động và lưu lại chỉ số con trái, con phải của mỗi nút.  
-Do đó, chỉ cần ghi lại con trái, con phải và lưu nút gốc sau mỗi lần chèn một số là có thể hiện thực hóa tính bền bỉ.
+Lưu ý rằng Persistent Segment Tree không thể sử dụng cách lưu trữ kiểu heap, tức là không thể dùng $x\times 2$ và $x\times 2+1$ để biểu diễn con trái và con phải, mà phải cấp phát nút động và lưu lại chỉ số con trái, con phải của mỗi nút.  
+Do đó, chỉ cần ghi lại con trái, con phải và lưu nút gốc sau mỗi lần chèn một số là có thể hiện thực hóa tính persistent.
 
 Chúng ta đơn giản hóa bài toán một chút: mỗi lần tìm giá trị nhỏ thứ $k$ trong đoạn $[1,r]$.  
-Làm thế nào? Chỉ cần tìm phiên bản nút gốc khi chèn r, sau đó dùng cây phân đoạn giá trị thông thường (có nơi gọi là cây phân đoạn khóa-giá trị / cây phân đoạn miền giá trị) là được.
+Làm thế nào? Chỉ cần tìm phiên bản nút gốc khi chèn r, sau đó dùng Segment Tree giá trị thông thường (có nơi gọi là Segment Tree khóa-giá trị / Segment Tree miền giá trị) là được.
 
 Điều này chắc hẳn mọi người đều có thể hiểu được, quay lại bài toán ban đầu——tìm giá trị nhỏ thứ $k$ trong đoạn $[l,r]$.  
 Ở đây chúng ta liên hệ thêm một kiến thức khác: **Mảng cộng dồn (Prefix Sum)**.  
 Mảng cộng dồn tận dụng tính chất trừ đoạn, sau khi tiền xử lý có thể trả lời mỗi truy vấn trong thời gian $O(1)$.
 
-Chúng ta có thể nhận thấy thông tin thống kê của Cây Chủ tịch cũng thỏa mãn tính chất này.  
+Chúng ta có thể nhận thấy thông tin thống kê của Persistent Segment Tree cũng thỏa mãn tính chất này.  
 Vì vậy... nếu cần lấy thông tin thống kê của đoạn $[l,r]$, chỉ cần lấy thông tin của $[1,r]$ trừ đi thông tin của $[1,l - 1]$ là được.
 
 Đến đây, bài toán đã được giải quyết!
 
-Về vấn đề bộ nhớ, chúng ta phân tích một chút: do chúng ta cấp phát nút động, nên một cây phân đoạn sẽ chỉ có $2n-1$ nút.  
+Về vấn đề bộ nhớ, chúng ta phân tích một chút: do chúng ta cấp phát nút động, nên một Segment Tree sẽ chỉ có $2n-1$ nút.  
 Sau đó, có $n$ lần sửa đổi, mỗi lần thêm tối đa $\lceil\log_2{n}\rceil+1$ nút. Do đó, trong trường hợp xấu nhất, tổng số nút sau $n$ lần sửa đổi sẽ đạt $2n-1+n(\lceil\log_2{n}\rceil+1)$.
 Trong bài này $n \leq 10^5$, mỗi lần sửa đổi thêm tối đa $\lceil\log_2{10^5}\rceil+1 = 18$ nút, nên tổng số nút sau $n$ lần sửa đổi là $2\times 10^5-1+18\times 10^5$, bỏ qua $-1$ thì xấp xỉ khoảng $20\times 10^5$.
 
@@ -119,9 +119,9 @@ int main() {
 }
 ```
 
-## Mở rộng: DSU bền bỉ dựa trên Cây Chủ tịch
+## Mở rộng: Persistent DSU dựa trên Persistent Segment Tree { #mở-rộng-dsu-bền-bỉ-dựa-trên-cây-chủ-tịch }
 
-Cây Chủ tịch là một cách thuận tiện để cài đặt DSU (Disjoint Set Union) bền bỉ, dưới đây cũng cung cấp một ví dụ cài đặt DSU bền bỉ dựa trên Cây Chủ tịch.
+Persistent Segment Tree là một cách thuận tiện để cài đặt DSU (Disjoint Set Union) persistent, dưới đây cũng cung cấp một ví dụ cài đặt Persistent DSU dựa trên Persistent Segment Tree.
 
 ```cpp
 --8<-- "docs/ds/code/persistent-seg/persistent-seg_1.cpp"

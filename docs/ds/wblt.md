@@ -2,13 +2,13 @@ author: hsfzLZH1, cesonic, AtomAlpaca, caijianhong, Persdre, aofall, Coelacanthu
 
 ## Giới thiệu
 
-**Weight Balanced Leafy Tree**, sau đây gọi tắt là **WBLT**, là một loại cây cân bằng (balanced tree). So với các loại cây cân bằng khác, nó có ưu điểm chủ yếu là cài đặt đơn giản và hằng số nhỏ. Nó hỗ trợ các thao tác trên đoạn và có thể bền bỉ hóa (persistent).
+**Weight Balanced Leafy Tree**, sau đây gọi tắt là **WBLT**, là một loại cây cân bằng (balanced tree). So với các loại cây cân bằng khác, nó có ưu điểm chủ yếu là cài đặt đơn giản và hằng số nhỏ. Nó hỗ trợ các thao tác trên đoạn và có thể lưu phiên bản (persistent).
 
 Weight Balanced Leafy Tree, đúng như tên gọi, là sự kết hợp giữa Weight Balanced Tree và Leafy Tree.
 
 Mỗi nút của Weight Balanced Tree lưu trữ kích thước của cây con dưới nút đó, đồng thời duy trì quan hệ kích thước giữa cây con trái và cây con phải trong một phạm vi nhất định để đảm bảo chiều cao của cây.
 
-Thông tin gốc được duy trì bởi Leafy Tree chỉ được lưu trữ trên **các nút lá** của cây, còn các nút không phải lá chỉ dùng để duy trì thông tin của các nút con và giữ hình dạng của cấu trúc dữ liệu. Cây phân đoạn (Segment Tree) quen thuộc với chúng ta chính là một loại Leafy Tree.
+Thông tin gốc được duy trì bởi Leafy Tree chỉ được lưu trữ trên **các nút lá** của cây, còn các nút không phải lá chỉ dùng để duy trì thông tin của các nút con và giữ hình dạng của cấu trúc dữ liệu. Segment Tree quen thuộc với chúng ta chính là một loại Leafy Tree.
 
 ![](images/leafy-tree-1.svg)
 
@@ -73,7 +73,7 @@ Với $\alpha\in(0,1/2]$, nếu tại một nút $x$ nào đó có độ cân b�
 
 Một lợi ích hiển nhiên khi cây là $\alpha$‑cân bằng là chiều cao của nó là $O(\log n)$. Điều này là do mỗi bước di chuyển từ nút lá lên phía gốc, số lượng nút lá trong cây con tăng lên ít nhất $1/(1-\alpha)$ lần so với ban đầu, nên chỉ có thể di chuyển $O(\log_{\frac{1}{1-\alpha}}n) = O(\log n)$ lần. Điều này đảm bảo trong cây $\alpha$‑cân bằng, độ phức tạp của một lần truy vấn luôn chặt chẽ là $O(\log n)$, và hằng số của thuật toán tỷ lệ nghịch với $\log(1/(1-\alpha))$ (cơ số $2$). Khi $\alpha$ nằm trong khoảng hợp lý được nêu dưới đây, hằng số này xấp xỉ $2\sim 3.5$.
 
-WBLT thường dùng phép xoay hoặc phép gộp để duy trì cân bằng. Với cả hai cách cài đặt WBLT, độ phức tạp cho một thao tác chèn, xóa đơn lẻ đều chặt chẽ là $O(\log n)$. Tuy nhiên, khác với [Treap](./treap.md) có độ ưu tiên cố định, cấu trúc của WBLT không có tính duy nhất, do đó cấu trúc cây thu được khi duy trì bằng hai cách là không giống nhau, mặc dù điều này không ảnh hưởng đến việc sử dụng chúng. Tất nhiên, việc duy trì cân bằng cũng có thể áp dụng chiến lược tương tự [Scapegoat Tree](./sgt.md), dùng tái cấu trúc để đạt độ phức tạp khấu hao (amortized) $O(\log n)$, nhưng như vậy sẽ làm mất đi các ưu điểm như khả năng bền bỉ hóa và thao tác trên đoạn của WBLT, nên không được khuyến khích.
+WBLT thường dùng phép xoay hoặc phép gộp để duy trì cân bằng. Với cả hai cách cài đặt WBLT, độ phức tạp cho một thao tác chèn, xóa đơn lẻ đều chặt chẽ là $O(\log n)$. Tuy nhiên, khác với [Treap](./treap.md) có độ ưu tiên cố định, cấu trúc của WBLT không có tính duy nhất, do đó cấu trúc cây thu được khi duy trì bằng hai cách là không giống nhau, mặc dù điều này không ảnh hưởng đến việc sử dụng chúng. Tất nhiên, việc duy trì cân bằng cũng có thể áp dụng chiến lược tương tự [Scapegoat Tree](./sgt.md), dùng tái cấu trúc để đạt độ phức tạp khấu hao (amortized) $O(\log n)$, nhưng như vậy sẽ làm mất đi các ưu điểm như khả năng lưu phiên bản và thao tác trên đoạn của WBLT, nên không được khuyến khích.
 
 Dưới đây lần lượt giới thiệu phương pháp duy trì cân bằng thông qua phép xoay và phép gộp, đồng thời cài đặt các hàm duy trì cân bằng và thao tác gộp tương ứng. Sau khi đóng gói xong các hàm này, hai cách duy trì cân bằng cây sẽ không còn khác biệt trong phần cài đặt cây cân bằng cụ thể sau đó. Hơn nữa, dù dùng cách nào, độ phức tạp thời gian của một thao tác duy trì cân bằng đơn lẻ đều là $O(1)$, và độ phức tạp của một lần gộp cây $T_1$ và cây $T_2$ đều là $O\left(\left|\log\dfrac{w(T_1)}{w(T_2)}\right|\right)$.
 
@@ -82,7 +82,7 @@ Dưới đây lần lượt giới thiệu phương pháp duy trì cân bằng t
 
 ### Duy trì thông qua phép xoay
 
-Thao tác xoay của WBLT hoàn toàn giống với [thao tác xoay của Treap](./treap.md#xoay-rotate), có thể áp dụng chiến lược xoay hoàn toàn nhất quán với Treap. Tất nhiên, bản thân phép xoay cũng có thể được xem là quá trình phân phối lại trọng số các cây con, nên cũng có thể thực hiện bằng cách tách và nối cây con. Kết quả của hai cách cài đặt là hoàn toàn giống nhau, nhưng cách cài đặt thứ hai thuận tiện hơn cho việc bền bỉ hóa WBLT.
+Thao tác xoay của WBLT hoàn toàn giống với [thao tác xoay của Treap](./treap.md#xoay-rotate), có thể áp dụng chiến lược xoay hoàn toàn nhất quán với Treap. Tất nhiên, bản thân phép xoay cũng có thể được xem là quá trình phân phối lại trọng số các cây con, nên cũng có thể thực hiện bằng cách tách và nối cây con. Kết quả của hai cách cài đặt là hoàn toàn giống nhau, nhưng cách cài đặt thứ hai thuận tiện hơn cho việc lưu phiên bản WBLT.
 
 ???+ example "Code tham khảo"
     === "Không dùng phép nối"
@@ -576,7 +576,7 @@ Sử dụng các hàm đã cài đặt ở trên, WBLT có thể hỗ trợ tấ
 
 ### Dựng cây
 
-Thao tác dựng cây rất giống với cây phân đoạn (Segment Tree), chỉ cần đệ quy chia đôi đoạn xuống dưới, cho đến khi độ dài đoạn bằng $1$ thì đặt thông tin cần duy trì lên nút lá, khi quay lui thì hợp nhất thông tin đoạn.
+Thao tác dựng cây rất giống với Segment Tree, chỉ cần đệ quy chia đôi đoạn xuống dưới, cho đến khi độ dài đoạn bằng $1$ thì đặt thông tin cần duy trì lên nút lá, khi quay lui thì hợp nhất thông tin đoạn.
 
 ???+ example "Code tham khảo"
     ```cpp
@@ -608,7 +608,7 @@ Lưu ý cách xử lý cây rỗng. Nếu không muốn xử lý cây rỗng, c�
 
 ### Truy vấn thứ hạng
 
-Vì hình dạng của WBLT rất giống cây phân đoạn (Segment Tree), nên việc truy vấn thứ hạng có thể sử dụng cách tương tự tìm kiếm nhị phân trên cây phân đoạn: nếu giá trị lớn nhất của cây con trái lớn hơn hoặc bằng giá trị cần tìm thì nhảy sang nút con trái; ngược lại, nhảy sang nút con phải, đồng thời cộng thêm trọng số của cây con trái vào đáp án.
+Vì hình dạng của WBLT rất giống Segment Tree, nên việc truy vấn thứ hạng có thể sử dụng cách tương tự tìm kiếm nhị phân trên Segment Tree: nếu giá trị lớn nhất của cây con trái lớn hơn hoặc bằng giá trị cần tìm thì nhảy sang nút con trái; ngược lại, nhảy sang nút con phải, đồng thời cộng thêm trọng số của cây con trái vào đáp án.
 
 Cài đặt tham khảo như sau:
 
@@ -621,7 +621,7 @@ Cài đặt tham khảo như sau:
 
 ### Truy vấn theo thứ hạng
 
-Vẫn sử dụng tư tưởng tìm kiếm nhị phân trên cây phân đoạn, chỉ khác là ở đây so sánh trọng số của các nút.
+Vẫn sử dụng tư tưởng tìm kiếm nhị phân trên Segment Tree, chỉ khác là ở đây so sánh trọng số của các nút.
 
 Cài đặt tham khảo như sau:
 
@@ -700,7 +700,7 @@ Bài viết này đã giới thiệu cách dùng WBLT để thực hiện các t
     --8<-- "docs/ds/code/wblt/wblt-1.cpp:full-text"
     ```
 
-Sử dụng phép gộp và tách, cũng có thể cài đặt cây cân bằng đảo đoạn (Literary Balanced Tree). Dưới đây là [Bài mẫu cây cân bằng đảo đoạn](https://loj.ac/p/105) được cài đặt bằng WBLT, cần truyền nhãn lười (lazy tag) xuống khi truy cập nút theo hướng đi xuống.
+Sử dụng phép gộp và tách, cũng có thể cài đặt cây cân bằng đảo đoạn (Literary Balanced Tree). Dưới đây là [Bài mẫu cây cân bằng đảo đoạn](https://loj.ac/p/105) được cài đặt bằng WBLT, cần truyền lazy tag xuống khi truy cập nút theo hướng đi xuống.
 
 ??? example "Code tham khảo"
     ```cpp

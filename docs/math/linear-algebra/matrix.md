@@ -407,7 +407,7 @@ $$
     
     Tiểu W là khán giả (duy nhất) của tiểu L, đã xem toàn bộ buổi biểu diễn và nhận được từng quả cầu pha lê mà tiểu L dung hợp trong suốt buổi diễn. Tiểu W muốn biết giá trị năng lượng của ba thuộc tính chứa trong các quả cầu pha lê này lần lượt là bao nhiêu.
 
-Do phép nhân ma trận có tính chất kết hợp và phân phối, việc sửa đổi trên một điểm có thể mở rộng một cách tự nhiên ra cả đoạn, tức là sau khi suy ra ma trận, ta có thể trực tiếp dùng Cây phân đoạn (Segment Tree) để duy trì tích ma trận trên đoạn.
+Do phép nhân ma trận có tính chất kết hợp và phân phối, việc sửa đổi trên một điểm có thể mở rộng một cách tự nhiên ra cả đoạn, tức là sau khi suy ra ma trận, ta có thể trực tiếp dùng Segment Tree để duy trì tích ma trận trên đoạn.
 
 Dưới đây là một vài ví dụ.
 

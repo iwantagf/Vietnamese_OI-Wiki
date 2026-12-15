@@ -4,7 +4,7 @@ Chúng ta bắt đầu bằng một bài toán nhẹ nhàng:
 
 > Cho một hoán vị từ $1$ đến $n$, ta gọi một khoảng có miền giá trị liên tiếp là một đoạn. Hỏi số lượng đoạn của một hoán vị. Ví dụ, các đoạn của $\{5 ,3 ,4, 1 ,2\}$ gồm: $[1,1],[2,2],[3,3],[4,4],[5,5],[2,3],[4,5],[1,3],[2,5],[1,5]$.
 
-Nhìn vào bài toán này, có cảm giác cần phải duy trì tập hợp miền giá trị của các khoảng, độ phức tạp có vẻ không thân thiện lắm. Cây phân đoạn (Segment Tree) có thể truy vấn xem một khoảng nào đó có phải là đoạn hay không, nhưng lại khó thống kê được số lượng đoạn.
+Nhìn vào bài toán này, có cảm giác cần phải duy trì tập hợp miền giá trị của các khoảng, độ phức tạp có vẻ không thân thiện lắm. Segment Tree có thể truy vấn xem một khoảng nào đó có phải là đoạn hay không, nhưng lại khó thống kê được số lượng đoạn.
 
 Ở đây chúng ta giới thiệu một cấu trúc dữ liệu kỳ diệu — Cây phân-hợp (Divide-Combine Tree)!
 
@@ -155,7 +155,7 @@ Vì vậy việc duy trì $Q$ có thể mô tả như sau:
 3.  Trừ mỗi $Q_j$ đi $1$. Vì độ dài khoảng tăng thêm $1$.
 4.  Truy vấn $L_i$: tức là truy vấn **chỉ số** chứa giá trị nhỏ nhất của $Q$.
 
-Đúng vậy, ta có thể dùng Cây phân đoạn (Segment Tree) để duy trì $Q$! Bây giờ còn một vấn đề nữa: làm sao tìm được các đoạn giống nhau sao cho $\max/\min$ của chúng đều giống nhau? Dùng ngăn xếp đơn điệu (Monotonic Stack) để duy trì! Duy trì hai ngăn xếp đơn điệu biểu thị $\max/\min$. Khi đó hiển nhiên, các khoảng có hai đầu mút là hai phần tử kề nhau trong ngăn xếp sẽ có cùng $\max/\min$, nên trong lúc duy trì ngăn xếp đơn điệu ta tiện tay cập nhật luôn cây phân đoạn là được.
+Đúng vậy, ta có thể dùng Segment Tree để duy trì $Q$! Bây giờ còn một vấn đề nữa: làm sao tìm được các đoạn giống nhau sao cho $\max/\min$ của chúng đều giống nhau? Dùng ngăn xếp đơn điệu (Monotonic Stack) để duy trì! Duy trì hai ngăn xếp đơn điệu biểu thị $\max/\min$. Khi đó hiển nhiên, các khoảng có hai đầu mút là hai phần tử kề nhau trong ngăn xếp sẽ có cùng $\max/\min$, nên trong lúc duy trì ngăn xếp đơn điệu ta tiện tay cập nhật luôn Segment Tree là được.
 
 Cách duy trì cụ thể xem trong mã nguồn.
 

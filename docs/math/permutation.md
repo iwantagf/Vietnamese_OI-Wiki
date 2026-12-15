@@ -272,7 +272,7 @@ Trong một hoán vị, nếu có một số lớn hơn đứng trước một s
 
 Tổng số nghịch thế xuất hiện trong một hoán vị được gọi là **số nghịch thế** của hoán vị đó. Số nghịch thế của một hoán vị chính là số lần thực hiện phép chuyển vị kề nhau tối thiểu cần thiết để đưa hoán vị đó về dãy tăng dần. Do đó, tính chẵn lẻ của số nghịch thế trùng với tính chẵn lẻ của phép thế tương ứng. Điều này có thể được dùng làm định nghĩa tương đương cho tính chẵn lẻ của phép thế.
 
-Thuật toán tìm số nghịch thế có thể sử dụng [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md#cặp-nghịch-thế) hoặc [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md#cặp-nghịch-thế-toàn-cục-thứ-tự-bộ-phận-2-chiều-toàn-cục), cả hai đều có độ phức tạp thời gian là $O(n\log n)$. Phần giải thích của hai thuật toán xem chi tiết tại các chương tương ứng, dưới đây là cài đặt tham khảo của chúng.
+Thuật toán tìm số nghịch thế có thể sử dụng [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md#cặp-nghịch-thế) hoặc [Fenwick Tree (BIT)](../ds/fenwick.md#cặp-nghịch-thế-toàn-cục-thứ-tự-bộ-phận-2-chiều-toàn-cục), cả hai đều có độ phức tạp thời gian là $O(n\log n)$. Phần giải thích của hai thuật toán xem chi tiết tại các chương tương ứng, dưới đây là cài đặt tham khảo của chúng.
 
 ??? example "Cài đặt tham khảo"
     === "Sắp xếp trộn (Merge Sort)"
@@ -280,14 +280,14 @@ Thuật toán tìm số nghịch thế có thể sử dụng [Sắp xếp trộn
         --8<-- "docs/math/code/permutation/inversion_2.cpp"
         ```
     
-    === "Cây chỉ số nhị phân (Fenwick Tree / BIT)"
+    === "Fenwick Tree (BIT)"
         ```cpp
         --8<-- "docs/math/code/permutation/inversion_1.cpp"
         ```
 
 ### Thứ tự
 
-Các hoán vị có thể so sánh lớn nhỏ với nhau. Vì mỗi ký hiệu một dòng là một chuỗi, nên thứ tự của các hoán vị chính là [thứ tự từ điển](../string/basic.md#thứ-tự-từ-điển) trên chuỗi đó.
+Các hoán vị có thể so sánh lớn nhỏ với nhau. Vì mỗi ký hiệu một dòng là một string, nên thứ tự của các hoán vị chính là [thứ tự từ điển](../string/basic.md#thứ-tự-từ-điển) trên string đó.
 
 Trong thư viện chuẩn C++, tệp tiêu đề `<algorithm>` cung cấp `prev_permutation` và `next_permutation` để lần lượt tìm hoán vị liền trước và liền sau của hoán vị hiện tại theo thứ tự từ điển.
 
@@ -350,7 +350,7 @@ Từ ví dụ trên có thể thấy, thuật toán tìm thứ hạng của mộ
 
 Để giải bài toán ngược lại, tức cho trước thứ hạng và tìm hoán vị tương ứng, chỉ cần thực hiện ngược lại quá trình trên. Tổng các chữ số trong mã Lehmer thu được trong quá trình này chính là số nghịch thế của hoán vị.
 
-Khi cài đặt, điểm mấu chốt là phải tính nhanh được «thứ hạng của một phần tử cho trước trong số các phần tử chưa sử dụng» (khi tìm thứ hạng) và «phần tử có thứ hạng cho trước trong số các phần tử chưa sử dụng» (khi tìm hoán vị). Những thao tác này đều có thể duy trì bằng các cấu trúc dữ liệu như [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md) hoặc [Cây phân đoạn (Segment Tree)](../ds/seg.md). Độ phức tạp thời gian cho cả chiều xuôi và chiều ngược đều là $O(n\log n)$.
+Khi cài đặt, điểm mấu chốt là phải tính nhanh được «thứ hạng của một phần tử cho trước trong số các phần tử chưa sử dụng» (khi tìm thứ hạng) và «phần tử có thứ hạng cho trước trong số các phần tử chưa sử dụng» (khi tìm hoán vị). Những thao tác này đều có thể duy trì bằng các cấu trúc dữ liệu như [Fenwick Tree (BIT)](../ds/fenwick.md) hoặc [Segment Tree](../ds/seg.md). Độ phức tạp thời gian cho cả chiều xuôi và chiều ngược đều là $O(n\log n)$.
 
 ??? example "Cài đặt tham khảo"
     === "Tìm thứ hạng của hoán vị cho trước"

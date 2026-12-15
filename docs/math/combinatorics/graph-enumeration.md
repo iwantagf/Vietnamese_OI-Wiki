@@ -228,7 +228,7 @@ $$
 
 ## Công thức Riddell
 
-Cách dùng $\exp$ trên EGF như trên đôi khi được gọi là công thức Riddell cho đồ thị có nhãn (Riddell's formula for labeled graphs), còn [biến đổi Euler](../poly/symbolic-method.md#phép-dựng-multiset-của-tập-hợp) của hàm sinh đôi khi được gọi là công thức Riddell cho đồ thị không nhãn (Riddell's formula for unlabeled graphs). Khái niệm sau xuất hiện sớm nhất trong nghiên cứu của Euler về số phân hoạch; ngoài việc giải quyết các bài toán đếm đồ thị, nó còn xuất hiện trong bài toán cái túi không giới hạn (Unbounded Knapsack).
+Cách dùng $\exp$ trên EGF như trên đôi khi được gọi là công thức Riddell cho đồ thị có nhãn (Riddell's formula for labeled graphs), còn [biến đổi Euler](../poly/symbolic-method.md#phép-dựng-multiset-của-tập-hợp) của hàm sinh đôi khi được gọi là công thức Riddell cho đồ thị không nhãn (Riddell's formula for unlabeled graphs). Khái niệm sau xuất hiện sớm nhất trong nghiên cứu của Euler về số phân hoạch; ngoài việc giải quyết các bài toán đếm đồ thị, nó còn xuất hiện trong bài toán Knapsack không giới hạn (Unbounded Knapsack).
 
 Với dãy số $a_i$ cho trước và OGF tương ứng $A(x)$, định nghĩa biến đổi Euler của $A(x)$ là:
 

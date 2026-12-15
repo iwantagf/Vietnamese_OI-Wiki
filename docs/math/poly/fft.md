@@ -2,7 +2,7 @@ author: H-J-Granger, ranwen, abc1763613206, Ahacad, Allenyou1126, AndrewWayne, A
 
 Kiến thức tiên quyết: [Số phức](../complex.md).
 
-Bài viết này sẽ giới thiệu một thuật toán hỗ trợ tính tích của hai đa thức bậc $n$ trong thời gian $O(n\log n)$, hiệu quả hơn so với thuật toán ngây thơ $O(n^2)$. Vì phép nhân hai số nguyên cũng có thể được xem như phép nhân đa thức, thuật toán này cũng có thể tăng tốc phép nhân số nguyên lớn.
+Bài viết này sẽ giới thiệu một thuật toán hỗ trợ tính tích của hai đa thức bậc $n$ trong thời gian $O(n\log n)$, hiệu quả hơn so với thuật toán naive $O(n^2)$. Vì phép nhân hai số nguyên cũng có thể được xem như phép nhân đa thức, thuật toán này cũng có thể tăng tốc phép nhân số nguyên lớn.
 
 ## Giới thiệu
 
@@ -24,7 +24,7 @@ C ={}& A \times B \\
 \end{aligned}
 $$
 
-Rõ ràng, hệ số $c_i$ của đa thức $C$ thỏa mãn $c_i = \sum_{j = 0}^i a_j b_{i - j}$. Trong thuật toán ngây thơ này, độ phức tạp thời gian để tính mỗi số hạng là $O(n)$, có tổng cộng $O(n)$ số hạng, nên độ phức tạp thời gian là $O(n^2)$.
+Rõ ràng, hệ số $c_i$ của đa thức $C$ thỏa mãn $c_i = \sum_{j = 0}^i a_j b_{i - j}$. Trong thuật toán naive này, độ phức tạp thời gian để tính mỗi số hạng là $O(n)$, có tổng cộng $O(n)$ số hạng, nên độ phức tạp thời gian là $O(n^2)$.
 
 Liệu có thể giảm độ phức tạp thời gian xuống không? Sử dụng Biến đổi Fourier nhanh (FFT), ta có thể giảm xuống còn $O(n \log n)$.
 

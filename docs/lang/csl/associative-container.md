@@ -47,7 +47,7 @@ Trong các iterator liệt kê ở trên, những iterator có chứa chữ cái
 ???+ warning "Độ phức tạp thời gian của `nth_element`"
     `set` không cung cấp sẵn `nth_element`. Việc sử dụng `nth_element` trong thư viện `algorithm` để tìm phần tử lớn thứ $k$ có độ phức tạp thời gian là $O(n)$.
     
-    Nếu cần cài đặt chức năng tìm phần tử lớn thứ $k$ trong $O(\log n)$ của cây nhị phân cân bằng, bạn cần tự viết tay cây nhị phân cân bằng hoặc Cây phân đoạn trọng số (Weight Segment Tree), hoặc chọn sử dụng cây nhị phân cân bằng trong thư viện `pb_ds`.
+    Nếu cần cài đặt chức năng tìm phần tử lớn thứ $k$ trong $O(\log n)$ của cây nhị phân cân bằng, bạn cần tự viết tay cây nhị phân cân bằng hoặc Segment Tree trọng số (Weight Segment Tree), hoặc chọn sử dụng cây nhị phân cân bằng trong thư viện `pb_ds`.
 
 ### Ví dụ sử dụng
 
@@ -122,7 +122,7 @@ Trong `map` sẽ không tồn tại các phần tử có khóa giống nhau, cò
 
 #### Sử dụng `map` để lưu trữ trạng thái phức tạp
 
-Trong quá trình tìm kiếm, đôi khi chúng ta cần lưu trữ một số trạng thái khá phức tạp (như tọa độ, các giá trị không thể rời rạc hóa, chuỗi ký tự, v.v.) cùng với đáp án liên quan đến chúng (như số bước tối thiểu để đạt tới trạng thái này). `map` có thể dùng để thực hiện chức năng này. Trong đó, khóa là trạng thái, còn giá trị là đáp án tương ứng. Ví dụ dưới đây minh họa cách sử dụng `map` để lưu trữ trạng thái được biểu diễn bằng `string`.
+Trong quá trình tìm kiếm, đôi khi chúng ta cần lưu trữ một số trạng thái khá phức tạp (như tọa độ, các giá trị không thể rời rạc hóa, string, v.v.) cùng với đáp án liên quan đến chúng (như số bước tối thiểu để đạt tới trạng thái này). `map` có thể dùng để thực hiện chức năng này. Trong đó, khóa là trạng thái, còn giá trị là đáp án tương ứng. Ví dụ dưới đây minh họa cách sử dụng `map` để lưu trữ trạng thái được biểu diễn bằng `string`.
 
 ```cpp
 // Lưu trữ trạng thái và đáp án tương ứng

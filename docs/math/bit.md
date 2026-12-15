@@ -132,7 +132,7 @@ Ta có thể cài đặt dịch vòng bằng đoạn mã sau:
 
 Thao tác bit thường có ba công dụng:
 
-1.  Thực hiện hiệu quả một số phép toán, thay thế các cách làm kém hiệu quả khác. Xem [Tối ưu hóa trình biên dịch #Giảm độ mạnh phép toán](../lang/optimizations.md#giảm-độ-mạnh-phép-toán-strength-reduction).
+1.  Thực hiện hiệu quả một số phép toán, thay thế các cách làm kém hiệu quả khác. Xem [Strength Reduction](../lang/optimizations.md#giảm-độ-mạnh-phép-toán-strength-reduction).
 2.  [Biểu diễn tập hợp](./binary-set.md) (thường dùng trong [Quy hoạch động trạng thái](../dp/state.md)).
 3.  Bản thân đề bài yêu cầu thực hiện thao tác bit.
 

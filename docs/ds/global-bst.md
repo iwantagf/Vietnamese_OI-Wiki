@@ -143,7 +143,7 @@ Ngoài ra, đối với thao tác trên cây con, tức là phải xét cả cá
 
 ## Bài tập ví dụ
 
-??? note "[P4751 【Mẫu】"DP động" & Phân rã cây động (Bản nâng cao)](https://www.luogu.com.cn/problem/P4751)"
+??? note "[P4751 【Mẫu】"Dynamic DP" & Phân rã cây động (Bản nâng cao)](https://www.luogu.com.cn/problem/P4751)"
     ```cpp
     #include <algorithm>
     #include <cstdio>

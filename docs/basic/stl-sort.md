@@ -136,7 +136,7 @@ Chọn ra `k` phần tử đứng đầu nhất theo thứ tự sắp xếp củ
 
 Nguyên lý:
 
-Ý tưởng của `std::partial_sort` là: thực hiện thao tác `make_heap()` lên đoạn `[first, mid)` trong container ban đầu để dựng một max-heap, sau đó so sánh từng phần tử trong `[mid, last)` với `first`, đảm bảo phần tử tại `first` là giá trị lớn nhất trong heap. Nếu phần tử đang xét nhỏ hơn giá trị lớn nhất đó, thì hoán đổi vị trí hai phần tử và điều chỉnh lại các phần tử trong `[first, mid)` để duy trì tính chất max-heap. Sau khi so sánh xong, thực hiện một lần sắp xếp vun đống `sort_heap()` lên các phần tử trong `[first, mid)` để sắp xếp chúng theo thứ tự tăng dần. Chú ý rằng thứ tự heap và thứ tự tăng dần là khác nhau.
+Ý tưởng của `std::partial_sort` là: thực hiện thao tác `make_heap()` lên đoạn `[first, mid)` trong container ban đầu để dựng một max-heap, sau đó so sánh từng phần tử trong `[mid, last)` với `first`, đảm bảo phần tử tại `first` là giá trị lớn nhất trong heap. Nếu phần tử đang xét nhỏ hơn giá trị lớn nhất đó, thì hoán đổi vị trí hai phần tử và điều chỉnh lại các phần tử trong `[first, mid)` để duy trì tính chất max-heap. Sau khi so sánh xong, thực hiện một lần Heap Sort `sort_heap()` lên các phần tử trong `[first, mid)` để sắp xếp chúng theo thứ tự tăng dần. Chú ý rằng thứ tự heap và thứ tự tăng dần là khác nhau.
 
 ## Tự định nghĩa phép so sánh
 

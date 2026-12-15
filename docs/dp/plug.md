@@ -73,7 +73,7 @@ Quan sát thấy công thức cho trường hợp không đặt và đặt dọc
 
 ### Thuật ngữ
 
-Giai đoạn (Stage): Thứ tự thực thi của quy hoạch động, kết quả của giai đoạn sau chỉ phụ thuộc vào kết quả của giai đoạn trước (tính không hậu hiệu). Nhiều bài toán DP có nhiều cách chia giai đoạn. Ví dụ trong bài toán cái túi, ta thường có thể chia giai đoạn theo từng vật phẩm hoặc theo dung lượng túi (tùy xem vòng lặp ngoài duyệt gì trước). Còn trong bài toán phủ domino, ta có thể chia giai đoạn theo đặc trưng như hàng, cột, từng ô hoặc đường chéo.
+Giai đoạn (Stage): Thứ tự thực thi của quy hoạch động, kết quả của giai đoạn sau chỉ phụ thuộc vào kết quả của giai đoạn trước (tính không hậu hiệu). Nhiều bài toán DP có nhiều cách chia giai đoạn. Ví dụ trong bài toán Knapsack, ta thường có thể chia giai đoạn theo từng vật phẩm hoặc theo dung lượng túi (tùy xem vòng lặp ngoài duyệt gì trước). Còn trong bài toán phủ domino, ta có thể chia giai đoạn theo đặc trưng như hàng, cột, từng ô hoặc đường chéo.
 
 Đường bao (Contour line): Đường phân cách giữa các trạng thái đã quyết định và các trạng thái chưa quyết định.
 

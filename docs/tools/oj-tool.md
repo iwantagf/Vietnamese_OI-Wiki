@@ -86,7 +86,7 @@ Mở bảng xếp hạng bằng trình duyệt để xem thứ hạng.
 
 3.  Làm thế nào để thêm một bộ dữ liệu kiểm thử mới
 
-    Tạo thêm hai tệp dữ liệu kiểm thử mới là `inK.txt` và `ansK.txt` (K là chuỗi gồm các chữ số 0\~9).
+    Tạo thêm hai tệp dữ liệu kiểm thử mới là `inK.txt` và `ansK.txt` (K là string gồm các chữ số 0\~9).
 
 4.  Làm thế nào để bật tính năng tự động hoàn thành lệnh bằng phím Tab trong terminal
 

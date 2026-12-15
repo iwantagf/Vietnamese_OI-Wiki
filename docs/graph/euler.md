@@ -83,7 +83,7 @@ Nếu cần xuất ra đường đi Euler hoặc chu trình Euler có thứ tự
 
 Đồ thị Euler có hướng có thể dùng trong giải mã máy tính.
 
-Giả sử có $m$ chữ cái, ta muốn tạo một đĩa tròn có $m^n$ hình quạt, trên mỗi hình quạt đặt một chữ cái, sao cho cứ $n$ vị trí liên tiếp trên đĩa tròn tương ứng với một xâu ký hiệu độ dài $n$. Sau khi quay một vòng ($m^n$ lần), ta thu được $m^n$ xâu ký hiệu khác nhau độ dài $n$ tạo bởi $m$ chữ cái.
+Giả sử có $m$ chữ cái, ta muốn tạo một đĩa tròn có $m^n$ hình quạt, trên mỗi hình quạt đặt một chữ cái, sao cho cứ $n$ vị trí liên tiếp trên đĩa tròn tương ứng với một string ký hiệu độ dài $n$. Sau khi quay một vòng ($m^n$ lần), ta thu được $m^n$ string ký hiệu khác nhau độ dài $n$ tạo bởi $m$ chữ cái.
 
 ![](images/euler1.svg)
 

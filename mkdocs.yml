@@ -148,7 +148,7 @@ nav:
       - Sắp xếp cơ số (Radix Sort): basic/radix-sort.md
       - Sắp xếp nhanh (Quick Sort): basic/quick-sort.md
       - Sắp xếp trộn (Merge Sort): basic/merge-sort.md
-      - Sắp xếp vun đống (Heap Sort): basic/heap-sort.md
+      - Heap Sort: basic/heap-sort.md
       - Sắp xếp thùng (Bucket Sort): basic/bucket-sort.md
       - Shell Sort: basic/shell-sort.md
       - Tournament Sort: basic/tournament-sort.md
@@ -157,8 +157,8 @@ nav:
       - Ứng dụng sắp xếp: basic/use-of-sort.md
     - Mảng cộng dồn & Mảng hiệu: basic/prefix-sum.md
     - Tìm kiếm nhị phân: basic/binary.md
-    - Nâng nhị phân (Binary Lifting): basic/binary-lifting.md
-    - Thuật toán dựng hình (Constructive): basic/construction.md
+    - Binary Lifting: basic/binary-lifting.md
+    - Constructive Algorithms: basic/construction.md
   - Tìm kiếm:
     - Tổng quan tìm kiếm: search/index.md
     - DFS (Tìm kiếm): search/dfs.md
@@ -176,19 +176,19 @@ nav:
     - Tổng quan Quy hoạch động: dp/index.md
     - Cơ bản về Quy hoạch động: dp/basic.md
     - Đệ quy có nhớ: dp/memo.md
-    - DP ba lô (Knapsack):
-      - DP ba lô cơ bản: dp/knapsack/basic.md
-      - DP ba lô nâng cao: dp/knapsack/advanced.md
+    - DP Knapsack:
+      - DP Knapsack cơ bản: dp/knapsack/basic.md
+      - DP Knapsack nâng cao: dp/knapsack/advanced.md
     - DP trên đoạn: dp/interval.md
     - DP trên DAG: dp/dag.md
     - DP trên cây: dp/tree.md
-    - DP trạng thái (Bitmask DP): dp/state.md
-    - DP chữ số (Digit DP): dp/number.md
-    - DP đường bao (Plug DP): dp/plug.md
+    - Bitmask DP: dp/state.md
+    - Digit DP: dp/number.md
+    - Plug DP: dp/plug.md
     - DP đếm: dp/count.md
-    - DP động (Dynamic DP): dp/dynamic.md
+    - Dynamic DP: dp/dynamic.md
     - DP xác suất: dp/probability.md
-    - DP lồng DP (DP of DP): dp/dp-of-dp.md
+    - DP of DP: dp/dp-of-dp.md
     - Tối ưu Quy hoạch động:
       - Tổng quan tối ưu DP: dp/opt/dp-opt.md
       - Tối ưu Hàng đợi đơn điệu / Ngăn xếp đơn điệu: dp/opt/monotonic-queue-stack.md
@@ -197,12 +197,12 @@ nav:
       - Tối ưu Slope Trick: dp/opt/slope-trick.md
       - WQS Binary Search: dp/opt/wqs-binary-search.md
       - Tối ưu thiết kế trạng thái: dp/opt/state.md
-  - Chuỗi:
-    - Tổng quan thuật toán chuỗi: string/index.md
-    - Cơ bản về chuỗi: string/basic.md
+  - String:
+    - Tổng quan thuật toán string: string/index.md
+    - Cơ bản về string: string/basic.md
     - Hàm thư viện chuẩn: string/lib-func.md
-    - So khớp chuỗi: string/match.md
-    - Hash chuỗi: string/hash.md
+    - String Matching: string/match.md
+    - String Hashing: string/hash.md
     - Trie: string/trie.md
     - Hàm tiền tố & Thuật toán KMP: string/kmp.md
     - Thuật toán Boyer–Moore: string/bm.md
@@ -354,7 +354,7 @@ nav:
     - DSU (Disjoint Set Union):
       - DSU: ds/dsu.md
       - Độ phức tạp của DSU: ds/dsu-complexity.md
-    - Heap (Đống):
+    - Heap:
       - Giới thiệu Heap: ds/heap.md
       - Heap nhị phân: ds/binary-heap.md
       - Pairing Heap: ds/pairing-heap.md
@@ -390,8 +390,8 @@ nav:
       - Left-Leaning Red-Black Tree: ds/llrbt.md
       - AA Tree: ds/aa-tree.md
     - Skip List: ds/skiplist.md
-    - Cấu trúc dữ liệu bền bỉ (Persistent):
-      - Giới thiệu cấu trúc dữ liệu bền bỉ: ds/persistent.md
+    - Cấu trúc dữ liệu persistent:
+      - Giới thiệu về persistence: ds/persistent.md
       - Persistent Segment Tree: ds/persistent-seg.md
       - Persistent Block Array: ds/persistent-block-array.md
       - Persistent Balanced Tree: ds/persistent-balanced.md
@@ -479,7 +479,7 @@ nav:
     - Định lý Matrix-Tree: graph/matrix-tree.md
     - Bổ đề LGV: graph/lgv.md
     - Thuật toán tìm Clique lớn nhất: graph/max-clique.md
-    - Cây thống trị (Dominator Tree): graph/dominator-tree.md
+    - Dominator Tree: graph/dominator-tree.md
     - Bước đi ngẫu nhiên trên đồ thị: graph/graph-random-walk.md
   - Hình học tính toán:
     - Tổng quan Hình học tính toán: geometry/index.md
@@ -487,10 +487,10 @@ nav:
     - Hình học 3D cơ bản: geometry/3d.md
     - Khoảng cách: geometry/distance.md
     - Định lý Pick: geometry/pick.md
-    - Tam giác phân (Triangulation): geometry/triangulation.md
+    - Triangulation: geometry/triangulation.md
     - Bao lồi: geometry/convex-hull.md
     - Đường quét (Sweep Line): geometry/scanning.md
-    - Thước kẹp xoay (Rotating Calipers): geometry/rotating-calipers.md
+    - Rotating Calipers: geometry/rotating-calipers.md
     - Giao nửa mặt phẳng: geometry/half-plane.md
     - Cặp điểm gần nhất trên mặt phẳng: geometry/nearest-points.md
     - Phương pháp gia tăng ngẫu nhiên: geometry/random-incremental.md
@@ -518,9 +518,9 @@ nav:
       - Hàm ngẫu nhiên: misc/random.md
       - Kỹ thuật ngẫu nhiên hóa: misc/rand-technique.md
       - Thuật toán leo đồi (Hill Climbing): misc/hill-climbing.md
-      - Luyện kim (Simulated Annealing): misc/simulated-annealing.md
+      - Simulated Annealing: misc/simulated-annealing.md
     - Phương pháp đường treo (Hoverline): misc/hoverline.md
-    - Ôtômat hữu hạn (FSM): misc/fsm.md
+    - Finite State Machine (FSM): misc/fsm.md
     - Cơ sở lý thuyết tính toán: misc/cc-basic.md
     - Thứ tự byte (Endianness): misc/endianness.md
     - Bài toán Josephus: misc/josephus.md
@@ -585,6 +585,9 @@ plugins:
 hooks:
   - hooks/on_env.py
 
+watch:
+  - mkdocs-material/material/templates/assets
+
 # Customization
 extra:
   copyright: '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> &amp; <a href="https://github.com/zTrix/sata-license">SATA</a>'
@@ -594,7 +597,7 @@ extra:
 
 extra_javascript:
   - '_static/js/math-csr.js?math-csr'
-  - 'assets/vendor/mathjax/tex-mml-chtml.js?math-csr'
+  - 'assets/vendor/mathjax/tex-mml-svg.js?math-csr'
 
 extra_css:
   - '_static/css/extra.css?v=16'
@@ -604,6 +607,7 @@ markdown_extensions:
   - document-offsets-injection:
       # debug: true
   - admonition
+  - attr_list
   - def_list
   - footnotes
   - meta

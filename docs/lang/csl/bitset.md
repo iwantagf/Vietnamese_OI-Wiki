@@ -48,7 +48,7 @@ std::bitset<1000> bs;  // a bitset with 1000 bits
 
 -   `bitset()`: mọi bit đều là `false`.
 -   `bitset(unsigned long val)`: thiết lập thành dạng nhị phân của `val`.
--   `bitset(const string& str)`: thiết lập thành xâu $01$ `str`.
+-   `bitset(const string& str)`: thiết lập thành string $01$ `str`.
 
 ### Toán tử
 
@@ -78,7 +78,7 @@ Ngoài ra, `bitset` còn hỗ trợ luồng nhập xuất (stream IO) của C++,
     2.  `reset(pos)`: đặt một bit nào đó thành `false`. Tương đương với `set(pos, false)`.
 -   1.  `flip()`: đảo ngược từng bit. ($0\leftrightarrow1$, tương đương với việc XOR với một `bitset` toàn bit $1$)
     2.  `flip(pos)`: đảo ngược một bit nào đó.
--   `to_string()`: trả về biểu diễn dạng xâu ký tự sau khi chuyển đổi.
+-   `to_string()`: trả về biểu diễn dạng string sau khi chuyển đổi.
 -   `to_ulong()`: trả về biểu diễn dạng `unsigned long` sau khi chuyển đổi (`long` trên hệ thống NT và POSIX 32-bit giống với `int`, trên hệ thống POSIX 64-bit giống với `long long`).
 -   `to_ullong()`: (từ **C++11** trở đi) trả về biểu diễn dạng `unsigned long long` sau khi chuyển đổi.
 

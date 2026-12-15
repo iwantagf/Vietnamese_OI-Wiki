@@ -95,7 +95,7 @@ Trong đó, `%d` biểu thị biến được đọc/xuất là số nguyên có
 
 Tương tự:
 
-1.  `%s` biểu thị xâu ký tự (string).
+1.  `%s` biểu thị string.
 2.  `%c` biểu thị ký tự (`char`).
 3.  `%lf` biểu thị số thực dấu phẩy động độ chính xác kép (`double`).
 4.  `%lld` biểu thị số nguyên dài (`long long`). Tùy theo hệ thống khác nhau, cũng có thể là `%I64d`.
@@ -118,7 +118,7 @@ Ngoài các đặc tả kiểu dữ liệu, còn có một số cách kiểm so�
 ??? note "`\n` là gì?"
     `\n` là một loại **ký tự thoát (escape character)**, biểu thị xuống dòng.
     
-    Ký tự thoát được dùng để biểu diễn một số ký tự không thể nhập trực tiếp, chẳng hạn như ký tự xuống dòng không thể nhập trực tiếp do không thể xuống dòng trong hằng xâu (string literal), dấu ngoặc kép không thể nhập trực tiếp do có ý nghĩa đặc biệt, hoặc dấu gạch chéo ngược do dùng để biểu thị ký tự thoát.
+    Ký tự thoát được dùng để biểu diễn một số ký tự không thể nhập trực tiếp, chẳng hạn như ký tự xuống dòng không thể nhập trực tiếp do không thể xuống dòng trong hằng string (string literal), dấu ngoặc kép không thể nhập trực tiếp do có ý nghĩa đặc biệt, hoặc dấu gạch chéo ngược do dùng để biểu thị ký tự thoát.
     
     Các ký tự thoát thường dùng gồm:
     
@@ -128,14 +128,14 @@ Ngoài các đặc tả kiểu dữ liệu, còn có một số cách kiểm so�
     
     3.  `\"` biểu thị `"`.
     
-    4.  `\0` biểu thị ký tự rỗng (null character), dùng để đánh dấu kết thúc của xâu kiểu C.
+    4.  `\0` biểu thị ký tự rỗng (null character), dùng để đánh dấu kết thúc của string kiểu C.
     
-    5.  `\r` biểu thị ký tự về đầu dòng (carriage return). Trong Linux ký tự xuống dòng là `\n`, còn trong Windows ký tự xuống dòng là `\r\n`. Trong OI, nếu khi xuất cần xuống dòng thì chỉ cần dùng `\n`. Nhưng khi đọc từng ký tự một, cần chú ý vấn đề mà ký tự xuống dòng có thể gây ra. Ví dụ, `gets` coi `\n` là kết thúc xâu; khi đó nếu ký tự xuống dòng là `\r\n`, `\r` sẽ bị giữ lại ở cuối xâu.
+    5.  `\r` biểu thị ký tự về đầu dòng (carriage return). Trong Linux ký tự xuống dòng là `\n`, còn trong Windows ký tự xuống dòng là `\r\n`. Trong OI, nếu khi xuất cần xuống dòng thì chỉ cần dùng `\n`. Nhưng khi đọc từng ký tự một, cần chú ý vấn đề mà ký tự xuống dòng có thể gây ra. Ví dụ, `gets` coi `\n` là kết thúc string; khi đó nếu ký tự xuống dòng là `\r\n`, `\r` sẽ bị giữ lại ở cuối string.
     
-    6.  Đặc biệt, `%%` biểu thị `%`, chỉ có thể dùng trong `printf` hoặc `scanf`; trong các hằng xâu khác chỉ cần dùng trực tiếp `%` là được.
+    6.  Đặc biệt, `%%` biểu thị `%`, chỉ có thể dùng trong `printf` hoặc `scanf`; trong các hằng string khác chỉ cần dùng trực tiếp `%` là được.
     
     ??? note "Hằng (literal) là gì?"
-        "Hằng" (literal) là một đoạn chương trình đóng vai trò trực tiếp như một giá trị trong mã nguồn, ví dụ `3` là một hằng `int`, `'c'` là một hằng `char`. `"hello world"` trong chương trình chúng ta viết ở trên cũng là một hằng xâu (string literal).
+        "Hằng" (literal) là một đoạn chương trình đóng vai trò trực tiếp như một giá trị trong mã nguồn, ví dụ `3` là một hằng `int`, `'c'` là một hằng `char`. `"hello world"` trong chương trình chúng ta viết ở trên cũng là một hằng string (string literal).
         
         Những hằng không được giải thích và không rõ nguyên do còn được gọi là "số ma thuật" (magic number); nếu mã nguồn cần cho người khác đọc thì rất không khuyến khích cách viết này.
 
@@ -143,9 +143,9 @@ Ngoài các đặc tả kiểu dữ liệu, còn có một số cách kiểm so�
 
 ### Ký tự khoảng trắng trong C++
 
-Trong C++, mọi ký tự khoảng trắng (dấu cách, tab, xuống dòng), dù là nhiều ký tự hay một ký tự, đều được xử lý theo cùng một cách. (Tất nhiên, những khoảng trắng nằm trong dấu ngoặc kép được xem là một phần của xâu thì không tính.)
+Trong C++, mọi ký tự khoảng trắng (dấu cách, tab, xuống dòng), dù là nhiều ký tự hay một ký tự, đều được xử lý theo cùng một cách. (Tất nhiên, những khoảng trắng nằm trong dấu ngoặc kép được xem là một phần của string thì không tính.)
 
-Do đó, bạn có thể tự do sử dụng bất kỳ phong cách viết mã nào (ngoại trừ chú thích trên một dòng, hằng xâu và chỉ thị tiền xử lý bắt buộc phải nằm trên một dòng đơn), ví dụ:
+Do đó, bạn có thể tự do sử dụng bất kỳ phong cách viết mã nào (ngoại trừ chú thích trên một dòng, hằng string và chỉ thị tiền xử lý bắt buộc phải nằm trên một dòng đơn), ví dụ:
 
 ```cpp
 --8<-- "docs/lang/code/basic/basic_1.cpp:main"

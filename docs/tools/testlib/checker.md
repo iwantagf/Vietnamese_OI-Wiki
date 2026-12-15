@@ -253,7 +253,7 @@ Một số checker thường dùng gồm:
 
 -   ncmp: so sánh các số nguyên 64-bit theo thứ tự.
 -   rcmp4: so sánh các số thực theo thứ tự, sai số tối đa chấp nhận được (sai số tuyệt đối hoặc sai số tương đối) không vượt quá $10^{-4}$ (ngoài ra còn có rcmp6, rcmp9, v.v. với các mức yêu cầu độ chính xác khác nhau, cách dùng tương tự rcmp4).
--   wcmp: so sánh các chuỗi ký tự theo thứ tự (không chứa khoảng trắng, ký tự xuống dòng hoặc các ký tự trắng khác).
+-   wcmp: so sánh các string theo thứ tự (không chứa khoảng trắng, ký tự xuống dòng hoặc các ký tự trắng khác).
 -   yesno: so sánh YES và NO, không phân biệt chữ hoa chữ thường.
 
     **Bài viết này chủ yếu được dịch từ [Checkers with testlib.h - Codeforces](https://codeforces.com/blog/entry/18431). Kho lưu trữ GitHub của `testlib.h` là [MikeMirzayanov/testlib](https://github.com/MikeMirzayanov/testlib).**

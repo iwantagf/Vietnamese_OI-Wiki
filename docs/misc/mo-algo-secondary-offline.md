@@ -28,7 +28,7 @@ Ta dùng $f(x, r)$ để biểu thị số lượng phần tử lớn hơn $a_x$
 
 Tương tự, lượng thay đổi khi thu hẹp $[l, r]$ về $[l, r - 1]$ có thể viết thành $-f(r, r - 1) + f(r, l - 1)$; khi mở rộng $[l, r]$ thành $[l - 1, r]$ có thể viết thành $g(l - 1, r) - g(l - 1, l - 2)$; khi thu hẹp $[l, r]$ về $[l + 1, r]$ có thể viết thành $- g(l, r) + g(l, l - 1)$.
 
-Đối với các số hạng $f(x, x - 1)$ và $g(x, x - 1)$ trong các công thức trên, ta có thể tiền xử lý trong thời gian $O(n \log n)$ bằng Cây chỉ số nhị phân (Fenwick Tree / BIT); còn đối với các số hạng $f(x, p)$ và $g(x, p)$ còn lại, ta lưu ngoại tuyến $x$ vào vị trí $p$ để xử lý hàng loạt.
+Đối với các số hạng $f(x, x - 1)$ và $g(x, x - 1)$ trong các công thức trên, ta có thể tiền xử lý trong thời gian $O(n \log n)$ bằng Fenwick Tree (BIT); còn đối với các số hạng $f(x, p)$ và $g(x, p)$ còn lại, ta lưu ngoại tuyến $x$ vào vị trí $p$ để xử lý hàng loạt.
 
 Ở đây có một mẹo tối ưu bộ nhớ: ta nhận thấy khi xử lý mỗi truy vấn, các $x$ được lưu ngoại tuyến tại $p$ tạo thành một đoạn liên tiếp, vì vậy ta không cần lưu từng bước di chuyển một mà chỉ cần lưu cả đoạn được điều chỉnh là đủ. Nhờ đó, độ phức tạp bộ nhớ giảm từ tổng số lần di chuyển $O(n\sqrt{m})$ xuống còn số lượng truy vấn $O(m)$.
 

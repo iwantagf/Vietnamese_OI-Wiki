@@ -1,12 +1,12 @@
-Trang này sẽ giới thiệu ngắn gọn về sắp xếp vun đống (Heapsort).
+Trang này sẽ giới thiệu ngắn gọn về Heap Sort.
 
 ## Định nghĩa
 
-Sắp xếp vun đống (Heapsort) là một thuật toán sắp xếp được thiết kế dựa trên [Heap nhị phân](../ds/binary-heap.md). Cấu trúc dữ liệu phù hợp cho sắp xếp vun đống là mảng.
+Heap Sort là một thuật toán sắp xếp được thiết kế dựa trên [Heap nhị phân](../ds/binary-heap.md). Cấu trúc dữ liệu phù hợp cho Heap Sort là mảng.
 
 ## Quá trình
 
-Bản chất của sắp xếp vun đống là thuật toán sắp xếp chọn (Selection Sort) được xây dựng trên cấu trúc dữ liệu heap.
+Bản chất của Heap Sort là thuật toán sắp xếp chọn (Selection Sort) được xây dựng trên cấu trúc dữ liệu heap.
 
 ### Sắp xếp
 
@@ -32,11 +32,11 @@ iRightChild(i) = 2 * i + 2;
 
 ### Tính ổn định
 
-Tương tự như sắp xếp chọn, việc hoán đổi trong sắp xếp vun đống có thể làm thay đổi thứ tự tương đối của các phần tử bằng nhau, do đó đây là một thuật toán sắp xếp không ổn định.
+Tương tự như sắp xếp chọn, việc hoán đổi trong Heap Sort có thể làm thay đổi thứ tự tương đối của các phần tử bằng nhau, do đó đây là một thuật toán sắp xếp không ổn định.
 
 ### Độ phức tạp thời gian
 
-Độ phức tạp thời gian trong trường hợp xấu nhất của sắp xếp vun đống là $O(n\log n)$.
+Độ phức tạp thời gian trong trường hợp xấu nhất của Heap Sort là $O(n\log n)$.
 
 ### Độ phức tạp không gian
 
@@ -56,4 +56,4 @@ Vì có thể xây dựng heap trực tiếp trên mảng đầu vào nên đây
 
 ## Liên kết ngoài
 
--   [Sắp xếp vun đống - Wikipedia, bách khoa toàn thư mở](https://zh.wikipedia.org/wiki/%E5%A0%86%E6%8E%92%E5%BA%8F)
+-   [Heap Sort - Wikipedia, bách khoa toàn thư mở](https://zh.wikipedia.org/wiki/%E5%A0%86%E6%8E%92%E5%BA%8F)

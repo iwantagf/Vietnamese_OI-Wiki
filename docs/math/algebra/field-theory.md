@@ -714,7 +714,7 @@ $$
 \frac1n\sum_{d\mid n}\mu(d)q^{n/d}
 $$
 
-đa thức monic bất khả quy bậc $n$. Đây chính là số lượng vòng cổ phi tuần hoàn độ dài $n$ có thể xâu từ các hạt có $q$ màu khi không tính phép xoay ([Chứng minh](../combinatorics/polya.md#nhóm-cyclic)), nên còn được gọi là đa thức vòng cổ (necklace polynomial).
+đa thức monic bất khả quy bậc $n$. Đây chính là số lượng vòng cổ phi tuần hoàn độ dài $n$ có thể string từ các hạt có $q$ màu khi không tính phép xoay ([Chứng minh](../combinatorics/polya.md#nhóm-cyclic)), nên còn được gọi là đa thức vòng cổ (necklace polynomial).
 
 ???+ note "Định lý"
     Trên trường hữu hạn $\mathbf F_q$ tồn tại đa thức bất khả quy với bậc tùy ý.
@@ -733,14 +733,14 @@ Mặc dù đa thức bất khả quy rất quan trọng đối với việc cài
 
 ### Cài đặt tham khảo
 
-Phần này cung cấp một cài đặt ngây thơ cho trường hữu hạn, chỉ mang tính chất tham khảo. Trong code có cài đặt phương pháp sinh ngẫu nhiên đa thức bất khả quy.
+Phần này cung cấp một cài đặt naive cho trường hữu hạn, chỉ mang tính chất tham khảo. Trong code có cài đặt phương pháp sinh ngẫu nhiên đa thức bất khả quy.
 
 ??? example "Cài đặt tham khảo"
     ```cpp
     --8<-- "docs/math/code/finite-field/finite-field_1.cpp"
     ```
 
-Trong mật mã học, loại được sử dụng nhiều nhất là trường hữu hạn có đặc số $2$. Đối với loại trường hữu hạn này, có thể lưu trữ các phần tử trong trường dưới dạng xâu nhị phân 01, và dùng các phép toán thao tác bit để cài đặt các phép toán trong trường.
+Trong mật mã học, loại được sử dụng nhiều nhất là trường hữu hạn có đặc số $2$. Đối với loại trường hữu hạn này, có thể lưu trữ các phần tử trong trường dưới dạng string nhị phân 01, và dùng các phép toán thao tác bit để cài đặt các phép toán trong trường.
 
 ## Ứng dụng
 

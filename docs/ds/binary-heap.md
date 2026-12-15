@@ -127,7 +127,7 @@ Nếu là điều kiện mạnh như sắp xếp thì khó nói được.
 
 Bài toán này có thể trừu tượng hóa thêm thành: duy trì động phần tử lớn thứ $k$ trên một dãy, giá trị $k$ có thể thay đổi.
 
-Dạng bài toán này có thể giải quyết bằng **Cặp Heap đối đỉnh** (có thể tránh được sự rườm rà khi viết Cây phân đoạn theo giá trị hay BST).
+Dạng bài toán này có thể giải quyết bằng **Cặp Heap đối đỉnh** (có thể tránh được sự rườm rà khi viết Segment Tree theo giá trị hay BST).
 
 Cặp Heap đối đỉnh gồm một Max-Heap và một Min-Heap; Min-Heap duy trì các giá trị lớn tức $k$ giá trị lớn nhất (bao gồm cả giá trị lớn thứ $k$), Max-Heap duy trì các giá trị nhỏ tức các số còn lại nhỏ hơn số lớn thứ $k$.
 

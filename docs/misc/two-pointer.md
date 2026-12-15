@@ -38,7 +38,7 @@ int numSubarrayProductLessThanK(vector<int>& nums, int k) {
 }
 ```
 
-Việc sử dụng hai con trỏ để duy trì thông tin đoạn cũng có thể kết hợp với các cấu trúc dữ liệu khác như mảng hiệu (Difference Array), hàng đợi đơn điệu, cây phân đoạn (Segment Tree), cây phân đoạn bền bỉ (Persistent Segment Tree), v.v. Ngoài ra, một thuật toán khác cũng lồng ghép kỹ thuật hai con trỏ là Mo's Algorithm: trong Mo's Algorithm, sau khi sắp xếp ngoại tuyến các truy vấn, thông thường cũng dùng hai con trỏ để ghi nhận đoạn hiện tại cần xử lý, và cập nhật dần thông tin đoạn theo từng bước di chuyển của con trỏ.
+Việc sử dụng hai con trỏ để duy trì thông tin đoạn cũng có thể kết hợp với các cấu trúc dữ liệu khác như mảng hiệu (Difference Array), hàng đợi đơn điệu, Segment Tree, Persistent Segment Tree, v.v. Ngoài ra, một thuật toán khác cũng lồng ghép kỹ thuật hai con trỏ là Mo's Algorithm: trong Mo's Algorithm, sau khi sắp xếp ngoại tuyến các truy vấn, thông thường cũng dùng hai con trỏ để ghi nhận đoạn hiện tại cần xử lý, và cập nhật dần thông tin đoạn theo từng bước di chuyển của con trỏ.
 
 ### Ví dụ 2
 
@@ -59,11 +59,11 @@ Lưu ý không thể di chuyển $p$ một cách vét cạn trực tiếp, nếu
 ## Khớp dãy con
 
 ???+ note "Ví dụ 3 [leetcode 524. Longest Word in Dictionary through Deleting](https://leetcode-cn.com/problems/longest-word-in-dictionary-through-deleting/)"
-    Cho một chuỗi $s$ và một mảng chuỗi $\mathit{dictionary}$ làm từ điển, hãy tìm và trả về chuỗi dài nhất trong từ điển sao cho chuỗi đó có thể thu được bằng cách xóa một số ký tự trong $s$.
+    Cho một string $s$ và một mảng string $\mathit{dictionary}$ làm từ điển, hãy tìm và trả về string dài nhất trong từ điển sao cho string đó có thể thu được bằng cách xóa một số ký tự trong $s$.
 
 ### Quá trình
 
-Dạng bài này yêu cầu khớp chuỗi $s$ với chuỗi $t$, kiểm tra xem $t$ có phải là dãy con của $s$ hay không. Để giải quyết vấn đề này, chỉ cần đặt hai con trỏ: một con trỏ $i$ ở vị trí bắt đầu của $s$, và một con trỏ $j$ ở vị trí bắt đầu của $t$. Nếu $s[i] = t[j]$, điều đó cho thấy vị trí thứ $j$ của $t$ đã tìm được ký tự tương ứng đầu tiên trong $s$ và có thể tiếp tục kiểm tra phần phía sau, do đó tăng đồng thời cả $i$ và $j$ lên 1. Nếu đẳng thức trên không đúng, nghĩa là vị trí thứ $j$ của $t$ vẫn chưa được khớp, nên chỉ tăng $i$ lên 1 để tiếp tục tìm kiếm ở phần phía sau của $s$. Cuối cùng, nếu $j$ đã di chuyển đến vị trí vượt quá cuối chuỗi, chứng tỏ toàn bộ chuỗi đều có thể khớp được, tức là $t$ là một dãy con của $s$; ngược lại thì không phải.
+Dạng bài này yêu cầu khớp string $s$ với string $t$, kiểm tra xem $t$ có phải là dãy con của $s$ hay không. Để giải quyết vấn đề này, chỉ cần đặt hai con trỏ: một con trỏ $i$ ở vị trí bắt đầu của $s$, và một con trỏ $j$ ở vị trí bắt đầu của $t$. Nếu $s[i] = t[j]$, điều đó cho thấy vị trí thứ $j$ của $t$ đã tìm được ký tự tương ứng đầu tiên trong $s$ và có thể tiếp tục kiểm tra phần phía sau, do đó tăng đồng thời cả $i$ và $j$ lên 1. Nếu đẳng thức trên không đúng, nghĩa là vị trí thứ $j$ của $t$ vẫn chưa được khớp, nên chỉ tăng $i$ lên 1 để tiếp tục tìm kiếm ở phần phía sau của $s$. Cuối cùng, nếu $j$ đã di chuyển đến vị trí vượt quá cuối string, chứng tỏ toàn bộ string đều có thể khớp được, tức là $t$ là một dãy con của $s$; ngược lại thì không phải.
 
 ### Cài đặt
 

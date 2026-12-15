@@ -2,7 +2,7 @@
 
 Cây Chtholly (Chtholly Tree), còn gọi là Old Driver Tree (ODT), bắt nguồn từ bài [CF896C](https://codeforces.com/problemset/problem/896/C).
 
-Tên gọi này dùng để chỉ một kỹ thuật «sử dụng cây cân bằng (`std::set`, `std::map`, v.v.) hoặc danh sách liên kết (`std::list`, danh sách liên kết tự cài đặt, v.v.) để duy trì các đoạn màu theo kiểu khấu hao», chứ không phải là một cấu trúc dữ liệu cụ thể. Ý tưởng cốt lõi của nó là gộp một đoạn có cùng giá trị thành một nút để xử lý. So với các cấu trúc dữ liệu truyền thống như Cây phân đoạn (Segment Tree), đối với các bài toán có thao tác gán đoạn (interval assignment / phủ đoạn), ODT có thể duy trì giá trị của từng đoạn được phủ một cách thuận tiện hơn nhiều.
+Tên gọi này dùng để chỉ một kỹ thuật «sử dụng cây cân bằng (`std::set`, `std::map`, v.v.) hoặc danh sách liên kết (`std::list`, danh sách liên kết tự cài đặt, v.v.) để duy trì các đoạn màu theo kiểu khấu hao», chứ không phải là một cấu trúc dữ liệu cụ thể. Ý tưởng cốt lõi của nó là gộp một đoạn có cùng giá trị thành một nút để xử lý. So với các cấu trúc dữ liệu truyền thống như Segment Tree, đối với các bài toán có thao tác gán đoạn (interval assignment / phủ đoạn), ODT có thể duy trì giá trị của từng đoạn được phủ một cách thuận tiện hơn nhiều.
 
 ## Cài đặt (`std::set`)
 

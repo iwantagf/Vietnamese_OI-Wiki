@@ -244,7 +244,7 @@ Dưới đây là các cách khắc phục:
 
 -   Dùng `cin` để đọc, **điều này có thể làm tăng hằng số thời gian của mã nguồn**.
 
--   Dùng `scanf("%s",str)` để đọc một chuỗi, sau đó lấy `str[0]` làm ký tự cần đọc.
+-   Dùng `scanf("%s",str)` để đọc một string, sau đó lấy `str[0]` làm ký tự cần đọc.
 
 -   Dùng `scanf(" %c",&c)` để lọc bỏ toàn bộ ký tự khoảng trắng.
 
@@ -267,13 +267,13 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
 
     -   Mảng cạnh của đồ thị vô hướng không mở rộng kích thước gấp 2 lần.
 
-    -   Cây phân đoạn (Segment Tree) không cấp phát kích thước gấp 4 lần.
+    -   Segment Tree không cấp phát kích thước gấp 4 lần.
 
     -   Nhìn nhầm giới hạn dữ liệu, thiếu một chữ số 0.
 
     -   Ước lượng sai độ phức tạp không gian của thuật toán.
 
-    -   Khi viết cây phân đoạn (Segment Tree), gọi `pushup` hoặc `pushdown` tại nút lá.
+    -   Khi viết Segment Tree, gọi `pushup` hoặc `pushdown` tại nút lá.
 
         Cách làm đúng: không được vượt quá biên, nhớ kiểm tra lại mã nguồn để đảm bảo mọi chỉ số `x` được truy cập đều nằm trong phạm vi chỉ số đã định nghĩa.
 
@@ -283,7 +283,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
 
     Bạn có thể thêm cờ `-Wall` vào tùy chọn biên dịch để kiểm tra xem trình biên dịch có đưa ra cảnh báo về hàm thiếu `return` hay không.
 
--   Cố gắng sửa đổi hằng chuỗi (string literal).
+-   Cố gắng sửa đổi string literal.
 
     ???+ warning "Ví dụ"
         ```cpp
@@ -292,7 +292,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
         p[1] = 'i';
         ```
 
-    Việc cố sửa đổi hằng chuỗi như vậy sẽ gây ra **hành vi không xác định**; cần sử dụng kiểu dữ liệu **phù hợp** khác, chẳng hạn như `std::string` hoặc `char[]`.
+    Việc cố sửa đổi string literal như vậy sẽ gây ra **hành vi không xác định**; cần sử dụng kiểu dữ liệu **phù hợp** khác, chẳng hạn như `std::string` hoặc `char[]`.
 
 -   Giải phóng nhiều lần hoặc giải tham chiếu (dereference) bất hợp pháp một vùng nhớ.
 
@@ -414,7 +414,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
 
 -   Dùng mở rộng macro để viết min/max.
 
-    Lỗi này sẽ làm tăng đáng kể thời gian chạy của chương trình, thậm chí ảnh hưởng trực tiếp đến độ phức tạp thời gian của mã nguồn. Rất thường gặp khi người mới học viết cây phân đoạn (Segment Tree).
+    Lỗi này sẽ làm tăng đáng kể thời gian chạy của chương trình, thậm chí ảnh hưởng trực tiếp đến độ phức tạp thời gian của mã nguồn. Rất thường gặp khi người mới học viết Segment Tree.
 
     Cách viết sai phổ biến như sau:
 
@@ -443,7 +443,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
     }
     ```
 
--   Dùng toán tử `+` để nối thêm ký tự vào chuỗi `std::string`.
+-   Dùng toán tử `+` để nối thêm ký tự vào string `std::string`.
 
     Lỗi này sẽ tạo ra một biến `string` tạm thời, chỉnh sửa xong rồi mới gán lại vào biến ban đầu. Trình biên dịch không thể tối ưu hóa lỗi này, và khi dữ liệu lớn có thể làm suy giảm độ phức tạp thời gian.
 
@@ -467,7 +467,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
     a += b;
     ```
 
-    [Cách viết này](https://godbolt.org/z/eGh33Grf3) sẽ nối trực tiếp ký tự `b` vào chuỗi `a`, chỉ gọi một lần `operator+=`. Để so sánh hiệu năng chi tiết hơn, có thể tham khảo [Benchmark](https://quick-bench.com/q/JNDGl7HgOszNG-bo7AgVc42owv4).
+    [Cách viết này](https://godbolt.org/z/eGh33Grf3) sẽ nối trực tiếp ký tự `b` vào string `a`, chỉ gọi một lần `operator+=`. Để so sánh hiệu năng chi tiết hơn, có thể tham khảo [Benchmark](https://quick-bench.com/q/JNDGl7HgOszNG-bo7AgVc42owv4).
 
 -   Quên xóa thao tác đọc/ghi tệp (trên một số OJ).
 

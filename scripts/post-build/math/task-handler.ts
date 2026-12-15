@@ -1,14 +1,12 @@
-import module from "module";
 import fs from "fs";
 import path from "path";
-import url from "url";
 import stream from "stream/promises";
 import crypto from "crypto";
 import { HTMLElement } from "node-html-parser";
 
 import { mathjax } from "@mathjax/src/js/mathjax.js";
 import { TeX } from "@mathjax/src/js/input/tex.js";
-import { CHTML } from "@mathjax/src/js/output/chtml.js";
+import { SVG } from "@mathjax/src/js/output/svg.js";
 import { LiteAdaptor, liteAdaptor } from "@mathjax/src/js/adaptors/liteAdaptor.js";
 import { RegisterHTMLHandler } from "@mathjax/src/js/handlers/html.js";
 import { AssistiveMmlHandler } from "@mathjax/src/js/a11y/assistive-mml.js";
@@ -28,11 +26,13 @@ import "@mathjax/src/js/input/tex/physics/PhysicsConfiguration.js";
 import { TaskHandler, log } from "../html-postprocess.js";
 
 // All HTML files will reference the CSS file with relative paths (to the HTML file)
-// The CSS file will reference the fonts files with relative paths (to the CSS file)
 const MATHJAX_TARGET_CSS_FILE = "assets/stylesheets/mathjax.css";
-const MATHJAX_TARGET_FONTS_DIR = "assets/fonts/mathjax";
 
-const FONT_PKG = "@mathjax/mathjax-newcm-font";
+// Math is rendered as SVG paths, so it does not depend on web fonts: it stays
+// readable when a browser or an extension blocks downloadable fonts.
+// The NewCM SVG font in MathJax 4.1.0 points its dynamic glyph files at the
+// browser bundle; under Node they have to come from the ESM build instead.
+const SVG_DYNAMIC_PREFIX = "@mathjax/mathjax-newcm-font/js/svg/dynamic";
 
 // Mark the client-side math rendering script with an extra query parameter
 // to remove it when using server-side rendering
@@ -40,6 +40,7 @@ const MATH_CSR_SCRIPT_SUFFIX = "?math-csr";
 
 export class MathRenderer {
   private adaptor: LiteAdaptor;
+  private outputJax: SVG<LiteElement, unknown, LiteDocument>;
   private document: MathDocument<LiteElement, any, LiteDocument>;
   private css: string;
 
@@ -50,51 +51,42 @@ export class MathRenderer {
     const inputJax = new TeX({
       packages: ["ams", "base", "boldsymbol", "colorv2", "html", "noundefined", "physics"]
     });
-    const outputJax = new CHTML<LiteElement, unknown, LiteDocument>({
-      // in windows, relative return with \, so need to replace
-      fontURL: path.relative(path.dirname(MATHJAX_TARGET_CSS_FILE), MATHJAX_TARGET_FONTS_DIR).replaceAll("\\", "/"),
-      adaptiveCSS: false,
+    // Glyph paths are shared by every formula of a page through one hidden <defs> block.
+    this.outputJax = new SVG<LiteElement, unknown, LiteDocument>({
+      fontCache: "global",
       displayOverflow: "scroll"
     });
+    // @ts-expect-error the font's options are protected, but this is the only way to set the prefix
+    this.outputJax.font.options.dynamicPrefix = SVG_DYNAMIC_PREFIX;
 
     this.document = mathjax.document("", {
       InputJax: inputJax,
-      OutputJax: outputJax
+      OutputJax: this.outputJax
     });
 
-    await outputJax.font.loadDynamicFiles();
+    await this.outputJax.font.loadDynamicFiles();
 
-    this.css = this.adaptor.cssText(outputJax.styleSheet(this.document));
+    this.css = this.adaptor.cssText(this.outputJax.styleSheet(this.document));
   }
 
   getCSS() {
     return this.css;
   }
 
+  /** Start a new page: forget the glyphs collected for the previous one. */
+  startPage() {
+    this.outputJax.fontCache.clearCache();
+  }
+
+  /** The hidden <svg> holding the glyphs used since startPage(). */
+  pageGlyphs() {
+    // getCache() is a bare <defs>, which HTML ignores outside an <svg>.
+    const defs = this.adaptor.outerHTML(this.outputJax.fontCache.getCache() as LiteElement);
+    return `<svg id="MJX-SVG-global-cache" xmlns="http://www.w3.org/2000/svg" style="display: none">${defs}</svg>`;
+  }
+
   render(math: string, isDisplay: boolean) {
     const element = this.document.convert(math, { display: isDisplay }) as LiteElement;
-
-    // Preserve vertical delimiter line breaks during HTML minification.
-    this.adaptor.tags(element, "mjx-spacer").forEach(spacer => {
-      const parent = this.adaptor.parent(spacer);
-      if (
-        this.adaptor.kind(parent) !== "mjx-ext" ||
-        this.adaptor.kind(this.adaptor.parent(parent)) !== "mjx-stretchy-v"
-      )
-        return;
-
-      this.adaptor.childNodes(spacer).forEach(child => {
-        if (this.adaptor.kind(child) !== "#text") return;
-        const lines = this.adaptor.value(child).split("\n");
-        if (lines.length === 1) return;
-
-        lines.forEach((line, i) => {
-          if (i) this.adaptor.insert(this.adaptor.node("br"), child);
-          this.adaptor.insert(this.adaptor.text(line), child);
-        });
-        this.adaptor.remove(child);
-      });
-    });
 
     // @ts-expect-error the .create() method is wrongly set to protected
     const emptyImg = this.adaptor.create("img");
@@ -110,24 +102,8 @@ export class MathRenderer {
 }
 
 export const taskHandler = new (class implements TaskHandler<void> {
-  // Emit fonts and CSS file
+  // Emit the CSS file
   async globalInitialize(siteDir: string) {
-    log("Copying MathJax fonts");
-    const req = module.createRequire(import.meta.url);
-
-    const fontPkgDir = path.dirname(req.resolve(`${FONT_PKG}/package.json`));
-    const fontsSourceDir = path.join(fontPkgDir, "chtml", "woff2");
-    const fontsDestDir = path.join(siteDir, MATHJAX_TARGET_FONTS_DIR);
-
-    const fontFilesToCopy = await fs.promises.readdir(fontsSourceDir);
-
-    await fs.promises.mkdir(fontsDestDir, { recursive: true });
-    await Promise.all(
-      fontFilesToCopy.map(filename =>
-        fs.promises.copyFile(path.join(fontsSourceDir, filename), path.join(fontsDestDir, filename))
-      )
-    );
-
     log("Writing MathJax CSS");
     const renderer = new MathRenderer();
     await renderer.initialize();
@@ -151,6 +127,8 @@ export const taskHandler = new (class implements TaskHandler<void> {
   }
 
   async process(document: HTMLElement, filePath: string) {
+    // Render the whole page synchronously, so the glyph cache belongs to this page only.
+    this.renderer.startPage();
     const mathElements = document.querySelectorAll("div.arithmatex, span.arithmatex");
     mathElements.map(element => {
       // MKdocs outputs "\(xxxxxxx\)", so we need to remove the border
@@ -160,6 +138,11 @@ export const taskHandler = new (class implements TaskHandler<void> {
       const html = this.renderer.render(texCode, isDisplay);
       element.replaceWith(html);
     });
+    if (mathElements.length > 0) {
+      // Inside the article, so instant navigation swaps the glyphs together with the page.
+      const container = document.querySelector("article.md-content__inner") ?? document.querySelector("body");
+      container.insertAdjacentHTML("afterbegin", this.renderer.pageGlyphs());
+    }
 
     // Inject CSS <link> element (not checking if we have maths since we use instant loading)
     const htmlFilePathToRoot = path.relative(this.siteDir, filePath);

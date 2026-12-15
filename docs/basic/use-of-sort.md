@@ -13,7 +13,7 @@ Sử dụng sắp xếp làm bước tiền xử lý có thể làm giảm độ
 ???+ note "Ví dụ: Kiểm tra xem trong dãy số cho trước có phần tử nào bằng nhau không"
     Cho một dãy số, bạn cần kiểm tra xem trong đó có các phần tử nào bằng nhau hay không.
     
-    Một cách làm ngây thơ là kiểm tra từng cặp số và xét xem cặp số đó có bằng nhau hay không. Độ phức tạp thời gian là $O(n^2)$.
+    Một cách làm naive là kiểm tra từng cặp số và xét xem cặp số đó có bằng nhau hay không. Độ phức tạp thời gian là $O(n^2)$.
     
     Ta có thể sắp xếp dãy số này trước, sau đó không khó để nhận ra: nếu có hai số bằng nhau, chúng chắc chắn sẽ nằm ở các vị trí liền kề nhau trong dãy số mới. Lúc này, ta chỉ cần duyệt qua dãy số mới một lượt trong $O(n)$.
     

@@ -405,12 +405,12 @@ int _query_nex(Node *cur, int val) {
 
 ## Treap không xoay
 
-Cách thức thao tác của Treap không xoay giúp nó hỗ trợ tự nhiên các đặc tính như duy trì dãy số, tính chất bền bỉ (persistent), v.v.
+Cách thức thao tác của Treap không xoay giúp nó hỗ trợ tự nhiên các đặc tính như duy trì dãy số, tính persistent, v.v.
 
 **Treap không xoay** còn gọi là Treap tách-gộp (split-merge Treap). Nó chỉ có hai thao tác cốt lõi, đó là **tách (split)** và **gộp (merge)**. Thông qua hai thao tác này, trong nhiều trường hợp ta có thể cài đặt các thao tác khác thuận tiện hơn so với Treap xoay. Dưới đây sẽ giới thiệu lần lượt hai thao tác này.
 
 ???+ note "Chú thích"
-    Khi giảng về Treap không xoay, cần nhắc đến **FHQ-Treap** (bởi Phạm Hạo Cường - Fan Haoqiang), tức là Treap không xoay có thể bền bỉ và hỗ trợ thao tác đoạn. Để biết thêm nội dung, vui lòng tham khảo slide *"Phạm Hạo Cường bàn về cấu trúc dữ liệu"*.
+    Khi giảng về Treap không xoay, cần nhắc đến **FHQ-Treap** (bởi Phạm Hạo Cường - Fan Haoqiang), tức là Treap không xoay có thể persistent và hỗ trợ thao tác đoạn. Để biết thêm nội dung, vui lòng tham khảo slide *"Phạm Hạo Cường bàn về cấu trúc dữ liệu"*.
 
 ### Tách (split)
 
@@ -739,13 +739,13 @@ Thao tác đảo ngược cụ thể là hoán đổi vị trí hai nút con tr�
 
 Lưu ý nếu đảo ngược theo cách này, thì mỗi lần đảo ngược đoạn $[l, r]$ sẽ cần hoán đổi vị trí của $r - l$ nút. Thao tác tốn kém thường xuyên như vậy rõ ràng không thể đáp ứng giới hạn dữ liệu $10^5$, độ phức tạp $O(n \times \log_2 n)$ cho một lần đảo ngược thậm chí còn tệ hơn cả vét cạn (vì ngoài việc mất thời gian tuyến tính để hoán đổi các nút, ta còn mất $O(\log_2 n)$ thời gian trên cây để tìm các nút cần hoán đổi).
 
-Quan sát lại yêu cầu đề bài, có thể thấy vì chỉ cần xuất ra dãy sau khi thực hiện hết các thao tác ở bước cuối cùng, nên không cần mỗi lần đều thực sự đi hoán đổi. Nhờ vậy, ta có thể sử dụng nhãn lười (lazy tag) thường dùng trong Cây phân đoạn (Segment Tree) để tối ưu độ phức tạp. Khi hoán đổi, chỉ cần đánh dấu lên nút cha, đại diện cho việc mọi nút con trái phải dưới cây con này đều cần phải hoán đổi.
+Quan sát lại yêu cầu đề bài, có thể thấy vì chỉ cần xuất ra dãy sau khi thực hiện hết các thao tác ở bước cuối cùng, nên không cần mỗi lần đều thực sự đi hoán đổi. Nhờ vậy, ta có thể sử dụng lazy tag thường dùng trong Segment Tree để tối ưu độ phức tạp. Khi hoán đổi, chỉ cần đánh dấu lên nút cha, đại diện cho việc mọi nút con trái phải dưới cây con này đều cần phải hoán đổi.
 
-Trong Cây phân đoạn, ta thường đẩy nhãn lười xuống (pushdown) khi cập nhật và truy vấn. Đó là vì khi cập nhật và truy vấn, phạm vi ta muốn cập nhật/truy vấn không nhất thiết trùng khớp với phạm vi mà nhãn lười đại diện, nên phải đẩy nhãn xuống trước để đảm bảo giá trị tìm được và cập nhật là chính xác.
+Trong Segment Tree, ta thường đẩy lazy tag xuống (pushdown) khi cập nhật và truy vấn. Đó là vì khi cập nhật và truy vấn, phạm vi ta muốn cập nhật/truy vấn không nhất thiết trùng khớp với phạm vi mà lazy tag đại diện, nên phải đẩy nhãn xuống trước để đảm bảo giá trị tìm được và cập nhật là chính xác.
 
-Trong Treap không xoay cũng vậy. Khi thao tác cụ thể, ta sẽ tách Treap thành ba cây như đã nói ở trên, rồi gắn nhãn lười cho cây ở giữa rồi gộp ba cây lại. Vì đoạn ta muốn đảo ngược và đoạn mà nhãn lười đại diện không nhất thiết trùng nhau, nên cần đẩy nhãn xuống khi tách. Hơn nữa, thao tác tách và gộp sẽ làm thay đổi các nút và phạm vi mà nhãn lười của chúng đại diện, nên cũng cần đẩy nhãn lười xuống trước khi gộp.
+Trong Treap không xoay cũng vậy. Khi thao tác cụ thể, ta sẽ tách Treap thành ba cây như đã nói ở trên, rồi gắn lazy tag cho cây ở giữa rồi gộp ba cây lại. Vì đoạn ta muốn đảo ngược và đoạn mà lazy tag đại diện không nhất thiết trùng nhau, nên cần đẩy nhãn xuống khi tách. Hơn nữa, thao tác tách và gộp sẽ làm thay đổi các nút và phạm vi mà lazy tag của chúng đại diện, nên cũng cần đẩy lazy tag xuống trước khi gộp.
 
-Nói cách khác, khi thao tác tách hoặc gộp làm thay đổi cấu trúc cây, cần đẩy nhãn xuống trước rồi mới sửa thông tin con trái phải của nút. Vì nhãn lười cần được đẩy xuống cho các nút con, nếu sửa thông tin con trái phải trước thì sẽ làm mất đối tượng để đẩy nhãn xuống.[^ref4]
+Nói cách khác, khi thao tác tách hoặc gộp làm thay đổi cấu trúc cây, cần đẩy nhãn xuống trước rồi mới sửa thông tin con trái phải của nút. Vì lazy tag cần được đẩy xuống cho các nút con, nếu sửa thông tin con trái phải trước thì sẽ làm mất đối tượng để đẩy nhãn xuống.[^ref4]
 
 <!-- TODO: 可以加一张图解释为什么需要在分裂和合并时下传标记 -->
 
@@ -755,7 +755,7 @@ Vì phần lớn các thao tác trong thao tác đoạn đều giống với Tre
 
 #### Đẩy nhãn xuống (pushdown)
 
-Lưu ý, nhãn lười ở đây biểu thị cần hoán đổi hai nút con trái và phải của mọi nút trong cây này. Vì vậy nếu nút con của nút hiện tại cũng có nhãn lười, thì hai lần đảo ngược sẽ triệt tiêu lẫn nhau. Nếu nút con không cần đảo ngược, thì cần tiếp tục đẩy nhãn lười này xuống nút con.
+Lưu ý, lazy tag ở đây biểu thị cần hoán đổi hai nút con trái và phải của mọi nút trong cây này. Vì vậy nếu nút con của nút hiện tại cũng có lazy tag, thì hai lần đảo ngược sẽ triệt tiêu lẫn nhau. Nếu nút con không cần đảo ngược, thì cần tiếp tục đẩy lazy tag này xuống nút con.
 
 ```cpp
 // pushdown ở đây là hàm thành viên của lớp Node, trong đó to_rev là nhãn lười
@@ -806,7 +806,7 @@ pair<Node*, Node*> split(Node* cur, int sz) {
 
 #### Gộp (merge)
 
-Điểm duy nhất cần lưu ý là đẩy nhãn lười xuống trước khi gộp.
+Điểm duy nhất cần lưu ý là đẩy lazy tag xuống trước khi gộp.
 
 ```cpp
 Node *merge(Node *sm, Node *bg) {

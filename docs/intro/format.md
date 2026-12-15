@@ -403,7 +403,7 @@ Nếu còn thắc mắc về `mkdocs-material` (giao diện mà chúng ta sử d
         
         Độ phức tạp thời gian tệ nhất khi không dùng hợp nhất theo kích thước/hạng (heuristic merge) mà chỉ dùng nén đường đi (path compression) là $O(m\log n)$, điều này đã được chứng minh trong bài báo của Tarjan[^tarjan].
         
-        Nén đường đi trong một lần hợp nhất có thể gây ra rất nhiều thay đổi, đôi khi không phù hợp để sử dụng; ví dụ trong DSU bền bỉ (Persistent DSU), chia để trị trên Segment Tree + DSU, thông thường chỉ sử dụng hợp nhất theo kích thước/hạng. Về thảo luận liên quan đến tối ưu nén đường đi nhị phân, có thể đọc phần đọc thêm để tìm hiểu chi tiết.
+        Nén đường đi trong một lần hợp nhất có thể gây ra rất nhiều thay đổi, đôi khi không phù hợp để sử dụng; ví dụ trong Persistent DSU, chia để trị trên Segment Tree + DSU, thông thường chỉ sử dụng hợp nhất theo kích thước/hạng. Về thảo luận liên quan đến tối ưu nén đường đi nhị phân, có thể đọc phần đọc thêm để tìm hiểu chi tiết.
 
 #### Yêu cầu định dạng nội dung văn bản
 

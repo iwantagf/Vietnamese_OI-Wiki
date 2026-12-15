@@ -4,7 +4,7 @@ Khái niệm loại giá trị đã trải qua nhiều lần phát triển qua c
 
 ## Sao chép không cần thiết
 
-Hãy xét quá trình đưa một chuỗi vào trong `vector`:
+Hãy xét quá trình đưa một string vào trong `vector`:
 
 ```cpp
 int main() {
@@ -19,9 +19,9 @@ int main() {
 }
 ```
 
-Có thể thấy, khi chuyển chuỗi vào `vec`, một bản sao được lưu ở cả `str` và `vec`, khiến lượng bộ nhớ sử dụng tăng gấp đôi.
+Có thể thấy, khi chuyển string vào `vec`, một bản sao được lưu ở cả `str` và `vec`, khiến lượng bộ nhớ sử dụng tăng gấp đôi.
 
-Nếu nhất định muốn tiết kiệm phần bộ nhớ này, chúng ta có thể tự cài đặt một thao tác di chuyển đơn giản: định nghĩa cấu trúc `MyString` có một con trỏ trỏ tới chuỗi của chúng ta, tức là ta chỉ cần sao chép con trỏ sang, đồng thời cẩn thận xóa con trỏ ở đối tượng gốc để tránh bị hủy nhầm.
+Nếu nhất định muốn tiết kiệm phần bộ nhớ này, chúng ta có thể tự cài đặt một thao tác di chuyển đơn giản: định nghĩa cấu trúc `MyString` có một con trỏ trỏ tới string của chúng ta, tức là ta chỉ cần sao chép con trỏ sang, đồng thời cẩn thận xóa con trỏ ở đối tượng gốc để tránh bị hủy nhầm.
 
 ```cpp
 struct MyString {
@@ -158,7 +158,7 @@ int main() {
 }
 ```
 
-> Do `std::string` có tối ưu hóa đối tượng nhỏ (Small String Optimization, SSO), các chuỗi ngắn được lưu trực tiếp bên trong cấu trúc, nên có thể bạn phải nhập chuỗi đủ dài mới quan sát thấy con trỏ `data` không thay đổi.
+> Do `std::string` có tối ưu hóa đối tượng nhỏ (Small String Optimization, SSO), các string ngắn được lưu trực tiếp bên trong cấu trúc, nên có thể bạn phải nhập string đủ dài mới quan sát thấy con trỏ `data` không thay đổi.
 
 ## Loại giá trị trong C++17
 

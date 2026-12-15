@@ -42,9 +42,9 @@ list<vector<char>> orz_list;
 
 ### Giới thiệu và thư viện
 
-`rope` trong libstdc++ cũng đóng vai trò như danh sách liên kết khối, nó được cài đặt bằng cây cân bằng bền bỉ, có thể thực hiện truy cập ngẫu nhiên cũng như các thao tác chèn, xóa phần tử.
+`rope` trong libstdc++ cũng đóng vai trò như danh sách liên kết khối, nó được cài đặt bằng Persistent Balanced Tree, có thể thực hiện truy cập ngẫu nhiên cũng như các thao tác chèn, xóa phần tử.
 
-Do `rope` không được cài đặt bằng danh sách liên kết khối nên độ phức tạp thời gian của nó khác với danh sách liên kết khối mà giống với cây cân bằng bền bỉ (tức $O(\log n)$).
+Do `rope` không được cài đặt bằng danh sách liên kết khối nên độ phức tạp thời gian của nó khác với danh sách liên kết khối mà giống với Persistent Balanced Tree (tức $O(\log n)$).
 
 Cách khai báo thư viện như sau:
 

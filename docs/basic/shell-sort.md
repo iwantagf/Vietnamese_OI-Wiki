@@ -87,26 +87,26 @@ Quay lại chứng minh mệnh đề ban đầu. Giả sử độ dài mảng l�
 Ký hiệu mảng trước và sau khi gọi lần lượt là $A$ và $A'$. Trước khi gọi ta có $A_i\le A_{i+h}$, với $1\le i\le N-h$. Với mỗi $1\le w\le\min(k,N-h)$, theo phép chia có dư ta viết
 
 $$
-w+h=v+tk,\qquad 1\le v\le k,\quad t\ge0．
+w+h=v+tk,\qquad 1\le v\le k,\quad t\ge0.
 $$
 
 Xét hai dãy con đầy đủ bắt đầu từ chỉ số $w$ và $v$, với khoảng cách là $k$:
 
 $$
 Y=(A_w,A_{w+k},A_{w+2k},\ldots),\qquad
-X=(A_v,A_{v+k},A_{v+2k},\ldots)．
+X=(A_v,A_{v+k},A_{v+2k},\ldots).
 $$
 
 Giả sử có tất cả $l$ số nguyên không âm $j$ thỏa mãn $w+h+jk\le N$. Khi đó độ dài của $X$ là $t+l$, độ dài của $Y$ ít nhất là $l$; nhờ tính $h$-có thứ tự ban đầu, $l$ phần tử đầu của $Y$ và $l$ phần tử cuối của $X$ thỏa mãn
 
 $$
-y_{j+1}=A_{w+jk}\le A_{w+h+jk}=x_{t+j+1},\qquad 0\le j<l．
+y_{j+1}=A_{w+jk}\le A_{w+h+jk}=x_{t+j+1},\qquad 0\le j<l.
 $$
 
 $\text{InsertionSort}(k)$ thực hiện sắp xếp tăng dần chính xác từng dãy con đầy đủ như vậy. Theo Bổ đề 1, quan hệ tương ứng sau khi sắp xếp vẫn giữ nguyên, tức là
 
 $$
-A'_{w+jk}\le A'_{w+h+jk},\qquad 0\le j<l．
+A'_{w+jk}\le A'_{w+h+jk},\qquad 0\le j<l.
 $$
 
 Ngay cả khi $v=w$ khiến hai dãy con thực chất trùng nhau, bổ đề trên vẫn áp dụng được. Mọi chỉ số $1\le i\le N-h$ đều viết được duy nhất dưới dạng $i=w+jk$, với $1\le w\le k$, $j\ge0$, và chắc chắn có $w\le N-h$. Do đó lập luận trên bao phủ toàn bộ $i$, thu được $A'_i\le A'_{i+h}$, tức tính $h$-có thứ tự được bảo toàn, Định lý 1 được chứng minh.

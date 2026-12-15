@@ -298,7 +298,7 @@ $$
 Bây giờ ta cần duyệt tất cả các dãy $d$, biểu thức trở thành:
 
 $$
-\sum_{d_i\ge 1，\sum_{i=1}^kd_i=2k-2}\binom{k-2}{d_1-1,d_2-1,\cdots,d_k-1}\cdot \prod_{i=1}^k{s_i}^{d_i}
+\sum_{d_i\ge 1,\sum_{i=1}^kd_i=2k-2}\binom{k-2}{d_1-1,d_2-1,\cdots,d_k-1}\cdot \prod_{i=1}^k{s_i}^{d_i}
 $$
 
 Được rồi, đây là một biểu thức trông khá khó chịu. Nhưng đừng hoảng! Chúng ta có định lý đa thức (multinomial theorem):
@@ -310,7 +310,7 @@ $$
 Vậy ta thực hiện đổi biến trên biểu thức ban đầu, đặt $e_i=d_i-1$, hiển nhiên $\sum_{i=1}^ke_i=k-2$, khi đó biểu thức ban đầu trở thành:
 
 $$
-\sum_{e_i\ge 0，\sum_{i=1}^ke_i=k-2}\binom{k-2}{e_1,e_2,\cdots,e_k}\cdot \prod_{i=1}^k{s_i}^{e_i+1}
+\sum_{e_i\ge 0,\sum_{i=1}^ke_i=k-2}\binom{k-2}{e_1,e_2,\cdots,e_k}\cdot \prod_{i=1}^k{s_i}^{e_i+1}
 $$
 
 Rút gọn ta thu được:

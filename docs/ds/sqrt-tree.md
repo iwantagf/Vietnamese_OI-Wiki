@@ -104,7 +104,7 @@ Ta có thể cập nhật phần tử trên Sqrt Tree, cả cập nhật điểm
 
 Xét một thao tác gán tại một điểm $a_x=val$, ta muốn cập nhật thông tin cho thao tác này một cách hiệu quả.
 
-#### Cài đặt ngây thơ
+#### Cài đặt naive { #cài-đặt-ngây-thơ }
 
 Trước tiên hãy xem Sqrt Tree sẽ thay đổi như thế nào sau một lần cập nhật điểm.
 
@@ -117,8 +117,8 @@ Nhận thấy nút thắt cổ chai của cập nhật điểm nằm ở việc 
 Do đó, ta có thể cập nhật cây có $index$ như sau:
 
 1.  Cập nhật $\left\langle P_i\right\rangle$ và $\left\langle S_i\right\rangle$ trong thời gian $O(\sqrt{n})$.
-2.  Cập nhật $index$: độ dài của nó là $O(n)$, nhưng ta chỉ cần cập nhật một phần tử trong đó (phần tử đại diện cho khối bị thay đổi). Độ phức tạp thời gian của bước này là $O(\sqrt{n})$ (sử dụng thuật toán cài đặt ngây thơ).
-3.  Đi vào nút con có sự thay đổi và sử dụng thuật toán cài đặt ngây thơ để cập nhật thông tin trong thời gian $O(\sqrt{n})$.
+2.  Cập nhật $index$: độ dài của nó là $O(n)$, nhưng ta chỉ cần cập nhật một phần tử trong đó (phần tử đại diện cho khối bị thay đổi). Độ phức tạp thời gian của bước này là $O(\sqrt{n})$ (sử dụng thuật toán cài đặt naive).
+3.  Đi vào nút con có sự thay đổi và sử dụng thuật toán cài đặt naive để cập nhật thông tin trong thời gian $O(\sqrt{n})$.
 
 Lưu ý rằng độ phức tạp truy vấn vẫn là $O(1)$, vì ta dùng cây $index$ tối đa một lần. Như vậy độ phức tạp của cập nhật điểm là $O(\sqrt{n})$.
 
@@ -126,23 +126,23 @@ Lưu ý rằng độ phức tạp truy vấn vẫn là $O(1)$, vì ta dùng cây
 
 Sqrt Tree cũng hỗ trợ thao tác gán đoạn $\operatorname{Update}(l,r,x)$, tức là biến toàn bộ các số trong đoạn $[l,r]$ thành $x$. Đối với thao tác này ta có hai cách cài đặt: một cách tốn $O(\sqrt{n}\log\log n)$ để cập nhật thông tin và $O(1)$ để truy vấn; cách còn lại cập nhật thông tin trong $O(\sqrt{n})$, nhưng thời gian truy vấn sẽ tăng lên $O(\log\log n)$.
 
-Ta có thể gắn nhãn lười (lazy tag) trên Sqrt Tree giống như trên Cây phân đoạn (Segment Tree). Tuy nhiên trên Sqrt Tree có một điểm khác biệt: vì việc đẩy nhãn lười của một nút xuống dưới có thể đạt độ phức tạp $O(\sqrt{n})$, nên ta không đẩy nhãn xuống trong lúc truy vấn, mà kiểm tra xem nút cha có nhãn hay không, nếu có nhãn thì mới đẩy nó xuống.
+Ta có thể gắn lazy tag trên Sqrt Tree giống như trên Segment Tree. Tuy nhiên trên Sqrt Tree có một điểm khác biệt: vì việc đẩy lazy tag của một nút xuống dưới có thể đạt độ phức tạp $O(\sqrt{n})$, nên ta không đẩy nhãn xuống trong lúc truy vấn, mà kiểm tra xem nút cha có nhãn hay không, nếu có nhãn thì mới đẩy nó xuống.
 
 #### Cách cài đặt thứ nhất
 
-Ở cách cài đặt thứ nhất, ta chỉ gắn nhãn lười cho các nút ở tầng $1$ (các nút có độ dài đoạn là $O(\sqrt{n})$), và khi đẩy nhãn xuống sẽ cập nhật trực tiếp toàn bộ cây con với độ phức tạp $O(\sqrt{n}\log\log n)$. Quá trình thực hiện như sau:
+Ở cách cài đặt thứ nhất, ta chỉ gắn lazy tag cho các nút ở tầng $1$ (các nút có độ dài đoạn là $O(\sqrt{n})$), và khi đẩy nhãn xuống sẽ cập nhật trực tiếp toàn bộ cây con với độ phức tạp $O(\sqrt{n}\log\log n)$. Quá trình thực hiện như sau:
 
-1.  Xét các nút ở tầng $1$, với những nút bị đoạn cập nhật chứa hoàn toàn, gắn một nhãn lười cho chúng;
+1.  Xét các nút ở tầng $1$, với những nút bị đoạn cập nhật chứa hoàn toàn, gắn một lazy tag cho chúng;
 
-2.  Có hai khối chỉ bị phủ một phần đoạn, ta trực tiếp **xây dựng lại** hai khối này trong thời gian $O(\sqrt{n}\log\log n)$. Nếu bản thân khối đó đang mang nhãn lười từ lần cập nhật trước, ta tiện thể đẩy nhãn xuống khi xây dựng lại;
+2.  Có hai khối chỉ bị phủ một phần đoạn, ta trực tiếp **xây dựng lại** hai khối này trong thời gian $O(\sqrt{n}\log\log n)$. Nếu bản thân khối đó đang mang lazy tag từ lần cập nhật trước, ta tiện thể đẩy nhãn xuống khi xây dựng lại;
 
 3.  Cập nhật $\left\langle P_i\right\rangle$ và $\left\langle S_i\right\rangle$ của nút gốc với độ phức tạp thời gian $O(\sqrt{n})$;
 
 4.  Xây dựng lại cây $index$ với độ phức tạp thời gian $O(\sqrt{n}\log\log n)$.
 
-Giờ ta đã có thể hoàn thành việc cập nhật đoạn một cách hiệu quả. Vậy làm thế nào để trả lời truy vấn dựa vào nhãn lười? Cách làm như sau:
+Giờ ta đã có thể hoàn thành việc cập nhật đoạn một cách hiệu quả. Vậy làm thế nào để trả lời truy vấn dựa vào lazy tag? Cách làm như sau:
 
-1.  Nếu đoạn truy vấn của ta nằm gọn trong một khối có nhãn lười, có thể dùng nhãn lười để tính đáp án;
+1.  Nếu đoạn truy vấn của ta nằm gọn trong một khối có lazy tag, có thể dùng lazy tag để tính đáp án;
 
 2.  Nếu truy vấn của ta bao gồm nhiều khối, ta chỉ cần quan tâm đến đáp án của khối không nguyên vẹn ngoài cùng bên trái và ngoài cùng bên phải. Đáp án của các khối ở giữa có thể truy vấn trong cây $index$ (vì cây $index$ được xây dựng lại sau mỗi lần cập nhật), độ phức tạp là $O(1)$.
 
@@ -150,9 +150,9 @@ Do đó độ phức tạp truy vấn vẫn là $O(1)$.
 
 #### Cách cài đặt thứ hai
 
-Ở cách cài đặt này, ta có thể gắn nhãn lười lên mọi nút. Do đó, khi xử lý truy vấn cần xét đến nhãn lười của các nút tổ tiên, nên độ phức tạp truy vấn sẽ trở thành $O(\log\log n)$. Tuy nhiên, độ phức tạp cập nhật thông tin sẽ trở nên nhanh hơn. Quá trình thực hiện như sau:
+Ở cách cài đặt này, ta có thể gắn lazy tag lên mọi nút. Do đó, khi xử lý truy vấn cần xét đến lazy tag của các nút tổ tiên, nên độ phức tạp truy vấn sẽ trở thành $O(\log\log n)$. Tuy nhiên, độ phức tạp cập nhật thông tin sẽ trở nên nhanh hơn. Quá trình thực hiện như sau:
 
-1.  Với các khối bị đoạn cập nhật chứa hoàn toàn, ta gắn nhãn lười lên các khối đó, độ phức tạp $O(\sqrt{n})$;
+1.  Với các khối bị đoạn cập nhật chứa hoàn toàn, ta gắn lazy tag lên các khối đó, độ phức tạp $O(\sqrt{n})$;
 2.  Với các khối bị đoạn cập nhật phủ một phần, cập nhật $\left\langle P_i\right\rangle$ và $\left\langle S_i\right\rangle$, độ phức tạp $O(\sqrt{n})$ (vì chỉ có hai khối bị sửa đổi);
 3.  Cập nhật cây $index$, độ phức tạp $O(\sqrt{n})$ (sử dụng cùng thuật toán cập nhật);
 4.  Với các cây con không có chỉ mục, cập nhật $\left\langle B_{i,j}\right\rangle$ của chúng;

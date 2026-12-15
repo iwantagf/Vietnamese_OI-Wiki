@@ -288,7 +288,7 @@ Chúng ta sẽ nói về một số bài tập ví dụ có thể giải bằng 
     ??? note "Lời giải"
         Tương tự, ta dựng cây tròn-vuông của đồ thị ban đầu, gán trọng số của đỉnh vuông bằng giá trị nhỏ nhất trong các trọng số của các đỉnh tròn kề với nó; bài toán quy về tìm giá trị nhỏ nhất trên đường đi.
         
-        Giá trị nhỏ nhất trên đường đi có thể dùng Heavy-Light Decomposition (HLD) và Cây phân đoạn (Segment Tree) để duy trì, nhưng còn thao tác sửa đổi thì sao?
+        Giá trị nhỏ nhất trên đường đi có thể dùng Heavy-Light Decomposition (HLD) và Segment Tree để duy trì, nhưng còn thao tác sửa đổi thì sao?
         
         Một lần sửa trọng số của một đỉnh tròn cần phải sửa tất cả các đỉnh vuông kề với nó, như vậy rất dễ bị đánh kẹt lên tới $O(n)$ lần sửa.
         

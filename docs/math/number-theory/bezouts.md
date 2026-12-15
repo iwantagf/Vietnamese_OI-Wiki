@@ -88,7 +88,7 @@ Xét trường hợp đặc biệt của định lý Bézout khi $\gcd(a,b)=1$, 
     
     **Cách giải 1**: Coi việc tìm tổng chi phí nhỏ nhất là bài toán đường đi ngắn nhất, có thể giải bằng thuật toán Dijkstra. Mỗi đỉnh của đồ thị lưu trữ giá trị ước chung lớn nhất hiện tại. Đỉnh xuất phát của đồ thị là $0$, và đỉnh đích cần đến là $1$. Ở mỗi bước, từ đỉnh hiện tại $x$, ta đi theo cạnh có độ dài $c_i$ tới đỉnh $\gcd(x,l_i)$. Độ phức tạp thời gian của thuật toán này là $O(n^2\log n)$.
     
-    **Cách giải 2**: Việc chọn một số phần tử từ mảng $l_1, \cdots, l_n$ thỏa mãn ước chung lớn nhất bằng $1$ và có tổng chi phí nhỏ nhất gợi liên tưởng đến bài toán cái túi 0-1 (0-1 Knapsack).
+    **Cách giải 2**: Việc chọn một số phần tử từ mảng $l_1, \cdots, l_n$ thỏa mãn ước chung lớn nhất bằng $1$ và có tổng chi phí nhỏ nhất gợi liên tưởng đến bài toán Knapsack 0-1.
     
     Đặt $f_{i, j}$ là chi phí nhỏ nhất khi xét $i$ số đầu tiên và có ước chung lớn nhất là $j$, ta có công thức truy hồi:
     
@@ -98,7 +98,7 @@ Xét trường hợp đặc biệt của định lý Bézout khi $\gcd(a,b)=1$, 
     
     Sau khi Quy hoạch động (DP), tổng chi phí cuối cùng chính là $f_{n, 1}$.
     
-    Giống như bài toán cái túi 0-1 thông thường, ta có thể tối ưu bằng mảng lăn để bỏ chiều thứ nhất. Hơn nữa, ở đây số lượng các ước chung lớn nhất $j$ có thể tạo thành từ 300 số là rất thưa, nên có thể dùng bảng băm (hash table) để lưu trữ.
+    Giống như bài toán Knapsack 0-1 thông thường, ta có thể tối ưu bằng mảng lăn để bỏ chiều thứ nhất. Hơn nữa, ở đây số lượng các ước chung lớn nhất $j$ có thể tạo thành từ 300 số là rất thưa, nên có thể dùng bảng băm (hash table) để lưu trữ.
     
     Thực tế, đồ thị được dựng trong Cách giải 1 chính là đồ thị chuyển trạng thái của Quy hoạch động trong Cách giải 2; Cách giải 2 tương đương với việc dùng Quy hoạch động để tìm đường đi ngắn nhất trên đồ thị có hướng không chu trình (DAG), do đó Cách giải 1 và Cách giải 2 là tương đương nhau. Tuy nhiên, Cách giải 2 không cần lưu trữ toàn bộ đồ thị, đồng thời độ phức tạp thời gian của DP là $O(n + m)$ (trong đó $m$ là số cạnh của đồ thị chuyển trạng thái), thấp hơn so với thuật toán Dijkstra, nên Cách giải 2 tối ưu hơn cả về thời gian lẫn không gian.
 

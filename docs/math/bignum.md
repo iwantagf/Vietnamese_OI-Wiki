@@ -25,9 +25,9 @@ Vì vậy hôm nay chúng ta hãy cùng nhau cài đặt một máy tính đơn 
 
 ## Lưu trữ
 
-Thông thường người ta dùng chuỗi ký tự để biểu diễn số lớn, mỗi ký tự biểu diễn một chữ số thập phân. Do đó có thể nói, tính toán giá trị độ chính xác cao thực chất là một dạng xử lý chuỗi đặc biệt.
+Thông thường người ta dùng string để biểu diễn số lớn, mỗi ký tự biểu diễn một chữ số thập phân. Do đó có thể nói, tính toán giá trị độ chính xác cao thực chất là một dạng xử lý string đặc biệt.
 
-Khi đọc chuỗi vào, chữ số có hàng cao nhất nằm ở đầu chuỗi (vị trí chỉ số nhỏ). Nhưng theo thói quen, vị trí có chỉ số nhỏ nhất lại lưu **chữ số hàng thấp nhất**, tức là lưu chuỗi đảo ngược. Nguyên nhân của việc làm này là do độ dài của số có thể thay đổi, nhưng chúng ta muốn các chữ số có cùng trọng số luôn được căn thẳng hàng với nhau (ví dụ, muốn tất cả các chữ số hàng đơn vị đều ở chỉ số `[0]`, tất cả các chữ số hàng chục đều ở chỉ số `[1]`……); đồng thời, các phép cộng, trừ, nhân nói chung đều bắt đầu từ hàng đơn vị (hãy nhớ lại phép tính đặt tính ở tiểu học), tất cả những điều này đều mang lại lý do đầy đủ cho việc «lưu trữ đảo ngược».
+Khi đọc string vào, chữ số có hàng cao nhất nằm ở đầu string (vị trí chỉ số nhỏ). Nhưng theo thói quen, vị trí có chỉ số nhỏ nhất lại lưu **chữ số hàng thấp nhất**, tức là lưu string đảo ngược. Nguyên nhân của việc làm này là do độ dài của số có thể thay đổi, nhưng chúng ta muốn các chữ số có cùng trọng số luôn được căn thẳng hàng với nhau (ví dụ, muốn tất cả các chữ số hàng đơn vị đều ở chỉ số `[0]`, tất cả các chữ số hàng chục đều ở chỉ số `[1]`……); đồng thời, các phép cộng, trừ, nhân nói chung đều bắt đầu từ hàng đơn vị (hãy nhớ lại phép tính đặt tính ở tiểu học), tất cả những điều này đều mang lại lý do đầy đủ cho việc «lưu trữ đảo ngược».
 
 Từ đây về sau chúng ta sẽ luôn tuân theo quy ước này. Định nghĩa một hằng số `LEN = 1004` biểu thị độ dài tối đa mà chương trình có thể chứa.
 

@@ -191,7 +191,7 @@ Cần lưu ý rằng:
 
 [「JLOI2015」城池攻占](https://loj.ac/problem/2107)
 
-Dạng bài này thường là mỗi nút duy trì một heap, hợp nhất với các con, rồi tùy theo yêu cầu đề bài mà đẩy ra, sửa đổi, tính đáp án, khá giống với các bài tập dùng hợp nhất cây phân đoạn (Segment Tree Merging).
+Dạng bài này thường là mỗi nút duy trì một heap, hợp nhất với các con, rồi tùy theo yêu cầu đề bài mà đẩy ra, sửa đổi, tính đáp án, khá giống với các bài tập dùng hợp nhất Segment Tree (Segment Tree Merging).
 
 ??? note "Mã nguồn tham khảo bài Công chiếm thành trì"
     ```cpp

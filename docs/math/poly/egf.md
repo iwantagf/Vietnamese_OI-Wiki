@@ -144,7 +144,7 @@ $$
 
 Hiển nhiên **định nghĩa phân hoạch thành các tập hợp khác rỗng** ($g_0=0$) là phù hợp với ý nghĩa vốn có của nó; nếu **bao gồm cả tập rỗng** ($g_0=1$), thì trong $[x^n]G^k$ tương ứng sẽ có đóng góp từ $[x^n]G^y, y>k$ (chọn số hạng tự do trong ít nhất một hàm $G$), gây ra việc đếm lặp và không thu được đại lượng cần tìm.
 
-Xét từ góc độ công thức truy hồi, tích của nhiều EGF cũng có thể được xem như một tổ hợp tương tự như bài toán cái túi (quá trình gộp hai nhóm đối tượng đếm).
+Xét từ góc độ công thức truy hồi, tích của nhiều EGF cũng có thể được xem như một tổ hợp tương tự như bài toán Knapsack (quá trình gộp hai nhóm đối tượng đếm).
 
 Tóm lại, ý nghĩa của $\exp$ đa thức chính là: **có bao nhiêu họ tập hợp sinh bởi tập các phần tử có nhãn**, hay tổng số cách phân hoạch thành một số lượng bất kỳ các tập con khác rỗng.
 

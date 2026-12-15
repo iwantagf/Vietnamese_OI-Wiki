@@ -1,10 +1,10 @@
 ## Giới thiệu
 
-Tôi luyện mô phỏng (Simulated Annealing) là một thuật toán ngẫu nhiên hóa. Khi số lượng phương án của một bài toán cực kỳ lớn (thậm chí là vô hạn) và hàm mục tiêu không phải là hàm đơn cực trị (unimodal), chúng ta thường sử dụng tôi luyện mô phỏng để giải.
+Simulated Annealing là một thuật toán ngẫu nhiên hóa. Khi số lượng phương án của một bài toán cực kỳ lớn (thậm chí là vô hạn) và hàm mục tiêu không phải là hàm đơn cực trị (unimodal), chúng ta thường sử dụng Simulated Annealing để giải.
 
 ## Giải thích
 
-Theo quá trình của [Thuật toán leo đồi](./hill-climbing.md), ta nhận thấy: đối với một nghiệm không tối ưu ở lân cận nghiệm tối ưu hiện tại, thuật toán leo đồi sẽ bỏ qua nghiệm này ngay lập tức. Tuy nhiên, trong nhiều trường hợp, ta cần chấp nhận nghiệm không tối ưu này để thoát khỏi cực trị địa phương, đó chính là thuật toán tôi luyện mô phỏng.
+Theo quá trình của [Thuật toán leo đồi](./hill-climbing.md), ta nhận thấy: đối với một nghiệm không tối ưu ở lân cận nghiệm tối ưu hiện tại, thuật toán leo đồi sẽ bỏ qua nghiệm này ngay lập tức. Tuy nhiên, trong nhiều trường hợp, ta cần chấp nhận nghiệm không tối ưu này để thoát khỏi cực trị địa phương, đó chính là thuật toán Simulated Annealing.
 
 ??? note "Tôi luyện (ủ nhiệt) là gì? (Trích từ [Baidu Baike](https://baike.baidu.com/item/%E9%80%80%E7%81%AB/1039313))"
     Tôi luyện (ủ nhiệt) là một quy trình xử lý nhiệt kim loại, trong đó kim loại được nung nóng từ từ đến một nhiệt độ nhất định, giữ trong thời gian đủ lâu, sau đó làm nguội với tốc độ thích hợp. Mục đích là giảm độ cứng, cải thiện khả năng gia công cắt gọt; loại bỏ ứng suất dư, ổn định kích thước, giảm xu hướng biến dạng và nứt gãy; làm mịn hạt tinh thể, điều chỉnh cấu trúc và loại bỏ các khuyết tật tổ chức. Nói chính xác, ủ nhiệt là một quy trình xử lý nhiệt cho vật liệu, bao gồm cả vật liệu kim loại và phi kim loại. Hơn nữa, mục đích ủ nhiệt của các vật liệu mới cũng có những điểm giống và khác so với ủ nhiệt kim loại truyền thống.
@@ -25,13 +25,13 @@ P(\Delta E)=
 \end{cases}
 $$
 
-**Lưu ý**: Đôi khi, để nghiệm thu được có chất lượng cao hơn, sau khi kết thúc tôi luyện mô phỏng, ta sẽ dùng nhiệt độ hiện tại để sinh ngẫu nhiên nhiều trạng thái xung quanh nghiệm vừa tìm được nhằm thử tìm nghiệm tốt hơn (quá trình này tương tự như tôi luyện mô phỏng).
+**Lưu ý**: Đôi khi, để nghiệm thu được có chất lượng cao hơn, sau khi kết thúc Simulated Annealing, ta sẽ dùng nhiệt độ hiện tại để sinh ngẫu nhiên nhiều trạng thái xung quanh nghiệm vừa tìm được nhằm thử tìm nghiệm tốt hơn (quá trình này tương tự như Simulated Annealing).
 
 ### Cách tôi luyện (giảm nhiệt)
 
-Khi thực hiện tôi luyện mô phỏng, ta có ba tham số: nhiệt độ ban đầu $T_0$, hệ số giảm nhiệt $d$, và nhiệt độ kết thúc $T_k$. Trong đó $T_0$ là một số khá lớn, $d$ là một số rất gần $1$ nhưng nhỏ hơn $1$, và $T_k$ là một số dương gần $0$.
+Khi thực hiện Simulated Annealing, ta có ba tham số: nhiệt độ ban đầu $T_0$, hệ số giảm nhiệt $d$, và nhiệt độ kết thúc $T_k$. Trong đó $T_0$ là một số khá lớn, $d$ là một số rất gần $1$ nhưng nhỏ hơn $1$, và $T_k$ là một số dương gần $0$.
 
-Đầu tiên đặt nhiệt độ $T=T_0$, sau đó thử một lần chuyển trạng thái theo các bước trên, rồi cập nhật $T=d\cdot T$. Khi $T<T_k$, quá trình tôi luyện mô phỏng kết thúc, và nghiệm tối ưu hiện tại chính là nghiệm tối ưu cuối cùng.
+Đầu tiên đặt nhiệt độ $T=T_0$, sau đó thử một lần chuyển trạng thái theo các bước trên, rồi cập nhật $T=d\cdot T$. Khi $T<T_k$, quá trình Simulated Annealing kết thúc, và nghiệm tối ưu hiện tại chính là nghiệm tối ưu cuối cùng.
 
 Lưu ý rằng để nghiệm chính xác hơn, ta thường không lấy trực tiếp nghiệm hiện tại làm đáp án, mà trong quá trình tôi luyện sẽ duy trì giá trị tối ưu nhất trong tất cả các nghiệm đã gặp.
 
@@ -49,17 +49,17 @@ Trích dẫn một hình ảnh từ [Simulated annealing - Wikipedia](https://en
 
 ## Một số kỹ thuật
 
-### Tôi luyện mô phỏng chia khối
+### Simulated Annealing chia khối { #tôi-luyện-mô-phỏng-chia-khối }
 
-Đôi khi hàm có quá nhiều cực trị, khiến tôi luyện mô phỏng khó tìm được nghiệm tối ưu.
+Đôi khi hàm có quá nhiều cực trị, khiến Simulated Annealing khó tìm được nghiệm tối ưu.
 
-Khi đó, ta có thể chia toàn bộ miền giá trị thành nhiều đoạn, chạy tôi luyện mô phỏng trên từng đoạn, rồi lấy nghiệm tối ưu nhất.
+Khi đó, ta có thể chia toàn bộ miền giá trị thành nhiều đoạn, chạy Simulated Annealing trên từng đoạn, rồi lấy nghiệm tối ưu nhất.
 
 ### Canh thời gian (Time-limiting)
 
 Có hàm `clock()` trả về thời gian chạy của chương trình.
 
-Ta có thể thay `simulateAnneal();` trong hàm chính bằng `while ((double)clock()/CLOCKS_PER_SEC < MAX_TIME) simulateAnneal();`. Bằng cách này, thuật toán sẽ chạy tôi luyện mô phỏng liên tục cho đến khi thời gian sử dụng sắp chạm giới hạn thời gian.
+Ta có thể thay `simulateAnneal();` trong hàm chính bằng `while ((double)clock()/CLOCKS_PER_SEC < MAX_TIME) simulateAnneal();`. Bằng cách này, thuật toán sẽ chạy Simulated Annealing liên tục cho đến khi thời gian sử dụng sắp chạm giới hạn thời gian.
 
 Ở đây, `MAX_TIME` là một hằng số tự định nghĩa nhỏ hơn giới hạn thời gian một chút (đơn vị: giây).
 

@@ -308,7 +308,7 @@ Một số phím tắt:
 
 ### Tự động hoàn thành
 
-ST có tính năng tự động hoàn thành phong phú; các gợi ý có thể hoàn thành sẽ hiển thị bên dưới con trỏ, nhấn <kbd>Tab</kbd> hoặc <kbd>Enter</kbd> để hoàn thành (trong ST4, nếu thực hiện một hoàn thành không phải dạng Snippet, sau đó nhấn tiếp <kbd>Tab</kbd> có thể tiếp tục chọn các hoàn thành khác có chuỗi vừa rồi làm chuỗi con).
+ST có tính năng tự động hoàn thành phong phú; các gợi ý có thể hoàn thành sẽ hiển thị bên dưới con trỏ, nhấn <kbd>Tab</kbd> hoặc <kbd>Enter</kbd> để hoàn thành (trong ST4, nếu thực hiện một hoàn thành không phải dạng Snippet, sau đó nhấn tiếp <kbd>Tab</kbd> có thể tiếp tục chọn các hoàn thành khác có string vừa rồi làm substring).
 
 Hoàn thành dạng Snippet thường có một số khối chỉnh sửa (edit field); sau khi hoàn thành, văn bản thay thế sẽ tự động được chọn. Nếu là các hoàn thành phức tạp chứa nhiều khối chỉnh sửa như `for`, sau khi sửa xong hãy nhấn <kbd>Tab</kbd> lần nữa để chuyển sang khối chỉnh sửa tiếp theo; lúc này nếu muốn kích hoạt tự động hoàn thành bên trong khối chỉnh sửa thì cần dùng <kbd>Enter</kbd> (trong ST4 có thể tiếp tục dùng <kbd>Tab</kbd>).
 

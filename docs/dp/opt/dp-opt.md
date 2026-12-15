@@ -41,11 +41,11 @@ Trang chính: [Tối ưu hóa bằng hàng đợi đơn điệu / ngăn xếp đ
 
 Nếu trạng thái hiện tại phụ thuộc vào giá trị lớn nhất/nhỏ nhất trên đoạn hoặc các thông tin tương tự của trạng thái trước đó, ta có thể duy trì hàng đợi đơn điệu hoặc ngăn xếp đơn điệu để tăng tốc độ tính toán.
 
-### Tối ưu hóa DP bằng Cây phân đoạn / Cây chỉ số nhị phân
+### Tối ưu hóa DP bằng Segment Tree / Fenwick Tree { #tối-ưu-hóa-dp-bằng-cây-phân-đoạn--cây-chỉ-số-nhị-phân }
 
-Trang liên quan: [Cây phân đoạn (Segment Tree)](../../ds/seg.md), [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../../ds/fenwick.md)
+Trang liên quan: [Segment Tree](../../ds/seg.md), [Fenwick Tree (BIT)](../../ds/fenwick.md)
 
-Nếu mỗi lần chuyển trạng thái, thao tác truy vấn là tính tổng, giá trị lớn nhất/nhỏ nhất trên một đoạn nào đó, hoặc thao tác cập nhật liên quan đến cập nhật trên đoạn, ta có thể duy trì Cây phân đoạn (Segment Tree) hoặc Cây chỉ số nhị phân (Fenwick Tree / BIT) để tăng tốc độ tính toán.
+Nếu mỗi lần chuyển trạng thái, thao tác truy vấn là tính tổng, giá trị lớn nhất/nhỏ nhất trên một đoạn nào đó, hoặc thao tác cập nhật liên quan đến cập nhật trên đoạn, ta có thể duy trì Segment Tree hoặc Fenwick Tree (BIT) để tăng tốc độ tính toán.
 
 Bài tập:
 
@@ -64,11 +64,11 @@ Tối ưu hóa DP bằng CDQ cũng thường gặp trong các dạng bài toán 
 -   [Tối ưu hóa DP bằng bao lồi dựa trên CDQ](./slope.md#tối-ưu-hóa-dp-bằng-tìm-kiếm-nhị-phân--cdq--cây-cân-bằng)
 -   [Tối ưu hóa DP có tính đơn điệu điểm quyết định bằng chia để trị](./quadrangle.md#chia-để-trị)
 
-### Tối ưu hóa DP bằng nâng nhị phân
+### Tối ưu hóa DP bằng Binary Lifting { #tối-ưu-hóa-dp-bằng-nâng-nhị-phân }
 
-Trang liên quan: [Nâng nhị phân (Binary Lifting)](../../basic/binary-lifting.md)
+Trang liên quan: [Binary Lifting](../../basic/binary-lifting.md)
 
-Trong một số bài toán, ta cần đặt trạng thái $f(i)$ là kết quả thu được khi thực hiện $2^i$ lần chuyển trạng thái kể từ trạng thái ban đầu. Kỹ thuật này sử dụng tư tưởng nâng nhị phân (Binary Lifting) để chuyển đổi bài toán gốc, nên thường được gọi là tối ưu hóa DP bằng nâng nhị phân.
+Trong một số bài toán, ta cần đặt trạng thái $f(i)$ là kết quả thu được khi thực hiện $2^i$ lần chuyển trạng thái kể từ trạng thái ban đầu. Kỹ thuật này sử dụng tư tưởng Binary Lifting để chuyển đổi bài toán gốc, nên thường được gọi là tối ưu hóa DP bằng Binary Lifting.
 
 Đôi khi, những bài toán DP có công thức chuyển trạng thái tương tự như
 
@@ -76,7 +76,7 @@ $$
 f(i,j) = f(i-1,f(i-1,j))
 $$
 
-cũng được gọi là DP nâng nhị phân (hoặc tối ưu hóa DP bằng nâng nhị phân).
+cũng được gọi là DP Binary Lifting (hoặc tối ưu hóa DP bằng Binary Lifting).
 
 Bài tập:
 
@@ -168,11 +168,11 @@ Bài tập:
 
 Ngoài việc tối ưu phép chuyển trạng thái, ta còn có thể giảm độ phức tạp tính toán bằng cách đơn giản hóa trạng thái.
 
-### DP lồng DP và tối tiểu hóa DFA
+### DP of DP và tối tiểu hóa DFA { #dp-lồng-dp-và-tối-tiểu-hóa-dfa }
 
-Trang chính: [DP lồng DP](../dp-of-dp.md), [Tối tiểu hóa DFA](../../misc/fsm.md#tối-thiểu-hóa-dfa)
+Trang chính: [DP of DP](../dp-of-dp.md), [Tối tiểu hóa DFA](../../misc/fsm.md#tối-thiểu-hóa-dfa)
 
-Hàm trạng thái của một số bài toán DP có thể viết dưới dạng $f(i,x)$, nhưng phép chuyển trạng thái của bản thân $x$ lại khá phức tạp, thậm chí có thể phụ thuộc vào một bài toán DP khác. Đối với dạng bài toán này, trước tiên ta có thể xây dựng automat cho phép chuyển của trạng thái $x$, dùng tối tiểu hóa DFA để giảm số lượng trạng thái, sau đó mới thực hiện DP ở tầng ngoài.
+Hàm trạng thái của một số bài toán DP có thể viết dưới dạng $f(i,x)$, nhưng phép chuyển trạng thái của bản thân $x$ lại khá phức tạp, thậm chí có thể phụ thuộc vào một bài toán DP khác. Đối với dạng bài toán này, trước tiên ta có thể xây dựng automaton cho phép chuyển của trạng thái $x$, dùng tối tiểu hóa DFA để giảm số lượng trạng thái, sau đó mới thực hiện DP ở tầng ngoài.
 
 ### Tối ưu hóa thiết kế trạng thái DP
 

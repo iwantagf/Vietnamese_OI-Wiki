@@ -572,7 +572,7 @@ $$
 
 Khi cài đặt, người ta không gán cho $M$ một giá trị số cụ thể, mà coi nó như một số dương chưa biết đủ lớn để tính toán. Phương pháp này được gọi là **phương pháp $M$ lớn** (big $M$ method).
 
-???+ warning "Hiệu quả thực tế của thuật toán ngây thơ là cấp số mũ"
+???+ warning "Hiệu quả thực tế của thuật toán naive là cấp số mũ"
     Vì dạng bù luôn tồn tại nghiệm cơ sở ban đầu, chỉ là chưa chắc chấp nhận được, nên một ý tưởng đơn giản để tìm nghiệm cơ sở chấp nhận được ban đầu là xuất phát từ một nghiệm cơ sở không chấp nhận được, lặp đi lặp lại thao tác xoay trục để đưa biến cơ sở không chấp nhận được ra khỏi cơ sở, đồng thời chọn biến phi cơ sở ở cột tương ứng với một số cũng âm trên hàng đó vào cơ sở, cho đến khi mọi biến cơ sở đều là số không âm. Cài đặt tham khảo như sau:
     
     ??? example "Cài đặt tham khảo"
@@ -580,7 +580,7 @@ Khi cài đặt, người ta không gán cho $M$ một giá trị số cụ th�
         --8<-- "docs/math/code/simplex/simplex_2.cpp:initialize"
         ```
     
-    Cách làm này tuy đơn giản, nhưng so với phương pháp hai pha, nó không có một hàm mục tiêu mô tả mức độ không chấp nhận được của cơ sở hiện tại, nên thiếu phương hướng cải thiện rõ ràng. Thực nghiệm cho thấy, so với phương pháp hai pha hoặc phương pháp $M$ lớn thường chỉ cần $O(m)$ lần xoay trục, thuật toán ngây thơ này thường cần tới $O(2^m)$ lần xoay trục, và khi $n,m$ lớn rất dễ rơi vào vòng lặp vô hạn. Dù hằng số trong số lần xoay trục của thuật toán ngây thơ rất nhỏ, nhưng nó chỉ phù hợp với trường hợp $n,m<50$.
+    Cách làm này tuy đơn giản, nhưng so với phương pháp hai pha, nó không có một hàm mục tiêu mô tả mức độ không chấp nhận được của cơ sở hiện tại, nên thiếu phương hướng cải thiện rõ ràng. Thực nghiệm cho thấy, so với phương pháp hai pha hoặc phương pháp $M$ lớn thường chỉ cần $O(m)$ lần xoay trục, thuật toán naive này thường cần tới $O(2^m)$ lần xoay trục, và khi $n,m$ lớn rất dễ rơi vào vòng lặp vô hạn. Dù hằng số trong số lần xoay trục của thuật toán naive rất nhỏ, nhưng nó chỉ phù hợp với trường hợp $n,m<50$.
 
 ### Quy tắc xoay trục
 

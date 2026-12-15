@@ -2,7 +2,7 @@ author: Backl1ght, Tiphereth-A, Enter-tainer, Ir1d, ksyx, leoleoasd, Xeonacid, a
 
 ## Giới thiệu
 
-Trong những điều kiện nhất định, chia khối lồng cây chỉ số nhị phân (Fenwick Tree / BIT) có thể thực hiện một phần chức năng của cây lồng cây, đồng thời mã nguồn ngắn gọn hơn và dễ cài đặt hơn.
+Trong những điều kiện nhất định, chia khối lồng Fenwick Tree (BIT) có thể thực hiện một phần chức năng của cây lồng cây, đồng thời mã nguồn ngắn gọn hơn và dễ cài đặt hơn.
 
 ## Ví dụ đơn giản
 
@@ -16,15 +16,15 @@ Một ví dụ đơn giản là truy vấn số lượng điểm nằm trong m�
     
     Bài toán **bắt buộc trực tuyến (online)**, đảm bảo $x_i \ne x_j(1 \le i, j \le n, i \ne j)$.
 
-Thao tác 1 có thể dùng bao hàm - loại trừ trên hình chữ nhật để chuyển về 4 truy vấn thứ tự bộ phận hai chiều (2D partial order). Vì bắt buộc trực tuyến nên các thuật toán ngoại tuyến (offline) như chia để trị CDQ không thể giải quyết; ta có thể cân nhắc dùng cây lồng cây, chẳng hạn như cây chỉ số nhị phân (BIT) lồng Treap. Cách này giải quyết được bài toán, nhưng mã nguồn khá dài và cài đặt cũng tương đối phức tạp.
+Thao tác 1 có thể dùng bao hàm - loại trừ trên hình chữ nhật để chuyển về 4 truy vấn thứ tự bộ phận hai chiều (2D partial order). Vì bắt buộc trực tuyến nên các thuật toán ngoại tuyến (offline) như chia để trị CDQ không thể giải quyết; ta có thể cân nhắc dùng cây lồng cây, chẳng hạn như Fenwick Tree lồng Treap. Cách này giải quyết được bài toán, nhưng mã nguồn khá dài và cài đặt cũng tương đối phức tạp.
 
-Nhận thấy rằng đề bài còn đảm bảo thêm $x_i \ne x_j(1 \le i, j \le n, i \ne j)$, khi đó ta có thể giải bằng chia khối lồng cây chỉ số nhị phân (BIT).
+Nhận thấy rằng đề bài còn đảm bảo thêm $x_i \ne x_j(1 \le i, j \le n, i \ne j)$, khi đó ta có thể giải bằng chia khối lồng Fenwick Tree.
 
 ### Khởi tạo
 
 Trước tiên, một giá trị $x$ chỉ tương ứng với duy nhất một giá trị $y$, do đó có thể dùng một mảng để lưu ánh xạ này, chẳng hạn đặt $Y_i$ là tung độ của điểm có hoành độ $i$.
 
-Sau đó, chia khối theo hoành độ với kích thước mỗi khối là $\sqrt n$. Xây dựng một cây chỉ số nhị phân (BIT) theo giá trị cho mỗi khối. Ký hiệu $T_i$ là cây chỉ số nhị phân (BIT) tương ứng với khối thứ $i$, $T_{i, j}$ biểu thị số lượng điểm trong khối $i$ có tung độ thuộc đoạn $(j - lowbit(j), j]$.
+Sau đó, chia khối theo hoành độ với kích thước mỗi khối là $\sqrt n$. Xây dựng một Fenwick Tree theo giá trị cho mỗi khối. Ký hiệu $T_i$ là Fenwick Tree tương ứng với khối thứ $i$, $T_{i, j}$ biểu thị số lượng điểm trong khối $i$ có tung độ thuộc đoạn $(j - lowbit(j), j]$.
 
 ### Truy vấn
 
@@ -32,25 +32,25 @@ Sau đó, chia khối theo hoành độ với kích thước mỗi khối là $\
 
 Hiện tại cần truy vấn trên đoạn hoành độ $[1, a]$. Vì phần bên phải nhất của phạm vi truy vấn có thể là một đoạn không tạo thành khối trọn vẹn, ta duyệt vét cạn qua đoạn này, kiểm tra xem có thỏa mãn $Y_i \le b$ hay không để thống kê số lượng điểm thỏa mãn yêu cầu trong đoạn đó.
 
-Bây giờ chỉ còn cần xử lý các khối trọn vẹn. Duyệt vét cạn qua các khối đứng trước, truy vấn số lượng phần tử có giá trị nhỏ hơn hoặc bằng $b$ trong cây chỉ số nhị phân (BIT) tương ứng của mỗi khối, rồi cộng dồn vào đáp án.
+Bây giờ chỉ còn cần xử lý các khối trọn vẹn. Duyệt vét cạn qua các khối đứng trước, truy vấn số lượng phần tử có giá trị nhỏ hơn hoặc bằng $b$ trong Fenwick Tree tương ứng của mỗi khối, rồi cộng dồn vào đáp án.
 
-Thế là xong rồi sao? Không, nhận thấy khi xử lý các khối trọn vẹn, thực chất tương đương với việc truy vấn mảng cộng dồn (Prefix Sum) của $T$; nếu khi cập nhật ta cũng dùng kỹ thuật cây chỉ số nhị phân (BIT) để xử lý $T$, thì độ phức tạp khi truy vấn sẽ thấp hơn nữa.
+Thế là xong rồi sao? Không, nhận thấy khi xử lý các khối trọn vẹn, thực chất tương đương với việc truy vấn mảng cộng dồn (Prefix Sum) của $T$; nếu khi cập nhật ta cũng dùng kỹ thuật Fenwick Tree để xử lý $T$, thì độ phức tạp khi truy vấn sẽ thấp hơn nữa.
 
 ### Cập nhật
 
-Cách làm thông thường là tìm khối chứa điểm $x$, sau đó thực hiện hai thao tác cập nhật điểm (một trừ, một cộng) trên cây chỉ số nhị phân (BIT) theo giá trị, rồi gán $Y_x$ thành $y$.
+Cách làm thông thường là tìm khối chứa điểm $x$, sau đó thực hiện hai thao tác cập nhật điểm (một trừ, một cộng) trên Fenwick Tree theo giá trị, rồi gán $Y_x$ thành $y$.
 
-Nếu sử dụng tối ưu hóa vừa nêu ở trên, thì đối với $T$ cũng thực hiện theo quy trình cập nhật của cây chỉ số nhị phân (BIT), mỗi lần cập nhật cũng gồm hai thao tác cập nhật điểm (một trừ, một cộng) trên các cây chỉ số nhị phân (BIT) theo giá trị.
+Nếu sử dụng tối ưu hóa vừa nêu ở trên, thì đối với $T$ cũng thực hiện theo quy trình cập nhật của Fenwick Tree, mỗi lần cập nhật cũng gồm hai thao tác cập nhật điểm (một trừ, một cộng) trên các Fenwick Tree theo giá trị.
 
 Chỉnh sửa nhẹ các bước trên, chẳng hạn đổi "một trừ, một cộng" thành chỉ trừ thì là xóa điểm; đổi thành chỉ cộng thì là thêm điểm. Tuy nhiên phải lưu ý rằng một giá trị $x$ chỉ có thể tương ứng với một giá trị $y$.
 
 ### Độ phức tạp không gian
 
-Chia khối thành $\sqrt n$ khối, mỗi khối cần một cây chỉ số nhị phân (BIT) tốn $O(n)$ không gian, nên độ phức tạp không gian là $O(n \sqrt n)$.
+Chia khối thành $\sqrt n$ khối, mỗi khối cần một Fenwick Tree tốn $O(n)$ không gian, nên độ phức tạp không gian là $O(n \sqrt n)$.
 
 ### Độ phức tạp thời gian
 
-Về truy vấn, duyệt đoạn không tạo thành khối trọn vẹn tốn $O(\sqrt n)$. Sau đó, thực hiện truy vấn cây chỉ số nhị phân (BIT) trên $T$, mỗi $T_i$ đi qua lại thực hiện truy vấn cây chỉ số nhị phân (BIT), bước này có độ phức tạp $O(\log (\sqrt n) \log n)$. Do đó độ phức tạp thời gian của truy vấn là $O (\sqrt n + \log (\sqrt n) \log n)$.
+Về truy vấn, duyệt đoạn không tạo thành khối trọn vẹn tốn $O(\sqrt n)$. Sau đó, thực hiện truy vấn Fenwick Tree trên $T$, mỗi $T_i$ đi qua lại thực hiện truy vấn Fenwick Tree, bước này có độ phức tạp $O(\log (\sqrt n) \log n)$. Do đó độ phức tạp thời gian của truy vấn là $O (\sqrt n + \log (\sqrt n) \log n)$.
 
 Cập nhật cũng giống như truy vấn, độ phức tạp là $O (\sqrt n + \log (\sqrt n) \log n)$.
 
@@ -64,9 +64,9 @@ Cập nhật cũng giống như truy vấn, độ phức tạp là $O (\sqrt n +
     
     Độ dài dãy $n$ thỏa mãn $2 \le n \le 2 \cdot 10^5$, số lượng thao tác $q$ thỏa mãn $1 \le q \le 2 \cdot 10^5$.
 
-Với mỗi giá trị $i$, ký hiệu $x_i$ là chỉ số của nó trong hoán vị $b$, $y_i$ là chỉ số của nó trong hoán vị $a$. Như vậy, thao tác 1 chuyển thành truy vấn số điểm trong vùng hình chữ nhật, thao tác 2 có thể xem như hai lần cập nhật. Vì là hoán vị nên thỏa mãn một $x$ tương ứng với một $y$, do đó có thể giải bằng chia khối lồng cây chỉ số nhị phân (BIT).
+Với mỗi giá trị $i$, ký hiệu $x_i$ là chỉ số của nó trong hoán vị $b$, $y_i$ là chỉ số của nó trong hoán vị $a$. Như vậy, thao tác 1 chuyển thành truy vấn số điểm trong vùng hình chữ nhật, thao tác 2 có thể xem như hai lần cập nhật. Vì là hoán vị nên thỏa mãn một $x$ tương ứng với một $y$, do đó có thể giải bằng chia khối lồng Fenwick Tree.
 
-??? note "Mã tham khảo (Chia khối lồng cây chỉ số nhị phân (BIT) - 1s)"
+??? note "Mã tham khảo (Chia khối lồng Fenwick Tree - 1s)"
     ```cpp
     #include <cmath>
     #include <cstdio>
@@ -151,7 +151,7 @@ Với mỗi giá trị $i$, ký hiệu $x_i$ là chỉ số của nó trong hoá
     }
     ```
 
-??? note "Mã tham khảo (Cây chỉ số nhị phân (BIT) lồng Treap — TLE)"
+??? note "Mã tham khảo (Fenwick Tree lồng Treap — TLE)"
     ```cpp
     #include <cstdio>
     #include <random>
@@ -313,7 +313,7 @@ Dùng một mảng $Y_j$ lưu vị trí gần nhất trước đó của phần 
 
 Nếu sau khi kiểm tra xong các phần tử có giá trị $i$ mới chèn các điểm tương ứng vào, thì lúc này vì trong $[l, r]$ chỉ tồn tại các phần tử $a_j \le i - 1$, nên bài toán thứ tự bộ phận ba chiều nêu trên có thể chuyển thành bài toán thứ tự bộ phận hai chiều.
 
-??? note "Mã tham khảo (Chia khối lồng cây chỉ số nhị phân (BIT) - 78ms)"
+??? note "Mã tham khảo (Chia khối lồng Fenwick Tree - 78ms)"
     ```cpp
     #include <cmath>
     #include <cstdio>
@@ -422,7 +422,7 @@ Nếu sau khi kiểm tra xong các phần tử có giá trị $i$ mới chèn c�
     }
     ```
 
-??? note "Mã tham khảo (Cây phân đoạn (Segment Tree) lồng Treap - 468ms)"
+??? note "Mã tham khảo (Segment Tree lồng Treap - 468ms)"
     ```cpp
     #include <cstdio>
     #include <random>

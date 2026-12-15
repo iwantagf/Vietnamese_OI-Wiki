@@ -8,7 +8,7 @@ Các thao tác chính mà (Min-)Heap hỗ trợ gồm: chèn một phần tử, 
 
 Một số loại Heap mạnh mẽ hơn (Heap có thể gộp / Mergeable Heap) còn có thể hỗ trợ (một cách hiệu quả) thao tác merge, v.v.
 
-Một số loại Heap mạnh hơn nữa còn hỗ trợ tính bền bỉ (Persistent), tức là có thể truy vấn hoặc thao tác trên bất kỳ phiên bản lịch sử nào và tạo ra phiên bản mới.
+Một số loại Heap mạnh hơn nữa còn hỗ trợ tính persistent, tức là có thể truy vấn hoặc thao tác trên bất kỳ phiên bản lịch sử nào và tạo ra phiên bản mới.
 
 ## Phân loại Heap
 
@@ -19,7 +19,7 @@ Một số loại Heap mạnh hơn nữa còn hỗ trợ tính bền bỉ (Persi
 |       Xóa giá trị nhỏ nhất (delete-min)       |                                     $O(\log n)$[^ref3]                                     |  $O(\log n)$ |  $O(\log n)$ |      $O(\log n)$     | $O(\log n)$[^ref3] |
 |                   Gộp (merge)                 |                                           $O(1)$                                           |    $O(n)$    |  $O(\log n)$ |      $O(\log n)$     |       $O(1)$       |
 | Giảm giá trị một phần tử (decrease-key)       | $o(\log n)$ (cận dưới $\Omega(\log \log n)$, cận trên $O(2^{2\sqrt{\log \log n}})$)[^ref3] |  $O(\log n)$ |  $O(\log n)$ |      $O(\log n)$     |    $O(1)$[^ref3]   |
-|            Hỗ trợ bền bỉ (Persistent)         |                                          $\times$                                          | $\checkmark$ | $\checkmark$ |     $\checkmark$     |      $\times$      |
+|            Hỗ trợ persistent         |                                          $\times$                                          | $\checkmark$ | $\checkmark$ |     $\checkmark$     |      $\times$      |
 
 [^ref1]: Độ phức tạp cho một lần chèn đơn lẻ là $O(\log n)$, nhưng khi có $k$ lần chèn liên tiếp, có thể tạo một Binomial Heap chỉ chứa các phần tử cần chèn rồi gộp với Binomial Heap ban đầu, khi đó độ phức tạp khấu hao là $O(1)$
 

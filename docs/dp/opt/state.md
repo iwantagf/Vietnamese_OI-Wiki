@@ -9,9 +9,9 @@ Các phương pháp tối ưu loại này phần lớn không mang tính tổng 
 ## Ví dụ 1
 
 ???+ note "Đề bài"
-    Cho hai xâu $A, B$ có độ dài lần lượt là $n, m$ và chỉ gồm các chữ cái tiếng Anh viết thường, tìm dãy con chung dài nhất (LCS) của $A$ và $B$. $(n\le 10^6,m\le 10^3)$
+    Cho hai string $A, B$ có độ dài lần lượt là $n, m$ và chỉ gồm các chữ cái tiếng Anh viết thường, tìm dãy con chung dài nhất (LCS) của $A$ và $B$. $(n\le 10^6,m\le 10^3)$
 
-### Lời giải ngây thơ
+### Lời giải naive { #lời-giải-ngây-thơ }
 
 Bạn nhìn phát ra ngay, đây chẳng phải bài mẫu sao?
 
@@ -33,7 +33,7 @@ Nghĩ kỹ lại một chút, ta phát hiện ra một tính chất: đáp án c
 
 Nghĩ kỹ thêm chút nữa, ta phát hiện LCS thỏa mãn tính chất tham lam.
 
-Thay đổi định nghĩa trạng thái $f_{i,j}$ thành độ dài tiền tố ngắn nhất của $A$ sao cho có dãy con chung dài nhất với $i$ ký tự đầu tiên của $B$ có độ dài là $j$ (tức là hoán đổi đáp án với chiều trạng thái thứ nhất của cách làm ngây thơ).
+Thay đổi định nghĩa trạng thái $f_{i,j}$ thành độ dài tiền tố ngắn nhất của $A$ sao cho có dãy con chung dài nhất với $i$ ký tự đầu tiên của $B$ có độ dài là $j$ (tức là hoán đổi đáp án với chiều trạng thái thứ nhất của cách làm naive).
 
 Ta có thể tiền xử lý vị trí xuất hiện tiếp theo của các ký tự $a,b,\cdots,z$ tại mỗi vị trí của $A$ để thực hiện chuyển trạng thái xuôi trong $O(1)$.
 
@@ -44,7 +44,7 @@ Ta có thể tiền xử lý vị trí xuất hiện tiếp theo của các ký 
 ???+ note "Đề bài"
     Cho một đồ thị có hướng không trọng số gồm $n$ đỉnh, kiểm tra xem đồ thị có tồn tại chu trình Hamilton hay không. $(2\le n\le 20)$
 
-### Lời giải ngây thơ
+### Lời giải naive { #lời-giải-ngây-thơ_1 }
 
 Nhìn vào giới hạn dữ liệu, ta nghĩ đến nén trạng thái (Bitmask DP).
 
@@ -67,11 +67,11 @@ Có thể cân nhắc với mỗi trạng thái $s$, nén $f_{s,1},f_{s,2},\dots
 ## Ví dụ 3
 
 ???+ note "Đề bài"
-    Bài toán cái túi (Knapsack) thông thường. $n$ là số lượng đồ vật, $m$ là sức chứa của túi, $v_i, w_i$ là thể tích và giá trị của đồ vật thứ $i$, $1 \le n \le 10^3$, $1 \le m, v_i \le \color{red}{10^{18}}$, $1 \le \sum w_i \le 10^3$.
+    Bài toán Knapsack thông thường. $n$ là số lượng đồ vật, $m$ là sức chứa của túi, $v_i, w_i$ là thể tích và giá trị của đồ vật thứ $i$, $1 \le n \le 10^3$, $1 \le m, v_i \le \color{red}{10^{18}}$, $1 \le \sum w_i \le 10^3$.
 
-### Lời giải ngây thơ
+### Lời giải naive { #lời-giải-ngây-thơ_2 }
 
-Đây là một bài toán cái túi mẫu.
+Đây là một bài toán Knapsack mẫu.
 
 Định nghĩa trạng thái $f_{i, j}$ là tổng giá trị lớn nhất khi đã chọn $i$ đồ vật đầu tiên và hiện tại trong túi đang chứa thể tích là $j$.
 

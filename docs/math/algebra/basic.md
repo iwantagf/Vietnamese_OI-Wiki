@@ -5,7 +5,7 @@ Chương này giới thiệu sơ lược về đại số trừu tượng. Hiệ
 Để giúp độc giả hình dung rõ hơn những lợi ích có thể thu được khi đọc phần nội dung này, dưới đây là một số ví dụ trong lập trình thi đấu có thể liên quan đến kiến thức đại số trừu tượng:
 
 -   Nhiều định lý trong số học và đa thức là trường hợp đặc biệt của các kết quả trong đại số trừu tượng;
--   Trong cấu trúc dữ liệu, các cấu trúc như [Cây phân đoạn (Segment Tree)](../../ds/seg.md) có thể duy trì thông tin của vị nhóm (monoid), và quan hệ truy hồi của nhiều bài toán quy hoạch động (DP) có thể được trừu tượng hóa thành cấu trúc vị nhóm như vậy;
+-   Trong cấu trúc dữ liệu, các cấu trúc như [Segment Tree](../../ds/seg.md) có thể duy trì thông tin của vị nhóm (monoid), và quan hệ truy hồi của nhiều bài toán quy hoạch động (DP) có thể được trừu tượng hóa thành cấu trúc vị nhóm như vậy;
 -   Trong toán tổ hợp, việc phát biểu chặt chẽ và chứng minh [Định lý đếm Pólya](../combinatorics/polya.md) cần sử dụng các khái niệm liên quan đến lý thuyết nhóm.
 
 Dựa trên cơ sở đó, chương này sẽ tập trung giới thiệu những kiến thức nền tảng không thể bỏ qua và các phần liên quan trực tiếp đến những ứng dụng trên. Để mở đầu, bài viết này giới thiệu các khái niệm cơ bản về nhóm, vành và trường.
@@ -188,7 +188,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
     Cho một cây gồm $n$ đỉnh có trọng số ở các đỉnh, thực hiện $m$ lần sửa đổi trọng số đỉnh. Sau mỗi lần sửa đổi, cần in ra tổng trọng số của tập độc lập có trọng số lớn nhất trên cây. Bài toán bắt buộc xử lý trực tuyến (online).
 
 ???+ note "Phân tích hướng giải"
-    Đây là bài toán mẫu về DP động (Dynamic DP); một cách cài đặt có độ phức tạp đúng cần sử dụng đến [Cây tìm kiếm nhị phân cân bằng toàn cục](../../ds/global-bst.md), mã nguồn mẫu cụ thể cũng nằm ở trang tương ứng. Ở đây chỉ dựa vào ngữ cảnh của bài toán này để phân tích quá trình mô hình hóa.
+    Đây là bài toán mẫu về Dynamic DP; một cách cài đặt có độ phức tạp đúng cần sử dụng đến [Cây tìm kiếm nhị phân cân bằng toàn cục](../../ds/global-bst.md), mã nguồn mẫu cụ thể cũng nằm ở trang tương ứng. Ở đây chỉ dựa vào ngữ cảnh của bài toán này để phân tích quá trình mô hình hóa.
     
     Để làm nổi bật trọng tâm, tạm thời chưa xét cách xử lý cấu trúc cây của cây tìm kiếm nhị phân cân bằng toàn cục, mà chuyển sang xét bài toán DP tìm tập độc lập có trọng số lớn nhất trên một xích (chain). Xét lần lượt từng đỉnh trên xích $[1,n]$, với đỉnh $i$ ta có thể chọn ($1$) hoặc không chọn ($0$). Lần lượt đặt lời giải tối ưu của bài toán con trên $[1,i]$ trong hai trường hợp này là $f_{i,1}$ và $f_{i,0}$. Khi đó, có thể viết phương trình DP là
     
@@ -205,7 +205,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
     (f_{i,1},f_{i,0})=g(f_{i-1,1},f_{i-1,0};w_i).
     $$
     
-    Đây là một chuỗi các ánh xạ từ $\mathbf R^2$ vào $\mathbf R^2$, đưa $(f_{i-1,1},f_{i-1,0})$ tới $(f_{i,1},f_{i,0})$; diễn đạt theo ngôn ngữ của nhóm, các phép biến đổi này tạo thành một vị nhóm (monoid) dưới phép hợp ánh xạ. Đây chính xác là thứ mà Cây phân đoạn (Segment Tree) có thể duy trì.
+    Đây là một chuỗi các ánh xạ từ $\mathbf R^2$ vào $\mathbf R^2$, đưa $(f_{i-1,1},f_{i-1,0})$ tới $(f_{i,1},f_{i,0})$; diễn đạt theo ngôn ngữ của nhóm, các phép biến đổi này tạo thành một vị nhóm (monoid) dưới phép hợp ánh xạ. Đây chính xác là thứ mà Segment Tree có thể duy trì.
     
     Tuy nhiên, những phép biến đổi chứa tham số $g(\cdot;w_i)$ như vậy nếu không có cấu trúc đặc biệt thì một ánh xạ tổng quát từ $\mathbf R^2$ vào $\mathbf R^2$ không thể biểu diễn bằng dữ liệu hữu hạn chiều. Ở đây cần một nhận xét khác: nếu trên $\mathbf R\cup\{-\infty\}$, ta định nghĩa $\max$ làm phép cộng và $+$ làm phép nhân, thì $\mathbf R\cup\{-\infty\}$ tạo thành một cấu trúc tương tự vành; ở đây, $-\infty$ là phần tử đơn vị phép cộng, $0$ là phần tử đơn vị phép nhân. Nhưng nó không phải là vành, vì không phải mọi phần tử trong đó đều có nghịch đảo phép cộng. Cấu trúc như vậy gọi là nửa vành[^semiring], và nửa vành do $(\mathbf R\cup\{-\infty\},\max,+)$ tạo thành ở đây được gọi là **nửa vành nhiệt đới** (tropical semiring).
     
@@ -222,7 +222,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
     =\left(\begin{matrix}-\infty&w_i\\0&0\end{matrix}\right)\left(\begin{matrix}f_{i-1,1}\\f_{i-1,0}\end{matrix}\right).
     $$
     
-    Nhờ đó, chỉ cần dùng Cây phân đoạn duy trì tích ma trận trên nửa vành nhiệt đới này là có thể giải quyết bài toán DP động với nhiều lần sửa đổi trên xích.
+    Nhờ đó, chỉ cần dùng Segment Tree duy trì tích ma trận trên nửa vành nhiệt đới này là có thể giải quyết bài toán Dynamic DP với nhiều lần sửa đổi trên xích.
     
     Bây giờ quay lại phiên bản trên cây của bài toán này. Với đỉnh $i$ trên cây, ký hiệu tập các đỉnh con của nó là $S(i)$, khi đó phương trình DP tại đây là
     
@@ -251,7 +251,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
     \end{aligned}
     $$
     
-    tổng hợp phần đóng góp của các con nhẹ (light children). Theo mô tả ở trên, các phép biến đổi này đều có thể viết dưới dạng ma trận trên nửa vành nhiệt đới, do đó toàn bộ bài toán có thể được duy trì trên Cây phân đoạn sau khi thực hiện HLD. Tuy nhiên, việc dùng trực tiếp HLD kết hợp Cây phân đoạn có độ phức tạp mỗi lần sửa đổi là $O(\log^2n)$, nên cần dùng đến Cây tìm kiếm nhị phân cân bằng toàn cục đã đề cập ở trên để tối ưu xuống $O(\log n)$, tất nhiên cũng có thể dùng LCT để duy trì.
+    tổng hợp phần đóng góp của các con nhẹ (light children). Theo mô tả ở trên, các phép biến đổi này đều có thể viết dưới dạng ma trận trên nửa vành nhiệt đới, do đó toàn bộ bài toán có thể được duy trì trên Segment Tree sau khi thực hiện HLD. Tuy nhiên, việc dùng trực tiếp HLD kết hợp Segment Tree có độ phức tạp mỗi lần sửa đổi là $O(\log^2n)$, nên cần dùng đến Cây tìm kiếm nhị phân cân bằng toàn cục đã đề cập ở trên để tối ưu xuống $O(\log n)$, tất nhiên cũng có thể dùng LCT để duy trì.
     
     Nửa vành nhiệt đới cùng các phép toán ma trận trên nó được đề cập ở đây thực tế không hề hiếm gặp. Nếu thay $\max$ ở trên bằng $\min$, thì nửa vành nhiệt đới tương ứng thường được dùng trong bài toán đường đi ngắn nhất. Nếu ma trận vuông $A$ kích thước $n$ cho biết trọng số cạnh (ngắn nhất) giữa hai đỉnh trong một đồ thị có $n$ đỉnh, thì phần tử ở vị trí $(i,j)$ của $A^k$ chính là khoảng cách ngắn nhất từ đỉnh $i$ đến đỉnh $j$ qua tối đa $k$ cạnh; đặc biệt, $A^n$ chính là ma trận khoảng cách của đồ thị đó. Khi cài đặt thực tế, người ta không tính lũy thừa ma trận này một cách trực tiếp (vét cạn), mà sử dụng thuật toán Floyd với độ phức tạp $O(n^3)$.
 

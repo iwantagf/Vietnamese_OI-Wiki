@@ -2,7 +2,7 @@ STL cung cấp khoảng 100 hàm mẫu (template) cài đặt thuật toán, ch�
 
 -   `find`: Tìm kiếm tuần tự. `find(v.begin(), v.end(), value)`, trong đó `value` là giá trị cần tìm.
 
--   `reverse`: Đảo ngược mảng, chuỗi. `reverse(v.begin(), v.end())` hoặc `reverse(a + begin, a + end)`.
+-   `reverse`: Đảo ngược mảng, string. `reverse(v.begin(), v.end())` hoặc `reverse(a + begin, a + end)`.
 
 -   `unique`: Loại bỏ các phần tử trùng lặp liền kề trong container. `unique(ForwardIterator first, ForwardIterator last)`, giá trị trả về là iterator trỏ đến vị trí kết thúc của container **sau khi khử trùng lặp**, kích thước của container gốc không thay đổi. Kết hợp sử dụng với `sort` có thể khử trùng lặp hoàn toàn cho cả container.
 

@@ -11,7 +11,7 @@ DSU (Disjoint Set Union) là một cấu trúc dữ liệu dùng để quản l�
 -   Gộp (Unite): Gộp hai tập hợp chứa hai phần tử (gộp hai cây tương ứng lại với nhau).
 -   Tìm kiếm (Find): Tìm tập hợp chứa một phần tử nào đó (tìm nút gốc của cây tương ứng), thao tác này có thể dùng để kiểm tra xem hai phần tử có thuộc cùng một tập hợp hay không.
 
-Sau khi chỉnh sửa, DSU có thể hỗ trợ xóa hoặc di chuyển từng phần tử riêng lẻ, hoặc duy trì trọng số cạnh trên cây. Kết hợp với Cây phân đoạn (Segment Tree) tạo nút động, ta còn có thể cài đặt [DSU bền bỉ (Persistent DSU)](./persistent-seg.md#mở-rộng-dsu-bền-bỉ-dựa-trên-cây-chủ-tịch).
+Sau khi chỉnh sửa, DSU có thể hỗ trợ xóa hoặc di chuyển từng phần tử riêng lẻ, hoặc duy trì trọng số cạnh trên cây. Kết hợp với Segment Tree tạo nút động, ta còn có thể cài đặt [Persistent DSU](./persistent-seg.md#mở-rộng-dsu-bền-bỉ-dựa-trên-cây-chủ-tịch).
 
 ???+ warning "Warning"
     DSU không thể thực hiện thao tác tách tập hợp với độ phức tạp thấp.
@@ -104,7 +104,7 @@ Khi gộp, việc chọn nút gốc của cây nào làm nút gốc mới sẽ �
     
     Trong mã nguồn thực tế của lập trình thi đấu, ngay cả khi không dùng gộp heuristic, chương trình vẫn thường hoàn thành trong giới hạn thời gian quy định. Trong bài báo của Tarjan[^tarjan1984worst], ông đã chứng minh rằng nếu không dùng gộp heuristic mà chỉ dùng nén đường đi, độ phức tạp thời gian tệ nhất là $O (m \log n)$. Trong bài báo của Andrew Yao (Diêu Kỳ Trí)[^yao1985expected], ông đã chứng minh rằng nếu không dùng gộp heuristic mà chỉ dùng nén đường đi, trong trường hợp trung bình, độ phức tạp thời gian vẫn là $O (m\alpha(m,n))$.
     
-    Nếu chỉ dùng gộp heuristic mà không dùng nén đường đi, độ phức tạp thời gian là $O(m\log n)$. Do nén đường đi trong một lần gộp có thể gây ra rất nhiều thay đổi, đôi khi nén đường đi không phù hợp để sử dụng. Ví dụ, trong DSU bền bỉ (Persistent DSU), hay Chia để trị trên Cây phân đoạn (Segment Tree Divide & Conquer) + DSU, người ta thường chỉ sử dụng DSU với gộp heuristic.
+    Nếu chỉ dùng gộp heuristic mà không dùng nén đường đi, độ phức tạp thời gian là $O(m\log n)$. Do nén đường đi trong một lần gộp có thể gây ra rất nhiều thay đổi, đôi khi nén đường đi không phù hợp để sử dụng. Ví dụ, trong Persistent DSU, hay Chia để trị trên Segment Tree (Segment Tree Divide & Conquer) + DSU, người ta thường chỉ sử dụng DSU với gộp heuristic.
 
 Cài đặt tham khảo cho cách gộp theo số lượng nút: (lưu ý cần điều chỉnh phương thức khởi tạo)
 

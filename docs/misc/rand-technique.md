@@ -280,17 +280,17 @@ $$
 ### Ví dụ: [UOJ #552 同构判定鸭](https://uoj.ac/problem/552) và phân tích tỷ lệ lỗi
 
 ???+ note "Tóm tắt đề bài"
-    Cho hai đồ thị có hướng $G_0,G_1$ có trọng số cạnh là các chữ cái thường, bạn cần tính "tập hợp bội (multiset) tạo bởi các xâu tương ứng với tất cả các đường đi" (có thể là tập vô hạn) cho hai đồ thị này, và kiểm tra xem hai tập hợp bội này có bằng nhau không. Nếu không bằng nhau, bạn cần đưa ra một xâu ngắn nhất sao cho số lần xuất hiện của nó trong hai tập hợp bội không bằng nhau.
+    Cho hai đồ thị có hướng $G_0,G_1$ có trọng số cạnh là các chữ cái thường, bạn cần tính "tập hợp bội (multiset) tạo bởi các string tương ứng với tất cả các đường đi" (có thể là tập vô hạn) cho hai đồ thị này, và kiểm tra xem hai tập hợp bội này có bằng nhau không. Nếu không bằng nhau, bạn cần đưa ra một string ngắn nhất sao cho số lần xuất hiện của nó trong hai tập hợp bội không bằng nhau.
 
-Gọi $f_{K,i,j}$ là giá trị Hash của tập hợp bội tạo bởi tất cả các xâu tương ứng với mọi đường đi độ dài $j$ bắt đầu từ đỉnh $i$ trong đồ thị $G_K$. Xét từng trạng thái theo thứ tự tăng dần của $j$, khi chuyển trạng thái ta duyệt các cạnh đi ra từ $i$ và ép buộc cạnh đó là cạnh đầu tiên trên đường đi.
+Gọi $f_{K,i,j}$ là giá trị Hash của tập hợp bội tạo bởi tất cả các string tương ứng với mọi đường đi độ dài $j$ bắt đầu từ đỉnh $i$ trong đồ thị $G_K$. Xét từng trạng thái theo thứ tự tăng dần của $j$, khi chuyển trạng thái ta duyệt các cạnh đi ra từ $i$ và ép buộc cạnh đó là cạnh đầu tiên trên đường đi.
 
-Để kiểm tra xem có tồn tại xâu xấu (khác biệt) có độ dài $=L$ hay không, chỉ cần "gộp" $\{f_{0,*,L}\}$ và $\{f_{1,*,L}\}$ lại rồi so sánh là được (ký tự đại diện `*` ở đây biểu thị mọi đỉnh, ví dụ $\{f_{0,*,L}\}$ biểu thị tập hợp tất cả các $f_{0,i,L}$ với $i$ chạy qua mọi đỉnh). Trong lời giải chính thức[^ref2] đã chứng minh độ dài xâu xấu ngắn nhất (nếu tồn tại) chắc chắn không vượt quá $n_1+n_2$, nên độ phức tạp của cách giải này là đáng tin cậy.
+Để kiểm tra xem có tồn tại string xấu (khác biệt) có độ dài $=L$ hay không, chỉ cần "gộp" $\{f_{0,*,L}\}$ và $\{f_{1,*,L}\}$ lại rồi so sánh là được (ký tự đại diện `*` ở đây biểu thị mọi đỉnh, ví dụ $\{f_{0,*,L}\}$ biểu thị tập hợp tất cả các $f_{0,i,L}$ với $i$ chạy qua mọi đỉnh). Trong lời giải chính thức[^ref2] đã chứng minh độ dài string xấu ngắn nhất (nếu tồn tại) chắc chắn không vượt quá $n_1+n_2$, nên độ phức tạp của cách giải này là đáng tin cậy.
 
-Tiếp theo xét cách Hash cụ thể. Lưu ý rằng phương pháp Hash thông thường — tức ánh xạ xâu $a_1a_2\cdots a_k$ sang $\big(a_1+Pa_2+P^2a_3+\cdots+P^{k-1}a_k\big)\bmod Q$, rồi định nghĩa giá trị Hash của tập hợp bội là tổng giá trị Hash của các phần tử trong đó modulo $Q$ — không hoạt động ở đây. Một phản ví dụ là tập `{"ab","cd"}` và tập `{"cb","ad"}` có giá trị Hash giống hệt nhau, bất kể $P,Q$ nhận giá trị gì.
+Tiếp theo xét cách Hash cụ thể. Lưu ý rằng phương pháp Hash thông thường — tức ánh xạ string $a_1a_2\cdots a_k$ sang $\big(a_1+Pa_2+P^2a_3+\cdots+P^{k-1}a_k\big)\bmod Q$, rồi định nghĩa giá trị Hash của tập hợp bội là tổng giá trị Hash của các phần tử trong đó modulo $Q$ — không hoạt động ở đây. Một phản ví dụ là tập `{"ab","cd"}` và tập `{"cb","ad"}` có giá trị Hash giống hệt nhau, bất kể $P,Q$ nhận giá trị gì.
 
-Vấn đề của cách làm trên nằm ở chỗ giá trị Hash của một xâu là một tổng, do đó từng số hạng trong đó có thể bị tách ra và tổ hợp lại. Để tránh vấn đề này, ta nghĩ đến việc đổi giá trị Hash thành một tích liên tiếp. Ngoài ra, tính giao hoán của phép nhân sẽ làm cho các vị trí khác nhau không thể phân biệt được; để tránh điều này, ta cần gán trọng số khác nhau cho các vị trí khác nhau.
+Vấn đề của cách làm trên nằm ở chỗ giá trị Hash của một string là một tổng, do đó từng số hạng trong đó có thể bị tách ra và tổ hợp lại. Để tránh vấn đề này, ta nghĩ đến việc đổi giá trị Hash thành một tích liên tiếp. Ngoài ra, tính giao hoán của phép nhân sẽ làm cho các vị trí khác nhau không thể phân biệt được; để tránh điều này, ta cần gán trọng số khác nhau cho các vị trí khác nhau.
 
-Với mỗi cặp $(c,j)$ (trong đó $c$ là ký tự, $j$ là số nguyên biểu thị vị trí thứ mấy của $c$ trong xâu), ta đều sinh trước một số ngẫu nhiên $x_{c,j}$. Sau đó ta ánh xạ xâu $a_1a_2\cdots a_k$ sang $x_{a_1,1}x_{a_2,2}\cdots x_{a_k,k}\bmod Q$ (trong đó $Q$ là một số nguyên tố **được chọn ngẫu nhiên**), rồi định nghĩa giá trị Hash của tập hợp bội là tổng giá trị Hash của các phần tử trong đó modulo $Q$. Tiếp theo phân tích tỷ lệ lỗi của nó.
+Với mỗi cặp $(c,j)$ (trong đó $c$ là ký tự, $j$ là số nguyên biểu thị vị trí thứ mấy của $c$ trong string), ta đều sinh trước một số ngẫu nhiên $x_{c,j}$. Sau đó ta ánh xạ string $a_1a_2\cdots a_k$ sang $x_{a_1,1}x_{a_2,2}\cdots x_{a_k,k}\bmod Q$ (trong đó $Q$ là một số nguyên tố **được chọn ngẫu nhiên**), rồi định nghĩa giá trị Hash của tập hợp bội là tổng giá trị Hash của các phần tử trong đó modulo $Q$. Tiếp theo phân tích tỷ lệ lỗi của nó.
 
 ???+ note "(*) Bổ đề Schwartz–Zippel"
     Cho $f\in F[z_1,\cdots,z_k]$ là một đa thức khác không $k$ biến bậc $d$ trên trường $F$, cho $S$ là một tập con hữu hạn của $F$, khi đó có tối đa $d\cdot |S|^{k-1}$ bộ $(z_1,\cdots,z_k)\in S^k$ thỏa mãn $f(z_1,\cdots,z_k)=0$.
@@ -305,7 +305,7 @@ Với mỗi cặp $(c,j)$ (trong đó $c$ là ký tự, $j$ là số nguyên bi�
 
 Gọi $F$ là trường tương ứng với hệ thặng dư modulo $Q$, thì với một $L\leq n_1+n_2$, $\sum\limits_i f_{0,i,L}$ và $\sum\limits_i f_{1,i,L}$ lần lượt tương ứng với một đa thức nhiều biến bậc $L$ trên $F$ theo tập biến $\{x_{*,*}\}$, hãy ký hiệu hai đa thức này là $P_0,P_1$.
 
-Giả sử hai tập hợp bội xâu khác nhau có giá trị Hash giống nhau, thì có hai khả năng:
+Giả sử hai tập hợp bội string khác nhau có giá trị Hash giống nhau, thì có hai khả năng:
 
 1.  $P_0\equiv P_1\pmod {Q}$, tức hệ số của mọi hạng tử trong $P_0,P_1$ đều bằng nhau từng đôi một theo modulo $Q$.
 2.  $P_0\not\equiv P_1\pmod {Q}, P_0(x_{*,*})\equiv P_1(x_{*,*})\pmod {Q}$, tức $P_0,P_1$ tuy không đồng nhất, nhưng bộ $\{x_{*,*}\}$ mà chúng ta chọn lại tình cờ làm cho giá trị của chúng tại điểm này bằng nhau.
@@ -319,7 +319,7 @@ $$
 $$
 
 -   Điều này là do: số $Q$ làm cho $A\equiv B$ thỏa mãn $Q\big|(A-B)$, có $\omega(A-B)\leq \log_2 N$ số $Q$ như vậy; còn theo định lý số nguyên tố, số lượng số nguyên tố phân biệt không vượt quá $Q_{\max}$ lại có $\Theta\Big(\dfrac {Q_{\max}}{\log Q_{\max}}\Big)$ số. Chia hai đại lượng này cho nhau sẽ thu được công thức trên.
--   Trong nhận xét trên, lấy $A,B$ (thỏa mãn $A\neq B$) là hệ số của một hạng tử cụ thể nào đó trong $P_0,P_1$ (cũng chính là số lần xuất hiện của xâu tương ứng với hạng tử đó trong $G_0,G_1$), dễ thấy $A,B\leq (m_1+m_2)^{L}$, thu được:
+-   Trong nhận xét trên, lấy $A,B$ (thỏa mãn $A\neq B$) là hệ số của một hạng tử cụ thể nào đó trong $P_0,P_1$ (cũng chính là số lần xuất hiện của string tương ứng với hạng tử đó trong $G_0,G_1$), dễ thấy $A,B\leq (m_1+m_2)^{L}$, thu được:
 
 $$
 \mathrm{Pr}\big[A\equiv B\pmod {Q}\big]=O\Big(\dfrac{L\log (m_1+m_2) \log Q_{max}}{Q_{max}}\Big)
@@ -378,7 +378,7 @@ Cuối cùng, làm sao tìm giá trị nhỏ nhất trong ma trận con? Dùng S
 Các vai trò khác của ngẫu nhiên hóa còn bao gồm:
 
 -   Tránh bị người tạo test dùng dữ liệu nhắm mục tiêu để đánh rớt (hack/anti-test). Ví dụ xáo trộn ngẫu nhiên thứ tự các đỉnh kề khi tìm kiếm.
--   Đảm bảo các "thao tác" được thực hiện trong quá trình chạy thuật toán có tính đồng đều (theo một nghĩa nào đó). Ví dụ thuật toán [Tôi luyện mô phỏng (Simulated Annealing)](../misc/simulated-annealing.md).
+-   Đảm bảo các "thao tác" được thực hiện trong quá trình chạy thuật toán có tính đồng đều (theo một nghĩa nào đó). Ví dụ thuật toán [Simulated Annealing](../misc/simulated-annealing.md).
 
 Trong những bối cảnh này, ngẫu nhiên hóa thường (nhưng không phải luôn luôn) gắn liền với các cách làm "chữa cháy", "ăn điểm thành phần" (cheese).
 
@@ -570,7 +570,7 @@ Nhận xét: Tại một thời điểm nào đó, ta nên chọn mua khi và ch
 
 -   Có thể chứng minh rằng, theo thời gian, tốc độ tăng của chi phí rút chắc chắn không thấp hơn tốc độ tăng của giá trung bình các món đồ còn lại. Điều này chứng tỏ "điểm tới hạn" chuyển từ rút sang mua chỉ có duy nhất một điểm, càng củng cố thêm kết luận trước đó.
 
-Cuối cùng, ta duyệt qua tất cả các trạng thái có thể có (tức tập hợp các phần tử đã sở hữu), tính xác suất xuất hiện trạng thái này (số cách sắp xếp các phần tử đã có chia cho tổng số cách sắp xếp), nhân với chi phí của quyết định tối ưu ở trạng thái hiện tại (được xác định bởi số phần tử đã sở hữu và tổng giá các món đồ còn lại), rồi cộng tất cả lại là xong. Quá trình này có thể tối ưu bằng Quy hoạch động (DP) dạng cái túi (knapsack), từ đó vượt qua bài toán này.
+Cuối cùng, ta duyệt qua tất cả các trạng thái có thể có (tức tập hợp các phần tử đã sở hữu), tính xác suất xuất hiện trạng thái này (số cách sắp xếp các phần tử đã có chia cho tổng số cách sắp xếp), nhân với chi phí của quyết định tối ưu ở trạng thái hiện tại (được xác định bởi số phần tử đã sở hữu và tổng giá các món đồ còn lại), rồi cộng tất cả lại là xong. Quá trình này có thể tối ưu bằng Quy hoạch động (DP) dạng túi (knapsack), từ đó vượt qua bài toán này.
 
 ***
 

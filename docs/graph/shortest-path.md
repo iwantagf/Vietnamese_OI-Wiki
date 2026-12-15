@@ -356,7 +356,7 @@ Có thể dùng heap để tối ưu quá trình này: mỗi khi nới lỏng th
 
 Đặc biệt, có thể sử dụng hàng đợi ưu tiên (`priority_queue`) để duy trì; lúc này không thể thực hiện thao tác Decrease-key, nhưng có thể chèn lại đỉnh đó mỗi khi nới lỏng, và khi pop ra thì kiểm tra xem đỉnh đó đã được xử lý hay chưa, nếu rồi thì bỏ qua. Độ phức tạp là $O(m\log n)$, ưu điểm là cài đặt tương đối đơn giản.
 
-Heap ở đây cũng có thể được cài đặt bằng Cây phân đoạn (Segment Tree), độ phức tạp là $O(m\log n)$; với một số cách cài đặt Segment Tree không đệ quy đặc biệt, hằng số của cách này còn nhỏ hơn cả heap. Hơn nữa Segment Tree hỗ trợ nhiều thao tác hơn, trong một số bài toán đồ thị đặc biệt chỉ có thể dùng Segment Tree để duy trì.
+Heap ở đây cũng có thể được cài đặt bằng Segment Tree, độ phức tạp là $O(m\log n)$; với một số cách cài đặt Segment Tree không đệ quy đặc biệt, hằng số của cách này còn nhỏ hơn cả heap. Hơn nữa Segment Tree hỗ trợ nhiều thao tác hơn, trong một số bài toán đồ thị đặc biệt chỉ có thể dùng Segment Tree để duy trì.
 
 Trong đồ thị thưa, $m = O(n)$, thuật toán Dijkstra tối ưu bằng heap có ưu thế lớn về hiệu năng; còn trong đồ thị dày, $m = O(n^2)$, lúc này dùng cách cài đặt cơ bản sẽ tối ưu hơn.
 

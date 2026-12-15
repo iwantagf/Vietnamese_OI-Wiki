@@ -74,9 +74,9 @@ Khi thiết kế mã độ dài thay đổi, cần xét đến tính duy nhất 
 
 Cây Huffman có thể dùng để dựng **mã tiền tố ngắn nhất**, tức là **Mã hóa Huffman (Huffman Code)**, với các bước dựng như sau:
 
-1.  Đặt tập ký tự cần mã hóa là: $d_1,d_2,\dots,d_n$, tần suất xuất hiện của chúng trong chuỗi là: $w_1,w_2,\dots,w_n$.
+1.  Đặt tập ký tự cần mã hóa là: $d_1,d_2,\dots,d_n$, tần suất xuất hiện của chúng trong string là: $w_1,w_2,\dots,w_n$.
 2.  Lấy $d_1,d_2,\dots,d_n$ làm các nút lá, và $w_1,w_2,\dots,w_n$ làm trọng số của các nút lá để dựng một cây Huffman.
-3.  Quy ước nhánh trái của cây mã hóa Huffman đại diện cho $0$, nhánh phải đại diện cho $1$, khi đó chuỗi các số $0$, $1$ tạo thành từ đường đi từ nút gốc đến mỗi nút lá chính là mã của ký tự tương ứng với nút lá đó.
+3.  Quy ước nhánh trái của cây mã hóa Huffman đại diện cho $0$, nhánh phải đại diện cho $1$, khi đó string các số $0$, $1$ tạo thành từ đường đi từ nút gốc đến mỗi nút lá chính là mã của ký tự tương ứng với nút lá đó.
 
 ![](./images/huffman-tree-3.svg)
 

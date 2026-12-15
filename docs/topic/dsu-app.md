@@ -22,7 +22,7 @@ DSU (Disjoint Set Union) và cây tái cấu trúc Kruskal (Kruskal Reconstructi
     
     Tiếp theo có $q$ truy vấn, truy vấn thứ $i$ hỏi $u_i$ và $v_i$ liên thông sớm nhất sau thao tác thứ mấy.
 
-Xét việc ghi lại "cây khung DSU" khi hợp nhất trong DSU, tức là nếu ở thao tác thứ $i$, $a_i$ và $b_i$ thuộc hai cây con khác nhau, thì đưa cạnh $(a_i,b_i)$ vào cây khung. Trọng số của cạnh là $i$. Khi đó truy vấn chính là hỏi giá trị lớn nhất của trọng số cạnh trên đường đi từ $u$ đến $v$, có thể duy trì bằng Nâng nhị phân trên cây (Binary Lifting) hoặc Heavy-Light Decomposition (HLD). Độ phức tạp thời gian $O(n\log n)$.
+Xét việc ghi lại "cây khung DSU" khi hợp nhất trong DSU, tức là nếu ở thao tác thứ $i$, $a_i$ và $b_i$ thuộc hai cây con khác nhau, thì đưa cạnh $(a_i,b_i)$ vào cây khung. Trọng số của cạnh là $i$. Khi đó truy vấn chính là hỏi giá trị lớn nhất của trọng số cạnh trên đường đi từ $u$ đến $v$, có thể duy trì bằng Binary Lifting trên cây (Binary Lifting) hoặc Heavy-Light Decomposition (HLD). Độ phức tạp thời gian $O(n\log n)$.
 
 Một cách khác là duy trì cây tái cấu trúc Kruskal, bản chất của nó giống hệt cây khung DSU. Độ phức tạp cũng như nhau.
 
@@ -41,7 +41,7 @@ Thuật toán trực tuyến (online): Thuật toán trực tuyến cho bài nà
 
 Với mỗi truy vấn, ta chỉ cần tìm thành phần liên thông lớn nhất chứa $x_i$ trong cây tái cấu trúc sao cho trọng số đỉnh lớn nhất trong thành phần đó không vượt quá $t_i$; đáp án của truy vấn là số lượng đỉnh có trọng số $0$ trong thành phần đó, tức là số nút lá.
 
-Do số hiệu thao tác tăng dần, trọng số của nút cha trên cây tái cấu trúc luôn lớn hơn trọng số của nút con, nên ta có thể dùng nâng nhị phân trên đường đi từ $x_i$ tới nút gốc của cây tái cấu trúc để tìm nút có trọng số lớn nhất không vượt quá $t_i$. Từ đó tìm được đáp án. Độ phức tạp thời gian $O(n\log n)$.
+Do số hiệu thao tác tăng dần, trọng số của nút cha trên cây tái cấu trúc luôn lớn hơn trọng số của nút con, nên ta có thể dùng Binary Lifting trên đường đi từ $x_i$ tới nút gốc của cây tái cấu trúc để tìm nút có trọng số lớn nhất không vượt quá $t_i$. Từ đó tìm được đáp án. Độ phức tạp thời gian $O(n\log n)$.
 
 ## D
 

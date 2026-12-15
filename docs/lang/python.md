@@ -123,7 +123,7 @@ Nhưng điều này không có nghĩa là Python không có khái niệm về ki
 ???+ note "[**Hàm tích hợp**](https://docs.python.org/zh-cn/3/library/functions.html) là gì?"
     Trong C/C++, nhiều hàm thường dùng được phân tán trong các tệp tiêu đề khác nhau, nhưng trình thông dịch Python đã tích hợp sẵn nhiều hàm thực dụng và phổ biến, có thể sử dụng trực tiếp mà không cần quan tâm đến sự tồn tại của thư viện. Tuy nhiên, tên của các hàm tích hợp này đa số là những từ thông dụng, bạn cần chú ý tránh đặt tên biến trùng với chúng, nếu không có thể gây ra kết quả kỳ lạ.
 
-Như chúng ta đã thấy, Python tích hợp sẵn các kiểu số nguyên, số thực dấu phẩy động, chuỗi và kiểu boolean, có thể liên hệ tương đương với `int`, `float`, `string` và `bool` trong C++. Nhưng có một số điểm khác biệt rõ rệt, chẳng hạn như không có kiểu ký tự `char`, cũng không có kiểu `double` (nhưng `float` thực ra tương ứng với độ chính xác kép `double` trong C). Nếu cần tính toán dấu phẩy động chính xác hơn, có thể dùng mô-đun [decimal](https://docs.python.org/zh-cn/3/library/decimal.html) trong thư viện chuẩn; nếu cần dùng số phức, Python cũng tích hợp sẵn kiểu `complex` (và điều này cũng có nghĩa là tốt nhất đừng đặt tên biến là `complex`).
+Như chúng ta đã thấy, Python tích hợp sẵn các kiểu số nguyên, số thực dấu phẩy động, string và kiểu boolean, có thể liên hệ tương đương với `int`, `float`, `string` và `bool` trong C++. Nhưng có một số điểm khác biệt rõ rệt, chẳng hạn như không có kiểu ký tự `char`, cũng không có kiểu `double` (nhưng `float` thực ra tương ứng với độ chính xác kép `double` trong C). Nếu cần tính toán dấu phẩy động chính xác hơn, có thể dùng mô-đun [decimal](https://docs.python.org/zh-cn/3/library/decimal.html) trong thư viện chuẩn; nếu cần dùng số phức, Python cũng tích hợp sẵn kiểu `complex` (và điều này cũng có nghĩa là tốt nhất đừng đặt tên biến là `complex`).
 Có thể thấy các kiểu này đều bắt đầu bằng `class`, và đây chính là điểm mấu chốt khiến Python khác với C++: mọi dữ liệu trong chương trình Python đều được biểu diễn bởi đối tượng hoặc quan hệ giữa các đối tượng, hàm là đối tượng, bản thân kiểu dữ liệu cũng là đối tượng:
 
 ```pycon
@@ -199,7 +199,7 @@ Việc nhập xuất trong Python chủ yếu được thực hiện qua các h�
 >>> print(str(a[0]) + ', ' + str(a[1]))  # Kết quả xuất giống trên, nhưng ghép thủ công thành một chuỗi hoàn chỉnh
 ```
 
-Hành vi của hàm `input()` gần giống với `getline()` trong C++, tức là đọc vào cả một dòng dưới dạng chuỗi và không có ký tự xuống dòng ở cuối.
+Hành vi của hàm `input()` gần giống với `getline()` trong C++, tức là đọc vào cả một dòng dưới dạng string và không có ký tự xuống dòng ở cuối.
 
 ```pycon
 >>> s = input('请输入一串数字: '); s  # Khi tự debug có thể truyền chuỗi vào input() làm lời nhắc
@@ -207,9 +207,9 @@ Hành vi của hàm `input()` gần giống với `getline()` trong C++, tức l
 '1 2 3 4 5 6'
 ```
 
-#### Chuỗi (String)
+#### String (kiểu str) { #chuỗi-string }
 
-Python 3 cung cấp kiểu chuỗi mạnh mẽ dựa trên [Unicode](https://docs.python.org/zh-cn/3/howto/unicode.html#unicode-howto), cách dùng tương tự `string` trong C++, một số khái niệm như ký tự thoát (escape character) cũng giống nhau. Ngoài việc nối bằng dấu cộng và truy cập theo chỉ số, nó còn hỗ trợ nhân với số `*` để lặp lại chuỗi và toán tử `in`.
+Python 3 cung cấp kiểu string mạnh mẽ dựa trên [Unicode](https://docs.python.org/zh-cn/3/howto/unicode.html#unicode-howto), cách dùng tương tự `string` trong C++, một số khái niệm như ký tự thoát (escape character) cũng giống nhau. Ngoài việc nối bằng dấu cộng và truy cập theo chỉ số, nó còn hỗ trợ nhân với số `*` để lặp lại string và toán tử `in`.
 
 ```pycon
 >>> s1 = "O"  # Cả nháy đơn và nháy kép đều có thể bọc chuỗi, đôi khi giúp tiết kiệm ký tự thoát
@@ -236,7 +236,7 @@ TypeError: 'str' object does not support item assignment
 
 Python hỗ trợ nhiều kiểu dữ liệu phức hợp, có thể gộp các giá trị khác nhau lại với nhau. Phổ biến nhất là kiểu `list`, là một nhóm các giá trị được đặt trong cặp dấu ngoặc vuông và phân cách bởi dấu phẩy. Ví dụ, `[1, 2, 3]` và `['a','b','c']` đều là danh sách (list).
 
-Ngoài chỉ số, chuỗi còn hỗ trợ *cắt lát (slicing)*, thiết kế của nó rất tinh tế, định dạng là `s[chỉ số đầu đóng : chỉ số cuối mở : bước nhảy]`:
+Ngoài chỉ số, string còn hỗ trợ *cắt lát (slicing)*, thiết kế của nó rất tinh tế, định dạng là `s[chỉ số đầu đóng : chỉ số cuối mở : bước nhảy]`:
 
 ```pycon
 >>> s = 'OI-Wiki 感谢你的阅读\n欢迎参与贡献!'
@@ -254,11 +254,11 @@ Ngoài chỉ số, chuỗi còn hỗ trợ *cắt lát (slicing)*, thiết kế 
 'OI-Wiki 感谢你的阅读\n欢迎参与贡献!'
 ```
 
-Trong các phiên bản Python 3 mới nhất, chuỗi được mã hóa bằng Unicode, tức là chuỗi Python hỗ trợ đa ngôn ngữ.[^ref2] Trong Python, bạn có thể dùng hàm tích hợp `ord()` đối với một ký tự Unicode để chuyển nó thành mã Unicode tương ứng, và chuyển ngược lại bằng hàm tích hợp `chr()`. Trong C/C++, kiểu `char` cũng có thể chuyển đổi qua lại với mã ASCII tương ứng.
+Trong các phiên bản Python 3 mới nhất, string được mã hóa bằng Unicode, tức là string Python hỗ trợ đa ngôn ngữ.[^ref2] Trong Python, bạn có thể dùng hàm tích hợp `ord()` đối với một ký tự Unicode để chuyển nó thành mã Unicode tương ứng, và chuyển ngược lại bằng hàm tích hợp `chr()`. Trong C/C++, kiểu `char` cũng có thể chuyển đổi qua lại với mã ASCII tương ứng.
 
-Nếu muốn chuyển số thành chuỗi tương ứng, có thể dùng hàm tích hợp `str()`, ngược lại có thể dùng `int()` và `float()`. Bạn có thể liên hệ với ép kiểu trong C/C++, nhưng dấu ngoặc không đặt ở tên kiểu mà đóng vai trò là một phần của lời gọi hàm bao quanh tham số.
+Nếu muốn chuyển số thành string tương ứng, có thể dùng hàm tích hợp `str()`, ngược lại có thể dùng `int()` và `float()`. Bạn có thể liên hệ với ép kiểu trong C/C++, nhưng dấu ngoặc không đặt ở tên kiểu mà đóng vai trò là một phần của lời gọi hàm bao quanh tham số.
 
-Kiểu chuỗi của Python cung cấp rất nhiều phương thức mạnh mẽ, bao gồm tính chỉ số và số lần xuất hiện của một ký tự, chuyển đổi chữ hoa/thường, v.v. Ở đây không liệt kê hết, rất khuyến khích xem [Tài liệu chính thức](https://docs.python.org/zh-cn/3/library/stdtypes.html#text-sequence-type-str) để làm quen với các phương thức thường dùng; khi gặp thao tác xử lý chuỗi nên ưu tiên sử dụng các phương thức này thay vì tự viết lại.
+Kiểu string của Python cung cấp rất nhiều phương thức mạnh mẽ, bao gồm tính chỉ số và số lần xuất hiện của một ký tự, chuyển đổi chữ hoa/thường, v.v. Ở đây không liệt kê hết, rất khuyến khích xem [Tài liệu chính thức](https://docs.python.org/zh-cn/3/library/stdtypes.html#text-sequence-type-str) để làm quen với các phương thức thường dùng; khi gặp thao tác xử lý string nên ưu tiên sử dụng các phương thức này thay vì tự viết lại.
 
 ### Tạo mảng
 
@@ -322,7 +322,7 @@ False
 [1, 2, 3, 3.0]
 ```
 
-Các ví dụ trên trình bày một số thao tác thường dùng của danh sách với tư cách là một kiểu tuần tự. Có thể thấy nhiều thao tác như cắt lát tương đồng với chuỗi, nhưng chuỗi là "kiểu tuần tự bất biến" còn danh sách là "kiểu tuần tự khả biến", nên có thể sửa đổi danh sách một cách linh hoạt qua phép cắt lát. Trong C/C++, chúng ta thường xử lý mảng ký tự bằng vòng lặp; dưới đây sẽ trình bày cách sử dụng ["List Comprehension" (Biểu thức tạo danh sách)](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions) để chuyển đổi qua lại giữa chuỗi và danh sách:
+Các ví dụ trên trình bày một số thao tác thường dùng của danh sách với tư cách là một kiểu tuần tự. Có thể thấy nhiều thao tác như cắt lát tương đồng với string, nhưng string là "kiểu tuần tự bất biến" còn danh sách là "kiểu tuần tự khả biến", nên có thể sửa đổi danh sách một cách linh hoạt qua phép cắt lát. Trong C/C++, chúng ta thường xử lý mảng ký tự bằng vòng lặp; dưới đây sẽ trình bày cách sử dụng ["List Comprehension" (Biểu thức tạo danh sách)](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions) để chuyển đổi qua lại giữa string và danh sách:
 
 ```pycon
 >>> # Tạo một mảng số nguyên trên đoạn [65, 70), range cũng là một kiểu dữ liệu, có thể coi là nửa khoảng đóng trái mở phải, tham số thứ ba là bước nhảy có thể bỏ qua
@@ -373,7 +373,7 @@ True
 [139760373248192, 139760373248192, 139760373248192]
 ```
 
-Cần chú ý rằng phép gán trong Python chỉ truyền tham chiếu chứ không tạo ra giá trị mới. Bạn có thể tạo các biến thuộc nhiều kiểu khác nhau rồi gán cho biến mới để kiểm chứng thấy giá trị định danh của cả hai là giống nhau; chẳng qua đến bây giờ chúng ta mới giới thiệu một kiểu khả biến là danh sách, còn khi gán giá trị mới cho các kiểu bất biến như số, chuỗi thì thực chất đã tạo ra đối tượng mới, nên biến trước và biến sau không ảnh hưởng lẫn nhau. Nhưng danh sách là kiểu khả biến, nên khi ta sửa một phần tử của danh sách, danh sách kia do trỏ tới cùng một đối tượng nên cũng bị sửa theo. Việc tạo mảng hai chiều cũng tương tự: trong ví dụ, việc dùng phép nhân để tạo danh sách hai chiều tương đương với lặp lại danh sách một chiều `[0]*3` thành 3 lần, nên thao tác lên một trong các danh sách đó sẽ đồng thời ảnh hưởng tới hai danh sách còn lại. Khi gán danh sách hai chiều cho biến khác, kể cả có sao chép bằng cắt lát, đó cũng chỉ là "sao chép nông" (shallow copy), các phần tử bên trong vẫn trỏ tới cùng một đối tượng. Để giải quyết vấn đề này cần dùng [`deepcopy`](https://docs.python.org/3/library/copy.html) trong thư viện chuẩn, hoặc cố gắng tránh gán nguyên cả danh sách hai chiều. Tuy nhiên, việc tránh tạo các danh sách trùng lặp khi khởi tạo danh sách hai chiều khá đơn giản, chỉ cần dùng "List Comprehension":
+Cần chú ý rằng phép gán trong Python chỉ truyền tham chiếu chứ không tạo ra giá trị mới. Bạn có thể tạo các biến thuộc nhiều kiểu khác nhau rồi gán cho biến mới để kiểm chứng thấy giá trị định danh của cả hai là giống nhau; chẳng qua đến bây giờ chúng ta mới giới thiệu một kiểu khả biến là danh sách, còn khi gán giá trị mới cho các kiểu bất biến như số, string thì thực chất đã tạo ra đối tượng mới, nên biến trước và biến sau không ảnh hưởng lẫn nhau. Nhưng danh sách là kiểu khả biến, nên khi ta sửa một phần tử của danh sách, danh sách kia do trỏ tới cùng một đối tượng nên cũng bị sửa theo. Việc tạo mảng hai chiều cũng tương tự: trong ví dụ, việc dùng phép nhân để tạo danh sách hai chiều tương đương với lặp lại danh sách một chiều `[0]*3` thành 3 lần, nên thao tác lên một trong các danh sách đó sẽ đồng thời ảnh hưởng tới hai danh sách còn lại. Khi gán danh sách hai chiều cho biến khác, kể cả có sao chép bằng cắt lát, đó cũng chỉ là "sao chép nông" (shallow copy), các phần tử bên trong vẫn trỏ tới cùng một đối tượng. Để giải quyết vấn đề này cần dùng [`deepcopy`](https://docs.python.org/3/library/copy.html) trong thư viện chuẩn, hoặc cố gắng tránh gán nguyên cả danh sách hai chiều. Tuy nhiên, việc tránh tạo các danh sách trùng lặp khi khởi tạo danh sách hai chiều khá đơn giản, chỉ cần dùng "List Comprehension":
 
 ```pycon
 >>> vis1 = [[0] * 3 for _ in range(3)]  # Đặt biến đếm vòng lặp không dùng tới là dấu gạch dưới _ là một thông lệ
@@ -442,7 +442,7 @@ Nhập xuất trong Python chủ yếu được thực hiện thông qua các h�
 
 #### Xuất có định dạng
 
-Trong lập trình thi đấu thường chỉ liên quan đến xuất số và chuỗi cơ bản, `print()` về cơ bản đã đủ; chỉ khi liên quan đến số chữ số phần thập phân của số thực mới cần dùng xuất chuỗi có định dạng. Có ba cách định dạng: cách đầu tiên và cũng cũ nhất là dùng toán tử `%` theo phong cách `printf()`; cách khác là tận dụng [hàm `format`](https://docs.python.org/3/library/string.html#formatstrings); cách thứ ba là [f-string](https://docs.python.org/zh-cn/3/tutorial/inputoutput.html#formatted-string-literals) mới thêm từ Python 3.6, ngắn gọn nhất nhưng không đảm bảo phiên bản Python ở phòng thi đủ mới. Giải thích chi tiết phong phú có thể tham khảo [trang web này](https://www.python-course.eu/python3_formatted_output.php). Mặc dù phương thức `format()` được khuyến nghị hơn, nhưng để có trải nghiệm gần với C, dưới đây chỉ minh họa cách cũ tương tự `printf()`:
+Trong lập trình thi đấu thường chỉ liên quan đến xuất số và string cơ bản, `print()` về cơ bản đã đủ; chỉ khi liên quan đến số chữ số phần thập phân của số thực mới cần dùng xuất string có định dạng. Có ba cách định dạng: cách đầu tiên và cũng cũ nhất là dùng toán tử `%` theo phong cách `printf()`; cách khác là tận dụng [hàm `format`](https://docs.python.org/3/library/string.html#formatstrings); cách thứ ba là [f-string](https://docs.python.org/zh-cn/3/tutorial/inputoutput.html#formatted-string-literals) mới thêm từ Python 3.6, ngắn gọn nhất nhưng không đảm bảo phiên bản Python ở phòng thi đủ mới. Giải thích chi tiết phong phú có thể tham khảo [trang web này](https://www.python-course.eu/python3_formatted_output.php). Mặc dù phương thức `format()` được khuyến nghị hơn, nhưng để có trải nghiệm gần với C, dưới đây chỉ minh họa cách cũ tương tự `printf()`:
 
 ```pycon
 >>> pi = 3.1415926; print('%.4f' % pi)   # Định dạng là %[flags][width][.precision]type
@@ -453,7 +453,7 @@ Trong lập trình thi đấu thường chỉ liên quan đến xuất số và 
 
 #### Hàm `split()`
 
-Hành vi của hàm `input()` gần giống `getline()` trong C++, tức là đọc vào cả một dòng dưới dạng chuỗi và không có ký tự xuống dòng ở cuối. Nhưng trong lập trình thi đấu, dạng dữ liệu vào phổ biến là nhập nhiều giá trị trên một dòng, do đó cần sử dụng phương thức `split()` của chuỗi kết hợp với list comprehension để thu được danh sách chứa các kiểu giá trị số. Dưới đây lấy ví dụ nhập $n$ số tính trung bình cộng để minh họa cách đọc vào "mảng":
+Hành vi của hàm `input()` gần giống `getline()` trong C++, tức là đọc vào cả một dòng dưới dạng string và không có ký tự xuống dòng ở cuối. Nhưng trong lập trình thi đấu, dạng dữ liệu vào phổ biến là nhập nhiều giá trị trên một dòng, do đó cần sử dụng phương thức `split()` của string kết hợp với list comprehension để thu được danh sách chứa các kiểu giá trị số. Dưới đây lấy ví dụ nhập $n$ số tính trung bình cộng để minh họa cách đọc vào "mảng":
 
 ```pycon
 >>> s = input('请输入一串数字: '); s  # Khi tự debug có thể truyền chuỗi vào input() làm lời nhắc
@@ -606,7 +606,7 @@ print(id(a), id(b))  # Bạn sẽ thấy giá trị id của a, b lúc này đã
 # Điều này càng chứng minh trong Python, biến giống như tên gọi hơn, phép gán chỉ là khiến nó đại diện cho đối tượng
 ```
 
-Từ điển (dict) giống như [`map`](./csl/associative-container.md#map) trong C++ STL (lưu ý phân biệt với hàm tích hợp [`map()`](https://docs.python.org/zh-cn/3/library/functions.html#map) trong Python), dùng để lưu trữ các cặp khóa-giá trị (key-value), hình thức tương tự [JSON](https://docs.python.org/3/library/json.html). Tuy nhiên trong JSON, khóa bắt buộc phải là chuỗi và được bọc trong dấu nháy kép, còn từ điển thì linh hoạt và mạnh mẽ hơn: mọi đối tượng có thể băm đều có thể làm khóa của từ điển. Cần lưu ý rằng sau vài lần cập nhật phiên bản Python, đặc tính của từ điển đã có nhiều thay đổi, bao gồm thứ tự của các phần tử bên trong, v.v., vui lòng tự tìm hiểu thêm.
+Từ điển (dict) giống như [`map`](./csl/associative-container.md#map) trong C++ STL (lưu ý phân biệt với hàm tích hợp [`map()`](https://docs.python.org/zh-cn/3/library/functions.html#map) trong Python), dùng để lưu trữ các cặp khóa-giá trị (key-value), hình thức tương tự [JSON](https://docs.python.org/3/library/json.html). Tuy nhiên trong JSON, khóa bắt buộc phải là string và được bọc trong dấu nháy kép, còn từ điển thì linh hoạt và mạnh mẽ hơn: mọi đối tượng có thể băm đều có thể làm khóa của từ điển. Cần lưu ý rằng sau vài lần cập nhật phiên bản Python, đặc tính của từ điển đã có nhiều thay đổi, bao gồm thứ tự của các phần tử bên trong, v.v., vui lòng tự tìm hiểu thêm.
 
 ```python
 dic = {"key": "value"}  # Dạng cơ bản

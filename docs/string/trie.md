@@ -8,11 +8,11 @@ Trước tiên hãy xem một hình minh họa:
 
 ![](./images/trie1.svg)
 
-Cây từ điển này sử dụng các cạnh để đại diện cho các chữ cái, đường đi từ nút gốc đến một nút nào đó đại diện cho một xâu ký tự. Ví dụ, $1\to4\to 8\to 12$ biểu diễn xâu ký tự `caa`.
+Cây từ điển này sử dụng các cạnh để đại diện cho các chữ cái, đường đi từ nút gốc đến một nút nào đó đại diện cho một string. Ví dụ, $1\to4\to 8\to 12$ biểu diễn string `caa`.
 
-Cấu trúc của trie rất dễ hiểu, ta dùng $\delta(u,c)$ để biểu thị nút tiếp theo mà ký tự $c$ từ nút $u$ trỏ tới, hay nói cách khác là nút của xâu ký tự được tạo thành bằng cách thêm ký tự $c$ vào sau xâu ký tự do nút $u$ đại diện. (Phạm vi giá trị của $c$ phụ thuộc vào kích thước bảng chữ cái, không nhất thiết là $0\sim 26$.)
+Cấu trúc của trie rất dễ hiểu, ta dùng $\delta(u,c)$ để biểu thị nút tiếp theo mà ký tự $c$ từ nút $u$ trỏ tới, hay nói cách khác là nút của string được tạo thành bằng cách thêm ký tự $c$ vào sau string do nút $u$ đại diện. (Phạm vi giá trị của $c$ phụ thuộc vào kích thước bảng chữ cái, không nhất thiết là $0\sim 26$.)
 
-Đôi khi cần đánh dấu những xâu ký tự nào đã được chèn vào trie, khi kết thúc mỗi lần chèn chỉ cần đánh dấu tại nút đại diện cho xâu ký tự đó là được.
+Đôi khi cần đánh dấu những string nào đã được chèn vào trie, khi kết thúc mỗi lần chèn chỉ cần đánh dấu tại nút đại diện cho string đó là được.
 
 ## Cài đặt
 
@@ -111,17 +111,17 @@ Dưới đây là mẫu code đóng gói bằng struct:
 
 ## Ứng dụng
 
-### Truy vấn xâu ký tự
+### Truy vấn string { #truy-vấn-xâu-ký-tự }
 
-Ứng dụng cơ bản nhất của cây từ điển — tìm xem một xâu ký tự có xuất hiện trong "từ điển" hay không.
+Ứng dụng cơ bản nhất của Trie — tìm xem một string có xuất hiện trong "từ điển" hay không.
 
 ???+ note "[于是他错误的点名开始了](https://www.luogu.com.cn/problem/P2580)"
-    Cho $n$ xâu tên, sau đó thực hiện $m$ lần điểm danh. Mỗi lần bạn cần trả lời một trong các kết quả: "tên không tồn tại", "lần đầu tiên điểm danh trúng tên này", "đã điểm danh tên này rồi".
+    Cho $n$ string tên, sau đó thực hiện $m$ lần điểm danh. Mỗi lần bạn cần trả lời một trong các kết quả: "tên không tồn tại", "lần đầu tiên điểm danh trúng tên này", "đã điểm danh tên này rồi".
     
-    $1\le n\le 10^4$, $1\le m\le 10^5$, độ dài tất cả các xâu không vượt quá $50$.
+    $1\le n\le 10^4$, $1\le m\le 10^5$, độ dài tất cả các string không vượt quá $50$.
     
     ??? note "Lời giải"
-        Xây dựng trie cho tất cả các tên, sau đó truy vấn trên trie xem xâu ký tự có tồn tại hay không và đã được điểm danh hay chưa; khi điểm danh lần đầu thì đánh dấu là đã điểm danh.
+        Xây dựng trie cho tất cả các tên, sau đó truy vấn trên trie xem string có tồn tại hay không và đã được điểm danh hay chưa; khi điểm danh lần đầu thì đánh dấu là đã điểm danh.
     
     ??? note "Code tham khảo"
         ```cpp
@@ -134,7 +134,7 @@ Trie là một phần của [AC Automaton](./ac-automaton.md).
 
 ### Duy trì cực trị XOR
 
-Coi biểu diễn nhị phân của một số như một xâu ký tự, ta có thể dựng được một cây trie với bảng chữ cái là $\{0,1\}$.
+Coi biểu diễn nhị phân của một số như một string, ta có thể dựng được một cây trie với bảng chữ cái là $\{0,1\}$.
 
 ???+ note "[BZOJ1954 Đường đi XOR dài nhất](https://hydro.ac/p/bzoj-P1954)"
     Cho một cây có trọng số cạnh, tìm cặp $(u, v)$ sao cho tổng XOR trọng số các cạnh trên đường đi từ $u$ đến $v$ là lớn nhất, in ra giá trị lớn nhất này. Tổng XOR ở đây là phép XOR của tất cả các trọng số cạnh.
@@ -278,7 +278,7 @@ Có cảm thấy định nghĩa này hơi kỳ lạ không? Nếu lưu trọng s
 
 Là việc hợp nhất hai 01-trie nói trên lại với nhau, đồng thời hợp nhất các thông tin được duy trì.
 
-Có thể bài viết về hợp nhất trie khá ít, thực ra ý tưởng hợp nhất trie và hợp nhất cây phân đoạn (Segment Tree) rất giống nhau, bạn có thể tìm kiếm "hợp nhất cây phân đoạn" để học cách hợp nhất trie.
+Có thể bài viết về hợp nhất trie khá ít, thực ra ý tưởng hợp nhất trie và hợp nhất Segment Tree rất giống nhau, bạn có thể tìm kiếm "hợp nhất Segment Tree" để học cách hợp nhất trie.
 
 Thực ra hợp nhất trie rất đơn giản, chỉ cần xét việc chúng ta có một hàm `int merge(int a, int b)`, hàm này truyền vào chỉ số của hai nút nằm ở cùng vị trí tương đối trên hai cây trie, sau khi hợp nhất xong thì trả về chỉ số của nút sau khi hợp nhất.
 
@@ -332,7 +332,7 @@ Thực ra mọi trie đều có thể hợp nhất, nói cách khác, hợp nh�
     
     ??? note "Lời giải"
         Mỗi nút dựng một cây trie để duy trì trọng số của các con của nó, trie cần hỗ trợ cộng 1 toàn cục.
-        Có thể đặt nhãn lười (lazy tag) trên mỗi nút để đánh dấu lượng tăng thêm của trọng số các con.
+        Có thể đặt lazy tag trên mỗi nút để đánh dấu lượng tăng thêm của trọng số các con.
     
     ??? note "Code tham khảo"
         ```cpp
@@ -430,6 +430,6 @@ Thực ra mọi trie đều có thể hợp nhất, nói cách khác, hợp nh�
         }
         ```
 
-### Cây từ điển bền bỉ (Persistent Trie)
+### Persistent Trie { #cây-từ-điển-bền-bỉ-persistent-trie }
 
-Xem thêm tại [Cây từ điển bền bỉ](../ds/persistent-trie.md).
+Xem thêm tại [Persistent Trie](../ds/persistent-trie.md).

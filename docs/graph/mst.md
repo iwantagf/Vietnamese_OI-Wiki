@@ -333,7 +333,7 @@ Trong đồ thị vô hướng, là cây khung có tổng trọng số nhỏ nh�
 
 Làm thế nào để tìm giá trị lớn nhất của trọng số cạnh trên đường đi từ $u$ đến $v$?
 
-Ta có thể dùng nâng nhị phân (Binary Lifting) để duy trì, tiền xử lý tổ tiên bậc $2^i$ của mỗi nút và trọng số cạnh lớn nhất trên đường đi tới tổ tiên bậc $2^i$ của nó, nhờ vậy trong quá trình tìm LCA bằng nâng nhị phân có thể trực tiếp tính được.
+Ta có thể dùng Binary Lifting để duy trì, tiền xử lý tổ tiên bậc $2^i$ của mỗi nút và trọng số cạnh lớn nhất trên đường đi tới tổ tiên bậc $2^i$ của nó, nhờ vậy trong quá trình tìm LCA bằng Binary Lifting có thể trực tiếp tính được.
 
 ### Cây khung nhỏ thứ hai nghiêm ngặt
 
@@ -349,7 +349,7 @@ Vì cây khung nhỏ nhất đảm bảo rằng trọng số cạnh lớn nhất
 
 Cách giải quyết rất tự nhiên: khi duy trì trọng số cạnh lớn nhất trên đường đi tới tổ tiên bậc $2^i$, ta đồng thời duy trì **trọng số cạnh lớn thứ hai nghiêm ngặt**; khi trọng số của cạnh dùng để thay thế bằng với trọng số cạnh lớn nhất trên đường đi trong cây khung ban đầu, ta dùng giá trị lớn thứ hai nghiêm ngặt đó để thay thế.
 
-Quá trình này có thể giải bằng nâng nhị phân với độ phức tạp $O(m \log m)$.
+Quá trình này có thể giải bằng Binary Lifting với độ phức tạp $O(m \log m)$.
 
 ??? note "Cài đặt thuật toán"
     ```cpp
@@ -553,7 +553,7 @@ Vì đường đi nút cổ chai nhỏ nhất không duy nhất, trong trường
 
 Nói cách khác, ta cần tìm giá trị max trên đường đi (chain) của cây khung nhỏ nhất.
 
-Cả nâng nhị phân (Binary Lifting) và Heavy-Light Decomposition (HLD) đều có thể giải quyết bài toán này, ở đây không trình bày chi tiết thêm.
+Cả Binary Lifting và Heavy-Light Decomposition (HLD) đều có thể giải quyết bài toán này, ở đây không trình bày chi tiết thêm.
 
 ## Cây tái cấu trúc Kruskal (Kruskal Reconstruction Tree)
 
@@ -599,6 +599,6 @@ Nếu cần tìm giá trị lớn nhất của trọng số cạnh nhỏ nhất 
     
     Nói cách khác, ta chỉ cần tính giá trị min của trọng số các nút lá trong mỗi cây con trên Cây tái cấu trúc Kruskal là có thể hỗ trợ truy vấn cây con.
     
-    Nút gốc của truy vấn có thể tìm bằng nâng nhị phân trên Cây tái cấu trúc Kruskal.
+    Nút gốc của truy vấn có thể tìm bằng Binary Lifting trên Cây tái cấu trúc Kruskal.
     
     Độ phức tạp thời gian $O((n+m+Q) \log n)$.

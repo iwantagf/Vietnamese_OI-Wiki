@@ -4,241 +4,45 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**OI Wiki** is a comprehensive Chinese programming competition knowledge wiki built with MkDocs. It serves as a collaborative educational resource for competitive programming (OI/ACM-ICPC) covering algorithms, data structures, mathematics, and programming techniques.
+This is an **unofficial Vietnamese translation** of [OI Wiki](https://github.com/OI-wiki/OI-wiki), a competitive programming (OI / ICPC) knowledge wiki built with MkDocs. Content in `docs/` has been translated from Chinese; build tooling, CI workflows and most script output messages are still inherited from upstream and remain in Chinese.
 
-## Architecture & Structure
+**Read `translate_rules.md` before editing any content.** It is the binding style guide for this fork and covers:
+- Translate fully, never summarize or drop paragraphs or examples.
+- Keep all Markdown/MkDocs syntax intact: frontmatter, heading levels, indentation, `--8<-- "docs/..."` snippet includes, admonitions/tabs (`???+ note "..."`, `=== "C++"`). Only the quoted titles get translated. When renaming a published heading, keep its old anchor with `{ #old-id }`.
+- Never change LaTeX inside `$...$` / `$$...$$`, except Chinese text inside `\text{}` / `\mathrm{}`.
+- A fixed terminology table: which terms become Vietnamese (e.g. 动态规划 → Quy hoạch động) and which stay in English (Segment Tree, Fenwick Tree, Treap, Dijkstra, ...).
+- In code files under `docs/**/code/`, translate **only comments**. Never touch identifiers, logic or formatting.
 
-### Documentation Structure
-- **docs/**: Main documentation content organized by topics:
-  - `basic/`: Fundamental algorithms and complexity
-  - `graph/`: Graph theory and algorithms
-  - `dp/`: Dynamic programming techniques
-  - `ds/`: Data structures
-  - `math/`: Mathematics for competitive programming
-  - `string/`: String algorithms
-  - `geometry/`: Computational geometry
-  - `search/`: Search algorithms
-  - `lang/`: Programming language tutorials (C++, Python, Java)
-  - `tools/`: Development tools and environments
-  - `contest/`: Competition-specific knowledge
-  - `misc/`: Miscellaneous algorithms and techniques
+## Commands
 
-### Build System
-- **MkDocs** with custom Material theme (in `mkdocs-material/`)
-- **Python dependencies**: Managed via uv (`pyproject.toml`)
-- **Node.js dependencies**: Managed via Yarn (`package.json`)
-- **Build pipeline**: Multi-stage process with pre/post build scripts
-
-## Development Commands
-
-### Local Development
 ```bash
-# Install dependencies
-uv sync --index-url https://pypi.tuna.tsinghua.edu.cn/simple/
-yarn install
+uv sync                                  # Python deps (MkDocs + plugins)
+yarn install                             # Node deps (remark, checker, post-build, MathJax SSR)
+./scripts/pre-build/install-theme.sh     # Fetch mkdocs-material theme + vendor MathJax (required before serve/build)
 
-# Install theme and assets
-./scripts/pre-build/install-theme.sh
+uv run mkdocs serve -v                   # Dev server at http://127.0.0.1:8000
+uv run mkdocs build -v                   # Static build into site/
 
-# Start local development server
-uv run mkdocs serve -v
+# Markdown checks (custom checker; -a all files, -f <path> one path, -i ignore warnings, -r suggestions)
+node --loader ts-node/esm scripts/checker/checker.ts -f docs/basic/binary.md
+yarn docs:format:check                   # = checker.ts -i
+yarn docs:format:remark                  # Reformat docs/ in place with remark (.remarkrc.js)
 
-# Build static site
-uv run mkdocs build -v
+python3 scripts/check-characters.py      # Invisible/odd Unicode characters
+yarn scripts:format:check                # Prettier on scripts/**/*.ts
+uv run python -m unittest test.test_linter_patch  # Unit tests for scripts/linter_patch.py
 ```
 
-### Code Quality & Checking
-```bash
-# Check documentation formatting
-yarn run docs:format:check
+**Example-code tests:** `scripts/correctness_check.py` compiles each C++ example with `g++ -std=c++17` and diffs its output against test data. The list of files comes from `$FILES_TO_TEST`, which `scripts/get_files_to_test.py` produces from the git diff. Test data lives in `docs/<section>/examples/<topic>/*.in` / `*.ans`, next to `docs/<section>/code/<topic>/`. To skip a file, create `<name>.skip_test`.
 
-# Format documentation
-yarn run docs:format:remark
+## Architecture
 
-# TypeScript code formatting
-yarn run scripts:format
-yarn run scripts:format:check
-
-# Run comprehensive markdown checks
-node --loader ts-node/esm scripts/checker/checker.ts
-
-# Check for problematic characters
-python3 scripts/check-characters.py
-```
-
-### Production Build
-```bash
-# Full production build (used in CI/CD)
-scripts/netlify/build.sh
-```
-
-## File Types & Conventions
-
-### Documentation Files
-- **Markdown**: `.md` files with MkDocs extensions
-- **Images**: `.png`, `.svg`, `.jpg` in `images/` subdirectories
-- **Code examples**: Inline code blocks and separate files in `code/` dirs
-- **Configuration**: YAML frontmatter in markdown files
-
-### Build Configuration
-- **mkdocs.yml**: Main MkDocs configuration
-- **pyproject.toml**: Python dependencies
-- **package.json**: Node.js dependencies and scripts
-- **netlify.toml**: Netlify deployment configuration
-
-### Scripts & Automation
-- **TypeScript**: Build and quality checking scripts in `scripts/`
-- **Python**: Utility scripts for content validation
-- **Bash**: Build and deployment scripts
-
-## Key Development Workflows
-
-### Content Contribution
-1. Edit/add `.md` files in appropriate `docs/` subdirectories
-2. Add images to corresponding `images/` directories
-3. Run format checking: `yarn run docs:format:check`
-4. Test locally: `uv run mkdocs serve`
-5. Build and verify: `uv run mkdocs build`
-
-### Adding New Topics
-1. Create new `.md` file in appropriate directory
-2. Add to `mkdocs.yml` navigation structure
-3. Include code examples in `code/` subdirectory if needed
-4. Add supporting images in `images/` subdirectory
-5. Follow existing formatting conventions
-
-### Code Quality Checks
-- **Markdown linting**: Uses remark with custom rules
-- **Character validation**: Checks for problematic Unicode characters
-- **Link validation**: Verifies internal/external links
-- **Math rendering**: Validates LaTeX math expressions
-
-## Environment Setup
-
-### Requirements
-- **Python**: 3.10+ (via uv)
-- **Node.js**: 20+ (via Yarn)
-- **Git**: For submodule management
-
-### Development Environment
-```bash
-# Clone with submodules
-git clone https://github.com/OI-wiki/OI-wiki.git --depth=1
-cd OI-wiki
-
-# Install Python dependencies
-uv sync
-
-# Install Node.js dependencies
-yarn install
-
-# Install theme assets
-./scripts/pre-build/install-theme.sh
-```
-
-## Common Issues & Solutions
-
-### Build Failures
-- **Missing dependencies**: Ensure both `uv sync` and `yarn install` complete successfully
-- **Theme issues**: Run `./scripts/pre-build/install-theme.sh` to reinstall theme assets
-- **Python version**: Use Python 3.10+ as specified in pyproject.toml
-
-### Content Issues
-- **Broken links**: Run link validation checks
-- **Math rendering**: Check LaTeX syntax in mathematical content
-- **Image paths**: Ensure images are in correct `images/` subdirectories
-
-### Performance
-- **Large builds**: Use incremental builds during development (`mkdocs serve`)
-- **Memory issues**: Increase Node.js memory limit if needed (`NODE_OPTIONS="--max_old_space_size=3072"`)
-
-## CI/CD Pipeline
-
-### GitHub Actions Workflows
-The project uses comprehensive GitHub Actions for continuous integration and deployment:
-
-#### Main Build Workflow (`build.yml`)
-- **Triggers**: Push to main, PR to main, manual dispatch
-- **Environment**: Ubuntu-latest, Python 3.10, Node.js 20
-- **Steps**:
-  1. Install Python dependencies via uv
-  2. Install Node.js dependencies via yarn
-  3. Pre-build setup (theme installation)
-  4. MkDocs build with verbose output
-  5. HTML post-processing (commits info, math rendering, external links)
-  6. HTML minification
-  7. Redirect generation
-  8. Link validation (internal links only)
-  9. Deploy to gh-pages (on push events)
-  10. Baidu search submission (production only)
-
-#### Code Quality Workflows
-- **Format checking** (`check-format.yml`): Markdown formatting, C++ code formatting
-- **Code testing** (`test.yml`): C++ code compilation and correctness testing
-- **Character validation** (`check-characters.yml`): Unicode character checks
-- **Quote validation** (`check-quotes.yml`): Chinese punctuation validation
-- **Script validation** (`check-scripts.yml`): TypeScript formatting and linting
-
-#### Specialized Builds
-- **PDF generation** (`build-pdf.yml`): LaTeX-based PDF builds using xelatex
-- **Typst PDF** (`build-pdf-typst.yml`): Modern PDF generation with Typst
-- **Author cache** (`build-authors-cache.yml`): Contributor statistics caching
-
-#### Cross-Platform Testing
-The test workflow runs C++ code validation across multiple platforms:
-- Ubuntu (x86_64)
-- macOS (ARM64)
-- Windows (x86_64)
-- Alpine Linux (x86_64)
-- RISC-V Ubuntu (via Docker)
-
-### Pre-commit Checks
-Before pushing changes, ensure:
-```bash
-# Format checking
-yarn docs:format:check -a
-
-# Code compilation (if adding C++ examples)
-python3 scripts/correctness_check.py
-
-# Character validation
-python3 scripts/check-characters.py
-
-# Link validation (local)
-node --loader ts-node/esm scripts/checker/checker.ts
-```
-
-### Deployment Strategy
-- **Production**: The Vietnamese wiki uses Vercel. The GitHub Pages deployment steps are for the upstream repository.
-- **Preview**: Netlify builds for PR previews
-- **Mirror**: Automatic sync to Gitee (Chinese mirror)
-- **CDN**: Multi-region deployment with status monitoring
-
-### Environment Variables
-Key environment variables used in CI/CD:
-- `GITHUB_TOKEN`: GitHub API access
-- `BAIDU_TOKEN`: Chinese search engine submission
-- `NODE_OPTIONS="--max_old_space_size=3072"`: Memory optimization
-- `PYTHONIOENCODING=UTF-8`: UTF-8 encoding for Python scripts
-
-## Testing Content
-
-### Local Testing
-- Use `mkdocs serve` for live reloading during development
-- Test on multiple browsers for MathJax compatibility
-- Verify responsive design on mobile devices
-
-### Link Validation
-- Check internal links between documents
-- Verify external links are accessible
-- Test anchor links within documents
-
-### Content Quality
-- Follow established markdown formatting conventions
-- Ensure mathematical notation renders correctly
-- Verify code examples compile and run as expected
-
-### Cross-Platform Compatibility
-- Test C++ code examples on different compilers (GCC, Clang, MSVC)
-- Validate UTF-8 encoding across platforms
-- Check LaTeX math rendering in different environments
+- **Content**: `docs/<section>/*.md`. Code examples live in `docs/<section>/code/<topic>/` and are pulled into pages with `pymdownx.snippets` (`--8<-- "docs/..."`). `check_paths: true` makes a wrong path break the build.
+- **Navigation**: the `nav:` section of `mkdocs.yml`, with Vietnamese titles. A new page must be added there.
+- **Theme**: `mkdocs-material/` is a git submodule (OI-wiki's fork of Material). The install scripts clone it when the submodule fails. `install-theme-vendor.sh` downloads MathJax 4.1.0 and the NewCM font into `mkdocs-material/material/templates/assets/vendor/mathjax/`. Their versions must match `yarn.lock`.
+- **MkDocs hook** (`hooks/on_env.py`): fails the build early when the vendored MathJax assets are missing. It also adds a `nav_math` Jinja filter that renders `\(...\)` math in nav titles.
+- **Math rendering uses MathJax SVG output in both modes.** Glyphs are drawn as paths, so math stays readable when a browser blocks web fonts (CHTML output broke in that case). Don't switch back to CHTML.
+  - Client-side (`mkdocs serve`, previews): `docs/_static/js/math-csr.js` configures MathJax and re-typesets on every instant-navigation page change (`document$`).
+  - Server-side (production): after `mkdocs build`, `scripts/post-build/html-postprocess.ts math external-links` pre-renders math into the HTML. Each page gets one hidden `<svg id="MJX-SVG-global-cache">` with the glyphs it uses, placed inside `article.md-content__inner` so instant navigation swaps it with the page. `task-handler.ts` overrides the NewCM SVG font's `dynamicPrefix`, because MathJax 4.1.0 points it at the browser bundle.
+- **Deployment**: Vercel (`vercel.json` → `scripts/vercel/build.sh`). That script installs deps, clones the theme directly (no submodule on Vercel), injects the git hash and `site_url` into `mkdocs.yml` with sed, builds, then runs the post-processing step. Output goes to `site/`. The `.github/workflows/` (gh-pages, Baidu push, Gitee mirror) and `scripts/netlify/` setups come from upstream and are not this fork's production path.
+- **Patches**: `patches/` is applied to node_modules by `patch-package` on `yarn install`.

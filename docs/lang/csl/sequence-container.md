@@ -14,7 +14,7 @@ Trong nhiều trường hợp, chúng ta không thể mở sẵn không gian l�
 
 #### `vector` nạp chồng các toán tử so sánh và toán tử gán
 
-`vector` nạp chồng sáu toán tử so sánh, thực hiện theo thứ tự từ điển, giúp chúng ta dễ dàng kiểm tra hai container có bằng nhau hay không (độ phức tạp tuyến tính theo kích thước container). Ví dụ, có thể dùng `vector<char>` để so sánh chuỗi (tất nhiên, dùng `std::string` vẫn nhanh và tiện hơn). Ngoài ra, `vector` cũng nạp chồng toán tử gán, giúp việc sao chép mảng trở nên thuận tiện hơn.
+`vector` nạp chồng sáu toán tử so sánh, thực hiện theo thứ tự từ điển, giúp chúng ta dễ dàng kiểm tra hai container có bằng nhau hay không (độ phức tạp tuyến tính theo kích thước container). Ví dụ, có thể dùng `vector<char>` để so sánh string (tất nhiên, dùng `std::string` vẫn nhanh và tiện hơn). Ngoài ra, `vector` cũng nạp chồng toán tử gán, giúp việc sao chép mảng trở nên thuận tiện hơn.
 
 #### Khởi tạo `vector` tiện lợi
 

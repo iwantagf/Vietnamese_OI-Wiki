@@ -18,7 +18,7 @@ Do **OI Wiki** đã có phần mô tả cho nội dung này, bài viết này ch
 
 Độ phức tạp thời gian $O(n\log n) \sim O(1)$, độ phức tạp không gian $O(n\log n)$.
 
-## Segment Tree (Cây phân đoạn)
+## Segment Tree { #segment-tree-cây-phân-đoạn }
 
 Do **OI Wiki** đã có phần mô tả cho nội dung này, bài viết này chỉ đưa ra [liên kết](../ds/seg.md). Phần này không trình bày thêm.
 

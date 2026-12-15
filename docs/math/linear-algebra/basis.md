@@ -380,7 +380,7 @@ Mã nguồn bài mẫu như sau:
     --8<-- "docs/math/code/basis/prefix_basis.cpp"
     ```
 
-Nếu cần truy vấn trực tuyến (online), cũng có thể dùng không gian $O(mn)$ để lưu lại cơ sở tuyến tính tiền tố tại mỗi tiền tố rồi mới truy vấn; cách này có thể xem như một dạng cơ sở tuyến tính "bền bỉ" (persistent). Nếu cần dùng đến tính chất của cơ sở tuyến tính thu được từ phương pháp khử Gauss, có thể xử lý riêng khi truy vấn.
+Nếu cần truy vấn trực tuyến (online), cũng có thể dùng không gian $O(mn)$ để lưu lại cơ sở tuyến tính tiền tố tại mỗi tiền tố rồi mới truy vấn; cách này có thể xem như một dạng cơ sở tuyến tính "persistent" (persistent). Nếu cần dùng đến tính chất của cơ sở tuyến tính thu được từ phương pháp khử Gauss, có thể xử lý riêng khi truy vấn.
 
 ### Bài tập luyện tập
 

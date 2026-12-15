@@ -187,8 +187,8 @@ Hệ cơ số chuẩn không thể thiết lập song ánh với các số mà n
 
 Hệ song ánh cơ số $k$ ($k\geq 1$) sử dụng tập chữ số $\{1,2,\dots,k\}$ để biểu diễn duy nhất một số theo quy tắc sau:
 
-1.  Dùng chuỗi rỗng để biểu diễn $0$;
-2.  Dùng chuỗi khác rỗng $a_n\cdots a_1a_0$ để biểu diễn số $a_nk^n+\cdots+a_1k^1+a_0k^0=\sum_{i=0}^n a_ik^i$.
+1.  Dùng string rỗng để biểu diễn $0$;
+2.  Dùng string khác rỗng $a_n\cdots a_1a_0$ để biểu diễn số $a_nk^n+\cdots+a_1k^1+a_0k^0=\sum_{i=0}^n a_ik^i$.
 
 Với một số dương $m$, giả sử biểu diễn của nó trong hệ song ánh cơ số $k$ là $a_n\cdots a_1a_0$, khi đó ta có:
 
@@ -205,7 +205,7 @@ trong đó $f(x)=\lceil x\rceil-1$.
 
 Ví dụ, nhãn cột của Microsoft Excel sử dụng hệ song ánh cơ số $26$.
 
-Trong hệ đếm song ánh, ta có [hệ nhất phân](https://en.wikipedia.org/wiki/Unary_numeral_system): một chuỗi khác rỗng trong hệ nhất phân chỉ gồm toàn chữ số $1$, và độ dài của chuỗi chính là số mà nó biểu diễn.
+Trong hệ đếm song ánh, ta có [hệ nhất phân](https://en.wikipedia.org/wiki/Unary_numeral_system): một string khác rỗng trong hệ nhất phân chỉ gồm toàn chữ số $1$, và độ dài của string chính là số mà nó biểu diễn.
 
 Tương tự như phần trình bày ở [Phương pháp phần bù](#phương-pháp-phần-bù), trong hệ song ánh cơ số $k$ với $k>1$, đặt $d=k-1$, khi đó $\cdots dd=:\overline{d}=\sum_{i=0}^{\infty} dk^i=-1$, suy ra $\overline{d}k=0$. Vì vậy nếu $x$ được biểu diễn trong hệ song ánh cơ số $k$ là $a_{n-1}\cdots a_1a_0$, thì $\overline{d}ka_{n-1}\cdots a_1a_0$ chính là $-x$.
 

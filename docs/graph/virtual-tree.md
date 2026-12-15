@@ -9,7 +9,7 @@ author: HeRaNO, Ir1d, konnyakuxzy, ksyx, Xeonacid, konnyakuxzy, greyqz, sshwy, y
     
     Với tất cả các test, $2\le n\le 2.5\times 10^5,1\le m\le 5\times 10^5,\sum k_i\le 5\times 10^5,1\le k_i\le n-1$.
 
-### Cách làm ngây thơ
+### Cách làm naive { #cách-làm-ngây-thơ }
 
 Trong bài toán trên, nếu số đỉnh của cây ít, ta có thể chạy DP trực tiếp.
 

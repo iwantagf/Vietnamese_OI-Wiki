@@ -2,9 +2,9 @@ author: Xarfa
 
 ## Giới thiệu
 
-Cây phân hoạch là một cấu trúc dữ liệu dùng để giải quyết bài toán tìm phần tử lớn thứ $K$ trên đoạn, có hằng số và độ khó tiếp cận thấp hơn nhiều so với Cây phân đoạn bền bỉ (Persistent Segment Tree). Đồng thời, cây phân hoạch gắn liền với bài toán «lớn thứ $K$», nên đây là một cấu trúc dữ liệu dựa trên sắp xếp.
+Cây phân hoạch là một cấu trúc dữ liệu dùng để giải quyết bài toán tìm phần tử lớn thứ $K$ trên đoạn, có hằng số và độ khó tiếp cận thấp hơn nhiều so với Persistent Segment Tree. Đồng thời, cây phân hoạch gắn liền với bài toán «lớn thứ $K$», nên đây là một cấu trúc dữ liệu dựa trên sắp xếp.
 
-Kiến thức nền tảng: [Cây phân đoạn bền bỉ](persistent-seg.md#cây-chủ-tịch)
+Kiến thức nền tảng: [Persistent Segment Tree](persistent-seg.md#cây-chủ-tịch)
 
 ## Quá trình
 
@@ -60,7 +60,7 @@ toleft\[log(N),n]: chính là số lượng phần tử từ 1\~i ở mỗi tầ
 
 ### Truy vấn
 
-Trước tiên hãy nhắc lại một chút về Cây phân đoạn bền bỉ. Khi dùng Cây phân đoạn bền bỉ để tìm phần tử nhỏ thứ $K$ trên đoạn, ta lấy $K$ làm chuẩn: sang trái thì giữ nguyên $K$, sang phải thì phải trừ đi lượng đã sang trái; trong cây phân hoạch cũng tương tự như vậy.
+Trước tiên hãy nhắc lại một chút về Persistent Segment Tree. Khi dùng Persistent Segment Tree để tìm phần tử nhỏ thứ $K$ trên đoạn, ta lấy $K$ làm chuẩn: sang trái thì giữ nguyên $K$, sang phải thì phải trừ đi lượng đã sang trái; trong cây phân hoạch cũng tương tự như vậy.
 
 Điểm khó hiểu khi truy vấn nằm ở việc **thu hẹp đoạn**. Ở hình dưới, đoạn cần truy vấn là từ $3$ đến $7$, khi xuống tầng tiếp theo ta chỉ cần truy vấn từ $2$ đến $3$. Tất nhiên, ta định nghĩa $[\text{left},\text{right}]$ là đoạn sau khi thu hẹp (đoạn mục tiêu), còn $[l,r]$ vẫn là đoạn của nút đang xét. Tại sao phải đánh dấu đoạn mục tiêu? Vì đó chính là **căn cứ để phán đoán đáp án nằm ở bên trái hay bên phải**.
 
@@ -92,7 +92,7 @@ Trước tiên hãy nhắc lại một chút về Cây phân đoạn bền bỉ.
 
 Độ phức tạp không gian: Chỉ cần lưu trữ $O(n\log n)$ con số.
 
-Kết quả đo thực tế: Cây phân đoạn bền bỉ: $1482 \text{ms}$, Cây phân hoạch: $889 \text{ms}$. (Không đệ quy, hằng số tương đối nhỏ)
+Kết quả đo thực tế: Persistent Segment Tree: $1482 \text{ms}$, Cây phân hoạch: $889 \text{ms}$. (Không đệ quy, hằng số tương đối nhỏ)
 
 ## Ứng dụng của cây phân hoạch
 
@@ -102,7 +102,7 @@ Bài tập ví dụ: [Luogu P3157\[CQOI2011\] Cặp nghịch thế động](http
 
 Bài này có thể dùng CDQ để giải trong thời gian $\Theta(n\log^2n)$ và không gian $\Theta(n)$, hơn nữa hằng số của CDQ cũng rất tốt.
 
-Nếu bài toán này đổi thành bắt buộc trực tuyến (online), thông thường sẽ dùng cách giải cây lồng cây gồm Cây chỉ số nhị phân (Fenwick Tree / BIT) + Cây phân đoạn bền bỉ, độ phức tạp thời gian là $\Theta(n\log^2n)$, độ phức tạp không gian là $\Theta(n\log^2n)$, hằng số hơi lớn nhưng vẫn có thể qua bài.
+Nếu bài toán này đổi thành bắt buộc trực tuyến (online), thông thường sẽ dùng cách giải cây lồng cây gồm Fenwick Tree (BIT) + Persistent Segment Tree, độ phức tạp thời gian là $\Theta(n\log^2n)$, độ phức tạp không gian là $\Theta(n\log^2n)$, hằng số hơi lớn nhưng vẫn có thể qua bài.
 
 Còn nếu sử dụng cây phân hoạch thì có thể giải trực tuyến bài này trong thời gian $\Theta(n\log^2n)$ và không gian $\Theta(n\log n)$, đồng thời hằng số cũng nhỏ hơn nhiều so với cách cây lồng cây. (Xấp xỉ ngang với CDQ.)
 
@@ -111,9 +111,9 @@ Còn nếu sử dụng cây phân hoạch thì có thể giải trực tuyến b
 
 Đối với mỗi nút trong cây phân hoạch, ta gọi nó là nút phải khi và chỉ khi ở tầng tiếp theo nó được chia sang nút con phải, tức là những số có vị trí đứng sau trong mảng ban đầu; tương tự ta có thể định nghĩa nút trái. Nếu khi dựng cây ta sắp xếp tầng trên cùng thành mảng có thứ tự, tương tự như dùng sắp xếp trộn để đếm cặp nghịch thế, có thể thấy số cặp nghịch thế của một mảng chính là tổng số lượng nút phải đứng trước mỗi nút trái.
 
-Tiếp tục xét thao tác xóa. Xóa một nút trái sẽ làm số cặp nghịch thế của toàn mảng giảm đi đúng bằng số lượng nút phải đứng trước nó, còn xóa một nút phải sẽ làm giảm đi số lượng nút trái đứng sau nó. Vậy ta có thể nghĩ đến việc duy trì động «số lượng nút phải đứng trước mỗi nút trái» và «số lượng nút trái đứng sau mỗi nút phải». Điều này có thể duy trì đơn giản bằng Cây chỉ số nhị phân (Fenwick Tree / BIT).
+Tiếp tục xét thao tác xóa. Xóa một nút trái sẽ làm số cặp nghịch thế của toàn mảng giảm đi đúng bằng số lượng nút phải đứng trước nó, còn xóa một nút phải sẽ làm giảm đi số lượng nút trái đứng sau nó. Vậy ta có thể nghĩ đến việc duy trì động «số lượng nút phải đứng trước mỗi nút trái» và «số lượng nút trái đứng sau mỗi nút phải». Điều này có thể duy trì đơn giản bằng Fenwick Tree (BIT).
 
-Lưu ý, khi duy trì bằng Cây chỉ số nhị phân (Fenwick Tree / BIT), chỉ được phép tính đóng góp trong cùng một khối của cây phân hoạch, không được nhảy ra ngoài khối. Với Cây chỉ số nhị phân (Fenwick Tree / BIT), có một cách xử lý khá khéo léo.
+Lưu ý, khi duy trì bằng Fenwick Tree (BIT), chỉ được phép tính đóng góp trong cùng một khối của cây phân hoạch, không được nhảy ra ngoài khối. Với Fenwick Tree (BIT), có một cách xử lý khá khéo léo.
 
 Xét phạm vi chỉ số của mỗi khối trên cây phân hoạch chắc chắn có dạng $[c\times 2^k+1,(c+1)\times 2^k]$, liệt kê như sau (do trong mã nguồn không cần xử lý tầng dưới cùng của cây phân hoạch, nên chỉ liệt kê đến tầng áp chót):
 
@@ -122,13 +122,13 @@ Xét phạm vi chỉ số của mỗi khối trên cây phân hoạch chắc ch�
     [0001 0010 0011 0100 0101 0110 0111 1000]       [1001 1010 1011 1100 1101 1110 1111 10000]        lev=3
     [0001 0010 0011 0100 0101 0110 0111 1000 1001 1010 1011 1100 1101 1110 1111 10000]                lev=4
 
-Nhớ lại nguyên lý của Cây chỉ số nhị phân (Fenwick Tree / BIT), khi nhảy lên trên, mỗi lần ta thực hiện `x += lowbit(x)`. Chỉ cần khi nhảy lên không vượt ra ngoài khối thì sẽ chỉ ảnh hưởng đến các phần tử trong khối. Truy vấn theo hướng đi lên cũng tương tự.
+Nhớ lại nguyên lý của Fenwick Tree (BIT), khi nhảy lên trên, mỗi lần ta thực hiện `x += lowbit(x)`. Chỉ cần khi nhảy lên không vượt ra ngoài khối thì sẽ chỉ ảnh hưởng đến các phần tử trong khối. Truy vấn theo hướng đi lên cũng tương tự.
 
 Để đảm bảo khi nhảy lên không bị nhảy ra ngoài khối, chỉ cần thỏa mãn $lowbit(x)<2^{lev}$ là được.
 
 Còn nhảy xuống dưới lại là một cách xử lý hoàn toàn khác. Chỉ số của mỗi khối nếu biểu diễn theo 0-index thì sẽ có dạng $[c\times 2^k,(c+1)\times 2^k)$. Khi đó, chỉ cần dịch phải giá trị của một chỉ số đi $k$ bit là có thể biết nó thuộc khối nào. Khi nhảy xuống, ở mỗi bước chỉ cần kiểm tra xem có bị nhảy ra ngoài khối hay không là được.
 
-Cần lưu ý rằng, Cây chỉ số nhị phân (Fenwick Tree / BIT) được cài đặt theo phương pháp này sẽ truy cập tới chỉ số lớn nhất là lũy thừa nguyên của 2 gần n nhất, do đó kích thước mảng không được khai báo vừa đúng n.
+Cần lưu ý rằng, Fenwick Tree (BIT) được cài đặt theo phương pháp này sẽ truy cập tới chỉ số lớn nhất là lũy thừa nguyên của 2 gần n nhất, do đó kích thước mảng không được khai báo vừa đúng n.
 
 Do cần sửa đổi ở $\log n$ tầng, và độ phức tạp thời gian khi sửa đổi ở tầng thứ $k$ là $\Theta(k)$, nên độ phức tạp thời gian cuối cùng là $\Theta(n\log n+m\log^2n)$.
 

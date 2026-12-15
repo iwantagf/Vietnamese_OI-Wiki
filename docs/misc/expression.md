@@ -1,8 +1,8 @@
 author: Ir1d, Anguei, hsfzLZH1, siger-young, HeRaNO, c8ef
 
-Bài toán tính giá trị biểu thức thường yêu cầu đầu vào là một chuỗi biểu diễn biểu thức và xuất ra giá trị của nó. Tất nhiên cũng có các biến thể như: biểu thức có chứa dấu ngoặc hay không, phép toán lũy thừa, chứa bao nhiêu biến, kiểm tra xem nhiều biểu thức có tương đương nhau hay không, v.v.
+Bài toán tính giá trị biểu thức thường yêu cầu đầu vào là một string biểu diễn biểu thức và xuất ra giá trị của nó. Tất nhiên cũng có các biến thể như: biểu thức có chứa dấu ngoặc hay không, phép toán lũy thừa, chứa bao nhiêu biến, kiểm tra xem nhiều biểu thức có tương đương nhau hay không, v.v.
 
-Biểu thức thường cần được phân tích cú pháp (grammar parsing) trước rồi mới tính giá trị, hoặc có thể vừa phân tích vừa tính giá trị. Phân tích cú pháp dùng để kiểm tra xem chuỗi đầu vào có phải là biểu thức hợp lệ hay không, thường sử dụng bộ phân tích cú pháp (parser).
+Biểu thức thường cần được phân tích cú pháp (grammar parsing) trước rồi mới tính giá trị, hoặc có thể vừa phân tích vừa tính giá trị. Phân tích cú pháp dùng để kiểm tra xem string đầu vào có phải là biểu thức hợp lệ hay không, thường sử dụng bộ phân tích cú pháp (parser).
 
 Biểu thức bao gồm hai loại ký tự: toán hạng và toán tử. Đối với một biểu thức có độ dài $n$, nhờ phương pháp phân tích phù hợp, ta có thể hoàn thành việc phân tích và tính giá trị trong độ phức tạp thời gian $O(n)$.
 
@@ -56,7 +56,7 @@ Phần dưới đây dùng từ «xuất» để chỉ việc xuất ra biểu t
 2.  Nếu gặp dấu ngoặc mở, đặt nó lên ngăn xếp toán tử.
 3.  Nếu gặp dấu ngoặc đóng, liên tục xuất phần tử ở đỉnh ngăn xếp cho đến khi gặp dấu ngoặc mở, rồi lấy dấu ngoặc mở ra khỏi ngăn xếp. Nói cách khác, thực hiện toàn bộ các toán tử bên trong một cặp dấu ngoặc.
 4.  Nếu gặp toán tử khác, liên tục xuất toàn bộ các toán tử có độ ưu tiên lớn hơn hoặc bằng toán tử hiện tại. Cuối cùng, đưa toán tử mới vào ngăn xếp toán tử.
-5.  Sau khi xử lý xong toàn bộ chuỗi, một số toán tử có thể vẫn còn trong ngăn xếp, vì vậy lần lượt xuất các ký hiệu còn lại trong ngăn xếp, quá trình chuyển đổi biểu thức kết thúc.
+5.  Sau khi xử lý xong toàn bộ string, một số toán tử có thể vẫn còn trong ngăn xếp, vì vậy lần lượt xuất các ký hiệu còn lại trong ngăn xếp, quá trình chuyển đổi biểu thức kết thúc.
 
 Dưới đây là cài đặt của phương pháp này cho bốn toán tử $+$, $-$, $*$, $/$:
 

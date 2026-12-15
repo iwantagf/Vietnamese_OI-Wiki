@@ -2,7 +2,7 @@ author: HeRaNO, Xeonacid, saffahyjp
 
 Tên đầy đủ của thư viện pb\_ds là Policy-Based Data Structures.
 
-Thư viện pb\_ds đóng gói rất nhiều cấu trúc dữ liệu, ví dụ như bảng băm (Hash), cây nhị phân cân bằng, cây tiền tố (Trie), đống (hàng đợi ưu tiên), v.v.
+Thư viện pb\_ds đóng gói rất nhiều cấu trúc dữ liệu, ví dụ như bảng băm (Hash), cây nhị phân cân bằng, Trie, đống (hàng đợi ưu tiên), v.v.
 
 Giống như `vector`, `set`, `map`, các thành phần của thư viện này đều tuân theo các quy chuẩn giao diện liên quan của STL. Một số thành phần (như hàng đợi ưu tiên) bao gồm toàn bộ chức năng của thành phần tương ứng trong STL, nhưng có nhiều tính năng hơn STL.
 

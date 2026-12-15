@@ -151,11 +151,11 @@ Sắp xếp nhanh ba đường cài đặt rất đơn giản, dưới đây là
 
 #### Định nghĩa
 
-Introsort (Introspective sort)[^ref4] là sự kết hợp giữa sắp xếp nhanh và [sắp xếp vun đống (Heap Sort)](./heap-sort.md), do David Musser phát minh vào năm 1997. Thực chất Introsort là một tối ưu của sắp xếp nhanh, đảm bảo độ phức tạp thời gian tệ nhất là $O(n\log n)$.
+Introsort (Introspective sort)[^ref4] là sự kết hợp giữa sắp xếp nhanh và [Heap Sort](./heap-sort.md), do David Musser phát minh vào năm 1997. Thực chất Introsort là một tối ưu của sắp xếp nhanh, đảm bảo độ phức tạp thời gian tệ nhất là $O(n\log n)$.
 
 #### Tính chất
 
-Introsort giới hạn độ sâu phân hoạch của sắp xếp nhanh, cận trên thường lấy là $2\lfloor \log_2n \rfloor$[^ref5]; khi vượt quá giới hạn sẽ chuyển sang sắp xếp vun đống. Cách này vừa giữ được tính cục bộ khi truy cập bộ nhớ của sắp xếp nhanh, vừa ngăn chặn được việc sắp xếp nhanh bị suy biến hiệu năng về $O(n^2)$ trong một số trường hợp.
+Introsort giới hạn độ sâu phân hoạch của sắp xếp nhanh, cận trên thường lấy là $2\lfloor \log_2n \rfloor$[^ref5]; khi vượt quá giới hạn sẽ chuyển sang Heap Sort. Cách này vừa giữ được tính cục bộ khi truy cập bộ nhớ của sắp xếp nhanh, vừa ngăn chặn được việc sắp xếp nhanh bị suy biến hiệu năng về $O(n^2)$ trong một số trường hợp.
 
 #### Cài đặt
 

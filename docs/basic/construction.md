@@ -102,7 +102,7 @@ Dưới đây sẽ liệt kê một số bài tập ví dụ giúp bạn đọc 
 ### Ví dụ 4
 
 ???+ note "[BZOJ 4971「Lydsy1708 月赛」记忆中的背包](https://vjudge.net/problem/BZOJ-4971)"
-    Sau một ngày làm việc vất vả, Tiểu Q chìm vào giấc ngủ. Trong tâm trí cậu hiện lên khung cảnh lúc mới vào đại học học về bài toán cái túi 0-1 (0-1 Knapsack); khi đó Tiểu Q còn là sinh viên năm nhất ngây thơ đã giải được một bài toán cái túi 0-1 đơn giản. Bài toán đó như sau:
+    Sau một ngày làm việc vất vả, Tiểu Q chìm vào giấc ngủ. Trong tâm trí cậu hiện lên khung cảnh lúc mới vào đại học học về bài toán Knapsack 0-1; khi đó Tiểu Q còn là sinh viên năm nhất ngây thơ đã giải được một bài toán Knapsack 0-1 đơn giản. Bài toán đó như sau:
     
     Cho $n$ đồ vật, thể tích của mỗi đồ vật lần lượt là $v_1,v_2,\ldots,v_n$, hãy tính số cách chọn ra một số đồ vật (cũng có thể không chọn đồ vật nào) sao cho tổng thể tích bằng đúng $w$. Vì đáp án có thể rất lớn, bạn chỉ cần in ra kết quả lấy modulo $P$.
     
@@ -115,13 +115,13 @@ Dưới đây sẽ liệt kê một số bài tập ví dụ giúp bạn đọc 
     
     Vì $k<P$, ta có thể nghĩ đến việc xây dựng trực tiếp một tập hợp đồ vật có số cách chọn bằng đúng $k$.
     
-    Một cách xây dựng là chọn $i$ đồ vật nhỏ có thể tích bằng $1$ và một số đồ vật lớn có thể tích $w-t$, trong đó $1\le i\le20$, $0\le t\le i$. Vì $i<w$ và $w-t\ge w-20>w/2$, mọi cách chọn lấp đầy vừa khít cái túi bắt buộc phải chọn đúng một đồ vật lớn.
+    Một cách xây dựng là chọn $i$ đồ vật nhỏ có thể tích bằng $1$ và một số đồ vật lớn có thể tích $w-t$, trong đó $1\le i\le20$, $0\le t\le i$. Vì $i<w$ và $w-t\ge w-20>w/2$, mọi cách chọn lấp đầy vừa khít túi bắt buộc phải chọn đúng một đồ vật lớn.
     
     Gọi đóng góp của mỗi đồ vật lớn có thể tích $w-t$ vào số cách chọn là $C$, khi đó $C=\dbinom{i}{t}$, đóng góp của các đồ vật lớn khác nhau được cộng dồn lại. Ngay cả khi thể tích giống nhau, các đồ vật khác nhau vẫn được tính riêng biệt.
     
     Gọi $f_{i,j}$ là số đồ vật lớn tối thiểu khi có $i$ đồ vật thể tích $1$ và số cách chọn là $j$.
     
-    Cố định $i$, đặt $f_{i,0}=0$, giá trị khởi tạo của các trạng thái còn lại là $+\infty$. Tính chuyển trạng thái theo cái túi không giới hạn (Unbounded Knapsack) theo thứ tự $j$ tăng dần:
+    Cố định $i$, đặt $f_{i,0}=0$, giá trị khởi tạo của các trạng thái còn lại là $+\infty$. Tính chuyển trạng thái theo Knapsack không giới hạn (Unbounded Knapsack) theo thứ tự $j$ tăng dần:
     
     $$
     f_{i,j}=1+\min_{0\le t\le i;~C\le j}f_{i,j-C},\qquad 1\le j\le20000.

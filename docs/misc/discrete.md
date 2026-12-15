@@ -6,7 +6,7 @@ Rời rạc hóa (Discretization) là một kỹ thuật xử lý dữ liệu, v
 
 Nói một cách dễ hiểu, nếu giá trị của dữ liệu quá lớn hoặc kiểu dữ liệu không hỗ trợ để dùng trực tiếp làm chỉ số mảng một cách thuận tiện, đồng thời chỉ có quan hệ lớn nhỏ tương đối giữa các phần tử ảnh hưởng đến kết quả cuối cùng, thì ta có thể xử lý dữ liệu theo thứ hạng; đó chính là rời rạc hóa.
 
-Dữ liệu dùng để rời rạc hóa có thể là số nguyên lớn, số thực dấu phẩy động, xâu ký tự, v.v.
+Dữ liệu dùng để rời rạc hóa có thể là số nguyên lớn, số thực dấu phẩy động, string, v.v.
 
 ## Cài đặt
 

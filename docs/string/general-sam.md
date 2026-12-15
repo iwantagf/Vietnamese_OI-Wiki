@@ -2,7 +2,7 @@
 
 General Suffix Automaton dựa trên các kiến thức sau đây:
 
--   [Cây tiền tố (Trie)](./trie.md)
+-   [Trie](./trie.md)
 -   [Suffix Automaton (SAM)](./sam.md)
 
 Vui lòng đảm bảo bạn đã nắm rất vững hai kiến thức trên trước khi đọc bài viết này, đặc biệt là có hiểu biết nhất định về **liên kết hậu tố (suffix link)** trong **Suffix Automaton**.
@@ -13,26 +13,26 @@ Vui lòng đảm bảo bạn đã nắm rất vững hai kiến thức trên tr�
 
 General Suffix Automaton (Suffix Automaton tổng quát) là một cấu trúc được Lưu Nghiên Dịch (Liu Yanyi) đề xuất trong luận văn đội tuyển quốc gia năm 2015 *"Mở rộng Suffix Automaton trên cây Trie"* (*后缀自动机在字典树上的拓展*), tức là dựng trực tiếp Suffix Automaton trên cây Trie.
 
-> Phần lớn các bài toán chuỗi có thể xử lý bằng Suffix Automaton đều có thể mở rộng lên cây Trie. —— Lưu Nghiên Dịch
+> Phần lớn các bài toán string có thể xử lý bằng Suffix Automaton đều có thể mở rộng lên cây Trie. —— Lưu Nghiên Dịch
 
 ### Quy ước
 
-Tham khảo [Quy ước về chuỗi](./basic.md)
+Tham khảo [Quy ước về string](./basic.md)
 
-Số lượng chuỗi là $k$, tức là $S_1, S_2, S_3 \dots S_k$
+Số lượng string là $k$, tức là $S_1, S_2, S_3 \dots S_k$
 
 Quy ước nút gốc của cây Trie và General Suffix Automaton là nút số $0$
 
 ### Tổng quan
 
-Suffix Automaton (SAM) là một công cụ mạnh mẽ để xử lý các bài toán về chuỗi con của một chuỗi đơn lẻ.
+Suffix Automaton (SAM) là một công cụ mạnh mẽ để xử lý các bài toán về substring của một string đơn lẻ.
 
-Trong khi đó, General Suffix Automaton (GSA) tích hợp Suffix Automaton vào cây Trie để giải quyết các bài toán về chuỗi con trên nhiều chuỗi.
+Trong khi đó, General Suffix Automaton (GSA) tích hợp Suffix Automaton vào cây Trie để giải quyết các bài toán về substring trên nhiều string.
 
 ## Các cách dựng General Suffix Automaton giả (Pseudo-GSA) phổ biến
 
-1.  Nối trực tiếp nhiều chuỗi lại bằng các ký tự đặc biệt rồi mới dựng SAM.
-2.  Với mỗi chuỗi, lặp lại việc dựng trên cùng một SAM, trước mỗi lần dựng thì đặt lại con trỏ `last` về 0.
+1.  Nối trực tiếp nhiều string lại bằng các ký tự đặc biệt rồi mới dựng SAM.
+2.  Với mỗi string, lặp lại việc dựng trên cùng một SAM, trước mỗi lần dựng thì đặt lại con trỏ `last` về 0.
 
 Cách 1 và cách 2 cài đặt đơn giản, và khi làm bài tập thường có thể đạt được tính đúng đắn tương đương với General Suffix Automaton. Vì vậy trên mạng nhiều người hay chọn cách viết này, ví dụ trong ứng dụng cuối cùng của bài viết Suffix Automaton đã sử dụng cách 1 [（Liên kết gốc）](./sam.md).
 
@@ -40,11 +40,11 @@ Tuy nhiên dù là cách 1 hay cách 2, độ phức tạp thời gian của ch�
 
 ## Xây dựng General Suffix Automaton
 
-Theo mô tả trong bài báo gốc, trước tiên cần dựng cây Trie trên nhiều chuỗi, sau đó dựa trên cây Trie để xây dựng General Suffix Automaton.
+Theo mô tả trong bài báo gốc, trước tiên cần dựng cây Trie trên nhiều string, sau đó dựa trên cây Trie để xây dựng General Suffix Automaton.
 
 ### Sử dụng cây Trie
 
-Trước tiên cần tạo một cây Trie cho nhiều chuỗi, điều này không khó, nếu bạn đã nắm vững kiến thức tiên quyết thì có thể dựng xong rất nhanh. Ở đây để thống nhất mã nguồn trong ngữ cảnh bài viết, chúng tôi đưa ra một đoạn mã cây Trie mẫu.
+Trước tiên cần tạo một cây Trie cho nhiều string, điều này không khó, nếu bạn đã nắm vững kiến thức tiên quyết thì có thể dựng xong rất nhanh. Ở đây để thống nhất mã nguồn trong ngữ cảnh bài viết, chúng tôi đưa ra một đoạn mã cây Trie mẫu.
 
 ??? note "Cài đặt"
     ```cpp
@@ -92,7 +92,7 @@ Lưu ý, việc chèn được thực hiện theo thứ tự `len` không giảm
 
 Theo logic trên, toàn bộ quá trình xây dựng có thể mô tả thành các bước sau:
 
-1.  Chèn tất cả các chuỗi vào cây Trie.
+1.  Chèn tất cả các string vào cây Trie.
 2.  Bắt đầu BFS từ nút gốc của cây Trie, ghi lại thứ tự cũng như nút cha của mỗi nút.
 3.  Lần lượt theo thứ tự dãy BFS thu được, tiến hành dựng cho từng nút ngay trên cây Trie ban đầu, chú ý không được thao tác với dữ liệu có `len` nhỏ hơn `len` hiện tại.
 
@@ -100,13 +100,13 @@ Theo logic trên, toàn bộ quá trình xây dựng có thể mô tả thành c
 
 Do chỉ xử lý dãy thu được từ BFS, có thể đảm bảo mọi nút trên cây Trie chỉ được đi qua đúng một lần.
 
-Xét trường hợp xấu nhất khi số nút của cây Trie là nhiều nhất, tức là hai chuỗi bất kỳ không có tiền tố chung nào, khi đó số lượng nút là $\sum_{i=1}^{k}|S_i|$, tức là tổng độ dài của tất cả các chuỗi.
+Xét trường hợp xấu nhất khi số nút của cây Trie là nhiều nhất, tức là hai string bất kỳ không có tiền tố chung nào, khi đó số lượng nút là $\sum_{i=1}^{k}|S_i|$, tức là tổng độ dài của tất cả các string.
 
 Trong khi đó độ phức tạp của thao tác cập nhật Suffix Automaton đã được chứng minh trong bài [Suffix Automaton](./sam.md).
 
 Vì vậy có thể chứng minh độ phức tạp trong trường hợp xấu nhất của nó là tuyến tính.
 
-Còn thông thường, độ phức tạp trung bình của Pseudo-GSA tương đương với độ phức tạp trường hợp xấu nhất của GSA; khi đối mặt với lượng lớn chuỗi, hiệu năng của Pseudo-GSA kém xa so với General Suffix Automaton chuẩn.
+Còn thông thường, độ phức tạp trung bình của Pseudo-GSA tương đương với độ phức tạp trường hợp xấu nhất của GSA; khi đối mặt với lượng lớn string, hiệu năng của Pseudo-GSA kém xa so với General Suffix Automaton chuẩn.
 
 ### Cài đặt
 
@@ -180,9 +180,9 @@ Chỉ cần sửa đổi nhẹ hàm chèn là có thể thu được hàm cần 
 
 ## Ứng dụng
 
-### Số lượng chuỗi con phân biệt trong tất cả các chuỗi
+### Số lượng substring phân biệt trong tất cả các string { #số-lượng-chuỗi-con-phân-biệt-trong-tất-cả-các-chuỗi }
 
-Có thể suy ra theo tính chất của Suffix Automaton: số lượng chuỗi con kết thúc tại điểm $i$ bằng $len[i] - len[link[i]]$.
+Có thể suy ra theo tính chất của Suffix Automaton: số lượng substring kết thúc tại điểm $i$ bằng $len[i] - len[link[i]]$.
 
 Vì vậy có thể duyệt tất cả các nút rồi tính tổng để thu được kết quả.
 
@@ -193,11 +193,11 @@ Bài tập ví dụ: [【Mẫu】General Suffix Automaton (SAM tổng quát)](ht
     --8<-- "docs/string/code/general-sam/general-sam_1.cpp"
     ```
 
-### Chuỗi con chung dài nhất giữa nhiều chuỗi
+### Substring chung dài nhất giữa nhiều string { #chuỗi-con-chung-dài-nhất-giữa-nhiều-chuỗi }
 
-Chúng ta cần tạo cho mỗi nút một mảng `flag` có độ dài $k$ (trong bài này chỉ cần là mảng đánh dấu, nếu cần tìm số lượng của chuỗi con này thì cần đổi thành mảng đếm).
+Chúng ta cần tạo cho mỗi nút một mảng `flag` có độ dài $k$ (trong bài này chỉ cần là mảng đánh dấu, nếu cần tìm số lượng của substring này thì cần đổi thành mảng đếm).
 
-Khi chèn chuỗi vào cây Trie, đếm tất cả các nút và lưu vào mảng tương ứng với chuỗi hiện tại.
+Khi chèn string vào cây Trie, đếm tất cả các nút và lưu vào mảng tương ứng với string hiện tại.
 
 Sau đó duyệt theo thứ tự `len` giảm dần, thông qua liên kết hậu tố (suffix link) để gộp `flag` của nút hiện tại với các nút khác.
 

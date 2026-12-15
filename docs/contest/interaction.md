@@ -54,7 +54,7 @@ Danh sách liên kết có tối đa $5 \times 10 ^ 4$ phần tử, nhưng ta ch
 
 Với trường hợp $n < 2000$ ta duyệt trực tiếp; khi $n \ge 2000$, ta chọn ngẫu nhiên 1000 điểm, lúc này khoảng cách kỳ vọng giữa các điểm là rất nhỏ, ta chỉ cần bắt đầu duyệt xuôi từ giá trị lớn nhất nhỏ hơn $x$, có thể chứng minh trước khi chạm tới điểm được chọn tiếp theo thì ta đã tìm ra đáp án. Trong quá trình duyệt, hễ gặp phần tử lớn hơn hoặc bằng $x$ là có thể dừng ngay.
 
-Mặc dù ý tưởng tổng thể đơn giản, nhưng trên thực tế, nếu chưa từng học qua các thuật toán ngẫu nhiên không hoàn hảo như tôi luyện mô phỏng (Simulated Annealing), việc nghĩ ra hướng này có thể khá khó khăn.
+Mặc dù ý tưởng tổng thể đơn giản, nhưng trên thực tế, nếu chưa từng học qua các thuật toán ngẫu nhiên không hoàn hảo như Simulated Annealing, việc nghĩ ra hướng này có thể khá khó khăn.
 
 Đồng thời vì Codeforces có cơ chế hack, nhiều người cố tình đánh sập các bài nộp không khởi tạo random seed, nên trước hàm `random_shuffle()` cần gọi `srand((size_t)new char)`.
 

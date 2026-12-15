@@ -219,7 +219,7 @@ Là một ứng dụng đơn giản của định lý đếm Pólya, dưới đ�
     \frac{6+0+2+0}{4}=2.
     $$
 
-Từ ví dụ này có thể rút ra phương pháp tính như sau. Đối với bài toán giới hạn số lượng của các màu khác nhau, ta cũng tô màu riêng cho từng chu trình của các phép thế trong nhóm đối xứng không gian, nhưng cần sao cho số lần mỗi màu được sử dụng bằng đúng số lượng cho trước. Các bài toán tổ hợp như vậy thường không có nghiệm tường minh; ngoại trừ các trường hợp đặc biệt có thể tính bằng [phương pháp tổ hợp](../combinatorics/combination.md), thông thường cần coi nó như [bài toán cái túi (Knapsack)](../../dp/knapsack/basic.md) để giải.
+Từ ví dụ này có thể rút ra phương pháp tính như sau. Đối với bài toán giới hạn số lượng của các màu khác nhau, ta cũng tô màu riêng cho từng chu trình của các phép thế trong nhóm đối xứng không gian, nhưng cần sao cho số lần mỗi màu được sử dụng bằng đúng số lượng cho trước. Các bài toán tổ hợp như vậy thường không có nghiệm tường minh; ngoại trừ các trường hợp đặc biệt có thể tính bằng [phương pháp tổ hợp](../combinatorics/combination.md), thông thường cần coi nó như [bài toán Knapsack](../../dp/knapsack/basic.md) để giải.
 
 Thông qua hàm sinh có thể đưa ra đáp án cho dạng bài toán đếm này. Cho một phép thế $g$, nếu [kiểu chu trình](../permutation.md#dạng-của-phép-thế) của nó là $1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}$, tức là nó có $\alpha_k$ chu trình độ dài $k$, và mỗi chu trình có thể được tô bằng một trong $m$ màu, thì trong hàm sinh
 
@@ -501,7 +501,7 @@ Những bài tập này chỉ cần phân tích cấu trúc của nhóm hoán v�
 -   [TRANSP2 - Transposing is Even More Fun](https://www.spoj.com/problems/TRANSP2/)
 -   [Luogu P3307 \[SDOI2013\] Vòng cổ](https://www.luogu.com.cn/problem/P3307)
 
-Khi tổ hợp màu có thể sử dụng bị giới hạn, cần dùng Quy hoạch động (DP) cái túi hoặc phương pháp tổ hợp để tính số cách tô màu cho các chu trình.
+Khi tổ hợp màu có thể sử dụng bị giới hạn, cần dùng DP Knapsack hoặc phương pháp tổ hợp để tính số cách tô màu cho các chu trình.
 
 -   [Luogu P1446 \[HNOI2008\] Cards](https://www.luogu.com.cn/problem/P1446)
 -   [UVA10601 Cubes](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1542)

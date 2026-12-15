@@ -128,7 +128,7 @@ $$
 
 Tức là $g(S)$ bằng tổng các giá trị hàm $f(T)$ trên mọi tập con $T\subseteq S$ của $S$.
 
-Trước hết, bài toán tổng tập con có thể viết dưới dạng mảng cộng dồn nhiều chiều. Chú ý rằng bất kỳ tập con $S$ nào đều có thể biểu diễn bằng tư tưởng nén trạng thái thành một xâu 0-1 $s$ có độ dài $n$, và tập con $T$ tương ứng với xâu $t$. Coi mỗi vị trí trong xâu là một chiều của chỉ số mảng, khi đó $f$ thực chất là một mảng $n$ chiều, với chỉ số ở mỗi chiều đều nằm trong $\{0,1\}$. Đồng thời, quan hệ bao hàm giữa các tập con tương đương với quan hệ thứ tự của các chỉ số, tức là
+Trước hết, bài toán tổng tập con có thể viết dưới dạng mảng cộng dồn nhiều chiều. Chú ý rằng bất kỳ tập con $S$ nào đều có thể biểu diễn bằng tư tưởng nén trạng thái thành một string 0-1 $s$ có độ dài $n$, và tập con $T$ tương ứng với string $t$. Coi mỗi vị trí trong string là một chiều của chỉ số mảng, khi đó $f$ thực chất là một mảng $n$ chiều, với chỉ số ở mỗi chiều đều nằm trong $\{0,1\}$. Đồng thời, quan hệ bao hàm giữa các tập con tương đương với quan hệ thứ tự của các chỉ số, tức là
 
 $$
 T\subseteq S \iff \forall i(t_i \le s_i). 
@@ -195,7 +195,7 @@ Khác với mảng cộng dồn trên cây, tổng cây con không dùng để t
 
 Mảng hiệu là một chiến lược đối xứng với mảng cộng dồn, là phép toán ngược của mảng cộng dồn. So với việc cho một dãy và tìm mảng hiệu của nó, tình huống phổ biến hơn trong lập trình thi đấu là duy trì thông tin của mảng hiệu để thực hiện nhiều lần cập nhật trên đoạn. Sau khi kết thúc các thao tác cập nhật trên đoạn, ta có thể dùng mảng cộng dồn để khôi phục thông tin của dãy ban đầu và thực hiện truy vấn trên dãy ban đầu. Lưu ý rằng các thao tác cập nhật nhất định phải đứng trước các thao tác truy vấn.
 
-Nếu cần hỗ trợ xen kẽ nhiều thao tác cập nhật và truy vấn, ta cần sử dụng [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md), tuy nhiên tư tưởng của chúng là tương đồng.
+Nếu cần hỗ trợ xen kẽ nhiều thao tác cập nhật và truy vấn, ta cần sử dụng [Fenwick Tree (BIT)](../ds/fenwick.md), tuy nhiên tư tưởng của chúng là tương đồng.
 
 ### Mảng hiệu một chiều
 
@@ -323,7 +323,7 @@ Sau khi hoàn tất mọi thao tác cập nhật, chỉ cần tính tổng cây 
     FJ có $K(1 \le K \le 100\,000)$ tuyến vận chuyển sữa, tuyến thứ $i$ vận chuyển từ ngăn $s_i$ đến ngăn $t_i$. Một tuyến vận chuyển sẽ tạo ra một đơn vị áp lực lên hai ngăn ở hai đầu mút cũng như tất cả các ngăn nằm trên đường đi giữa chúng. Hãy tính áp lực lớn nhất mà một ngăn phải chịu là bao nhiêu.
 
 ??? note "Ý tưởng giải"
-    Cần thống kê xem mỗi đỉnh được đi qua bao nhiêu lần, vậy chỉ cần dùng mảng hiệu trên cây để cộng thêm $1$ vào các đỉnh trên đường đi của mỗi tuyến, từ đó nhanh chóng thu được số lần đi qua của mỗi đỉnh. Ở đây sử dụng phương pháp nâng nhị phân (Binary Lifting) để tính LCA, cuối cùng dùng DFS duyệt toàn bộ cây và cộng dồn mảng hiệu khi quay lui để tìm ra đáp án.
+    Cần thống kê xem mỗi đỉnh được đi qua bao nhiêu lần, vậy chỉ cần dùng mảng hiệu trên cây để cộng thêm $1$ vào các đỉnh trên đường đi của mỗi tuyến, từ đó nhanh chóng thu được số lần đi qua của mỗi đỉnh. Ở đây sử dụng phương pháp Binary Lifting để tính LCA, cuối cùng dùng DFS duyệt toàn bộ cây và cộng dồn mảng hiệu khi quay lui để tìm ra đáp án.
 
 ??? note "Mã nguồn tham khảo"
     ```cpp
@@ -356,7 +356,7 @@ Mảng cộng dồn trên cây:
 
 Mảng hiệu:
 
--   [Cây chỉ số nhị phân 3: Cập nhật đoạn, truy vấn đoạn](https://loj.ac/problem/132)
+-   [Fenwick Tree 3: Cập nhật đoạn, truy vấn đoạn](https://loj.ac/problem/132)
 -   [「Poetize6」IncDec Sequence](https://www.luogu.com.cn/problem/P4552)
 -   [Luogu P4231 Tam bộ tất sát](https://www.luogu.com.cn/problem/P4231)
 

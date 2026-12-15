@@ -262,7 +262,7 @@ Các tiền tố khác nhau chỉ cần có ba tham số của $f$ tương ứng
 
 ### Giải thích
 
-Chú ý: Do hình ảnh phản chiếu qua gương được xét ở đây, chỉ có $0,1,8$ có ảnh qua gương là chính nó. Vì vậy, «giống hệt nhau» ở đây không phải là xâu đối xứng (palindrome) theo nghĩa truyền thống, mà là xâu đối xứng chỉ chứa $0,1,8$.
+Chú ý: Do hình ảnh phản chiếu qua gương được xét ở đây, chỉ có $0,1,8$ có ảnh qua gương là chính nó. Vì vậy, «giống hệt nhau» ở đây không phải là string đối xứng (palindrome) theo nghĩa truyền thống, mà là string đối xứng chỉ chứa $0,1,8$.
 
 Thứ nhất, trong quá trình Quy hoạch động chữ số, rõ ràng chỉ có thể chọn $0,1,8$.
 
@@ -325,17 +325,17 @@ Cần lưu ý thêm rằng, ở phần ghi nhớ của bài này không thể d�
 ## Ví dụ 5
 
 ???+ note "Ví dụ 5.[P3311 数数 (Đếm số)](https://www.luogu.com.cn/problem/P3311)"
-    Đề bài: Ta gọi một số nguyên dương $x$ là số may mắn nếu và chỉ nếu biểu diễn thập phân của nó không chứa bất kỳ phần tử nào trong tập hợp chuỗi chữ số $S$ làm xâu con. Ví dụ khi $S = \{22, 333, 0233\}$, $233233$ là số may mắn, còn $23332333$, $2023320233$, $32233223$ không phải là số may mắn. Cho $n$ và $S$, tính số lượng số may mắn không lớn hơn $n$. Đáp án lấy phần dư cho $10^9 + 7$.
+    Đề bài: Ta gọi một số nguyên dương $x$ là số may mắn nếu và chỉ nếu biểu diễn thập phân của nó không chứa bất kỳ phần tử nào trong tập hợp string chữ số $S$ làm substring. Ví dụ khi $S = \{22, 333, 0233\}$, $233233$ là số may mắn, còn $23332333$, $2023320233$, $32233223$ không phải là số may mắn. Cho $n$ và $S$, tính số lượng số may mắn không lớn hơn $n$. Đáp án lấy phần dư cho $10^9 + 7$.
     
-    $1 \leq n<10^{1201}, 1 \leq m \leq 100, 1 \leq \sum_{i = 1}^m |s_i| \leq 1500, \min_{i = 1}^m |s_i| \geq 1$, trong đó $|s_i|$ biểu thị độ dài của xâu $s_i$. $n$ không có chữ số $0$ đứng đầu, nhưng $s_i$ có thể có chữ số $0$ đứng đầu.
+    $1 \leq n<10^{1201}, 1 \leq m \leq 100, 1 \leq \sum_{i = 1}^m |s_i| \leq 1500, \min_{i = 1}^m |s_i| \geq 1$, trong đó $|s_i|$ biểu thị độ dài của string $s_i$. $n$ không có chữ số $0$ đứng đầu, nhưng $s_i$ có thể có chữ số $0$ đứng đầu.
 
 ### Giải thích
 
-Coi số như một xâu ký tự, bài toán chuyển thành khớp nhiều mẫu (multi-pattern matching), có thể sử dụng AC Automaton. Trong Quy hoạch động chữ số thông thường, ta duyệt các chữ số từ cao xuống thấp trước, rồi duyệt xem mỗi chữ số điền gì; còn ở bài này, ta duyệt số chữ số đã điền, rồi duyệt xem lúc này đang dừng ở nút nào trên AC Automaton, sau đó từ nút hiện tại chuyển sang nút con của nó trên AC Automaton.
+Coi số như một string, bài toán chuyển thành khớp nhiều mẫu (multi-pattern matching), có thể sử dụng AC Automaton. Trong Quy hoạch động chữ số thông thường, ta duyệt các chữ số từ cao xuống thấp trước, rồi duyệt xem mỗi chữ số điền gì; còn ở bài này, ta duyệt số chữ số đã điền, rồi duyệt xem lúc này đang dừng ở nút nào trên AC Automaton, sau đó từ nút hiện tại chuyển sang nút con của nó trên AC Automaton.
 
 Đặt $f(i,j,0/1)$ biểu thị hiện tại đã điền $i$ chữ số từ cao xuống thấp (tức là đã đi qua $i$ cạnh trên AC Automaton), lúc này đang dừng ở nút có chỉ số $j$, và hiện tại có đang bám sát cận trên hay không.
 
-Còn về điều kiện «không chứa» trong đề bài, chỉ cần đánh dấu vào các nút kết thúc của mỗi xâu mẫu trên AC Automaton, trong quá trình DP hễ gặp các nút kết thúc này thì bỏ qua là được.
+Còn về điều kiện «không chứa» trong đề bài, chỉ cần đánh dấu vào các nút kết thúc của mỗi string mẫu trên AC Automaton, trong quá trình DP hễ gặp các nút kết thúc này thì bỏ qua là được.
 
 Việc chuyển trạng thái rất dễ nghĩ, xem chi tiết ở phần hàm main trong code.
 

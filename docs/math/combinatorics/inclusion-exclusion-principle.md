@@ -112,7 +112,7 @@ Vậy cái này cũng có thể tính bằng số tổ hợp rồi. Mảng $a$ c
     
     $n\leq 10^3,S\leq 10^5$.
 
-Nếu dùng quy hoạch động cái túi thì độ phức tạp là $O(4nS)$, không thể đáp ứng được. Đặc điểm rõ ràng nhất của bài này là tổng cộng chỉ có bốn loại tiền xu. Trừu tượng hóa mô hình, thực chất bài toán yêu cầu tìm số nghiệm nguyên không âm của phương trình $\sum_{i=1}^4C_ix_i=S,x_i\leq D_i$.
+Nếu dùng DP Knapsack thì độ phức tạp là $O(4nS)$, không thể đáp ứng được. Đặc điểm rõ ràng nhất của bài này là tổng cộng chỉ có bốn loại tiền xu. Trừu tượng hóa mô hình, thực chất bài toán yêu cầu tìm số nghiệm nguyên không âm của phương trình $\sum_{i=1}^4C_ix_i=S,x_i\leq D_i$.
 
 Áp dụng cách làm bao hàm - loại trừ tương tự, tính chất của $x_i$ là $x_i\leq D_i$. Áp dụng công thức nguyên lý bao hàm - loại trừ, cuối cùng ta cần giải:
 
@@ -120,7 +120,7 @@ $$
 \sum_{i=1}^4C_ix_i=S-\sum_{i=1}^kC_{a_i}(D_{a_i}+1)
 $$
 
-Đây chính là bài toán cái túi vô hạn. Bài toán này có thể tiền xử lý, tính cả các truy vấn thì tổng độ phức tạp là $O(4S+2^4n)$.
+Đây chính là bài toán Knapsack vô hạn. Bài toán này có thể tiền xử lý, tính cả các truy vấn thì tổng độ phức tạp là $O(4S+2^4n)$.
 
 ??? note "Cài đặt"
     ```cpp

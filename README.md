@@ -44,7 +44,7 @@ uv sync
 
 # Cài đặt giao diện tùy chỉnh (trên Windows, hãy chạy bằng Git Bash)
 # Quá trình cài đặt sẽ tải tài nguyên từ mạng, có thể cấu hình liên kết tải tại:
-# .gitmodules (url) và scripts/pre-build/install-theme-vendor.sh (MATHJAX_URL, MATERIAL_ICONS_URL)
+# .gitmodules (url) và scripts/pre-build/install-theme-vendor.sh (MATHJAX_URL, MATHJAX_FONT_URL)
 ./scripts/pre-build/install-theme.sh
 
 # Chọn một trong hai cách sau:
@@ -57,6 +57,8 @@ uv run mkdocs build -v
 # Xem hướng dẫn các lệnh và tham số của mkdocs
 uv run mkdocs --help
 ```
+
+Nếu MkDocs báo thiếu MathJax khi chạy với theme đã cài, chạy `./scripts/pre-build/install-theme-vendor.sh` rồi khởi động lại `mkdocs serve`.
 
 Để render MathJax phía máy chủ giống bản triển khai chính thức, bạn có thể tham khảo quy trình trong [`.github/workflows/build.yml`](.github/workflows/build.yml) (yêu cầu cài đặt Node.js và Yarn).
 

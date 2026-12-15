@@ -87,7 +87,7 @@ public class Main {
 ### Phân tích và so sánh giữa phương pháp Kattio + StringTokenizer và phương pháp StreamTokenizer
 
 1.  `StreamTokenizer` sử dụng ít bộ nhớ hơn so với `StringTokenizer`. Khi lời giải chuẩn Java bị MLE, bạn có thể thử dùng `StreamTokenizer`, nhưng `StreamTokenizer` sẽ bị mất độ chính xác và gặp sự cố khi đọc một số loại dữ liệu;
-    -   Trong mã nguồn của `StreamTokenizer` có thuộc tính `Type`, `Type` này quyết định kiểu dữ liệu dựa trên nội dung đầu vào. Nếu đầu vào là chuỗi **bắt đầu bằng chữ số** như `123oi`, nó sẽ ép kiểu thành `double`, do đó khi đọc kiểu `String` bằng kiểu `double` sẽ ném ra ngoại lệ;
+    -   Trong mã nguồn của `StreamTokenizer` có thuộc tính `Type`, `Type` này quyết định kiểu dữ liệu dựa trên nội dung đầu vào. Nếu đầu vào là string **bắt đầu bằng chữ số** như `123oi`, nó sẽ ép kiểu thành `double`, do đó khi đọc kiểu `String` bằng kiểu `double` sẽ ném ra ngoại lệ;
     -   `StreamTokenizer` sẽ bị mất độ chính xác khi đọc các số lớn hơn `1e14`;
 2.  Khi sử dụng `PrintWriter`, cần đóng luồng xuất bằng `close()` trước khi chương trình kết thúc, hoặc dùng `flush()` để xả bộ đệm khi cần xuất dữ liệu, nếu không nội dung sẽ không được ghi ra console/tệp tin.
 3.  `Kattio` kế thừa từ lớp `PrintWriter`, đối tượng của nó có đầy đủ chức năng của `PrintWriter`, do đó có thể gọi trực tiếp các hàm của lớp `PrintWriter` để xuất dữ liệu, đồng thời giữ `StringTokenizer` làm biến thành viên để xử lý. Trong khi đó, lớp `Main` ở cách thứ hai dùng cả `StreamTokenizer` và `PrintWriter` làm biến thành viên nên cách sử dụng hơi khác một chút.
@@ -146,8 +146,8 @@ Dưới đây đều dùng `this` để thay thế cho `BigInteger` hiện tại
 |        `bitLength()`        |     Trả về độ dài nhị phân của `this` (không tính bit dấu)    |
 |     `getLowestSetBit()`     |        Trả về vị trí bit `1` ngoài cùng bên phải trong nhị phân của `this`       |
 | `compareTo(BigInteger val)` |           So sánh giá trị của `this` và `val`           |
-|         `toString()`        |        Trả về chuỗi biểu diễn hệ thập phân của `this`       |
-|    `toString(int radix)`    |    Trả về chuỗi biểu diễn hệ cơ số `radix` của `this`    |
+|         `toString()`        |        Trả về string biểu diễn hệ thập phân của `this`       |
+|    `toString(int radix)`    |    Trả về string biểu diễn hệ cơ số `radix` của `this`    |
 
 Ví dụ minh họa như sau:
 
@@ -588,7 +588,7 @@ x -> 2 * x
 (String s) -> System.out.print(s)
 ```
 
-Lấy ví dụ bộ so sánh tùy chỉnh sắp xếp mảng chuỗi theo độ dài, biểu thức lambda có thể áp dụng theo dạng sau.
+Lấy ví dụ bộ so sánh tùy chỉnh sắp xếp mảng string theo độ dài, biểu thức lambda có thể áp dụng theo dạng sau.
 
 ```java
 import java.util.Arrays;
@@ -642,7 +642,7 @@ Trong đó, `->` là một ký hiệu suy dẫn, biểu thị cặp ngoặc phí
 
 Cách sử dụng giao diện hàm như sau:
 
-???+ example "Xuất các chuỗi có độ dài là bội của 2"
+???+ example "Xuất các string có độ dài là bội của 2"
     ```java
     import java.io.PrintWriter;
     

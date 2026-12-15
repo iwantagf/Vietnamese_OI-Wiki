@@ -13,7 +13,7 @@ Vì tìm kiếm có nhớ đảm bảo mỗi trạng thái chỉ được truy c
 
 ### Cách làm [DFS](../search/dfs.md) ngây thơ
 
-Một cách làm ngây thơ dễ cài đặt là: khi tìm kiếm, ta ghi nhận ba tham số gồm chỉ số vật phẩm hiện tại, thời gian còn lại và giá trị đã thu được, sau đó duyệt hai lựa chọn có chọn vật phẩm hiện tại hay không để chuyển sang trạng thái tương ứng.
+Một cách làm naive dễ cài đặt là: khi tìm kiếm, ta ghi nhận ba tham số gồm chỉ số vật phẩm hiện tại, thời gian còn lại và giá trị đã thu được, sau đó duyệt hai lựa chọn có chọn vật phẩm hiện tại hay không để chuyển sang trạng thái tương ứng.
 
 ???+ note "Cài đặt"
     === "C++"

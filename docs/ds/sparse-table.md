@@ -21,9 +21,9 @@ Rõ ràng, thuật toán này sẽ bị quá thời gian (TLE).
 
 ## Sparse Table
 
-Sparse Table dựa trên tư tưởng [Nâng nhị phân (Binary Lifting)](../basic/binary-lifting.md), có thể đạt độ phức tạp $\Theta(n\log n)$ cho tiền xử lý và $\Theta(1)$ để trả lời mỗi truy vấn. Tuy nhiên, nó không hỗ trợ thao tác cập nhật.
+Sparse Table dựa trên tư tưởng [Binary Lifting](../basic/binary-lifting.md), có thể đạt độ phức tạp $\Theta(n\log n)$ cho tiền xử lý và $\Theta(1)$ để trả lời mỗi truy vấn. Tuy nhiên, nó không hỗ trợ thao tác cập nhật.
 
-Dựa trên tư tưởng nâng nhị phân, ta xét cách tìm giá trị lớn nhất trên đoạn. Có thể thấy rằng nếu đi theo quy trình nâng nhị phân thông thường, mỗi lần nhảy $2^i$ bước, thì độ phức tạp khi truy vấn vẫn là $\Theta(\log n)$, không hề tối ưu hơn Cây phân đoạn (Segment Tree), mà bước tiền xử lý lại còn chậm hơn Cây phân đoạn.
+Dựa trên tư tưởng Binary Lifting, ta xét cách tìm giá trị lớn nhất trên đoạn. Có thể thấy rằng nếu đi theo quy trình Binary Lifting thông thường, mỗi lần nhảy $2^i$ bước, thì độ phức tạp khi truy vấn vẫn là $\Theta(\log n)$, không hề tối ưu hơn Segment Tree, mà bước tiền xử lý lại còn chậm hơn Segment Tree.
 
 Ta nhận thấy $\max(x,x)=x$, tức là giá trị lớn nhất trên đoạn là một bài toán có tính chất «đóng góp trùng lặp». Ngay cả khi các đoạn tiền xử lý dùng để tính kết quả có phần chồng lấn lên nhau, miễn là hợp của các đoạn đó chính là đoạn cần tìm, thì kết quả cuối cùng tính ra vẫn chính xác.
 
@@ -35,7 +35,7 @@ Gọi $f(i,j)$ là giá trị lớn nhất của đoạn $[i,i+2^j-1]$.
 
 Rõ ràng $f(i,0)=a_i$.
 
-Theo công thức định nghĩa, chiều thứ hai tương đương với việc «nhảy $2^j-1$ bước» trong nâng nhị phân; dựa theo tư tưởng nâng nhị phân, ta viết được công thức chuyển trạng thái: $f(i,j)=\max(f(i,j-1),f(i+2^{j-1},j-1))$.
+Theo công thức định nghĩa, chiều thứ hai tương đương với việc «nhảy $2^j-1$ bước» trong Binary Lifting; dựa theo tư tưởng Binary Lifting, ta viết được công thức chuyển trạng thái: $f(i,j)=\max(f(i,j-1),f(i+2^{j-1},j-1))$.
 
 ![](./images/st-preprocess-lift.svg)
 
@@ -82,7 +82,7 @@ $$
 
 Ngoài RMQ, còn có những «bài toán có tính chất đóng góp trùng lặp» khác. Ví dụ như «AND theo bit trên đoạn», «OR theo bit trên đoạn», «GCD trên đoạn», Sparse Table đều có thể giải quyết hiệu quả.
 
-Cần lưu ý rằng đối với «GCD trên đoạn», độ phức tạp truy vấn của Sparse Table không tốt hơn Cây phân đoạn (gọi miền giá trị là $w$, độ phức tạp truy vấn của Sparse Table là $\Theta(\log w)$, còn Cây phân đoạn là $\Theta(\log n+\log w)$, và miền giá trị thường lớn hơn $n$), nhưng độ phức tạp tiền xử lý của Sparse Table cũng không tệ hơn Cây phân đoạn, trong khi độ phức tạp cài đặt của Sparse Table lại đơn giản hơn Cây phân đoạn rất nhiều.
+Cần lưu ý rằng đối với «GCD trên đoạn», độ phức tạp truy vấn của Sparse Table không tốt hơn Segment Tree (gọi miền giá trị là $w$, độ phức tạp truy vấn của Sparse Table là $\Theta(\log w)$, còn Segment Tree là $\Theta(\log n+\log w)$, và miền giá trị thường lớn hơn $n$), nhưng độ phức tạp tiền xử lý của Sparse Table cũng không tệ hơn Segment Tree, trong khi độ phức tạp cài đặt của Sparse Table lại đơn giản hơn Segment Tree rất nhiều.
 
 Nếu phân tích kỹ, «bài toán có tính chất đóng góp trùng lặp» nhìn chung đều mang một thành phần nào đó tương tự RMQ. Ví dụ «AND theo bit trên đoạn» chính là lấy giá trị nhỏ nhất ở mỗi bit, còn «GCD trên đoạn» chính là lấy giá trị nhỏ nhất của số mũ của mỗi thừa số nguyên tố.
 
@@ -104,7 +104,7 @@ Tuy nhiên, trong quá trình tính GCD, mỗi lần đệ quy (ngoại trừ l�
 
 Còn độ phức tạp thời gian của phần truy vấn rất dễ phân tích: xét trường hợp tệ nhất, tức là mỗi truy vấn đều hỏi cặp số tệ nhất, độ phức tạp thời gian là $\Theta(\log w)$. Vì vậy, độ phức tạp thời gian của Sparse Table khi duy trì «GCD trên đoạn» là $\Theta(n(\log n+\log w))$ cho tiền xử lý và $\Theta(\log w)$ cho mỗi lần truy vấn.
 
-Thao tác tương ứng của Cây phân đoạn là $\Theta(n\log w)$ cho tiền xử lý và $\Theta(\log n+\log w)$ cho mỗi lần truy vấn.
+Thao tác tương ứng của Segment Tree là $\Theta(n\log w)$ cho tiền xử lý và $\Theta(\log n+\log w)$ cho mỗi lần truy vấn.
 
 Đây chưa phải là một chứng minh toán học chặt chẽ; chứng minh chặt chẽ hơn được đính kèm bên dưới:
 

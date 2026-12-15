@@ -1,10 +1,10 @@
 author: LeoJacob, Marcythm, minghu6
 
-Quy ước: Chỉ số của chuỗi bắt đầu từ $0$.
+Quy ước: Chỉ số của string bắt đầu từ $0$.
 
 ## Định nghĩa
 
-Đối với một chuỗi $s$ có độ dài $n$, định nghĩa hàm $z[i]$ biểu thị độ dài tiền tố chung dài nhất (LCP) của $s$ và $s[i,n-1]$ (tức là hậu tố bắt đầu bằng $s[i]$), khi đó $z$ được gọi là **hàm Z (Z-function)** của $s$. Đặc biệt, $z[0] = 0$.
+Đối với một string $s$ có độ dài $n$, định nghĩa hàm $z[i]$ biểu thị độ dài tiền tố chung dài nhất (LCP) của $s$ và $s[i,n-1]$ (tức là hậu tố bắt đầu bằng $s[i]$), khi đó $z$ được gọi là **hàm Z (Z-function)** của $s$. Đặc biệt, $z[0] = 0$.
 
 Ở nước ngoài, thuật toán tính mảng này thường được gọi là **Z Algorithm**, còn tại Trung Quốc thường gọi là **KMP mở rộng** (exKMP).
 
@@ -12,15 +12,15 @@ Bài viết này giới thiệu thuật toán tính Z-function trong độ phứ
 
 ## Giải thích
 
-Một số ví dụ dưới đây minh họa Z-function cho các chuỗi khác nhau:
+Một số ví dụ dưới đây minh họa Z-function cho các string khác nhau:
 
 -   $z(\mathtt{aaaaa}) = [0, 4, 3, 2, 1]$
 -   $z(\mathtt{aaabaab}) = [0, 2, 1, 0, 2, 1, 0]$
 -   $z(\mathtt{abacaba}) = [0, 0, 1, 0, 3, 0, 1]$
 
-## Thuật toán ngây thơ
+## Thuật toán naive { #thuật-toán-ngây-thơ }
 
-Thuật toán ngây thơ (duyệt trâu) của Z-function có độ phức tạp $O(n^2)$:
+Thuật toán naive (duyệt trâu) của Z-function có độ phức tạp $O(n^2)$:
 
 ???+ note "Cài đặt"
     === "C++"
@@ -47,7 +47,7 @@ Thuật toán ngây thơ (duyệt trâu) của Z-function có độ phức tạp
 
 ## Thuật toán tuyến tính
 
-Giống như hầu hết các thuật toán được giới thiệu trong chủ đề chuỗi, điểm mấu chốt là vận dụng tư tưởng của ô-tô-mát để tìm hàm chuyển trạng thái dưới các điều kiện ràng buộc, giúp tận dụng các trạng thái trước đó nhằm tăng tốc quá trình tính trạng thái mới.
+Giống như hầu hết các thuật toán được giới thiệu trong chủ đề string, điểm mấu chốt là vận dụng tư tưởng của automaton để tìm hàm chuyển trạng thái dưới các điều kiện ràng buộc, giúp tận dụng các trạng thái trước đó nhằm tăng tốc quá trình tính trạng thái mới.
 
 Trong thuật toán này, chúng ta tính lần lượt giá trị của $z[i]$ từ $1$ đến $n-1$ ($z[0]=0$). Khi tính $z[i]$, ta sẽ tận dụng các giá trị $z[0],\ldots,z[i-1]$ đã được tính trước đó.
 
@@ -60,7 +60,7 @@ Khi tính $z[i]$:
 -   Nếu $i\le r$, thì theo định nghĩa của $[l,r]$ ta có $s[i,r] = s[i-l,r-l]$, do đó $z[i]\ge \min(z[i-l],r-i+1)$. Lúc này:
     -   Nếu $z[i-l] < r-i+1$, thì $z[i] = z[i-l]$.
     -   Ngược lại, nếu $z[i-l]\ge r-i+1$, lúc này ta gán $z[i] = r-i+1$, sau đó duyệt trực tiếp các ký tự tiếp theo để mở rộng $z[i]$ cho đến khi không thể mở rộng được nữa.
--   Nếu $i>r$, thì ta áp dụng trực tiếp thuật toán ngây thơ, bắt đầu so sánh từ $s[i]$ để tính trực tiếp $z[i]$.
+-   Nếu $i>r$, thì ta áp dụng trực tiếp thuật toán naive, bắt đầu so sánh từ $s[i]$ để tính trực tiếp $z[i]$.
 -   Sau khi tính xong $z[i]$, nếu $i+z[i]-1>r$, ta cần cập nhật $[l,r]$, tức là gán $l=i, r=i+z[i]-1$.
 
 Bạn có thể truy cập [trang web này](https://personal.utdallas.edu/~besp/demo/John2010/z-algorithm.htm) để xem mô phỏng trực quan quá trình hoạt động của Z-function.
@@ -118,35 +118,35 @@ Bây giờ chúng ta sẽ xem xét các ứng dụng của Z-function trong mộ
 
 Những ứng dụng này phần lớn tương tự với các ứng dụng của [Hàm tiền tố](./kmp.md).
 
-### Khớp tất cả các chuỗi con
+### Khớp tất cả các substring { #khớp-tất-cả-các-chuỗi-con }
 
 Để tránh nhầm lẫn, ta gọi $t$ là **văn bản** (text) và $p$ là **mẫu** (pattern). Bài toán đặt ra là: tìm tất cả các lần xuất hiện (occurrence) của mẫu $p$ trong văn bản $t$.
 
-Để giải quyết bài toán này, ta tạo một chuỗi mới $s = p + \diamond + t$, tức là ghép $p$ và $t$ lại với nhau nhưng đặt ở giữa một ký tự phân tách $\diamond$ (ta chọn $\diamond$ sao cho nó chắc chắn không xuất hiện trong $p$ và $t$).
+Để giải quyết bài toán này, ta tạo một string mới $s = p + \diamond + t$, tức là ghép $p$ và $t$ lại với nhau nhưng đặt ở giữa một ký tự phân tách $\diamond$ (ta chọn $\diamond$ sao cho nó chắc chắn không xuất hiện trong $p$ và $t$).
 
 Đầu tiên, tính Z-function của $s$. Tiếp theo, với mọi $i$ thuộc đoạn $[0,|t| - 1]$, ta xét giá trị Z-function trong $s$ tại hậu tố bắt đầu bằng $t[i]$ là $k = z[i + |p| + 1]$. Nếu $k = |p|$, ta biết có một lần xuất hiện của $p$ tại vị trí thứ $i$ trong $t$; ngược lại, không có lần xuất hiện nào của $p$ tại vị trí thứ $i$ trong $t$.
 
 Độ phức tạp thời gian (đồng thời cũng là độ phức tạp không gian) là $O(|t| + |p|)$.
 
-### Số lượng chuỗi con phân biệt
+### Số lượng substring phân biệt { #số-lượng-chuỗi-con-phân-biệt }
 
-Cho một chuỗi $s$ có độ dài $n$, hãy tính số lượng chuỗi con phân biệt của $s$.
+Cho một string $s$ có độ dài $n$, hãy tính số lượng substring phân biệt của $s$.
 
-Xét cách tính tăng dần (incremental): khi đã biết số lượng chuỗi con phân biệt hiện tại của $s$, ta tính số lượng chuỗi con phân biệt sau khi thêm một ký tự vào cuối $s$.
+Xét cách tính tăng dần (incremental): khi đã biết số lượng substring phân biệt hiện tại của $s$, ta tính số lượng substring phân biệt sau khi thêm một ký tự vào cuối $s$.
 
-Gọi $k$ là số lượng chuỗi con phân biệt hiện tại của $s$. Ta thêm một ký tự mới $c$ vào cuối $s$. Rõ ràng sẽ xuất hiện thêm một số chuỗi con mới kết thúc bằng $c$ (những chuỗi con kết thúc bằng $c$ và chưa từng xuất hiện trước đó).
+Gọi $k$ là số lượng substring phân biệt hiện tại của $s$. Ta thêm một ký tự mới $c$ vào cuối $s$. Rõ ràng sẽ xuất hiện thêm một số substring mới kết thúc bằng $c$ (những substring kết thúc bằng $c$ và chưa từng xuất hiện trước đó).
 
-Đặt chuỗi $t$ là chuỗi đảo ngược của $s + c$ (chuỗi đảo ngược là chuỗi được tạo thành bằng cách đảo ngược thứ tự các ký tự của chuỗi ban đầu). Nhiệm vụ của ta là đếm xem có bao nhiêu tiền tố của $t$ chưa từng xuất hiện ở vị trí nào khác trong $t$. Xét việc tính Z-function của $t$ và tìm giá trị lớn nhất $z_{\max}$ của nó. Khi đó, chuỗi đảo ngược của các tiền tố thuộc $t$ có độ dài nhỏ hơn hoặc bằng $z_{\max}$ chính là các chuỗi con kết thúc bằng $c$ đã từng xuất hiện trong $s$.
+Đặt string $t$ là string đảo ngược của $s + c$ (string đảo ngược là string được tạo thành bằng cách đảo ngược thứ tự các ký tự của string ban đầu). Nhiệm vụ của ta là đếm xem có bao nhiêu tiền tố của $t$ chưa từng xuất hiện ở vị trí nào khác trong $t$. Xét việc tính Z-function của $t$ và tìm giá trị lớn nhất $z_{\max}$ của nó. Khi đó, string đảo ngược của các tiền tố thuộc $t$ có độ dài nhỏ hơn hoặc bằng $z_{\max}$ chính là các substring kết thúc bằng $c$ đã từng xuất hiện trong $s$.
 
-Do đó, số lượng chuỗi con mới xuất hiện sau khi thêm ký tự $c$ vào $s$ là $|t| - z_{\max}$.
+Do đó, số lượng substring mới xuất hiện sau khi thêm ký tự $c$ vào $s$ là $|t| - z_{\max}$.
 
 Độ phức tạp thời gian của thuật toán là $O(n^2)$.
 
-Lưu ý rằng bằng phương pháp tương tự, ta có thể tính lại số lượng chuỗi con phân biệt trong thời gian $O(n)$ sau khi thêm hoặc xóa một ký tự ở đầu mút (từ cuối hoặc đầu chuỗi).
+Lưu ý rằng bằng phương pháp tương tự, ta có thể tính lại số lượng substring phân biệt trong thời gian $O(n)$ sau khi thêm hoặc xóa một ký tự ở đầu mút (từ cuối hoặc đầu string).
 
-### Chu kỳ nguyên của chuỗi
+### Chu kỳ nguyên của string { #chu-kỳ-nguyên-của-chuỗi }
 
-Cho một chuỗi $s$ có độ dài $n$, hãy tìm chu kỳ nguyên ngắn nhất của nó, tức là tìm chuỗi $t$ ngắn nhất sao cho $s$ có thể được tạo thành bằng cách ghép nhiều chuỗi $t$ liên tiếp lại với nhau.
+Cho một string $s$ có độ dài $n$, hãy tìm chu kỳ nguyên ngắn nhất của nó, tức là tìm string $t$ ngắn nhất sao cho $s$ có thể được tạo thành bằng cách ghép nhiều string $t$ liên tiếp lại với nhau.
 
 Xét việc tính Z-function của $s$, khi đó độ dài chu kỳ nguyên của nó là ước số $i$ nhỏ nhất của $n$ thỏa mãn $i+z[i]=n$.
 
@@ -155,7 +155,7 @@ Chứng minh của tính chất này giống với chứng minh khi áp dụng [
 ## Bài tập luyện tập
 
 -   [luogu P5410【Mẫu】KMP mở rộng/exKMP (Z-function)](https://www.luogu.com.cn/problem/P5410)
--   [luogu P7114【NOIP2020】Khớp chuỗi](https://www.luogu.com.cn/problem/P7114)
+-   [luogu P7114【NOIP2020】Khớp string](https://www.luogu.com.cn/problem/P7114)
 -   [CF126B Password](http://codeforces.com/problemset/problem/126/B)
 -   [UVa # 455 Periodic Strings](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=396)
 -   [UVa # 11022 String Factoring](http://uva.onlinejudge.org/index.php?option=onlinejudge&page=show_problem&problem=1963)

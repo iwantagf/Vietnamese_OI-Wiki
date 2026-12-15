@@ -551,7 +551,7 @@ $$
 
 trong đó $A\in\mathbf R^{m\times n}$, $b\in\mathbf R^m$, $c\in\mathbf R^n$. Nói cách khác, quy hoạch tuyến tính nguyên là bài toán thu được khi thêm điều kiện ràng buộc các biến quyết định phải là số nguyên vào bài toán quy hoạch tuyến tính.
 
-Ràng buộc nguyên làm tăng đáng kể độ phức tạp của bài toán quy hoạch nguyên. Nhiều bài toán tối ưu tổ hợp, chẳng hạn như bài toán cái túi (knapsack), bài toán thỏa mãn tính đúng sai (SAT) và rất nhiều bài toán tối ưu trong lý thuyết đồ thị, đều có thể biểu diễn dưới dạng mô hình quy hoạch nguyên, và đa số các bài toán này đã được chứng minh là NP-khó.
+Ràng buộc nguyên làm tăng đáng kể độ phức tạp của bài toán quy hoạch nguyên. Nhiều bài toán tối ưu tổ hợp, chẳng hạn như bài toán Knapsack, bài toán thỏa mãn tính đúng sai (SAT) và rất nhiều bài toán tối ưu trong lý thuyết đồ thị, đều có thể biểu diễn dưới dạng mô hình quy hoạch nguyên, và đa số các bài toán này đã được chứng minh là NP-khó.
 
 ### Ma trận hoàn toàn đơn mô-đun
 

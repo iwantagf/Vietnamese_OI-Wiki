@@ -32,9 +32,9 @@ Trạng thái của DP trên cây thường là lời giải tối ưu của nú
 
 -   [\[POI2014\]FAR-FarmCraft](https://www.luogu.com.cn/problem/P3574)
 
-## Balo trên cây
+## Knapsack trên cây { #balo-trên-cây }
 
-Bài toán balo trên cây, nói một cách đơn giản, chính là sự kết hợp giữa bài toán balo và DP trên cây.
+Bài toán Knapsack trên cây, nói một cách đơn giản, chính là sự kết hợp giữa bài toán Knapsack và DP trên cây.
 
 ???+ note "Bài tập ví dụ [Luogu P2014 CTSC1997 Chọn môn học](https://www.luogu.com.cn/problem/P2014)"
     Hiện có $n$ môn học, số tín chỉ của môn thứ $i$ là $a_i$, mỗi môn học có không hoặc một môn học tiên quyết, những môn có môn tiên quyết cần phải học xong môn tiên quyết của nó mới có thể học môn đó.
@@ -49,7 +49,7 @@ Do đó, ta có thể nghĩ đến việc dựng cây dựa trên tính chất n
 
 Ta đặt $f(u,i,j)$ biểu thị trong cây con có gốc là nút $u$, đã duyệt qua $i$ cây con đầu tiên của nút $u$, chọn $j$ môn học thì đạt được số tín chỉ lớn nhất là bao nhiêu.
 
-Quá trình chuyển trạng thái kết hợp đặc điểm của DP trên cây và [DP Balo](./knapsack/basic.md), ta duyệt từng nút con $v$ của nút $u$, đồng thời duyệt số môn học được chọn trong cây con có gốc là $v$, rồi gộp kết quả của cây con vào $u$.
+Quá trình chuyển trạng thái kết hợp đặc điểm của DP trên cây và [DP Knapsack](./knapsack/basic.md), ta duyệt từng nút con $v$ của nút $u$, đồng thời duyệt số môn học được chọn trong cây con có gốc là $v$, rồi gộp kết quả của cây con vào $u$.
 
 Gọi số nút con của nút $x$ là $s_x$, kích thước cây con có gốc là $x$ là $\textit{siz}_x$, ta có thể viết công thức chuyển trạng thái dưới đây:
 
@@ -122,4 +122,4 @@ Do đó, trong lần DFS thứ hai duyệt toàn bộ cây và chuyển trạng 
 
 ## Tài liệu tham khảo và chú thích
 
-[^note1]: [Chứng minh độ phức tạp của DP dạng balo gộp cây con - Blog CSDN của LYD729](https://blog.csdn.net/lyd_7_29/article/details/79854245)
+[^note1]: [Chứng minh độ phức tạp của DP dạng Knapsack gộp cây con - Blog CSDN của LYD729](https://blog.csdn.net/lyd_7_29/article/details/79854245)

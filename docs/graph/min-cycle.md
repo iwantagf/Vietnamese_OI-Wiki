@@ -548,11 +548,11 @@ Làm thế nào để xử lý trực tuyến?
 
 Ép thành ngoại tuyến (offline), dùng phương pháp ngoại tuyến để tránh thao tác xóa.
 
-Sắp xếp các truy vấn theo thứ tự thời gian, xây dựng một cây phân đoạn (Segment Tree) trên các truy vấn này.
+Sắp xếp các truy vấn theo thứ tự thời gian, xây dựng một Segment Tree trên các truy vấn này.
 
-Thời gian tồn tại của mỗi đỉnh phủ toàn bộ các truy vấn ngoại trừ thời điểm truy vấn đỉnh đó; giả sử một đỉnh bị truy vấn $x$ lần, thì thời gian tồn tại của nó có thể xem như $x + 1$ đoạn, chèn vào cây phân đoạn.
+Thời gian tồn tại của mỗi đỉnh phủ toàn bộ các truy vấn ngoại trừ thời điểm truy vấn đỉnh đó; giả sử một đỉnh bị truy vấn $x$ lần, thì thời gian tồn tại của nó có thể xem như $x + 1$ đoạn, chèn vào Segment Tree.
 
-Sau khi hoàn thành, duyệt toàn bộ cây phân đoạn; khi đi qua một nút thì lưu lại một bản sao lưu của mảng Floyd, rồi thêm tất cả các đỉnh đã chèn vào đoạn này, và khi rời khỏi nút thì dùng mảng sao lưu để khôi phục lại.
+Sau khi hoàn thành, duyệt toàn bộ Segment Tree; khi đi qua một nút thì lưu lại một bản sao lưu của mảng Floyd, rồi thêm tất cả các đỉnh đã chèn vào đoạn này, và khi rời khỏi nút thì dùng mảng sao lưu để khôi phục lại.
 
 Độ phức tạp thời gian của cách làm này là $O(qn^2\log q)$.
 

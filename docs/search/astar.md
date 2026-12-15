@@ -34,7 +34,7 @@ thì thuật toán A\* sẽ không đưa lại vào hàng đợi những đỉnh
 
 ## Bài tập ví dụ
 
-Một ứng dụng kinh điển của thuật toán A\* là giải bài toán đường đi ngắn thứ $k$. Về mô tả bài toán, cách làm bằng A\*, cũng như cách làm bằng heap hợp nhất bền bỉ có độ phức tạp tốt hơn, vui lòng xem trang [Bài toán đường đi ngắn thứ k](./../graph/kth-path.md).
+Một ứng dụng kinh điển của thuật toán A\* là giải bài toán đường đi ngắn thứ $k$. Về mô tả bài toán, cách làm bằng A\*, cũng như cách làm bằng Persistent Mergeable Heap có độ phức tạp tốt hơn, vui lòng xem trang [Bài toán đường đi ngắn thứ k](./../graph/kth-path.md).
 
 Mục này giới thiệu một bài toán kinh điển có thể giải bằng thuật toán A\*.
 

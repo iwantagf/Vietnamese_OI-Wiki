@@ -120,7 +120,7 @@ Sau khi dựng DT, tận dụng thứ tự xoay của các cạnh có sẵn đ�
 
 [Luogu P6362 平面欧几里得最小生成树](https://www.luogu.com.cn/problem/P6362) Ứng dụng kinh điển của phép chia tam giác
 
-[SGU 383 Caravans](https://codeforces.com/problemsets/acmsguru/problem/99999/383) Phép chia tam giác + Nâng nhị phân (Binary Lifting)
+[SGU 383 Caravans](https://codeforces.com/problemsets/acmsguru/problem/99999/383) Phép chia tam giác + Binary Lifting
 
 [ContestHunter. 无尽的毁灭](http://noi-test.zzstep.com/contest/Beta%20Round%20%EF%BC%832%20%28%E6%96%B0%E7%96%86%E7%9C%81%E9%98%9F%E4%BA%92%E6%B5%8BWeek1-Day2%29/%E6%97%A0%E5%B0%BD%E7%9A%84%E6%AF%81%E7%81%AD) Chia tam giác tìm đồ thị đối ngẫu để dựng biểu đồ Voronoi
 

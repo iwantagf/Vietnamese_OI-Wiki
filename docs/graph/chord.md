@@ -92,7 +92,7 @@ Vì mỗi lần chia toàn bộ đồ thị thành một số thành phần liê
 
 Điều kiện đủ: Giả sử có một đồ thị vô hướng tồn tại chu trình có số đỉnh $>3$ và có thứ tự loại bỏ hoàn hảo. Gọi đỉnh trên chu trình xuất hiện đầu tiên trong thứ tự loại bỏ hoàn hảo là $v$, giả sử $v$ kề với $v_1,v_2$ trên chu trình, thì theo tính chất của thứ tự loại bỏ hoàn hảo tức định nghĩa đỉnh đơn hình, ta suy ra $v_1,v_2$ có cạnh nối trực tiếp với nhau, mâu thuẫn.
 
-### Thuật toán ngây thơ
+### Thuật toán naive { #thuật-toán-ngây-thơ }
 
 Mỗi lần tìm một **đỉnh đơn hình** $v$, thêm vào thứ tự loại bỏ hoàn hảo.
 
@@ -153,7 +153,7 @@ Nếu đồ thị ban đầu là đồ thị dây cung, kết quả tìm đượ
 
 ### Kiểm tra một thứ tự có phải là thứ tự loại bỏ hoàn hảo hay không
 
-#### Thuật toán ngây thơ
+#### Thuật toán naive { #thuật-toán-ngây-thơ_1 }
 
 Theo định nghĩa, lần lượt kiểm tra xem các đỉnh kề với $v_i$ trong $\{v_i,v_{i+1},\ldots ,v_n\}$ trên thứ tự loại bỏ hoàn hảo $v$ có tạo thành một clique hay không. Độ phức tạp thời gian $O(nm)$.
 

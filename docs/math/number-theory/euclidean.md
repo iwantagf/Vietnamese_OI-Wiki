@@ -349,9 +349,9 @@ $$
 y = \frac{ax+b}{c},~0< x\le n.
 $$
 
-Đối với đoạn thẳng này, ta có thể định nghĩa một xâu $S$ gồm các ký tự $U$ và $R$, còn gọi là **dãy thao tác**, theo cách sau:
+Đối với đoạn thẳng này, ta có thể định nghĩa một string $S$ gồm các ký tự $U$ và $R$, còn gọi là **dãy thao tác**, theo cách sau:
 
--   Xâu gồm đúng $n$ ký tự $R$ và $m=\lfloor(an+b)/c\rfloor$ ký tự $U$;
+-   String gồm đúng $n$ ký tự $R$ và $m=\lfloor(an+b)/c\rfloor$ ký tự $U$;
 -   Số lượng ký tự $U$ đứng trước ký tự $R$ thứ $i$ đúng bằng $\lfloor(ai+b)/c\rfloor$, với $i=1,\cdots,n$.
 
 Nhìn từ trực quan hình học, điều này đại khái tương đương với việc bắt đầu từ gốc tọa độ, mỗi lần đi qua một đường lưới dọc sang phải thì viết một ký tự $R$, mỗi lần đi qua một đường lưới ngang lên trên thì viết một ký tự $U$. Như minh họa trong hình dưới đây:
@@ -361,8 +361,8 @@ Nhìn từ trực quan hình học, điều này đại khái tương đương v
 Tất nhiên, định nghĩa như vậy cần xét thêm một loạt các trường hợp đặc biệt:
 
 -   Khi đi qua điểm nguyên (tức là đồng thời cắt đường ngang lên trên và đường dọc sang phải), cần viết $U$ trước rồi mới viết $R$;
--   Ở đầu xâu, ngoài số lần cắt đường lưới ngang lên trên trong khoảng $(0,1]$, cần bổ sung thêm $\lfloor b/c\rfloor$ ký tự $U$;
--   Ở cuối xâu, không được có thêm ký tự $U$ dư thừa.
+-   Ở đầu string, ngoài số lần cắt đường lưới ngang lên trên trong khoảng $(0,1]$, cần bổ sung thêm $\lfloor b/c\rfloor$ ký tự $U$;
+-   Ở cuối string, không được có thêm ký tự $U$ dư thừa.
 
 Nếu có chỗ nào chưa rõ trong mô tả trực quan hình học, có thể tham khảo định nghĩa bằng phương pháp đại số ở trên để hỗ trợ hiểu bài. Mô tả trực quan hình học sẽ giúp ích cho việc hiểu quá trình hoạt động của thuật toán ở phần sau.
 
@@ -416,7 +416,7 @@ Cả hai cách đều cho kết quả đúng. Tuy nhiên, vì cách dùng ma tr�
 
 ### Quy trình thuật toán
 
-Khác với việc rút gọn toàn cục của thuật toán tựa Euclid, cách rút gọn bài toán của thuật toán Euclid vạn năng là gộp các thao tác này theo từng nhóm. Ký hiệu tích các thao tác tương ứng với xâu là
+Khác với việc rút gọn toàn cục của thuật toán tựa Euclid, cách rút gọn bài toán của thuật toán Euclid vạn năng là gộp các thao tác này theo từng nhóm. Ký hiệu tích các thao tác tương ứng với string là
 
 $$
 F(a,b,c,n,U,R).
@@ -436,7 +436,7 @@ Quá trình rút gọn cụ thể như sau:
     F(a,b,c,n,U,R) = U^{\lfloor b/c\rfloor}F(a,b\bmod c,c,n,U,R).
     $$
 
--   Khi $a\ge c$, phía trước mỗi ký tự $R$ trong dãy thao tác đều có ít nhất $\lfloor a/c\rfloor$ ký tự $U$, có thể gộp chúng vào $R$. Nói cách khác, có thể thay $R$ bằng $U^{\lfloor a/c\rfloor}R$. Trong xâu sau khi gộp, số lượng ký tự $U$ đứng trước ký tự $R$ thứ $i$ bằng
+-   Khi $a\ge c$, phía trước mỗi ký tự $R$ trong dãy thao tác đều có ít nhất $\lfloor a/c\rfloor$ ký tự $U$, có thể gộp chúng vào $R$. Nói cách khác, có thể thay $R$ bằng $U^{\lfloor a/c\rfloor}R$. Trong string sau khi gộp, số lượng ký tự $U$ đứng trước ký tự $R$ thứ $i$ bằng
 
     $$
     \left\lfloor\dfrac{ai+b}{c}\right\rfloor - \left\lfloor\dfrac{a}{c}\right\rfloor i = \left\lfloor\dfrac{(a\bmod c)i+b}{c}\right\rfloor.

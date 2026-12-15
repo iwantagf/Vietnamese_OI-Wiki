@@ -21,12 +21,12 @@ Hàng đợi đơn điệu chủ yếu dùng để duy trì giá trị cực tr�
 -   Loại bỏ đỉnh ngăn xếp không hợp lệ: Thông qua việc so sánh phần tử hiện tại với đỉnh ngăn xếp, loại bỏ các đỉnh ngăn xếp không thỏa mãn tính chất của ngăn xếp đơn điệu. Lấy ngăn xếp tăng đơn điệu (tức đỉnh ngăn xếp lớn nhất, duy trì giá trị nhỏ nhất) làm ví dụ, ta lấy ra toàn bộ các phần tử trong ngăn xếp lớn hơn hoặc bằng phần tử hiện tại.
 -   Thêm phần tử hiện tại: Đưa phần tử hiện tại vào ngăn xếp.
 
-## Tối ưu hóa bài toán cái túi giới hạn bằng hàng đợi đơn điệu
+## Tối ưu hóa bài toán Knapsack giới hạn bằng hàng đợi đơn điệu { #tối-ưu-hóa-bài-toán-cái-túi-giới-hạn-bằng-hàng-đợi-đơn-điệu }
 
 ???+ note "Mô tả bài toán"
     Bạn có $n$ vật phẩm, mỗi vật phẩm có trọng lượng $w_i$, giá trị $v_i$, và số lượng $k_i$. Bạn có một chiếc túi với sức chứa tối đa là $W$, yêu cầu chọn các vật phẩm bỏ vào túi sao cho tổng trọng lượng không vượt quá giới hạn và tổng giá trị thu được là lớn nhất có thể. Tìm giá trị lớn nhất đó.
 
-Nếu chưa nắm rõ Quy hoạch động cái túi, vui lòng đọc trước [Quy hoạch động cái túi](../knapsack/basic.md). Gọi $f_{i,j}$ là giá trị lớn nhất khi xét $i$ vật phẩm đầu tiên và xếp vào túi có sức chứa $j$, công thức truy hồi cơ bản là:
+Nếu chưa nắm rõ DP Knapsack, vui lòng đọc trước [DP Knapsack](../knapsack/basic.md). Gọi $f_{i,j}$ là giá trị lớn nhất khi xét $i$ vật phẩm đầu tiên và xếp vào túi có sức chứa $j$, công thức truy hồi cơ bản là:
 
 $$
 f_{i,j}=\max_{k=0}^{k_i}(f_{i-1,j-k\times w_i}+v_i\times k)

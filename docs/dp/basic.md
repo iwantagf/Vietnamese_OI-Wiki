@@ -80,7 +80,7 @@ Nếu hiểu theo tư tưởng lý thuyết đồ thị, ta xây dựng một [�
 ???+ note "Bài toán Dãy con chung dài nhất"
     Cho một dãy $A$ độ dài $n$ và một dãy $B$ độ dài $m$ ($n,m \leq 5000$), hãy tìm một dãy dài nhất sao cho dãy đó vừa là dãy con của $A$, vừa là dãy con của $B$.
 
-Định nghĩa dãy con có thể tham khảo tại [Dãy con](../string/basic.md). Một ví dụ ngắn gọn: các dãy con chung của xâu `abcde` và xâu `acde` gồm `a`, `c`, `d`, `e`, `ac`, `ad`, `ae`, `cd`, `ce`, `de`, `acd`, `ade`, `ace`, `cde`, `acde`; độ dài của dãy con chung dài nhất là 4.
+Định nghĩa dãy con có thể tham khảo tại [Dãy con](../string/basic.md). Một ví dụ ngắn gọn: các dãy con chung của string `abcde` và string `acde` gồm `a`, `c`, `d`, `e`, `ac`, `ad`, `ae`, `cd`, `ce`, `de`, `acd`, `ade`, `ace`, `cde`, `acde`; độ dài của dãy con chung dài nhất là 4.
 
 Đặt $f(i,j)$ là độ dài dãy con chung dài nhất khi chỉ xét $i$ phần tử đầu tiên của $A$ và $j$ phần tử đầu tiên của $B$. Việc tìm độ dài dãy con chung dài nhất lúc này chính là **bài toán con**. $f(i,j)$ chính là **trạng thái** mà chúng ta nói đến, khi đó $f(n,m)$ là trạng thái cuối cùng cần đạt tới, cũng chính là kết quả cần tìm.
 

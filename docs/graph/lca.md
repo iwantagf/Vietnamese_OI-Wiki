@@ -30,11 +30,11 @@ Hoặc trước tiên điều chỉnh đỉnh có độ sâu lớn hơn nhảy l
 
 Thuật toán cơ bản cần DFS toàn bộ cây khi tiền xử lý với độ phức tạp thời gian là $O(n)$, độ phức tạp thời gian cho mỗi truy vấn là $\Theta(n)$. Nếu cây thỏa mãn tính chất ngẫu nhiên, độ phức tạp thời gian sẽ liên quan đến chiều cao kỳ vọng của cây ngẫu nhiên đó.
 
-### Thuật toán Nâng nhị phân (Binary Lifting)
+### Thuật toán Binary Lifting { #thuật-toán-nâng-nhị-phân-binary-lifting }
 
 #### Quá trình
 
-Thuật toán Nâng nhị phân là cách tìm LCA kinh điển nhất, là phiên bản cải tiến của thuật toán cơ bản. Bằng cách tiền xử lý mảng $\text{fa}_{x,i}$, con trỏ có thể di chuyển nhanh chóng, giảm đáng kể số lần nhảy. $\text{fa}_{x,i}$ biểu thị tổ tiên thứ $2^i$ của đỉnh $x$. Mảng $\text{fa}_{x,i}$ có thể được tiền xử lý thông qua DFS.
+Thuật toán Binary Lifting là cách tìm LCA kinh điển nhất, là phiên bản cải tiến của thuật toán cơ bản. Bằng cách tiền xử lý mảng $\text{fa}_{x,i}$, con trỏ có thể di chuyển nhanh chóng, giảm đáng kể số lần nhảy. $\text{fa}_{x,i}$ biểu thị tổ tiên thứ $2^i$ của đỉnh $x$. Mảng $\text{fa}_{x,i}$ có thể được tiền xử lý thông qua DFS.
 
 Bây giờ hãy xem cách tối ưu các bước nhảy này:
 Ở giai đoạn đầu tiên khi điều chỉnh con trỏ, cần đưa hai đỉnh $u,v$ nhảy về cùng một độ sâu. Tính hiệu độ sâu của hai đỉnh $u,v$, gọi là $y$. Phân tích $y$ theo hệ nhị phân, ta có thể tối ưu $y$ lần nhảy thành "số lượng bit `1` trong biểu diễn nhị phân của $y$" lần nhảy.
@@ -42,8 +42,8 @@ Bây giờ hãy xem cách tối ưu các bước nhảy này:
 
 #### Tính chất
 
-Độ phức tạp thời gian tiền xử lý của thuật toán Nâng nhị phân là $O(n \log n)$, độ phức tạp thời gian cho mỗi truy vấn là $O(\log n)$.
-Ngoài ra, thuật toán Nâng nhị phân có thể hoán đổi hai chiều của mảng `fa` để đặt chiều nhỏ hơn lên trước. Làm vậy giúp giảm số lần cache miss và tăng hiệu năng chương trình.
+Độ phức tạp thời gian tiền xử lý của thuật toán Binary Lifting là $O(n \log n)$, độ phức tạp thời gian cho mỗi truy vấn là $O(\log n)$.
+Ngoài ra, thuật toán Binary Lifting có thể hoán đổi hai chiều của mảng `fa` để đặt chiều nhỏ hơn lên trước. Làm vậy giúp giảm số lần cache miss và tăng hiệu năng chương trình.
 
 ??? note "Bài tập ví dụ"
     [HDU 2586 How far away?](https://acm.hdu.edu.cn/showproblem.php?pid=2586) Truy vấn đường đi ngắn nhất trên cây.
@@ -71,7 +71,7 @@ Thuật toán Tarjan là một **thuật toán ngoại tuyến (offline)**, cầ
 
 Thuật toán Tarjan cần khởi tạo DSU, nên độ phức tạp thời gian tiền xử lý là $O(n)$.
 
-Thuật toán Tarjan cơ bản xử lý toàn bộ $m$ truy vấn có độ phức tạp thời gian là $O(m \alpha(m+n, n) + n)$, tuy nhiên hằng số của thuật toán Tarjan lớn hơn so với thuật toán Nâng nhị phân. Tồn tại cách cài đặt $O(m + n)$.
+Thuật toán Tarjan cơ bản xử lý toàn bộ $m$ truy vấn có độ phức tạp thời gian là $O(m \alpha(m+n, n) + n)$, tuy nhiên hằng số của thuật toán Tarjan lớn hơn so với thuật toán Binary Lifting. Tồn tại cách cài đặt $O(m + n)$.
 
 ???+ warning "Lưu ý"
     Không tồn tại chuyện "DSU sử dụng trong thuật toán Tarjan LCA cơ bản có tính chất đặc biệt khiến độ phức tạp thời gian cho mỗi lần gọi hàm `find()` là $O(1)$ khấu hao".

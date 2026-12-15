@@ -1243,7 +1243,7 @@ Từ đó có thể thu được dạng thức trên bằng quy nạp. Biến đ
     Cho mảng số nguyên dương $a_1,\ldots,a_n$ và $m$ truy vấn, mỗi truy vấn cho $l\le r$, yêu cầu tính giá trị của $[a_l,\ldots,a_r]$.
 
 ??? note "Lời giải"
-    Hiểu liên phân số là kết quả của việc hợp thành một dãy các biến đổi tuyến tính phân thức lấy giá trị tại $x=\infty$, chỉ cần có thể truy vấn nhiều lần phép hợp thành của một đoạn biến đổi tuyến tính phân thức là được. Vì mỗi biến đổi tuyến tính phân thức đều có nghịch đảo, nên có thể tiền xử lý mảng cộng dồn (Prefix Sum) rồi dùng phương pháp hiệu để truy vấn, độ phức tạp là $O(n+m)$; nếu cần chỉnh sửa, cũng có thể dùng các cấu trúc như cây phân đoạn (Segment Tree) để lưu trữ.
+    Hiểu liên phân số là kết quả của việc hợp thành một dãy các biến đổi tuyến tính phân thức lấy giá trị tại $x=\infty$, chỉ cần có thể truy vấn nhiều lần phép hợp thành của một đoạn biến đổi tuyến tính phân thức là được. Vì mỗi biến đổi tuyến tính phân thức đều có nghịch đảo, nên có thể tiền xử lý mảng cộng dồn (Prefix Sum) rồi dùng phương pháp hiệu để truy vấn, độ phức tạp là $O(n+m)$; nếu cần chỉnh sửa, cũng có thể dùng các cấu trúc như Segment Tree để lưu trữ.
     
     === "C++"
         ```cpp

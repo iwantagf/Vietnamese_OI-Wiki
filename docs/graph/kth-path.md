@@ -1,4 +1,4 @@
-Kiến thức tiên quyết: [Thuật toán Dijkstra](./shortest-path.md#thuật-toán-dijkstra), [Thuật toán A\*](../search/astar.md), [Heap hợp nhất bền bỉ](../ds/persistent-heap.md)
+Kiến thức tiên quyết: [Thuật toán Dijkstra](./shortest-path.md#thuật-toán-dijkstra), [Thuật toán A\*](../search/astar.md), [Persistent Mergeable Heap](../ds/persistent-heap.md)
 
 ## Mô tả bài toán
 
@@ -24,9 +24,9 @@ Vì mỗi đỉnh được mở rộng tối đa $k$ lần, mỗi cạnh đượ
     --8<-- "docs/graph/code/k-shortest-walk/k-shortest-walk-1.cpp"
     ```
 
-## Phương pháp dùng Heap hợp nhất bền bỉ
+## Phương pháp dùng Persistent Mergeable Heap { #phương-pháp-dùng-heap-hợp-nhất-bền-bỉ }
 
-Thuật toán nêu trên tìm đường đi ngắn thứ $k$ đến mọi đỉnh. Nếu chỉ cần tìm đường đi ngắn thứ $k$ đến một đỉnh đích $t$ cho trước, ta có thể làm nhanh hơn. Mục này trình bày một phương pháp dựa trên heap hợp nhất bền bỉ với độ phức tạp $O(m\log m+k\log k)$.
+Thuật toán nêu trên tìm đường đi ngắn thứ $k$ đến mọi đỉnh. Nếu chỉ cần tìm đường đi ngắn thứ $k$ đến một đỉnh đích $t$ cho trước, ta có thể làm nhanh hơn. Mục này trình bày một phương pháp dựa trên Persistent Mergeable Heap với độ phức tạp $O(m\log m+k\log k)$.
 
 ### Cây đường đi ngắn nhất và cạnh rẽ nhánh
 
@@ -60,25 +60,25 @@ Trên đồ thị này, điều kiện $(*)$ được chuyển thành yêu cầu
 
 Bài toán sau khi chuyển đổi rất dễ giải quyết. Xuất phát trực tiếp từ đỉnh bắt đầu $s$, dùng hàng đợi ưu tiên để mở rộng theo thứ tự độ dài đường đi tăng dần (cùng một đỉnh có thể được lấy ra khỏi hàng đợi nhiều lần). Mỗi lần lấy một đỉnh ra khỏi hàng đợi ưu tiên, điều đó tương đương với việc tìm thấy một đường đi trong đồ thị $G'$, cũng tương ứng với một đường đi đến đỉnh đích $t$ trong đồ thị $G$.
 
-### Tối ưu bằng Heap hợp nhất bền bỉ
+### Tối ưu bằng Persistent Mergeable Heap { #tối-ưu-bằng-heap-hợp-nhất-bền-bỉ }
 
-Ý tưởng thuật toán đã rõ ràng. Tuy nhiên, cài đặt ngây thơ thuật toán này có độ phức tạp quá cao. Do trong đồ thị $G'$, kích thước tập cạnh tại một đỉnh đơn lẻ có thể là $\Theta(m)$, nên mỗi lần mở rộng đỉnh đều có thể phải đẩy một tập cạnh có kích thước $\Theta(m)$ vào hàng đợi ưu tiên. Thực tế, không cần thiết phải đẩy tất cả các cạnh vào hàng đợi ưu tiên: trong nhiều trường hợp, trong số các cạnh được đẩy vào hàng đợi, chỉ những cạnh ngắn nhất mới có khả năng được lấy ra khỏi hàng đợi trong các bước tính toán sau. Nói cách khác, ta hoàn toàn có thể coi toàn bộ tập cạnh tại một đỉnh như một đơn vị lưu trữ để đẩy vào hàng đợi ưu tiên, miễn là mỗi lần có thể truy cập nhanh cạnh ngắn nhất trong tập cạnh đó.
+Ý tưởng thuật toán đã rõ ràng. Tuy nhiên, cài đặt naive thuật toán này có độ phức tạp quá cao. Do trong đồ thị $G'$, kích thước tập cạnh tại một đỉnh đơn lẻ có thể là $\Theta(m)$, nên mỗi lần mở rộng đỉnh đều có thể phải đẩy một tập cạnh có kích thước $\Theta(m)$ vào hàng đợi ưu tiên. Thực tế, không cần thiết phải đẩy tất cả các cạnh vào hàng đợi ưu tiên: trong nhiều trường hợp, trong số các cạnh được đẩy vào hàng đợi, chỉ những cạnh ngắn nhất mới có khả năng được lấy ra khỏi hàng đợi trong các bước tính toán sau. Nói cách khác, ta hoàn toàn có thể coi toàn bộ tập cạnh tại một đỉnh như một đơn vị lưu trữ để đẩy vào hàng đợi ưu tiên, miễn là mỗi lần có thể truy cập nhanh cạnh ngắn nhất trong tập cạnh đó.
 
 Điều này gợi ý cho ta sử dụng min-heap để lưu trữ tập cạnh tại một đỉnh đơn lẻ. Trong hàng đợi ưu tiên đó, chỉ cần lưu các heap này, chi phí của chúng chính là chi phí đường đi tương ứng với cạnh ở đỉnh heap. Mỗi lần lấy phần tử đầu hàng đợi ra, ta cũng cần đồng thời lấy cạnh ở đỉnh heap ra khỏi heap ở đầu hàng đợi đó. Sau đó, vừa phải đẩy heap sau khi đã xóa đỉnh heap trở lại hàng đợi ưu tiên, vừa phải đẩy heap tương ứng với tập cạnh rẽ nhánh tại điểm cuối của cạnh ở đỉnh heap vào hàng đợi ưu tiên.
 
-Việc sử dụng heap để lưu tập cạnh cũng giải quyết được vấn đề truyền tập cạnh dọc theo cây đường đi ngắn nhất. Vì việc truyền tập cạnh xuống dưới tương đương với việc cần hợp nhất tập cạnh của đỉnh hiện tại vào các đỉnh con của nó, nên heap cần hỗ trợ thao tác hợp nhất (merge); đồng thời khi hợp nhất vào đỉnh con, không được làm hỏng tập cạnh tại đỉnh hiện tại, nên heap cũng cần hỗ trợ tính chất bền bỉ (persistent). Đây chính là heap hợp nhất bền bỉ.
+Việc sử dụng heap để lưu tập cạnh cũng giải quyết được vấn đề truyền tập cạnh dọc theo cây đường đi ngắn nhất. Vì việc truyền tập cạnh xuống dưới tương đương với việc cần hợp nhất tập cạnh của đỉnh hiện tại vào các đỉnh con của nó, nên heap cần hỗ trợ thao tác hợp nhất (merge); đồng thời khi hợp nhất vào đỉnh con, không được làm hỏng tập cạnh tại đỉnh hiện tại, nên heap cũng cần hỗ trợ tính persistent. Đây chính là Persistent Mergeable Heap.
 
 Từ đó, ta thu được quy trình đầy đủ của thuật toán:
 
 1.  Xuất phát từ đỉnh đích $t$, chạy thuật toán đường đi ngắn nhất một nguồn để tìm cây đường đi ngắn nhất.
-2.  Xây dựng tập hợp các cạnh rẽ nhánh tương ứng cho mỗi đỉnh trên cây đường đi ngắn nhất, lưu vào trong heap hợp nhất bền bỉ.
+2.  Xây dựng tập hợp các cạnh rẽ nhánh tương ứng cho mỗi đỉnh trên cây đường đi ngắn nhất, lưu vào trong Persistent Mergeable Heap.
 3.  Dọc theo các cạnh của cây đường đi ngắn nhất, bắt đầu từ đỉnh đích $t$ từ trên xuống dưới (ví dụ theo thứ tự BFS), hợp nhất heap tại mỗi đỉnh vào heap của các đỉnh con của nó.
 4.  Ghi nhận độ dài đường đi ngắn nhất $h(s)$ làm đáp án đầu tiên, sau đó xuất phát từ đỉnh bắt đầu $s$, đẩy heap tại đỉnh đó vào hàng đợi ưu tiên.
 5.  Lấy heap ở đầu hàng đợi ưu tiên ra, ghi nhận đáp án, sau đó đẩy heap sau khi đã xóa phần tử đỉnh heap trở lại hàng đợi ưu tiên, và đẩy heap tại điểm cuối của cạnh ở đỉnh heap vào hàng đợi ưu tiên.
 
-Thông thường người ta dùng Leftist Tree hoặc heap ngẫu nhiên (randomized heap) để cài đặt heap hợp nhất bền bỉ. Lúc này, bước cuối cùng vẫn có thể tối ưu tiếp. Cấu trúc bên trong của các heap này đều là cây nhị phân. Sau khi lấy đỉnh heap ra, ban đầu phải hợp nhất hai nút con trái và phải rồi mới đẩy đỉnh heap sau hợp nhất vào hàng đợi ưu tiên; nhưng trong thuật toán này, có thể không cần thực hiện thao tác hợp nhất mà đẩy trực tiếp riêng hai heap tương ứng với hai nút con vào hàng đợi ưu tiên. Như vậy sẽ tiết kiệm được độ phức tạp $O(\log m)$ của mỗi lần hợp nhất đơn lẻ. Vì mỗi lần lấy heap ở đầu hàng đợi ra, tối đa sẽ có ba heap mới được đẩy vào hàng đợi ưu tiên, nên kích thước của hàng đợi ưu tiên là $O(k)$. Nhờ đó, độ phức tạp thời gian của mỗi lần truy vấn giảm xuống còn $O(\log k)$. Tổng độ phức tạp truy vấn là $O(k\log k)$.
+Thông thường người ta dùng Leftist Tree hoặc heap ngẫu nhiên (randomized heap) để cài đặt Persistent Mergeable Heap. Lúc này, bước cuối cùng vẫn có thể tối ưu tiếp. Cấu trúc bên trong của các heap này đều là cây nhị phân. Sau khi lấy đỉnh heap ra, ban đầu phải hợp nhất hai nút con trái và phải rồi mới đẩy đỉnh heap sau hợp nhất vào hàng đợi ưu tiên; nhưng trong thuật toán này, có thể không cần thực hiện thao tác hợp nhất mà đẩy trực tiếp riêng hai heap tương ứng với hai nút con vào hàng đợi ưu tiên. Như vậy sẽ tiết kiệm được độ phức tạp $O(\log m)$ của mỗi lần hợp nhất đơn lẻ. Vì mỗi lần lấy heap ở đầu hàng đợi ra, tối đa sẽ có ba heap mới được đẩy vào hàng đợi ưu tiên, nên kích thước của hàng đợi ưu tiên là $O(k)$. Nhờ đó, độ phức tạp thời gian của mỗi lần truy vấn giảm xuống còn $O(\log k)$. Tổng độ phức tạp truy vấn là $O(k\log k)$.
 
-Vì độ phức tạp của việc xây dựng cây đường đi ngắn nhất và xây dựng heap hợp nhất bền bỉ đều là $O(m\log m)$, nên tổng độ phức tạp thời gian của thuật toán là $O(m\log m+k\log k)$.
+Vì độ phức tạp của việc xây dựng cây đường đi ngắn nhất và xây dựng Persistent Mergeable Heap đều là $O(m\log m)$, nên tổng độ phức tạp thời gian của thuật toán là $O(m\log m+k\log k)$.
 
 ### Cài đặt
 

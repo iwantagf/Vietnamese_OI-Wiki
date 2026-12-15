@@ -114,9 +114,9 @@ $$
 
 Mục này thảo luận về cách tính bài toán **tích chập sàng khối**: khi đã biết sàng khối của $f,g$, hãy tìm sàng khối của tích chập Dirichlet $h = f\ast g$.
 
-### Thuật toán ngây thơ
+### Thuật toán naive { #thuật-toán-ngây-thơ }
 
-Thuật toán ngây thơ coi việc tính sàng khối như $|D(n)|$ lần tính giá trị tại điểm của tổng tiền tố. Tổng độ phức tạp thời gian khi làm vậy là
+Thuật toán naive coi việc tính sàng khối như $|D(n)|$ lần tính giá trị tại điểm của tổng tiền tố. Tổng độ phức tạp thời gian khi làm vậy là
 
 $$
 \begin{aligned}

@@ -66,7 +66,7 @@ Dấu `<<` ở giữa biểu thị dòng chảy một cách rất trực quan, t
 
 Còn `std::endl` là lệnh **xuất** ký tự xuống dòng, tương tự như `writeln` trong Pascal, tuy nhiên trong C++ không có `coutln`. Sự khác biệt giữa Pascal và C++ nằm ở chỗ, `write('Hello World!')` tương đương với `std::cout << "Hello World!"`, còn `writeln('Hello World!')` tương đương với `std::cout << "Hello World!" << std::endl`.
 
-Ở đây `"Hello World!"` là một chuỗi ký tự; trong Pascal chuỗi ký tự đều dùng dấu nháy đơn `'` chứ không được dùng dấu nháy kép, còn chuỗi ký tự trong C++ bắt buộc phải dùng dấu nháy kép. Ký tự được bao bởi dấu nháy đơn trong C++ sẽ có ý nghĩa khác, phần sau sẽ đề cập lại.
+Ở đây `"Hello World!"` là một string; trong Pascal string đều dùng dấu nháy đơn `'` chứ không được dùng dấu nháy kép, còn string trong C++ bắt buộc phải dùng dấu nháy kép. Ký tự được bao bởi dấu nháy đơn trong C++ sẽ có ý nghĩa khác, phần sau sẽ đề cập lại.
 
 Được rồi, đến đây phần giải thích về Hello World cơ bản đã xong.
 
@@ -74,7 +74,7 @@ Có thể có bạn thắc mắc `return 0` ở phía sau có nghĩa là gì? `i
 
 #### Bài tập đơn giản
 
-1.  Thử đổi sang xuất một chuỗi ký tự khác.
+1.  Thử đổi sang xuất một string khác.
 2.  Thử tìm hiểu về các ký tự thoát (escape characters).
 
 ### A+B Problem: Chương trình C++ thứ hai
@@ -160,7 +160,7 @@ C++ và Pascal về cơ bản khá giống nhau, các kiểu thường gặp g�
 -   `char`: Kiểu ký tự
 -   `void`: Kiểu rỗng (không có kiểu)
 
-Dấu nháy đơn trong C++ được dùng riêng để biểu diễn một ký tự đơn lẻ (kiểu ký tự), ví dụ `'a'`, còn chuỗi ký tự (mảng kiểu ký tự) bắt buộc phải dùng dấu nháy kép.
+Dấu nháy đơn trong C++ được dùng riêng để biểu diễn một ký tự đơn lẻ (kiểu ký tự), ví dụ `'a'`, còn string (mảng kiểu ký tự) bắt buộc phải dùng dấu nháy kép.
 
 C++ còn có rất nhiều kiểu dữ liệu bổ sung khác, vui lòng tham khảo [Kiểu cơ bản - cppreference.com](https://zh.cppreference.com/w/cpp/language/types).
 
@@ -313,7 +313,7 @@ Tác dụng của `break` trong C++ giống hệt Pascal, dùng để thoát kh�
 
 Còn `continue` cũng giống vậy, bỏ qua lượt lặp hiện tại và chuyển sang lượt lặp tiếp theo (quay lại đầu vòng lặp).
 
-### Mảng và chuỗi ký tự
+### Mảng và string { #mảng-và-chuỗi-ký-tự }
 
 #### Mảng độ dài động: Kiểu Vector trong thư viện chuẩn
 
@@ -353,7 +353,7 @@ int main() {
 
 Cách truy cập phần tử mảng trong C++ tương tự Pascal, nhưng có một điểm khác biệt rất quan trọng: phần tử đầu tiên của mảng là `a[0]`, trong khi ở Pascal có thể tự chỉ định chỉ số bắt đầu.
 
-#### Chuỗi ký tự: Kiểu String trong thư viện chuẩn
+#### String: Kiểu String trong thư viện chuẩn { #chuỗi-ký-tự-kiểu-string-trong-thư-viện-chuẩn }
 
 Vui lòng tham khảo nội dung tại trang [string](csl/string.md).
 
@@ -662,7 +662,7 @@ Trong thư viện chuẩn C++, `<algorithm>` có rất nhiều hàm hữu ích n
 
 Ngoài ra còn có các container STL, như mảng, vector (mảng có kích thước thay đổi được), hàng đợi, ngăn xếp,… đi kèm rất nhiều hàm. Vui lòng tham khảo trang [Giới thiệu container STL](csl/container.md).
 
-Nếu cần tìm các hàm thao tác với chuỗi ký tự, xem tại
+Nếu cần tìm các hàm thao tác với string, xem tại
 
 -   [std::basic\_string - cppreference.com](https://zh.cppreference.com/w/cpp/string/basic_string)
 -   [`<string>`- C++ Reference](https://www.cplusplus.com/reference/string/)
@@ -689,7 +689,7 @@ Con trỏ trong C/C++ là thứ rất linh hoạt, bạn có thể tham khảo t
 
 Viết đến đây, nhiều bạn sẽ thấy bài viết này chẳng "cấp cứu" chút nào cả, còn rất nhiều thứ chưa được nhắc tới. Điều đó cũng đành chịu thôi.
 
-Dù mục đích là để cấp cứu, nhưng nhiều nội dung như làm sao chuyển chuỗi ký tự thành số, làm sao tìm kiếm ký tự trong chuỗi,… đều không phù hợp với một bài viết cấp cứu ngắn gọn súc tích; nếu viết hết những thứ đó ra thì thành giáo trình nhập môn C++ mất rồi, vì vậy hãy tận dụng tối đa Wiki này, sổ tay tham khảo và công cụ tìm kiếm.
+Dù mục đích là để cấp cứu, nhưng nhiều nội dung như làm sao chuyển string thành số, làm sao tìm kiếm ký tự trong string,… đều không phù hợp với một bài viết cấp cứu ngắn gọn súc tích; nếu viết hết những thứ đó ra thì thành giáo trình nhập môn C++ mất rồi, vì vậy hãy tận dụng tối đa Wiki này, sổ tay tham khảo và công cụ tìm kiếm.
 
 Một điểm cần chỉ rõ là trong các cú pháp C++ được nói ở trên, thực ra có rất nhiều cú pháp bắt nguồn từ ngôn ngữ C, nên đặt tiêu đề thế này sẽ chuẩn hơn — *Bài viết cấp cứu chuyển từ Pascal sang C/C++*.
 

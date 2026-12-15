@@ -138,7 +138,7 @@ Tổng độ phức tạp thời gian của toàn bộ quá trình chia để tr
 
 ## Bài tập luyện tập
 
--   [CF601E A Museum Robbery](https://codeforces.com/problemset/problem/601/E) Chia để trị trên Segment Tree + Quy hoạch động cái túi (Knapsack DP).
+-   [CF601E A Museum Robbery](https://codeforces.com/problemset/problem/601/E) Chia để trị trên Segment Tree + DP Knapsack.
 -   [CF19E Fairy](https://codeforces.com/problemset/problem/19/E) Chia để trị trên Segment Tree + DSU phân loại.
 -   [luogu P5227 \[AHOI2013\] Đồ thị liên thông](https://www.luogu.com.cn/problem/P5227) Chia để trị trên Segment Tree + DSU.
 -   [luogu P4319 Con đường biến đổi](https://www.luogu.com.cn/problem/P4319) Chia để trị trên Segment Tree + Link-Cut Tree (LCT) duy trì MST.

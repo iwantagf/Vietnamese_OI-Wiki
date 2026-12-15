@@ -34,7 +34,7 @@ Các thao tác phổ biến bao gồm kiểm tra tính liên thông giữa hai �
 ### Nhìn lại Heavy-Light Decomposition từ góc độ của LCT
 
 -   Phân rã toàn bộ cây dựa theo kích thước cây con và đánh số lại các đỉnh.
--   Ta thấy sau khi đánh số lại, trên cây hình thành các đoạn liên tiếp ứng với từng chuỗi, và có thể dùng Cây phân đoạn (Segment Tree) để thực hiện các thao tác trên đoạn.
+-   Ta thấy sau khi đánh số lại, trên cây hình thành các đoạn liên tiếp ứng với từng chuỗi, và có thể dùng Segment Tree để thực hiện các thao tác trên đoạn.
 
 ### Chuyển sang bài toán cây động
 
@@ -201,7 +201,7 @@ int Access(int x) {
 
     ![initial tree](images/lct-access-1.svg)
 
--   Cây phụ trợ của nó có thể trông như thế này (tùy cách dựng hình mà cấu trúc LCT có thể khác nhau).
+-   Cây phụ trợ của nó có thể trông như thế này (tùy cách xây dựng mà cấu trúc LCT có thể khác nhau).
 
     ![initial auxtree](images/lct-access-2.svg)
 
@@ -464,7 +464,7 @@ Khi đẩy nhãn xuống, cần chú ý thứ tự: đẩy nhãn nhân xuống t
         }
         if (add[x]) {
           if (ch[x][0])
-            add[ch[x][0]] = (add[x][0] + add[x]) % mod,
+            add[ch[x][0]] = (add[ch[x][0]] + add[x]) % mod,
             val[ch[x][0]] = (val[ch[x][0]] + add[x]) % mod,
             sum[ch[x][0]] = (sum[ch[x][0]] + add[x] * siz[ch[x][0]] % mod) % mod;
           if (ch[x][1])

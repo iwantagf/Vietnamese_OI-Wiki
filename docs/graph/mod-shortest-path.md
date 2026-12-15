@@ -73,7 +73,7 @@ Về mặt cài đặt code, cần chú ý phạm vi của $h$ là $h \leq 2^{63
 ???+ note "[ARC084B Small Multiple](https://atcoder.jp/contests/arc084/tasks/arc084_b)"
     Tóm tắt đề bài: Cho $n$, tìm tổng chữ số nhỏ nhất trong số các bội của $n$ ($1\le n\le 10^5$).
 
-Bài toán này có thể dùng tích chập vòng để tối ưu bài toán ba lô không giới hạn trong thời gian $O(n\log^2 n)$, nhưng ta mong muốn một thuật toán tuyến tính.
+Bài toán này có thể dùng tích chập vòng để tối ưu bài toán Knapsack không giới hạn trong thời gian $O(n\log^2 n)$, nhưng ta mong muốn một thuật toán tuyến tính.
 
 Nhận thấy rằng bất kỳ số nguyên dương nào cũng có thể thu được bằng cách bắt đầu từ $1$, thực hiện các thao tác nhân $10$ và cộng $1$ theo một thứ tự nào đó, trong đó số lần thực hiện thao tác cộng $1$ chính là tổng chữ số của số này. Điều này gợi ý cho ta sử dụng đường đi ngắn nhất.
 
@@ -95,4 +95,4 @@ Mỗi bội của $n$ trong đồ thị này đều tương ứng với một đ
 
 [AGC057D - Sum Avoidance](https://atcoder.jp/contests/agc057/tasks/agc057_d)
 
-[「Vòng loại THUPC 2023」Ba lô](https://loj.ac/p/6872)
+[「Vòng loại THUPC 2023」Túi](https://loj.ac/p/6872)

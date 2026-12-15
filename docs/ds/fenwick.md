@@ -2,7 +2,7 @@ author: HeRaNO, Zhoier, Ir1d, Xeonacid, wangdehu, ouuan, ranwen, ananbaobeichicu
 
 ## Giới thiệu
 
-Cây chỉ số nhị phân (Fenwick Tree / BIT) là một cấu trúc dữ liệu có lượng mã nguồn nhỏ, hỗ trợ **cập nhật điểm** và **truy vấn đoạn**.
+Fenwick Tree (BIT) là một cấu trúc dữ liệu có lượng mã nguồn nhỏ, hỗ trợ **cập nhật điểm** và **truy vấn đoạn**.
 
 ??? note "«Cập nhật điểm» và «Truy vấn đoạn» là gì?"
     Giả sử có bài toán như sau:
@@ -33,11 +33,11 @@ Cần lưu ý rằng:
     -   Có thể dùng hai Fenwick Tree để xử lý giá trị lớn nhất/nhỏ nhất trên đoạn, xem [Efficient Range Minimum Queries using Binary Indexed Trees](http://history.ioinformatics.org/oi/files/volume9.pdf#page=41).
     -   Trang này cũng sẽ giới thiệu một dạng Fenwick Tree mở rộng với độ phức tạp thời gian $\Theta(\log^2n)$ hỗ trợ truy vấn các thông tin không có phép toán nghịch đảo.
 
-Thực tế, tập hợp các bài toán mà Fenwick Tree giải được là tập con của các bài toán mà Cây phân đoạn (Segment Tree) giải được: những gì Fenwick Tree làm được thì Segment Tree chắc chắn làm được; những gì Segment Tree làm được thì Fenwick Tree chưa chắc làm được. Tuy nhiên, code của Fenwick Tree ngắn hơn Segment Tree rất nhiều và hằng số thời gian cũng nhỏ hơn, nên vẫn rất đáng để học.
+Thực tế, tập hợp các bài toán mà Fenwick Tree giải được là tập con của các bài toán mà Segment Tree giải được: những gì Fenwick Tree làm được thì Segment Tree chắc chắn làm được; những gì Segment Tree làm được thì Fenwick Tree chưa chắc làm được. Tuy nhiên, code của Fenwick Tree ngắn hơn Segment Tree rất nhiều và hằng số thời gian cũng nhỏ hơn, nên vẫn rất đáng để học.
 
 Đôi khi, với sự hỗ trợ của mảng hiệu (Difference Array) và mảng phụ trợ, Fenwick Tree còn có thể giải được các bài toán mạnh hơn như **cộng đoạn, truy vấn điểm** và **cộng đoạn, truy vấn tổng đoạn**.
 
-## Cây chỉ số nhị phân (Fenwick Tree)
+## Fenwick Tree { #cây-chỉ-số-nhị-phân-fenwick-tree }
 
 ### Cảm nhận ban đầu
 
@@ -703,7 +703,7 @@ Bài toán này có thể rời rạc hóa: nếu miền giá trị của dãy g
 
 Cách làm này có độ phức tạp thời gian là $\Theta(\log^2n)$.
 
-Hãy xét việc dùng nâng nhị phân (Binary Lifting) để thay thế tìm kiếm nhị phân.
+Hãy xét việc dùng Binary Lifting để thay thế tìm kiếm nhị phân.
 
 Đặt $x = 0$, $\mathrm{sum} = 0$, duyệt $i$ từ $\log_2n$ giảm dần về $0$:
 

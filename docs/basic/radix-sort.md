@@ -25,7 +25,7 @@ Giả sử phần tử có $k$ khóa, đối với hai phần tử $a$ và $b$, 
 Ví dụ:
 
 -   Nếu so sánh các số tự nhiên, căn lề các số tự nhiên theo hàng đơn vị rồi điền thêm chữ số $0$ ở các hàng cao hơn, thì chữ số thứ $i$ tính từ trái sang phải của một số có thể đóng vai trò là khóa thứ $i$.
--   Nếu so sánh các xâu ký tự theo thứ tự từ điển, thì ký tự thứ $i$ tính từ trái sang phải của một xâu có thể đóng vai trò là khóa thứ $i$.
+-   Nếu so sánh các string theo thứ tự từ điển, thì ký tự thứ $i$ tính từ trái sang phải của một string có thể đóng vai trò là khóa thứ $i$.
 -   Phương pháp so sánh mặc định của `std::pair` và `std::tuple` có sẵn trong C++ giống hệt như mô tả ở trên.
 
 ## Sắp xếp cơ số MSD
@@ -53,7 +53,7 @@ Dưới đây là sắp xếp cơ số MSD dạng đệ quy, xử lý tối đa 
     --8<-- "docs/basic/code/radix-sort/radix-sort_1.cpp:core"
     ```
 
-#### Sắp xếp xâu ký tự
+#### Sắp xếp string { #sắp-xếp-xâu-ký-tự }
 
 Dưới đây là sắp xếp cơ số MSD dạng đệ quy, sắp xếp các `std::string` chỉ chứa chữ cái tiếng Anh viết thường theo thứ tự từ điển:
 
@@ -62,7 +62,7 @@ Dưới đây là sắp xếp cơ số MSD dạng đệ quy, sắp xếp các `s
     --8<-- "docs/basic/code/radix-sort/radix-sort_2.cpp:core"
     ```
 
-Do phép so sánh hai xâu ký tự rất dễ chạm tới độ phức tạp tuyến tính $O(n)$, nên trong bài toán sắp xếp xâu ký tự, sắp xếp cơ số MSD vượt trội hơn đa số các thuật toán sắp xếp dựa trên so sánh cả về độ phức tạp thời gian lẫn thời gian chạy thực tế.
+Do phép so sánh hai string rất dễ chạm tới độ phức tạp tuyến tính $O(n)$, nên trong bài toán sắp xếp string, sắp xếp cơ số MSD vượt trội hơn đa số các thuật toán sắp xếp dựa trên so sánh cả về độ phức tạp thời gian lẫn thời gian chạy thực tế.
 
 ### Mối quan hệ với sắp xếp theo thùng (Bucket sort)
 

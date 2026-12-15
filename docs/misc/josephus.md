@@ -8,13 +8,13 @@ Bài toán kinh điển này được Josephus đề xuất vào thế kỷ th�
 
 ## Quá trình giải
 
-### Thuật toán ngây thơ
+### Thuật toán naive { #thuật-toán-ngây-thơ }
 
-Thuật toán ngây thơ nhất không gì khác ngoài việc duyệt trực tiếp. Dùng một danh sách liên kết vòng để mô phỏng quá trình xóa, lặp lại $n-1$ lần để thu được đáp án. Độ phức tạp $\Theta (n^2)$.
+Thuật toán naive nhất không gì khác ngoài việc duyệt trực tiếp. Dùng một danh sách liên kết vòng để mô phỏng quá trình xóa, lặp lại $n-1$ lần để thu được đáp án. Độ phức tạp $\Theta (n^2)$.
 
 ### Tối ưu hóa đơn giản
 
-Quá trình tìm người tiếp theo có thể được tối ưu hóa bằng Cây phân đoạn (Segment Tree). Cụ thể, tạo một Cây phân đoạn trên $0,1,\cdots, n-1$, sau đó lưu trữ số lượng người còn lại trong đoạn. Việc tìm vị trí người hiện tại và người thứ $k$ tiếp theo có thể thực hiện bằng tìm kiếm nhị phân trên Cây phân đoạn.
+Quá trình tìm người tiếp theo có thể được tối ưu hóa bằng Segment Tree. Cụ thể, tạo một Segment Tree trên $0,1,\cdots, n-1$, sau đó lưu trữ số lượng người còn lại trong đoạn. Việc tìm vị trí người hiện tại và người thứ $k$ tiếp theo có thể thực hiện bằng tìm kiếm nhị phân trên Segment Tree.
 
 ### Thuật toán tuyến tính
 

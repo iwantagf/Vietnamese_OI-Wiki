@@ -1,6 +1,6 @@
 ## Giới thiệu
 
-Pairing Heap (đống ghép cặp) là một cấu trúc dữ liệu hỗ trợ các thao tác như chèn, truy vấn/xóa phần tử nhỏ nhất, hợp nhất, thay đổi giá trị phần tử, v.v., thuộc loại đống có thể hợp nhất (mergeable heap). Cấu trúc này có ưu điểm là tốc độ nhanh và cấu trúc đơn giản, nhưng do độ phức tạp của nó là độ phức tạp khấu hao (amortized complexity) dựa trên phân tích thế năng nên không thể làm bền bỉ (persistent).
+Pairing Heap (đống ghép cặp) là một cấu trúc dữ liệu hỗ trợ các thao tác như chèn, truy vấn/xóa phần tử nhỏ nhất, hợp nhất, thay đổi giá trị phần tử, v.v., thuộc loại đống có thể hợp nhất (mergeable heap). Cấu trúc này có ưu điểm là tốc độ nhanh và cấu trúc đơn giản, nhưng do độ phức tạp của nó là độ phức tạp khấu hao (amortized complexity) dựa trên phân tích thế năng nên không thể làm persistent.
 
 ## Định nghĩa
 

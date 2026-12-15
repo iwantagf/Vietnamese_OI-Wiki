@@ -14,7 +14,7 @@ Một thuật toán có tính ổn định sẽ giữ nguyên thứ tự tương
 
 Sắp xếp theo cơ số (Radix Sort), sắp xếp đếm (Counting Sort), sắp xếp chèn (Insertion Sort), sắp xếp nổi bọt (Bubble Sort), sắp xếp trộn (Merge Sort) là các thuật toán sắp xếp ổn định.
 
-Sắp xếp chọn (Selection Sort), sắp xếp vun đống (Heap Sort), sắp xếp nhanh (Quick Sort), sắp xếp Shell (Shell Sort) không phải là thuật toán sắp xếp ổn định.
+Sắp xếp chọn (Selection Sort), Heap Sort, sắp xếp nhanh (Quick Sort), sắp xếp Shell (Shell Sort) không phải là thuật toán sắp xếp ổn định.
 
 ### Độ phức tạp thời gian
 

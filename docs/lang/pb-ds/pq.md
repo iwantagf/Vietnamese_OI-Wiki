@@ -62,7 +62,7 @@ Tag được sử dụng quyết định độ phức tạp thời gian của t�
 | `binary_heap_tag`      | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | $\Theta(n)$                                  | $\Theta(n)$                                  | $\Theta(n)$       |
 | `binomial_heap_tag`    | Tệ nhất $\Theta(\log(n))$ Khấu hao $O(1)$     | $\Theta(\log(n))$                            | $\Theta(\log(n))$                            | $\Theta(\log(n))$                            | $\Theta(\log(n))$ |
 | `rc_binomial_heap_tag` | $O(1)$                                       | $\Theta(\log(n))$                            | $\Theta(\log(n))$                            | $\Theta(\log(n))$                            | $\Theta(\log(n))$ |
-| `thin_heap_tag`        | $O(1)$                                       | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(n)$ Khấu hao $O(1)$           | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | $\Theta(n)$       |
+| `thin_heap_tag`        | $O(1)$                                       | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(\log(n))$ Khấu hao $O(1)$     | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | $\Theta(n)$       |
 
 ## Ví dụ
 

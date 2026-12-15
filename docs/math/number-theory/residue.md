@@ -224,7 +224,7 @@ Việc dùng căn đơn vị bậc $k$ để sinh ra toàn bộ các căn bậc 
 
 Cuối cùng, bài viết này thảo luận về cách tìm căn bậc $k$. Với trường hợp $k=2$, có [rất nhiều thuật toán hiệu quả](./quad-residue.md#khai-căn-bậc-hai-theo-modulo) để thực hiện phép khai căn bậc hai theo modulo. Tuy nhiên, với $k$ tổng quát, chưa có thuật toán thời gian đa thức nào được biết đến. Mục này sẽ giới thiệu hai thuật toán phổ biến, lần lượt có thể tìm một căn bậc $k$ trong thời gian $O(m^{1/2})$ và $O(m^{1/4+\varepsilon})$. Nhờ Định lý thặng dư Trung Hoa luôn có thể quy bài toán về trường hợp modulo lũy thừa số nguyên tố, do đó mục này chủ yếu thảo luận cách giải cho trường hợp modulo lũy thừa số nguyên tố.
 
-### Thuật toán ngây thơ
+### Thuật toán naive { #thuật-toán-ngây-thơ }
 
 [Phân tích](#tính-chất) về tính chất của thặng dư bậc $k$ ở phần trước thực chất đã chỉ ra một phương pháp giải căn bậc $k$ dưới modulo lũy thừa số nguyên tố. Nói chính xác, phần trước giải quyết trường hợp số bị khai căn $a$ và modulo $m$ nguyên tố cùng nhau. Quy trình thuật toán được tóm tắt như sau:
 
@@ -414,7 +414,7 @@ $$
 Cài đặt tham khảo tìm toàn bộ căn bậc $k$ dưới một modulo bất kỳ như sau:
 
 ??? example "Mã nguồn tham khảo bài toán mẫu [Luogu P5668【模板】N 次剩余](https://www.luogu.com.cn/problem/P5668)"
-    === "Thuật toán ngây thơ"
+    === "Thuật toán naive"
         ```cpp
         --8<-- "docs/math/code/residue/bsgs.cpp"
         ```

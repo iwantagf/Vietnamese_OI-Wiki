@@ -67,9 +67,9 @@ final double PI = 3.1415926;
 int[] ary = new int[10];
 ```
 
-### Chuỗi (String)
+### String { #chuỗi-string }
 
--   Chuỗi là một lớp (class) được tích hợp sẵn trong Java.
+-   Kiểu String là một lớp (class) được tích hợp sẵn trong Java.
 
 ```java
 // Cách đơn giản nhất để khởi tạo một biến chuỗi như sau
@@ -124,7 +124,7 @@ Có thể xuất biến theo định dạng.
 | Ký hiệu |    Ý nghĩa     |
 | :-----: | :------------: |
 |  `%f`   |  Kiểu số thực  |
-|  `%s`   |   Kiểu chuỗi   |
+|  `%s`   |   Kiểu string   |
 |  `%d`   | Kiểu số nguyên |
 |  `%c`   |   Kiểu ký tự   |
 

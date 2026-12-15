@@ -405,7 +405,7 @@ double binary_search_eps(double L, double R) {  // Cài đặt theo eps
     Mirko rất quan tâm đến việc bảo vệ sinh thái, nên anh ta sẽ không chặt quá nhiều gỗ. Đây chính là lý do anh ta đặt lưỡi cưa của máy đốn gỗ ở mức cao nhất có thể. Nhiệm vụ của bạn là giúp Mirko tìm ra chiều cao nguyên lớn nhất $H$ của lưỡi cưa sao cho anh ta có thể thu được ít nhất $M$ mét gỗ. Tức là, nếu nâng lưỡi cưa cao thêm $1$ mét nữa, anh ta sẽ không thu được đủ $M$ mét gỗ.
 
 ??? note "Hướng giải quyết"
-    Chúng ta có thể duyệt đáp án từ $0$ đến $10^9$, nhưng cách viết ngây thơ này chắc chắn không thể đạt điểm tối đa, vì duyệt từ $0$ đến $10^9$ quá tốn thời gian. Có thể tìm kiếm nhị phân các đáp án ứng viên trong $[0,~10^9]$, và kiểm tra tính khả thi của đáp án ứng viên (thường dùng phương pháp tham lam). **Đây chính là chặt nhị phân kết quả.**
+    Chúng ta có thể duyệt đáp án từ $0$ đến $10^9$, nhưng cách viết naive này chắc chắn không thể đạt điểm tối đa, vì duyệt từ $0$ đến $10^9$ quá tốn thời gian. Có thể tìm kiếm nhị phân các đáp án ứng viên trong $[0,~10^9]$, và kiểm tra tính khả thi của đáp án ứng viên (thường dùng phương pháp tham lam). **Đây chính là chặt nhị phân kết quả.**
 
 ??? note "Code tham khảo"
     ```cpp

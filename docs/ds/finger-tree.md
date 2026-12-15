@@ -57,7 +57,7 @@ Tầng trên cùng có các phần tử kiểu $a$, tầng kế tiếp có các 
 
 ### Thao tác hàng đợi hai đầu (Deque)
 
-Finger Tree cũng có thể dùng để tạo hàng đợi hai đầu (deque) hiệu quả. Dù cấu trúc có bền bỉ (persistent) hay không, mọi thao tác đều chỉ mất thời gian khấu hao `Θ(1)`. Nó có thể được xem như một sự mở rộng của hàng đợi hai đầu ngầm định (implicit deque)[^okasaki1999purely]:
+Finger Tree cũng có thể dùng để tạo hàng đợi hai đầu (deque) hiệu quả. Dù cấu trúc có persistent hay không, mọi thao tác đều chỉ mất thời gian khấu hao `Θ(1)`. Nó có thể được xem như một sự mở rộng của hàng đợi hai đầu ngầm định (implicit deque)[^okasaki1999purely]:
 
 1.  Thay thế các cặp (pair) bằng nút 2-3 mang lại đủ sự linh hoạt để hỗ trợ nối (concatenation) hiệu quả. (Để duy trì các thao tác deque trong thời gian hằng số, phải mở rộng Digit lên tối đa bốn phần tử.)
 2.  Chú thích các nút trong bằng monoid cho phép thực hiện phép tách (split) hiệu quả.
@@ -89,7 +89,7 @@ Finger Tree cung cấp khả năng truy cập vào các «ngón tay» (lá) củ
 
 Finger Tree có thể được dùng để xây dựng các loại cây khác. Ví dụ, gắn nhãn nút trong bằng độ ưu tiên nhỏ nhất của các nút con sẽ tạo ra hàng đợi ưu tiên; gắn nhãn nút bằng số lượng lá trong các nút con sẽ tạo ra danh sách/mảng đánh chỉ số. Các ứng dụng khác bao gồm dãy truy cập ngẫu nhiên (như đã nêu trên), dãy có thứ tự và cây khoảng (interval tree).
 
-Finger Tree có thể cung cấp các thao tác đẩy (push), đảo ngược (reverse), lấy ra (pop) trong thời gian trung bình $O(1)$, nối (append) và tách (split) trong $O(\log n)$; đồng thời có thể thích ứng cho dãy đánh chỉ số hoặc dãy đã sắp xếp. Cũng như mọi cấu trúc dữ liệu hàm, về bản chất nó là cấu trúc bền bỉ (persistent); nghĩa là các phiên bản cũ của cây luôn được giữ lại.
+Finger Tree có thể cung cấp các thao tác đẩy (push), đảo ngược (reverse), lấy ra (pop) trong thời gian trung bình $O(1)$, nối (append) và tách (split) trong $O(\log n)$; đồng thời có thể thích ứng cho dãy đánh chỉ số hoặc dãy đã sắp xếp. Cũng như mọi cấu trúc dữ liệu hàm, về bản chất nó là cấu trúc persistent; nghĩa là các phiên bản cũ của cây luôn được giữ lại.
 
 Về mặt cài đặt, `Seq` cho dãy hữu hạn trong thư viện chuẩn của Haskell sử dụng Finger Tree 2-3 ([Data.Sequence](https://hackage.haskell.org/package/containers-0.6.5.1/docs/Data-Sequence.html)), và mô-đun `BatFingerTree` trong OCaml ([cài đặt](https://ocaml-batteries-team.github.io/batteries-included/hdoc2/BatFingerTree.html)) cũng sử dụng cấu trúc dữ liệu Finger Tree tổng quát. Finger Tree có thể được cài đặt có hoặc không có đánh giá lười (lazy evaluation), nhưng đánh giá lười cho phép cài đặt đơn giản hơn.
 

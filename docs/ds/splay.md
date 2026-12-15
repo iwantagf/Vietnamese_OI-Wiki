@@ -373,7 +373,7 @@ Cuối phần này, xin đưa ra cài đặt tham khảo cho bài toán mẫu [C
 
 ## Thao tác trên dãy
 
-Cây Splay cũng có thể được áp dụng trên dãy số để duy trì thông tin trên đoạn. So với Cây phân đoạn (Segment Tree), cây Splay có hằng số lớn hơn, nhưng lại hỗ trợ các thao tác trên dãy phức tạp hơn như đảo ngược đoạn, v.v. Như đã đề cập ở trên, cây Splay cũng hỗ trợ thao tác tách và gộp nên có thể mô phỏng [treap không xoay](./treap.md#treap-không-xoay) để thực hiện các thao tác trên đoạn, phần này xin không đi sâu thêm. Mục này chủ yếu trình bày phương pháp cài đặt thao tác trên đoạn dựa trên thao tác splay.
+Cây Splay cũng có thể được áp dụng trên dãy số để duy trì thông tin trên đoạn. So với Segment Tree, cây Splay có hằng số lớn hơn, nhưng lại hỗ trợ các thao tác trên dãy phức tạp hơn như đảo ngược đoạn, v.v. Như đã đề cập ở trên, cây Splay cũng hỗ trợ thao tác tách và gộp nên có thể mô phỏng [treap không xoay](./treap.md#treap-không-xoay) để thực hiện các thao tác trên đoạn, phần này xin không đi sâu thêm. Mục này chủ yếu trình bày phương pháp cài đặt thao tác trên đoạn dựa trên thao tác splay.
 
 Cây Splay được dựng từ một dãy số có các tính chất sau:
 
@@ -402,35 +402,35 @@ Lấy thao tác đảo ngược đoạn làm ví dụ để hiểu rõ phương 
 
 -   Đầu tiên đưa nút $L-1$ lên làm nút gốc, sau đó trong cây con phải của nó, đưa nút $R+1$ lên làm gốc của cây con phải;
 -   Lúc này, gọi $x$ là con trái của con phải của nút gốc, khi đó cây con có gốc tại $x$ sẽ tương ứng chính xác với đoạn $[L,R]$;
--   Thực hiện thao tác đối với đoạn $[L,R]$ tại nút $x$ và đánh dấu nhãn lười (lazy tag);
--   Đẩy nhãn lười tại $x$ xuống một lần, sau đó dùng thao tác splay đưa $x$ lên nút gốc.
+-   Thực hiện thao tác đối với đoạn $[L,R]$ tại nút $x$ và đánh dấu lazy tag;
+-   Đẩy lazy tag tại $x$ xuống một lần, sau đó dùng thao tác splay đưa $x$ lên nút gốc.
 
-Thao tác cần thiết ở bước đầu tiên chính là thao tác "Truy cập theo thứ hạng" trong phần thao tác cây cân bằng ở trên, vì chỉ số của phần tử chính là thứ hạng của nó. Do liên quan đến việc quản lý nhãn lười, cách cài đặt của nó hơi khác một chút so với phần trên.
+Thao tác cần thiết ở bước đầu tiên chính là thao tác "Truy cập theo thứ hạng" trong phần thao tác cây cân bằng ở trên, vì chỉ số của phần tử chính là thứ hạng của nó. Do liên quan đến việc quản lý lazy tag, cách cài đặt của nó hơi khác một chút so với phần trên.
 
 ???+ example "Cài đặt tham khảo"
     ```cpp
     --8<-- "docs/ds/code/splay/splay-2.cpp:reverse"
     ```
 
-Thao tác splay ở bước cuối cùng không phải để đảm bảo độ phức tạp đúng, mà là để cập nhật thông tin nút. Vì thao tác splay có động đến con trái và con phải của nút $x$, nên cần đẩy nhãn lười tại nút $x$ xuống một lần trước. Tất nhiên, chỉ riêng đối với thao tác đảo ngược đoạn, việc đảo ngược một đoạn con không gây ảnh hưởng đến các nút tổ tiên, nên lược bỏ bước này cũng vẫn đúng. Cài đặt ở đây giữ lại hai dòng đó là nhằm minh họa phương pháp thao tác trong trường hợp tổng quát.
+Thao tác splay ở bước cuối cùng không phải để đảm bảo độ phức tạp đúng, mà là để cập nhật thông tin nút. Vì thao tác splay có động đến con trái và con phải của nút $x$, nên cần đẩy lazy tag tại nút $x$ xuống một lần trước. Tất nhiên, chỉ riêng đối với thao tác đảo ngược đoạn, việc đảo ngược một đoạn con không gây ảnh hưởng đến các nút tổ tiên, nên lược bỏ bước này cũng vẫn đúng. Cài đặt ở đây giữ lại hai dòng đó là nhằm minh họa phương pháp thao tác trong trường hợp tổng quát.
 
-### Quản lý nhãn lười
+### Quản lý lazy tag { #quản-lý-nhãn-lười }
 
-Đầu tiên, cần các hàm bổ trợ `lazy_reverse(x)` và `push_down(x)`. Hàm đầu dùng để hoán đổi nút con trái/phải và cập nhật nhãn lười; hàm sau dùng để đẩy nhãn lười xuống dưới.
+Đầu tiên, cần các hàm bổ trợ `lazy_reverse(x)` và `push_down(x)`. Hàm đầu dùng để hoán đổi nút con trái/phải và cập nhật lazy tag; hàm sau dùng để đẩy lazy tag xuống dưới.
 
 ???+ example "Cài đặt tham khảo"
     ```cpp
     --8<-- "docs/ds/code/splay/splay-2.cpp:push-down"
     ```
 
-Sau đó, chỉ cần đẩy nhãn lười xuống mỗi khi đi xuống qua một nút. Thao tác mà bài toán mẫu yêu cầu khá đơn giản, chỉ có thao tác tìm kiếm theo thứ hạng (tức `loc`) có liên quan đến việc đi xuống truy cập nút. Lưu ý rằng cần đẩy nhãn lười xuống **trước** mỗi lần hàm truy cập vào một nút mới.
+Sau đó, chỉ cần đẩy lazy tag xuống mỗi khi đi xuống qua một nút. Thao tác mà bài toán mẫu yêu cầu khá đơn giản, chỉ có thao tác tìm kiếm theo thứ hạng (tức `loc`) có liên quan đến việc đi xuống truy cập nút. Lưu ý rằng cần đẩy lazy tag xuống **trước** mỗi lần hàm truy cập vào một nút mới.
 
 ???+ example "Cài đặt tham khảo"
     ```cpp
     --8<-- "docs/ds/code/splay/splay-2.cpp:push-down-lazy"
     ```
 
-Khi đi xuống truy cập nút ta đã gỡ bỏ toàn bộ nhãn lười dọc đường đi, nên khi thao tác splay đưa nút lên sẽ không cần xử lý nhãn lười nữa. Tuy nhiên, nút vừa thực hiện thao tác trên đoạn cần được xử lý cẩn thận: nó cũng nằm trên đường đi splay, nhưng có thể đang tồn tại nhãn lười chưa được đẩy xuống, cần đẩy xuống trước rồi mới thực hiện thao tác splay, đúng như đã trình bày ở trên.
+Khi đi xuống truy cập nút ta đã gỡ bỏ toàn bộ lazy tag dọc đường đi, nên khi thao tác splay đưa nút lên sẽ không cần xử lý lazy tag nữa. Tuy nhiên, nút vừa thực hiện thao tác trên đoạn cần được xử lý cẩn thận: nó cũng nằm trên đường đi splay, nhưng có thể đang tồn tại lazy tag chưa được đẩy xuống, cần đẩy xuống trước rồi mới thực hiện thao tác splay, đúng như đã trình bày ở trên.
 
 ### Cài đặt tham khảo
 
