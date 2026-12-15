@@ -7,7 +7,8 @@
 using namespace std;
 
 // --8<-- [start:sort]
-// Tham số template T biểu thị kiểu phần tử, kiểu này cần định nghĩa phép toán nhỏ hơn (<)
+// Tham số template T biểu thị kiểu phần tử, kiểu này cần định nghĩa phép toán
+// nhỏ hơn (<)
 template <typename T>
 // arr là mảng cần sắp xếp, len là độ dài mảng
 void quick_sort(T arr[], const int len) {
@@ -19,7 +20,8 @@ void quick_sort(T arr[], const int len) {
   // arr[k, len): lưu các phần tử lớn hơn pivot
   int i = 0, j = 0, k = len;
   // Thực hiện một lượt Quick Sort 3 đường, chia dãy thành:
-  // Các phần tử nhỏ hơn pivot | Các phần tử bằng pivot | Các phần tử lớn hơn pivot
+  // Các phần tử nhỏ hơn pivot | Các phần tử bằng pivot | Các phần tử lớn hơn
+  // pivot
   while (i < k) {
     if (arr[i] < pivot)
       swap(arr[i++], arr[j++]);

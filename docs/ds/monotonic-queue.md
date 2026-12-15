@@ -53,16 +53,16 @@ Dãy ban đầu là:
 
 Vì chúng ta luôn phải duy trì hàng đợi để đảm bảo tính chất **tăng dần** của nó, nên các bước sau sẽ diễn ra: (giả sử $k = 3$)
 
-| Thao tác                                                              | Trạng thái hàng đợi |
-| --------------------------------------------------------------------- | ------------------- |
-| 1 vào hàng đợi                                                        | `{1}`               |
-| 3 lớn hơn 1, 3 vào hàng đợi                                           | `{1 3}`             |
+| Thao tác                                                                | Trạng thái hàng đợi |
+| ----------------------------------------------------------------------- | ------------------- |
+| 1 vào hàng đợi                                                          | `{1}`               |
+| 3 lớn hơn 1, 3 vào hàng đợi                                             | `{1 3}`             |
 | -1 nhỏ hơn mọi phần tử trong hàng đợi, nên làm rỗng hàng đợi rồi -1 vào | `{-1}`              |
 | -3 nhỏ hơn mọi phần tử trong hàng đợi, nên làm rỗng hàng đợi rồi -3 vào | `{-3}`              |
-| 5 lớn hơn -3, vào thẳng hàng đợi                                      | `{-3 5}`            |
-| 3 nhỏ hơn 5, 5 ra khỏi hàng đợi, 3 vào hàng đợi                       | `{-3 3}`            |
-| -3 đã nằm ngoài cửa sổ, nên -3 ra khỏi hàng đợi; 6 lớn hơn 3, 6 vào   | `{3 6}`             |
-| 7 lớn hơn 6, 7 vào hàng đợi                                           | `{3 6 7}`           |
+| 5 lớn hơn -3, vào thẳng hàng đợi                                        | `{-3 5}`            |
+| 3 nhỏ hơn 5, 5 ra khỏi hàng đợi, 3 vào hàng đợi                         | `{-3 3}`            |
+| -3 đã nằm ngoài cửa sổ, nên -3 ra khỏi hàng đợi; 6 lớn hơn 3, 6 vào     | `{3 6}`             |
+| 7 lớn hơn 6, 7 vào hàng đợi                                             | `{3 6 7}`           |
 
 ???+ note "Mã nguồn tham khảo cho bài tập ví dụ"
     ```cpp

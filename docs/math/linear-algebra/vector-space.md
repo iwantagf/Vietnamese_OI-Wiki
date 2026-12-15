@@ -288,14 +288,14 @@ Thì $\sigma$ được gọi là **ánh xạ đẳng cấu** từ $V$ vào $V'$,
 
 Lấy không gian Euclid ba chiều quen thuộc nhất làm ví dụ, sự tương ứng của một số khái niệm liên quan trong không gian tuyến tính được thể hiện trong bảng sau:
 
-| Không gian Euclid ba chiều | Không gian tuyến tính            |
-| -------------------------- | -------------------------------- |
-| Vectơ                      | Vectơ                            |
-| Vuông góc                  | Trực giao (tức tích vô hướng $=0$) |
-| Ba vectơ cộng tuyến/đồng phẳng | $k$ vectơ phụ thuộc tuyến tính |
-| Ba vectơ không đồng phẳng  | $k$ vectơ độc lập tuyến tính     |
-| Vectơ cơ sở                | [Cơ sở tuyến tính](./basis.md)   |
-| Số chiều của không gian    | Số chiều của không gian          |
+| Không gian Euclid ba chiều     | Không gian tuyến tính              |
+| ------------------------------ | ---------------------------------- |
+| Vectơ                          | Vectơ                              |
+| Vuông góc                      | Trực giao (tức tích vô hướng $=0$) |
+| Ba vectơ cộng tuyến/đồng phẳng | $k$ vectơ phụ thuộc tuyến tính     |
+| Ba vectơ không đồng phẳng      | $k$ vectơ độc lập tuyến tính       |
+| Vectơ cơ sở                    | [Cơ sở tuyến tính](./basis.md)     |
+| Số chiều của không gian        | Số chiều của không gian            |
 
 ## Ứng dụng
 

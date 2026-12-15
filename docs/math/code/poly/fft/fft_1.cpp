@@ -34,8 +34,9 @@ void change(Complex y[], int len) {
   int i, j, k;
   for (int i = 1, j = len / 2; i < len - 1; i++) {
     if (i < j) swap(y[i], y[j]);
-    // Hoán đổi các phần tử có chỉ số đảo ngược nhau, i<j đảm bảo chỉ đổi một lần
-    // i tăng 1 bình thường, j tăng 1 kiểu đảo ngược, luôn giữ i và j đảo ngược nhau
+    // Hoán đổi các phần tử có chỉ số đảo ngược nhau, i<j đảm bảo chỉ đổi một
+    // lần i tăng 1 bình thường, j tăng 1 kiểu đảo ngược, luôn giữ i và j đảo
+    // ngược nhau
     k = len / 2;
     while (j >= k) {
       j = j - k;

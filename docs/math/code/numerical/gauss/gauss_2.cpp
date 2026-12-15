@@ -17,7 +17,8 @@ std::vector<bool> GaussJordanElimination(int n, int m) {
     for (int j = 1; j <= m; j++)
       if (i != j && matrix[j].test(i)) matrix[j] ^= matrix[i];
   }
-  // Các hàng còn lại có hệ số đều bằng 0; nếu hạng tử tự do bằng 1 thì vô nghiệm
+  // Các hàng còn lại có hệ số đều bằng 0; nếu hạng tử tự do bằng 1 thì vô
+  // nghiệm
   for (int i = n + 1; i <= m; i++)
     if (matrix[i].test(0)) return std::vector<bool>(0);
   std::vector<bool> ans(n + 1);

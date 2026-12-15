@@ -16,24 +16,24 @@ Hàm Boolean $n$ ngôi cũng có thể được biểu diễn bằng một **cô
 
 Dưới đây là một số hàm Boolean phổ biến; chúng ta cũng gọi chung các hàm Boolean này là **liên từ logic** (logical connective) hoặc **toán tử logic** (logical operator):
 
-| Tên gọi (logic toán học)                                     | Tên gọi khác                                     | Ký hiệu                           |
-| ------------------------------------------------------------ | ------------------------------------------------ | --------------------------------- |
-| Hằng đúng (truth, tautology)                                 |                                                  | $\top$                            |
-| Hằng sai (falsity, contradiction)                            |                                                  | $\bot$                            |
-| Mệnh đề                                                      | Chính nó                                         | $A$                               |
-| Phủ định (negation)                                          | Phủ định (NOT)                                   | $\lnot A$                         |
-| Hội (conjunction)                                            | Và (AND)                                         | $A \land B$                       |
-| Tuyển (disjunction)                                          | Hoặc (OR)                                        | $A \lor B$                        |
-| Phủ định của hội (non-conjunction)                           | Và-phủ định (NAND), gạch đứng Sheffer            | $A \bar{\land} B$, $A\uparrow B$  |
-| Phủ định của tuyển (non-disjunction)                         | Hoặc-phủ định (NOR)                              | $A \bar{\lor} B$, $A\downarrow B$ |
-|                                                              | Hoặc loại trừ (Exclusive-OR, XOR)                | $A \oplus B$                      |
-|                                                              | Hoặc-phủ định loại trừ (Exclusive-NOR, XNOR)     | $A \odot B$                       |
-| Kéo theo vật chất (material implication)[^note1]             |                                                  | $A \to B$                         |
-| Không kéo theo vật chất (material nonimplication)[^note1]    |                                                  | $A \nrightarrow B$                |
-| Kéo theo ngược (converse implication)[^note1]                |                                                  | $A \gets B$                       |
-| Không kéo theo ngược (converse nonimplication)[^note1]       |                                                  | $A \nleftarrow B$                 |
-| Hai điều kiện (biconditional), tương đương (equivalence)[^note1][^note2] |                                      | $A \leftrightarrow B$             |
-| Không tương đương (non-equivalence)[^note1][^note3]          |                                                  | $A \nleftrightarrow B$            |
+| Tên gọi (logic toán học)                                                 | Tên gọi khác                                 | Ký hiệu                           |
+| ------------------------------------------------------------------------ | -------------------------------------------- | --------------------------------- |
+| Hằng đúng (truth, tautology)                                             |                                              | $\top$                            |
+| Hằng sai (falsity, contradiction)                                        |                                              | $\bot$                            |
+| Mệnh đề                                                                  | Chính nó                                     | $A$                               |
+| Phủ định (negation)                                                      | Phủ định (NOT)                               | $\lnot A$                         |
+| Hội (conjunction)                                                        | Và (AND)                                     | $A \land B$                       |
+| Tuyển (disjunction)                                                      | Hoặc (OR)                                    | $A \lor B$                        |
+| Phủ định của hội (non-conjunction)                                       | Và-phủ định (NAND), gạch đứng Sheffer        | $A \bar{\land} B$, $A\uparrow B$  |
+| Phủ định của tuyển (non-disjunction)                                     | Hoặc-phủ định (NOR)                          | $A \bar{\lor} B$, $A\downarrow B$ |
+|                                                                          | Hoặc loại trừ (Exclusive-OR, XOR)            | $A \oplus B$                      |
+|                                                                          | Hoặc-phủ định loại trừ (Exclusive-NOR, XNOR) | $A \odot B$                       |
+| Kéo theo vật chất (material implication)[^note1]                         |                                              | $A \to B$                         |
+| Không kéo theo vật chất (material nonimplication)[^note1]                |                                              | $A \nrightarrow B$                |
+| Kéo theo ngược (converse implication)[^note1]                            |                                              | $A \gets B$                       |
+| Không kéo theo ngược (converse nonimplication)[^note1]                   |                                              | $A \nleftarrow B$                 |
+| Hai điều kiện (biconditional), tương đương (equivalence)[^note1][^note2] |                                              | $A \leftrightarrow B$             |
+| Không tương đương (non-equivalence)[^note1][^note3]                      |                                              | $A \nleftrightarrow B$            |
 
 Bảng chân trị tương ứng (từ [Wikipedia](https://commons.wikimedia.org/wiki/File:Logical_connectives_table.svg), có chỉnh sửa nhẹ):
 

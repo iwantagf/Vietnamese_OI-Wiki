@@ -188,7 +188,7 @@ Thứ tự DFS của Suffix Tree chính là Suffix Array. Một cây con của S
 
 ## Bài tập ví dụ
 
-### [Luogu P3804 [Mẫu] Suffix Automaton (SAM)](https://www.luogu.com.cn/problem/P3804)
+### [Luogu P3804 \[Mẫu\] Suffix Automaton (SAM)](https://www.luogu.com.cn/problem/P3804)
 
 Đề bài:
 

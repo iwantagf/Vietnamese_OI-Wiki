@@ -20,7 +20,8 @@ Thuật toán đơn giản nhất là duyệt $[2, \sqrt N]$.
           result.push_back(i);
         }
       }
-      if (N != 1) {  // Chứng tỏ sau khi thực hiện các phép chia, N còn lại một số nguyên tố
+      if (N != 1) {  // Chứng tỏ sau khi thực hiện các phép chia, N còn lại một số
+                     // nguyên tố
         result.push_back(N);
       }
       return result;
@@ -149,7 +150,8 @@ Mỗi lần ta gán $d=\gcd(|x_i-x_j|,N)$, kiểm tra xem $d$ có thỏa mãn $1
     === "C++"
         ```cpp
         ll Pollard_Rho(ll N) {
-          if (N == 4) return 2;  // Vì lúc đầu nhảy hai bước nên cần xử lý riêng trường hợp 4
+          if (N == 4)
+            return 2;  // Vì lúc đầu nhảy hai bước nên cần xử lý riêng trường hợp 4
           ll c = rand() % (N - 1) + 1;
           ll t = f(0, c, N);
           ll r = f(f(0, c, N), c, N);

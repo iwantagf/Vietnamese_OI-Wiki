@@ -15,7 +15,9 @@ int hd[N], tot;
 
 void add(int u, int v) { e[++tot] = {v, hd[u]}, hd[u] = tot; }
 
-void uadd(int u, int v) { add(u, v), add(v, u); }  // Danh sách kề dạng mảng (forward star)
+void uadd(int u, int v) {
+  add(u, v), add(v, u);
+}  // Danh sách kề dạng mảng (forward star)
 
 using ll = long long;
 #define P(x, y) ((ll)min(x, y) * N + (ll)max(x, y))
@@ -32,19 +34,25 @@ struct hash {
     v1[y].push_back(x), v2[y].push_back(0);
     return v2[y].back();
   }
-} re, be;  // Cài đặt bảng băm (hash table) bằng vector vì bài này giới hạn thời gian và bộ nhớ khá chặt
+} re, be;  // Cài đặt bảng băm (hash table) bằng vector vì bài này giới hạn thời
+           // gian và bộ nhớ khá chặt
 
-// re kiểm tra xem có cạnh bội hay không, be đánh dấu cạnh có phải là cầu hay không
+// re kiểm tra xem có cạnh bội hay không, be đánh dấu cạnh có phải là cầu hay
+// không
 
 // #define P(x, y) {min(x, y), max(x, y)}
 // using pii = pair<int, int>;
-// map<pii, int> re, be; // Khi giới hạn không chặt có thể dùng map để cài đặt bảng băm
+// map<pii, int> re, be; // Khi giới hạn không chặt có thể dùng map để cài đặt
+// bảng băm
 
-int dep[N], bz[N], sum[N];  // Lưu độ sâu, giá trị mảng hiệu, tổng mảng hiệu của cây con
-int vis[N], fa[N];          // Đánh dấu đã thăm hay chưa, chỉ số nhóm
+int dep[N], bz[N],
+    sum[N];  // Lưu độ sâu, giá trị mảng hiệu, tổng mảng hiệu của cây con
+int vis[N], fa[N];  // Đánh dấu đã thăm hay chưa, chỉ số nhóm
 
-void dfs(int x, int pre) {  // Tính độ sâu của từng đỉnh và mảng hiệu tại một điểm
-  if (dep[x] < dep[pre]) bz[x]++, bz[pre]--;  // Quay về tổ tiên, cập nhật giá trị mảng hiệu
+void dfs(int x,
+         int pre) {  // Tính độ sâu của từng đỉnh và mảng hiệu tại một điểm
+  if (dep[x] < dep[pre])
+    bz[x]++, bz[pre]--;  // Quay về tổ tiên, cập nhật giá trị mảng hiệu
   if (dep[x]) return;
   dep[x] = dep[pre] + 1;
   for (int i = hd[x]; i; i = e[i].nt) dfs(e[i].to, x);

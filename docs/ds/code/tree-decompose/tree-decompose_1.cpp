@@ -90,7 +90,8 @@ int main() {
 
       while (key[bl[x]] != key[bl[y]]) {
         if (dep[key[bl[x]]] > dep[key[bl[y]]]) {
-          if (x == u) {  // Nếu là lần nhảy đầu tiên thì nhảy trực tiếp lên điểm then chốt
+          if (x == u) {  // Nếu là lần nhảy đầu tiên thì nhảy trực tiếp lên điểm
+                         // then chốt
             while (x != key[bl[u]]) {
               temp[c[x]] = 1;
               x = fa[x];

@@ -6,7 +6,8 @@ namespace trie {
 constexpr int _n = _ * 25;
 int rt[_];
 int ch[_n][2];
-int w[_n];  // `w[o]` chỉ số lượng giá trị (trọng số) trên cạnh nối từ nút `o` đến nút cha của nó.
+int w[_n];  // `w[o]` chỉ số lượng giá trị (trọng số) trên cạnh nối từ nút `o`
+            // đến nút cha của nó.
 int xorv[_n];
 int tot = 0;
 
@@ -42,7 +43,8 @@ void erase(int o, int x, int dp) {
   maintain(o);
 }
 
-void addall(int o) {  // Cộng 1 cho mọi nút bằng cách hoán đổi ch[o][1] và ch[o][0] của mọi nút
+void addall(int o) {  // Cộng 1 cho mọi nút bằng cách hoán đổi ch[o][1] và
+                      // ch[o][0] của mọi nút
   swap(ch[o][1], ch[o][0]);
   if (ch[o][0]) addall(ch[o][0]);
   maintain(o);

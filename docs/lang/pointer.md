@@ -150,7 +150,8 @@ void my_swap(int *a, int *b) {
 int main() {
   int a = 6, b = 10;
   my_swap(&a, &b);
-  // Sau khi gọi, giá trị của biến a trong hàm main trở thành 10, giá trị của biến b trở thành 6
+  // Sau khi gọi, giá trị của biến a trong hàm main trở thành 10, giá trị của
+  // biến b trở thành 6
 }
 ```
 

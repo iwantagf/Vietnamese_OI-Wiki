@@ -53,8 +53,10 @@ Bắt đầu từ tìm kiếm nhị phân thông thường:
       int id, k;  // chỉ số của truy vấn này, giá trị k của truy vấn này
     };
     
-    int ans[N], a[N];  // ans[i] biểu thị đáp án của truy vấn có chỉ số i, a là dãy số ban đầu
-    int val[N], cnt[N];  // sau khi rời rạc hóa, lưu giá trị tương ứng và số lần xuất hiện (giả sử đã xử lý xong)
+    int ans[N], a[N];  // ans[i] biểu thị đáp án của truy vấn có chỉ số i, a là dãy
+                       // số ban đầu
+    int val[N], cnt[N];  // sau khi rời rạc hóa, lưu giá trị tương ứng và số lần
+                         // xuất hiện (giả sử đã xử lý xong)
     
     // Trả về số lượng các số trong dãy ban đầu có giá trị nằm trong [l,r]
     int check(int l, int r) {
@@ -161,15 +163,17 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
     ```cpp
     struct Opt {
       int x, y, k, type, id;
-      // Đối với truy vấn, type = 1, x, y là hai đầu mút trái phải của đoạn, k là tìm số nhỏ thứ k
-      // Đối với sửa đổi, type = 0, x là vị trí sửa đổi, y là giá trị sau khi sửa đổi,
-      // k biểu thị thao tác hiện tại là chèn (1) hay xóa (-1), dùng khi cập nhật Fenwick Tree.
-      // id lưu chỉ số ban đầu của mỗi thao tác, vì thứ tự thao tác sẽ bị xáo trộn khi tìm kiếm nhị phân
+      // Đối với truy vấn, type = 1, x, y là hai đầu mút trái phải của đoạn, k là
+      // tìm số nhỏ thứ k Đối với sửa đổi, type = 0, x là vị trí sửa đổi, y là giá
+      // trị sau khi sửa đổi, k biểu thị thao tác hiện tại là chèn (1) hay xóa (-1),
+      // dùng khi cập nhật Fenwick Tree. id lưu chỉ số ban đầu của mỗi thao tác, vì
+      // thứ tự thao tác sẽ bị xáo trộn khi tìm kiếm nhị phân
     };
     
     Opt q[N], q1[N], q2[N];
     // q là tất cả các thao tác,
-    // Trong quá trình tìm kiếm nhị phân, các thao tác chia sang trái lưu vào q1, chia sang phải lưu vào q2.
+    // Trong quá trình tìm kiếm nhị phân, các thao tác chia sang trái lưu vào q1,
+    // chia sang phải lưu vào q2.
     int ans[N];
     void add(int p, int x);
     int query(int p);  // Các hàm Fenwick Tree, ý nghĩa xem Bài 3
@@ -202,7 +206,8 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
         if (q1[i].type == 0) add(q1[i].x, -q1[i].k);  // Làm rỗng Fenwick Tree
       for (int i = 1; i <= cnt1; i++) q[L + i - 1] = q1[i];
       for (int i = 1; i <= cnt2; i++)
-        q[L + cnt1 + i - 1] = q2[i];  // Gộp các phần tử từ mảng tạm trở lại mảng gốc
+        q[L + cnt1 + i - 1] =
+            q2[i];  // Gộp các phần tử từ mảng tạm trở lại mảng gốc
       solve(l, m, L, L + cnt1 - 1), solve(m + 1, r, L + cnt1, R);
       return;
     }
@@ -250,7 +255,8 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
         return;
       }
       int cnt1 = 0, cnt2 = 0, mid = (ql + qr) >> 1;
-      // Theo dõi tâm chia để trị, coi như các giá trị trong [1,pos] đã được nạp vào Fenwick Tree
+      // Theo dõi tâm chia để trị, coi như các giá trị trong [1,pos] đã được nạp vào
+      // Fenwick Tree
       while (pos <= n - 1 && a[pos + 1].first <= mid)
         add(a[pos + 1].second, 1), ++pos;
       while (pos >= 1 && a[pos].first > mid) add(a[pos].second, -1), --pos;
@@ -325,7 +331,9 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
         return;
       }
       int cnt = 0,
-          mid = ql + ((qr - ql) >> 1);  // Mặc định ban đầu điền mid+1, chia hết sang khoảng bên phải
+          mid = ql +
+                ((qr - ql) >>
+                 1);  // Mặc định ban đầu điền mid+1, chia hết sang khoảng bên phải
       long long res = 0ll, sum = 0ll;
       for (int i = l; i <= r; i++) sum += abs(a[i] - (mid + 1));
       res = sum;
@@ -333,7 +341,9 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
            i++) {  // Thử đổi [l,i] từ mid+1 thành mid và chia sang khoảng bên trái
         sum -= abs(a[i] - (mid + 1));
         sum += abs(a[i] - mid);
-        if (sum < res) cnt = i - l + 1, res = sum;  // Phát hiện [l,i] lấy mid tối ưu hơn, cập nhật
+        if (sum < res)
+          cnt = i - l + 1,
+          res = sum;  // Phát hiện [l,i] lấy mid tối ưu hơn, cập nhật
       }
       overall_binary(l, l + cnt - 1, ql, mid);
       overall_binary(l + cnt, r, mid + 1, qr);

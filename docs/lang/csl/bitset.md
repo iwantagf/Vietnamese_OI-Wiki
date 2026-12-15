@@ -360,17 +360,17 @@ Cách dùng cũng rất đơn giản, chỉ cần thay thế mảng boolean tron
 ??? note "Kiểm tra tốc độ"
     Sử dụng [Quick C++ Benchmarks](https://quick-bench.com) để kiểm tra, trình biên dịch sử dụng `GCC 13.2`, tham số biên dịch là `-std=c++20 -O2`.
     
-    | Thuật toán                                                                | Tên hàm                  |
-    | ------------------------------------------------------------------------- | ------------------------ |
-    | Sàng Eratosthenes + mảng bool kiểu C, không lưu các số nguyên tố đã sàng  | `Eratosthenes_CArray`    |
-    | Sàng Eratosthenes + `vector<bool>`, không lưu các số nguyên tố đã sàng    | `Eratosthenes_vector`    |
-    | Sàng Eratosthenes + `bitset`, không lưu các số nguyên tố đã sàng          | `Eratosthenes_bitset`    |
-    | Sàng Eratosthenes + mảng bool kiểu C, có lưu các số nguyên tố đã sàng     | `Eratosthenes_CArray_sp` |
-    | Sàng Eratosthenes + `vector<bool>`, có lưu các số nguyên tố đã sàng       | `Eratosthenes_vector_sp` |
-    | Sàng Eratosthenes + `bitset`, có lưu các số nguyên tố đã sàng             | `Eratosthenes_bitset_sp` |
-    | Sàng Euler + mảng bool kiểu C                                             | `Euler_CArray`           |
-    | Sàng Euler + `vector<bool>`                                               | `Euler_vector`           |
-    | Sàng Euler + `bitset`                                                     | `Euler_bitset`           |
+    | Thuật toán                                                               | Tên hàm                  |
+    | ------------------------------------------------------------------------ | ------------------------ |
+    | Sàng Eratosthenes + mảng bool kiểu C, không lưu các số nguyên tố đã sàng | `Eratosthenes_CArray`    |
+    | Sàng Eratosthenes + `vector<bool>`, không lưu các số nguyên tố đã sàng   | `Eratosthenes_vector`    |
+    | Sàng Eratosthenes + `bitset`, không lưu các số nguyên tố đã sàng         | `Eratosthenes_bitset`    |
+    | Sàng Eratosthenes + mảng bool kiểu C, có lưu các số nguyên tố đã sàng    | `Eratosthenes_CArray_sp` |
+    | Sàng Eratosthenes + `vector<bool>`, có lưu các số nguyên tố đã sàng      | `Eratosthenes_vector_sp` |
+    | Sàng Eratosthenes + `bitset`, có lưu các số nguyên tố đã sàng            | `Eratosthenes_bitset_sp` |
+    | Sàng Euler + mảng bool kiểu C                                            | `Euler_CArray`           |
+    | Sàng Euler + `vector<bool>`                                              | `Euler_vector`           |
+    | Sàng Euler + `bitset`                                                    | `Euler_bitset`           |
     
     -   Khi sàng Eratosthenes **có lưu** các số nguyên tố đã sàng:
     

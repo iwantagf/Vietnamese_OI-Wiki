@@ -71,7 +71,8 @@ Sắp xếp chèn nhị phân sử dụng tìm kiếm nhị phân để xác đ�
       for (int i = 1; i != len; ++i) {
         int key = arr[i];
         auto index = upper_bound(arr, arr + i, key) - arr;
-        // Sử dụng memmove để di chuyển phần tử, nhanh hơn so với vòng lặp for, độ phức tạp thời gian vẫn là O(n)
+        // Sử dụng memmove để di chuyển phần tử, nhanh hơn so với vòng lặp for, độ
+        // phức tạp thời gian vẫn là O(n)
         memmove(arr + index + 1, arr + index, (i - index) * sizeof(int));
         arr[index] = key;
       }

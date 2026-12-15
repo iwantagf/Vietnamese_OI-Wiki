@@ -19,7 +19,9 @@ void add(int x, int y) {  // Thêm cạnh
   head[x] = tot;
 }
 
-void dfs(int now, int father) {  // Tiền xử lý độ sâu nút và tổ tiên nâng nhị phân bằng DFS
+void dfs(
+    int now,
+    int father) {  // Tiền xử lý độ sâu nút và tổ tiên nâng nhị phân bằng DFS
   fa[now][0] = father;
   depth[now] = depth[father] + 1;
   for (int i = 1; i <= lg[depth[now]]; ++i)
@@ -38,7 +40,8 @@ int lca(int x, int y) {  // Tìm LCA (Tổ tiên chung gần nhất)
   return fa[x][0];
 }
 
-// Dùng DFS cộng dồn mảng hiệu trên cây con, tính áp lực của từng nút và cập nhật áp lực lớn nhất
+// Dùng DFS cộng dồn mảng hiệu trên cây con, tính áp lực của từng nút và cập
+// nhật áp lực lớn nhất
 void get_ans(int u, int father) {
   for (int i = head[u]; i; i = edge[i].next) {
     int to = edge[i].to;

@@ -68,7 +68,8 @@ struct Data {
 
   bool operator<(const Data& o) const {
     if (val == o.val)
-      return idx < o.idx;  // Khi giá trị bằng nhau, phần tử xuất hiện trước có giá trị sau rời rạc hóa nhỏ hơn
+      return idx < o.idx;  // Khi giá trị bằng nhau, phần tử xuất hiện trước có
+                           // giá trị sau rời rạc hóa nhỏ hơn
     return val < o.val;
   }
 } tmp[MAXN];  // Cũng có thể dùng std::pair

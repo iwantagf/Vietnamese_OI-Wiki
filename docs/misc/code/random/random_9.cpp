@@ -20,7 +20,8 @@ struct myrand {
     this->k = k;
     cur = 0;
     for (int i = 0; i < l; i++) {
-      vec.push_back(rng());  // Dùng phương pháp khác để tạo các phần tử đầu tiên của dãy ngẫu nhiên trước
+      vec.push_back(rng());  // Dùng phương pháp khác để tạo các phần tử đầu
+                             // tiên của dãy ngẫu nhiên trước
     }
   }
 

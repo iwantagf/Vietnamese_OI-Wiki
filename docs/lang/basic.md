@@ -109,7 +109,7 @@ Ngoài các đặc tả kiểu dữ liệu, còn có một số cách kiểm so�
 
 Ở vị trí tương ứng của hai đặc tả định dạng này đều có thể điền các con số khác, ví dụ `%.3lf` biểu thị giữ lại ba chữ số thập phân.
 
-??? note "\"Số thực dấu phẩy động độ chính xác kép\", \"số nguyên dài\" là gì"
+??? note ""Số thực dấu phẩy động độ chính xác kép", "số nguyên dài" là gì"
     Những khái niệm này biểu thị kiểu dữ liệu của biến. Giống như trên, chúng sẽ được giải thích thống nhất trong mục [Biến](./var.md).
 
 ??? note "Tại sao trong `scanf` lại có toán tử `&`?"
@@ -167,8 +167,10 @@ Còn có một phong cách viết mã được sử dụng rộng rãi nhưng kh
 #include <iostream>
 #define n 233
 
-// n không phải là biến, mà trình biên dịch sẽ thay thế toàn bộ văn bản n trong mã nguồn thành 233, nhưng
-// n là một phần của định danh sẽ không bị thay thế, ví dụ fn sẽ không bị thay thế thành f233; tương tự, bên trong xâu ký tự cũng sẽ không bị thay thế
+// n không phải là biến, mà trình biên dịch sẽ thay thế toàn bộ văn bản n trong
+// mã nguồn thành 233, nhưng n là một phần của định danh sẽ không bị thay thế,
+// ví dụ fn sẽ không bị thay thế thành f233; tương tự, bên trong xâu ký tự cũng
+// sẽ không bị thay thế
 
 int main() {
   std::cout << n;  // Xuất 233
@@ -206,11 +208,13 @@ Tuy nhiên, macro có tham số và hàm có sự khác biệt. Vì macro là th
 
 int main() {
   std::cout << sum(1, 2) << ' ' << 2 * sum(3, 5) << std::endl;
-  // Kết quả xuất ra là 3 11, vì #define là thay thế văn bản, câu lệnh phía sau bị thay thế thành 2 * 3 + 5
+  // Kết quả xuất ra là 3 11, vì #define là thay thế văn bản, câu lệnh phía sau
+  // bị thay thế thành 2 * 3 + 5
   int i = 1;
   std::cout << square(++i) << ' ' << i;
   // Kết quả xuất ra không xác định, vì ++i bị thực thi hai lần
-  // Mà việc sửa đổi cùng một biến nhiều lần trong cùng một câu lệnh là hành vi không xác định (có ngoại lệ)
+  // Mà việc sửa đổi cùng một biến nhiều lần trong cùng một câu lệnh là hành vi
+  // không xác định (có ngoại lệ)
 }
 ```
 

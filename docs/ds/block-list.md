@@ -58,14 +58,14 @@ using namespace __gnu_cxx;
 
 ### Các thao tác cơ bản
 
-|         Thao tác         |                         Tác dụng                        |
-| :------------------------: | :-----------------------------------------------------: |
-|        `rope<int> a`       | Khởi tạo `rope` (rất giống với các container như `vector`) |
-|      `a.push_back(x)`      |               Thêm phần tử `x` vào cuối `a`             |
-|     `a.insert(pos, x)`     |         Thêm phần tử `x` vào vị trí thứ `pos` của `a`   |
-|      `a.erase(pos, x)`     |        Xóa `x` phần tử tại vị trí thứ `pos` của `a`     |
-|     `a.at(x)` hoặc `a[x]`  |              Truy cập phần tử thứ `x` của `a`           |
-| `a.length()` hoặc `a.size()` |                Lấy kích thước của `a`                  |
+|           Thao tác           |                          Tác dụng                          |
+| :--------------------------: | :--------------------------------------------------------: |
+|         `rope<int> a`        | Khởi tạo `rope` (rất giống với các container như `vector`) |
+|       `a.push_back(x)`       |                Thêm phần tử `x` vào cuối `a`               |
+|      `a.insert(pos, x)`      |        Thêm phần tử `x` vào vị trí thứ `pos` của `a`       |
+|       `a.erase(pos, x)`      |        Xóa `x` phần tử tại vị trí thứ `pos` của `a`        |
+|     `a.at(x)` hoặc `a[x]`    |              Truy cập phần tử thứ `x` của `a`              |
+| `a.length()` hoặc `a.size()` |                   Lấy kích thước của `a`                   |
 
 ## Bài tập ví dụ
 

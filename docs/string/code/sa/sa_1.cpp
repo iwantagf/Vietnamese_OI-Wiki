@@ -21,7 +21,8 @@ int main() {
   for (i = 1; i <= n; ++i)
     while (cin >> s[i], !isalpha(s[i]));
   for (i = 1; i <= n; ++i)
-    rk[i] = rk[2 * n + 2 - i] = s[i];  // Nối hai xâu xuôi và ngược, chừa trống một ký tự ở giữa
+    rk[i] = rk[2 * n + 2 - i] =
+        s[i];  // Nối hai xâu xuôi và ngược, chừa trống một ký tự ở giữa
 
   n = 2 * n + 1;
   // Tính Suffix Array
@@ -29,7 +30,8 @@ int main() {
   for (i = 1; i <= m; ++i) cnt[i] += cnt[i - 1];
   for (i = n; i >= 1; --i) sa[cnt[rk[i]]--] = i;
 
-  for (w = 1; w < n; w *= 2, m = p) {  // m=p để tối ưu miền giá trị của sắp xếp đếm
+  for (w = 1; w < n;
+       w *= 2, m = p) {  // m=p để tối ưu miền giá trị của sắp xếp đếm
     for (p = 0, i = n; i > n - w; --i) id[++p] = i;
     for (i = 1; i <= n; ++i)
       if (sa[i] > w) id[++p] = sa[i] - w;

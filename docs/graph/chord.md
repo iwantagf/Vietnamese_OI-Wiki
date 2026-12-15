@@ -153,7 +153,7 @@ Nếu đồ thị ban đầu là đồ thị dây cung, kết quả tìm đượ
 
 ### Kiểm tra một thứ tự có phải là thứ tự loại bỏ hoàn hảo hay không
 
-#### Thuật toán naive { #thuật-toán-ngây-thơ_1 }
+#### Thuật toán naive { #thuật-toán-ngây-thơ\_1 }
 
 Theo định nghĩa, lần lượt kiểm tra xem các đỉnh kề với $v_i$ trong $\{v_i,v_{i+1},\ldots ,v_n\}$ trên thứ tự loại bỏ hoàn hảo $v$ có tạo thành một clique hay không. Độ phức tạp thời gian $O(nm)$.
 

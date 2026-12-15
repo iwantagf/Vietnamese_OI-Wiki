@@ -73,8 +73,9 @@ Dưới đây là cài đặt của phương pháp này cho bốn toán tử $+$
       return -1;
     }
     
-    void process_op(stack<int>& st, char op) {  // Cũng có thể dùng để tính biểu thức hậu tố
-      int r = st.top();                         // Lấy phần tử ở đỉnh ngăn xếp, chú ý thứ tự
+    void process_op(stack<int>& st,
+                    char op) {  // Cũng có thể dùng để tính biểu thức hậu tố
+      int r = st.top();  // Lấy phần tử ở đỉnh ngăn xếp, chú ý thứ tự
       st.pop();
       int l = st.top();
       st.pop();
@@ -94,7 +95,8 @@ Dưới đây là cài đặt của phương pháp này cho bốn toán tử $+$
       }
     }
     
-    int evaluate(string& s) {  // Cũng có thể sửa đổi để chuyển biểu thức trung tố sang biểu thức hậu tố
+    int evaluate(string& s) {  // Cũng có thể sửa đổi để chuyển biểu thức trung tố
+                               // sang biểu thức hậu tố
       stack<int> st;
       stack<char> op;
       for (int i = 0; i < (int)s.size(); i++) {
@@ -102,17 +104,20 @@ Dưới đây là cài đặt của phương pháp này cho bốn toán tử $+$
     
         if (s[i] == '(') {
           op.push('(');  // 2. Nếu gặp dấu ngoặc mở, đặt nó lên ngăn xếp toán tử
-        } else if (s[i] == ')') {  // 3. Nếu gặp dấu ngoặc đóng, thực hiện toàn bộ toán tử trong một cặp ngoặc
+        } else if (s[i] == ')') {  // 3. Nếu gặp dấu ngoặc đóng, thực hiện toàn bộ
+                                   // toán tử trong một cặp ngoặc
           while (op.top() != '(') {
             process_op(st, op.top());
-            op.pop();  // Liên tục xuất phần tử đỉnh ngăn xếp cho đến khi gặp dấu ngoặc mở
+            op.pop();  // Liên tục xuất phần tử đỉnh ngăn xếp cho đến khi gặp dấu
+                       // ngoặc mở
           }
           op.pop();                // Lấy dấu ngoặc mở ra khỏi ngăn xếp
         } else if (is_op(s[i])) {  // 4. Nếu gặp toán tử khác
           char cur_op = s[i];
           while (!op.empty() && priority(op.top()) >= priority(cur_op)) {
             process_op(st, op.top());
-            op.pop();  // Liên tục xuất toàn bộ toán tử có độ ưu tiên lớn hơn hoặc bằng toán tử hiện tại
+            op.pop();  // Liên tục xuất toàn bộ toán tử có độ ưu tiên lớn hơn hoặc
+                       // bằng toán tử hiện tại
           }
           op.push(cur_op);  // Đưa toán tử mới vào ngăn xếp toán tử
         } else {            // 1. Nếu gặp số, xuất thẳng số đó
@@ -233,10 +238,12 @@ Trong đó `left_assoc` là một hàm quyết định xem toán tử có phải
         if (s[i] == '(') {
           op.push('(');  // 2. Nếu gặp dấu ngoặc mở, đặt nó lên ngăn xếp toán tử
           may_be_unary = true;
-        } else if (s[i] == ')') {  // 3. Nếu gặp dấu ngoặc đóng, thực hiện toàn bộ toán tử trong một cặp ngoặc
+        } else if (s[i] == ')') {  // 3. Nếu gặp dấu ngoặc đóng, thực hiện toàn bộ
+                                   // toán tử trong một cặp ngoặc
           while (op.top() != '(') {
             process_op(st, op.top());
-            op.pop();  // Liên tục xuất phần tử đỉnh ngăn xếp cho đến khi gặp dấu ngoặc mở
+            op.pop();  // Liên tục xuất phần tử đỉnh ngăn xếp cho đến khi gặp dấu
+                       // ngoặc mở
           }
           op.pop();  // Lấy dấu ngoặc mở ra khỏi ngăn xếp
           may_be_unary = false;
@@ -247,7 +254,8 @@ Trong đó `left_assoc` là một hàm quyết định xem toán tử có phải
                  ((cur_op >= 0 && priority(op.top()) >= priority(cur_op)) ||
                   (cur_op < 0 && priority(op.top()) > priority(cur_op)))) {
             process_op(st, op.top());
-            op.pop();  // Liên tục xuất toàn bộ toán tử có độ ưu tiên lớn hơn hoặc bằng toán tử hiện tại
+            op.pop();  // Liên tục xuất toàn bộ toán tử có độ ưu tiên lớn hơn hoặc
+                       // bằng toán tử hiện tại
           }
           op.push(cur_op);  // Đưa toán tử mới vào ngăn xếp toán tử
           may_be_unary = true;

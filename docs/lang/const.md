@@ -40,9 +40,12 @@ const int &r4 = b;
 Ngoài ra cần phân biệt con trỏ hằng (`const t*`) và hằng con trỏ (`t* const`), ví dụ như các khai báo dưới đây:
 
 ```cpp
-int* const p1;  // Hằng con trỏ, sau khi khởi tạo không thể đổi địa chỉ trỏ tới, có thể thay đổi giá trị tại địa chỉ đó
-const int* p2;  // Con trỏ hằng, giá trị khi giải tham chiếu không thể sửa, có thể trỏ tới biến int khác
-const int* const p3;  // Hằng con trỏ hằng, cả giá trị lẫn địa chỉ trỏ tới đều không thể thay đổi
+int* const p1;  // Hằng con trỏ, sau khi khởi tạo không thể đổi địa chỉ trỏ tới,
+                // có thể thay đổi giá trị tại địa chỉ đó
+const int* p2;  // Con trỏ hằng, giá trị khi giải tham chiếu không thể sửa, có
+                // thể trỏ tới biến int khác
+const int* const p3;  // Hằng con trỏ hằng, cả giá trị lẫn địa chỉ trỏ tới đều
+                      // không thể thay đổi
 
 // Dùng bí danh (alias) có thể cải thiện đáng kể khả năng đọc hiểu
 using const_int = const int;
@@ -55,7 +58,8 @@ Việc sử dụng `const` để giới hạn kiểu tham số trong hàm giúp 
 ```cpp
 void sum(const std::vector<int> &data, int &total) {
   for (auto iter = data.begin(); iter != data.end(); ++iter)
-    total += *iter;  // iter là iterator, kiểu sau khi giải tham chiếu là const int
+    total +=
+        *iter;  // iter là iterator, kiểu sau khi giải tham chiếu là const int
 }
 ```
 
@@ -74,7 +78,8 @@ struct ConstMember {
   void constFunc1() const { std::cout << "Const Function 1" << std::endl; }
 
   void constFunc2(int ss) const {
-    // func(); // Hàm thành viên const không thể gọi hàm thành viên không phải const
+    // func(); // Hàm thành viên const không thể gọi hàm thành viên không phải
+    // const
     constFunc1();
 
     // s = ss; // Hàm thành viên const không thể sửa đổi biến thành viên
@@ -104,8 +109,9 @@ Việc tính toán ở thời điểm biên dịch cho phép tối ưu hóa tố
     constexpr int FivePlus(int x) { return 5 + x; }
     
     void test(const int x) {
-      std::array<int, x> c1;            // Lỗi, x không thể biết trước ở thời điểm biên dịch
-      std::array<int, FivePlus(6)> c2;  // Hợp lệ, FivePlus có thể biết ở thời điểm biên dịch
+      std::array<int, x> c1;  // Lỗi, x không thể biết trước ở thời điểm biên dịch
+      std::array<int, FivePlus(6)>
+          c2;  // Hợp lệ, FivePlus có thể biết ở thời điểm biên dịch
     }
     ```
 

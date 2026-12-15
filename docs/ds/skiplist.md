@@ -74,7 +74,8 @@ Truy vấn xem trong Skip List có tồn tại nút có khóa là `key` hay khô
 V& find(const K& key) {
   SkipListNode<K, V>* p = head;
 
-  // Tìm nút cuối cùng ở tầng này có khóa nhỏ hơn key, sau đó đi xuống tầng tiếp theo
+  // Tìm nút cuối cùng ở tầng này có khóa nhỏ hơn key, sau đó đi xuống tầng tiếp
+  // theo
   for (int i = level; i >= 0; --i) {
     while (p->forward[i]->key < key) {
       p = p->forward[i];

@@ -31,7 +31,8 @@ Tổng độ phức tạp thời gian của toàn bộ quá trình chia để tr
     
     vector<Object> tree[N << 2];  // Segment Tree
     
-    void update(int ql, int qr, Object obj, int i, int l, int r) {  // Chèn thông tin
+    void update(int ql, int qr, Object obj, int i, int l,
+                int r) {  // Chèn thông tin
       if (ql <= l && r <= qr) {
         tree[i].push_back(obj);
         return;

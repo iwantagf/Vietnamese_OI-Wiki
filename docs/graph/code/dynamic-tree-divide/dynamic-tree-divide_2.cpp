@@ -85,10 +85,11 @@ void calcsiz(int x, int fa) {
       siz[x] += siz[p[j]];
       maxx[x] = max(maxx[x], siz[p[j]]);
     }
-  maxx[x] =
-      max(maxx[x], sum - siz[x]);  // maxx[x] biểu thị kích thước cây con lớn nhất khi lấy x làm gốc
+  maxx[x] = max(maxx[x], sum - siz[x]);  // maxx[x] biểu thị kích thước cây con
+                                         // lớn nhất khi lấy x làm gốc
   if (maxx[x] < maxx[rt])
-    rt = x;  // Ở đây không được viết <=, đảm bảo trong lần gọi calcsiz thứ hai rt không thay đổi
+    rt = x;  // Ở đây không được viết <=, đảm bảo trong lần gọi calcsiz thứ hai
+             // rt không thay đổi
 }
 
 void dfs1(int x, int fa, int y, int d) {
@@ -112,7 +113,8 @@ void pre(int x) {
       maxx[rt] = inf;
       sum = siz[p[j]];
       calcsiz(p[j], -1);
-      calcsiz(rt, -1);  // Tính hai lần, lần thứ hai tìm kích thước các cây con khi lấy rt làm gốc
+      calcsiz(rt, -1);  // Tính hai lần, lần thứ hai tìm kích thước các cây con
+                        // khi lấy rt làm gốc
       dfs1(p[j], -1, rt, 1);
       fa[rt] = x;
       dep[rt] = dep[x] + 1;

@@ -35,10 +35,12 @@ void insert(char s[], int &idx) {
   int u = 0;
   for (int i = 1; s[i]; i++) {
     int &son = tr[u].son[s[i] - 'a'];  // Tham chiếu đến nút con tiếp theo
-    if (!son) son = ++tot, tr[son].init();  // Nếu chưa có thì chèn nút mới và khởi tạo
-    u = son;                                // Tiếp tục từ nút tiếp theo
+    if (!son)
+      son = ++tot, tr[son].init();  // Nếu chưa có thì chèn nút mới và khởi tạo
+    u = son;                        // Tiếp tục từ nút tiếp theo
   }
-  // Do có thể xuất hiện các xâu mẫu giống nhau, cần ánh xạ chúng về cùng một chỉ số
+  // Do có thể xuất hiện các xâu mẫu giống nhau, cần ánh xạ chúng về cùng một
+  // chỉ số
   if (!tr[u].idx) tr[u].idx = ++pidx;  // Xuất hiện lần đầu, cấp chỉ số mới
   idx = tr[u].idx;  // Chỉ số của xâu mẫu này tương ứng với chỉ số của nút này
 }
@@ -51,14 +53,16 @@ void build() {
     int u = q.front();
     q.pop();
     for (int i = 0; i < 26; i++) {
-      if (tr[u].son[i]) {                               // Tồn tại nút con tương ứng
-        tr[tr[u].son[i]].fail = tr[tr[u].fail].son[i];  // Chỉ cần nhảy con trỏ fail một lần
-        tr[tr[tr[u].fail].son[i]].du++;                 // Đếm bậc vào
-        q.push(tr[u].son[i]);                           // Và thêm vào hàng đợi
+      if (tr[u].son[i]) {  // Tồn tại nút con tương ứng
+        tr[tr[u].son[i]].fail =
+            tr[tr[u].fail].son[i];  // Chỉ cần nhảy con trỏ fail một lần
+        tr[tr[tr[u].fail].son[i]].du++;  // Đếm bậc vào
+        q.push(tr[u].son[i]);            // Và thêm vào hàng đợi
       } else
         tr[u].son[i] =
             tr[tr[u].fail]
-                .son[i];  // Nối trạng thái không tồn tại trên cây Trie tới trạng thái tương ứng của con trỏ thất bại
+                .son[i];  // Nối trạng thái không tồn tại trên cây Trie tới
+                          // trạng thái tương ứng của con trỏ thất bại
     }
   }
 }

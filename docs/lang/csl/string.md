@@ -31,8 +31,10 @@ std::string s;
 Ngôn ngữ C cũng có nhiều hàm xử lý string, nhưng tham số đều là kiểu con trỏ char. Để thuận tiện khi sử dụng, `string` có hai hàm thành viên có thể tự chuyển đổi sang con trỏ char — `data()`/`c_str()` (trước C++11, `c_str()` đảm bảo có ký tự rỗng ở cuối, còn `data()` không đảm bảo; từ C++11 trở đi hành vi của cả hai là như nhau[^string1]), ví dụ:
 
 ```cpp
-printf("%s", s);          // Không đảm bảo biên dịch thành công, hành vi không xác định
-printf("%s", s.data());   // Hành vi không xác định trước C++11, xuất đúng từ C++11 trở đi
+printf("%s", s);  // Không đảm bảo biên dịch thành công, hành vi không xác định
+printf(
+    "%s",
+    s.data());  // Hành vi không xác định trước C++11, xuất đúng từ C++11 trở đi
 printf("%s", s.c_str());  // Chắc chắn xuất đúng
 ```
 

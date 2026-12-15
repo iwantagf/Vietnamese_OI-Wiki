@@ -27,8 +27,8 @@ void f() { ... }
 }  // namespace B
 
 void f() {
-  B::f();  // Thực tế truy cập A::B::f(), do hiện tại đang nằm trong không gian tên A
-           // nên có thể lược bỏ A:: ở phía trước
+  B::f();  // Thực tế truy cập A::B::f(), do hiện tại đang nằm trong không gian
+           // tên A nên có thể lược bỏ A:: ở phía trước
 }
 }  // namespace A
 
@@ -119,11 +119,13 @@ int y1;  // y1 là hàm Bessel loại hai do POSIX định nghĩa
 // Do đó thông thường, trên Linux sẽ bị xung đột còn trên Windows thì không
 
 void solve() {
-  // Trong Sol::solve(), việc sử dụng end và y1 do ta khai báo mà không cần định danh (không dùng ::)
-  // sẽ không gây ra xung đột tên; nhưng nếu đoạn mã trên nằm trong không gian tên toàn cục thì sẽ gây xung đột: trong đó end
-  // chỉ xung đột với std::end khi tra cứu tên (tức lúc biên dịch đoạn mã sử dụng nó), còn y1
-  // sẽ xung đột ngay lúc khai báo; hơn nữa xung đột của y1 liên quan đến môi trường nên thậm chí trên Windows
-  // sẽ không bị phát hiện, nhưng lại gây lỗi biên dịch trên môi trường chấm bài Linux.
+  // Trong Sol::solve(), việc sử dụng end và y1 do ta khai báo mà không cần định
+  // danh (không dùng ::) sẽ không gây ra xung đột tên; nhưng nếu đoạn mã trên
+  // nằm trong không gian tên toàn cục thì sẽ gây xung đột: trong đó end chỉ
+  // xung đột với std::end khi tra cứu tên (tức lúc biên dịch đoạn mã sử dụng
+  // nó), còn y1 sẽ xung đột ngay lúc khai báo; hơn nữa xung đột của y1 liên
+  // quan đến môi trường nên thậm chí trên Windows sẽ không bị phát hiện, nhưng
+  // lại gây lỗi biên dịch trên môi trường chấm bài Linux.
 }
 }  // namespace Sol
 

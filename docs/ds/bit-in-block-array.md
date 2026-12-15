@@ -383,8 +383,8 @@ Nếu sau khi kiểm tra xong các phần tử có giá trị $i$ mới chèn c�
       scanf("%d", &n);
     
       // Để giảm bớt các trường hợp cần xét, thêm các nút lính canh
-      // Vì khi thêm vào cây chỉ số nhị phân (BIT), giá trị 0 có thể gây lặp vô hạn, nên dịch toàn bộ sang phải 1 vị trí
-      // a_1 và a_{n+2} là các nút lính canh
+      // Vì khi thêm vào cây chỉ số nhị phân (BIT), giá trị 0 có thể gây lặp vô hạn,
+      // nên dịch toàn bộ sang phải 1 vị trí a_1 và a_{n+2} là các nút lính canh
       for (int i = 2; i <= n + 1; ++i) scanf("%d", &a[i]);
       for (int i = 2; i <= n + 1; ++i) g[a[i]].push_back(i);
     

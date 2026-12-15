@@ -73,7 +73,8 @@ Vì vậy độ phức tạp thời gian của thuật toán này là $O(n\log^2
     int n, w, sa[N], rk[N << 1], oldrk[N << 1];
     
     // Để tránh truy cập rk[i+w] gây tràn mảng, cấp phát mảng kích thước gấp đôi.
-    // Tất nhiên cũng có thể kiểm tra tràn mảng trước khi truy cập, nhưng cấp phát gấp đôi tiện hơn.
+    // Tất nhiên cũng có thể kiểm tra tràn mảng trước khi truy cập, nhưng cấp phát
+    // gấp đôi tiện hơn.
     
     int main() {
       int i, p;
@@ -88,7 +89,8 @@ Vì vậy độ phức tạp thời gian của thuật toán này là $O(n\log^2
         });  // Ở đây sử dụng lambda
         memcpy(oldrk, rk, sizeof(rk));
         // Do khi tính rk thì rk cũ sẽ bị ghi đè, nên cần sao chép một bản trước
-        // Nếu hai xâu con giống nhau, rk tương ứng của chúng cũng cần giống nhau, vì vậy cần loại bỏ trùng lặp
+        // Nếu hai xâu con giống nhau, rk tương ứng của chúng cũng cần giống nhau,
+        // vì vậy cần loại bỏ trùng lặp
         for (p = 0, i = 1; i <= n; ++i) {
           if (oldrk[sa[i]] == oldrk[sa[i - 1]] &&
               oldrk[sa[i] + w] == oldrk[sa[i - 1] + w]) {
@@ -149,7 +151,8 @@ Do trong quá trình tính Suffix Array, từ khóa sắp xếp là thứ hạng
         // Sắp xếp đếm theo từ khóa thứ hai: id[i] + w
         memset(cnt, 0, sizeof(cnt));
         memcpy(id + 1, sa + 1,
-               n * sizeof(int));  // id lưu một bản sao của sa, thực chất tương đương với oldsa
+               n * sizeof(int));  // id lưu một bản sao của sa, thực chất tương
+                                  // đương với oldsa
         for (i = 1; i <= n; ++i) ++cnt[rk[id[i] + w]];
         for (i = 1; i <= m; ++i) cnt[i] += cnt[i - 1];
         for (i = n; i >= 1; --i) sa[cnt[rk[id[i] + w]]--] = id[i];

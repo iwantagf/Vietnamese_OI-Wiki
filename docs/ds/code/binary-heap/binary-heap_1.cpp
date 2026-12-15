@@ -13,13 +13,16 @@ int main() {
     priority_queue<int, vector<int>, greater<int>> b;
     while (cin >> x, x) {
       // Nếu là thao tác truy vấn và xóa, in ra và xóa phần tử đỉnh của max-heap
-      // Vì bài này yêu cầu in ra trung vị nhỏ hơn (khi có số lượng phần tử chẵn sẽ có hai ứng viên trung vị)
-      // Điều này hơi khác một chút so với phần giải thích tìm phần tử lớn thứ k ở trên, nhưng nếu đã hiểu phần trên thì chỉ cần biến đổi nhẹ là sẽ rõ
+      // Vì bài này yêu cầu in ra trung vị nhỏ hơn (khi có số lượng phần tử chẵn
+      // sẽ có hai ứng viên trung vị) Điều này hơi khác một chút so với phần
+      // giải thích tìm phần tử lớn thứ k ở trên, nhưng nếu đã hiểu phần trên
+      // thì chỉ cần biến đổi nhẹ là sẽ rõ
       if (x == -1) {
         cout << a.top() << '\n';
         a.pop();
       }
-      // Nếu là thao tác chèn, dựa vào giá trị đỉnh của max-heap để chọn heap phù hợp và chèn vào
+      // Nếu là thao tác chèn, dựa vào giá trị đỉnh của max-heap để chọn heap
+      // phù hợp và chèn vào
       else {
         if (a.empty() || x <= a.top())
           a.push(x);

@@ -110,8 +110,10 @@ Mã tham khảo: (bản thứ nhất)
 
 ```cpp
 void split(int x) {
-  auto it = prev(mp.upper_bound(x));  // Tìm đoạn có đầu mút trái nhỏ hơn hoặc bằng x.
-  mp[x] = it->second;  // Tạo đoạn mới và sao chép giá trị lưu ở đoạn trước sang đoạn này.
+  auto it =
+      prev(mp.upper_bound(x));  // Tìm đoạn có đầu mút trái nhỏ hơn hoặc bằng x.
+  mp[x] = it->second;  // Tạo đoạn mới và sao chép giá trị lưu ở đoạn trước sang
+                       // đoạn này.
 }
 ```
 
@@ -119,7 +121,8 @@ Mã tham khảo: (bản thứ hai)
 
 ```cpp
 auto split(int pos) {
-  auto it = prev(mp.upper_bound(pos));  // Tìm đoạn có đầu mút trái nhỏ hơn hoặc bằng x.
+  auto it = prev(
+      mp.upper_bound(pos));  // Tìm đoạn có đầu mút trái nhỏ hơn hoặc bằng x.
   return mp.insert(it, make_pair(pos, it->second));
   // Tạo đoạn mới và sao chép giá trị lưu ở đoạn trước sang đoạn này.
 }
@@ -132,7 +135,8 @@ auto split(int pos) {
 Đối với thao tác `assign`, chúng ta cần xóa toàn bộ đầu mút trái của các đoạn trong $[l,r−1]$, sau đó tạo đoạn mới.
 
 ```cpp
-void assign(int l, int r, int v) {  // Lưu ý: r ở đây là đầu mút phải của đoạn + 1
+void assign(int l, int r,
+            int v) {  // Lưu ý: r ở đây là đầu mút phải của đoạn + 1
   split(l);
   split(r);
   auto it = mp.find(l);
@@ -220,7 +224,8 @@ void assign(int l, int r, i64 val) {
   lb->next = rb;  // Nối [lb.l, r] tới đoạn kề bên phải của nó
 }
 
-// Chú thích: ở đây chưa giải phóng bộ nhớ của các nút bị xóa, nếu cần có thể tự bổ sung
+// Chú thích: ở đây chưa giải phóng bộ nhớ của các nút bị xóa, nếu cần có thể tự
+// bổ sung
 ```
 
 ### Thao tác `perform`

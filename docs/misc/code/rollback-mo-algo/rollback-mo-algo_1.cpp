@@ -62,7 +62,8 @@ int main() {
   int l = 1, r = 0, last_block = 0, __l;
   ll Ans = 0, tmp;
   for (int i = 1; i <= q; i++) {
-    // Nếu hai đầu mút trái phải của truy vấn thuộc cùng một khối thì duyệt trực tiếp để trả lời
+    // Nếu hai đầu mút trái phải của truy vấn thuộc cùng một khối thì duyệt trực
+    // tiếp để trả lời
     if (pos[Q[i].l] == pos[Q[i].r]) {
       for (int j = Q[i].l; j <= Q[i].r; j++) ++__cnt[x[j]];
       for (int j = Q[i].l; j <= Q[i].r; j++)

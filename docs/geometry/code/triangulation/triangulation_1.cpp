@@ -14,8 +14,9 @@ struct Point {
 
 class Delaunay {
   // Mỗi cạnh vô hướng gồm bốn vị trí (slot)
-  // Các vị trí chẵn biểu diễn hai hướng trong đồ thị gốc, các vị trí lẻ biểu diễn cạnh đối ngẫu
-  // Mọi liên kết đều lưu chỉ số để tránh làm mất hiệu lực iterator
+  // Các vị trí chẵn biểu diễn hai hướng trong đồ thị gốc, các vị trí lẻ biểu
+  // diễn cạnh đối ngẫu Mọi liên kết đều lưu chỉ số để tránh làm mất hiệu lực
+  // iterator
   struct Edge {
     int origin, next;
   };
@@ -37,7 +38,8 @@ class Delaunay {
     return sign(u - v, std::abs(u) + std::abs(v));
   }
 
-  // Khi a, b, c xếp theo chiều ngược kim đồng hồ, kiểm tra d có nằm trong đường tròn ngoại tiếp không
+  // Khi a, b, c xếp theo chiều ngược kim đồng hồ, kiểm tra d có nằm trong đường
+  // tròn ngoại tiếp không
   static bool in_circle(const Point& a, const Point& b, const Point& c,
                         const Point& d) {
     data_t ax = a.x - d.x, ay = a.y - d.y;
@@ -49,7 +51,8 @@ class Delaunay {
     data_t ca1 = cx * ay, ca2 = cy * ax;
     data_t ab1 = ax * by, ab2 = ay * bx;
     data_t det = a2 * (bc1 - bc2) + b2 * (ca1 - ca2) + c2 * (ab1 - ab2);
-    // Cộng dồn giá trị tuyệt đối trước khi trừ để tránh đánh giá thấp sai số làm tròn sau khi triệt tiêu
+    // Cộng dồn giá trị tuyệt đối trước khi trừ để tránh đánh giá thấp sai số
+    // làm tròn sau khi triệt tiêu
     data_t scale = a2 * (std::abs(bc1) + std::abs(bc2)) +
                    b2 * (std::abs(ca1) + std::abs(ca2)) +
                    c2 * (std::abs(ab1) + std::abs(ab2));
@@ -64,7 +67,8 @@ class Delaunay {
 
   int dest(int e) const { return org(rev(e)); }
 
-  // Các cạnh cùng điểm đầu tạo thành danh sách liên kết vòng theo chiều ngược kim đồng hồ
+  // Các cạnh cùng điểm đầu tạo thành danh sách liên kết vòng theo chiều ngược
+  // kim đồng hồ
   int onext(int e) const { return edges[e].next; }
 
   int oprev(int e) const { return rot(onext(rot(e))); }
@@ -96,7 +100,8 @@ class Delaunay {
     return e;
   }
 
-  // Hoán đổi phần tử kế tiếp của hai cạnh, đồng thời cập nhật liên kết của đồ thị đối ngẫu
+  // Hoán đổi phần tử kế tiếp của hai cạnh, đồng thời cập nhật liên kết của đồ
+  // thị đối ngẫu
   void splice(int a, int b) {
     int alpha = rot(onext(a)), beta = rot(onext(b));
     std::swap(edges[a].next, edges[b].next);
@@ -119,8 +124,9 @@ class Delaunay {
     return e;
   }
 
-  // Trả về các cạnh bao lồi xuất phát từ đỉnh trái nhất và phải nhất, sao cho mặt ngoài lần lượt nằm bên phải và bên trái
-  // Đoạn sử dụng nửa khoảng [l, r), đệ quy chỉ xử lý trường hợp có ít nhất hai điểm
+  // Trả về các cạnh bao lồi xuất phát từ đỉnh trái nhất và phải nhất, sao cho
+  // mặt ngoài lần lượt nằm bên phải và bên trái Đoạn sử dụng nửa khoảng [l, r),
+  // đệ quy chỉ xử lý trường hợp có ít nhất hai điểm
   std::pair<int, int> divide(int l, int r) {
     if (r - l == 2) {
       int a = make_edge(l, l + 1);
@@ -130,7 +136,9 @@ class Delaunay {
       int a = make_edge(l, l + 1), b = make_edge(l + 1, l + 2);
       splice(rev(a), b);
       int turn = cross(p[l], p[l + 1], p[l + 2]);
-      if (turn == 0) return {a, rev(b)};  // Khi thẳng hàng chỉ giữ lại cạnh nối các điểm kề nhau
+      if (turn == 0)
+        return {
+            a, rev(b)};  // Khi thẳng hàng chỉ giữ lại cạnh nối các điểm kề nhau
       int c = connect(b, a);
       if (turn > 0) return {a, rev(b)};
       return {rev(c), c};
@@ -140,7 +148,8 @@ class Delaunay {
     auto left = divide(l, m), right = divide(m, r);
     int ldo = left.first, ldi = left.second;
     int rdi = right.first, rdo = right.second;
-    // Xuất phát từ các cạnh bao lồi trả về từ đệ quy, tìm tiếp tuyến chung dưới dọc theo bao lồi
+    // Xuất phát từ các cạnh bao lồi trả về từ đệ quy, tìm tiếp tuyến chung dưới
+    // dọc theo bao lồi
     while (true) {
       if (left_of(org(rdi), ldi)) {
         ldi = lnext(ldi);
@@ -155,7 +164,8 @@ class Delaunay {
     if (org(rdi) == org(rdo)) rdo = base;
 
     while (true) {
-      // Cạnh ứng cử đến từ danh sách kề vòng đã sắp thứ tự, chỉ cần truy cập phần tử trước hoặc sau của cạnh hiện tại
+      // Cạnh ứng cử đến từ danh sách kề vòng đã sắp thứ tự, chỉ cần truy cập
+      // phần tử trước hoặc sau của cạnh hiện tại
       int lcand = onext(rev(base));
       if (right_of(dest(lcand), base)) {
         while (in_circle(p[dest(base)], p[org(base)], p[dest(lcand)],

@@ -7,8 +7,8 @@ constexpr int N = 3e5 + 5;
 int n, q;  // Số đỉnh, số truy vấn
 int fa[N];
 vector<int> son[N];
-int siz[N],     // Kích thước cây con
-    ans[N],     // Trọng tâm của cây con gốc u là ans[u]
+int siz[N],  // Kích thước cây con
+    ans[N],  // Trọng tâm của cây con gốc u là ans[u]
     weight[N];  // Trọng lượng của đỉnh (không tính cây con hướng lên trên)
 
 void dfs(int u) {

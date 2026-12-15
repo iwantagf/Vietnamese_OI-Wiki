@@ -87,7 +87,7 @@ Hàm dùng DFS để tính `dfn` và `low` như sau (ban đầu mảng `dfn` đ�
     === "C++"
         ```cpp
         void Tarjan(int u) {
-          low[u] = dfn[u] = ++dfc;                // Khởi tạo low bằng dfn của đỉnh hiện tại
+          low[u] = dfn[u] = ++dfc;  // Khởi tạo low bằng dfn của đỉnh hiện tại
           for (int v : G[u]) {                    // Duyệt các đỉnh kề của u
             if (!dfn[v]) {                        // Nếu chưa được thăm
               Tarjan(v);                          // Đệ quy
@@ -153,16 +153,18 @@ Phần này có thể trình bày chưa đủ rõ ràng, dưới đây đính k�
     
     void Tarjan(int u) {
       printf("  Enter : #%d\n", u);
-      low[u] = dfn[u] = ++dfc;                // Khởi tạo low bằng dfn của đỉnh hiện tại
-      stk[++tp] = u;                          // Đưa vào ngăn xếp
+      low[u] = dfn[u] = ++dfc;  // Khởi tạo low bằng dfn của đỉnh hiện tại
+      stk[++tp] = u;            // Đưa vào ngăn xếp
       for (int v : G[u]) {                    // Duyệt các đỉnh kề của u
         if (!dfn[v]) {                        // Nếu chưa được thăm
           Tarjan(v);                          // Đệ quy
           low[u] = std::min(low[u], low[v]);  // Đỉnh chưa thăm thì lấy min với low
-          if (low[v] == dfn[u]) {  // Đánh dấu đã tìm thấy một thành phần song liên thông đỉnh gốc u
-            ++cnt;                 // Tăng số lượng đỉnh vuông
+          if (low[v] == dfn[u]) {  // Đánh dấu đã tìm thấy một thành phần song liên
+                                   // thông đỉnh gốc u
+            ++cnt;  // Tăng số lượng đỉnh vuông
             printf("  Found a New BCC #%d.\n", cnt - N);
-            // Pop các đỉnh trong thành phần song liên thông đỉnh (trừ u) ra khỏi stack và nối cạnh trong cây tròn-vuông
+            // Pop các đỉnh trong thành phần song liên thông đỉnh (trừ u) ra khỏi
+            // stack và nối cạnh trong cây tròn-vuông
             for (int x = 0; x != v; --tp) {
               x = stk[tp];
               T[cnt].push_back(x);

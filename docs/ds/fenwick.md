@@ -118,8 +118,8 @@ Làm thế nào để tính `lowbit`? Dựa vào kiến thức phép toán bit, 
     === "C++"
         ```cpp
         int lowbit(int x) {
-          // Số tạo bởi bit 1 thấp nhất và toàn bộ các bit 0 phía sau trong biểu diễn nhị phân của x.
-          // lowbit(0b01011000) == 0b00001000
+          // Số tạo bởi bit 1 thấp nhất và toàn bộ các bit 0 phía sau trong biểu diễn
+          // nhị phân của x. lowbit(0b01011000) == 0b00001000
           //          ~~~~^~~~
           // lowbit(0b01110010) == 0b00000010
           //          ~~~~~~^~
@@ -417,7 +417,8 @@ Dưới đây đưa ra trực tiếp code cho bài toán «cộng đoạn, truy 
           int v1 = k * v;
           while (k <= n) {
             t1[k] += v, t2[k] += v1;
-            // Chú ý không được viết là t2[k] += k * v, vì giá trị của k lúc này không còn là chỉ số của mảng gốc nữa
+            // Chú ý không được viết là t2[k] += k * v, vì giá trị của k lúc này không
+            // còn là chỉ số của mảng gốc nữa
             k += lowbit(k);
           }
         }
@@ -432,7 +433,9 @@ Dưới đây đưa ra trực tiếp code cho bài toán «cộng đoạn, truy 
         }
         
         void add1(int l, int r, int v) {
-          add(l, v), add(r + 1, -v);  // Chuyển phép cộng đoạn thành hai phép cộng điểm nhờ mảng hiệu
+          add(l, v),
+              add(r + 1,
+                  -v);  // Chuyển phép cộng đoạn thành hai phép cộng điểm nhờ mảng hiệu
         }
         
         long long getsum1(int l, int r) {
@@ -539,7 +542,8 @@ Dưới đây là code cho thao tác cộng điểm, truy vấn tổng ma trận
         void add(int x, int y, int v) {
           for (int i = x; i <= n; i += lowbit(i)) {
             for (int j = y; j <= m; j += lowbit(j)) {
-              // Chú ý ở đây bắt buộc phải tạo biến vòng lặp, không thể dùng trực tiếp while (x <= n) như mảng 1 chiều
+              // Chú ý ở đây bắt buộc phải tạo biến vòng lặp, không thể dùng trực tiếp
+              // while (x <= n) như mảng 1 chiều
               c[i][j] += v;
             }
           }
@@ -642,7 +646,8 @@ Dưới đây là code cài đặt:
       for (int X = x; X <= n; X += lowbit(X))
         for (int Y = y; Y <= m; Y += lowbit(Y)) {
           t1[X][Y] += z;
-          t2[X][Y] += z * x;  // Chú ý là z * x chứ không phải z * X, phía sau tương tự
+          t2[X][Y] +=
+              z * x;  // Chú ý là z * x chứ không phải z * X, phía sau tương tự
           t3[X][Y] += z * y;
           t4[X][Y] += z * x * y;
         }

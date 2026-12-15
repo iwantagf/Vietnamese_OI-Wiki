@@ -70,13 +70,15 @@ Dưới đây là một số ví dụ phổ biến:
 int a = 0;
 auto f0 = []() { return a * 9; };   // Error, không thể truy cập 'a'
 auto f1 = [a]() { return a * 9; };  // OK, 'a' được "bắt" theo giá trị
-auto f2 = [&a]() { return a++; };   // OK, 'a' được "bắt" theo tham chiếu
+auto f2 = [&a]() { return a++; };  // OK, 'a' được "bắt" theo tham chiếu
 auto f3 = [v = a + 1]() {
   return v + 1;
 };  // OK, khai báo biến v bằng bộ khởi tạo, có cùng kiểu với a
 
-// Lưu ý, khi sử dụng bắt theo tham chiếu, hãy đảm bảo a chưa bị hủy tại thời điểm được gọi
-auto b = f2();  // f2 lấy giá trị của a từ danh sách bắt, không cần truyền a qua tham số
+// Lưu ý, khi sử dụng bắt theo tham chiếu, hãy đảm bảo a chưa bị hủy tại thời
+// điểm được gọi
+auto b = f2();  // f2 lấy giá trị của a từ danh sách bắt, không cần truyền a qua
+                // tham số
 ```
 
 #### generalized capture (Bắt kèm khởi tạo) (C++14)
@@ -90,27 +92,29 @@ auto f1 = [val = 520]() {
 
 auto f2 = [val = 520LL]() {
   return val;
-};  // OK, định nghĩa val kiểu long long, giá trị khởi tạo 520, kiểu trả về long long
+};  // OK, định nghĩa val kiểu long long, giá trị khởi tạo 520, kiểu trả về long
+    // long
 
 auto f3 = [val = "520"]() {
   return val;
-};  // OK, định nghĩa val kiểu const char*, giá trị khởi tạo "520", kiểu trả về const char*
+};  // OK, định nghĩa val kiểu const char*, giá trị khởi tạo "520", kiểu trả về
+    // const char*
 
 auto f4 = [val = "520"s]() {
   return val;
-};  // OK, từ C++14 trở đi, cần using namespace std; hoặc using namespace std::literals;
-    // định nghĩa val kiểu std::string, giá trị khởi tạo std::string("520"), kiểu trả về
-    // std::string
+};  // OK, từ C++14 trở đi, cần using namespace std; hoặc using namespace
+    // std::literals; định nghĩa val kiểu std::string, giá trị khởi tạo
+    // std::string("520"), kiểu trả về std::string
 
 auto f5 = [val = std::string("520")]() {
   return val;
-};  // OK, định nghĩa val kiểu std::string, giá trị khởi tạo std::string("520"), kiểu trả về
-    // std::string
+};  // OK, định nghĩa val kiểu std::string, giá trị khởi tạo std::string("520"),
+    // kiểu trả về std::string
 
 auto f6 = [val = std::vector<int>(3, 6)]() {
   return val;
-};  // OK, định nghĩa val kiểu std::vector<int>, kích thước 3, các phần tử điền 6, kiểu trả về
-    // std::vector<int>
+};  // OK, định nghĩa val kiểu std::vector<int>, kích thước 3, các phần tử điền
+    // 6, kiểu trả về std::vector<int>
 
 auto f7 = [val = 520]() -> int {
   return val;
@@ -149,7 +153,8 @@ int value = 520;
 
 auto f = [&val = value]() {
   return val;
-};  // OK, định nghĩa val kiểu int&, kiểu trả về int, tương đương int& val = value;
+};  // OK, định nghĩa val kiểu int&, kiểu trả về int, tương đương int& val =
+    // value;
 
 std::cout << f() << '\n';  // Output: 520
 
@@ -186,7 +191,9 @@ Vòng đời của biến được định nghĩa trong capture đi theo đối 
 
 ```cpp
 int main() {
-  auto f = [val = 0]() mutable -> int { return ++val; };  // val được khởi tạo và gán giá trị ban đầu
+  auto f = [val = 0]() mutable -> int {
+    return ++val;
+  };  // val được khởi tạo và gán giá trị ban đầu
 
   std::cout << f() << '\n';  // Output: 1
   std::cout << f() << '\n';  // Output: 2
@@ -385,10 +392,12 @@ Làm thế nào để giải quyết vấn đề này?
         ```cpp
         int n = 10;
         
-        // Trong danh sách tham số có tham số kiểu auto, khi đó hàm operator() trong lớp Lambda này
-        // sẽ được định nghĩa là hàm mẫu (function template), hàm mẫu có thể được khởi tạo thực thể (instantiate) sau khi được gọi
+        // Trong danh sách tham số có tham số kiểu auto, khi đó hàm operator() trong lớp
+        // Lambda này sẽ được định nghĩa là hàm mẫu (function template), hàm mẫu có thể
+        // được khởi tạo thực thể (instantiate) sau khi được gọi
         auto dfs = [&](auto& self,
-                       int i) -> void  // [&] chỉ bắt các biến được sử dụng, nên sẽ không bắt auto dfs
+                       int i)
+            -> void  // [&] chỉ bắt các biến được sử dụng, nên sẽ không bắt auto dfs
         {
           if (i == n)
             return;

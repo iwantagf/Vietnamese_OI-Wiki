@@ -40,7 +40,8 @@ void insert(char s[], int &idx) {
     if (!son) son = ++tot, tr[son].init();
     u = son;
   }
-  // Do có thể xuất hiện các xâu mẫu giống nhau, cần ánh xạ chúng về cùng một chỉ số
+  // Do có thể xuất hiện các xâu mẫu giống nhau, cần ánh xạ chúng về cùng một
+  // chỉ số
   if (!tr[u].idx) tr[u].idx = ++pidx;  // Xuất hiện lần đầu, cấp chỉ số mới
   idx = tr[u].idx;  // Chỉ số của xâu mẫu này tương ứng với chỉ số của nút này
 }

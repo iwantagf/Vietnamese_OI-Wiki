@@ -171,11 +171,8 @@ while (hàng đợi không rỗng) {
   int u = phần tử đầu hàng đợi;
   xóa phần tử đầu hàng đợi;
   for (duyệt các đỉnh kề của u) {
-    cập nhật dữ liệu
-    if (...)
-      thêm vào đầu hàng đợi;
-    else
-      thêm vào cuối hàng đợi;
+    cập nhật dữ liệu if (...) thêm vào đầu hàng đợi;
+    else thêm vào cuối hàng đợi;
   }
 }
 ```

@@ -103,7 +103,8 @@ Cây Huffman có thể dùng để dựng **mã tiền tố ngắn nhất**, t�
       }
     
       for (int i = 1; i < n; i++) {  // Lặp n-1 lần để dựng cây Huffman
-        int minn = -1, minnSub;  // minn là chỉ số gốc cây có giá trị nhỏ nhất, minnSub là chỉ số gốc cây có giá trị nhỏ thứ hai
+        int minn = -1, minnSub;  // minn là chỉ số gốc cây có giá trị nhỏ nhất,
+                                 // minnSub là chỉ số gốc cây có giá trị nhỏ thứ hai
         for (int j = 0; j < n; j++) {
           if (forest[j] != NULL && minn == -1) {
             minn = j;
@@ -132,7 +133,7 @@ Cây Huffman có thể dùng để dựng **mã tiền tố ngắn nhất**, t�
         root->lchild = forest[minn];
         root->rchild = forest[minnSub];
     
-        forest[minn] = root;     // Gán con trỏ trỏ tới cây mới vào vị trí minn
+        forest[minn] = root;  // Gán con trỏ trỏ tới cây mới vào vị trí minn
         forest[minnSub] = NULL;  // Vị trí minnSub để trống
       }
       return root;
@@ -148,7 +149,9 @@ Cây Huffman có thể dùng để dựng **mã tiền tố ngắn nhất**, t�
     
     using Htree = HNode *;
     
-    int getWPL(Htree root, int len) {  // Cài đặt đệ quy, tính WPL cho cây Huffman đã được dựng sẵn
+    int getWPL(
+        Htree root,
+        int len) {  // Cài đặt đệ quy, tính WPL cho cây Huffman đã được dựng sẵn
       if (root == NULL)
         return 0;
       else {

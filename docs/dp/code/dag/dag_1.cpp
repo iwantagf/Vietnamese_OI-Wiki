@@ -25,7 +25,8 @@ int babylon_sub(int c, int rot, int n) {
     base1 = x[c];
     base2 = z[c];
   }
-  for (int i = 0; i < n; i++) {  // Tùy theo các điều kiện khác nhau mà gọi đệ quy tương ứng
+  for (int i = 0; i < n;
+       i++) {  // Tùy theo các điều kiện khác nhau mà gọi đệ quy tương ứng
     if ((x[i] < base1 && y[i] < base2) || (y[i] < base1 && x[i] < base2))
       d[c][rot] = max(d[c][rot], babylon_sub(i, 0, n) + z[i]);
     if ((y[i] < base1 && z[i] < base2) || (z[i] < base1 && y[i] < base2))

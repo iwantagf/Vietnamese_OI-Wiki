@@ -21,7 +21,8 @@ void add(int x, int y) {
   head[x] = numedge;
 }
 
-void tarjan(int x) {  // Nếu chưa hiểu phần nén điểm, vui lòng xem mục Thành phần liên thông mạnh (có liên kết ở phía trên).
+void tarjan(int x) {  // Nếu chưa hiểu phần nén điểm, vui lòng xem mục Thành
+                      // phần liên thông mạnh (có liên kết ở phía trên).
   sta[++top] = x;
   instack[x] = 1;
   DFN[x] = LOW[x] = ++Index;
@@ -71,7 +72,8 @@ int main() {
       int a1, a2, c1, c2;
       cin >> a1 >> a2 >> c1 >> c2;
       add(2 * a1 + c1, 2 * a2 + 1 - c2);
-      // Với cặp vợ chồng thứ i, ta dùng 2i+1 để biểu diễn người chồng và 2i để biểu diễn người vợ.
+      // Với cặp vợ chồng thứ i, ta dùng 2i+1 để biểu diễn người chồng và 2i để
+      // biểu diễn người vợ.
       add(2 * a2 + c2, 2 * a1 + 1 - c1);
     }
     if (solve())

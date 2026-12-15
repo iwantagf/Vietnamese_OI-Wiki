@@ -30,14 +30,19 @@ int cnt[N], v[N];
 // sum thống kê theo thời gian thực tổng của cnt[i]
 int nowrt;
 
-void get_dis(int u, int f, int now) {  // now là số lượng màu trên chuỗi cây hiện tại (không tính u)
+void get_dis(
+    int u, int f,
+    int now) {  // now là số lượng màu trên chuỗi cây hiện tại (không tính u)
   siz[u] = 1;
   if (!v[c[u]]) {
-    sum -= cnt[c[u]];  // Trừ đi thông tin màu đã xuất hiện trong các cây con trước đó
+    sum -= cnt[c[u]];  // Trừ đi thông tin màu đã xuất hiện trong các cây con
+                       // trước đó
     now++;
   }
   v[c[u]]++;
-  ans[u] += sum + now * siz[nowrt];  // Thống kê đóng góp của các đường đi qua đỉnh u vào u
+  ans[u] +=
+      sum +
+      now * siz[nowrt];  // Thống kê đóng góp của các đường đi qua đỉnh u vào u
   for (int i = h[u]; i; i = nxt[i]) {
     int d = to[i];
     if (d == f || vis[d]) continue;
@@ -53,7 +58,8 @@ void get_dis(int u, int f, int now) {  // now là số lượng màu trên chu�
 void get_cnt(int u, int f) {
   if (!v[c[u]]) {
     cnt[c[u]] += siz[u];
-    sum += siz[u];  // Tổng hợp thông tin của cây con vừa duyệt vào cnt[i] và sum
+    sum +=
+        siz[u];  // Tổng hợp thông tin của cây con vừa duyệt vào cnt[i] và sum
   }
   v[c[u]]++;
   for (int i = h[u]; i; i = nxt[i]) {
@@ -100,7 +106,8 @@ void divid(int u) {
   }
   siz[u] = sum = cnt[c[u]] = 1;
   v[c[u]]++;
-  rep(i, 1, tot) {  // Thống kê đóng góp tạo bởi cặp đỉnh thuộc mỗi cây con và tất cả các cây con trước nó
+  rep(i, 1, tot) {  // Thống kê đóng góp tạo bởi cặp đỉnh thuộc mỗi cây con và
+                    // tất cả các cây con trước nó
     int d = son[i];
     get_dis(d, u, 0);
     get_cnt(d, u);
@@ -110,8 +117,8 @@ void divid(int u) {
   }
   clear2(u, 0);  // Xóa mảng, lưu ý không được dùng memset
   siz[u] = sum = cnt[c[u]] = 1;
-  for (int i = tot; i >= 1;
-       --i) {  // Thống kê đóng góp tạo bởi cặp đỉnh thuộc mỗi cây con và tất cả các cây con sau nó
+  for (int i = tot; i >= 1; --i) {  // Thống kê đóng góp tạo bởi cặp đỉnh thuộc
+                                    // mỗi cây con và tất cả các cây con sau nó
     int d = son[i];
     get_dis(d, u, 0);
     get_cnt(d, u);
@@ -120,8 +127,9 @@ void divid(int u) {
     sum += siz[d];
   }
   v[c[u]]--;
-  clear(u, 0, 0);                      // Vừa xóa mảng vừa thống kê đáp án
-  for (int i = h[u]; i; i = nxt[i]) {  // Tiếp tục thực hiện phân rã trọng tâm xuống dưới
+  clear(u, 0, 0);  // Vừa xóa mảng vừa thống kê đáp án
+  for (int i = h[u]; i;
+       i = nxt[i]) {  // Tiếp tục thực hiện phân rã trọng tâm xuống dưới
     int d = to[i];
     if (vis[d]) continue;
     nn = siz[d], mn = n + 1, rt = 0;

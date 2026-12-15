@@ -19,7 +19,8 @@ void check() {
   for (int i = 1; i <= n + 1; i++)
     for (int j = 1; j <= n; j++)
       cans[j] += (dis[i] - tot) * (f[i][j] - ans[j]) /
-                 tot;  // Cập nhật giá trị điều chỉnh cho từng chiều, hiệu khoảng cách Euclid * độ đóng góp hiệu
+                 tot;  // Cập nhật giá trị điều chỉnh cho từng chiều, hiệu
+                       // khoảng cách Euclid * độ đóng góp hiệu
 }
 
 int main() {
@@ -29,7 +30,7 @@ int main() {
       cin >> f[i][j];
       ans[j] += f[i][j];
     }
-  for (int i = 1; i <= n; i++) ans[i] /= (n + 1);      // Khởi tạo
+  for (int i = 1; i <= n; i++) ans[i] /= (n + 1);  // Khởi tạo
   for (double t = 10001; t >= 0.0001; t *= 0.99995) {  // Liên tục giảm nhiệt độ
     check();
     for (int i = 1; i <= n; i++) ans[i] += cans[i] * t;  // Điều chỉnh

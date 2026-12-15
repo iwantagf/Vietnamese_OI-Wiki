@@ -29,18 +29,18 @@ Khi nghiên cứu quan hệ hai ngôi, chúng ta thường quan tâm xem nó có
 
 Đồng thời chúng ta định nghĩa một số quan hệ hai ngôi đặc biệt:
 
-| Quan hệ hai ngôi                                          | Phản xạ | Phi phản xạ | Đối xứng | Phản đối xứng | Bất đối xứng | Bắc cầu | Liên kết | Lập tốt | Bắc cầu của sự không thể so sánh |
-| --------------------------------------------------------- | ------- | ----------- | -------- | ------------- | ------------ | ------- | -------- | ------- | -------------------------------- |
-| Quan hệ tương đương (equivalence relation)                | Có      |             | Có       |               |              | Có      |          |         |                                  |
-| Tiền thứ tự, giả thứ tự (preorder, quasi-order)           | Có      |             |          |               |              | Có      |          |         |                                  |
-| Thứ tự bộ phận (partial order)                            | Có      |             |          | Có            |              | Có      |          |         |                                  |
-| Thứ tự toàn phần (total order)                            | Có      |             |          | Có            |              | Có      | Có       |         |                                  |
-| Giả thứ tự tốt (well-quasi-order)                         | Có      |             |          |               |              | Có      |          | Có      |                                  |
-| Thứ tự tốt (well-order)                                   | Có      |             |          | Có            |              | Có      | Có       | Có      |                                  |
-| Tiền thứ tự nghiêm ngặt (strict preorder)                 |         | Có          |          |               |              | Có      |          |         |                                  |
-| Thứ tự bộ phận nghiêm ngặt (strict partial order)         |         | Có          |          |               | Có           | Có      |          |         |                                  |
-| Thứ tự yếu nghiêm ngặt (strict weak order)                |         | Có          |          |               | Có           | Có      |          |         | Có                               |
-| Thứ tự toàn phần nghiêm ngặt (strict total order)         |         | Có          |          |               | Có           | Có      | Có       |         |                                  |
+| Quan hệ hai ngôi                                  | Phản xạ | Phi phản xạ | Đối xứng | Phản đối xứng | Bất đối xứng | Bắc cầu | Liên kết | Lập tốt | Bắc cầu của sự không thể so sánh |
+| ------------------------------------------------- | ------- | ----------- | -------- | ------------- | ------------ | ------- | -------- | ------- | -------------------------------- |
+| Quan hệ tương đương (equivalence relation)        | Có      |             | Có       |               |              | Có      |          |         |                                  |
+| Tiền thứ tự, giả thứ tự (preorder, quasi-order)   | Có      |             |          |               |              | Có      |          |         |                                  |
+| Thứ tự bộ phận (partial order)                    | Có      |             |          | Có            |              | Có      |          |         |                                  |
+| Thứ tự toàn phần (total order)                    | Có      |             |          | Có            |              | Có      | Có       |         |                                  |
+| Giả thứ tự tốt (well-quasi-order)                 | Có      |             |          |               |              | Có      |          | Có      |                                  |
+| Thứ tự tốt (well-order)                           | Có      |             |          | Có            |              | Có      | Có       | Có      |                                  |
+| Tiền thứ tự nghiêm ngặt (strict preorder)         |         | Có          |          |               |              | Có      |          |         |                                  |
+| Thứ tự bộ phận nghiêm ngặt (strict partial order) |         | Có          |          |               | Có           | Có      |          |         |                                  |
+| Thứ tự yếu nghiêm ngặt (strict weak order)        |         | Có          |          |               | Có           | Có      |          |         | Có                               |
+| Thứ tự toàn phần nghiêm ngặt (strict total order) |         | Có          |          |               | Có           | Có      | Có       |         |                                  |
 
 ### Các phép toán trên quan hệ
 
@@ -219,7 +219,7 @@ Ta có thể dùng định lý Dilworth để chứng minh định lý sau:
 
 ### Bài tập ví dụ
 
-???+ note "[Luogu P1020 [NOIP1999 Bảng Nâng cao] Đánh chặn tên lửa](https://www.luogu.com.cn/problem/P1020)"
+???+ note "[Luogu P1020 \[NOIP1999 Bảng Nâng cao\] Đánh chặn tên lửa](https://www.luogu.com.cn/problem/P1020)"
     Một quốc gia để phòng thủ trước các cuộc tấn công bằng tên lửa của nước địch đã phát triển một hệ thống đánh chặn tên lửa. Tuy nhiên hệ thống đánh chặn tên lửa này có một nhược điểm: mặc dù phát đạn đầu tiên của nó có thể đạt tới độ cao bất kỳ, nhưng mỗi phát đạn sau đó đều không thể cao hơn độ cao của phát trước. Một ngày nọ, radar phát hiện tên lửa của nước địch bay tới. Vì hệ thống này vẫn đang trong giai đoạn thử nghiệm nên chỉ có một bộ, do đó có thể không đánh chặn được hết tất cả tên lửa.
     
     Nhập vào độ cao của các tên lửa lần lượt bay tới, hãy tính xem hệ thống này có thể đánh chặn tối đa bao nhiêu tên lửa, và nếu muốn đánh chặn toàn bộ tên lửa thì cần trang bị ít nhất bao nhiêu bộ hệ thống đánh chặn tên lửa như vậy.
@@ -240,7 +240,7 @@ Ta có thể dùng định lý Dilworth để chứng minh định lý sau:
         --8<-- "docs/math/code/order-theory/order-theory_1.cpp"
         ```
 
-???+ note "[[TJOI2015] Toán tổ hợp](https://www.luogu.com.cn/problem/P3974)"
+???+ note "[\[TJOI2015\] Toán tổ hợp](https://www.luogu.com.cn/problem/P3974)"
     Cho một đồ thị lưới $n$ hàng $m$ cột, trong đó mỗi ô đều có một số lượng kho báu nhất định. Mỗi lần xuất phát từ góc trên bên trái, chỉ có thể đi sang phải hoặc xuống dưới, mỗi lần đi qua một ô chỉ được nhặt tối đa một kho báu. Hỏi cần đi ít nhất bao nhiêu lần mới có thể nhặt hết toàn bộ kho báu.
     
     $1\le n \le 1000$, $1\le m \le 1000$, số kho báu trong mỗi ô không vượt quá $10^6$.

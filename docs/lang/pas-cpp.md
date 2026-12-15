@@ -326,7 +326,8 @@ Thư viện chuẩn C++ cung cấp `vector`, tương đương với mảng có �
 #include <vector>  // Nhập thư viện vector
 
 int main() {
-  std::vector<int> a;  // Khai báo vector a và định nghĩa a là một đối tượng vector rỗng
+  std::vector<int>
+      a;  // Khai báo vector a và định nghĩa a là một đối tượng vector rỗng
   int n;
 
   std::cin >> n;
@@ -334,16 +335,18 @@ int main() {
   for (int i = 0; i < n; i++) {
     int t;
     std::cin >> t;
-    a.push_back(t);  // Đưa số t vừa đọc vào cuối vector a; thao tác này có độ phức tạp O(1)
-    /* Ở đây không thể dùng truy cập theo chỉ số để gán giá trị, vì khi khai báo kích thước của a vẫn rỗng,
-    việc dùng `a[i] = t;` ở đây là sai.
+    a.push_back(t);  // Đưa số t vừa đọc vào cuối vector a; thao tác này có độ
+                     // phức tạp O(1)
+    /* Ở đây không thể dùng truy cập theo chỉ số để gán giá trị, vì khi khai báo
+    kích thước của a vẫn rỗng, việc dùng `a[i] = t;` ở đây là sai.
     */
   }
 
   // In ra tất cả các số đã đọc vào a
   for (int i = 0; i < n; i++) {
     std::cout << a[i] << ", ";  // !Chú ý, phần tử đầu tiên trong a là a[0];
-    // Nếu chỉ số vượt quá giới hạn, nó sẽ trả về một giá trị không xác định (tràn bộ nhớ), chứ không báo lỗi
+    // Nếu chỉ số vượt quá giới hạn, nó sẽ trả về một giá trị không xác định
+    // (tràn bộ nhớ), chứ không báo lỗi
   }
   std::cout << std::endl;
 
@@ -367,7 +370,8 @@ int main() {
   std::string s;  // Khai báo string s
 
   std::cin >> s;  // Đọc s;
-  // Khi đọc sẽ bỏ qua tất cả ký tự khoảng trắng ở đầu (dấu cách, xuống dòng, tab), chuỗi đọc vào kéo dài cho đến ký tự khoảng trắng tiếp theo.
+  // Khi đọc sẽ bỏ qua tất cả ký tự khoảng trắng ở đầu (dấu cách, xuống dòng,
+  // tab), chuỗi đọc vào kéo dài cho đến ký tự khoảng trắng tiếp theo.
 
   std::cout << s << std::endl;
 
@@ -418,7 +422,7 @@ float b = a;  // Lúc này b = 3.0
 Phép `/` là chia lấy nguyên hay chia số thực phụ thuộc vào kiểu của số bị chia và số chia
 
 ```cpp
-float a = 32 / 10;    // Kết quả của 32/10 là 3 (chia lấy nguyên); a = 3.0
+float a = 32 / 10;  // Kết quả của 32/10 là 3 (chia lấy nguyên); a = 3.0
 float b = 32.0 / 10;  // Kết quả của 32.0/10 là 3.2; b = 3.2
 ```
 
@@ -719,33 +723,33 @@ Chỉ bao gồm các toán tử và hàm thường dùng nhất.
 
 ### Logic
 
-|     | Pascal    | C++                   |
-| --- | --------- | --------------------- |
-| Phủ | `not(a)`  | `!a`                  |
-| Và  | `a and b` | `a && b`              |
-| Hoặc| `a or b`  | <code>a \|\| b</code> |
+|      | Pascal    | C++                   |
+| ---- | --------- | --------------------- |
+| Phủ  | `not(a)`  | `!a`                  |
+| Và   | `a and b` | `a && b`              |
+| Hoặc | `a or b`  | <code>a \|\| b</code> |
 
 ### So sánh
 
-|                  | Pascal   | C++      |
-| ---------------- | -------- | -------- |
-| Bằng             | `a = b`  | `a == b` |
-| Khác             | `a <> b` | `a != b` |
-| Lớn hơn          | `a > b`  | `a > b`  |
-| Nhỏ hơn          | `a < b`  | `a < b`  |
-| Lớn hơn hoặc bằng| `a >= b` | `a >= b` |
-| Nhỏ hơn hoặc bằng| `a <= b` | `a <= b` |
+|                   | Pascal   | C++      |
+| ----------------- | -------- | -------- |
+| Bằng              | `a = b`  | `a == b` |
+| Khác              | `a <> b` | `a != b` |
+| Lớn hơn           | `a > b`  | `a > b`  |
+| Nhỏ hơn           | `a < b`  | `a < b`  |
+| Lớn hơn hoặc bằng | `a >= b` | `a >= b` |
+| Nhỏ hơn hoặc bằng | `a <= b` | `a <= b` |
 
 ### Phép gán
 
-| Pascal                            | C++      |
-| --------------------------------- | -------- |
-| `a := b`                          | `a = b`  |
-| `a := a + b`                      | `a += b` |
-| `a := a - b`                      | `a -= b` |
-| `a := a * b`                      | `a *= b` |
-| `a := a div b` hoặc `a := a / b`  | `a /= b` |
-| `a := a mod b`                    | `a %= b` |
+| Pascal                           | C++      |
+| -------------------------------- | -------- |
+| `a := b`                         | `a = b`  |
+| `a := a + b`                     | `a += b` |
+| `a := a - b`                     | `a -= b` |
+| `a := a * b`                     | `a *= b` |
+| `a := a div b` hoặc `a := a / b` | `a /= b` |
+| `a := a mod b`                   | `a %= b` |
 
 ### Tăng / Giảm
 
@@ -760,13 +764,13 @@ Chỉ bao gồm các toán tử và hàm thường dùng nhất.
 
 Khi sử dụng cần nhập thư viện `<cmath>`.
 
-|                  | Pascal     | C++                     |
-| ---------------- | ---------- | ----------------------- |
-| Giá trị tuyệt đối| `abs(a)`   | `abs(a)` (số nguyên)    |
-| Giá trị tuyệt đối| `abs(a)`   | `fabs(a)` (số thực)     |
-| $a^b$            | N/A[^ref1] | `pow(a, b)`             |
-| Cắt phần thập phân| `trunc(a)` | `trunc(a)`              |
-| Làm tròn gần nhất| `round(a)` | `round(a)`              |
+|                    | Pascal     | C++                  |
+| ------------------ | ---------- | -------------------- |
+| Giá trị tuyệt đối  | `abs(a)`   | `abs(a)` (số nguyên) |
+| Giá trị tuyệt đối  | `abs(a)`   | `fabs(a)` (số thực)  |
+| $a^b$              | N/A[^ref1] | `pow(a, b)`          |
+| Cắt phần thập phân | `trunc(a)` | `trunc(a)`           |
+| Làm tròn gần nhất  | `round(a)` | `round(a)`           |
 
 [^ref1]: Trong Extended Pascal có `a**b`, nhưng cần nhập thư viện `Math`.
 

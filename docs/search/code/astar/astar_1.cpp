@@ -71,8 +71,10 @@ int main() {
         swap(x.a.a[fx][fy], x.a.a[xx][yy]);
         if (!s.count(x.a))
           s.insert(x.a),
-              q.push({x.a, x.t + 1});  // Sau khi di chuyển như vậy, đưa trạng thái mới vào hàng đợi tìm kiếm
-        swap(x.a.a[fx][fy], x.a.a[xx][yy]);  // Trường hợp không di chuyển như vậy (hoàn tác)
+              q.push({x.a, x.t + 1});  // Sau khi di chuyển như vậy, đưa trạng
+                                       // thái mới vào hàng đợi tìm kiếm
+        swap(x.a.a[fx][fy],
+             x.a.a[xx][yy]);  // Trường hợp không di chuyển như vậy (hoàn tác)
       }
     }
   }

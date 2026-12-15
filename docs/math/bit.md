@@ -52,12 +52,12 @@ trong đó $m$ là độ dài của dãy bit. Tương tự, ta thường chỉ x
 
 Thông thường, ta xem **đảo bit (NOT)**, **AND theo bit**, **OR theo bit**, **XOR theo bit** là các phép toán bit cơ bản; các phép toán bit còn lại đều có thể tạo thành bằng cách kết hợp các phép toán này.
 
-| Phép toán bit | Ký hiệu toán học              | Hàm Boolean tương ứng | Toán tử C++     | Giải thích                                              |
-| ------------- | ----------------------------- | --------------------- | --------------- | ------------------------------------------------------- |
-| Đảo bit (NOT) | $\operatorname{NOT}$          | $\lnot$               | `~`             | $0$ thành $1$, $1$ thành $0$                            |
-| AND theo bit  | $\operatorname{AND}$          | $\land$               | `&`             | Chỉ bằng $1$ khi cả hai bit tương ứng đều bằng $1$      |
-| OR theo bit   | $\operatorname{OR}$           | $\lor$                | <code>\|</code> | Bằng $1$ khi có ít nhất một trong hai bit tương ứng là $1$ |
-| XOR theo bit  | $\oplus$, $\operatorname{XOR}$ | $\oplus$              | `^`             | Chỉ bằng $1$ khi hai bit tương ứng khác nhau            |
+| Phép toán bit | Ký hiệu toán học               | Hàm Boolean tương ứng | Toán tử C++     | Giải thích                                                 |
+| ------------- | ------------------------------ | --------------------- | --------------- | ---------------------------------------------------------- |
+| Đảo bit (NOT) | $\operatorname{NOT}$           | $\lnot$               | `~`             | $0$ thành $1$, $1$ thành $0$                               |
+| AND theo bit  | $\operatorname{AND}$           | $\land$               | `&`             | Chỉ bằng $1$ khi cả hai bit tương ứng đều bằng $1$         |
+| OR theo bit   | $\operatorname{OR}$            | $\lor$                | <code>\|</code> | Bằng $1$ khi có ít nhất một trong hai bit tương ứng là $1$ |
+| XOR theo bit  | $\oplus$, $\operatorname{XOR}$ | $\oplus$              | `^`             | Chỉ bằng $1$ khi hai bit tương ứng khác nhau               |
 
 ???+ warning "Warning"
     Lưu ý phân biệt giữa phép toán bit và hàm Boolean.
@@ -110,8 +110,8 @@ Dịch bit là một loại phép toán hai ngôi "dịch chuyển các bit củ
 
 Ví dụ với dãy bit $8$ bit `10 01 01 10`:
 
-| Thao tác                | Kết quả       |
-| ----------------------- | ------------- |
+| Thao tác                 | Kết quả       |
+| ------------------------ | ------------- |
 | Dịch trái số học $2$ bit | `01 01 10 00` |
 | Dịch phải số học $2$ bit | `11 10 01 01` |
 | Dịch trái logic $2$ bit  | `01 01 10 00` |

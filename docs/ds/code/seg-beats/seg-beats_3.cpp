@@ -8,8 +8,10 @@ constexpr int N = 1e5 + 7;
 
 struct Tree {
   int mx, _mx;  // Giá trị lớn nhất đoạn, giá trị lớn nhất lịch sử của đoạn
-  int ad, _ad;  // Nhãn cộng đoạn, nhãn cộng lớn nhất lịch sử trong giai đoạn của đoạn
-  int st, _st;  // Giá trị gán đoạn, nhãn gán lớn nhất lịch sử trong giai đoạn của đoạn
+  int ad, _ad;  // Nhãn cộng đoạn, nhãn cộng lớn nhất lịch sử trong giai đoạn
+                // của đoạn
+  int st, _st;  // Giá trị gán đoạn, nhãn gán lớn nhất lịch sử trong giai đoạn
+                // của đoạn
 } g[N * 4];
 
 int a[N];

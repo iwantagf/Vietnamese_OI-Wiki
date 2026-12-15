@@ -22,7 +22,7 @@ Trước khi chỉnh sửa, vui lòng xem qua [Hướng dẫn đóng góp OI Wik
 
 Chúng tôi trân trọng nhiệt huyết và công sức của mỗi cộng tác viên, đồng thời hiểu rằng trình độ chuyên môn của mọi người không giống nhau. Hãy cùng nhau hợp tác, chung tay vun đắp khu vườn tri thức này, dùng nội dung chuẩn xác và chuyên nghiệp để giúp đỡ nhiều độc giả hơn. Rất mong chờ sự đóng góp của bạn! Xin trích một câu nói của Wikipedia tại đây:
 
-> Đừng ngại chỉnh sửa, hãy mạnh dạn cập nhật trang![^ref1]
+> Đừng ngại chỉnh sửa, hãy mạnh dạn cập nhật trang\![^ref1]
 
 ### Chỉnh sửa trên GitHub
 

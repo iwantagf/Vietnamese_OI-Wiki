@@ -382,7 +382,8 @@ int main(int argc, char* argv[]) {
   printf("%d %d %d\n", n, m, k);
   for (i = 0; i < n; ++i) {
     printf("%d%c", p[i], " \n"[i == n - 1]);
-    // Dùng xâu ký tự như mảng, ở giữa in dấu cách, cuối dòng in xuống dòng, là mẹo hay dùng khi tạo test
+    // Dùng xâu ký tự như mảng, ở giữa in dấu cách, cuối dòng in xuống dòng, là
+    // mẹo hay dùng khi tạo test
   }
 
   return 0;

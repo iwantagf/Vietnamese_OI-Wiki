@@ -130,20 +130,20 @@ Trong đoạn mã dưới đây `deno` biểu thị mẫu số của đáp án (
     
     Bốn vòng lặp while trong mã nguồn có tổng cộng $4!=24$ hoán vị. Không mất tính tổng quát, giả sử vòng lặp đầu tiên dùng để thao tác đầu mút trái, ta có $12$ hoán vị dưới đây ($12$ hoán vị còn lại là đối xứng). Bảng dưới đây liệt kê tính đúng đắn của 12 cách viết này, đồng thời đưa ra phản ví dụ cho các cách viết sai.
     
-    | Thứ tự vòng lặp   | Tính đúng đắn | Phản ví dụ hoặc ghi chú      |
-    | ----------------- | ------------- | ---------------------------- |
-    | `l--,l++,r--,r++` | Sai           | $l<r<l'<r'$                  |
-    | `l--,l++,r++,r--` | Sai           | $l<r<l'<r'$                  |
-    | `l--,r--,l++,r++` | Sai           | $l<r<l'<r'$                  |
-    | `l--,r--,r++,l++` | Đúng          | Chứng minh khá phức tạp      |
-    | `l--,r++,l++,r--` | Đúng          |                              |
-    | `l--,r++,r--,l++` | Đúng          |                              |
-    | `l++,l--,r--,r++` | Sai           | $l<r<l'<r'$                  |
-    | `l++,l--,r++,r--` | Sai           | $l<r<l'<r'$                  |
-    | `l++,r++,l--,r--` | Sai           | $l<r<l'<r'$                  |
-    | `l++,r++,r--,l--` | Sai           | $l<r<l'<r'$                  |
-    | `l++,r--,l--,r++` | Sai           | $l<r<l'<r'$                  |
-    | `l++,r--,r++,l--` | Sai           | $l<r<l'<r'$                  |
+    | Thứ tự vòng lặp   | Tính đúng đắn | Phản ví dụ hoặc ghi chú |
+    | ----------------- | ------------- | ----------------------- |
+    | `l--,l++,r--,r++` | Sai           | $l<r<l'<r'$             |
+    | `l--,l++,r++,r--` | Sai           | $l<r<l'<r'$             |
+    | `l--,r--,l++,r++` | Sai           | $l<r<l'<r'$             |
+    | `l--,r--,r++,l++` | Đúng          | Chứng minh khá phức tạp |
+    | `l--,r++,l++,r--` | Đúng          |                         |
+    | `l--,r++,r--,l++` | Đúng          |                         |
+    | `l++,l--,r--,r++` | Sai           | $l<r<l'<r'$             |
+    | `l++,l--,r++,r--` | Sai           | $l<r<l'<r'$             |
+    | `l++,r++,l--,r--` | Sai           | $l<r<l'<r'$             |
+    | `l++,r++,r--,l--` | Sai           | $l<r<l'<r'$             |
+    | `l++,r--,l--,r++` | Sai           | $l<r<l'<r'$             |
+    | `l++,r--,r++,l--` | Sai           | $l<r<l'<r'$             |
     
     Trong toàn bộ 24 hoán vị chỉ có 6 cách là đúng, trong đó có 2 cách chứng minh khá phức tạp, ở đây chỉ đưa ra chứng minh cho 4 cách.
     
@@ -198,7 +198,8 @@ Mã nguồn sắp xếp:
     
       bool operator<(const node &x) const {
         if (l / unit != x.l / unit) return l < x.l;
-        // Chú ý hai dòng dưới không được viết nhỏ hơn (lớn hơn) hoặc bằng, nếu không sẽ bị lỗi (xem chi tiết nhỏ ở bên dưới)
+        // Chú ý hai dòng dưới không được viết nhỏ hơn (lớn hơn) hoặc bằng, nếu
+        // không sẽ bị lỗi (xem chi tiết nhỏ ở bên dưới)
         if ((l / unit) & 1) return r < x.r;
         return r > x.r;
       }

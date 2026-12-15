@@ -34,8 +34,9 @@ void change(Complex y[], int len) {
   int i, j, k;
   for (int i = 1, j = len / 2; i < len - 1; i++) {
     if (i < j) swap(y[i], y[j]);
-    // Hoán đổi các phần tử có chỉ số đảo ngược nhau, i < j đảm bảo chỉ hoán đổi một lần
-    // i tăng +1 bình thường, j tăng +1 theo kiểu đảo bit, luôn giữ i và j là đảo ngược của nhau
+    // Hoán đổi các phần tử có chỉ số đảo ngược nhau, i < j đảm bảo chỉ hoán đổi
+    // một lần i tăng +1 bình thường, j tăng +1 theo kiểu đảo bit, luôn giữ i và
+    // j là đảo ngược của nhau
     k = len / 2;
     while (j >= k) {
       j = j - k;
@@ -86,7 +87,8 @@ int main() {
     // Tối ưu nhân a * b từ 3 lần FFT xuống 2 lần
     // Áp dụng để giảm 3 lần FFT trong phép nhân hai đa thức thành 2 lần
     // Nguyên lý: (a + bi)^2 = (a^2 - b^2) + 2abi
-    // Chuyển hệ số sang dạng điểm-giá trị bằng FFT, nhân rồi chuyển lại về hệ số, phần ảo chia 2 (nhân 0.5 / len) là kết quả
+    // Chuyển hệ số sang dạng điểm-giá trị bằng FFT, nhân rồi chuyển lại về hệ
+    // số, phần ảo chia 2 (nhân 0.5 / len) là kết quả
     for (int i = 0; i < len1 && i < len2; i++)
       x1[i] = Complex(str1[len1 - 1 - i] - '0', str2[len2 - 1 - i] - '0');
     if (len1 >= len2)

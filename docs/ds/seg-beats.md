@@ -169,7 +169,7 @@ Thao tác gán trên đoạn sẽ biến tất cả các số thành cùng một
 1.  Gộp một số nhãn thao tác cộng trừ, chưa từng tiếp nhận nhãn gán.
 2.  Nhãn của thao tác gán, không còn cái gọi là nhãn cộng trừ nữa (nhãn cộng trừ được chuyển hóa thành nhãn gán).
 
-Từ đó ta tách nhãn $Pre$ của nút này thành $(P_1,P_2)$. $P_1$ biểu thị nhãn cộng trừ lớn nhất ở giai đoạn thứ nhất; $P_2$ biểu thị nhãn gán lớn nhất ở giai đoạn thứ hai. Sử dụng phương pháp tương tự, ta có thể thực hiện đẩy nhãn và cập nhật thông tin cho chúng. Độ phức tạp thời gian là $O(m\log n)$ (bài toán này không có thao tác lấy cực trị trên đoạn với $x$ đâu nhé~).
+Từ đó ta tách nhãn $Pre$ của nút này thành $(P_1,P_2)$. $P_1$ biểu thị nhãn cộng trừ lớn nhất ở giai đoạn thứ nhất; $P_2$ biểu thị nhãn gán lớn nhất ở giai đoạn thứ hai. Sử dụng phương pháp tương tự, ta có thể thực hiện đẩy nhãn và cập nhật thông tin cho chúng. Độ phức tạp thời gian là $O(m\log n)$ (bài toán này không có thao tác lấy cực trị trên đoạn với $x$ đâu nhé\~).
 
 ```cpp
 --8<-- "docs/ds/code/seg-beats/seg-beats_3.cpp"

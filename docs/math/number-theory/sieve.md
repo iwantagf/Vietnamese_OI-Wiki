@@ -31,8 +31,8 @@ Nếu chúng ta xét từng số từ nhỏ đến lớn, đồng thời đánh 
           prime.push_back(i);
           if ((long long)i * i > n) continue;
           for (int j = i * i; j <= n; j += i)
-            // Vì các bội số từ 2 đến i - 1 đã được sàng trước đó, ở đây bắt đầu trực tiếp từ
-            // bội của i để tăng tốc độ chạy
+            // Vì các bội số từ 2 đến i - 1 đã được sàng trước đó, ở đây bắt đầu
+            // trực tiếp từ bội của i để tăng tốc độ chạy
             is_prime[j] = false;  // Các số là bội của i đều không phải số nguyên tố
         }
       }
@@ -225,9 +225,9 @@ Nếu mỗi hợp số chỉ bị đánh dấu đúng một lần, thì độ ph
               if (i % pri_j == 0) {
                 // i % pri_j == 0
                 // Nói cách khác, i trước đó đã được sàng bởi pri_j
-                // Do các số nguyên tố trong pri được sắp xếp từ nhỏ đến lớn, nên tích của i với các số nguyên tố khác chắc chắn sẽ bị
-                // bội của pri_j sàng mất, không cần phải sàng trước ở đây nữa, nên chỉ cần break
-                // là được
+                // Do các số nguyên tố trong pri được sắp xếp từ nhỏ đến lớn, nên tích
+                // của i với các số nguyên tố khác chắc chắn sẽ bị bội của pri_j sàng
+                // mất, không cần phải sàng trước ở đây nữa, nên chỉ cần break là được
                 break;
               }
             }

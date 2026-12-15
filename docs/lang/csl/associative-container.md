@@ -19,13 +19,13 @@ Tương tự như tập hợp trong toán học, trong `set` sẽ không xuất 
 
 `set` cung cấp các loại iterator sau:
 
-1.  `begin()/cbegin()`   
+1.  `begin()/cbegin()`  
     Trả về iterator trỏ tới phần tử đầu tiên, trong đó `*begin = front`.
-2.  `end()/cend()`   
+2.  `end()/cend()`  
     Trả về iterator trỏ tới vị trí đánh dấu cuối mảng, lưu ý là vị trí này không chứa phần tử nào.
-3.  `rbegin()/crbegin()`   
+3.  `rbegin()/crbegin()`  
     Trả về iterator ngược trỏ tới phần tử đầu tiên của mảng đảo ngược, có thể hiểu là phần tử cuối cùng của container xuôi.
-4.  `rend()/crend()`   
+4.  `rend()/crend()`  
     Trả về iterator trỏ tới vị trí ngay sau phần tử cuối cùng của mảng đảo ngược, tương ứng với vị trí ngay trước phần tử đầu tiên của container, không chứa phần tử nào.
 
 Trong các iterator liệt kê ở trên, những iterator có chứa chữ cái `c` là iterator chỉ đọc (const iterator), bạn không thể sửa đổi giá trị phần tử trong `set` thông qua iterator chỉ đọc. Nếu bản thân một `set` là chỉ đọc (const), thì iterator thông thường và iterator chỉ đọc của nó hoàn toàn tương đương nhau. Iterator chỉ đọc được hỗ trợ từ C++11 trở đi.

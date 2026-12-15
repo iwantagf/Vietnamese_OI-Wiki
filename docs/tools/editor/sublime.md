@@ -251,16 +251,16 @@ int main() {
 
 Dưới đây liệt kê một số phần mở rộng tệp và công dụng của chúng; hướng dẫn phát triển plugin chi tiết xem tại [tài liệu cộng đồng](https://docs.sublimetext.io/guide/extensibility/plugins/) và [tài liệu chính thức](https://www.sublimetext.com/docs/3/):
 
-| Phần mở rộng         | Công dụng                                                                      |
-| -------------------- | ------------------------------------------------------------------------------ |
-| .sublime-build       | Tệp hệ thống biên dịch                                                         |
-| .sublime-completions | Danh sách hoàn thành tên tệp (thường là tệp tiêu đề)                           |
-| .sublime-syntax      | Tệp tô sáng cú pháp                                                            |
-| .sublime-settings    | Tệp cài đặt                                                                    |
-| .tmPreferences       | Tệp danh sách trong phần Tùy chọn (Preferences)                                |
-| .sublime-keymap      | Tệp thiết lập phím tắt                                                         |
-| .sublime-snippet     | Tệp hoàn thành mã nguồn (snippet)                                              |
-| .sublime-commands    | Tệp định nghĩa lệnh                                                            |
+| Phần mở rộng         | Công dụng                                                                          |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| .sublime-build       | Tệp hệ thống biên dịch                                                             |
+| .sublime-completions | Danh sách hoàn thành tên tệp (thường là tệp tiêu đề)                               |
+| .sublime-syntax      | Tệp tô sáng cú pháp                                                                |
+| .sublime-settings    | Tệp cài đặt                                                                        |
+| .tmPreferences       | Tệp danh sách trong phần Tùy chọn (Preferences)                                    |
+| .sublime-keymap      | Tệp thiết lập phím tắt                                                             |
+| .sublime-snippet     | Tệp hoàn thành mã nguồn (snippet)                                                  |
+| .sublime-commands    | Tệp định nghĩa lệnh                                                                |
 | .sublime-menu        | Tệp giao diện ST, bao gồm thanh bên và thanh menu trên cùng (đối tượng dịch chính) |
 
 Do việc cập nhật plugin sẽ ghi đè trực tiếp lên tệp gốc, bạn nên sao lưu các tệp đã chỉnh sửa.
@@ -279,32 +279,32 @@ ST có các phím tắt tổ hợp, chẳng hạn <kbd>Ctrl</kbd>+<kbd>K</kbd>&<
 
 Một số phím tắt:
 
-| Phím                                                                       | Lệnh                                                                                         |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| <kbd>Ctrl</kbd>+<kbd>X</kbd>                                               | Cắt dòng hiện tại                                                                            |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>                              | Xóa dòng                                                                                     |
-| <kbd>Ctrl</kbd>+<kbd>Enter</kbd>                                           | Chèn dòng ở bên dưới                                                                         |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>                          | Chèn dòng ở bên trên                                                                         |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Up</kbd>                             | Di chuyển dòng lên trên                                                                      |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Down</kbd>                           | Di chuyển dòng xuống dưới                                                                    |
-| <kbd>Ctrl</kbd>+<kbd>L</kbd>                                               | Chọn dòng, nhấn lặp lại để chọn thêm nhiều dòng bên dưới                                     |
+| Phím                                                                       | Lệnh                                                                                                   |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| <kbd>Ctrl</kbd>+<kbd>X</kbd>                                               | Cắt dòng hiện tại                                                                                      |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>                              | Xóa dòng                                                                                               |
+| <kbd>Ctrl</kbd>+<kbd>Enter</kbd>                                           | Chèn dòng ở bên dưới                                                                                   |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>                          | Chèn dòng ở bên trên                                                                                   |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Up</kbd>                             | Di chuyển dòng lên trên                                                                                |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Down</kbd>                           | Di chuyển dòng xuống dưới                                                                              |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd>                                               | Chọn dòng, nhấn lặp lại để chọn thêm nhiều dòng bên dưới                                               |
 | <kbd>Ctrl</kbd>+<kbd>D</kbd>                                               | Chọn từ, nhấn lặp lại để chọn nhiều từ giống nhau và vào chế độ đa lựa chọn (dùng sửa hàng loạt nhanh) |
-| <kbd>Ctrl</kbd>+<kbd>M</kbd>                                               | Nhảy đến dấu ngoặc khớp tương ứng                                                            |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>                              | Chọn nội dung bên trong cặp ngoặc (không bao gồm ngoặc), nhấn lặp lại để bao gồm cả ngoặc    |
-| <kbd>Ctrl</kbd>+<kbd>K</kbd>&<kbd>Ctrl</kbd>+<kbd>K</kbd>                  | Xóa đến cuối dòng (phím tắt tổ hợp, khuyến khích dùng chế độ Vim thay thế)                  |
-| <kbd>Ctrl</kbd>+<kbd>K</kbd>&<kbd>Ctrl</kbd>+<kbd>Backspace</kbd>          | Xóa đến đầu dòng (phím tắt tổ hợp, khuyến khích dùng chế độ Vim thay thế)                   |
-| <kbd>Ctrl</kbd>+<kbd>]</kbd>                                               | Thụt lề dòng hiện tại (hoặc các dòng đang chọn)                                              |
-| <kbd>Ctrl</kbd>+<kbd>\[</kbd>                                              | Bỏ thụt lề dòng hiện tại (hoặc các dòng đang chọn)                                           |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>                              | Nhân đôi dòng hiện tại và chèn xuống dòng tiếp theo                                          |
-| <kbd>Ctrl</kbd>+<kbd>J</kbd>                                               | Gộp dòng tiếp theo vào dòng hiện tại                                                         |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>                              | Dán và tự động thụt lề (dùng khi dán cả đoạn mã)                                             |
-| <kbd>Ctrl</kbd>+<kbd>K</kbd>&<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Dán từ lịch sử (phím tắt tổ hợp, khuyến khích đổi thành <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>) |
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Down</kbd>                             | Thêm con trỏ xuống dòng dưới và giữ nguyên con trỏ ở dòng hiện tại (vào chế độ đa lựa chọn)  |
-| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Up</kbd>                               | Thêm con trỏ lên dòng trên và giữ nguyên con trỏ ở dòng hiện tại (vào chế độ đa lựa chọn)    |
-| <kbd>Ctrl</kbd>+<kbd>R</kbd>                                               | Nhảy tới ký hiệu bất kỳ trong tệp (hàm hoặc định nghĩa kiểu)                                 |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>                              | Nhảy tới ký hiệu bất kỳ trong dự án (hàm hoặc định nghĩa kiểu)                               |
-| <kbd>Ctrl</kbd>+<kbd>P</kbd>                                               | Nhảy tới tệp bất kỳ (tệp đã từng mở hoặc có trong dự án)                                     |
-| <kbd>\~</kbd>                                                              | Chuyển đổi chữ hoa/thường của nội dung đang chọn                                             |
+| <kbd>Ctrl</kbd>+<kbd>M</kbd>                                               | Nhảy đến dấu ngoặc khớp tương ứng                                                                      |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>                              | Chọn nội dung bên trong cặp ngoặc (không bao gồm ngoặc), nhấn lặp lại để bao gồm cả ngoặc              |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd>&<kbd>Ctrl</kbd>+<kbd>K</kbd>                  | Xóa đến cuối dòng (phím tắt tổ hợp, khuyến khích dùng chế độ Vim thay thế)                             |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd>&<kbd>Ctrl</kbd>+<kbd>Backspace</kbd>          | Xóa đến đầu dòng (phím tắt tổ hợp, khuyến khích dùng chế độ Vim thay thế)                              |
+| <kbd>Ctrl</kbd>+<kbd>]</kbd>                                               | Thụt lề dòng hiện tại (hoặc các dòng đang chọn)                                                        |
+| <kbd>Ctrl</kbd>+<kbd>\[</kbd>                                              | Bỏ thụt lề dòng hiện tại (hoặc các dòng đang chọn)                                                     |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>                              | Nhân đôi dòng hiện tại và chèn xuống dòng tiếp theo                                                    |
+| <kbd>Ctrl</kbd>+<kbd>J</kbd>                                               | Gộp dòng tiếp theo vào dòng hiện tại                                                                   |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>                              | Dán và tự động thụt lề (dùng khi dán cả đoạn mã)                                                       |
+| <kbd>Ctrl</kbd>+<kbd>K</kbd>&<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Dán từ lịch sử (phím tắt tổ hợp, khuyến khích đổi thành <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>)   |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Down</kbd>                             | Thêm con trỏ xuống dòng dưới và giữ nguyên con trỏ ở dòng hiện tại (vào chế độ đa lựa chọn)            |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Up</kbd>                               | Thêm con trỏ lên dòng trên và giữ nguyên con trỏ ở dòng hiện tại (vào chế độ đa lựa chọn)              |
+| <kbd>Ctrl</kbd>+<kbd>R</kbd>                                               | Nhảy tới ký hiệu bất kỳ trong tệp (hàm hoặc định nghĩa kiểu)                                           |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>                              | Nhảy tới ký hiệu bất kỳ trong dự án (hàm hoặc định nghĩa kiểu)                                         |
+| <kbd>Ctrl</kbd>+<kbd>P</kbd>                                               | Nhảy tới tệp bất kỳ (tệp đã từng mở hoặc có trong dự án)                                               |
+| <kbd>\~</kbd>                                                              | Chuyển đổi chữ hoa/thường của nội dung đang chọn                                                       |
 
 ### Tự động hoàn thành
 

@@ -27,12 +27,12 @@ Từ C23 trở đi, `true`, `false` và `bool` trở thành từ khóa trong ng�
 
 Bảng dưới đây trình bày sự hỗ trợ kiểu bool qua các phiên bản tiêu chuẩn của ngôn ngữ C, đối chiếu với C++:
 
-| Tiêu chuẩn ngôn ngữ | `bool`                                                                       | `true`/`false`                                                                                | `_Bool`                                    |
-| ------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| C89                 | /                                                                            | /                                                                                             | Từ khóa dành riêng[^reserved-identifiers]  |
-| Từ C99, trước C23   | Macro, tương đương `_Bool`, cần tệp tiêu đề `stdbool.h`                      | Macro, `true` tương đương `1`, `false` tương đương `0`, cần tệp tiêu đề `stdbool.h`           | Từ khóa                                    |
-| Từ C23              | Từ khóa                                                                      | Từ khóa                                                                                       | Dạng viết thay thế của từ khóa `bool`      |
-| C++                 | Từ khóa                                                                      | Từ khóa                                                                                       | Từ khóa dành riêng[^reserved-identifiers]  |
+| Tiêu chuẩn ngôn ngữ | `bool`                                                  | `true`/`false`                                                                      | `_Bool`                                   |
+| ------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------- |
+| C89                 | /                                                       | /                                                                                   | Từ khóa dành riêng[^reserved-identifiers] |
+| Từ C99, trước C23   | Macro, tương đương `_Bool`, cần tệp tiêu đề `stdbool.h` | Macro, `true` tương đương `1`, `false` tương đương `0`, cần tệp tiêu đề `stdbool.h` | Từ khóa                                   |
+| Từ C23              | Từ khóa                                                 | Từ khóa                                                                             | Dạng viết thay thế của từ khóa `bool`     |
+| C++                 | Từ khóa                                                 | Từ khóa                                                                             | Từ khóa dành riêng[^reserved-identifiers] |
 
 ### struct
 

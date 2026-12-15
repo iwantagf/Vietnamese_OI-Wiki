@@ -26,10 +26,11 @@ void calcsiz(int x, int f) {
       siz[x] += siz[p[j]];
       maxx[x] = max(maxx[x], siz[p[j]]);
     }
-  maxx[x] =
-      max(maxx[x], sum - siz[x]);  // maxx[x] biểu thị kích thước cây con lớn nhất khi lấy x làm gốc
+  maxx[x] = max(maxx[x], sum - siz[x]);  // maxx[x] biểu thị kích thước cây con
+                                         // lớn nhất khi lấy x làm gốc
   if (maxx[x] < maxx[rt])
-    rt = x;  // Ở đây không được viết <=, đảm bảo trong lần calcsiz thứ hai thì rt không thay đổi
+    rt = x;  // Ở đây không được viết <=, đảm bảo trong lần calcsiz thứ hai thì
+             // rt không thay đổi
 }
 
 void pre(int x) {
@@ -40,7 +41,8 @@ void pre(int x) {
       rt = 0;
       maxx[rt] = inf;
       calcsiz(p[j], -1);
-      calcsiz(rt, -1);  // Tính hai lần, lần thứ hai tìm kích thước các cây con khi lấy rt làm gốc
+      calcsiz(rt, -1);  // Tính hai lần, lần thứ hai tìm kích thước các cây con
+                        // khi lấy rt làm gốc
       fa[rt] = x;
       pre(rt);  // Ghi nhận cha trên cây phân rã trọng tâm
     }

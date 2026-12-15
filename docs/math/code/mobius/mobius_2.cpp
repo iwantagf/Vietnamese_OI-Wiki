@@ -14,8 +14,8 @@ void solve() {
     for (int j = 1; j <= tot && i * p[j] <= N; ++j) {
       flg[i * p[j]] = true;
       if (i % p[j] == 0) {
-        g[i * p[j]] =
-            g[i] + (g[i] - g[i / p[j]]) * p[j] * p[j];  // Thay vào công thức đã suy ra
+        g[i * p[j]] = g[i] + (g[i] - g[i / p[j]]) * p[j] *
+                                 p[j];  // Thay vào công thức đã suy ra
         break;
       }
       g[i * p[j]] = g[i] * g[p[j]];

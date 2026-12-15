@@ -11,7 +11,8 @@ int main() {
     for (int j = 0; j <= t; j++) {
       f[i][j] = f[i - 1][j];
       if (j >= w[i])
-        f[i][j] = max(f[i][j], f[i - 1][j - w[i]] + v[i]);  // Công thức chuyển trạng thái
+        f[i][j] = max(
+            f[i][j], f[i - 1][j - w[i]] + v[i]);  // Công thức chuyển trạng thái
     }
   cout << f[n][t];
   return 0;

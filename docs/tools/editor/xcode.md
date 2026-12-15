@@ -18,7 +18,7 @@ Truy cập [trang tải xuống dành cho nhà phát triển của Apple](https:
 
 ![](images/xcode-2.jpg)
 
-Nhấp vào tên tệp màu xanh lam trong hộp thoại bật lên để tải xuống. Sau khi nhận được tệp nén, hãy giải nén bằng công cụ có sẵn của hệ thống để thu được tệp Xcode.app. Di chuyển tệp này vào thư mục [Applications] (Ứng dụng) là có thể sử dụng.
+Nhấp vào tên tệp màu xanh lam trong hộp thoại bật lên để tải xuống. Sau khi nhận được tệp nén, hãy giải nén bằng công cụ có sẵn của hệ thống để thu được tệp Xcode.app. Di chuyển tệp này vào thư mục \[Applications] (Ứng dụng) là có thể sử dụng.
 
 ## Cấu hình cơ bản
 
@@ -50,7 +50,7 @@ Sau khi viết mã nguồn, bạn có thể nhấn ⌘B để biên dịch (Buil
 
 ![](images/xcode-8.jpg)
 
-Thông thường chúng ta chỉ sử dụng [Vùng soạn thảo] và [Vùng chạy]. Nếu chương trình có đầu vào, chỉ cần nhập vào [Vùng chạy] là sẽ nhận được đầu ra. Giao diện hiển thị như sau:
+Thông thường chúng ta chỉ sử dụng \[Vùng soạn thảo] và \[Vùng chạy]. Nếu chương trình có đầu vào, chỉ cần nhập vào \[Vùng chạy] là sẽ nhận được đầu ra. Giao diện hiển thị như sau:
 
 ![](images/xcode-9.jpg)
 

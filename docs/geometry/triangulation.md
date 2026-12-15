@@ -81,13 +81,13 @@ Nếu chỉ dùng danh sách kề không có thứ tự để lưu cạnh, và m
 
 Phần cài đặt tham khảo sử dụng cấu trúc Quad-edge[^quad-edge] để duy trì thứ tự xoay của các cạnh. Mỗi cạnh vô hướng được lưu bằng bốn cạnh có hướng, trong đó hai cạnh biểu diễn hai chiều của đồ thị gốc, hai cạnh còn lại biểu diễn hai chiều của đồ thị đối ngẫu. Các bản ghi của cùng một nhóm được lưu liên tiếp nhau, vì vậy chỉ cần duy trì điểm gốc của mỗi cạnh có hướng và cạnh ngược chiều kim đồng hồ tiếp theo có cùng điểm gốc, là có thể thực hiện các thao tác sau trong thời gian $O(1)$:
 
-| Thao tác        | Ý nghĩa                                                             |
-| --------------- | ------------------------------------------------------------------- |
-| `rev(e)`        | Cạnh ngược chiều                                                    |
-| `onext(e)`      | Cạnh ngược chiều kim đồng hồ tiếp theo có cùng điểm gốc             |
-| `oprev(e)`      | Cạnh ngược chiều kim đồng hồ liền trước có cùng điểm gốc            |
-| `lnext(e)`      | Tiến thêm một cạnh dọc theo biên của mặt bên trái                   |
-| `onext(rev(e))` | Lùi lại một cạnh dọc theo biên của mặt bên phải                     |
+| Thao tác        | Ý nghĩa                                                  |
+| --------------- | -------------------------------------------------------- |
+| `rev(e)`        | Cạnh ngược chiều                                         |
+| `onext(e)`      | Cạnh ngược chiều kim đồng hồ tiếp theo có cùng điểm gốc  |
+| `oprev(e)`      | Cạnh ngược chiều kim đồng hồ liền trước có cùng điểm gốc |
+| `lnext(e)`      | Tiến thêm một cạnh dọc theo biên của mặt bên trái        |
+| `onext(rev(e))` | Lùi lại một cạnh dọc theo biên của mặt bên phải          |
 
 `splice(a, b)` đồng thời chỉnh sửa quan hệ xoay của cả đồ thị gốc và đồ thị đối ngẫu, dùng để ghép nối hoặc tách rời chu trình chứa hai cạnh. `connect(a, b)` nối điểm cuối của `a` và điểm đầu của `b` trong cùng một mặt. Khi xóa cạnh, tách hai chiều của nó khỏi các chu trình tương ứng. Các thao tác topo này chỉ cần sửa đổi một số lượng hằng số bản ghi; phần cài đặt tham khảo dùng mảng động để cấp phát và thu hồi cạnh, với thời gian khấu hao là $O(1)$.
 

@@ -8,12 +8,12 @@ const int MAXN = 100;
 
 int T, a[MAXN + 1], h[MAXN + 1];
 int g[MAXN + 1], m, n;
-int nxt[1 << 16]
-       [4];  // Bảng chuyển trạng thái: nxt[mask][ch] biểu thị trạng thái mới sau khi thêm ch vào trạng thái mask
-int f[1001]
-     [1 << 16];  // Mảng DP: f[i][mask] biểu thị số cách có độ dài i và đang ở trạng thái mask
-int ans[MAXN +
-        1];  // Đáp án cuối cùng: ans[i] biểu thị số cách có độ dài m và chứa i vị trí khớp
+int nxt[1 << 16][4];  // Bảng chuyển trạng thái: nxt[mask][ch] biểu thị trạng
+                      // thái mới sau khi thêm ch vào trạng thái mask
+int f[1001][1 << 16];  // Mảng DP: f[i][mask] biểu thị số cách có độ dài i và
+                       // đang ở trạng thái mask
+int ans[MAXN + 1];  // Đáp án cuối cùng: ans[i] biểu thị số cách có độ dài m và
+                    // chứa i vị trí khớp
 
 void add(int &x, int y) { x = (x + y) % MOD; }
 

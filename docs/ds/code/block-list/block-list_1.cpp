@@ -30,7 +30,9 @@ void check(node* p) {  // Kiểm tra, nhớ tách khối khi cần
   }
 }
 
-void insert(char c, int pos) {  // Chèn phần tử, dựa vào danh sách liên kết để dễ hình dung
+void insert(
+    char c,
+    int pos) {  // Chèn phần tử, dựa vào danh sách liên kết để dễ hình dung
   node* p = head;
   int tot, cnt;
   if (pos > llen++) {

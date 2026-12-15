@@ -348,7 +348,8 @@ Nếu lời gọi đuôi của một hàm là chính nó, thì hàm đó là đ�
 ```cpp
 int fac(int n) {
   if (n < 2) return 1;
-  return /* sử dụng */ n * fac(n - 1); /* Đã sử dụng biến n, không thể tối ưu hóa đệ quy đuôi trực tiếp! */
+  return /* sử dụng */ n * fac(n - 1); /* Đã sử dụng biến n, không thể tối ưu
+                                          hóa đệ quy đuôi trực tiếp! */
 }
 ```
 
@@ -377,7 +378,8 @@ Vì hàm đã là đệ quy đuôi, ta có thể xóa trực tiếp câu lệnh 
 ???+ note "[Dãy Fibonacci](https://godbolt.org/z/4enof6Wcb)"
     ```cpp
     // Khai triển hạng tử fib(n - 2)
-    // fib(n - 1) không thể chuyển thành không đệ quy, mã sau tối ưu vẫn có độ phức tạp hàm mũ
+    // fib(n - 1) không thể chuyển thành không đệ quy, mã sau tối ưu vẫn có độ phức
+    // tạp hàm mũ
     int fib(int n) {
       if (n < 2) return 1;
       return fib(n - 1) + fib(n - 2);
@@ -386,7 +388,8 @@ Vì hàm đã là đệ quy đuôi, ta có thể xóa trực tiếp câu lệnh 
 
 ???+ note "[Giai thừa](https://godbolt.org/z/n64e75xrf)"
     ```cpp
-    // Khai triển thành vòng lặp vô hướng, sau đó thực hiện tự động vector hóa, mã sinh ra là SIMD
+    // Khai triển thành vòng lặp vô hướng, sau đó thực hiện tự động vector hóa, mã
+    // sinh ra là SIMD
     unsigned fac(unsigned n) {
       if (n < 2) return 1;
       return n * fac(n - 1);
@@ -414,7 +417,8 @@ Lưu ý rằng số có dấu và số không dấu có sự khác biệt rõ r�
 ```cpp
 int l, r;
 /* codes */
-int mid = (l + r) / 2; /* Nếu trình biên dịch không thể giả định l, r không âm, sẽ sinh ra mã kém hiệu quả hơn */
+int mid = (l + r) / 2; /* Nếu trình biên dịch không thể giả định l, r không âm,
+                          sẽ sinh ra mã kém hiệu quả hơn */
                        // Không thể tối ưu thành
                        // mid = (l + r) >> 1
                        // Phản ví dụ:

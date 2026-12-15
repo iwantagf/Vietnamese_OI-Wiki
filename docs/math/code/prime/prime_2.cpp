@@ -3,8 +3,8 @@
 int p[16] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53};
 unsigned long long n;
 unsigned long long ans,
-    ans_num;  // ans là phản nguyên tố lớn nhất trong phạm vi n (sẽ liên tục cập nhật), ans_sum là
-              // số ước của ans.
+    ans_num;  // ans là phản nguyên tố lớn nhất trong phạm vi n (sẽ liên tục cập
+              // nhật), ans_sum là số ước của ans.
 
 // depth: đang duyệt đến số nguyên tố thứ mấy
 // temp: giá trị khi số lượng ước hiện tại là num
@@ -19,7 +19,8 @@ void dfs(int depth, unsigned long long temp, unsigned long long num, int up) {
   if (num == ans_num && ans > temp) ans = temp;  // Cập nhật đáp án
   for (int i = 1; i <= up; i++) {
     if (temp * p[depth] > n)
-      break;  // Cắt tỉa: nếu thêm thừa số này khiến kết quả lớn hơn ans thì chắc chắn không phải phương án tối ưu
+      break;  // Cắt tỉa: nếu thêm thừa số này khiến kết quả lớn hơn ans thì
+              // chắc chắn không phải phương án tối ưu
     dfs(depth + 1, temp *= p[depth], num * (i + 1),
         i);  // Chọn một thừa số này, tiếp tục tìm kiếm cho thừa số tiếp theo
   }

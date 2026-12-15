@@ -139,7 +139,8 @@ Phân tích các trường hợp như sau:
         root->count++;  // Giá trị nút bằng nhau, tăng số lượng trùng lặp
       }
       root->size = root->count + (root->left ? root->left->size : 0) +
-                   (root->right ? root->right->size : 0);  // Cập nhật kích thước cây con của nút
+                   (root->right ? root->right->size
+                                : 0);  // Cập nhật kích thước cây con của nút
       return root;
     }
     ```
@@ -177,7 +178,8 @@ Trước tiên tìm kiếm nút có trọng số `value` trong cây tìm kiếm 
         root->right = remove(root->right, value);
       } else {
         if (root->count > 1) {
-          root->count--;  // Số lượng trùng lặp của nút lớn hơn 1, giảm số lượng trùng lặp
+          root->count--;  // Số lượng trùng lặp của nút lớn hơn 1, giảm số lượng
+                          // trùng lặp
         } else {
           if (root->left == nullptr) {
             TreeNode* temp = root->right;
@@ -248,7 +250,8 @@ Trong một cây con, thứ hạng của nút gốc phụ thuộc vào kích th�
 ???+ note "Cài đặt"
     ```cpp
     int querykth(TreeNode* root, int k) {
-      if (root == nullptr) return -1;  // Hoặc trả về giá trị phù hợp khác tùy theo yêu cầu
+      if (root == nullptr)
+        return -1;  // Hoặc trả về giá trị phù hợp khác tùy theo yêu cầu
       if (root->left) {
         if (root->left->size >= k) return querykth(root->left, k);
         if (root->left->size + root->count >= k) return root->key;

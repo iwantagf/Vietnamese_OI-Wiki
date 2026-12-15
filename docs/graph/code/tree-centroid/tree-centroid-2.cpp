@@ -9,8 +9,10 @@ const int MAXN = 50005;
 
 int n;
 // Đoạn code này mặc định đánh số nút từ 1, tức i ∈ [1,n]
-int siz[MAXN],  // "Kích thước" của nút này (tổng số nút trên các cây con + nút hiện tại)
-    weight[MAXN];  // "Trọng lượng" của nút này, tức giá trị lớn nhất của "kích thước" tất cả các cây con
+int siz[MAXN],  // "Kích thước" của nút này (tổng số nút trên các cây con + nút
+                // hiện tại)
+    weight[MAXN];  // "Trọng lượng" của nút này, tức giá trị lớn nhất của "kích
+                   // thước" tất cả các cây con
 vector<int> centroids;  // Dùng để lưu trọng tâm của cây (lưu chỉ số nút)
 vector<int> g[MAXN];
 

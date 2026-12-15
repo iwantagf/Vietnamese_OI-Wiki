@@ -35,15 +35,18 @@ Nếu cho đến khi phạm vi xét trở nên rỗng, tức $l>r$, mà vẫn kh
 ### Cài đặt
 
 ```cpp
-int binary_search(int x, int l = 1, int r = n) {  // Tìm chỉ số của số x trong mảng tăng dần
-  int ret = -1;                                   // Trả về -1 nếu không tìm thấy
+int binary_search(int x, int l = 1,
+                  int r = n) {  // Tìm chỉ số của số x trong mảng tăng dần
+  int ret = -1;                 // Trả về -1 nếu không tìm thấy
   while (l <= r) {
-    int mid = (l + r) >> 1;  // l + r có thể bị tràn số, xem chi tiết ở Note bên dưới
+    int mid =
+        (l + r) >> 1;  // l + r có thể bị tràn số, xem chi tiết ở Note bên dưới
     if (a[mid] < x)
       l = mid + 1;
     else if (a[mid] > x)
       r = mid - 1;
-    else {  // Kiểm tra bằng nhau sau cùng vì đa số trường hợp tìm kiếm là lớn hơn hoặc nhỏ hơn
+    else {  // Kiểm tra bằng nhau sau cùng vì đa số trường hợp tìm kiếm là lớn
+            // hơn hoặc nhỏ hơn
       ret = mid;
       break;
     }
@@ -226,13 +229,13 @@ Khi thảo luận về cách cài đặt, cần phân biệt rõ "khoảng vẫn
 
 Dưới đây liệt kê một số cách viết phổ biến. Đều giả sử $L\le R$, $f$ đơn điệu không giảm, và giá trị khả thi nhỏ nhất $\textit{ans}$ tồn tại. Vị trí của đáp án lấy theo cột "Bất biến vị trí đáp án".
 
-| Cách viết                                                     | $l,r$ ban đầu   | Điều kiện lặp | $\textit{mid}$                            | Khi $f(\textit{mid})=1$ | Khi $f(\textit{mid})=0$ | Bất biến vị trí đáp án    | Khi kết thúc | Trả về |
-| ------------------------------------------------------------- | --------------- | ------------- | ----------------------------------------- | ----------------------- | ----------------------- | ------------------------- | ------------ | ------ |
-| Đoạn đóng $[l,r]$, loại bỏ phần đã xét                        | $l=L,\ r=R$     | $l\le r$      | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}-1$  | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r+1$ | $l=r+1$      | $l$    |
-| Đoạn đóng $[l,r]$, giữ lại đáp án                             | $l=L,\ r=R$     | $l<r$         | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r$   | $l=r$        | $l$    |
-| Đoạn nửa mở $[l,r)$, loại bỏ phần đã xét                      | $l=L,\ r=R+1$   | $l<r$         | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r$   | $l=r$        | $l$    |
-| Đoạn nửa mở $(l,r]$, giữ lại đáp án                           | $l=L-1,\ r=R$   | $l+1<r$       | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}$    | $l<\textit{ans}\le r$     | $l+1=r$      | $r$    |
-| Khoảng mở $(l,r)$, duy trì hai biên                           | $l=L-1,\ r=R+1$ | $l+1<r$       | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}$    | $l<\textit{ans}\le r$     | $l+1=r$      | $r$    |
+| Cách viết                                | $l,r$ ban đầu   | Điều kiện lặp | $\textit{mid}$                            | Khi $f(\textit{mid})=1$ | Khi $f(\textit{mid})=0$ | Bất biến vị trí đáp án    | Khi kết thúc | Trả về |
+| ---------------------------------------- | --------------- | ------------- | ----------------------------------------- | ----------------------- | ----------------------- | ------------------------- | ------------ | ------ |
+| Đoạn đóng $[l,r]$, loại bỏ phần đã xét   | $l=L,\ r=R$     | $l\le r$      | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}-1$  | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r+1$ | $l=r+1$      | $l$    |
+| Đoạn đóng $[l,r]$, giữ lại đáp án        | $l=L,\ r=R$     | $l<r$         | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r$   | $l=r$        | $l$    |
+| Đoạn nửa mở $[l,r)$, loại bỏ phần đã xét | $l=L,\ r=R+1$   | $l<r$         | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r$   | $l=r$        | $l$    |
+| Đoạn nửa mở $(l,r]$, giữ lại đáp án      | $l=L-1,\ r=R$   | $l+1<r$       | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}$    | $l<\textit{ans}\le r$     | $l+1=r$      | $r$    |
+| Khoảng mở $(l,r)$, duy trì hai biên      | $l=L-1,\ r=R+1$ | $l+1<r$       | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}$    | $l<\textit{ans}\le r$     | $l+1=r$      | $r$    |
 
 Trong bảng còn có vài điểm cần giải thích thêm:
 
@@ -290,8 +293,8 @@ Cả hai đều được định nghĩa trong tệp tiêu đề `<algorithm>`.
     ```cpp
     int A[100005];  // Mảng toàn cục ví dụ
     
-    // compare so sánh giá trị được trỏ tới bởi hai con trỏ int: *p1 > *p2 trả về số dương,
-    // bằng nhau trả về 0, nhỏ hơn trả về số âm
+    // compare so sánh giá trị được trỏ tới bởi hai con trỏ int: *p1 > *p2 trả về số
+    // dương, bằng nhau trả về 0, nhỏ hơn trả về số âm
     int compare(const void*, const void*);
     
     // Tìm địa chỉ của phần tử đầu tiên không nhỏ hơn phần tử cần tìm
@@ -363,7 +366,8 @@ Nếu dùng `while (r - l > eps)`, độ phức tạp thời gian của chặt n
 #### Cài đặt
 
 ```cpp
-double binary_search_iter(double L, double R) {  // Cài đặt với số lần lặp cố định
+double binary_search_iter(double L,
+                          double R) {  // Cài đặt với số lần lặp cố định
   double l = L, r = R;
   for (int i = 0; i < 100; ++i) {
     double mid = (l + r) / 2;
@@ -375,7 +379,8 @@ double binary_search_iter(double L, double R) {  // Cài đặt với số lần
   return r;
 }
 
-const double eps = 1e-7;  // Yêu cầu độ chính xác, thường lấy 1/100 độ chính xác đề bài yêu cầu hoặc nhỏ hơn
+const double eps = 1e-7;  // Yêu cầu độ chính xác, thường lấy 1/100 độ chính xác
+                          // đề bài yêu cầu hoặc nhỏ hơn
 
 double binary_search_eps(double L, double R) {  // Cài đặt theo eps
   double l = L, r = R;

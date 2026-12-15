@@ -27,7 +27,7 @@ struct StringWithHash {
   StringWithHash() { init(); }
 
   void extend(char c) {
-    s[++ls] = c;                          // Ghi lại số lượng ký tự và từng ký tự
+    s[++ls] = c;  // Ghi lại số lượng ký tự và từng ký tự
     for (int i = 0; i < HASH_CNT; ++i) {  // Tiền xử lý Hash kép
       pwMod[i][ls] =
           1ll * pwMod[i][ls - 1] * hashBase[i] % hashMod[i];  // Tính b^ls
@@ -64,7 +64,8 @@ void work() {
   for (int j = 0; j < len; ++j) t.extend(str[j]);
   int d = 0;
   for (int j = min(len, s.ls); j >= 1; --j) {
-    if (equal(t.getHash(1, j), s.getHash(s.ls - j + 1, s.ls))) {  // So sánh giá trị Hash
+    if (equal(t.getHash(1, j),
+              s.getHash(s.ls - j + 1, s.ls))) {  // So sánh giá trị Hash
       d = j;
       break;
     }

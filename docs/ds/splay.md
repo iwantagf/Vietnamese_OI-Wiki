@@ -16,9 +16,9 @@ Cây Splay là một cây tìm kiếm nhị phân, nghĩa là mọi nút trong c
 
 Bài viết này sử dụng mảng để mô phỏng con trỏ nhằm cài đặt cây Splay, cần duy trì các thông tin sau:
 
-|     rt     |       id       | fa\[i] | ch\[i]\[0/1] |  val\[i] |    cnt\[i]   |  sz\[i]  |
-| :--------: | :------------: | :----: | :----------: | :------: | :----------: | :------: |
-| Chỉ số nút gốc | Số nút đã sử dụng |  Nút cha  | Chỉ số con trái / phải | Giá trị của nút | Số lần xuất hiện của giá trị | Kích thước cây con |
+|       rt       |         id        |  fa\[i] |      ch\[i]\[0/1]      |     val\[i]     |            cnt\[i]           |       sz\[i]       |
+| :------------: | :---------------: | :-----: | :--------------------: | :-------------: | :--------------------------: | :----------------: |
+| Chỉ số nút gốc | Số nút đã sử dụng | Nút cha | Chỉ số con trái / phải | Giá trị của nút | Số lần xuất hiện của giá trị | Kích thước cây con |
 
 Khi khởi tạo, chỉ cần đặt tất cả thông tin về $0$.
 

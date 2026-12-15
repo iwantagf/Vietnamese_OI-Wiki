@@ -135,7 +135,8 @@ priority_queue<pair<int, int>, std::vector<pair<int, int>>,
                std::greater<pair<int, int>>>
     q;
 ... while (!q.empty()) {
-  // dis là khoảng cách từ đỉnh xuất phát đến đỉnh khi đưa vào heap, i là chỉ số đỉnh
+  // dis là khoảng cách từ đỉnh xuất phát đến đỉnh khi đưa vào heap, i là chỉ số
+  // đỉnh
   int dis = q.top().first, i = q.top().second;
   q.pop();
   ...

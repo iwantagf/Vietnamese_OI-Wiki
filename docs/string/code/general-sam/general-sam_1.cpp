@@ -3,7 +3,8 @@
 #include <queue>
 using namespace std;
 constexpr int MAXN = 2000000;  // Gấp đôi độ dài xâu
-constexpr int CHAR_NUM = 30;   // Kích thước bảng chữ cái, chú ý sửa (-'a') bên dưới
+constexpr int CHAR_NUM =
+    30;  // Kích thước bảng chữ cái, chú ý sửa (-'a') bên dưới
 
 struct exSAM {
   int len[MAXN];             // Độ dài nút
@@ -53,7 +54,7 @@ struct exSAM {
 
   int insertTrie(int cur, int c) {
     if (next[cur][c]) return next[cur][c];  // Đã có nút này, trả về luôn
-    return next[cur][c] = tot++;            // Chưa có nút này, tạo nút mới
+    return next[cur][c] = tot++;  // Chưa có nút này, tạo nút mới
   }
 
   void insert(const string &s) {
@@ -64,8 +65,9 @@ struct exSAM {
   void insert(const char *s, int n) {
     int root = 0;
     for (int i = 0; i < n; ++i)
-      root =
-          insertTrie(root, s[i] - 'a');  // Vừa chèn vừa cập nhật nút cha cho nút mới được chèn
+      root = insertTrie(
+          root,
+          s[i] - 'a');  // Vừa chèn vừa cập nhật nút cha cho nút mới được chèn
   }
 
   void build() {

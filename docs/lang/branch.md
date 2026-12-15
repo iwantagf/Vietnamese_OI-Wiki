@@ -73,7 +73,8 @@ switch (选择句) {
 Khi câu lệnh switch thực thi, trước tiên nó tính giá trị của biểu thức chọn, sau đó dựa vào giá trị đó để chọn nhãn tương ứng và bắt đầu thực thi từ vị trí của nhãn đó. Trong đó, biểu thức chọn phải là một biểu thức kiểu số nguyên, còn các nhãn đều phải là hằng số kiểu số nguyên. Ví dụ:
 
 ```cpp
-int i = 1;  // Kiểu dữ liệu của i ở đây là kiểu số nguyên, thỏa mãn yêu cầu biểu thức kiểu số nguyên
+int i = 1;  // Kiểu dữ liệu của i ở đây là kiểu số nguyên, thỏa mãn yêu cầu biểu
+            // thức kiểu số nguyên
 
 switch (i) {
   case 1:

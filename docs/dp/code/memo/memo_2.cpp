@@ -10,13 +10,15 @@ int mem[103][1003];
 
 int dfs(int pos, int tleft) {
   if (mem[pos][tleft] != -1)
-    return mem[pos][tleft];  // Trạng thái đã được thăm, trả về trực tiếp giá trị đã lưu trước đó
+    return mem[pos][tleft];  // Trạng thái đã được thăm, trả về trực tiếp giá
+                             // trị đã lưu trước đó
   if (pos == n + 1) return mem[pos][tleft] = 0;
   int dfs1, dfs2 = -INF;
   dfs1 = dfs(pos + 1, tleft);
   if (tleft >= tcost[pos])
     dfs2 = dfs(pos + 1, tleft - tcost[pos]) + mget[pos];  // Chuyển trạng thái
-  return mem[pos][tleft] = max(dfs1, dfs2);  // Cuối cùng lưu lại giá trị của trạng thái hiện tại
+  return mem[pos][tleft] = max(
+             dfs1, dfs2);  // Cuối cùng lưu lại giá trị của trạng thái hiện tại
 }
 
 int main() {

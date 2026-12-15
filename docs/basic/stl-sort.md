@@ -169,8 +169,12 @@ bool cmp(const data u1, const data u2) {
 }
 
 // ...
-std::sort(da + 1, da + 1 + 10);  // Dùng toán tử < được định nghĩa trong struct, sắp xếp tăng dần
-std::sort(da + 1, da + 1 + 10, cmp);  // Dùng hàm cmp để so sánh, sắp xếp giảm dần
+std::sort(
+    da + 1,
+    da + 1 +
+        10);  // Dùng toán tử < được định nghĩa trong struct, sắp xếp tăng dần
+std::sort(da + 1, da + 1 + 10,
+          cmp);  // Dùng hàm cmp để so sánh, sắp xếp giảm dần
 ```
 
 ### Thứ tự yếu nghiêm ngặt

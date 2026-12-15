@@ -14,9 +14,9 @@ Xét ví dụ dưới đây:
     Mỗi ngày, một thợ làm đồ ăn sáng có thể làm ra một số lượng nhất định bánh bao và quẩy; hai món ăn sáng này rất được thực khách ưa chuộng. Để tối đa hóa lợi nhuận, người thợ muốn làm nhiều đồ ăn sáng nhất có thể, nhưng trong thực tế lại bị giới hạn bởi nhiều nguồn lực như nguyên liệu và thời gian. Vì vậy, người thợ đã thống kê lượng nguyên liệu cần thiết, thời gian chế biến và lợi nhuận tương ứng cho mỗi phần ăn sáng như bảng dưới đây:
     
     | Đồ ăn sáng | Dầu thực vật | Bột mì | Thời gian | Lợi nhuận |
-    | :--: | :----: | :--: | :--: | :--: |
-    | Bánh bao |   $4$  |  $7$ |  $8$ |  $5$ |
-    | Quẩy |   $7$  |  $3$ |  $6$ |  $6$ |
+    | :--------: | :----------: | :----: | :-------: | :-------: |
+    |  Bánh bao  |      $4$     |   $7$  |    $8$    |    $5$    |
+    |    Quẩy    |      $7$     |   $3$  |    $6$    |    $6$    |
     
     Giả sử mỗi ngày người thợ có thể mua tối đa $66$ đơn vị dầu thực vật và $60$ đơn vị bột mì, đồng thời có thể dành tối đa $96$ đơn vị thời gian chế biến. Vậy người thợ nên sắp xếp số lượng sản xuất bánh bao và quẩy như thế nào để lợi nhuận mỗi ngày là lớn nhất?
 
@@ -280,16 +280,16 @@ Trong đó, các biến quyết định $y_1,y_2,y_3$ của bài toán đối ng
 
 Quan hệ tương ứng giữa bài toán gốc $P$ và bài toán đối ngẫu $D$ như sau:
 
-|  Bài toán cực tiểu hóa  |  Bài toán cực đại hóa  |
-| :----------: | :----------: |
-| Ràng buộc lớn hơn hoặc bằng |   Biến không âm   |
-| Ràng buộc nhỏ hơn hoặc bằng |   Biến không dương   |
-|   Ràng buộc đẳng thức   |  Biến không ràng buộc  |
-|   Biến không âm   | Ràng buộc nhỏ hơn hoặc bằng |
-|   Biến không dương   | Ràng buộc lớn hơn hoặc bằng |
-|  Biến không ràng buộc  |   Ràng buộc đẳng thức   |
-| Hệ số hàm mục tiêu | Hằng số vế phải ràng buộc |
-| Hằng số vế phải ràng buộc | Hệ số hàm mục tiêu |
+|    Bài toán cực tiểu hóa    |     Bài toán cực đại hóa    |
+| :-------------------------: | :-------------------------: |
+| Ràng buộc lớn hơn hoặc bằng |        Biến không âm        |
+| Ràng buộc nhỏ hơn hoặc bằng |       Biến không dương      |
+|     Ràng buộc đẳng thức     |     Biến không ràng buộc    |
+|        Biến không âm        | Ràng buộc nhỏ hơn hoặc bằng |
+|       Biến không dương      | Ràng buộc lớn hơn hoặc bằng |
+|     Biến không ràng buộc    |     Ràng buộc đẳng thức     |
+|      Hệ số hàm mục tiêu     |  Hằng số vế phải ràng buộc  |
+|  Hằng số vế phải ràng buộc  |      Hệ số hàm mục tiêu     |
 
 Đặc biệt, bài toán đối ngẫu của bài toán quy hoạch tuyến tính dạng chuẩn
 

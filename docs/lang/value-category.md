@@ -183,8 +183,9 @@ std::string nrvo() {
 }
 
 int main() {
-  std::string str = urvo();   // Khởi tạo trực tiếp
-  std::string str2 = nrvo();  // Không nhất thiết khởi tạo trực tiếp, phụ thuộc vào tối ưu hóa
+  std::string str = urvo();  // Khởi tạo trực tiếp
+  std::string str2 =
+      nrvo();  // Không nhất thiết khởi tạo trực tiếp, phụ thuộc vào tối ưu hóa
 }
 ```
 

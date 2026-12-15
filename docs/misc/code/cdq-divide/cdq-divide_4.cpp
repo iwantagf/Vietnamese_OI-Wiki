@@ -203,7 +203,8 @@ void solve(int l1, int r1, int l2, int r2, int L, int R) {  // CDQ
   if (l1 != mid1 && mid2 != r2) {
     sort(md + l1 + 1, md + mid1 + 1);
     sort(qr + mid2 + 1, qr + r2 + 1);
-    for (int i = mid2 + 1, j = l1 + 1; i <= r2; i++) {  // Xét đóng góp từ nửa trái sang nửa phải
+    for (int i = mid2 + 1, j = l1 + 1; i <= r2;
+         i++) {  // Xét đóng góp từ nửa trái sang nửa phải
       while (j <= mid1 && md[j].pre < qr[i].l) ta.c(md[j].pos, md[j].va), j++;
       qr[i].ans += ta.q(qr[i].r) - ta.q(qr[i].l - 1);
     }

@@ -63,7 +63,8 @@ Và mỗi lần kiểm tra đều cần độ phức tạp thời gian $O(nm)$. 
 ??? note "Cài đặt"
     ```cpp
     int ok = 0;
-    for (int state = 0; state < 1 << n; ++state) {  // Duyệt xem mỗi hàng có được chọn hay không
+    for (int state = 0; state < 1 << n;
+         ++state) {  // Duyệt xem mỗi hàng có được chọn hay không
       for (int i = 1; i <= n; ++i)
         if ((1 << i - 1) & state)
           for (int j = 1; j <= m; ++j) a[i][j] = 1;

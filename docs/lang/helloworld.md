@@ -46,7 +46,7 @@ Lưu ý: Chương trình C++ không cần `-lm` vẫn có thể biên dịch và
 
 ## Chương trình đầu tiên
 
-Hãy bắt đầu hành trình làm quen với C++ từ chương trình ví dụ này nhé~
+Hãy bắt đầu hành trình làm quen với C++ từ chương trình ví dụ này nhé\~
 
 Lưu ý: Trước khi viết code, hãy chú ý chuyển sang bộ gõ tiếng Anh.
 
@@ -55,9 +55,11 @@ Ngôn ngữ C++
 ```cpp
 #include <iostream>  // Khai báo tệp tiêu đề
 
-int main() {                     // Định nghĩa hàm main
-  std::cout << "Hello, world!";  // Sử dụng cout trong không gian tên chuẩn (std)
-  return 0;  // Trả về 0, kết thúc hàm main. Trình biên dịch thường sẽ tự động thêm dòng này nên có thể lược bỏ
+int main() {  // Định nghĩa hàm main
+  std::cout
+      << "Hello, world!";  // Sử dụng cout trong không gian tên chuẩn (std)
+  return 0;  // Trả về 0, kết thúc hàm main. Trình biên dịch thường sẽ tự động
+             // thêm dòng này nên có thể lược bỏ
 }
 ```
 

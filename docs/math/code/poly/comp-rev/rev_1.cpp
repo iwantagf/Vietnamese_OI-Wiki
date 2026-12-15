@@ -138,9 +138,10 @@ std::pair<std::vector<uint>, std::vector<uint>> GetFactorial(int n) {
 }
 
 // Tích chập nhị thức (Binomial Convolution)
-// Lý Bạch Thiên (một trong các tác giả của thuật toán Kinoshita--Li) đã đề cập trong
-// bài báo đội tuyển quốc gia năm 2021 "Khung lý thuyết tính toán hàm sinh trong lập trình thi đấu"
-// rằng thuật toán Taylor Shift là chuyển vị của tích chập nhị thức
+// Lý Bạch Thiên (một trong các tác giả của thuật toán Kinoshita--Li) đã đề cập
+// trong bài báo đội tuyển quốc gia năm 2021 "Khung lý thuyết tính toán hàm sinh
+// trong lập trình thi đấu" rằng thuật toán Taylor Shift là chuyển vị của tích
+// chập nhị thức
 std::vector<uint> BinConv(std::vector<uint> f, uint c) {
   if (f.empty() || c == 0) return f;
   const int n = (int)f.size();
@@ -166,7 +167,8 @@ std::vector<uint> BinConv(std::vector<uint> f, uint c) {
 }
 
 // Power Projection: [x^(n-1)] (f g^i) for i = 0, ..., n-1
-// Không khó để nhận ra thuật toán này chính là chuyển vị của thuật toán PolyComp
+// Không khó để nhận ra thuật toán này chính là chuyển vị của thuật toán
+// PolyComp
 std::vector<uint> PowProj(std::vector<uint> f, std::vector<uint> g, int n) {
   const uint c = g.empty() ? 0u : g[0];
   if (!g.empty()) g[0] = 0;

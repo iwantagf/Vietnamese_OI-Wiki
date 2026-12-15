@@ -96,7 +96,8 @@ Xem chi tiết trong chú thích code.
     ll f[15], ksm[15], p[15], now[15];
     
     ll dfs(int u, int x, bool f0,
-           bool lim) {  // u là số chữ số, f0 có chữ số 0 đứng đầu không, lim có bám sát cận trên không
+           bool lim) {  // u là số chữ số, f0 có chữ số 0 đứng đầu không, lim có bám
+                        // sát cận trên không
       if (!u) {
         if (f0) f0 = false;
         return 0;
@@ -110,13 +111,16 @@ Xem chi tiết trong chú thích code.
         else if (i == x && lim && i == lst)
           cnt += now[u - 1] + 1 +
                  dfs(u - 1, x, 0,
-                     lim && i == lst);  // Lúc này các chữ số trước đã duyệt đều bám sát cận trên đã cho.
+                     lim && i == lst);  // Lúc này các chữ số trước đã duyệt đều bám
+                                        // sát cận trên đã cho.
         else if (i == x)
           cnt += ksm[u - 1] + dfs(u - 1, x, 0, lim && i == lst);
         else
           cnt += dfs(u - 1, x, 0, lim && i == lst);
       }
-      if ((!lim) && (!f0)) f[u] = cnt;  // Chỉ khi không bám cận trên và không có chữ số 0 đứng đầu mới có thể ghi nhớ
+      if ((!lim) && (!f0))
+        f[u] = cnt;  // Chỉ khi không bám cận trên và không có chữ số 0 đứng đầu mới
+                     // có thể ghi nhớ
       return cnt;
     }
     
@@ -288,7 +292,8 @@ Cần lưu ý thêm rằng, ở phần ghi nhớ của bài này không thể d�
       return 1ll;
     }
     
-    // now: vị trí hiện tại, eff: số chữ số có nghĩa, fulc: có bám sát cận trên toàn bộ không, ful0: có toàn 0 không
+    // now: vị trí hiện tại, eff: số chữ số có nghĩa, fulc: có bám sát cận trên toàn
+    // bộ không, ful0: có toàn 0 không
     int dfs(int now, int eff, bool ful0, bool fulc) {
       if (now == 0) return 1ll;
       if (!fulc && f[now][eff][ful0] != -1)  // Ghi nhớ
@@ -300,8 +305,9 @@ Cần lưu ý thêm rằng, ở phần ghi nhớ của bài này không thể d�
         b[now] = i;
         if (ful0 && i == 0)  // Toàn bộ chữ số 0 đứng đầu
           res += dfs(now - 1, eff - 1, 1, 0);
-        else if (now > eff / 2)                                  // Chưa qua nửa độ dài
-          res += dfs(now - 1, eff, 0, fulc && (dig[now] == i));  // Đã qua nửa độ dài
+        else if (now > eff / 2)  // Chưa qua nửa độ dài
+          res +=
+              dfs(now - 1, eff, 0, fulc && (dig[now] == i));  // Đã qua nửa độ dài
         else if (b[now] == b[eff - now + 1])
           res += dfs(now - 1, eff, 0, fulc && (dig[now] == i));
       }

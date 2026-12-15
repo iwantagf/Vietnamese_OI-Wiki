@@ -48,7 +48,8 @@ Mã nguồn như sau:
     
     int b[N], bs[N], l[N], r[N], f[N], ss[N];
     
-    // Dựng cây nhị phân cho các điểm trong [bl, br) của mảng b, trả về gốc cây nhị phân
+    // Dựng cây nhị phân cho các điểm trong [bl, br) của mảng b, trả về gốc cây nhị
+    // phân
     int cbuild(int bl, int br) {
       int x = bl, y = br;
       while (y - x > 1) {
@@ -77,13 +78,14 @@ Mã nguồn như sau:
       do
         for (int v : G[y])
           if (v != son[y])
-            f[build(v)] =
-                y;  // Đệ quy dựng cây và nối cạnh nhẹ, lưu ý phải nối từ gốc cây nhị phân, không phải từ con
+            f[build(v)] = y;  // Đệ quy dựng cây và nối cạnh nhẹ, lưu ý phải nối từ
+                              // gốc cây nhị phân, không phải từ con
       while (y = son[y]);
       y = 0;
       do {
-        b[y++] = x;                              // Lưu các điểm trong chuỗi nặng
-        bs[y] = bs[y - 1] + sz[x] - sz[son[x]];  // bs: tổng size con nhẹ + 1, tính mảng cộng dồn
+        b[y++] = x;  // Lưu các điểm trong chuỗi nặng
+        bs[y] = bs[y - 1] + sz[x] -
+                sz[son[x]];  // bs: tổng size con nhẹ + 1, tính mảng cộng dồn
       } while (x = son[x]);
       return cbuild(0, y);
     }
@@ -221,15 +223,18 @@ Ngoài ra, đối với thao tác trên cây con, tức là phải xét cả cá
         DFS2(v, u);
         f[u][0] += max(f[v][0], f[v][1]);  // f[][] là mảng DP thông thường
         f[u][1] += f[v][0];
-        g[u][0] += max(f[v][0], f[v][1]);  // Mảng g[][] chỉ thống kê thông tin của chính nó và các con nhẹ
+        g[u][0] += max(f[v][0], f[v][1]);  // Mảng g[][] chỉ thống kê thông tin của
+                                           // chính nó và các con nhẹ
         g[u][1] += f[v][0];
       }
     }
     
     void PushUp(int u) {
-      matr2[u] = matr1[u];  // matr1 là thông tin của riêng điểm cộng với các con nhẹ, matr2 là thông tin đoạn
+      matr2[u] = matr1[u];  // matr1 là thông tin của riêng điểm cộng với các con
+                            // nhẹ, matr2 là thông tin đoạn
       if (bstch[u][0]) matr2[u] = matr2[bstch[u][0]] * matr2[u];
-      // Lưu ý hướng chuyển trạng thái, nhưng nếu định nghĩa nhân ma trận khác đi thì hướng cũng có thể khác
+      // Lưu ý hướng chuyển trạng thái, nhưng nếu định nghĩa nhân ma trận khác đi
+      // thì hướng cũng có thể khác
       if (bstch[u][1]) matr2[u] = matr2[u] * matr2[bstch[u][1]];
     }
     
@@ -264,9 +269,11 @@ Ngoài ra, đối với thao tác trên cây con, tức là phải xét cả cá
             trfa[ret] = pos;  // Nối treefa[] của con nhẹ lên
           }
       tp = 0;
-      for (int pos = u; pos; pos = son[pos]) stk[++tp] = pos;  // Lấy các điểm trên chuỗi nặng ra
-      int ret = SBuild(1, tp);  // Gọi SBuild riêng cho chuỗi nặng (đoán là Special Build?)
-      return ret;               // Trả về gốc cây nhị phân của chuỗi nặng hiện tại
+      for (int pos = u; pos; pos = son[pos])
+        stk[++tp] = pos;  // Lấy các điểm trên chuỗi nặng ra
+      int ret = SBuild(
+          1, tp);  // Gọi SBuild riêng cho chuỗi nặng (đoán là Special Build?)
+      return ret;  // Trả về gốc cây nhị phân của chuỗi nặng hiện tại
     }
     
     void Modify(int u, int val) {
@@ -318,7 +325,8 @@ Ngoài ra, đối với thao tác trên cây con, tức là phải xét cả cá
       DFS(1, -1);
       // Tìm con nặng
       DFS2(1, -1);
-      // Tính giá trị DP ban đầu; cũng có thể tính trong Build(), nhưng viết thế này sẽ đồng nhất với cách viết của HLD
+      // Tính giá trị DP ban đầu; cũng có thể tính trong Build(), nhưng viết thế này
+      // sẽ đồng nhất với cách viết của HLD
       for (int i = 1; i <= n; i++) {
         matr1[i].M[0][0] = matr1[i].M[0][1] = g[i][0];
         matr1[i].M[1][0] = g[i][1], matr1[i].M[1][1] = -INF;  // Khởi tạo ma trận

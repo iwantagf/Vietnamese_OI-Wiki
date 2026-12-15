@@ -383,7 +383,8 @@ Quá trình này có thể giải bằng Binary Lifting với độ phức tạp
       int dpth[100010];
       // Trọng số cạnh lớn nhất trên đường đi tới tổ tiên
       int maxx[100010][22];
-      // Trọng số cạnh lớn thứ hai trên đường đi tới tổ tiên, nếu không tồn tại thì là -INF
+      // Trọng số cạnh lớn thứ hai trên đường đi tới tổ tiên, nếu không tồn tại thì
+      // là -INF
       int minn[100010][22];
     
      public:

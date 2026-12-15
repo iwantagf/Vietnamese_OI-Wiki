@@ -32,7 +32,7 @@ Trên thực tế, phép DP này tương đương với việc tách mỗi đỉ
     Mã nguồn cốt lõi tham khảo:
     
     ```cpp
-    struct State {    // Struct đỉnh trong hàng đợi ưu tiên
+    struct State {  // Struct đỉnh trong hàng đợi ưu tiên
       int v, w, cnt;  // cnt biểu thị số lần quyền đi miễn phí đã sử dụng
     
       State() {}
@@ -45,7 +45,8 @@ Trên thực tế, phép DP này tương đương với việc tách mỗi đỉ
     void dijkstra() {
       memset(dis, 0x3f, sizeof dis);
       dis[s][0] = 0;
-      pq.push(State(s, 0, 0));  // Đến đỉnh xuất phát không cần dùng quyền đi miễn phí, khoảng cách bằng 0
+      pq.push(State(s, 0, 0));  // Đến đỉnh xuất phát không cần dùng quyền đi miễn
+                                // phí, khoảng cách bằng 0
       while (!pq.empty()) {
         const State top = pq.top();
         pq.pop();
@@ -54,7 +55,8 @@ Trên thực tế, phép DP này tương đương với việc tách mỗi đỉ
         done[u][nowCnt] = true;
         for (int i = head[u]; i; i = edge[i].next) {
           int v = edge[i].v, w = edge[i].w;
-          if (nowCnt < k && dis[v][nowCnt + 1] > dis[u][nowCnt]) {  // Có thể đi miễn phí
+          if (nowCnt < k &&
+              dis[v][nowCnt + 1] > dis[u][nowCnt]) {  // Có thể đi miễn phí
             dis[v][nowCnt + 1] = dis[u][nowCnt];
             pq.push(State(v, dis[v][nowCnt + 1], nowCnt + 1));
           }
@@ -68,16 +70,20 @@ Trên thực tế, phép DP này tương đương với việc tách mỗi đỉ
     
     int main() {
       n = read(), m = read(), k = read();
-      // Tác giả quen đánh số từ 1 đến n, còn bài này đánh số từ 0 đến n - 1 nên cần xử lý lại một chút
+      // Tác giả quen đánh số từ 1 đến n, còn bài này đánh số từ 0 đến n - 1 nên cần
+      // xử lý lại một chút
       s = read() + 1, t = read() + 1;
       while (m--) {
         int u = read() + 1, v = read() + 1, w = read();
         add(u, v, w), add(v, u, w);  // Bài này là cạnh hai chiều
       }
       dijkstra();
-      int ans = std::numeric_limits<int>::max();  // Khởi tạo ans bằng giá trị lớn nhất của kiểu int
+      int ans = std::numeric_limits<int>::max();  // Khởi tạo ans bằng giá trị lớn
+                                                  // nhất của kiểu int
       for (int i = 0; i <= k; ++i)
-        ans = std::min(ans, dis[t][i]);  // Lấy giá trị tối ưu trong tất cả các trường hợp đến đích
+        ans = std::min(
+            ans,
+            dis[t][i]);  // Lấy giá trị tối ưu trong tất cả các trường hợp đến đích
       println(ans);
     }
     ```

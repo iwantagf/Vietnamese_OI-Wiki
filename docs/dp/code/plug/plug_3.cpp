@@ -86,10 +86,13 @@ void solve() {
   for (int i = 0; i < n; i++) {
     for (int j = 0; j < m; j++) {
       checkMax(ans, A[i][j]);  // Cần xử lý riêng trường hợp chỉ có một ô
-      if (!A[i][j]) continue;  // Nếu có chướng ngại vật thì bỏ qua, lưu ý lúc này mảng trạng thái không cần cuộn
+      if (!A[i][j])
+        continue;  // Nếu có chướng ngại vật thì bỏ qua, lưu ý lúc này mảng
+                   // trạng thái không cần cuộn
       swap(H0, H1);
       for (int c = 0; c < 3; c++)
-        H1[c].clear();  // c biểu thị tổng số lần xảy ra sự kiện sinh và mất đầu nối, tối đa không quá 2 lần
+        H1[c].clear();  // c biểu thị tổng số lần xảy ra sự kiện sinh và mất đầu
+                        // nối, tối đa không quá 2 lần
       for (int c = 0; c < 3; c++)
         for (int ii = 0; ii < H0[c].sz; ii++) {
           decode(H0[c].state[ii]);
@@ -97,9 +100,12 @@ void solve() {
           int lt = b[j], up = b[j + 1];
           bool dn = A[i + 1][j], rt = A[i][j + 1];
           if (lt && up) {
-            if (lt == up) {  // Trong bài toán một đường đi, ta không thể hợp nhất hai đầu nối giống nhau.
+            if (lt == up) {  // Trong bài toán một đường đi, ta không thể hợp
+                             // nhất hai đầu nối giống nhau.
               // Cannot deploy here...
-            } else {  // Có thể một trong hai đầu nối tham gia hợp nhất là đầu nối độc lập, nhưng vẫn có thể xử lý bằng cùng đoạn mã này
+            } else {  // Có thể một trong hai đầu nối tham gia hợp nhất là đầu
+                      // nối độc lập, nhưng vẫn có thể xử lý bằng cùng đoạn mã
+                      // này
               for (int i = 0; i < m + 1; i++)
                 if (b[i] == lt) b[i] = up;
               push(c, j, 0, 0);
@@ -112,15 +118,18 @@ void solve() {
             if (rt) {
               push(c, j, 0, t);
             }
-            // Trường hợp một đầu nối biến mất: nếu là đầu nối độc lập thì nghĩa là biến mất, nếu là đầu nối xuất hiện theo cặp thì tương đương với việc sinh ra một đầu nối độc lập,
-            // dù là loại sự kiện nào cũng đều cần tăng c lên 1.
+            // Trường hợp một đầu nối biến mất: nếu là đầu nối độc lập thì nghĩa
+            // là biến mất, nếu là đầu nối xuất hiện theo cặp thì tương đương
+            // với việc sinh ra một đầu nối độc lập, dù là loại sự kiện nào cũng
+            // đều cần tăng c lên 1.
             if (c < 2) {
               push(c + 1, j, 0, 0);
             }
           } else {
             d -= A[i][j];
             H1[c].push(H0[c].state[ii]);
-            d += A[i][j];  // Bỏ qua việc sinh đầu nối, bài này không yêu cầu phủ hết toàn bộ
+            d += A[i][j];  // Bỏ qua việc sinh đầu nối, bài này không yêu cầu
+                           // phủ hết toàn bộ
             if (dn && rt) {  // Sinh ra một cặp đầu nối
               push(c, j, m, m);
             }
@@ -135,7 +144,8 @@ void solve() {
           }
         }
     }
-    for (int c = 0; c < 3; c++) H1[c].roll();  // Kết thúc một hàng, điều chỉnh đường biên (contour)
+    for (int c = 0; c < 3; c++)
+      H1[c].roll();  // Kết thúc một hàng, điều chỉnh đường biên (contour)
   }
   for (int ii = 0; ii < H1[2].sz; ii++) checkMax(ans, H1[2].key[ii]);
   cout << ans << endl;

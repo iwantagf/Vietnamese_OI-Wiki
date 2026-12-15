@@ -52,7 +52,9 @@ Dưới đây là mẫu code đóng gói bằng struct:
         def __init__(self):
             self.nex = [[0 for i in range(26)] for j in range(100000)]
             self.cnt = 0
-            self.exist = [False] * 100000  # Xâu ký tự kết thúc tại nút này có tồn tại hay không
+            self.exist = [
+                False
+            ] * 100000  # Xâu ký tự kết thúc tại nút này có tồn tại hay không
     
         def insert(self, s):  # Chèn xâu ký tự
             p = 0
@@ -187,7 +189,8 @@ void maintain(int o) {
     xorv[o] ^= (xorv[ch[o][1]] << 1) | (w[ch[o][1]] & 1);
   }
   // w[o] = w[o] & 1;
-  // Chỉ cần biết tính chẵn lẻ là được, không cần giá trị cụ thể. Tất nhiên câu lệnh này xóa đi cũng được, vì ở trên cũng chỉ dùng tính chẵn lẻ của nó.
+  // Chỉ cần biết tính chẵn lẻ là được, không cần giá trị cụ thể. Tất nhiên câu
+  // lệnh này xóa đi cũng được, vì ở trên cũng chỉ dùng tính chẵn lẻ của nó.
 }
 ```
 

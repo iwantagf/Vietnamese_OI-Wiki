@@ -327,8 +327,8 @@ Công thức truy hồi này có vô hạn số hạng, nhưng nếu quy ước 
       p[1] = 1;
       p[2] = 2;
       int i;
-      for (i = 1; i < 50005;
-           i++) /*Hệ số công thức truy hồi 1,2,5,7,12,15,22,26...i*(3*i-1)/2,i*(3*i+1)/2*/
+      for (i = 1; i < 50005; i++) /*Hệ số công thức truy hồi
+                                     1,2,5,7,12,15,22,26...i*(3*i-1)/2,i*(3*i+1)/2*/
       {
         a[2 * i] = i * (i * 3 - 1) / 2; /*Số ngũ giác là 1,5,12,22...i*(3*i-1)/2*/
         a[2 * i + 1] = i * (i * 3 + 1) / 2;

@@ -135,9 +135,11 @@ Khung chương trình đối chiếu đại khái như sau:
 int main() {
   // For Windows
   // Khi đối chiếu không bật nhập xuất bằng tệp
-  // Tất nhiên, đoạn chương trình này cũng có thể viết lại dưới dạng tập lệnh batch
+  // Tất nhiên, đoạn chương trình này cũng có thể viết lại dưới dạng tập lệnh
+  // batch
   while (true) {
-    system("gen.exe > test.in");  // Trình sinh dữ liệu ghi dữ liệu vừa tạo vào tệp đầu vào
+    system("gen.exe > test.in");  // Trình sinh dữ liệu ghi dữ liệu vừa tạo vào
+                                  // tệp đầu vào
     system("test1.exe < test.in > a.out");  // Lấy đầu ra của chương trình 1
     system("test2.exe < test.in > b.out");  // Lấy đầu ra của chương trình 2
     if (system("fc a.out b.out")) {
@@ -145,7 +147,8 @@ int main() {
       // fc trả về 0 khi đầu ra giống nhau, ngược lại biểu thị có chỗ khác biệt
       system("pause");  // Tiện cho việc xem chỗ khác biệt
       return 0;
-      // Dữ liệu đầu vào này đã được lưu trong tệp test.in, có thể dùng trực tiếp để gỡ lỗi
+      // Dữ liệu đầu vào này đã được lưu trong tệp test.in, có thể dùng trực
+      // tiếp để gỡ lỗi
     }
   }
 }

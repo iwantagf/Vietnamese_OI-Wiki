@@ -207,8 +207,8 @@ $$
 
 Do đó rất tự nhiên ta nghĩ đến nguyên lý bao hàm - loại trừ. Mô hình bao hàm - loại trừ như sau:
 
-1. Tập vũ trụ: Các nghiệm nguyên không âm của $\displaystyle \sum_{i=1}^kx_i=r$.
-2. Tính chất: $x_i\le n_i$.
+1.  Tập vũ trụ: Các nghiệm nguyên không âm của $\displaystyle \sum_{i=1}^kx_i=r$.
+2.  Tính chất: $x_i\le n_i$.
 
 Khi đó gọi tập hợp thỏa mãn tính chất $i$ là $S_i$, còn $\overline{S_i}$ biểu thị tập hợp không thỏa mãn tính chất $i$, tức là tập hợp thỏa mãn $x_i\ge n_i+1$ (quy về Bài toán 3 của phương pháp vách ngăn ở trên). Vậy đáp án chính là:
 

@@ -48,9 +48,10 @@ Dùng mảng `delta` để ghi lại lượng tăng tổng thể của mỗi kh�
         Sort(x);
         return;
       }
-      for (int i = l; i <= ed[x]; i++) a[i] += c;     // Cập nhật trực tiếp phần đầu
-      for (int i = st[y]; i <= r; i++) a[i] += c;     // Cập nhật trực tiếp phần cuối
-      for (int i = x + 1; i < y; i++) delta[i] += c;  // Gắn nhãn tổng thể cho các khối ở giữa
+      for (int i = l; i <= ed[x]; i++) a[i] += c;  // Cập nhật trực tiếp phần đầu
+      for (int i = st[y]; i <= r; i++) a[i] += c;  // Cập nhật trực tiếp phần cuối
+      for (int i = x + 1; i < y; i++)
+        delta[i] += c;  // Gắn nhãn tổng thể cho các khối ở giữa
       Sort(x);
       Sort(y);
     }
@@ -69,7 +70,8 @@ Dùng mảng `delta` để ghi lại lượng tăng tổng thể của mỗi kh�
       for (int i = x + 1; i <= y - 1; i++)
         ans +=
             ed[i] - (lower_bound(t + st[i], t + ed[i] + 1, c - delta[i]) - t) + 1;
-      // Dùng lower_bound tìm vị trí số đầu tiên lớn hơn hoặc bằng c trong mỗi khối nguyên vẹn ở giữa
+      // Dùng lower_bound tìm vị trí số đầu tiên lớn hơn hoặc bằng c trong mỗi khối
+      // nguyên vẹn ở giữa
       return ans;
     }
     ```
@@ -91,7 +93,8 @@ Dùng mảng `delta` để ghi lại giá trị hiện tại mà mỗi khối đ
     }
     
     void PushDown(int x) {
-      if (delta[x] != 0x3f3f3f3f3f3f3f3fll)  // Dùng giá trị này để đánh dấu khối chưa bị gán đồng loạt
+      if (delta[x] != 0x3f3f3f3f3f3f3f3fll)  // Dùng giá trị này để đánh dấu khối
+                                             // chưa bị gán đồng loạt
         for (int i = st[x]; i <= ed[x]; i++) a[i] = t[i] = delta[x];
       delta[x] = 0x3f3f3f3f3f3f3f3fll;
     }

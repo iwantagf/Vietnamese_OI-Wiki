@@ -131,17 +131,17 @@ Các cách dùng giới thiệu ở trên chỉ là một phần nhỏ trong cá
 
 Dưới đây là bảng đối chiếu các lệnh giữa hệ thống Windows và hệ thống Unix để tham khảo.
 
-| Phân loại         | Hệ thống Windows | Hệ thống Unix |
-| ----------------- | ---------------- | ------------- |
-| Liệt kê tệp       | `dir`            | `ls`          |
-| Chuyển thư mục    | `cd`             | `cd`          |
-| Tạo thư mục       | `md`             | `mkdir`       |
-| Xóa thư mục       | `rd`             | `rmdir`       |
-| So sánh tệp       | `fc`             | `diff`        |
-| Sao chép tệp      | `copy`           | `cp`          |
-| Di chuyển tệp     | `move`           | `mv`          |
-| Đổi tên tệp       | `ren`            | `mv`          |
-| Xóa tệp           | `del`            | `rm`          |
+| Phân loại      | Hệ thống Windows | Hệ thống Unix |
+| -------------- | ---------------- | ------------- |
+| Liệt kê tệp    | `dir`            | `ls`          |
+| Chuyển thư mục | `cd`             | `cd`          |
+| Tạo thư mục    | `md`             | `mkdir`       |
+| Xóa thư mục    | `rd`             | `rmdir`       |
+| So sánh tệp    | `fc`             | `diff`        |
+| Sao chép tệp   | `copy`           | `cp`          |
+| Di chuyển tệp  | `move`           | `mv`          |
+| Đổi tên tệp    | `ren`            | `mv`          |
+| Xóa tệp        | `del`            | `rm`          |
 
 ## Biên dịch / Gỡ lỗi bằng dòng lệnh
 
@@ -159,13 +159,13 @@ Các Shell khác nhau cung cấp khả năng tự động hoàn thành không ho
 
 Dưới đây là khả năng tự động hoàn thành của các Shell phổ biến[^autocomplete]:
 
-| Shell                                    | Khả năng hoàn thành (phạm vi hoàn thành)                                                                                                                            |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| cmd (bảng điều khiển truyền thống Windows) | Đường dẫn tệp                                                                                                                                                         |
-| PowerShell                               | Đường dẫn tệp, tên lệnh trong PATH, tên lệnh nội tại, tên hàm, tham số lệnh; hỗ trợ khớp mờ (fuzzy matching), tự động sửa lỗi                                         |
-| Bash                                     | Đường dẫn tệp, tên lệnh trong PATH, tên lệnh nội tại, tên hàm, tham số lệnh                                                                                           |
-| Zsh                                      | Đường dẫn tệp, tên lệnh trong PATH, tên lệnh nội tại, tên hàm, tham số lệnh; hỗ trợ khớp mờ, tự động sửa lỗi và gợi ý                                                 |
-| Fish                                     | Đường dẫn tệp, tên lệnh trong PATH, tên lệnh nội tại, tên hàm, tham số lệnh; hỗ trợ khớp mờ, hiển thị chức năng tham số khi hoàn thành, tự động sửa lỗi và gợi ý |
+| Shell                                      | Khả năng hoàn thành (phạm vi hoàn thành)                                                                                                                         |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| cmd (bảng điều khiển truyền thống Windows) | Đường dẫn tệp                                                                                                                                                    |
+| PowerShell                                 | Đường dẫn tệp, tên lệnh trong PATH, tên lệnh nội tại, tên hàm, tham số lệnh; hỗ trợ khớp mờ (fuzzy matching), tự động sửa lỗi                                    |
+| Bash                                       | Đường dẫn tệp, tên lệnh trong PATH, tên lệnh nội tại, tên hàm, tham số lệnh                                                                                      |
+| Zsh                                        | Đường dẫn tệp, tên lệnh trong PATH, tên lệnh nội tại, tên hàm, tham số lệnh; hỗ trợ khớp mờ, tự động sửa lỗi và gợi ý                                            |
+| Fish                                       | Đường dẫn tệp, tên lệnh trong PATH, tên lệnh nội tại, tên hàm, tham số lệnh; hỗ trợ khớp mờ, hiển thị chức năng tham số khi hoàn thành, tự động sửa lỗi và gợi ý |
 
 ???+ note "Note"
     Một số tính năng của PowerShell yêu cầu nạp PSReadline Module hoặc chạy trong PowerShell ISE.  

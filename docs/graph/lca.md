@@ -123,7 +123,8 @@ Khi đã có dãy Euler, bài toán LCA có thể được chuyển về bài to
     
     void init() {
       for (int i = 2; i <= tot + 1; ++i)
-        lg[i] = lg[i >> 1] + 1;  // Tiền xử lý lg thay cho hàm thư viện log2 để tối ưu hằng số
+        lg[i] = lg[i >> 1] +
+                1;  // Tiền xử lý lg thay cho hàm thư viện log2 để tối ưu hằng số
       for (int i = 1; i <= tot; i++) st[0][i] = depth[i], rev[0][i] = dfn[i];
       for (int i = 1; i <= lg[tot]; i++)
         for (int j = 1; j + (1 << i) - 1 <= tot; j++)

@@ -20,14 +20,14 @@ Kiến thức tiên quyết: [Các khái niệm cơ bản về đại số trừ
     
     Ở đây, dùng $r$ để chỉ phép quay thuận chiều kim đồng hồ, dùng $s$ để chỉ phép lật qua đường nối đỉnh $1$ với tâm tam giác; các phép biến đổi hợp thành từ phải sang trái, tức là $sr$ biểu thị thực hiện phép quay ($r$) trước rồi mới thực hiện phép lật ($s$). Hai phép biến đổi là khác nhau khi và chỉ khi có ít nhất một đỉnh của tam giác nằm ở vị trí khác nhau sau hai phép biến đổi đó.
     
-    |  Ký hiệu  |            Phép biến đổi            |  Cấp | Biểu diễn phép thế |
-    | :----: | :------------------------: | :-: | :------: |
-    |   $e$  |   Phép biến đổi đồng nhất, tức không làm gì cả   |  1  |   $(1)$  |
-    |   $r$  |   Quay thuận chiều kim đồng hồ $120^\circ$   |  3  |  $(123)$ |
-    |  $r^2$ |   Quay thuận chiều kim đồng hồ $240^\circ$   |  3  |  $(132)$ |
-    |   $s$  |    Lật qua đường nối đỉnh $1$ với tâm   |  2  |  $(23)$  |
-    |  $sr$  | Quay $120^\circ$ trước, sau đó lật |  2  |  $(13)$  |
-    | $sr^2$ | Quay $240^\circ$ trước, sau đó lật |  2  |  $(12)$  |
+    | Ký hiệu |                 Phép biến đổi                | Cấp | Biểu diễn phép thế |
+    | :-----: | :------------------------------------------: | :-: | :----------------: |
+    |   $e$   | Phép biến đổi đồng nhất, tức không làm gì cả |  1  |        $(1)$       |
+    |   $r$   |   Quay thuận chiều kim đồng hồ $120^\circ$   |  3  |       $(123)$      |
+    |  $r^2$  |   Quay thuận chiều kim đồng hồ $240^\circ$   |  3  |       $(132)$      |
+    |   $s$   |      Lật qua đường nối đỉnh $1$ với tâm      |  2  |       $(23)$       |
+    |   $sr$  |      Quay $120^\circ$ trước, sau đó lật      |  2  |       $(13)$       |
+    |  $sr^2$ |      Quay $240^\circ$ trước, sau đó lật      |  2  |       $(12)$       |
     
     Dễ dàng kiểm tra rằng các phép biến đổi này thực sự tạo thành một nhóm. Chẳng hạn, phần tử đơn vị của nhóm này là $e$, còn phần tử nghịch đảo của $sr$ là chính nó. Hơn nữa, nhóm $D_6$ không phải là nhóm giao hoán, ví dụ có thể kiểm tra trực tiếp $rs=sr^{-1}$.
     
@@ -644,11 +644,11 @@ Cho nhóm cyclic $C_{n}$, nếu theo Định lý cơ bản của số học có 
 ??? example "Ví dụ: Phân loại nhóm Abel cấp 24"
     Làm ví dụ minh họa, thông qua định lý có thể biết tất cả các nhóm Abel cấp 24 có tổng cộng ba loại, liệt kê như sau.
     
-    |        Phân tích nhân tử bất biến       |             Phân tích ước sơ cấp            |
-    | :-----------------------: | :---------------------------------: |
-    |          $C_{24}$         |         $C_{3}\times C_{8}$         |
-    |    $C_{2}\times C_{12}$   |     $C_2\times C_{3}\times C_4$     |
-    | $C_2\times C_2\times C_6$ | $C_2\times C_2\times C_2\times C_3$ |
+    | Phân tích nhân tử bất biến |         Phân tích ước sơ cấp        |
+    | :------------------------: | :---------------------------------: |
+    |          $C_{24}$          |         $C_{3}\times C_{8}$         |
+    |    $C_{2}\times C_{12}$    |     $C_2\times C_{3}\times C_4$     |
+    |  $C_2\times C_2\times C_6$ | $C_2\times C_2\times C_2\times C_3$ |
 
 ## Tài liệu tham khảo và chú thích
 

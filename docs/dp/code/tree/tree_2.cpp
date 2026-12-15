@@ -11,10 +11,12 @@ int dfs(int u) {
   for (auto v : e[u]) {
     int siz = dfs(v);
     // Chú ý cận trên và cận dưới của hai vòng lặp dưới đây
-    // Chỉ xét các cây con đã gộp, và trạng thái có số môn học được chọn vượt quá m+1 không có ý nghĩa
+    // Chỉ xét các cây con đã gộp, và trạng thái có số môn học được chọn vượt
+    // quá m+1 không có ý nghĩa
     for (int i = min(p, m + 1); i; i--)
       for (int j = 1; j <= siz && i + j <= m + 1; j++)
-        f[u][i + j] = max(f[u][i + j], f[u][i] + f[v][j]);  // Công thức chuyển trạng thái
+        f[u][i + j] =
+            max(f[u][i + j], f[u][i] + f[v][j]);  // Công thức chuyển trạng thái
     p += siz;
   }
   return p;

@@ -26,7 +26,8 @@ Ví dụ:
         // query là hàm tự định nghĩa trả về kiểu long long
         printf("%lld\n", max(0, query(1, 1, n, l, r)));
 
-        // Lỗi: không có instance nào của hàm nạp chồng "std::max" khớp với danh sách đối số
+        // Lỗi: không có instance nào của hàm nạp chồng "std::max" khớp với danh sách
+        // đối số
         ```
 
 -   Sử dụng `goto` và `switch-case` làm nhảy qua bước khởi tạo của một số biến cục bộ.
@@ -48,7 +49,8 @@ Khi mắc những lỗi này, chương trình tuy vẫn biên dịch được nh
           printf("No");
 
         // Dù giá trị ngẫu nhiên của n là bao nhiêu, kết quả in ra chắc chắn là Yes
-        // Cảnh báo: toán tử không hợp lệ: thực hiện phép gán hằng số trong ngữ cảnh Boolean. Nên cân nhắc dùng "==".
+        // Cảnh báo: toán tử không hợp lệ: thực hiện phép gán hằng số trong ngữ cảnh
+        // Boolean. Nên cân nhắc dùng "==".
         ```
 
     -   Nếu thực sự muốn dùng `=` trong câu lệnh vốn thường dùng `==` (ví dụ `while (foo = bar)`) mà không muốn nhận Warning, bạn có thể dùng **hai lớp ngoặc đơn**: `while ((foo = bar))`.
@@ -63,7 +65,8 @@ Khi mắc những lỗi này, chương trình tuy vẫn biên dịch được nh
         // Đúng
         std::cout << ((1 << 1) + 1);
 
-        // Cảnh báo: "<<": kiểm tra khả năng sai thứ tự ưu tiên toán tử; dùng dấu ngoặc đơn để làm rõ thứ tự ưu tiên
+        // Cảnh báo: "<<": kiểm tra khả năng sai thứ tự ưu tiên toán tử; dùng dấu ngoặc
+        // đơn để làm rõ thứ tự ưu tiên
         ```
 
 -   Sử dụng từ khóa bổ trợ `static` không đúng cách.
@@ -112,9 +115,10 @@ Khi mắc những lỗi này, chương trình tuy vẫn biên dịch được nh
     -   Ví dụ:
 
         ```cpp
-        // Ý định ban đầu: << đầu tiên là toán tử đã nạp chồng, biểu thị xuất dữ liệu; << thứ hai là toán tử dịch bit, biểu thị dịch trái 1
-        // đi 1 bit. Nhưng do quên thêm ngoặc đơn, trình biên dịch hiểu << thứ hai
-        // cũng là toán tử xuất dữ liệu, dẫn đến kết quả in ra khác với dự kiến. Sai: std::cout << 1 << 1; Đúng:
+        // Ý định ban đầu: << đầu tiên là toán tử đã nạp chồng, biểu thị xuất dữ liệu;
+        // << thứ hai là toán tử dịch bit, biểu thị dịch trái 1 đi 1 bit. Nhưng do quên
+        // thêm ngoặc đơn, trình biên dịch hiểu << thứ hai cũng là toán tử xuất dữ liệu,
+        // dẫn đến kết quả in ra khác với dự kiến. Sai: std::cout << 1 << 1; Đúng:
         std::cout << (1 << 1);
         ```
 
@@ -140,18 +144,20 @@ Trình biên dịch không thể phát hiện những lỗi này; bạn chỉ c�
     -   Ví dụ:
 
         ```cpp
-        // Ví dụ này minh họa hậu quả của việc dùng lẫn hai cách IO sau khi tắt đồng bộ với stdio
-        // Khuyến nghị chạy từng bước để quan sát hiệu ứng
+        // Ví dụ này minh họa hậu quả của việc dùng lẫn hai cách IO sau khi tắt đồng bộ
+        // với stdio Khuyến nghị chạy từng bước để quan sát hiệu ứng
         #include <cstdio>
         #include <iostream>
 
         int main() {
-          // Sau khi tắt đồng bộ, cin/cout sẽ dùng bộ đệm riêng thay vì đồng bộ đầu ra sang bộ đệm
-          // của scanf/printf, từ đó giảm thời gian IO
+          // Sau khi tắt đồng bộ, cin/cout sẽ dùng bộ đệm riêng thay vì đồng bộ đầu ra
+          // sang bộ đệm của scanf/printf, từ đó giảm thời gian IO
           std::ios::sync_with_stdio(false);
-          // Với cout, khi xuống dòng bằng '\n', nội dung được đưa vào bộ đệm chứ không in ra ngay lập tức
+          // Với cout, khi xuống dòng bằng '\n', nội dung được đưa vào bộ đệm chứ không
+          // in ra ngay lập tức
           std::cout << "a\n";
-          // '\n' của printf sẽ xả (flush) bộ đệm của printf, dẫn đến thứ tự đầu ra bị lệch
+          // '\n' của printf sẽ xả (flush) bộ đệm của printf, dẫn đến thứ tự đầu ra bị
+          // lệch
           printf("b\n");
           std::cout << "c\n";
           // Khi chương trình kết thúc, bộ đệm của cout mới được xuất ra

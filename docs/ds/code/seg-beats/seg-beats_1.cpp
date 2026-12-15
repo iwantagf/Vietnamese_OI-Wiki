@@ -60,7 +60,8 @@ void modify_min(int L, int R, int v, int u = 1, int l = 1, int r = n) {
   pushup(u);
 }
 
-int query_max(int L, int R, int u = 1, int l = 1, int r = n) {  // Truy vấn giá trị lớn nhất
+int query_max(int L, int R, int u = 1, int l = 1,
+              int r = n) {  // Truy vấn giá trị lớn nhất
   if (L <= l && r <= R) return mx[u];
   int mid = (l + r) >> 1, r1 = -1, r2 = -1;
   pushdown(u);

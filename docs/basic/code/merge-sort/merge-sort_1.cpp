@@ -8,7 +8,8 @@
 void merge(const int* a, size_t aLen, const int* b, size_t bLen, int* c) {
   size_t i = 0, j = 0, k = 0;
   while (i < aLen && j < bLen) {
-    if (b[j] < a[i]) {  // <!> Kiểm tra b[j] < a[i] trước để đảm bảo tính ổn định
+    if (b[j] <
+        a[i]) {  // <!> Kiểm tra b[j] < a[i] trước để đảm bảo tính ổn định
       c[k] = b[j];
       ++j;
     } else {
@@ -51,7 +52,8 @@ void merge_sort(int* a, int l, int r) {
   merge_sort(a, l, mid);
   merge_sort(a, mid, r);
   // Trộn
-  std::vector<int> tmp(r - l);  // Chỉ cấp phát bộ đệm cho đoạn được trộn lần này
+  std::vector<int> tmp(r -
+                       l);  // Chỉ cấp phát bộ đệm cho đoạn được trộn lần này
   merge(a + l, a + mid, a + mid, a + r, tmp.data());
   for (int i = l; i < r; ++i) a[i] = tmp[i - l];
 }
@@ -63,10 +65,13 @@ void merge_sort(int* a, size_t n) {
   std::vector<int> tmp(n);  // Bộ đệm trộn có độ dài bằng đầu vào
   for (size_t seg = 1; seg < n; seg <<= 1) {
     for (size_t left1 = 0; left1 < n - seg;
-         left1 += seg + seg) {  // n - seg: Nếu cuối cùng chỉ còn một đoạn thì không cần trộn
+         left1 +=
+         seg +
+         seg) {  // n - seg: Nếu cuối cùng chỉ còn một đoạn thì không cần trộn
       size_t right1 = left1 + seg;
       size_t left2 = right1;
-      size_t right2 = std::min(left2 + seg, n);  // <!> Chú ý biên của đoạn cuối cùng
+      size_t right2 =
+          std::min(left2 + seg, n);  // <!> Chú ý biên của đoạn cuối cùng
       merge(a + left1, a + right1, a + left2, a + right2,
             tmp.data() + left1);  // pointer-style merge
       for (size_t i = left1; i < right2; ++i) a[i] = tmp[i];

@@ -83,7 +83,8 @@ Chúng ta có thể rút ra một ý tưởng kiểm tra số nguyên tố dựa
         bool fermat(int n) {
           if (n < 3) return n == 2;
           // test_time là số lần kiểm tra, nên đặt là số nguyên không nhỏ hơn 8
-          // để đảm bảo độ chính xác, nhưng cũng không nên quá lớn, nếu không sẽ ảnh hưởng đến hiệu năng
+          // để đảm bảo độ chính xác, nhưng cũng không nên quá lớn, nếu không sẽ ảnh
+          // hưởng đến hiệu năng
           for (int i = 1; i <= test_time; ++i) {
             int a = rand() % (n - 2) + 2;
             if (quickPow(a, n - 1, n) != 1) return false;
@@ -147,18 +148,23 @@ Như vậy ta có được cài đặt Miller–Rabin khá chuẩn xác: (từ f
           int u = n - 1, t = 0;
           while (u % 2 == 0) u /= 2, ++t;
           // test_time là số lần kiểm tra, nên đặt là số nguyên không nhỏ hơn 8
-          // để đảm bảo độ chính xác, nhưng cũng không nên quá lớn, nếu không sẽ ảnh hưởng đến hiệu năng
+          // để đảm bảo độ chính xác, nhưng cũng không nên quá lớn, nếu không sẽ ảnh
+          // hưởng đến hiệu năng
           for (int i = 0; i < test_time; ++i) {
-            // 0, 1, n-1 có thể vượt qua kiểm tra trực tiếp, phạm vi giá trị của a là [2, n-2]
+            // 0, 1, n-1 có thể vượt qua kiểm tra trực tiếp, phạm vi giá trị của a là
+            // [2, n-2]
             int a = rand() % (n - 3) + 2, v = quickPow(a, u, n);
             if (v == 1) continue;
             int s;
             for (s = 0; s < t; ++s) {
-              if (v == n - 1) break;  // Nhận được căn bậc hai tầm thường n-1, vượt qua vòng kiểm tra này
+              if (v == n - 1)
+                break;  // Nhận được căn bậc hai tầm thường n-1, vượt qua vòng kiểm tra
+                        // này
               v = (long long)v * v % n;
             }
-            // Nếu tìm thấy căn bậc hai không tầm thường, sẽ không thể break sớm mà chạy đến s == t
-            // Nếu không vượt qua kiểm tra tính nguyên tố Fermat, thì trước khi chạy đến s == t, v sẽ không bao giờ bằng -1
+            // Nếu tìm thấy căn bậc hai không tầm thường, sẽ không thể break sớm mà chạy
+            // đến s == t Nếu không vượt qua kiểm tra tính nguyên tố Fermat, thì trước
+            // khi chạy đến s == t, v sẽ không bao giờ bằng -1
             if (s == t) return 0;
           }
           return 1;

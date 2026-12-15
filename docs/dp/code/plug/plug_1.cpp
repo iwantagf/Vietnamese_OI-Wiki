@@ -20,7 +20,8 @@ int main() {
         bad ^= 1;
         swap(f0, f1);
         fill(f1, f1 + (1 << (m + 1)), 0);
-        for (int s = 0; s < 1 << (m + 1); ++s)  // Chuyển trạng thái DP cụ thể, phần trên đều là khởi tạo
+        for (int s = 0; s < 1 << (m + 1);
+             ++s)  // Chuyển trạng thái DP cụ thể, phần trên đều là khởi tạo
           if (f0[s]) {
             bool lt = s >> j & 1, up = s >> (j + 1) & 1;
             if (bad) {

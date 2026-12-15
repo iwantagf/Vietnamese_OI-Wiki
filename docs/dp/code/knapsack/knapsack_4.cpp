@@ -14,9 +14,10 @@ int main() {
     for (int i = m; i >= 0; i--)         // Duyệt sức chứa của túi
       for (int j = 1; j <= cnt[k]; j++)  // Duyệt từng vật phẩm trong nhóm
         if (i >= w[t[k][j]])             // Sức chứa túi đủ
-          dp[i] =
-              max(dp[i],
-                  dp[i - w[t[k][j]]] + c[t[k][j]]);  // Chuyển trạng thái giống bài toán Knapsack 0-1
+          dp[i] = max(
+              dp[i],
+              dp[i - w[t[k][j]]] +
+                  c[t[k][j]]);  // Chuyển trạng thái giống bài toán Knapsack 0-1
   // --8<-- [end:core]
   cout << dp[m] << '\n';
   return 0;

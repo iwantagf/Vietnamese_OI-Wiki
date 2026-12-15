@@ -116,7 +116,8 @@ Ban đầu duyệt $n$ đỉnh để tìm đường tăng; để tìm đường 
       }
     
       void addEdge(int u, int v, int w) {
-        g[u][v] = max(w, 0);  // Giá trị âm thà không ghép còn hơn, nên đặt bằng 0 không ảnh hưởng
+        g[u][v] = max(w, 0);  // Giá trị âm thà không ghép còn hơn, nên đặt bằng 0
+                              // không ảnh hưởng
       }
     
       bool check(int v) {
@@ -126,7 +127,8 @@ Ban đầu duyệt $n$ đỉnh để tìm đường tăng; để tìm đường 
           visx[matchy[v]] = true;  // in S
           return false;
         }
-        // Tìm thấy đỉnh chưa ghép mới, cập nhật điểm ghép; mảng pre lưu đỉnh kề với nó trên "cạnh không ghép"
+        // Tìm thấy đỉnh chưa ghép mới, cập nhật điểm ghép; mảng pre lưu đỉnh kề với
+        // nó trên "cạnh không ghép"
         while (v != -1) {
           matchy[v] = pre[v];
           swap(v, matchx[pre[v]]);
@@ -151,8 +153,10 @@ Ban đầu duyệt $n$ đỉnh để tìm đường tăng; để tìm đường 
                   pre[v] = u;
                   if (delta) {
                     slack[v] = delta;
-                  } else if (check(v)) {  // delta=0 nghĩa là có cơ hội thêm vào đồ thị con đẳng thức để tìm đường tăng
-                                          // Tìm thấy thì return, xây dựng lại cây xen kẽ
+                  } else if (check(
+                                 v)) {  // delta=0 nghĩa là có cơ hội thêm vào đồ
+                                        // thị con đẳng thức để tìm đường tăng Tìm
+                                        // thấy thì return, xây dựng lại cây xen kẽ
                     return;
                   }
                 }

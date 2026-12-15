@@ -154,11 +154,13 @@ Một cách cài đặt khả dĩ của thuật toán Edmonds–Karp như sau.
     };
     
     struct EK {
-      int n, m;             // n: số đỉnh, m: số cạnh
-      vector<Edge> edges;   // edges: tập hợp tất cả các cạnh
-      vector<int> G[MAXN];  // G: đỉnh x -> chỉ số trong edges của tất cả các cạnh của x
-      int a[MAXN], p[MAXN];  // a: đỉnh x -> luồng tối đa mà cạnh gần nhất tới x cấp cho nó trong quá trình BFS
-                             // p: đỉnh x -> cạnh gần nhất tới x trong quá trình BFS
+      int n, m;            // n: số đỉnh, m: số cạnh
+      vector<Edge> edges;  // edges: tập hợp tất cả các cạnh
+      vector<int>
+          G[MAXN];  // G: đỉnh x -> chỉ số trong edges của tất cả các cạnh của x
+      int a[MAXN], p[MAXN];  // a: đỉnh x -> luồng tối đa mà cạnh gần nhất tới x cấp
+                             // cho nó trong quá trình BFS p: đỉnh x -> cạnh gần
+                             // nhất tới x trong quá trình BFS
     
       void init(int n) {
         for (int i = 0; i < n; i++) G[i].clear();
@@ -183,22 +185,27 @@ Một cách cài đặt khả dĩ của thuật toán Edmonds–Karp như sau.
           while (!Q.empty()) {
             int x = Q.front();
             Q.pop();
-            for (int i = 0; i < G[x].size(); i++) {  // Duyệt các cạnh xuất phát từ x
+            for (int i = 0; i < G[x].size();
+                 i++) {  // Duyệt các cạnh xuất phát từ x
               Edge& e = edges[G[x][i]];
               if (!a[e.to] && e.cap > e.flow) {
                 p[e.to] = G[x][i];  // G[x][i] là cạnh gần nhất tới đỉnh e.to
-                a[e.to] =
-                    min(a[x], e.cap - e.flow);  // Luồng mà cạnh gần nhất tới e.to cấp cho nó
+                a[e.to] = min(
+                    a[x],
+                    e.cap - e.flow);  // Luồng mà cạnh gần nhất tới e.to cấp cho nó
                 Q.push(e.to);
               }
             }
             if (a[t]) break;  // Nếu đỉnh thu đã nhận được luồng, thoát BFS
           }
           if (!a[t])
-            break;  // Nếu đỉnh thu không nhận được luồng, chứng tỏ nguồn và thu không cùng thành phần liên thông
+            break;  // Nếu đỉnh thu không nhận được luồng, chứng tỏ nguồn và thu
+                    // không cùng thành phần liên thông
           for (int u = t; u != s;
-               u = edges[p[u]].from) {  // Truy vết ngược qua u đường đi s -> t trong quá trình BFS
-            edges[p[u]].flow += a[t];      // Tăng giá trị flow trên các cạnh thuộc đường đi
+               u = edges[p[u]].from) {  // Truy vết ngược qua u đường đi s -> t
+                                        // trong quá trình BFS
+            edges[p[u]].flow +=
+                a[t];  // Tăng giá trị flow trên các cạnh thuộc đường đi
             edges[p[u] ^ 1].flow -= a[t];  // Giảm giá trị flow trên đường đi ngược
           }
           flow += a[t];
@@ -945,11 +952,11 @@ Cài đặt dưới đây áp dụng phương pháp cài đặt trong bài báo[
     
     int ht[N + 1];        // Độ cao;
     long long ex[N + 1];  // Luồng dư;
-    int gap[N];           // Tối ưu gap. gap[i] là số lượng đỉnh có độ cao bằng i
-    stack<int> B[N];      // Thùng B[i] ghi nhận tất cả các v có ht[v]==i
-    int level = 0;        // Độ cao lớn nhất của các đỉnh tràn
+    int gap[N];  // Tối ưu gap. gap[i] là số lượng đỉnh có độ cao bằng i
+    stack<int> B[N];  // Thùng B[i] ghi nhận tất cả các v có ht[v]==i
+    int level = 0;    // Độ cao lớn nhất của các đỉnh tràn
     
-    int push(int u) {      // Đẩy tối đa luồng dư qua các cạnh có thể đẩy được
+    int push(int u) {  // Đẩy tối đa luồng dư qua các cạnh có thể đẩy được
       bool init = u == s;  // Có đang ở bước khởi tạo hay không
       for (int i = h[u]; i; i = e[i].nex) {
         const int &v = e[i].t;
@@ -957,7 +964,8 @@ Cài đặt dưới đây áp dụng phương pháp cài đặt trong bài báo[
         // Khi khởi tạo không xét chênh lệch độ cao bằng 1
         if (!w || (init == false && ht[u] != ht[v] + 1) || ht[v] == INF) continue;
         long long k = init ? w : min(w, ex[u]);
-        // Lấy giá trị nhỏ nhất giữa dung lượng còn lại và luồng dư, khi khởi tạo có thể làm lượng dư của nguồn âm.
+        // Lấy giá trị nhỏ nhất giữa dung lượng còn lại và luồng dư, khi khởi tạo có
+        // thể làm lượng dư của nguồn âm.
         if (v != s && v != t && !ex[v]) B[ht[v]].push(v), level = max(level, ht[v]);
         ex[u] -= k, ex[v] += k, e[i].v -= k, e[i ^ 1].v += k;  // push
         if (!ex[u]) return 0;  // Nếu đã đẩy hết thì trả về
@@ -991,7 +999,8 @@ Cài đặt dưới đây áp dụng phương pháp cài đặt trong bài báo[
       return ht[s] != INF;  // Nếu đồ thị không liên thông, trả về 0
     }
     
-    // Chọn một trong các đỉnh có độ cao lớn nhất hiện tại, nếu không còn đỉnh tràn trả về 0
+    // Chọn một trong các đỉnh có độ cao lớn nhất hiện tại, nếu không còn đỉnh tràn
+    // trả về 0
     int select() {
       while (level > -1 && B[level].size() == 0) level--;
       return level == -1 ? 0 : B[level].top();
@@ -1011,7 +1020,8 @@ Cài đặt dưới đây áp dụng phương pháp cài đặt trong bài báo[
           if (!--gap[ht[u]])
             for (int i = 1; i <= n; i++)
               if (i != s && ht[i] > ht[u] && ht[i] < n + 1)
-                ht[i] = n + 1;  // Các đỉnh được gán lại thành n+1 ở đây đều không phải đỉnh tràn
+                ht[i] = n + 1;  // Các đỉnh được gán lại thành n+1 ở đây đều không
+                                // phải đỉnh tràn
           relabel(u);
         }
       }

@@ -71,7 +71,8 @@ vector<int> find_max_unweighted_matching(const undirectedgraph<T> &g) {
         if (match[v] == -1) {
           v = -1;
         } else {
-          v = orig[parent[match[v]]];  // Tiếp tục tìm từ đỉnh cha của đỉnh được ghép
+          v = orig[parent[match[v]]];  // Tiếp tục tìm từ đỉnh cha của đỉnh được
+                                       // ghép
         }
       }
       swap(v, u);
@@ -123,7 +124,8 @@ vector<int> find_max_unweighted_matching(const undirectedgraph<T> &g) {
             augment(u);          // Tìm đường tăng luồng
             return true;
           }
-          // Tìm thấy đỉnh đã ghép, đẩy đỉnh ghép với nó vào queue để mở rộng cây xen kẽ
+          // Tìm thấy đỉnh đã ghép, đẩy đỉnh ghép với nó vào queue để mở rộng
+          // cây xen kẽ
           label[match[u]] = 0;
           q.push(match[u]);
           continue;

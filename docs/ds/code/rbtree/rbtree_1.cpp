@@ -46,7 +46,8 @@ struct IO_luogu_P3369_P6136 {
   }
 };
 
-// Đổi tham số template ở đây thành false sẽ là mã nguồn cho bài「Luogu P3369【Mẫu】Cây cân bằng thông thường」
+// Đổi tham số template ở đây thành false sẽ là mã nguồn cho bài「Luogu
+// P3369【Mẫu】Cây cân bằng thông thường」
 IO_luogu_P3369_P6136<true> io;
 
 int main() {

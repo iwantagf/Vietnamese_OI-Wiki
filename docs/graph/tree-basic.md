@@ -249,7 +249,8 @@ Ví dụ, kết quả duyệt theo tầng của cây trong hình dưới là `[[
           Node* cur = q.front();
           q.pop();
           res.back().push_back(cur->val);
-          for (Node* child : cur->children) {  // Thêm tất cả các nút con vào hàng đợi
+          for (Node* child :
+               cur->children) {  // Thêm tất cả các nút con vào hàng đợi
             q.push(child);
           }
         }
@@ -294,7 +295,8 @@ Thứ tự thăm toàn bộ cây là `1242513637`. Có thể thấy các nút c�
       TreeNode* cur = root;
       while (cur) {
         if (!cur->left) {
-          // Nếu nút hiện tại không có nút con trái, xuất giá trị nút hiện tại và đi vào cây con phải
+          // Nếu nút hiện tại không có nút con trái, xuất giá trị nút hiện tại và đi
+          // vào cây con phải
           std::cout << cur->val << " ";
           cur = cur->right;
           continue;
@@ -305,11 +307,14 @@ Thứ tự thăm toàn bộ cây là `1242513637`. Có thể thấy các nút c�
           mostRight = mostRight->right;
         }
         if (!mostRight->right) {
-          // Nếu con trỏ right của nút ngoài cùng bên phải là rỗng, trỏ nó về nút hiện tại và đi vào cây con trái
+          // Nếu con trỏ right của nút ngoài cùng bên phải là rỗng, trỏ nó về nút
+          // hiện tại và đi vào cây con trái
           mostRight->right = cur;
           cur = cur->left;
         } else {
-          // Nếu con trỏ right của nút ngoài cùng bên phải trỏ về nút hiện tại, tức là cây con trái đã duyệt xong, xuất giá trị nút hiện tại và đi vào cây con phải
+          // Nếu con trỏ right của nút ngoài cùng bên phải trỏ về nút hiện tại, tức
+          // là cây con trái đã duyệt xong, xuất giá trị nút hiện tại và đi vào cây
+          // con phải
           mostRight->right = nullptr;
           std::cout << cur->val << " ";
           cur = cur->right;
@@ -330,7 +335,8 @@ Vì cây là đồ thị không có chu trình, nên chỉ cần ghi lại nút 
     ```cpp
     void dfs(int u, int from) {
       // Đệ quy đi vào tất cả các nút con ngoại trừ from
-      // Với nút xuất phát, from là rỗng, nên sẽ thăm tất cả các nút kề, điều này đúng như mong muốn
+      // Với nút xuất phát, from là rỗng, nên sẽ thăm tất cả các nút kề, điều này
+      // đúng như mong muốn
       for (int v : adj[u])
         if (v != from) {
           dfs(v, u);

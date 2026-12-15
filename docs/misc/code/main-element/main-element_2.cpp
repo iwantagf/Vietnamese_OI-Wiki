@@ -6,7 +6,8 @@ using namespace std;
 class Solution {
  public:
   vector<int> majorityElement(vector<int>& nums) {
-    // Chuyển từ "triệt tiêu 2 phần tử khác nhau" của thuật toán Boyer-Moore sang "triệt tiêu 3 phần tử đôi một khác nhau"
+    // Chuyển từ "triệt tiêu 2 phần tử khác nhau" của thuật toán Boyer-Moore
+    // sang "triệt tiêu 3 phần tử đôi một khác nhau"
     int maj1, maj2;
     int cnt1 = 0, cnt2 = 0;
     for (int num : nums) {
@@ -26,7 +27,8 @@ class Solution {
       }
     }
 
-    // Do đề bài không đảm bảo tồn tại 2 phần tử xuất hiện quá ⌊ n/3 ⌋ lần, nên cần kiểm tra lại
+    // Do đề bài không đảm bảo tồn tại 2 phần tử xuất hiện quá ⌊ n/3 ⌋ lần, nên
+    // cần kiểm tra lại
     vector<int> ans;
     cnt1 = 0, cnt2 = 0;
     for (int num : nums) {

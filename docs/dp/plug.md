@@ -24,7 +24,7 @@ if (s >> j & 1) {       // Nếu đã bị phủ
   f1[s ^ 1 << j] += u;  // Không đặt
 } else {                // Nếu chưa bị phủ
   if (j != m - 1 && (!(s >> j + 1 & 1))) f1[s ^ 1 << j + 1] += u;  // Đặt ngang
-  f1[s ^ 1 << j] += u;                                             // Đặt dọc
+  f1[s ^ 1 << j] += u;  // Đặt dọc
 }
 ```
 
@@ -52,8 +52,9 @@ Quan sát thấy công thức cho trường hợp không đặt và đặt dọc
     #define u f0[s]
             for (int s = 0; s < 1 << m; ++s)
               if (u) {
-                if (j != m - 1 && (!(s >> j & 3))) f1[s ^ 1 << j + 1] += u;  // Đặt ngang
-                f1[s ^ 1 << j] += u;  // Đặt dọc hoặc không đặt
+                if (j != m - 1 && (!(s >> j & 3)))
+                  f1[s ^ 1 << j + 1] += u;  // Đặt ngang
+                f1[s ^ 1 << j] += u;        // Đặt dọc hoặc không đặt
               }
           }
         }
@@ -210,17 +211,18 @@ Về phân tích độ phức tạp của bảng băm, cũng như sự khác bi�
 ???+ note "Cài đặt"
     ```cpp
     REP(ii, H0->sz) {
-      decode(H0->state[ii]);                  // Lấy trạng thái ra và giải mã
-      d = H0->key[ii];                        // Lấy lượng tăng thêm delta
-      int lt = b[j], up = b[j + 1];           // Đầu nối trái, đầu nối trên
+      decode(H0->state[ii]);         // Lấy trạng thái ra và giải mã
+      d = H0->key[ii];               // Lấy lượng tăng thêm delta
+      int lt = b[j], up = b[j + 1];  // Đầu nối trái, đầu nối trên
       bool dn = i != n - 1, rt = j != m - 1;  // Đầu nối dưới, đầu nối phải
-      if (lt && up) {                         // Nếu cả trái và trên đều có đầu nối
-        if (lt == up) {                       // Đến từ cùng một thành phần liên thông
-          if (i == n - 1 &&
-              j == m - 1) {  // Chỉ ở ô cuối cùng mới được phép hợp nhất để đóng chu trình.
+      if (lt && up) {    // Nếu cả trái và trên đều có đầu nối
+        if (lt == up) {  // Đến từ cùng một thành phần liên thông
+          if (i == n - 1 && j == m - 1) {  // Chỉ ở ô cuối cùng mới được phép hợp
+                                           // nhất để đóng chu trình.
             push(j, 0, 0);
           }
-        } else {  // Ngược lại, bắt buộc phải hợp nhất hai thành phần liên thông này, vì bài toán yêu cầu phủ bằng một chu trình
+        } else {  // Ngược lại, bắt buộc phải hợp nhất hai thành phần liên thông
+                  // này, vì bài toán yêu cầu phủ bằng một chu trình
           REP(i, m + 1) if (b[i] == lt) b[i] = up;
           push(j, 0, 0);
         }
@@ -232,7 +234,7 @@ Về phân tích độ phức tạp của bảng băm, cũng như sự khác bi�
         if (rt) {  // Nếu có thể kéo dài sang phải
           push(j, 0, t);
         }
-      } else {           // Nếu cả trái và trên đều không có đầu nối
+      } else {  // Nếu cả trái và trên đều không có đầu nối
         if (dn && rt) {  // Sinh ra một cặp đầu nối mới
           push(j, m, m);
         }
@@ -283,19 +285,24 @@ Ta cần lưu thêm tổng số lần sự kiện loại này xảy ra trong tr�
     REP(i, n) {
       REP(j, m) {
         checkMax(ans, A[i][j]);  // Cần xử lý riêng trường hợp đường đi chỉ có 1 ô
-        if (!A[i][j]) continue;  // Nếu có chướng ngại vật thì bỏ qua, chú ý lúc này mảng trạng thái không cần cuộn
+        if (!A[i][j])
+          continue;  // Nếu có chướng ngại vật thì bỏ qua, chú ý lúc này mảng trạng
+                     // thái không cần cuộn
         swap(H0, H1);
         REP(c, 3)
-        H1[c].clear();  // c biểu thị tổng số lần sự kiện sinh và biến mất xảy ra, tối đa không quá 2 lần
+        H1[c].clear();  // c biểu thị tổng số lần sự kiện sinh và biến mất xảy ra,
+                        // tối đa không quá 2 lần
         REP(c, 3) REP(ii, H0[c].sz) {
           decode(H0[c].state[ii]);
           d = H0[c].key[ii] + A[i][j];
           int lt = b[j], up = b[j + 1];
           bool dn = A[i + 1][j], rt = A[i][j + 1];
           if (lt && up) {
-            if (lt == up) {  // Trong bài toán một đường đi, ta không thể hợp nhất hai đầu nối giống nhau.
+            if (lt == up) {  // Trong bài toán một đường đi, ta không thể hợp nhất
+                             // hai đầu nối giống nhau.
               // Cannot deploy here...
-            } else {  // Có khả năng một trong hai đầu nối tham gia hợp nhất là đầu nối độc lập, nhưng cũng có thể xử lý bằng cùng đoạn mã này
+            } else {  // Có khả năng một trong hai đầu nối tham gia hợp nhất là đầu
+                      // nối độc lập, nhưng cũng có thể xử lý bằng cùng đoạn mã này
               REP(i, m + 1) if (b[i] == lt) b[i] = up;
               push(c, j, 0, 0);
             }
@@ -307,15 +314,18 @@ Ta cần lưu thêm tổng số lần sự kiện loại này xảy ra trong tr�
             if (rt) {
               push(c, j, 0, t);
             }
-            // Trường hợp một đầu nối biến mất: nếu là đầu nối độc lập thì nghĩa là kết thúc, nếu là đầu nối xuất hiện theo cặp thì tương đương với việc sinh ra một đầu nối độc lập,
-            // dù thuộc loại sự kiện nào đều cần tăng c thêm 1.
+            // Trường hợp một đầu nối biến mất: nếu là đầu nối độc lập thì nghĩa là
+            // kết thúc, nếu là đầu nối xuất hiện theo cặp thì tương đương với việc
+            // sinh ra một đầu nối độc lập, dù thuộc loại sự kiện nào đều cần tăng c
+            // thêm 1.
             if (c < 2) {
               push(c + 1, j, 0, 0);
             }
           } else {
             d -= A[i][j];
             H1[c].push(H0[c].state[ii]);
-            d += A[i][j];    // Bỏ qua việc sinh đầu nối, bài này không yêu cầu phủ toàn bộ
+            d += A[i][j];  // Bỏ qua việc sinh đầu nối, bài này không yêu cầu phủ
+                           // toàn bộ
             if (dn && rt) {  // Sinh ra một cặp đầu nối
               push(c, j, m, m);
             }
@@ -495,7 +505,7 @@ Ta dùng $-1$ để biểu thị màu không tồn tại. Tiếp theo xét việ
       int lf = j ? c[j - 1] : -1, lu = b[j] ? c[j] : -1,
           up = b[j + 1] ? c[j + 1] : -1;  // Không có màu cũng là một loại màu!
       if (lf == cc && up == cc) {         // Hợp nhất
-        if (lu == cc) return;             // Trường hợp hình vuông 2x2 cùng màu
+        if (lu == cc) return;  // Trường hợp hình vuông 2x2 cùng màu
         int lf_b = b[j - 1], up_b = b[j + 1];
         REP(i, m + 1) if (b[i] == up_b) { b[i] = lf_b; }
         b[j] = lf_b;
@@ -504,12 +514,15 @@ Ta dùng $-1$ để biểu thị màu không tồn tại. Tiếp theo xét việ
           b[j] = b[j - 1];
         else
           b[j] = b[j + 1];
-      } else {                                             // Sinh mới
-        if (i == n - 1 && j == m - 1 && lu == cc) return;  // Xử lý trường hợp đặc biệt
+      } else {  // Sinh mới
+        if (i == n - 1 && j == m - 1 && lu == cc)
+          return;  // Xử lý trường hợp đặc biệt
         b[j] = m + 2;
       }
       c[j] = cc;
-      if (!ok(i, j, cc)) return;  // Kiểm tra xem có tạo thành thành phần liên thông khép kín gây không hợp lệ hay không
+      if (!ok(i, j, cc))
+        return;  // Kiểm tra xem có tạo thành thành phần liên thông khép kín gây
+                 // không hợp lệ hay không
       H1->push(encode(), H0->key[u], u);
     }
     ```
@@ -524,13 +537,14 @@ Ta dùng $-1$ để biểu thị màu không tồn tại. Tiếp theo xét việ
       if (!up) return true;
       int c1 = 0, c2 = 0;
       REP(i, m + 1) if (i != j + 1) {
-        if (b[i] == b[j + 1]) {  // Cùng tính liên thông thì màu chắc chắn giống nhau
+        if (b[i] ==
+            b[j + 1]) {  // Cùng tính liên thông thì màu chắc chắn giống nhau
           assert(c[i] == c[j + 1]);
         }
         if (c[i] == c[j + 1] && b[i] == b[j + 1]) ++c1;
         if (c[i] == c[j + 1]) ++c2;
       }
-      if (!c1) {               // Nếu sẽ tạo ra một thành phần liên thông khép kín mới
+      if (!c1) {  // Nếu sẽ tạo ra một thành phần liên thông khép kín mới
         if (c2) return false;  // Nếu trên đường bao vẫn còn màu giống vậy
         if (i < n - 1 || j < m - 2) return false;
       }

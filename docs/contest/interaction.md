@@ -378,8 +378,8 @@ Tuy nhiên chất lượng code chuẩn của Lưu Nhữ Giai vẫn cao hơn r�
       fflush(stdout);
     }
     
-    // Quy tắc một tay bám tường, vì Path sát tường là chu trình kín cực đại nên chỉ cần trong quá trình
-    // đi dọc theo Path không gặp chướng ngại vật là được
+    // Quy tắc một tay bám tường, vì Path sát tường là chu trình kín cực đại nên chỉ
+    // cần trong quá trình đi dọc theo Path không gặp chướng ngại vật là được
     void wall_follower_init(point x, int last, int wallside, point s) {
       if (x == s && !path.empty()) return;
       if (x.check(wallside) == Path) {
@@ -453,8 +453,9 @@ Tuy nhiên chất lượng code chuẩn của Lưu Nhữ Giai vẫn cao hơn r�
     }
     
     // Xác định bản thân hiện đang ở x, dùng phương pháp "dò đá qua sông",
-    // chỉ cần đi dọc theo hướng tránh được chướng ngại vật, ô chưa biết và cổng dịch chuyển tới Path là được.
-    // Dùng khi tìm cổng dịch chuyển và ghép cặp cổng dịch chuyển
+    // chỉ cần đi dọc theo hướng tránh được chướng ngại vật, ô chưa biết và cổng
+    // dịch chuyển tới Path là được. Dùng khi tìm cổng dịch chuyển và ghép cặp cổng
+    // dịch chuyển
     void bfs(point s, point t, std::vector<int>& v) {
       static int map[N][N] = {};
       memset(map, -1, sizeof(map));
@@ -479,7 +480,8 @@ Tuy nhiên chất lượng code chuẩn của Lưu Nhữ Giai vẫn cao hơn r�
       std::reverse(v.begin(), v.end());
     }
     
-    bool move(point s, point t, std::stack<int>& st) {  // Dùng khi đến gần cổng dịch chuyển
+    bool move(point s, point t,
+              std::stack<int>& st) {  // Dùng khi đến gần cổng dịch chuyển
       static std::vector<int> v;
       v.clear();
       bfs(s, t, v);

@@ -48,7 +48,8 @@ Cuối cùng gán $g$ làm lazy tag của đoạn hiện tại.
     ```cpp
     constexpr double eps = 1e-9;
     
-    int cmp(double x, double y) {  // Vì sử dụng số thực dấu phẩy động nên sẽ có sai số độ chính xác
+    int cmp(double x, double y) {  // Vì sử dụng số thực dấu phẩy động nên sẽ có sai
+                                   // số độ chính xác
       if (x - y > eps) return 1;
       if (y - x > eps) return -1;
       return 0;
@@ -56,15 +57,18 @@ Cuối cùng gán $g$ làm lazy tag của đoạn hiện tại.
     
     //...
     
-    void upd(int root, int cl, int cr, int u) {  // Cập nhật đoạn được đoạn thẳng phủ hoàn toàn
+    void upd(int root, int cl, int cr,
+             int u) {  // Cập nhật đoạn được đoạn thẳng phủ hoàn toàn
       int &v = s[root], mid = (cl + cr) >> 1;
       int bmid = cmp(calc(u, mid), calc(v, mid));
-      if (bmid == 1 || (!bmid && u < v))  // Trong bài này nhớ kiểm tra chỉ số đoạn thẳng
+      if (bmid == 1 ||
+          (!bmid && u < v))  // Trong bài này nhớ kiểm tra chỉ số đoạn thẳng
         swap(u, v);
       int bl = cmp(calc(u, cl), calc(v, cl)), br = cmp(calc(u, cr), calc(v, cr));
       if (bl == 1 || (!bl && u < v)) upd(root << 1, cl, mid, u);
       if (br == 1 || (!br && u < v)) upd(root << 1 | 1, mid + 1, cr, u);
-      // Tối đa chỉ một trong hai điều kiện if trên thỏa mãn, điều này đảm bảo độ phức tạp thời gian của Li Chao Tree
+      // Tối đa chỉ một trong hai điều kiện if trên thỏa mãn, điều này đảm bảo độ
+      // phức tạp thời gian của Li Chao Tree
     }
     ```
 
@@ -72,10 +76,12 @@ Chia nhỏ đoạn thẳng:
 
 ???+ note "Cài đặt"
     ```cpp
-    void update(int root, int cl, int cr, int l, int r,
-                int u) {  // Xác định các đoạn được đoạn thẳng cần chèn phủ hoàn toàn
+    void update(
+        int root, int cl, int cr, int l, int r,
+        int u) {  // Xác định các đoạn được đoạn thẳng cần chèn phủ hoàn toàn
       if (l <= cl && cr <= r) {
-        upd(root, cl, cr, u);  // Phủ hoàn toàn đoạn hiện tại, cập nhật nhãn của đoạn hiện tại
+        upd(root, cl, cr,
+            u);  // Phủ hoàn toàn đoạn hiện tại, cập nhật nhãn của đoạn hiện tại
         return;
       }
       int mid = (cl + cr) >> 1;
@@ -130,7 +136,8 @@ Nếu tổng số nút liên quan khi hợp nhất nhiều Li Chao Tree là $n$,
 ???+ note "Cài đặt"
     ```cpp
     void upd(int &root, int cl, int cr,
-             int u) {  // Liên quan đến hợp nhất nhiều Li Chao Tree, sử dụng cấp phát nút động.
+             int u) {  // Liên quan đến hợp nhất nhiều Li Chao Tree, sử dụng cấp
+                       // phát nút động.
       static int idx = 0;
       if (!root) {
         s[root = ++idx] = u;

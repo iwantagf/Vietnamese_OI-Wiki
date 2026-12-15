@@ -152,20 +152,20 @@ Tài liệu PDF phím tắt chính thức nằm bên dưới, bạn cũng có th
 
 Một số phím tắt:
 
-| Phím                                                          | Thao tác                                                           |
-| ------------------------------------------------------------- | ------------------------------------------------------------------ |
-| <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>X</kbd>                     | Sao chép/Cắt dòng hiện tại (khi không có nội dung nào được chọn)   |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>                 | Xóa dòng hiện tại                                                  |
-| <kbd>Alt</kbd>+<kbd>Up</kbd>/<kbd>Down</kbd>                  | Di chuyển dòng lên/xuống                                           |
-| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Up</kbd>/<kbd>Down</kbd> | Sao chép dòng lên trên/xuống dưới                                  |
-| <kbd>Ctrl</kbd>+<kbd>/</kbd>                                  | Bật/tắt chú thích dòng                                             |
-| <kbd>Ctrl</kbd>+<kbd>\[</kbd>/<kbd>]</kbd>                    | Thụt lề dòng sang trái/phải                                        |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>\[</kbd>/<kbd>]</kbd>   | Thu gọn/Mở rộng dòng                                               |
-| <kbd>Ctrl</kbd>+<kbd>P</kbd>                                  | Mở các tệp đã mở gần đây                                           |
-| <kbd>Alt</kbd>+<kbd>Z</kbd>                                   | Bật/tắt tự động xuống dòng (Word Wrap)                             |
-| <kbd>Alt</kbd>+<kbd>F12</kbd>                                 | Xem nhanh định nghĩa (như định nghĩa của hàm)                      |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>\\</kbd>                | Nhảy đến dấu ngoặc khớp tương ứng                                  |
-| <kbd>Ctrl</kbd>+<kbd>T</kbd>                                  | Tìm kiếm ký hiệu trong workspace (tìm hàm theo tên trong thư mục)  |
+| Phím                                                          | Thao tác                                                          |
+| ------------------------------------------------------------- | ----------------------------------------------------------------- |
+| <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>X</kbd>                     | Sao chép/Cắt dòng hiện tại (khi không có nội dung nào được chọn)  |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>                 | Xóa dòng hiện tại                                                 |
+| <kbd>Alt</kbd>+<kbd>Up</kbd>/<kbd>Down</kbd>                  | Di chuyển dòng lên/xuống                                          |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Up</kbd>/<kbd>Down</kbd> | Sao chép dòng lên trên/xuống dưới                                 |
+| <kbd>Ctrl</kbd>+<kbd>/</kbd>                                  | Bật/tắt chú thích dòng                                            |
+| <kbd>Ctrl</kbd>+<kbd>\[</kbd>/<kbd>]</kbd>                    | Thụt lề dòng sang trái/phải                                       |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>\[</kbd>/<kbd>]</kbd>   | Thu gọn/Mở rộng dòng                                              |
+| <kbd>Ctrl</kbd>+<kbd>P</kbd>                                  | Mở các tệp đã mở gần đây                                          |
+| <kbd>Alt</kbd>+<kbd>Z</kbd>                                   | Bật/tắt tự động xuống dòng (Word Wrap)                            |
+| <kbd>Alt</kbd>+<kbd>F12</kbd>                                 | Xem nhanh định nghĩa (như định nghĩa của hàm)                     |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>\\</kbd>                | Nhảy đến dấu ngoặc khớp tương ứng                                 |
+| <kbd>Ctrl</kbd>+<kbd>T</kbd>                                  | Tìm kiếm ký hiệu trong workspace (tìm hàm theo tên trong thư mục) |
 
 ### Đa con trỏ
 

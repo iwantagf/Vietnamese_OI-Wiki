@@ -85,7 +85,8 @@ int update(int k, int l, int r, int root) {  // Thao tác chèn
 
 int query(int u, int v, int l, int r, int k) {  // Thao tác truy vấn
   int mid = l + r >> 1,
-      x = sum[ls[v]] - sum[ls[u]];  // Dùng phép trừ đoạn để lấy số lượng giá trị được lưu trong con trái
+      x = sum[ls[v]] - sum[ls[u]];  // Dùng phép trừ đoạn để lấy số lượng giá
+                                    // trị được lưu trong con trái
   if (l == r) return l;
   if (k <= x)  // Nếu k nhỏ hơn hoặc bằng x, số nhỏ thứ k nằm ở con trái
     return query(ls[u], ls[v], l, mid, k);
@@ -108,7 +109,8 @@ int l, r, k;
 void work() {
   while (m--) {
     scanf("%d%d%d", &l, &r, &k);
-    printf("%d\n", ind[query(rt[l - 1], rt[r], 1, len, k)]);  // Trả lời truy vấn
+    printf("%d\n",
+           ind[query(rt[l - 1], rt[r], 1, len, k)]);  // Trả lời truy vấn
   }
 }
 

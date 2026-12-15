@@ -38,7 +38,8 @@ struct Point {
 template <class T>
 vector<Point<T>> convex_hull(vector<Point<T>> p) {
   assert(!p.empty());
-  // Khi hoành độ bằng nhau phải sắp xếp theo tung độ, nếu không thứ tự các điểm cùng hoành độ không xác định và bao lồi tìm được có thể sai
+  // Khi hoành độ bằng nhau phải sắp xếp theo tung độ, nếu không thứ tự các điểm
+  // cùng hoành độ không xác định và bao lồi tìm được có thể sai
   sort(p.begin(), p.end(), [](const Point<T> &a, const Point<T> &b) {
     return a.x != b.x ? a.x < b.x : a.y < b.y;
   });
@@ -84,7 +85,8 @@ int main() {
   a = minkowski_sum(a, b);
   a.pop_back();
   for (usz i = 1; i < a.size(); ++i) a[i] = a[i] - a[0];
-  // Trên cạnh cuối cùng của bao lồi có thể có nhiều đỉnh thẳng hàng, lấy đỉnh xa a[0] nhất
+  // Trên cạnh cuối cùng của bao lồi có thể có nhiều đỉnh thẳng hàng, lấy đỉnh
+  // xa a[0] nhất
   auto cmp = [](const Point<i64> &a, const Point<i64> &b) {
     return (a ^ b) < 0;
   };
@@ -103,8 +105,9 @@ int main() {
       continue;
     }
     if (it == a.end()) {
-      // Lúc này v không nằm ở phía ngược chiều kim đồng hồ của tia cuối cùng, chỉ khi nằm trên cạnh cuối cùng của bao lồi
-      // (bao gồm hai đầu mút, tức trường hợp v là vector không) thì mới nằm trong bao lồi
+      // Lúc này v không nằm ở phía ngược chiều kim đồng hồ của tia cuối cùng,
+      // chỉ khi nằm trên cạnh cuối cùng của bao lồi (bao gồm hai đầu mút, tức
+      // trường hợp v là vector không) thì mới nằm trong bao lồi
       cout << ((v ^ last) == 0 && v * last >= 0 && v * v <= last * last)
            << '\n';
       continue;

@@ -6,7 +6,8 @@ using namespace std;
 int q[MAXN], a[MAXN];
 int n, k;
 
-void getmin() {  // Lấy giá trị nhỏ nhất trong hàng đợi này, chỉ cần tìm trực tiếp ở cuối là được
+void getmin() {  // Lấy giá trị nhỏ nhất trong hàng đợi này, chỉ cần tìm trực
+                 // tiếp ở cuối là được
   int head = 0, tail = -1;
   for (int i = 1; i < k; i++) {
     while (head <= tail && a[q[tail]] >= a[i]) tail--;

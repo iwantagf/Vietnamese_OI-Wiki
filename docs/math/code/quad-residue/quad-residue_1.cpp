@@ -10,7 +10,8 @@ struct Poly {
 };
 
 Poly operator*(const Poly& x, const Poly& y) {
-  // Nạp chồng phép nhân, có thể tham khảo giải thích về tính chất phép toán ở trên
+  // Nạp chồng phép nhân, có thể tham khảo giải thích về tính chất phép toán ở
+  // trên
   return Poly((x.a * y.a + v * (x.b * y.b % p)) % p,
               (x.a * y.b + x.b * y.a) % p);
 }
@@ -53,7 +54,8 @@ long long cipolla(long long a, long long _p) {
       if (modpow((r * r - a + p) % p, (p - 1) / 2) == p - 1) break;
     }
     v = (r * r - a + p) % p;
-    return modpow(Poly(r, 1), (p + 1) / 2).a;  // Tính kết quả theo công thức kết luận
+    return modpow(Poly(r, 1), (p + 1) / 2)
+        .a;  // Tính kết quả theo công thức kết luận
   }
 }
 

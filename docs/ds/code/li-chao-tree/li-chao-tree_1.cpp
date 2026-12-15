@@ -30,7 +30,8 @@ void add(int x0, int y0, int x1, int y1) {
     p[cnt].k = 1.0 * (y1 - y0) / (x1 - x0), p[cnt].b = y0 - p[cnt].k * x0;
 }
 
-void upd(int root, int cl, int cr, int u) {  // Cập nhật đoạn được đoạn thẳng phủ hoàn toàn
+void upd(int root, int cl, int cr,
+         int u) {  // Cập nhật đoạn được đoạn thẳng phủ hoàn toàn
   int &v = s[root], mid = (cl + cr) >> 1;
   int bmid = cmp(calc(u, mid), calc(v, mid));
   if (bmid == 1 || (!bmid && u < v)) swap(u, v);
@@ -39,8 +40,9 @@ void upd(int root, int cl, int cr, int u) {  // Cập nhật đoạn được đ
   if (br == 1 || (!br && u < v)) upd(root << 1 | 1, mid + 1, cr, u);
 }
 
-void update(int root, int cl, int cr, int l, int r,
-            int u) {  // Xác định các đoạn được đoạn thẳng chèn vào phủ hoàn toàn
+void update(
+    int root, int cl, int cr, int l, int r,
+    int u) {  // Xác định các đoạn được đoạn thẳng chèn vào phủ hoàn toàn
   if (l <= cl && cr <= r) {
     upd(root, cl, cr, u);
     return;

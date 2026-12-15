@@ -155,15 +155,16 @@ void PushDown(int p) {
 void Rotate(int x) {
   int y = f[x], z = f[y], k = Get(x);
   if (!isRoot(y)) ch[z][ch[z][1] == y] = x;
-  // Dòng trên nhất định phải viết trước, Splay thường không cần vì không có isRoot (sẽ giải thích sau)
+  // Dòng trên nhất định phải viết trước, Splay thường không cần vì không có
+  // isRoot (sẽ giải thích sau)
   ch[y][k] = ch[x][!k], f[ch[x][!k]] = y;
   ch[x][!k] = y, f[y] = x, f[x] = z;
   PushUp(y), PushUp(x);
 }
 
 void Splay(int x) {
-  Update(
-      x);  // Sắp thấy ngay bên dưới. Trước khi Splay cần PushDown toàn bộ các đỉnh trên đường đi mà phép xoay sẽ đi qua
+  Update(x);  // Sắp thấy ngay bên dưới. Trước khi Splay cần PushDown toàn bộ
+              // các đỉnh trên đường đi mà phép xoay sẽ đi qua
   for (int fa; fa = f[x], !isRoot(x); Rotate(x)) {
     if (!isRoot(fa)) Rotate(Get(fa) == Get(x) ? fa : x);
   }
@@ -177,8 +178,10 @@ Dưới đây là các hàm đặc trưng riêng của LCT.
 ### `isRoot()`
 
 ```cpp
-// Như đã nói ở trên, LCT có tính chất là nếu một con không phải con thực thì cha của nó sẽ không trỏ tới nó
-// Vì vậy khi một đỉnh vừa không phải con trái của cha nó, vừa không phải con phải của cha nó, thì nó chính là gốc của Splay hiện tại
+// Như đã nói ở trên, LCT có tính chất là nếu một con không phải con thực thì
+// cha của nó sẽ không trỏ tới nó Vì vậy khi một đỉnh vừa không phải con trái
+// của cha nó, vừa không phải con phải của cha nó, thì nó chính là gốc của Splay
+// hiện tại
 #define isRoot(x) (ch[f[x]][0] != x && ch[f[x]][1] != x)
 ```
 
@@ -186,8 +189,9 @@ Dưới đây là các hàm đặc trưng riêng của LCT.
 
 ```cpp
 // Access là thao tác cốt lõi của LCT,
-// giả sử ta muốn tính toán trên một đường đi, và đường đi đó vừa đúng là một Splay hiện tại,
-// thì có thể lấy trực tiếp thông tin của nó. Hãy xem qua đoạn code trước, rồi kết hợp hình vẽ để theo dõi quá trình
+// giả sử ta muốn tính toán trên một đường đi, và đường đi đó vừa đúng là một
+// Splay hiện tại, thì có thể lấy trực tiếp thông tin của nó. Hãy xem qua đoạn
+// code trước, rồi kết hợp hình vẽ để theo dõi quá trình
 int Access(int x) {
   int p;
   for (p = 0; x; p = x, x = f[x]) {

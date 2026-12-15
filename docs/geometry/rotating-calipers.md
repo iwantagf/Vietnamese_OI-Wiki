@@ -29,7 +29,8 @@ Trong quá trình duyệt, với mỗi cạnh, ta kiểm tra xem khoảng cách 
 ???+ note "Mã nguồn cốt lõi"
     === "C++"
         ```cpp
-        int sta[N], top;  // Lưu chỉ số các đỉnh trên bao lồi vào ngăn xếp, đỉnh đầu tiên và đỉnh cuối cùng giống nhau
+        int sta[N], top;  // Lưu chỉ số các đỉnh trên bao lồi vào ngăn xếp, đỉnh đầu
+                          // tiên và đỉnh cuối cùng giống nhau
         
         ll pf(ll x) { return x * x; }
         

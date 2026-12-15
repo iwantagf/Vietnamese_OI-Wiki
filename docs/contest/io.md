@@ -39,8 +39,8 @@ std::cin.tie(nullptr);
     std::cin.tie(nullptr);
     std::cout << "Please input your name: "
               << std::flush;  // Hoặc: std::endl;
-                              // Vì mỗi lần gọi std::endl đều sẽ flush bộ đệm xuất, còn \n
-                              // thì không.
+                              // Vì mỗi lần gọi std::endl đều sẽ flush bộ đệm xuất,
+                              // còn \n thì không.
     // Nếu bỏ std::flush, thông báo nhắc sẽ không hiển thị trước khi nhập tên
     std::cin >> name;
     ```

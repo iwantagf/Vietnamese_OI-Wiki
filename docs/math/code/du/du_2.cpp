@@ -45,7 +45,8 @@ long long s2(long long k) {  // Tổng các bình phương
 
 long long calc(long long k) {  // Tính S(k)
   if (k <= pn) return s[k];
-  if (s_map[k]) return s_map[k];  // Với giá trị vượt quá pn thì dùng map lưu trữ rời rạc
+  if (s_map[k])
+    return s_map[k];  // Với giá trị vượt quá pn thì dùng map lưu trữ rời rạc
   long long res = s3(k), pre = 1, cur;
   for (long long i = 2, j; i <= k; i = j + 1)
     j = k / (k / i), cur = s2(j),

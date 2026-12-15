@@ -41,13 +41,13 @@ Nhưng nếu muốn viết một chương trình hoàn chỉnh, tốt nhất b�
 
 ### Phiên bản Python được cung cấp trên một số nền tảng
 
-| Tên hệ thống / Phiên bản          | Phiên bản python        |
-| --------------------------------- | ----------------------- |
-| Noi Linux 2.0                     | 3.8.0, Include requests |
-| Máy chấm Luogu                    | 3.11.5, NumPy 1.25.2    |
-| OJ dựa trên Hydro                 | 3.8.0+ Include NumPy    |
-| Ubuntu 22.04 (tích hợp sẵn)       | 3.10.4                  |
-| Microsoft Store                   | Bản chính thức mới nhất |
+| Tên hệ thống / Phiên bản    | Phiên bản python        |
+| --------------------------- | ----------------------- |
+| Noi Linux 2.0               | 3.8.0, Include requests |
+| Máy chấm Luogu              | 3.11.5, NumPy 1.25.2    |
+| OJ dựa trên Hydro           | 3.8.0+ Include NumPy    |
+| Ubuntu 22.04 (tích hợp sẵn) | 3.10.4                  |
+| Microsoft Store             | Bản chính thức mới nhất |
 
 ???+ warning "Lưu ý"
     Bảng này có hiệu lực tại thời điểm viết bài (2025/01/15), khuyến nghị truy cập các nền tảng liên quan để kiểm tra lại.
@@ -610,18 +610,28 @@ Từ điển (dict) giống như [`map`](./csl/associative-container.md#map) tro
 
 ```python
 dic = {"key": "value"}  # Dạng cơ bản
-dic = {chr(i): i for i in range(65, 91)}  # Ánh xạ từ chữ cái in hoa sang mã ASCII tương ứng, chú ý cách ngắt câu
+dic = {
+    chr(i): i for i in range(65, 91)
+}  # Ánh xạ từ chữ cái in hoa sang mã ASCII tương ứng, chú ý cách ngắt câu
 dic = dict(zip([chr(i) for i in range(65, 91)], range(65, 91)))  # Hiệu quả giống trên
-dic = {dic[k]: k for k in dic}  # Đảo ngược cặp khóa-giá trị, for k in dic lặp qua các khóa của nó
-dic = {v: k for k, v in dic.items()}  # Tác dụng giống dòng trên, dic.items() lưu từng cặp khóa-giá trị dưới dạng tuple
+dic = {
+    dic[k]: k for k in dic
+}  # Đảo ngược cặp khóa-giá trị, for k in dic lặp qua các khóa của nó
+dic = {
+    v: k for k, v in dic.items()
+}  # Tác dụng giống dòng trên, dic.items() lưu từng cặp khóa-giá trị dưới dạng tuple
 dic = {
     k: v for k, v in sorted(dic.items(), key=lambda x: -x[1])
 }  # Sắp xếp ngược từ điển theo giá trị, có dùng biểu thức lambda
 
 print(dic["A"])  # Trả về mục có khóa là 'A' trong dic, ở đây giá trị là 65
-dic["a"] = 97  # Đặt d[key] thành value, nếu trong từ điển chưa có key thì chèn trực tiếp
+dic["a"] = (
+    97  # Đặt d[key] thành value, nếu trong từ điển chưa có key thì chèn trực tiếp
+)
 if "b" in dic:  # Phong cách LBYL (Look Before You Leap)
-    print(dic["b"])  # Nếu trong từ điển không có khóa này sẽ báo lỗi, nên kiểm tra trước
+    print(
+        dic["b"]
+    )  # Nếu trong từ điển không có khóa này sẽ báo lỗi, nên kiểm tra trước
 else:
     dic["b"] = 98
 
@@ -649,7 +659,10 @@ def add_no_swap(a, b):
     a += b
     b, a = a, b
     print("in func #2:", id(a), id(b))  # a, b đã hoán đổi
-    return a, b  # Trả về nhiều giá trị, thực chất là trả về tuple, có thể giải nén để nhận
+    return (
+        a,
+        b,
+    )  # Trả về nhiều giá trị, thực chất là trả về tuple, có thể giải nén để nhận
 
 
 lst1 = [1, 2]
@@ -845,7 +858,9 @@ def fib(n):
     cnt = 0
     
     dist = [INF for i in range(N)]
-    q = pq.PriorityQueue()  # Định nghĩa hàng đợi ưu tiên, mặc định min-heap theo phần tử đầu tiên
+    q = (
+        pq.PriorityQueue()
+    )  # Định nghĩa hàng đợi ưu tiên, mặc định min-heap theo phần tử đầu tiên
     
     
     def add_path(f, t, v):  # Thêm cạnh vào Forward Star
@@ -1021,7 +1036,9 @@ def fib(n):
     cnt = 0
     
     dist = [INF for i in range(N)]
-    q = pq.PriorityQueue()  # Định nghĩa hàng đợi ưu tiên, mặc định min-heap theo phần tử đầu tiên
+    q = (
+        pq.PriorityQueue()
+    )  # Định nghĩa hàng đợi ưu tiên, mặc định min-heap theo phần tử đầu tiên
     
     
     def add_path(f, t, v):  # Thêm cạnh vào Forward Star

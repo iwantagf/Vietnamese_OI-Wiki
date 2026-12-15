@@ -178,10 +178,12 @@ int L[N], R[N], M[N], id[N], cnt, typ[N], bin[20], st[N], tp;
 
 // Bài toán gốc của đoạn mã này là CERC2017 Intrinsic Interval
 // Mảng a là hoán vị tương ứng trong bài toán gốc
-// st1 và st2 lần lượt là hai ngăn xếp đơn điệu, tp1, tp2 là đỉnh ngăn xếp tương ứng, rt là gốc của cây phân-hợp
-// Mảng L, R biểu thị đầu mút trái phải của nút trên cây phân-hợp, vai trò của mảng M đã được đề cập khi dựng cây
-// id lưu số hiệu nút tương ứng với một vị trí trong hoán vị, typ dùng để đánh dấu nút phân hay nút hợp
-// st là ngăn xếp lưu số hiệu các nút trên cây phân-hợp, tp là đỉnh ngăn xếp của nó
+// st1 và st2 lần lượt là hai ngăn xếp đơn điệu, tp1, tp2 là đỉnh ngăn xếp tương
+// ứng, rt là gốc của cây phân-hợp Mảng L, R biểu thị đầu mút trái phải của nút
+// trên cây phân-hợp, vai trò của mảng M đã được đề cập khi dựng cây id lưu số
+// hiệu nút tương ứng với một vị trí trong hoán vị, typ dùng để đánh dấu nút
+// phân hay nút hợp st là ngăn xếp lưu số hiệu các nút trên cây phân-hợp, tp là
+// đỉnh ngăn xếp của nó
 struct RMQ {  // Tiền xử lý RMQ (Max & Min)
   int lg[N], mn[N][17], mx[N][17];
 
@@ -253,7 +255,8 @@ struct SEG {  // Cây phân đoạn
       return query(ls, l, mid);
     else
       return query(rs, mid + 1, r);
-    // Nếu không tồn tại vị trí 0 thì sẽ tự động trả về vị trí đang truy vấn hiện tại
+    // Nếu không tồn tại vị trí 0 thì sẽ tự động trả về vị trí đang truy vấn
+    // hiện tại
   }
 } T;
 
@@ -301,12 +304,12 @@ void build() {
   for (int i = 1; i <= n; ++i) {
     // Ngăn xếp đơn điệu
     // Trên khoảng [st1[tp1-1]+1,st1[tp1]] giá trị nhỏ nhất chính là a[st1[tp1]]
-    // Bây giờ đẩy nó ra khỏi ngăn xếp, nghĩa là phải cộng lại phần Min đã trừ dư.
-    // Vị trí nút lá j của cây phân đoạn duy trì giá trị từ j đến i hiện tại của
-    // Max{j,i}-Min{j,i}-(i-j)
-    // Phép cộng trên đoạn chỉ là một Tag.
-    // Mục đích duy trì ngăn xếp đơn điệu là hỗ trợ cây phân đoạn cập nhật từ i-1 sang i.
-    // Sau khi cập nhật sang i, chỉ cần truy vấn giá trị nhỏ nhất toàn cục là biết có nghiệm hay không
+    // Bây giờ đẩy nó ra khỏi ngăn xếp, nghĩa là phải cộng lại phần Min đã trừ
+    // dư. Vị trí nút lá j của cây phân đoạn duy trì giá trị từ j đến i hiện tại
+    // của Max{j,i}-Min{j,i}-(i-j) Phép cộng trên đoạn chỉ là một Tag. Mục đích
+    // duy trì ngăn xếp đơn điệu là hỗ trợ cây phân đoạn cập nhật từ i-1 sang i.
+    // Sau khi cập nhật sang i, chỉ cần truy vấn giá trị nhỏ nhất toàn cục là
+    // biết có nghiệm hay không
 
     while (tp1 && a[i] <= a[st1[tp1]])  // Ngăn xếp đơn điệu tăng, duy trì Min
       T.update(1, 1, n, st1[tp1 - 1] + 1, st1[tp1], a[st1[tp1]]), tp1--;
@@ -319,7 +322,8 @@ void build() {
     st2[++tp2] = i;
 
     id[i] = ++cnt;
-    L[cnt] = R[cnt] = i;  // L, R ở đây là đầu mút trái phải của khoảng tương ứng với nút
+    L[cnt] = R[cnt] =
+        i;  // L, R ở đây là đầu mút trái phải của khoảng tương ứng với nút
     int le = T.query(1, 1, n), now = cnt;
     while (tp && L[st[tp]] >= le) {
       if (typ[st[tp]] && judge(M[st[tp]], i)) {
@@ -328,14 +332,15 @@ void build() {
       } else if (judge(L[st[tp]], i)) {
         typ[++cnt] = 1;  // Nút hợp chắc chắn được tạo ra theo cách này
         L[cnt] = L[st[tp]], R[cnt] = i, M[cnt] = L[now];
-        // Mảng M ở đây lưu đầu mút trái của con ngoài cùng bên phải của nút, dùng cho việc kiểm tra có thể làm con ở trên
+        // Mảng M ở đây lưu đầu mút trái của con ngoài cùng bên phải của nút,
+        // dùng cho việc kiểm tra có thể làm con ở trên
         add(cnt, st[tp--]), add(cnt, now);
         now = cnt;
       } else {
         add(++cnt, now);  // Tạo một nút mới, thêm now làm con
-        // Nếu bắt đầu từ nút hiện tại không thể tạo thành đoạn liên tiếp, thì tiến hành gộp.
-        // Cho đến khi tìm thấy một nút có thể tạo thành đoạn liên tiếp. Hơn nữa ta chắc chắn tìm được
-        // một nút như vậy.
+        // Nếu bắt đầu từ nút hiện tại không thể tạo thành đoạn liên tiếp, thì
+        // tiến hành gộp. Cho đến khi tìm thấy một nút có thể tạo thành đoạn
+        // liên tiếp. Hơn nữa ta chắc chắn tìm được một nút như vậy.
         do add(cnt, st[tp--]);
         while (tp && !judge(L[st[tp]], i));
         L[cnt] = L[st[tp]], R[cnt] = i, add(cnt, st[tp--]);
@@ -344,7 +349,8 @@ void build() {
     }
     st[++tp] = now;  // Kết thúc gia tăng, đẩy nút hiện tại vào ngăn xếp
 
-    T.update(1, 1, n, 1, i, -1);  // Vì đầu mút phải của khoảng dịch sang phải một bước, nên toàn bộ -1
+    T.update(1, 1, n, 1, i, -1);  // Vì đầu mút phải của khoảng dịch sang phải
+                                  // một bước, nên toàn bộ -1
   }
 
   rt = st[1];  // Nút cuối cùng còn lại trong ngăn xếp là nút gốc
@@ -356,8 +362,9 @@ void query(int l, int r) {
   int z = lca(x, y);
   if (typ[z] & 1)
     l = L[go(x, dep[x] - dep[z] - 1)], r = R[go(y, dep[y] - dep[z] - 1)];
-  // Lý do xử lý riêng nút hợp ở đây là vì nút hợp này chưa chắc là đoạn liên tiếp nhỏ nhất chứa l, r.
-  // Bởi vì các khoảng con của khoảng mà nút hợp đại diện cũng đều là đoạn liên tiếp, mà ta chỉ cần một đoạn trong số đó là đủ.
+  // Lý do xử lý riêng nút hợp ở đây là vì nút hợp này chưa chắc là đoạn liên
+  // tiếp nhỏ nhất chứa l, r. Bởi vì các khoảng con của khoảng mà nút hợp đại
+  // diện cũng đều là đoạn liên tiếp, mà ta chỉ cần một đoạn trong số đó là đủ.
   else
     l = L[z], r = R[z];
   printf("%d %d\n", l, r);

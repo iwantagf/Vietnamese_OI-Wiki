@@ -54,7 +54,9 @@ int main() {
   for (int i = 1; i <= m; i++) {
     int s, t;
     cin >> s >> t;
-    for (int j = s; j <= t; j++) a[i][j] = 1;  // Biểu thị tình nguyện viên loại i có thể phục vụ vào thời điểm j
+    for (int j = s; j <= t; j++)
+      a[i][j] =
+          1;  // Biểu thị tình nguyện viên loại i có thể phục vụ vào thời điểm j
     cin >> b[i];
   }
   cout << (int)(simplex() + 0.5);

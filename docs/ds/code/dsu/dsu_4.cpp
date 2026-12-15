@@ -9,10 +9,12 @@ struct DSU {
 
   explicit DSU(size_t size_, size_t m)
       : id(size_ * 2), pa(size_ * 2 + m), size(size_ * 2 + m, 1) {
-    // Nửa đầu của mảng size thực ra không được sử dụng, chỉ để việc tính toán chỉ số đơn giản hơn
+    // Nửa đầu của mảng size thực ra không được sử dụng, chỉ để việc tính toán
+    // chỉ số đơn giản hơn
     std::iota(pa.begin(), pa.begin() + size_,
               size_);  // Cho i trỏ tới đỉnh ảo i + size_
-    std::iota(pa.begin() + size_, pa.end(), size_);  // Mọi đỉnh ảo trỏ tới chính nó
+    std::iota(pa.begin() + size_, pa.end(),
+              size_);  // Mọi đỉnh ảo trỏ tới chính nó
   }
 
   size_t find(size_t x) { return pa[x] == x ? x : pa[x] = find(pa[x]); }

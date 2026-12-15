@@ -5,7 +5,8 @@ using namespace std;
 // --8<-- [start:core]
 pair<bool, vector<int>> findCycle(
     vector<int>
-        nxt)  // nxt[i] biểu thị nút mà i trỏ tới trong danh sách liên kết đơn (đánh số từ 0), -1 nghĩa là không trỏ tới nút nào
+        nxt)  // nxt[i] biểu thị nút mà i trỏ tới trong danh sách liên kết đơn
+              // (đánh số từ 0), -1 nghĩa là không trỏ tới nút nào
 {
   int fast = 0, slow = 0;
   do  // Trước tiên kiểm tra xem có chu trình không

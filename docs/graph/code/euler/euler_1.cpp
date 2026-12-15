@@ -38,7 +38,8 @@ int reftop[505];
 int main() {
   cin.tie(nullptr)->sync_with_stdio(false);
   for (int i = 1; i <= dn; ++i) {
-    beg[i].reserve(1050);  // Dùng reserve cho vector để tránh cấp phát bộ nhớ động, tăng tốc độ
+    beg[i].reserve(1050);  // Dùng reserve cho vector để tránh cấp phát bộ nhớ
+                           // động, tăng tốc độ
   }
 
   int m;
@@ -54,7 +55,8 @@ int main() {
 
   for (int i = 1; i <= dn; ++i) {
     if (!beg[i].empty()) {
-      sort(beg[i].begin(), beg[i].end());  // Để tham lam theo thứ tự từ điển, bắt buộc phải sắp xếp
+      sort(beg[i].begin(), beg[i].end());  // Để tham lam theo thứ tự từ điển,
+                                           // bắt buộc phải sắp xếp
     }
   }
 

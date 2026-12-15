@@ -26,8 +26,8 @@ void dp() {
   init();
   for (int i = 1; i <= m; i++) {
     int l = 1, r = 0, k = 1;
-    for (int j = 1; j <= n;
-         j++) {  // Ở đây sử dụng tối ưu hàng đợi đơn điệu, chi tiết biến đổi công thức xem ở trên
+    for (int j = 1; j <= n; j++) {  // Ở đây sử dụng tối ưu hàng đợi đơn điệu,
+                                    // chi tiết biến đổi công thức xem ở trên
       for (; k <= min(1ll * n, j + d * (t[i] - t[i - 1])); k++) {
         while (l <= r && f[fl ^ 1][que[r]] <= f[fl ^ 1][k]) r--;
         que[++r] = k;

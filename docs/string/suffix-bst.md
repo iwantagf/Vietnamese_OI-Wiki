@@ -55,7 +55,7 @@ Tương tự thao tác chèn, nhờ thao tác xóa nút của cây cân bằng c
 
 ## Bài tập ví dụ
 
-### [P3809 [Mẫu] Sắp xếp hậu tố](https://www.luogu.com.cn/problem/P3809)
+### [P3809 \[Mẫu\] Sắp xếp hậu tố](https://www.luogu.com.cn/problem/P3809)
 
 Bài tập mẫu về Suffix Array, sau khi dựng xong cây cân bằng hậu tố, duyệt theo thứ tự giữa sẽ thu được Suffix Array.
 
@@ -64,7 +64,7 @@ Bài tập mẫu về Suffix Array, sau khi dựng xong cây cân bằng hậu t
     --8<-- "docs/string/code/suffix-bst/suffix-bst_1.cpp"
     ```
 
-### [P6164 [Mẫu] Cây cân bằng hậu tố](https://www.luogu.com.cn/problem/P6164)
+### [P6164 \[Mẫu\] Cây cân bằng hậu tố](https://www.luogu.com.cn/problem/P6164)
 
 ???+ note "Đề bài"
     Cho string ban đầu $s$ và $q$ thao tác:

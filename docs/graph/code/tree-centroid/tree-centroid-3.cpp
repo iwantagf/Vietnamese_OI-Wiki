@@ -24,7 +24,8 @@ void dfs1(int u, int fa) {
   }
 }
 
-// Dùng quy hoạch động chuyển gốc (rerooting DP) để tính tổng khoảng cách tương ứng khi mỗi nút làm gốc
+// Dùng quy hoạch động chuyển gốc (rerooting DP) để tính tổng khoảng cách tương
+// ứng khi mỗi nút làm gốc
 void dfs2(int u, int fa) {
   for (int v : g[u]) {
     if (v == fa) continue;

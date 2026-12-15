@@ -93,12 +93,12 @@ Kiến thức tiên quyết: [Hoán vị và chỉnh hợp](../permutation.md)
     
     Áp dụng kết quả này để tính lại số cách tô màu vòng cổ. Các điểm bất động của những phép xoay này có thể liệt kê như sau.
     
-    | Thao tác |      Điểm bất động        |
-    | :---: | :-----------------------: |
-    | $r_0$ |            $X$            |
-    | $r_1$ |      $\{BBBB,RRRR\}$      |
-    | $r_2$ | $\{BBBB,BRBR,RBRB,RRRR\}$ |
-    | $r_3$ |      $\{BBBB,RRRR\}$      |
+    | Thao tác |       Điểm bất động       |
+    | :------: | :-----------------------: |
+    |   $r_0$  |            $X$            |
+    |   $r_1$  |      $\{BBBB,RRRR\}$      |
+    |   $r_2$  | $\{BBBB,BRBR,RBRB,RRRR\}$ |
+    |   $r_3$  |      $\{BBBB,RRRR\}$      |
     
     Do đó, số lượng nhóm bằng
     

@@ -27,7 +27,8 @@ int find(int x) {
   }
 }
 
-// Gộp tập hợp chứa x và y theo kích thước tập hợp, trả về gốc của tập hợp sau khi gộp
+// Gộp tập hợp chứa x và y theo kích thước tập hợp, trả về gốc của tập hợp sau
+// khi gộp
 int unite(int x, int y) {
   x = find(x);
   y = find(y);
@@ -47,7 +48,8 @@ void tarjan(int u) {
     Edge& e = edge[i];
     if (!visited[e.toVertex]) {
       tarjan(e.toVertex);
-      // Gộp cây con vào tập hợp chứa u, đỉnh có độ sâu nhỏ nhất trong tập hợp sau khi gộp vẫn là u
+      // Gộp cây con vào tập hợp chứa u, đỉnh có độ sâu nhỏ nhất trong tập hợp
+      // sau khi gộp vẫn là u
       ancestor[unite(u, e.toVertex)] = u;
     }
   }

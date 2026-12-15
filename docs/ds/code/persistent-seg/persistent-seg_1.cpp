@@ -10,8 +10,8 @@ constexpr int MAXN = 100000 + 5;
 constexpr int MAXM = 200000 + 5;
 
 SegmentTree
-    t[MAXN * 2 +
-      MAXM * 40];  // Mỗi thao tác 1 sẽ sửa hai lần: một lần sửa nút cha, một lần sửa hạng (rank) của nút cha
+    t[MAXN * 2 + MAXM * 40];  // Mỗi thao tác 1 sẽ sửa hai lần: một lần sửa nút
+                              // cha, một lần sửa hạng (rank) của nút cha
 int rt[MAXM];
 int n, m, tot;
 
@@ -56,7 +56,8 @@ int modifyRnk(int now, int l, int r, int pos, int val) {  // Sửa hạng (độ
   return p;
 }
 
-int query(int p, int l, int r, int pos) {  // Truy vấn nút cha (giá trị trong dãy)
+int query(int p, int l, int r,
+          int pos) {  // Truy vấn nút cha (giá trị trong dãy)
   if (l == r) {
     return t[p].val;
   }
@@ -105,7 +106,8 @@ int main() {
       int fa = findRoot(rt[i - 1], a), fb = findRoot(rt[i - 1], b);
       if (fa != fb) {
         if (getRnk(rt[i - 1], 1, n, fa) >
-            getRnk(rt[i - 1], 1, n, fb)) {  // Hợp nhất theo hạng (Union by Rank)
+            getRnk(rt[i - 1], 1, n,
+                   fb)) {  // Hợp nhất theo hạng (Union by Rank)
           swap(fa, fb);
         }
         int tmp = modify(rt[i - 1], 1, n, fa, fb);

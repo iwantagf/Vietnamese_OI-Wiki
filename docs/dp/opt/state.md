@@ -44,7 +44,7 @@ Ta có thể tiền xử lý vị trí xuất hiện tiếp theo của các ký 
 ???+ note "Đề bài"
     Cho một đồ thị có hướng không trọng số gồm $n$ đỉnh, kiểm tra xem đồ thị có tồn tại chu trình Hamilton hay không. $(2\le n\le 20)$
 
-### Lời giải naive { #lời-giải-ngây-thơ_1 }
+### Lời giải naive { #lời-giải-ngây-thơ\_1 }
 
 Nhìn vào giới hạn dữ liệu, ta nghĩ đến nén trạng thái (Bitmask DP).
 
@@ -69,7 +69,7 @@ Có thể cân nhắc với mỗi trạng thái $s$, nén $f_{s,1},f_{s,2},\dots
 ???+ note "Đề bài"
     Bài toán Knapsack thông thường. $n$ là số lượng đồ vật, $m$ là sức chứa của túi, $v_i, w_i$ là thể tích và giá trị của đồ vật thứ $i$, $1 \le n \le 10^3$, $1 \le m, v_i \le \color{red}{10^{18}}$, $1 \le \sum w_i \le 10^3$.
 
-### Lời giải naive { #lời-giải-ngây-thơ_2 }
+### Lời giải naive { #lời-giải-ngây-thơ\_2 }
 
 Đây là một bài toán Knapsack mẫu.
 

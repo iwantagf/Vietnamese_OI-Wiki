@@ -58,7 +58,8 @@ Truy vết phương án là việc ghi lại cách một trạng thái nào đó
 ```cpp
 int v = V;  // Ghi lại không gian lưu trữ hiện tại
 
-// Vì vật phẩm cuối cùng lưu trạng thái cuối cùng, nên duyệt từ vật phẩm cuối cùng
+// Vì vật phẩm cuối cùng lưu trạng thái cuối cùng, nên duyệt từ vật phẩm cuối
+// cùng
 for (Duyệt từ vật phẩm cuối cùng về vật phẩm đầu tiên) {
   if (g[i][v]) {
     Đã chọn vật phẩm thứ i;
@@ -91,8 +92,8 @@ Nếu $f_{i,j} = f_{i-1,j}$ và $f_{i,j} = f_{i-1,j-v}+w$ chứng tỏ đặt v�
 
 ```cpp
 memset(f, 0xcf, sizeof(f));
-// Vì tìm giá trị lớn nhất, khởi tạo là âm vô cùng để tránh chuyển trạng thái khi chưa xếp đầy
-// Nếu tìm giá trị nhỏ nhất, khởi tạo là dương vô cùng 0x3f
+// Vì tìm giá trị lớn nhất, khởi tạo là âm vô cùng để tránh chuyển trạng thái
+// khi chưa xếp đầy Nếu tìm giá trị nhỏ nhất, khởi tạo là dương vô cùng 0x3f
 f[0] = 0;
 g[0] = 1;  // Không xếp gì cả là một phương án
 ```
@@ -107,8 +108,9 @@ Cuối cùng, thông qua việc tìm giá trị của lời giải tối ưu, ta
       for (int j = V; j >= v[i]; j--) {
         int tmp = std::max(dp[j], dp[j - v[i]] + w[i]);
         int c = 0;
-        if (tmp == dp[j]) c += cnt[j];                       // Nếu chuyển trạng thái từ dp[j]
-        if (tmp == dp[j - v[i]] + w[i]) c += cnt[j - v[i]];  // Nếu chuyển trạng thái từ dp[j-v[i]]
+        if (tmp == dp[j]) c += cnt[j];  // Nếu chuyển trạng thái từ dp[j]
+        if (tmp == dp[j - v[i]] + w[i])
+          c += cnt[j - v[i]];  // Nếu chuyển trạng thái từ dp[j-v[i]]
         dp[j] = tmp;
         cnt[j] = c;
       }

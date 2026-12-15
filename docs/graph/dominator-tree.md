@@ -210,8 +210,10 @@ Dưới đây là cài đặt tham khảo:
 
 ```cpp
 std::stack<int> sta;
-std::vector<int> e[N], g[N], tree[N];  // g là đồ thị đảo của đồ thị gốc, tree là cây chi phối
-int n, s, in[N], tpn[N], dep[N], idom[N];  // n là tổng số đỉnh, s là đỉnh bắt đầu, in là bậc vào
+std::vector<int> e[N], g[N],
+    tree[N];  // g là đồ thị đảo của đồ thị gốc, tree là cây chi phối
+int n, s, in[N], tpn[N], dep[N],
+    idom[N];  // n là tổng số đỉnh, s là đỉnh bắt đầu, in là bậc vào
 int fth[N][17];
 
 void topo(int s) {

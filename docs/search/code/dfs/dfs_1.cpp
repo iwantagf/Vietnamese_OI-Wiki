@@ -3,7 +3,7 @@
 using namespace std;
 int n;
 bool vis[50];  // Mảng đánh dấu đã thăm
-int a[50];     // Mảng hoán vị, lưu kết quả tìm kiếm hiện tại theo thứ tự
+int a[50];  // Mảng hoán vị, lưu kết quả tìm kiếm hiện tại theo thứ tự
 
 void dfs(int step) {
   if (step == n + 1) {  // Điều kiện dừng
@@ -14,11 +14,13 @@ void dfs(int step) {
     return;
   }
   for (int i = 1; i <= n; i++) {
-    if (!vis[i]) {  // Kiểm tra số i có đang nằm trong hoán vị hiện tại hay không
+    if (!vis[i]) {  // Kiểm tra số i có đang nằm trong hoán vị hiện tại hay
+                    // không
       vis[i] = true;
       a[step] = i;
       dfs(step + 1);
-      vis[i] = false;  // Không dùng số này ở bước hiện tại, đặt lại 0 để bước sau có thể dùng
+      vis[i] = false;  // Không dùng số này ở bước hiện tại, đặt lại 0 để bước
+                       // sau có thể dùng
     }
   }
   return;

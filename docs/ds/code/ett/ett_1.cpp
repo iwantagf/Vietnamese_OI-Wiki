@@ -1,7 +1,8 @@
 /*
-Mặc dù phần trên có đề cập đến việc cài đặt ETT bằng danh sách liên kết khối (block-linked list)
-có thể đơn giản hơn trong một số trường hợp, nhưng với bài này độ phức tạp của danh sách liên kết khối có thể không đạt yêu cầu và cài đặt khá rườm rà, vì vậy đoạn mã này sử dụng
-FHQ Treap để cài đặt.
+Mặc dù phần trên có đề cập đến việc cài đặt ETT bằng danh sách liên kết khối
+(block-linked list) có thể đơn giản hơn trong một số trường hợp, nhưng với bài
+này độ phức tạp của danh sách liên kết khối có thể không đạt yêu cầu và cài đặt
+khá rườm rà, vì vậy đoạn mã này sử dụng FHQ Treap để cài đặt.
 */
 #include <iostream>
 #include <vector>
@@ -111,11 +112,12 @@ void changeFa(long long x, long long y) {
   long long a, b, c, d;
   split(rt, rnk(s[x]) - 1, a, b);
   split(b, rnk(e[x]) - rnk(s[x]) + 1, b, c);
-  a = merge(
-      a,
-      c);  // Vì không xác định được đỉnh sẽ đặt làm cha nằm ở phía nào trong dãy ngoặc, nên ta gộp hai bên lại trước.
+  a = merge(a,
+            c);  // Vì không xác định được đỉnh sẽ đặt làm cha nằm ở phía nào
+                 // trong dãy ngoặc, nên ta gộp hai bên lại trước.
   split(a, rnk(s[y]), a, d);
-  rt = merge(merge(a, b), d);  // Đặt cây con cần thao tác vào đầu dãy ngoặc của đỉnh cha.
+  rt = merge(merge(a, b),
+             d);  // Đặt cây con cần thao tác vào đầu dãy ngoặc của đỉnh cha.
 }
 
 /*main function*/

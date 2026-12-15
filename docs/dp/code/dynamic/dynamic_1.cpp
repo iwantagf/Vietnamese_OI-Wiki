@@ -27,7 +27,8 @@ struct matrix {
           c.g[i][j] = max(c.g[i][j], g[i][k] + b.g[k][j]);
     return c;
   }
-} Tree[MAXN], g[MAXN];  // Tree[] là Cây phân đoạn (Segment Tree) được dựng lên, g[] là ma trận được duy trì tại mỗi đỉnh
+} Tree[MAXN], g[MAXN];  // Tree[] là Cây phân đoạn (Segment Tree) được dựng lên,
+                        // g[] là ma trận được duy trì tại mỗi đỉnh
 
 void PushUp(int root) { Tree[root] = Tree[root << 1] * Tree[root << 1 | 1]; }
 
@@ -73,7 +74,8 @@ void Update(int x, int val) {
     matrix last = Query(1, 1, n, p[top[x]], End[top[x]]);
     // Truy vấn ma trận g ban đầu của top[x]
     Modify(1, 1, n,
-           p[x]);  // Thực hiện cập nhật (ma trận g tại đỉnh x đã được sửa nhưng trên Cây phân đoạn thì chưa)
+           p[x]);  // Thực hiện cập nhật (ma trận g tại đỉnh x đã được sửa nhưng
+                   // trên Cây phân đoạn thì chưa)
     matrix now = Query(1, 1, n, p[top[x]], End[top[x]]);
     // Truy vấn ma trận g mới của top[x]
     x = fa[top[x]];
@@ -150,7 +152,9 @@ int main() {
     int x, val;
     cin >> x >> val;
     Update(x, val);
-    matrix ans = Query(1, 1, n, 1, End[1]);  // Truy vấn tích ma trận trên chuỗi nặng chứa đỉnh 1
+    matrix ans =
+        Query(1, 1, n, 1,
+              End[1]);  // Truy vấn tích ma trận trên chuỗi nặng chứa đỉnh 1
     cout << max(ans.g[0][0], ans.g[1][0]) << '\n';
   }
   return 0;

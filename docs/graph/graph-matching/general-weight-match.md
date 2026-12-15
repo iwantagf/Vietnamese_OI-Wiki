@@ -177,12 +177,15 @@ Các đỉnh có nhãn đỉnh bằng $0$ cuối cùng sẽ trở thành các đ
     
     int n, n_x;
     // Có n đỉnh, đánh số từ 1 ~ n
-    // n_x biểu thị số lượng đỉnh hiện tại cộng với số lượng hoa, đánh số từ n+1 đến n_x là các nút hoa
+    // n_x biểu thị số lượng đỉnh hiện tại cộng với số lượng hoa, đánh số từ n+1 đến
+    // n_x là các nút hoa
     edge g[MAXN * 2 + 1][MAXN * 2 + 1];
-    // Đồ thị được lưu bằng ma trận kề, vì có tối đa n-1 hoa nên kích thước là MAXN*2+1
+    // Đồ thị được lưu bằng ma trận kề, vì có tối đa n-1 hoa nên kích thước là
+    // MAXN*2+1
     vector<int> flower[MAXN * 2 + 1];
     // flower[b] ghi lại các đỉnh có trong hoa b
-    // Cách ta ghi lại các đỉnh trong hoa là chỉ ghi lại hoa lớp ngoài cùng bên trong hoa đó
+    // Cách ta ghi lại các đỉnh trong hoa là chỉ ghi lại hoa lớp ngoài cùng bên
+    // trong hoa đó
     ```
 
 Dưới đây là ví dụ về hoa lồng nhau.
@@ -211,11 +214,13 @@ int match[MAXN * 2 + 1], slack[MAXN * 2 + 1], st[MAXN * 2 + 1],
 // match[x]=y biểu thị (x,y) là cạnh ghép, ở đây x, y có thể là hoa
 // slack[x]=u biểu thị z(x,u) là cạnh nhỏ nhất trong tất cả các cạnh kề với x
 // st[x]=b biểu thị hoa chứa nút x là b. Nếu x=b và b<=n thì biểu thị x
-// là một nút bình thường (không thuộc bất kỳ hoa nào). pa[v]=u biểu thị trong cây xen kẽ, nút cha của nút v là u
+// là một nút bình thường (không thuộc bất kỳ hoa nào). pa[v]=u biểu thị trong
+// cây xen kẽ, nút cha của nút v là u
 int flower_from[MAXN * 2 + 1][MAXN + 1], S[MAXN * 2 + 1], vis[MAXN * 2 + 1];
 /*
 flower_from[b][x]=xs biểu thị hoa con lớn nhất của b chứa x là xs
-x là một đỉnh bên trong b, xs là một hoa hoặc một đỉnh bên trong b, đồng thời x=xs hoặc x là một trong các đỉnh của xs
+x là một đỉnh bên trong b, xs là một hoa hoặc một đỉnh bên trong b, đồng thời
+x=xs hoặc x là một trong các đỉnh của xs
 */
 // S[u]={-1:chưa thăm 0:đỉnh chẵn 1:đỉnh lẻ}
 // vis chỉ dùng để kiểm tra đã đi qua chưa khi tìm lca
@@ -264,7 +269,8 @@ void q_push(int x) {
   if (x <= n)
     q.push(x);
   else {
-    // Nếu muốn push hoa thì phải thêm tất cả các đỉnh đồ thị gốc bên trong hoa vào queue
+    // Nếu muốn push hoa thì phải thêm tất cả các đỉnh đồ thị gốc bên trong hoa
+    // vào queue
     for (size_t i = 0; i < flower[x].size(); i++) {
       q_push(flower[x][i]);
     }
@@ -286,12 +292,13 @@ void set_st(int x, int b) {
 ```cpp
 int get_pr(int b, int xr) {
   // xr là một đỉnh trong flower[b], giá trị trả về pr là vị trí của nó
-  // Để thuận tiện cho chương trình chạy, ta cho flower[b][0]~flower[b][pr] là đường đi xen kẽ trong hoa
+  // Để thuận tiện cho chương trình chạy, ta cho flower[b][0]~flower[b][pr] là
+  // đường đi xen kẽ trong hoa
   int pr = find(flower[b].begin(), flower[b].end(), xr) - flower[b].begin();
   if (pr % 2 == 1) {
-    // Kiểm tra vị trí của nó trong hoa, nếu flower[b][0]~flower[b][pr] không phải đường đi xen kẽ
-    // thì đảo ngược toàn bộ hoa, tính lại pr
-    // để flower[b][0]~flower[b][pr] là đường đi xen kẽ trong hoa
+    // Kiểm tra vị trí của nó trong hoa, nếu flower[b][0]~flower[b][pr] không
+    // phải đường đi xen kẽ thì đảo ngược toàn bộ hoa, tính lại pr để
+    // flower[b][0]~flower[b][pr] là đường đi xen kẽ trong hoa
     reverse(flower[b].begin() + 1, flower[b].end());
     return (int)flower[b].size() - pr;
   } else
@@ -312,20 +319,24 @@ void set_match(int u, int v) {
   if (u > n) {
     // Nếu u là hoa
     edge e = g[u][v];
-    int xr = flower_from[u][e.u];  // Tìm xem e.u nằm trên hoa nào trong flower[u]
-    int pr = get_pr(u, xr);  // Tìm vị trí của xr và cho 0~pr làm đường đi xen kẽ trong hoa
-    for (int i = 0; i < pr; ++i) {  // Đảo ngược cạnh ghép và cạnh không ghép trên đường đi xen kẽ trong hoa
+    int xr =
+        flower_from[u][e.u];  // Tìm xem e.u nằm trên hoa nào trong flower[u]
+    int pr = get_pr(
+        u, xr);  // Tìm vị trí của xr và cho 0~pr làm đường đi xen kẽ trong hoa
+    for (int i = 0; i < pr; ++i) {  // Đảo ngược cạnh ghép và cạnh không ghép
+                                    // trên đường đi xen kẽ trong hoa
       set_match(flower[u][i], flower[u][i ^ 1]);
     }
     set_match(xr, v);  // Đặt (xr,v) làm cạnh ghép
     rotate(flower[u].begin(), flower[u].begin() + pr, flower[u].end());
-    // Cuối cùng đặt pr làm đế hoa, vì cách lưu hoa là flower[u][0] sẽ là đế hoa của u
-    // nên cần rotate flower[u][pr] lên đầu tiên
+    // Cuối cùng đặt pr làm đế hoa, vì cách lưu hoa là flower[u][0] sẽ là đế hoa
+    // của u nên cần rotate flower[u][pr] lên đầu tiên
   }
 }
 
 void augment(int u, int v) {
-  // Tăng cặp ghép cho toàn bộ u và tổ tiên của u, đồng thời đặt (u,v) làm cạnh ghép
+  // Tăng cặp ghép cho toàn bộ u và tổ tiên của u, đồng thời đặt (u,v) làm cạnh
+  // ghép
   for (;;) {
     int xnv = st[match[u]];
     set_match(u, v);
@@ -377,7 +388,8 @@ int get_lca(int u, int v) {
         flower[b].push_back(y);
         q_push(y);
       }
-      // Tất cả các đỉnh trong b được thêm vào flower[b] theo vòng tròn, và đặt đế hoa làm phần tử đầu tiên
+      // Tất cả các đỉnh trong b được thêm vào flower[b] theo vòng tròn, và đặt đế
+      // hoa làm phần tử đầu tiên
       set_st(b, b);  // Đặt hoa chứa tất cả các phần tử trong toàn bộ hoa là b
       for (int x = 1; x <= n_x; ++x) {
         g[b][x].w = 0;
@@ -389,7 +401,8 @@ int get_lca(int u, int v) {
       for (size_t i = 0; i < flower[b].size(); ++i) {
         int xs = flower[b][i];
         for (int x = 1; x <= n_x; ++x) {
-          // Đặt cạnh kề giữa b và x là cạnh có e_delta nhỏ nhất trong các cạnh nối giữa bên trong b và x
+          // Đặt cạnh kề giữa b và x là cạnh có e_delta nhỏ nhất trong các cạnh nối
+          // giữa bên trong b và x
           if (g[b][x].w == 0 || e_delta(g[xs][x]) < e_delta(g[b][x])) {
             g[b][x] = g[xs][x];
             g[x][b] = g[x][xs];
@@ -419,8 +432,10 @@ int get_lca(int u, int v) {
         // Trước tiên đặt hoa chứa mỗi phần tử trong flower[b] thành chính nó
       }
       int xr = flower_from[b][g[b][pa[b]].u];
-      // xr biểu thị nút cha mẹ của b trên đường đi xen kẽ nằm trên hoa nào trong flower[b]
-      int pr = get_pr(b, xr);  // Tìm vị trí của xr và cho 0~pr làm đường đi xen kẽ trong hoa
+      // xr biểu thị nút cha mẹ của b trên đường đi xen kẽ nằm trên hoa nào trong
+      // flower[b]
+      int pr = get_pr(
+          b, xr);  // Tìm vị trí của xr và cho 0~pr làm đường đi xen kẽ trong hoa
       for (int i = 0; i < pr; i += 2) {
         // Tách đường đi xen kẽ ra vào cây xen kẽ
         // và đẩy các đỉnh chẵn trên đường đi xen kẽ vào queue
@@ -436,7 +451,8 @@ int get_lca(int u, int v) {
       S[xr] = 1;  // Lúc này xr sẽ là đỉnh lẻ hoặc hoa lẻ
       pa[xr] = pa[b];
       for (size_t i = pr + 1; i < flower[b].size(); ++i) {
-        // Đặt tất cả các đỉnh trong hoa không còn trên đường đi xen kẽ thành chưa thăm
+        // Đặt tất cả các đỉnh trong hoa không còn trên đường đi xen kẽ thành chưa
+        // thăm
         int xs = flower[b][i];
         S[xs] = -1;
         set_slack(xs);
@@ -464,7 +480,8 @@ int get_lca(int u, int v) {
       } else if (S[v] == 0) {
         // v là đỉnh chẵn
         int lca = get_lca(u, v);
-        if (!lca) {  // lca=0 biểu thị u, v nằm trên các cây xen kẽ khác nhau, có đường tăng
+        if (!lca) {  // lca=0 biểu thị u, v nằm trên các cây xen kẽ khác nhau, có
+                     // đường tăng
           augment(u, v);
           augment(v, u);
           return true;  // Tìm thấy đường tăng
@@ -578,7 +595,8 @@ int get_lca(int u, int v) {
         }
       for (int u = 1; u <= n; ++u) lab[u] = w_max;
       // Cho tất cả lab = trọng số cạnh lớn nhất
-      // Vì cài đặt ở đây dùng trọng số cạnh nhân đôi để tính giá trị ze nên không cần chia đôi
+      // Vì cài đặt ở đây dùng trọng số cạnh nhân đôi để tính giá trị ze nên không
+      // cần chia đôi
       while (matching()) ++n_matches;
       for (int u = 1; u <= n; ++u)
         if (match[u] && match[u] < u) tot_weight += g[u][match[u]].w;

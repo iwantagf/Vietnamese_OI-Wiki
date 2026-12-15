@@ -39,7 +39,7 @@ struct edge {
 
 int n, m;
 vector<edge> e[MAXN];
-vector<int> L;                               // Lưu kết quả sắp xếp Topo
+vector<int> L;  // Lưu kết quả sắp xếp Topo
 int max_dis[MAXN], min_dis[MAXN], in[MAXN];  // in lưu bậc vào của mỗi đỉnh
 
 void toposort() {  // Sắp xếp Topo
@@ -64,8 +64,9 @@ void toposort() {  // Sắp xếp Topo
   }
 }
 
-void dp(int s) {  // Tìm đường đi dài (ngắn) nhất từ một nguồn với s là đỉnh bắt đầu
-  toposort();     // Sắp xếp Topo trước
+void dp(
+    int s) {  // Tìm đường đi dài (ngắn) nhất từ một nguồn với s là đỉnh bắt đầu
+  toposort();  // Sắp xếp Topo trước
   memset(min_dis, 0x3f, sizeof(min_dis));
   memset(max_dis, 0, sizeof(max_dis));
   min_dis[s] = 0;

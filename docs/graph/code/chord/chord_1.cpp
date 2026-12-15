@@ -68,7 +68,8 @@ bool check() {
 
   fail_u = 0;
   for (int v = 1; v <= n; v++) {
-    // Dùng chung một lần đánh dấu cho cùng nhóm, mark[w] == v nghĩa là w kề với v hiện tại
+    // Dùng chung một lần đánh dấu cho cùng nhóm, mark[w] == v nghĩa là w kề với
+    // v hiện tại
     for (int w : G[v]) mark[w] = v;
     for (int u : bucket[v]) {
       for (int w : G[u]) {
@@ -90,9 +91,10 @@ bool check() {
 // --8<-- [end:core]
 
 vector<int> find_cycle() {
-  // Với đỉnh thất bại sau cùng u trong dãy MCS, đặt v = f(u), w là đỉnh kề kiểm tra thất bại
-  // Tồn tại một đường đi giữa v và w mà phần bên trong không đi qua u và các đỉnh kề của nó
-  // Lấy đường đi ngắn nhất rồi nối với u sẽ thu được một chu trình không dây cung
+  // Với đỉnh thất bại sau cùng u trong dãy MCS, đặt v = f(u), w là đỉnh kề kiểm
+  // tra thất bại Tồn tại một đường đi giữa v và w mà phần bên trong không đi
+  // qua u và các đỉnh kề của nó Lấy đường đi ngắn nhất rồi nối với u sẽ thu
+  // được một chu trình không dây cung
   vector<bool> blocked(n + 1, false);
   blocked[fail_u] = true;
   for (int v : G[fail_u]) blocked[v] = true;

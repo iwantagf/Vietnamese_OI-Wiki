@@ -44,7 +44,8 @@ int main() {
     ht[rk[i]] = j;
   }
 
-  for (i = 1; i <= n; ++i) {  // Tìm giá trị lớn nhất trong tất cả các giá trị nhỏ nhất
+  for (i = 1; i <= n;
+       ++i) {  // Tìm giá trị lớn nhất trong tất cả các giá trị nhỏ nhất
     t.insert(ht[i]);
     if (i > k) t.erase(t.find(ht[i - k]));
     ans = max(ans, *t.begin());

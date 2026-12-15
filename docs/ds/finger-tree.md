@@ -74,16 +74,16 @@ data Digit a = One a | Two a a | Three a a a
 
 Finger Tree cung cấp khả năng truy cập vào các «ngón tay» (lá) của cây — nơi lưu trữ dữ liệu — trong thời gian hằng số khấu hao, cùng với thời gian logarit theo kích thước phần nhỏ hơn cho thao tác nối và tách. Nó cũng lưu trong mỗi nút trong kết quả của việc áp dụng một số phép toán kết hợp lên các nút con cháu của nó. Dữ liệu «tóm tắt» lưu trong nút trong có thể được dùng để cung cấp chức năng cho các cấu trúc dữ liệu khác ngoài cây.
 
-| Thao tác                      | Finger Tree            | Cây 2-3 có chú thích (annotated 2-3 tree) | Danh sách (list)     | Vector         |
-| ----------------------------- | ---------------------- | ----------------------------------------- | -------------------- | -------------- |
-| `cons`,`snoc`                 | $O(1)$                 | $O(\log n)$                               | $O(1)$/$O(n)$        | $O(n)$         |
-| `viewl`,`viewr`               | $O(1)$                 | $O(\log n)$                               | $O(1)$/$O(n)$        | $O(1)$         |
-| `measure`/`length`            | $O(1)$                 | $O(1)$                                    | $O(n)$               | $O(1)$         |
-| `append`                      | $O(\log \min(l1, l2))$ | $O(\log n)$                               | $O(n)$               | $O(m+n)$       |
-| `split`                       | $O(\log \min(n, l-n))$ | $O(\log n)$                               | $O(n)$               | $O(1)$         |
-| `replicate`                   | $O(\log n)$            | $O(\log n)$                               | $O(n)$               | $O(n)$         |
-| `fromList`,`toList`,`reverse` | $O(l)$/$O(l)$/$O(l)$   | $O(l)$                                    | $O(1)$/$O(1)$/$O(n)$ | $O(n)$         |
-| `index`                       | $O(\log \min(n, l-n))$ | $O(\log n)$                               | $O(n)$               | $O(1)$         |
+| Thao tác                      | Finger Tree            | Cây 2-3 có chú thích (annotated 2-3 tree) | Danh sách (list)     | Vector   |
+| ----------------------------- | ---------------------- | ----------------------------------------- | -------------------- | -------- |
+| `cons`,`snoc`                 | $O(1)$                 | $O(\log n)$                               | $O(1)$/$O(n)$        | $O(n)$   |
+| `viewl`,`viewr`               | $O(1)$                 | $O(\log n)$                               | $O(1)$/$O(n)$        | $O(1)$   |
+| `measure`/`length`            | $O(1)$                 | $O(1)$                                    | $O(n)$               | $O(1)$   |
+| `append`                      | $O(\log \min(l1, l2))$ | $O(\log n)$                               | $O(n)$               | $O(m+n)$ |
+| `split`                       | $O(\log \min(n, l-n))$ | $O(\log n)$                               | $O(n)$               | $O(1)$   |
+| `replicate`                   | $O(\log n)$            | $O(\log n)$                               | $O(n)$               | $O(n)$   |
+| `fromList`,`toList`,`reverse` | $O(l)$/$O(l)$/$O(l)$   | $O(l)$                                    | $O(1)$/$O(1)$/$O(n)$ | $O(n)$   |
+| `index`                       | $O(\log \min(n, l-n))$ | $O(\log n)$                               | $O(n)$               | $O(1)$   |
 
 ## Ứng dụng
 
