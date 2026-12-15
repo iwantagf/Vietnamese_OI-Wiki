@@ -7,7 +7,8 @@ export default {
     listItemIndent: "tab"
   },
   plugins: [
-    "remark-copywriting-correct",
+    // remark-copywriting-correct is left out: its Chinese copywriting rules treat Vietnamese
+    // letters as CJK and delete the space before inline math ("số $x$" -> "số$x$").
     "remark-preset-lint-markdown-style-guide",
     "remark-lint-no-duplicate-headings-in-section",
     ["remark-lint-no-duplicate-headings", false],
