@@ -125,6 +125,16 @@ nav:
         - Heap: lang/pb-ds/pq.md
         - Cây cân bằng: lang/pb-ds/tree.md
       - Tối ưu biên dịch: lang/optimizations.md
+    - C++ cho phỏng vấn Software Engineer:
+      - Tổng quan C++ phỏng vấn: lang/interview/index.md
+      - Quản lý bộ nhớ & Smart Pointer: lang/interview/memory.md
+      - Hàm đặc biệt & Move Semantics: lang/interview/special-members.md
+      - OOP & Đa hình: lang/interview/oop.md
+      - Template & Lập trình tổng quát: lang/interview/templates.md
+      - Cấu trúc bên trong STL: lang/interview/stl-internals.md
+      - Đa luồng & Đồng thời: lang/interview/concurrency.md
+      - Cạm bẫy, UB & Quá trình biên dịch: lang/interview/pitfalls.md
+      - Câu hỏi phỏng vấn & Tự cài đặt: lang/interview/questions.md
     - Khác biệt giữa C++ và các ngôn ngữ khác: lang/cpp-other-langs.md
     - Cấp tốc chuyển từ Pascal sang C++: lang/pas-cpp.md
     - Cấp tốc Python: lang/python.md
