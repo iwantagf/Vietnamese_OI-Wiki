@@ -20,7 +20,8 @@ void calc(int k) {
     if (vis[e[i].v]) continue;
     calc(e[i].v);
     f[k][1] += f[e[i].v][0];
-    f[k][0] += max(f[e[i].v][0], f[e[i].v][1]);  // Phương trình chuyển trạng thái
+    f[k][0] +=
+        max(f[e[i].v][0], f[e[i].v][1]);  // Phương trình chuyển trạng thái
   }
   return;
 }

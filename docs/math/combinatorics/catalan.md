@@ -170,7 +170,7 @@ Tiếp theo, kiểm chứng rằng các dạng này thực sự là nghiệm c�
     C(x) = \dfrac{1- \sqrt{1-4x}}{2x}.
     $$
     
-    Tiếp theo, cần khai triển biểu thức này thành dạng chuỗi lũy thừa. Sử dụng [khai triển chuỗi lũy thừa](../poly/intro.md#常见的幂级数展开式) của $(1+x)^a$, ta có:
+    Tiếp theo, cần khai triển biểu thức này thành dạng chuỗi lũy thừa. Sử dụng [khai triển chuỗi lũy thừa](../poly/intro.md#các-khai-triển-chuỗi-lũy-thừa-thường-gặp) của $(1+x)^a$, ta có:
     
     $$
     \sqrt{1-4x} = \sum_{n=0}^{\infty} \dfrac{\left(\frac{1}{2}\right)_{-n}}{n!}(-4x)^n,

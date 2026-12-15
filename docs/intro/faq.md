@@ -50,7 +50,7 @@ A: Vì chúng tôi hy vọng có thể thực sự giúp ích cho nhiều thí s
 
 Q: Tôi phải liên hệ với nhóm dự án như thế nào?
 
-A: Bạn có thể liên hệ với chúng tôi qua mục [Kênh trao đổi trong Giới thiệu dự án](./about.md#kenh-trao-doi).
+A: Bạn có thể liên hệ với chúng tôi qua mục [Kênh trao đổi trong Giới thiệu dự án](./about.md#kênh-trao-đổi).
 
 ***
 
@@ -79,7 +79,7 @@ Q: Làm thế nào để thêm một chủ đề (topic) mới?
 A: Có hai lựa chọn:
 
 -   Có thể mở một Issue, ghi rõ nội dung mong muốn bổ sung.
--   Có thể mở một Pull Request, thêm topic mới vào mục lục [(mkdocs.yml)](https://github.com/OI-wiki/OI-wiki/blob/master/mkdocs.yml) và tạo một tệp `.md` trống ở vị trí tương ứng trong thư mục [docs](https://github.com/OI-wiki/OI-wiki/tree/master/docs). Chi tiết về định dạng tài liệu vui lòng tham khảo [Sổ tay định dạng](./format.md#yeu-cau-doi-voi-tai-lieu-dong-gop).
+-   Có thể mở một Pull Request, thêm topic mới vào mục lục [(mkdocs.yml)](https://github.com/OI-wiki/OI-wiki/blob/master/mkdocs.yml) và tạo một tệp `.md` trống ở vị trí tương ứng trong thư mục [docs](https://github.com/OI-wiki/OI-wiki/tree/master/docs). Chi tiết về định dạng tài liệu vui lòng tham khảo [Sổ tay định dạng](./format.md#yêu-cầu-đối-với-tài-liệu-đóng-góp).
 
 ***
 
@@ -280,7 +280,7 @@ Lưu ý: Mặc định là CC BY-SA 4.0 và SATA.
 
 Q: Tại sao mục thống kê thông tin tác giả không có tên tôi?
 
-A: Nếu bạn đã viết một phần nội dung của trang nào đó nhưng chưa được liệt kê vào danh sách tác giả, bạn có thể thêm GitHub ID của mình vào [trường author](./htc.md#truong-author) ở đầu tệp.
+A: Nếu bạn đã viết một phần nội dung của trang nào đó nhưng chưa được liệt kê vào danh sách tác giả, bạn có thể thêm GitHub ID của mình vào [trường author](./htc.md#trường-author) ở đầu tệp.
 
 ***
 

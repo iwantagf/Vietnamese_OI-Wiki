@@ -80,7 +80,7 @@ R=\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-Phân số thực sự tương ứng với mỗi nút chính là $f(S)=\dfrac{a+c}{b+d}$. Ma trận $S$ của mỗi nút đều có thể viết thành tích của một chuỗi các ma trận $L$ và $R$; điều này cũng có thể hiểu là một xâu gồm các ký tự $L$ và $R$, biểu diễn đường đi từ nút gốc đến nó. Việc biểu diễn duy nhất mọi số hữu tỉ dương dưới dạng một xâu như vậy có thể coi là một cách biểu diễn số hữu tỉ dương, do đó còn được gọi là **Hệ số Stern–Brocot** (Stern–Brocot number system).
+Phân số thực sự tương ứng với mỗi nút chính là $f(S)=\dfrac{a+c}{b+d}$. Ma trận $S$ của mỗi nút đều có thể viết thành tích của một chuỗi các ma trận $L$ và $R$; điều này cũng có thể hiểu là một string gồm các ký tự $L$ và $R$, biểu diễn đường đi từ nút gốc đến nó. Việc biểu diễn duy nhất mọi số hữu tỉ dương dưới dạng một string như vậy có thể coi là một cách biểu diễn số hữu tỉ dương, do đó còn được gọi là **Hệ số Stern–Brocot** (Stern–Brocot number system).
 
 #### Cài đặt dựng cây
 
@@ -101,7 +101,7 @@ Thuật toán dựng cây chỉ cần mô phỏng quá trình trên. Dưới đ�
 
 ### Tính chất
 
-Tiếp theo ta thảo luận về các tính chất của cây Stern–Brocot. Nói ngắn gọn, cây Stern–Brocot là một [cây tìm kiếm nhị phân](../../ds/bst.md) chứa tất cả các phân số hữu tỉ dương tối giản; nó cũng là một [heap](../../ds/binary-heap.md) theo tử số và mẫu số, và cũng là một [Cartesian Tree](../../ds/cartesian-tree.md) của cặp giá trị gồm mẫu số và tử số. Nếu xét đoạn tạo bởi hai đầu mút trái phải trong cách dựng bằng bộ ba ở trên, thì cây Stern–Brocot cũng có thể xem như một [Cây phân đoạn (Segment Tree)](../../ds/seg.md) trên $[0,\infty]$. Những khẳng định này có thể suy ra từ ba tính chất cơ bản sau đây:
+Tiếp theo ta thảo luận về các tính chất của cây Stern–Brocot. Nói ngắn gọn, cây Stern–Brocot là một [cây tìm kiếm nhị phân](../../ds/bst.md) chứa tất cả các phân số hữu tỉ dương tối giản; nó cũng là một [heap](../../ds/binary-heap.md) theo tử số và mẫu số, và cũng là một [Cartesian Tree](../../ds/cartesian-tree.md) của cặp giá trị gồm mẫu số và tử số. Nếu xét đoạn tạo bởi hai đầu mút trái phải trong cách dựng bằng bộ ba ở trên, thì cây Stern–Brocot cũng có thể xem như một [Segment Tree](../../ds/seg.md) trên $[0,\infty]$. Những khẳng định này có thể suy ra từ ba tính chất cơ bản sau đây:
 
 #### Tính đơn điệu
 
@@ -166,13 +166,13 @@ Tuy nhiên, mỗi khi tìm kiếm đi sâu thêm một tầng, vế phải của
 
 Khi ứng dụng thực tế cây Stern–Brocot, ta thường xuyên cần truy vấn vị trí của một phân số cho trước trên cây.
 
-#### Thuật toán ngây thơ
+#### Thuật toán naive { #thuật-toán-ngây-thơ }
 
-Vì cây Stern–Brocot là cây tìm kiếm nhị phân, chỉ cần thông qua việc so sánh quan hệ lớn nhỏ giữa phân số hiện tại và phân số cần tìm, ta có thể xác định được đường đi từ nút gốc đến phân số đã cho. Ký hiệu bước di chuyển sang nút con trái và nút con phải trên đường đi lần lượt là $L$ và $R$, khi đó mỗi đường đi tương ứng với một xâu gồm $L$ và $R$, đây chính là biểu diễn của số hữu tỉ trong hệ số Stern–Brocot đã đề cập ở trên. Quá trình tìm đường đi đến một số hữu tỉ chính là tìm biểu diễn của số hữu tỉ đó trong hệ số Stern–Brocot.
+Vì cây Stern–Brocot là cây tìm kiếm nhị phân, chỉ cần thông qua việc so sánh quan hệ lớn nhỏ giữa phân số hiện tại và phân số cần tìm, ta có thể xác định được đường đi từ nút gốc đến phân số đã cho. Ký hiệu bước di chuyển sang nút con trái và nút con phải trên đường đi lần lượt là $L$ và $R$, khi đó mỗi đường đi tương ứng với một string gồm $L$ và $R$, đây chính là biểu diễn của số hữu tỉ trong hệ số Stern–Brocot đã đề cập ở trên. Quá trình tìm đường đi đến một số hữu tỉ chính là tìm biểu diễn của số hữu tỉ đó trong hệ số Stern–Brocot.
 
-Cài đặt thuật toán tìm kiếm phân số ngây thơ như sau:
+Cài đặt thuật toán tìm kiếm phân số naive như sau:
 
-???+ example "Tìm kiếm phân số ngây thơ"
+???+ example "Tìm kiếm phân số naive"
     === "C++"
         ```cpp
         --8<-- "docs/math/code/stern-brocot/fraction-finding-1.cpp:core"
@@ -185,11 +185,11 @@ Cài đặt thuật toán tìm kiếm phân số ngây thơ như sau:
 
 Độ phức tạp của thuật toán là $O(p+q)$, do đó không thực tế trong lập trình thi đấu.
 
-Trong hệ số Stern–Brocot, mỗi số vô tỉ dương đều tương ứng với một xâu dài vô hạn duy nhất. Có thể sử dụng chính thuật toán tương tự để xây dựng xâu này. Mỗi tiền tố của xâu dài vô hạn này đều tương ứng với một phân số hữu tỉ tối giản. Xếp các phân số tối giản này thành một dãy, mẫu số của các phân số trong dãy tăng chặt, và giới hạn của dãy chính là số vô tỉ đó. Vì vậy, cây Stern–Brocot có thể dùng để tìm xấp xỉ hữu tỉ với độ chính xác tùy ý cho một số vô tỉ. Tuy nhiên, cần lưu ý rằng khoảng cách giữa dãy số hữu tỉ này và số vô tỉ không giảm chặt. Về lý thuyết chặt chẽ của xấp xỉ hữu tỉ, nên tham khảo mục [Xấp xỉ Diophantine](./continued-fraction.md#丢番图逼近) trong trang liên phân số. Khi ứng dụng thực tế cây Stern–Brocot để tìm xấp xỉ tốt nhất của một số thực với mẫu số không vượt quá một phạm vi nào đó, cuối cùng cần chú ý so sánh khoảng cách từ hai đầu mút trái và phải của đoạn đến số thực đó.
+Trong hệ số Stern–Brocot, mỗi số vô tỉ dương đều tương ứng với một string dài vô hạn duy nhất. Có thể sử dụng chính thuật toán tương tự để xây dựng string này. Mỗi tiền tố của string dài vô hạn này đều tương ứng với một phân số hữu tỉ tối giản. Xếp các phân số tối giản này thành một dãy, mẫu số của các phân số trong dãy tăng chặt, và giới hạn của dãy chính là số vô tỉ đó. Vì vậy, cây Stern–Brocot có thể dùng để tìm xấp xỉ hữu tỉ với độ chính xác tùy ý cho một số vô tỉ. Tuy nhiên, cần lưu ý rằng khoảng cách giữa dãy số hữu tỉ này và số vô tỉ không giảm chặt. Về lý thuyết chặt chẽ của xấp xỉ hữu tỉ, nên tham khảo mục [Xấp xỉ Diophantine](./continued-fraction.md#xấp-xỉ-diophantine) trong trang liên phân số. Khi ứng dụng thực tế cây Stern–Brocot để tìm xấp xỉ tốt nhất của một số thực với mẫu số không vượt quá một phạm vi nào đó, cuối cùng cần chú ý so sánh khoảng cách từ hai đầu mút trái và phải của đoạn đến số thực đó.
 
 #### Thuật toán nhanh
 
-Thuật toán ngây thơ để tìm kiếm phân số có hiệu suất không cao, nhưng chỉ qua một tối ưu đơn giản là có thể thu được thuật toán tìm kiếm nhanh với độ phức tạp $O(\log(p+q))$. Điểm mấu chốt của tối ưu là gộp các bước $L$ và $R$ liên tiếp để xử lý cùng lúc.
+Thuật toán naive để tìm kiếm phân số có hiệu suất không cao, nhưng chỉ qua một tối ưu đơn giản là có thể thu được thuật toán tìm kiếm nhanh với độ phức tạp $O(\log(p+q))$. Điểm mấu chốt của tối ưu là gộp các bước $L$ và $R$ liên tiếp để xử lý cùng lúc.
 
 Nếu phân số cần tìm $\dfrac{p}{q}$ rơi vào giữa $\dfrac{a}{b}$ và $\dfrac{c}{d}$, thì khi di chuyển sang phải $t$ lần liên tiếp, biên bên phải giữ nguyên, còn biên bên trái dịch chuyển tới $\dfrac{a+tc}{b+td}$; ngược lại, khi di chuyển sang trái $t$ lần liên tiếp, biên bên trái giữ nguyên, còn biên bên phải dịch chuyển tới $\dfrac{ta+c}{tb+d}$. Vì vậy, có thể xác định trực tiếp số lần di chuyển sang phải và sang trái thông qua $\dfrac{a+tc}{b+td}<\dfrac{p}{q}$ hoặc $\dfrac{p}{q}<\dfrac{ta+c}{tb+d}$. Ở đây lấy dấu bất đẳng thức chặt, vì thuật toán dịch chuyển hai đầu mút trái phải, còn phân số cần tìm sẽ xuất hiện dưới dạng phân số trung gian của hai đầu mút thu được ở bước cuối cùng.
 
@@ -204,7 +204,7 @@ Nếu phân số cần tìm $\dfrac{p}{q}$ rơi vào giữa $\dfrac{a}{b}$ và $
         --8<-- "docs/math/code/stern-brocot/fraction-finding-2.py:core"
         ```
 
-Thuật toán tìm kiếm hiện tại yêu cầu phân số $\dfrac{p}{q}$ đã biết trước. Nếu phân số mục tiêu chưa biết, thông thường ở mỗi lần di chuyển sang phải hoặc sang trái cần sử dụng nâng nhị phân (binary lifting) hoặc tìm kiếm nhị phân để tìm số lần di chuyển. Khi đó, độ phức tạp của thuật toán tìm kiếm phân số là $O(\log^2(p+q))$.
+Thuật toán tìm kiếm hiện tại yêu cầu phân số $\dfrac{p}{q}$ đã biết trước. Nếu phân số mục tiêu chưa biết, thông thường ở mỗi lần di chuyển sang phải hoặc sang trái cần sử dụng Binary Lifting hoặc tìm kiếm nhị phân để tìm số lần di chuyển. Khi đó, độ phức tạp của thuật toán tìm kiếm phân số là $O(\log^2(p+q))$.
 
 #### Thuật toán dựa trên liên phân số
 
@@ -226,7 +226,7 @@ $$
 \dfrac{p_k}{q_k} = \dfrac{t_kp_{k-1}+p_{k-2}}{t_kq_{k-1}+q_{k-2}}.
 $$
 
-Theo [hệ thức truy hồi](./continued-fraction.md#递推关系) của liên phân số, ta biết được đầu mút
+Theo [hệ thức truy hồi](./continued-fraction.md#quan-hệ-truy-hồi) của liên phân số, ta biết được đầu mút
 
 $$
 \dfrac{p_k}{q_k} = [t_0,t_1,\cdots,t_k].
@@ -238,7 +238,7 @@ $$
 \dfrac{p}{q} = \dfrac{p_n+p_{n-1}}{q_n+q_{n-1}} = [t_0,t_1,\cdots,t_{n-1},t_n,1].
 $$
 
-Vì vậy, trong [biểu diễn liên phân số](./continued-fraction.md#简单连分数) có phần tử cuối bằng một của phân số mục tiêu, bỏ qua số một ở cuối, các số hạng phía trước mã hóa đường đi từ nút gốc đến nút hiện tại trên cây Stern–Brocot. Trong đó, các số hạng ở vị trí chẵn (chỉ số bắt đầu từ $0$) là các cạnh đi sang nút con phải, còn các số hạng ở vị trí lẻ là các cạnh đi sang nút con trái.
+Vì vậy, trong [biểu diễn liên phân số](./continued-fraction.md#liên-phân-số-đơn-giản) có phần tử cuối bằng một của phân số mục tiêu, bỏ qua số một ở cuối, các số hạng phía trước mã hóa đường đi từ nút gốc đến nút hiện tại trên cây Stern–Brocot. Trong đó, các số hạng ở vị trí chẵn (chỉ số bắt đầu từ $0$) là các cạnh đi sang nút con phải, còn các số hạng ở vị trí lẻ là các cạnh đi sang nút con trái.
 
 Biểu diễn liên phân số của số hữu tỉ có thể tìm được bằng thuật toán Euclid (chia lấy dư liên tiếp), do đó độ phức tạp của thuật toán tìm kiếm phân số dựa trên biểu diễn liên phân số là $O(\log\min\{p,q\})$.
 
@@ -365,7 +365,7 @@ $$
 \end{aligned}
 $$
 
-Ở đây $\varphi(n)$ là [hàm Euler](./euler-totient.md). Biểu thức này dùng [sàng tuyến tính](./sieve.md#筛法求欧拉函数) có thể tính trong $O(n)$, còn dùng [sàng Đỗ Giáo](./hyperbola.md#杜教筛) có thể giảm độ phức tạp xuống $O(n^{2/3})$.
+Ở đây $\varphi(n)$ là [hàm Euler](./euler-totient.md). Biểu thức này dùng [sàng tuyến tính](./sieve.md#sàng-hàm-phi-euler) có thể tính trong $O(n)$, còn dùng [sàng Đỗ Giáo](./hyperbola.md#sàng-dujiao) có thể giảm độ phức tạp xuống $O(n^{2/3})$.
 
 So với việc tính trực tiếp độ dài dãy, tình huống phổ biến hơn là cần tìm vị trí (chỉ số) của một phân số $r=\dfrac{p}{q}$ nào đó trong dãy $F_n$. Điều này tương đương với tính giá trị
 
@@ -375,13 +375,13 @@ $$
 
 Để thu được vế phải, ta áp dụng [nghịch đảo Möbius](./mobius.md). Kết hợp sàng tuyến tính và duyệt ước số, có thể đạt được tiền xử lý $O(n)$ và truy vấn $O(n\log n)$; kết hợp sàng Đỗ Giáo và [thuật toán tựa Euclid](./euclidean.md), có thể đạt được tiền xử lý $O(n^{2/3})$ và truy vấn $O(\sqrt n\log n)$.
 
-Ngược lại, biết chỉ số tìm phân số cần thực hiện tìm kiếm nhị phân trên số thực trong $[0,1]$, hoặc [tìm kiếm nhị phân](#快速算法) trên cây Stern–Brocot. Cách trước có thể bị giới hạn bởi độ chính xác số thực dấu phẩy động, số lần truy vấn chỉ số phân số là $O(\log V)$, trong đó $V$ là phạm vi độ chính xác; cách sau không bị giới hạn bởi độ chính xác số thực dấu phẩy động, nhưng số lần truy vấn chỉ số phân số là $O(\log^2n)$.
+Ngược lại, biết chỉ số tìm phân số cần thực hiện tìm kiếm nhị phân trên số thực trong $[0,1]$, hoặc [tìm kiếm nhị phân](#thuật-toán-nhanh) trên cây Stern–Brocot. Cách trước có thể bị giới hạn bởi độ chính xác số thực dấu phẩy động, số lần truy vấn chỉ số phân số là $O(\log V)$, trong đó $V$ là phạm vi độ chính xác; cách sau không bị giới hạn bởi độ chính xác số thực dấu phẩy động, nhưng số lần truy vấn chỉ số phân số là $O(\log^2n)$.
 
 ### Cặp số hạng kề Farey
 
 Nếu hai phân số $\dfrac{a}{b}$ và $\dfrac{c}{d}$ đứng kề nhau trong một dãy Farey nào đó, chúng được gọi là **cặp số hạng kề Farey** (Farey neighbors), hay còn gọi là cặp Farey (Farey pair).
 
-Giả sử $\dfrac{a}{b}<\dfrac{c}{d}$. Từ quá trình xây dựng dãy Farey ta thấy, trong hai phân số kề nhau thì phân số được thêm vào sau tất yếu là phân số trung gian của phân số kia với số hạng kề trước đó của nó, do đó cặp số hạng kề Farey cũng kề nhau trong một dãy Stern–Brocot bậc nào đó; theo kết luận đã chứng minh ở mục [Tính tối giản](#最简性), tất yếu cũng có
+Giả sử $\dfrac{a}{b}<\dfrac{c}{d}$. Từ quá trình xây dựng dãy Farey ta thấy, trong hai phân số kề nhau thì phân số được thêm vào sau tất yếu là phân số trung gian của phân số kia với số hạng kề trước đó của nó, do đó cặp số hạng kề Farey cũng kề nhau trong một dãy Stern–Brocot bậc nào đó; theo kết luận đã chứng minh ở mục [Tính tối giản](#tính-tối-giản), tất yếu cũng có
 
 $$
 bc-ad=1.
@@ -415,7 +415,7 @@ Mỗi phương trình trong hai phương trình trên có đúng một nghiệm 
 
 Tất nhiên, các phân số $\dfrac{a}{b}<\dfrac{c}{d}$ tìm được trong quá trình này chính là hai số hạng kề trái phải của $\dfrac{p}{q}$ khi chèn $\dfrac{p}{q}$ vào dãy. Vì vậy, bản thân chúng là cặp số hạng kề Farey và $\dfrac{p}{q}$ là phân số trung gian của chúng. Giả sử $\dfrac{p}{q}=[t_0,t_1,\cdots,t_n,1]$, thì hai số hạng kề Farey có mẫu số nhỏ hơn này lần lượt là $[t_0,t_1,\cdots,t_n]$ và $[t_0,t_1,\cdots,t_{n-1}]$.
 
-Để tính các số hạng kề Farey khác của phân số hiện tại $\dfrac{p}{q}$, chỉ cần dùng [thuật toán Euclid mở rộng](./bezouts.md#两个变量的情形) để tìm tất cả các nghiệm thỏa mãn điều kiện là được.
+Để tính các số hạng kề Farey khác của phân số hiện tại $\dfrac{p}{q}$, chỉ cần dùng [thuật toán Euclid mở rộng](./bezouts.md#trường-hợp-hai-biến) để tìm tất cả các nghiệm thỏa mãn điều kiện là được.
 
 ### Hệ thức truy hồi
 

@@ -26,10 +26,11 @@ void calcsiz(int x, int f) {
       siz[x] += siz[p[j]];
       maxx[x] = max(maxx[x], siz[p[j]]);
     }
-  maxx[x] =
-      max(maxx[x], sum - siz[x]);  // maxx[x] biểu thị kích thước cây con lớn nhất khi lấy x làm gốc
+  maxx[x] = max(maxx[x], sum - siz[x]);  // maxx[x] biểu thị kích thước cây con
+                                         // lớn nhất khi lấy x làm gốc
   if (maxx[x] < maxx[rt])
-    rt = x;  // Ở đây không được viết <=, đảm bảo trong lần calcsiz thứ hai thì rt không thay đổi
+    rt = x;  // Ở đây không được viết <=, đảm bảo trong lần calcsiz thứ hai thì
+             // rt không thay đổi
 }
 
 void pre(int x) {
@@ -40,7 +41,8 @@ void pre(int x) {
       rt = 0;
       maxx[rt] = inf;
       calcsiz(p[j], -1);
-      calcsiz(rt, -1);  // Tính hai lần, lần thứ hai tìm kích thước các cây con khi lấy rt làm gốc
+      calcsiz(rt, -1);  // Tính hai lần, lần thứ hai tìm kích thước các cây con
+                        // khi lấy rt làm gốc
       fa[rt] = x;
       pre(rt);  // Ghi nhận cha trên cây phân rã trọng tâm
     }
@@ -92,13 +94,13 @@ Mã nguồn tham khảo:
     1.  Hỏi tổng trọng số của các đỉnh có khoảng cách đến đỉnh $x$ không vượt quá $y$;
     2.  Sửa đổi trọng số của đỉnh $x$ thành $y$, tức là $v[x]=y$.
 
-Ta sử dụng cây phân đoạn trọng số cấp phát động (Dynamic Segment Tree) để lưu thông tin khoảng cách.
+Ta sử dụng Segment Tree trọng số cấp phát động (Dynamic Segment Tree) để lưu thông tin khoảng cách.
 
-Tương tự ý tưởng bài trên, đối với mỗi đỉnh, ta duy trì cây phân đoạn $dist[x]$ biểu thị thông tin khoảng cách từ tất cả các đỉnh trong khối chia để trị $x$ đến đỉnh $x$, với chỉ số là khoảng cách và giá trị cộng thêm là trọng số đỉnh. Cây phân đoạn $ch[x]$ biểu thị thông tin khoảng cách từ tất cả các đỉnh trong khối chia để trị $x$ đến đỉnh cha của đỉnh $x$ trên cây phân rã trọng tâm.
+Tương tự ý tưởng bài trên, đối với mỗi đỉnh, ta duy trì Segment Tree $dist[x]$ biểu thị thông tin khoảng cách từ tất cả các đỉnh trong khối chia để trị $x$ đến đỉnh $x$, với chỉ số là khoảng cách và giá trị cộng thêm là trọng số đỉnh. Segment Tree $ch[x]$ biểu thị thông tin khoảng cách từ tất cả các đỉnh trong khối chia để trị $x$ đến đỉnh cha của đỉnh $x$ trên cây phân rã trọng tâm.
 
 Trong bài toán này, mọi truy vấn và cập nhật đều cần thao tác trên tất cả các tổ tiên trên cây phân rã trọng tâm.
 
-Lấy thao tác truy vấn làm ví dụ: nếu ta muốn hỏi tổng trọng số các đỉnh có khoảng cách đến đỉnh $x$ không vượt quá $y$, trước tiên ta cộng vào đáp án tổng trọng số có chỉ số từ $0$ đến $y$ trong cây phân đoạn $dist[x]$. Sau đó ta duyệt qua tất cả các tổ tiên $u$ của $x$, gọi tổ tiên cấp thấp hơn ngay sau nó là $v$, đặt $d=dist(x,u)$. Nếu ta không đi vào cây con chứa $x$, tức là cây con gốc $v$, thì ta cộng vào đáp án tổng trọng số có chỉ số từ $0$ đến $y-d$ trong cây phân đoạn $dist[u]$. Vì ta đã tính trùng lặp phần nằm trong cây con gốc $v$, nên ta phải trừ khỏi đáp án tổng trọng số có chỉ số từ $0$ đến $y-d$ trong cây phân đoạn $ch[v]$.
+Lấy thao tác truy vấn làm ví dụ: nếu ta muốn hỏi tổng trọng số các đỉnh có khoảng cách đến đỉnh $x$ không vượt quá $y$, trước tiên ta cộng vào đáp án tổng trọng số có chỉ số từ $0$ đến $y$ trong Segment Tree $dist[x]$. Sau đó ta duyệt qua tất cả các tổ tiên $u$ của $x$, gọi tổ tiên cấp thấp hơn ngay sau nó là $v$, đặt $d=dist(x,u)$. Nếu ta không đi vào cây con chứa $x$, tức là cây con gốc $v$, thì ta cộng vào đáp án tổng trọng số có chỉ số từ $0$ đến $y-d$ trong Segment Tree $dist[u]$. Vì ta đã tính trùng lặp phần nằm trong cây con gốc $v$, nên ta phải trừ khỏi đáp án tổng trọng số có chỉ số từ $0$ đến $y-d$ trong Segment Tree $ch[v]$.
 
 Khi cập nhật, cần duy trì đồng thời cả $dist[x]$ và $ch[x]$.
 

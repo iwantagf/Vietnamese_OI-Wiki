@@ -11,10 +11,11 @@ int divPowerOfTwo(int n, int m) {  // Tính n/(2^m)
 // --8<-- [start:abs]
 int Abs(int n) {
   return (n ^ (n >> 31)) - (n >> 31);
-  /* n>>31 lấy dấu của n: nếu n là số dương thì n>>31 bằng 0, nếu n là số âm thì n>>31 bằng -1
-    Nếu n là số dương thì n^0=n, giá trị không đổi; nếu n là số âm thì có n^(-1)
-    Cần tính biểu diễn bù hai của n và -1 rồi thực hiện phép XOR,
-    kết quả làm n đổi dấu và bằng giá trị tuyệt đối của n trừ 1, sau đó trừ đi -1 sẽ được giá trị tuyệt đối */
+  /* n>>31 lấy dấu của n: nếu n là số dương thì n>>31 bằng 0, nếu n là số âm thì
+    n>>31 bằng -1 Nếu n là số dương thì n^0=n, giá trị không đổi; nếu n là số âm
+    thì có n^(-1) Cần tính biểu diễn bù hai của n và -1 rồi thực hiện phép XOR,
+    kết quả làm n đổi dấu và bằng giá trị tuyệt đối của n trừ 1, sau đó trừ đi
+    -1 sẽ được giá trị tuyệt đối */
 }
 
 // --8<-- [end:abs]
@@ -112,7 +113,8 @@ int main() {
   swap(x, y);
   assert(x == b && y == a);
 
-  // Bit thứ 31 là bit dấu, dịch trái 31 bit sẽ bị tràn, nên chỉ minh họa 31 bit thấp
+  // Bit thứ 31 là bit dấu, dịch trái 31 bit sẽ bị tràn, nên chỉ minh họa 31 bit
+  // thấp
   for (int i = 0; i < 31; i++)
     std::cout << getBit(a, i) << ' ' << unsetBit(a, i) << ' ' << setBit(a, i)
               << ' ' << flapBit(a, i) << std::endl;

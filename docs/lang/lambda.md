@@ -4,7 +4,7 @@ Cú pháp trong bài viết này tham chiếu theo chuẩn **C++11**, các cú p
 
 ## Biểu thức Lambda
 
-Biểu thức Lambda được đặt tên theo phép tính $\lambda$ trong toán học, tương ứng trực tiếp với trừu tượng hóa lambda trong đó. Trình biên dịch khi biên dịch sẽ dựa vào cú pháp để sinh ra một [**hàm đối tượng**](./new.md#函数对象) ẩn danh, lấy các biến được bắt (capture) làm thành viên của nó, còn tham số và thân hàm được dùng để cài đặt nạp chồng `operator()`.
+Biểu thức Lambda được đặt tên theo phép tính $\lambda$ trong toán học, tương ứng trực tiếp với trừu tượng hóa lambda trong đó. Trình biên dịch khi biên dịch sẽ dựa vào cú pháp để sinh ra một [**hàm đối tượng**](./new.md#đối-tượng-hàm) ẩn danh, lấy các biến được bắt (capture) làm thành viên của nó, còn tham số và thân hàm được dùng để cài đặt nạp chồng `operator()`.
 
 ??? note "Hàm đối tượng (Function Object)"
     Hàm đối tượng là một loại đối tượng lớp, thường được cài đặt bằng cách nạp chồng `operator()`, do đó có thể được gọi giống như hàm. So với hàm thông thường, hàm đối tượng có nhiều ưu điểm, chẳng hạn như có thể lưu giữ trạng thái, có thể truyền làm tham số cho các hàm khác, v.v.
@@ -44,7 +44,7 @@ Dưới đây sẽ giới thiệu lần lượt từng phần trong cú pháp.
 
 ### statement (Thân hàm)
 
-Thân hàm của biểu thức Lambda tương tự như thân hàm của hàm thông thường; ngoài việc có thể truy cập tham số và biến toàn cục, nó còn có thể truy cập các biến đã [bắt (capture)](#capture-menh-de-bat-giu).
+Thân hàm của biểu thức Lambda tương tự như thân hàm của hàm thông thường; ngoài việc có thể truy cập tham số và biến toàn cục, nó còn có thể truy cập các biến đã [bắt (capture)](#capture-mệnh-đề-bắt-giữ).
 
 ### capture (Mệnh đề bắt giữ)
 
@@ -70,13 +70,15 @@ Dưới đây là một số ví dụ phổ biến:
 int a = 0;
 auto f0 = []() { return a * 9; };   // Error, không thể truy cập 'a'
 auto f1 = [a]() { return a * 9; };  // OK, 'a' được "bắt" theo giá trị
-auto f2 = [&a]() { return a++; };   // OK, 'a' được "bắt" theo tham chiếu
+auto f2 = [&a]() { return a++; };  // OK, 'a' được "bắt" theo tham chiếu
 auto f3 = [v = a + 1]() {
   return v + 1;
 };  // OK, khai báo biến v bằng bộ khởi tạo, có cùng kiểu với a
 
-// Lưu ý, khi sử dụng bắt theo tham chiếu, hãy đảm bảo a chưa bị hủy tại thời điểm được gọi
-auto b = f2();  // f2 lấy giá trị của a từ danh sách bắt, không cần truyền a qua tham số
+// Lưu ý, khi sử dụng bắt theo tham chiếu, hãy đảm bảo a chưa bị hủy tại thời
+// điểm được gọi
+auto b = f2();  // f2 lấy giá trị của a từ danh sách bắt, không cần truyền a qua
+                // tham số
 ```
 
 #### generalized capture (Bắt kèm khởi tạo) (C++14)
@@ -90,27 +92,29 @@ auto f1 = [val = 520]() {
 
 auto f2 = [val = 520LL]() {
   return val;
-};  // OK, định nghĩa val kiểu long long, giá trị khởi tạo 520, kiểu trả về long long
+};  // OK, định nghĩa val kiểu long long, giá trị khởi tạo 520, kiểu trả về long
+    // long
 
 auto f3 = [val = "520"]() {
   return val;
-};  // OK, định nghĩa val kiểu const char*, giá trị khởi tạo "520", kiểu trả về const char*
+};  // OK, định nghĩa val kiểu const char*, giá trị khởi tạo "520", kiểu trả về
+    // const char*
 
 auto f4 = [val = "520"s]() {
   return val;
-};  // OK, từ C++14 trở đi, cần using namespace std; hoặc using namespace std::literals;
-    // định nghĩa val kiểu std::string, giá trị khởi tạo std::string("520"), kiểu trả về
-    // std::string
+};  // OK, từ C++14 trở đi, cần using namespace std; hoặc using namespace
+    // std::literals; định nghĩa val kiểu std::string, giá trị khởi tạo
+    // std::string("520"), kiểu trả về std::string
 
 auto f5 = [val = std::string("520")]() {
   return val;
-};  // OK, định nghĩa val kiểu std::string, giá trị khởi tạo std::string("520"), kiểu trả về
-    // std::string
+};  // OK, định nghĩa val kiểu std::string, giá trị khởi tạo std::string("520"),
+    // kiểu trả về std::string
 
 auto f6 = [val = std::vector<int>(3, 6)]() {
   return val;
-};  // OK, định nghĩa val kiểu std::vector<int>, kích thước 3, các phần tử điền 6, kiểu trả về
-    // std::vector<int>
+};  // OK, định nghĩa val kiểu std::vector<int>, kích thước 3, các phần tử điền
+    // 6, kiểu trả về std::vector<int>
 
 auto f7 = [val = 520]() -> int {
   return val;
@@ -149,7 +153,8 @@ int value = 520;
 
 auto f = [&val = value]() {
   return val;
-};  // OK, định nghĩa val kiểu int&, kiểu trả về int, tương đương int& val = value;
+};  // OK, định nghĩa val kiểu int&, kiểu trả về int, tương đương int& val =
+    // value;
 
 std::cout << f() << '\n';  // Output: 520
 
@@ -180,13 +185,15 @@ int value = 520;
 }
 ```
 
-Xem chi tiết tại [mutable (Đặc tả khả biến)](#mutable-dac-ta-kha-bien).
+Xem chi tiết tại [mutable (Đặc tả khả biến)](#mutable-đặc-tả-khả-biến).
 
 Vòng đời của biến được định nghĩa trong capture đi theo đối tượng tiếp nhận biểu thức Lambda, trong các ví dụ trên là biến $f$, bởi vì bản thân Lambda thực chất là một lớp, mọi nội dung trong capture đều là biến thành viên `private` của lớp này, ví dụ:
 
 ```cpp
 int main() {
-  auto f = [val = 0]() mutable -> int { return ++val; };  // val được khởi tạo và gán giá trị ban đầu
+  auto f = [val = 0]() mutable -> int {
+    return ++val;
+  };  // val được khởi tạo và gán giá trị ban đầu
 
   std::cout << f() << '\n';  // Output: 1
   std::cout << f() << '\n';  // Output: 2
@@ -206,10 +213,10 @@ for (auto i : x) std::cout << i << " ";
 
 Đoạn mã này sẽ in ra kết quả mảng `x` sau khi được sắp xếp từ lớn đến nhỏ.
 
-Vì **parameters (Danh sách tham số)** là tùy chọn, nếu không truyền tham số cho lambda, đồng thời khai báo của nó không chứa [mutable](#mutable-dac-ta-kha-bien) và không có kiểu trả về đặt sau (trailing return type), thì có thể lược bỏ cặp dấu ngoặc đơn rỗng.
+Vì **parameters (Danh sách tham số)** là tùy chọn, nếu không truyền tham số cho lambda, đồng thời khai báo của nó không chứa [mutable](#mutable-đặc-tả-khả-biến) và không có kiểu trả về đặt sau (trailing return type), thì có thể lược bỏ cặp dấu ngoặc đơn rỗng.
 
 ??? note "Tham số khai báo bằng `auto`"
-    Từ **C++14** trở đi, nếu tham số sử dụng `auto` để khai báo kiểu, thì sẽ tạo ra một [biểu thức Lambda tổng quát](#lambda-tong-quat-c14).
+    Từ **C++14** trở đi, nếu tham số sử dụng `auto` để khai báo kiểu, thì sẽ tạo ra một [biểu thức Lambda tổng quát](#lambda-tổng-quát-c14).
 
 #### Tham số đối tượng tường minh (C++23)
 
@@ -385,10 +392,12 @@ Làm thế nào để giải quyết vấn đề này?
         ```cpp
         int n = 10;
         
-        // Trong danh sách tham số có tham số kiểu auto, khi đó hàm operator() trong lớp Lambda này
-        // sẽ được định nghĩa là hàm mẫu (function template), hàm mẫu có thể được khởi tạo thực thể (instantiate) sau khi được gọi
+        // Trong danh sách tham số có tham số kiểu auto, khi đó hàm operator() trong lớp
+        // Lambda này sẽ được định nghĩa là hàm mẫu (function template), hàm mẫu có thể
+        // được khởi tạo thực thể (instantiate) sau khi được gọi
         auto dfs = [&](auto& self,
-                       int i) -> void  // [&] chỉ bắt các biến được sử dụng, nên sẽ không bắt auto dfs
+                       int i)
+            -> void  // [&] chỉ bắt các biến được sử dụng, nên sẽ không bắt auto dfs
         {
           if (i == n)
             return;

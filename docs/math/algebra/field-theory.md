@@ -153,7 +153,7 @@ Những thảo luận này gợi mở các định nghĩa sau:
     1.  $\sqrt 2$ là phần tử đại số trên $\mathbf Q$, đa thức tối tiểu là $x^2-2$.
     2.  $\sqrt 2$ là phần tử đại số trên $\mathbf R$, đa thức tối tiểu là $x-\sqrt 2$.
     3.  $\pi$ là phần tử siêu việt trên $\mathbf Q$.
-    4.  Tổng quát hơn, phần tử đại số trên $\mathbf Q$ được gọi là **số đại số** (algebraic number), còn phần tử siêu việt được gọi là **số siêu việt** (transcendental number). Đặc biệt, nếu đa thức tối tiểu của một số đại số là đa thức hệ số nguyên, nó được gọi là **số nguyên đại số** (algebraic integer). Toàn bộ các số nguyên đại số trong một mở rộng đại số tạo thành một vành. Ví dụ, các số nguyên đại số trong trường bậc hai $\mathbf Q(\sqrt{D})$ tạo thành vành số nguyên bậc hai $\mathbf Z[\omega]$. Ý nghĩa ký hiệu ở đây xem tại trang [Vành số nguyên bậc hai](./ring-theory.md#例子二次整数环).
+    4.  Tổng quát hơn, phần tử đại số trên $\mathbf Q$ được gọi là **số đại số** (algebraic number), còn phần tử siêu việt được gọi là **số siêu việt** (transcendental number). Đặc biệt, nếu đa thức tối tiểu của một số đại số là đa thức hệ số nguyên, nó được gọi là **số nguyên đại số** (algebraic integer). Toàn bộ các số nguyên đại số trong một mở rộng đại số tạo thành một vành. Ví dụ, các số nguyên đại số trong trường bậc hai $\mathbf Q(\sqrt{D})$ tạo thành vành số nguyên bậc hai $\mathbf Z[\omega]$. Ý nghĩa ký hiệu ở đây xem tại trang [Vành số nguyên bậc hai](./ring-theory.md#ví-dụ-vành-số-nguyên-bậc-hai).
 
 ???+ abstract "Mở rộng đại số và mở rộng siêu việt"
     Đối với mở rộng $E/F$, nếu mọi phần tử của trường $E$ đều là phần tử đại số trên $F$, thì trường $E$ được gọi là **mở rộng đại số** (algebraic extension) trên $F$; ngược lại, trường $E$ được gọi là **mở rộng siêu việt** (transcendental extension) trên $F$.
@@ -279,9 +279,9 @@ $$
 
 để hạ bậc đa thức mục tiêu. Hơn nữa, đối với mở rộng bậc thấp, thường có thể tính trực tiếp quy tắc phép toán của các hệ số, sử dụng cách cài đặt tương tự như lớp số phức mà không cần phải tính phép chia lấy dư mỗi lần.
 
-Để xem ví dụ cụ thể về mở rộng đại số đơn, bạn có thể tham khảo phần [Cài đặt tham khảo](#参考实现) của trường hữu hạn ở bên dưới.
+Để xem ví dụ cụ thể về mở rộng đại số đơn, bạn có thể tham khảo phần [Cài đặt tham khảo](#cài-đặt-tham-khảo) của trường hữu hạn ở bên dưới.
 
-Các thuật toán mô tả ở đây trong thực tế đều chỉ xử lý được trường hợp bậc mở rộng tương đối thấp, điều này là đủ cho đại đa số ứng dụng trong lập trình thi đấu. Đối với trường hợp bậc mở rộng cao đến mức trở thành nút thắt cổ chai về độ phức tạp, cần áp dụng các kỹ thuật đa thức thích hợp ([Biến đổi Fourier nhanh](../poly/fft.md), [Biến đổi số học nhanh](../poly/ntt.md), [Chia đa thức lấy dư nhanh](../poly/elementary-func.md#多项式除法--取模), [Thuật toán Euclid cho đa thức](../poly/intro.md#因式分解和欧几里得), v.v.) để tăng tốc tính toán.
+Các thuật toán mô tả ở đây trong thực tế đều chỉ xử lý được trường hợp bậc mở rộng tương đối thấp, điều này là đủ cho đại đa số ứng dụng trong lập trình thi đấu. Đối với trường hợp bậc mở rộng cao đến mức trở thành nút thắt cổ chai về độ phức tạp, cần áp dụng các kỹ thuật đa thức thích hợp ([Biến đổi Fourier nhanh](../poly/fft.md), [Biến đổi số học nhanh](../poly/ntt.md), [Chia đa thức lấy dư nhanh](../poly/elementary-func.md#chia-đa-thức--chia-lấy-dư), [Thuật toán Euclid cho đa thức](../poly/intro.md#phân-tích-nhân-tử-và-thuật-toán-euclid), v.v.) để tăng tốc tính toán.
 
 ### Trường tách
 
@@ -590,7 +590,7 @@ Những tính chất này cho thấy, trọng tâm của việc tính đa thức
 ??? note "Chứng minh"
     Toàn bộ các phần tử khác không của trường hữu hạn chính là $q-1$ nghiệm của đa thức $x^{q-1}-1$, áp dụng định lý Viète là được.
 
-Trong trường nguyên tố $\mathbf F_p$, kết luận về tích của hệ quả này chính là (một phần của) [Định lý Wilson](../number-theory/factorial.md#wilson-定理) trong số học.
+Trong trường nguyên tố $\mathbf F_p$, kết luận về tích của hệ quả này chính là (một phần của) [Định lý Wilson](../number-theory/factorial.md#định-lý-wilson) trong số học.
 
 ### Cấu trúc phép nhân
 
@@ -614,7 +614,7 @@ Nhóm cyclic $\mathbf F_q^\times$ có $\varphi(q-1)$ phần tử sinh, chúng đ
     Mặc dù tên gọi của phần tử nguyên thủy trong mở rộng đơn và phần tử nguyên thủy trong trường hữu hạn giống nhau, hai khái niệm này không giống nhau. Phần tử nguyên thủy trong mở rộng đơn là phần tử sinh của mở rộng đơn tương ứng, còn phần tử nguyên thủy trong trường hữu hạn là phần tử sinh của nhóm nhân tương ứng (với tư cách là nhóm cyclic). Phần tử nguyên thủy của trường hữu hạn với tư cách là mở rộng đơn của trường con nguyên tố của nó, chưa chắc đã là phần tử nguyên thủy của bản thân trường hữu hạn đó. Ví dụ, trong $\mathbf F_{25}\cong\mathbf F_5[x]/(x^2+x+1)$, $\overline x$ là phần tử nguyên thủy của mở rộng trường, nhưng không phải là phần tử nguyên thủy của trường $\mathbf F_{25}$, vì cấp của nó là $3$.
 
 ??? warning "Phần tử nguyên thủy trong $\mathbf F_{q}$ và căn nguyên thủy modulo $q$ cũng không giống nhau"
-    Đối với trường hữu hạn $\mathbf F_{q}$ có đặc số lẻ, luôn tồn tại [căn nguyên thủy](./ring-theory.md#应用整数同余类的乘法群) (primitive root) modulo $q$. Tuy nhiên, không nên nhầm lẫn nó với phần tử nguyên thủy (primitive element) trong trường hữu hạn $\mathbf F_{q}$. Mặc dù chúng đều là phần tử sinh của cấu trúc nhân tương ứng khi coi là nhóm cyclic, nhưng $(\mathbf Z/q\mathbf Z)^\times$ và $\mathbf F_q$ không giống nhau trong trường hợp bản thân $q$ không phải là số nguyên tố. Chẳng hạn, cấp của nhóm trước là $\varphi(q)$ còn cấp của nhóm sau là $q-1$, kích thước của hai nhóm nhân này đã không giống nhau.
+    Đối với trường hữu hạn $\mathbf F_{q}$ có đặc số lẻ, luôn tồn tại [căn nguyên thủy](./ring-theory.md#ứng-dụng-nhóm-nhân-các-lớp-đồng-dư-số-nguyên) (primitive root) modulo $q$. Tuy nhiên, không nên nhầm lẫn nó với phần tử nguyên thủy (primitive element) trong trường hữu hạn $\mathbf F_{q}$. Mặc dù chúng đều là phần tử sinh của cấu trúc nhân tương ứng khi coi là nhóm cyclic, nhưng $(\mathbf Z/q\mathbf Z)^\times$ và $\mathbf F_q$ không giống nhau trong trường hợp bản thân $q$ không phải là số nguyên tố. Chẳng hạn, cấp của nhóm trước là $\varphi(q)$ còn cấp của nhóm sau là $q-1$, kích thước của hai nhóm nhân này đã không giống nhau.
 
 Giả sử $\alpha$ là một phần tử nguyên thủy của trường hữu hạn $\mathbf F_q$. Khi đó, với mọi phần tử khác không $x\in\mathbf F_q^\times$ đều tồn tại duy nhất số tự nhiên $k<q-1$ sao cho $x=\alpha^k$; số $k$ này được gọi là **logarit rời rạc** (discrete logarithm) của phần tử $x$ theo cơ số $\alpha$ trên $\mathbf F_q$. Tương tự như trường hợp trên $\mathbf F_p$, độ phức tạp của [thuật toán logarit rời rạc](../number-theory/discrete-logarithm.md) đều tương đối cao.
 
@@ -714,7 +714,7 @@ $$
 \frac1n\sum_{d\mid n}\mu(d)q^{n/d}
 $$
 
-đa thức monic bất khả quy bậc $n$. Đây chính là số lượng vòng cổ phi tuần hoàn độ dài $n$ có thể xâu từ các hạt có $q$ màu khi không tính phép xoay ([Chứng minh](../combinatorics/polya.md#循环群)), nên còn được gọi là đa thức vòng cổ (necklace polynomial).
+đa thức monic bất khả quy bậc $n$. Đây chính là số lượng vòng cổ phi tuần hoàn độ dài $n$ có thể string từ các hạt có $q$ màu khi không tính phép xoay ([Chứng minh](../combinatorics/polya.md#nhóm-cyclic)), nên còn được gọi là đa thức vòng cổ (necklace polynomial).
 
 ???+ note "Định lý"
     Trên trường hữu hạn $\mathbf F_q$ tồn tại đa thức bất khả quy với bậc tùy ý.
@@ -733,14 +733,14 @@ Mặc dù đa thức bất khả quy rất quan trọng đối với việc cài
 
 ### Cài đặt tham khảo
 
-Phần này cung cấp một cài đặt ngây thơ cho trường hữu hạn, chỉ mang tính chất tham khảo. Trong code có cài đặt phương pháp sinh ngẫu nhiên đa thức bất khả quy.
+Phần này cung cấp một cài đặt naive cho trường hữu hạn, chỉ mang tính chất tham khảo. Trong code có cài đặt phương pháp sinh ngẫu nhiên đa thức bất khả quy.
 
 ??? example "Cài đặt tham khảo"
     ```cpp
     --8<-- "docs/math/code/finite-field/finite-field_1.cpp"
     ```
 
-Trong mật mã học, loại được sử dụng nhiều nhất là trường hữu hạn có đặc số $2$. Đối với loại trường hữu hạn này, có thể lưu trữ các phần tử trong trường dưới dạng xâu nhị phân 01, và dùng các phép toán thao tác bit để cài đặt các phép toán trong trường.
+Trong mật mã học, loại được sử dụng nhiều nhất là trường hữu hạn có đặc số $2$. Đối với loại trường hữu hạn này, có thể lưu trữ các phần tử trong trường dưới dạng string nhị phân 01, và dùng các phép toán thao tác bit để cài đặt các phép toán trong trường.
 
 ## Ứng dụng
 
@@ -770,7 +770,7 @@ Phương pháp tính dãy số Fibonacci đương nhiên có thể mở rộng s
 
 ### Mở rộng sang «mở rộng» trên vành
 
-Như đã chỉ ra ở phần trước, mở rộng trường có nhiều hạn chế. Đối với việc tính dãy số Fibonacci, nếu chỉ dùng phương pháp trường mở rộng thì chỉ giải được trường hợp modulo $p$ là số nguyên tố và $5$ không phải là thặng dư bậc hai của $p$. Tuy nhiên cần chú ý rằng, lập luận trong phần [Mở rộng đại số](#代数扩张) chỉ ra rằng, nếu không yêu cầu thực hiện phép chia trong cấu trúc sau khi mở rộng, thì có thể thực hiện mở rộng đối với vành[^ring-extension]. Phần này lấy việc tính dãy số Fibonacci theo modulo $m$ bất kỳ làm ví dụ để thảo luận ngắn gọn về phương pháp này. Các tình huống phổ biến khác không liên quan đến quá nhiều phép chia, bao gồm tính định thức, biến đổi Fourier nhanh, v.v., khi cần thiết đều có thể thử áp dụng phương pháp này.
+Như đã chỉ ra ở phần trước, mở rộng trường có nhiều hạn chế. Đối với việc tính dãy số Fibonacci, nếu chỉ dùng phương pháp trường mở rộng thì chỉ giải được trường hợp modulo $p$ là số nguyên tố và $5$ không phải là thặng dư bậc hai của $p$. Tuy nhiên cần chú ý rằng, lập luận trong phần [Mở rộng đại số](#mở-rộng-đại-số) chỉ ra rằng, nếu không yêu cầu thực hiện phép chia trong cấu trúc sau khi mở rộng, thì có thể thực hiện mở rộng đối với vành[^ring-extension]. Phần này lấy việc tính dãy số Fibonacci theo modulo $m$ bất kỳ làm ví dụ để thảo luận ngắn gọn về phương pháp này. Các tình huống phổ biến khác không liên quan đến quá nhiều phép chia, bao gồm tính định thức, biến đổi Fourier nhanh, v.v., khi cần thiết đều có thể thử áp dụng phương pháp này.
 
 Giả sử $m$ là số nguyên dương bất kỳ, $f(n)$ là số hạng thứ $n$ của dãy số Fibonacci. Bài toán là cần tính giá trị của $f(n)\bmod m$. Về nguyên tắc, cần thực hiện tính toán trên $\mathbf Z/m\mathbf Z$. Tuy nhiên, như đã chỉ ra ở phần trên, dưới các modulo khác nhau, tính khả quy và việc có nghiệm bội hay không của đa thức $x^2-x-1$ không giống nhau, nên công thức tổng quát của dãy Fibonacci có thể khác nhau rất xa. Hơn nữa, nếu bản thân $\mathbf Z/m\mathbf Z$ không phải là trường, thì các phần tử sau khi mở rộng cũng thường không có nghịch đảo hợp lệ (chẳng hạn khi modulo $5$, mẫu số $\sqrt 5$ bằng không luôn). Mặc dù có nhiều vấn đề như vậy, nhưng thực chất dưới điều kiện các hệ số lấy modulo $m$, chỉ cần tính số hạng tự do của phần dư
 
@@ -798,7 +798,7 @@ Trong trường hợp tổng quát, nếu một biểu thức nào đó có th�
 
 ### Thuật toán Cipolla
 
-Đây là ví dụ điển hình của việc sử dụng trường mở rộng của trường hữu hạn để tính toán. Đối với thặng dư bậc hai $a$ modulo $p\neq 2$, cần tìm căn bậc hai của nó, tức là $x$ sao cho $x^2\equiv a\pmod p$. Mặc dù đây là bài toán trên $\mathbf F_p$, nhưng [Thuật toán Cipolla](../number-theory/quad-residue.md#cipolla-算法) thực hiện tính toán trên trường hữu hạn $\mathbf F_{p^2}$. Phần này giải thích thuật toán này bằng ngôn ngữ lý thuyết trường. Chứng minh bằng số học sơ cấp có thể tham khảo liên kết đã cho.
+Đây là ví dụ điển hình của việc sử dụng trường mở rộng của trường hữu hạn để tính toán. Đối với thặng dư bậc hai $a$ modulo $p\neq 2$, cần tìm căn bậc hai của nó, tức là $x$ sao cho $x^2\equiv a\pmod p$. Mặc dù đây là bài toán trên $\mathbf F_p$, nhưng [Thuật toán Cipolla](../number-theory/quad-residue.md#thuật-toán-cipolla) thực hiện tính toán trên trường hữu hạn $\mathbf F_{p^2}$. Phần này giải thích thuật toán này bằng ngôn ngữ lý thuyết trường. Chứng minh bằng số học sơ cấp có thể tham khảo liên kết đã cho.
 
 Cụ thể, thuật toán Cipolla trước tiên chọn $r$ sao cho $r^2-a$ là bất thặng dư bậc hai modulo $p$, điều này có nghĩa là $x^2-(r^2-a)$ là đa thức bất khả quy. Do đó, đặt $u=r^2-a$, có thể xét trường mở rộng $\mathbf F_p(\sqrt u)$. Vì tự đồng cấu Frobenius chỉ có thể ánh xạ phần tử tới phần tử liên hợp của nó, mà phần tử liên hợp như vậy trong mở rộng bậc hai là duy nhất, tức có $(r-\sqrt u)^p=r+\sqrt u$. Do đó, $(r-\sqrt u)^{p+1}=(r+\sqrt u)(r-\sqrt u)=r^2-u=a$. Vì vậy, để xác định căn bậc hai, chỉ cần tính $(r-\sqrt u)^{(p+1)/2}$ là xong. Giá trị này tất yếu nằm trong $\mathbf F_p$, vì trường tách của $x^2-a$ chính là bản thân $\mathbf F_p$.
 
@@ -836,7 +836,7 @@ Cuối cùng, liệt kê một số bài toán áp dụng trực tiếp nội du
 
 [^polynomial-universal]: Nói một cách chặt chẽ, ở đây chỉ [tính chất phổ dụng](https://en.wikipedia.org/wiki/Polynomial_ring#Polynomial_evaluation) (universal property) của vành đa thức $R[x]$.
 
-[^multi-poly-ring]: Vành đa thức ở đây có vô hạn bất định. Để định nghĩa một vành đa thức như vậy, trước tiên cần định nghĩa đơn thức. Giả sử tập hợp các bất định là $X$, khi đó đơn thức trên nó là toàn bộ các hàm $\alpha:X\rightarrow\mathbf N$ chỉ nhận giá trị khác không tại hữu hạn bất định, có thể ký hiệu là $x_{i_1}^{\alpha(i_1)}\cdots x_{i_k}^{\alpha(i_k)}$, trong đó $i_1,\cdots,i_k$ là chỉ số của tất cả các bất định mà $\alpha$ nhận giá trị khác không. Đa thức là tổ hợp tuyến tính của hữu hạn các đơn thức. Chúng trở thành vành dưới phép cộng và phép nhân được định nghĩa tương ứng. Đối với trường hợp hữu hạn bất định, có thể chứng minh định nghĩa này cho kết quả nhất quán với định nghĩa đệ quy trong phần [Vành đa thức nhiều biến](./ring-theory.md#多元多项式环).
+[^multi-poly-ring]: Vành đa thức ở đây có vô hạn bất định. Để định nghĩa một vành đa thức như vậy, trước tiên cần định nghĩa đơn thức. Giả sử tập hợp các bất định là $X$, khi đó đơn thức trên nó là toàn bộ các hàm $\alpha:X\rightarrow\mathbf N$ chỉ nhận giá trị khác không tại hữu hạn bất định, có thể ký hiệu là $x_{i_1}^{\alpha(i_1)}\cdots x_{i_k}^{\alpha(i_k)}$, trong đó $i_1,\cdots,i_k$ là chỉ số của tất cả các bất định mà $\alpha$ nhận giá trị khác không. Đa thức là tổ hợp tuyến tính của hữu hạn các đơn thức. Chúng trở thành vành dưới phép cộng và phép nhân được định nghĩa tương ứng. Đối với trường hợp hữu hạn bất định, có thể chứng minh định nghĩa này cho kết quả nhất quán với định nghĩa đệ quy trong phần [Vành đa thức nhiều biến](./ring-theory.md#vành-đa-thức-nhiều-biến).
 
 [^fundamental-algebra]: Mặc dù tên gọi là Định lý cơ bản của Đại số, kết luận này không phải là thuần túy đại số, điều này là do việc xây dựng trường số thực cần thông qua cấu trúc tôpô.
 

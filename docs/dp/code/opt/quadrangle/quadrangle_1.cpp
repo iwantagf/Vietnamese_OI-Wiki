@@ -13,9 +13,11 @@ double f(int i, int j) { return a[i] + sqrtl(j - i); }
 void work() {
   all.clear();
   for (int i = 0; i < n; ++i) {
-    if (q.size() && r.front() < i) all.pop_front();  // Loại phần tử ở đầu hàng đợi
+    if (q.size() && r.front() < i)
+      all.pop_front();  // Loại phần tử ở đầu hàng đợi
     if (q.size()) l.front() = i;
-    for (; q.size() && f(q.back(), l.back()) <= f(i, l.back());)  // Loại phần tử ở cuối hàng đợi
+    for (; q.size() && f(q.back(), l.back()) <=
+                           f(i, l.back());)  // Loại phần tử ở cuối hàng đợi
       all.pop_back();
     if (q.empty())  // Thêm vào hàng đợi
       q.emplace_back(i), l.emplace_back(i), r.emplace_back(n);

@@ -39,7 +39,8 @@ void simulateAnneal() {
 
 int main() {
   std::cin.tie(nullptr)->sync_with_stdio(false);
-  srand(0);  // Lưu ý, trong thực tế không nên sử dụng hạt giống ngẫu nhiên cố định.
+  srand(0);  // Lưu ý, trong thực tế không nên sử dụng hạt giống ngẫu nhiên cố
+             // định.
   std::cin >> n;
   for (int i = 1; i <= n; ++i) {
     std::cin >> x[i] >> y[i] >> w[i];

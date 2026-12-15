@@ -110,16 +110,26 @@ std::bitset<N> dom[N];
 std::vector<int> Dom[N];
 
 void getdom() {
+  std::bitset<N> universe;
+  for (int i = 1; i <= n; ++i) {
+    universe.set(i);
+  }
   dom[1][1] = true;
+  for (int i = 2; i <= n; ++i) {
+    dom[i] = universe;
+  }
   flag = true;
   while (flag) {
     flag = false;
     for (int u : ord) {
-      std::bitset<N> tmp;
-      tmp[u] = true;
+      if (u == 1) {
+        continue;
+      }
+      std::bitset<N> tmp = universe;
       for (int v : pre[u]) {
         tmp &= dom[v];
       }
+      tmp[u] = true;
       if (tmp != dom[u]) {
         dom[u] = tmp;
         flag = true;
@@ -194,14 +204,16 @@ DAG có một tính chất: khi giải theo thứ tự Topo, lời giải tìm �
 
 Tiếp theo là điều kiện cần. Nếu $\exists w\in pre(u)$ sao cho $v$ không chi phối $w$, thì chắc chắn có một đường đi không qua $v$ dạng $s \rightarrow \cdots \rightarrow w \rightarrow \cdots \rightarrow u$, do đó $v$ không chi phối $u$.
 
-Ta nhận thấy đỉnh chi phối của $u$ chắc chắn là tổ tiên chung của tất cả các đỉnh tiền nhiệm của nó trên cây chi phối, vậy rõ ràng đỉnh chi phối trực tiếp của $u$ chính là LCA của tất cả các đỉnh tiền nhiệm trên cây chi phối. Xét việc dùng Nâng nhị phân (Binary Lifting) để tìm LCA có thể hỗ trợ thêm từng đỉnh một, thuật toán trên rõ ràng là khả thi.
+Ta nhận thấy đỉnh chi phối của $u$ chắc chắn là tổ tiên chung của tất cả các đỉnh tiền nhiệm của nó trên cây chi phối, vậy rõ ràng đỉnh chi phối trực tiếp của $u$ chính là LCA của tất cả các đỉnh tiền nhiệm trên cây chi phối. Xét việc dùng Binary Lifting để tìm LCA có thể hỗ trợ thêm từng đỉnh một, thuật toán trên rõ ràng là khả thi.
 
 Dưới đây là cài đặt tham khảo:
 
 ```cpp
 std::stack<int> sta;
-std::vector<int> e[N], g[N], tree[N];  // g là đồ thị đảo của đồ thị gốc, tree là cây chi phối
-int n, s, in[N], tpn[N], dep[N], idom[N];  // n là tổng số đỉnh, s là đỉnh bắt đầu, in là bậc vào
+std::vector<int> e[N], g[N],
+    tree[N];  // g là đồ thị đảo của đồ thị gốc, tree là cây chi phối
+int n, s, in[N], tpn[N], dep[N],
+    idom[N];  // n là tổng số đỉnh, s là đỉnh bắt đầu, in là bậc vào
 int fth[N][17];
 
 void topo(int s) {

@@ -78,7 +78,7 @@ Lấy cách thứ hai để tính $h(p^c)$ làm ví dụ để phân tích. Có 
 
 ## Bài tập ví dụ
 
-### [Luogu P5325 [Mẫu] Sàng Min\_25](https://www.luogu.com.cn/problem/P5325)
+### [Luogu P5325 \[Mẫu\] Sàng Min\_25](https://www.luogu.com.cn/problem/P5325)
 
 **Đề bài**: Cho hàm nhân tính $f(p^k) = p^k(p^k-1)$, hãy tính $\sum_{i=1}^{n} f(i)$.
 

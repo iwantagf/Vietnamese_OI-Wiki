@@ -1,6 +1,6 @@
 author: Ir1d, sshwy, Enter-tainer, H-J-Granger, ouuan, GavinZhengOI, hsfzLZH1, xyf007
 
-Bài toán [Giá trị nhỏ thứ k trên đoạn tĩnh (POJ 2104 K-th Number)](http://poj.org/problem?id=2104) có thể được giải quyết bằng [cây phân đoạn theo giá trị](./persistent-seg.md) trong độ phức tạp thời gian $O(n\log n)$.
+Bài toán [Giá trị nhỏ thứ k trên đoạn tĩnh (POJ 2104 K-th Number)](http://poj.org/problem?id=2104) có thể được giải quyết bằng [Segment Tree theo giá trị](./persistent-seg.md) trong độ phức tạp thời gian $O(n\log n)$.
 
 Vậy nếu đoạn trở thành động thì sao? Tức là, nếu còn yêu cầu hỗ trợ một thao tác nữa: cập nhật giá trị tại một vị trí đơn lẻ, thì phải làm thế nào?
 
@@ -19,15 +19,15 @@ Vậy nếu đoạn trở thành động thì sao? Tức là, nếu còn yêu c�
     -   `Q l r k` biểu thị truy vấn số nhỏ thứ $k$ trong đoạn chỉ số $[l,r]$
     -   `C x y` biểu thị đổi $a_x$ thành $y$
 
-Nếu sử dụng phương pháp [cây phân đoạn lồng cây cân bằng](./balanced-in-seg.md), ta sẽ duy trì một cây cân bằng cho đoạn mà mỗi nút trên cây phân đoạn biểu diễn, sau đó dùng tìm kiếm nhị phân để tìm giá trị nhỏ thứ $k$. Vì mỗi thao tác truy vấn đều phải phủ nhiều đoạn, tức là có nhiều nút, nhưng cây cân bằng không thể tìm kiếm nhiều giá trị cùng lúc, nên độ phức tạp thời gian là $O(n\log^3 n)$, không phải là tối ưu.
+Nếu sử dụng phương pháp [Segment Tree lồng cây cân bằng](./balanced-in-seg.md), ta sẽ duy trì một cây cân bằng cho đoạn mà mỗi nút trên Segment Tree biểu diễn, sau đó dùng tìm kiếm nhị phân để tìm giá trị nhỏ thứ $k$. Vì mỗi thao tác truy vấn đều phải phủ nhiều đoạn, tức là có nhiều nút, nhưng cây cân bằng không thể tìm kiếm nhiều giá trị cùng lúc, nên độ phức tạp thời gian là $O(n\log^3 n)$, không phải là tối ưu.
 
-Ý tưởng tối ưu là kết hợp hai thao tác: chặt nhị phân kết quả và truy vấn số lượng phần tử nhỏ hơn một giá trị, sử dụng **cây phân đoạn lồng cây phân đoạn theo giá trị cấp phát động**. Do cấu trúc của tất cả các cây phân đoạn là giống nhau, ta có thể thực hiện tìm kiếm nhị phân trên cây phân đoạn đồng thời trên nhiều cây.
+Ý tưởng tối ưu là kết hợp hai thao tác: chặt nhị phân kết quả và truy vấn số lượng phần tử nhỏ hơn một giá trị, sử dụng **Segment Tree lồng Segment Tree theo giá trị cấp phát động**. Do cấu trúc của tất cả các Segment Tree là giống nhau, ta có thể thực hiện tìm kiếm nhị phân trên Segment Tree đồng thời trên nhiều cây.
 
-Khi sửa đổi, trước tiên nhảy từ trên xuống dưới trên cây phân đoạn đến điểm bị sửa đổi, xóa giá trị cũ trong các cây phân đoạn theo giá trị cấp phát động mà các nút dọc đường đi trỏ tới, sau đó chèn giá trị mới vào. Cần đi qua $O(\log n)$ nút trên cây phân đoạn, mỗi thao tác sửa đổi trên cây phân đoạn theo giá trị cấp phát động tốn $O(\log n)$, vì vậy độ phức tạp thời gian của thao tác sửa đổi là $O(\log^2 n)$.
+Khi sửa đổi, trước tiên nhảy từ trên xuống dưới trên Segment Tree đến điểm bị sửa đổi, xóa giá trị cũ trong các Segment Tree theo giá trị cấp phát động mà các nút dọc đường đi trỏ tới, sau đó chèn giá trị mới vào. Cần đi qua $O(\log n)$ nút trên Segment Tree, mỗi thao tác sửa đổi trên Segment Tree theo giá trị cấp phát động tốn $O(\log n)$, vì vậy độ phức tạp thời gian của thao tác sửa đổi là $O(\log^2 n)$.
 
-Khi truy vấn kết quả, trước tiên lấy ra tất cả các nút trên cây phân đoạn phủ đoạn đó, sau đó dùng phương pháp tương tự như bài toán giá trị nhỏ thứ $k$ trên đoạn tĩnh, cho tất cả các nút này cùng nhảy sang con trái hoặc con phải. Nếu tổng các giá trị lưu ở con trái của tất cả các nút này lớn hơn hoặc bằng $k$, thì nhảy sang trái, ngược lại nhảy sang phải. Vì chỉ có thể phủ tối đa $O(\log n)$ nút, nên mỗi lần chỉ có tối đa bấy nhiêu nút nhảy xuống, độ phức tạp thời gian là $O(\log^2 n)$.
+Khi truy vấn kết quả, trước tiên lấy ra tất cả các nút trên Segment Tree phủ đoạn đó, sau đó dùng phương pháp tương tự như bài toán giá trị nhỏ thứ $k$ trên đoạn tĩnh, cho tất cả các nút này cùng nhảy sang con trái hoặc con phải. Nếu tổng các giá trị lưu ở con trái của tất cả các nút này lớn hơn hoặc bằng $k$, thì nhảy sang trái, ngược lại nhảy sang phải. Vì chỉ có thể phủ tối đa $O(\log n)$ nút, nên mỗi lần chỉ có tối đa bấy nhiêu nút nhảy xuống, độ phức tạp thời gian là $O(\log^2 n)$.
 
-Do hằng số của cây phân đoạn khá lớn, trong cài đặt thực tế người ta thường dùng **cây chỉ số nhị phân (Fenwick Tree / BIT)** có hằng số nhỏ hơn và thuận tiện hơn cho việc xử lý mảng cộng dồn. Ngoài ra độ phức tạp không gian là $O(n\log^2 n)$, khi sử dụng cần **chú ý giới hạn bộ nhớ**.
+Do hằng số của Segment Tree khá lớn, trong cài đặt thực tế người ta thường dùng **Fenwick Tree (BIT)** có hằng số nhỏ hơn và thuận tiện hơn cho việc xử lý mảng cộng dồn. Ngoài ra độ phức tạp không gian là $O(n\log^2 n)$, khi sử dụng cần **chú ý giới hạn bộ nhớ**.
 
 Dưới đây là một cách cài đặt:
 

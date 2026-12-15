@@ -167,7 +167,7 @@ Vấn đề nằm ở chỗ sử dụng cấu trúc dữ liệu nào để lưu 
 
 #### Lưu trữ trực tiếp
 
-Cách đơn giản nhất tất nhiên là lưu trực tiếp từng phần tử $t$ trong hệ đại diện lớp kề $T$. Một hoán vị đơn lẻ được lưu dưới dạng [ký hiệu một dòng](../permutation.md#单行记号) cần không gian đúng bằng $n$, nên độ phức tạp không gian để lưu hệ đại diện lớp kề theo cách này là $O(|T|n)$. Ưu điểm của cách làm này là độ phức tạp thời gian để truy cập một phần tử đại diện lớp kề đơn lẻ là $O(1)$, đổi lại độ phức tạp thời gian để tính toán các phần tử đại diện lớp kề này lần đầu là $O(|T|n)$.
+Cách đơn giản nhất tất nhiên là lưu trực tiếp từng phần tử $t$ trong hệ đại diện lớp kề $T$. Một hoán vị đơn lẻ được lưu dưới dạng [ký hiệu một dòng](../permutation.md#ký-hiệu-một-dòng) cần không gian đúng bằng $n$, nên độ phức tạp không gian để lưu hệ đại diện lớp kề theo cách này là $O(|T|n)$. Ưu điểm của cách làm này là độ phức tạp thời gian để truy cập một phần tử đại diện lớp kề đơn lẻ là $O(1)$, đổi lại độ phức tạp thời gian để tính toán các phần tử đại diện lớp kề này lần đầu là $O(|T|n)$.
 
 #### Cây Schreier
 
@@ -250,7 +250,7 @@ $$
 
 phần tử. Trong trường hợp tổng quát, cận trên này là chặt[^upper-bound]. Tuy nhiên, đối với các nhóm hữu hạn thực tế cần xử lý, cận trên này khá lỏng lẻo: phần lớn các phần tử sinh Schreier mới thu được đều trùng lặp với các phần tử sinh trước đó, hoặc có thể được hợp thành từ các phần tử sinh trước đó.
 
-Vì quy trình cơ bản của thuật toán Schreier–Sims có thể cài đặt bằng cách gọi đệ quy thuật toán tính quỹ đạo và nhóm ổn định hóa nói trên, nên thực ra đến đây ta đã có một cách cài đặt ngây thơ của thuật toán Schreier–Sims. Tuy nhiên, nếu không tiến hành sàng lọc, kích thước của các phần tử sinh Schreier sẽ tăng theo cấp số nhân: áp dụng liên tiếp $|S^{(i)}|=O(|S^{(i-1)}||T_i|)$ ta thấy kích thước tập sinh của nhóm ổn định hóa trong cùng sẽ đạt tới $O(|S||G|)$. Điều này rõ ràng kém hiệu quả một cách phi lý, bởi nhóm ổn định hóa trong cùng chỉ là $\{e\}$.
+Vì quy trình cơ bản của thuật toán Schreier–Sims có thể cài đặt bằng cách gọi đệ quy thuật toán tính quỹ đạo và nhóm ổn định hóa nói trên, nên thực ra đến đây ta đã có một cách cài đặt naive của thuật toán Schreier–Sims. Tuy nhiên, nếu không tiến hành sàng lọc, kích thước của các phần tử sinh Schreier sẽ tăng theo cấp số nhân: áp dụng liên tiếp $|S^{(i)}|=O(|S^{(i-1)}||T_i|)$ ta thấy kích thước tập sinh của nhóm ổn định hóa trong cùng sẽ đạt tới $O(|S||G|)$. Điều này rõ ràng kém hiệu quả một cách phi lý, bởi nhóm ổn định hóa trong cùng chỉ là $\{e\}$.
 
 Công trình của Sims đã đưa ra phương pháp giới hạn tốc độ tăng kích thước của các phần tử sinh Schreier, đảm bảo kích thước của tập sinh mạnh $\bar S$ thu được cuối cùng là $O(n^2)$. Nhờ đó có thể tính cơ sở và tập sinh mạnh trong thời gian đa thức.
 
@@ -260,7 +260,7 @@ Công trình của Sims đã đưa ra phương pháp giới hạn tốc độ t�
 
 ### Sàng lọc
 
-Tối ưu cốt lõi của thuật toán Schreier–Sims đối với thuật toán ngây thơ ở trên rất súc tích: nó yêu cầu trước khi thêm bất kỳ phần tử sinh Schreier nào vào tập sinh của nhóm ổn định hóa, phần tử đó đều phải trải qua **sàng lọc** (sifting). Sàng lọc nghĩa là trước tiên kiểm tra xem phần tử sinh Schreier mới đã nằm trong nhóm con được sinh bởi các phần tử sinh hiện có hay chưa, rồi chỉ thêm những phần tử chưa tồn tại. Để làm việc này, chỉ cần sử dụng thuật toán kiểm tra thành viên $\textrm{MembershipTest}(C,h)$ ở phần trước.
+Tối ưu cốt lõi của thuật toán Schreier–Sims đối với thuật toán naive ở trên rất súc tích: nó yêu cầu trước khi thêm bất kỳ phần tử sinh Schreier nào vào tập sinh của nhóm ổn định hóa, phần tử đó đều phải trải qua **sàng lọc** (sifting). Sàng lọc nghĩa là trước tiên kiểm tra xem phần tử sinh Schreier mới đã nằm trong nhóm con được sinh bởi các phần tử sinh hiện có hay chưa, rồi chỉ thêm những phần tử chưa tồn tại. Để làm việc này, chỉ cần sử dụng thuật toán kiểm tra thành viên $\textrm{MembershipTest}(C,h)$ ở phần trước.
 
 Tuy nhiên, điều kiện tiên quyết để làm được điều này là dựa trên các phần tử sinh Schreier đã tạo ra của nhóm hiện tại, ta phải dựng sẵn dãy ổn định hóa (hoặc cơ sở và tập sinh mạnh) cho nhóm do chúng sinh ra. Điều đó có nghĩa là mỗi khi thêm một phần tử sinh Schreier mới vào tập sinh của nhóm ổn định hóa, đều cần cập nhật động dãy ổn định hóa ở các tầng bên trong để phục vụ cho những lần sàng lọc sau. Nhưng mỗi lần chèn một phần tử sinh ở tầng hiện tại có thể tạo ra nhiều phần tử sinh Schreier, từ đó có thể cập nhật cấu trúc bên trong nhiều lần; và mỗi lần cập nhật cấu trúc bên trong lại có thể kéo theo nhiều lần cập nhật ở các cấu trúc sâu hơn nữa.
 

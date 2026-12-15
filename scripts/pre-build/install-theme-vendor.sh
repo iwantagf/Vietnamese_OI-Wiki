@@ -1,24 +1,29 @@
+#!/usr/bin/env bash
+
 set -euo pipefail
 
 VENDOR_DIR="mkdocs-material/material/templates/assets/vendor"
-rm -rf "$VENDOR_DIR"
+# Match the renderer and NewCM font versions in yarn.lock.
+MATHJAX_URL=${MATHJAX_URL:-"https://registry.npmjs.org/mathjax/-/mathjax-4.1.0.tgz"}
+MATHJAX_FONT_URL=${MATHJAX_FONT_URL:-"https://registry.npmjs.org/@mathjax/mathjax-newcm-font/-/mathjax-newcm-font-4.1.0.tgz"}
 
-function _when_error() {
-	echo -e "\nOops! Failed to fetch vendor resources!"
-	if [[ -d "$TEMP_DIR" ]]; then
-		echo "Check the temp directory: $TEMP_DIR"
-	fi
+mkdir -p "$VENDOR_DIR"
+TEMP_DIR="$(mktemp -d "$VENDOR_DIR/.mathjax.XXXXXXXX")"
+trap 'rm -rf -- "$TEMP_DIR"' EXIT
+
+download_package() {
+    local url="$1"
+    local directory="$2"
+    mkdir -p "$directory"
+    curl --fail --silent --show-error --location --retry 2 "$url" |
+        tar -xzf - -C "$directory" --strip-components=1
 }
-trap _when_error ERR
 
-# MathJax (will be removed on production build)
-TEMP_DIR="$(mktemp -d -t "download-mathjax-XXXXXXXX")"
-MATHJAX_URL=${MATHJAX_URL:-"https://registry.npmjs.org/mathjax/-/mathjax-4.0.0.tgz"}
-echo "Downloading MathJax to $TEMP_DIR"
-echo "URL: $MATHJAX_URL"
-curl "$MATHJAX_URL" | tar -C "$TEMP_DIR" -xzf -
-FILE_TARGET_PATH="$VENDOR_DIR/mathjax"
-FILE_SOURCE_PATH="$TEMP_DIR/package"
-mkdir -p "$(dirname "$FILE_TARGET_PATH")"
-cp -r "$FILE_SOURCE_PATH" "$FILE_TARGET_PATH"
-rm -rf "$TEMP_DIR"
+download_package "$MATHJAX_URL" "$TEMP_DIR/mathjax"
+download_package "$MATHJAX_FONT_URL" "$TEMP_DIR/mathjax/mathjax-newcm-font"
+
+test -s "$TEMP_DIR/mathjax/tex-mml-svg.js"
+test -s "$TEMP_DIR/mathjax/mathjax-newcm-font/svg/dynamic/latin.js"
+
+rm -rf -- "$VENDOR_DIR/mathjax"
+mv -- "$TEMP_DIR/mathjax" "$VENDOR_DIR/mathjax"

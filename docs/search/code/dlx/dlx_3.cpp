@@ -11,7 +11,8 @@ constexpr int e[] = {6, 6, 6, 6, 6, 6, 6,  6, 6, 6, 7, 7, 7, 7, 7, 7, 7,
                      7, 7, 7, 6, 6, 6, 6,  6, 6, 6, 6, 6, 6};
 int ans = -oo, a[10][10], stk[N];
 
-int GetWeight(int row, int col, int num) {  // Tính tích của số với trọng số tương ứng
+int GetWeight(int row, int col,
+              int num) {  // Tính tích của số với trọng số tương ứng
   return num * e[(row - 1) * 9 + (col - 1)];
 }
 

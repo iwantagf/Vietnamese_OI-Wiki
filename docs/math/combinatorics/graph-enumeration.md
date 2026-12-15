@@ -1,10 +1,10 @@
-Trong toán học tổ hợp, đếm đồ thị (Graph Enumeration) là một nhánh nghiên cứu các bài toán đếm số lượng đồ thị thỏa mãn những tính chất nhất định. [Hàm sinh](../poly/intro.md), [Định lý đếm Pólya](./polya.md), [Phương pháp ký hiệu](../poly/symbolic-method.md#%E9%9B%86%E5%90%88%E7%9A%84-cycle-%E6%9E%84%E9%80%A0) và [OEIS](https://oeis.org/) là những công cụ toán học quan trọng nhất khi giải quyết lớp bài toán này. Đếm đồ thị có thể được chia thành hai nhóm bài toán lớn: đồ thị có nhãn và đồ thị không nhãn. Trong đa số trường hợp[^1], phiên bản có nhãn đơn giản hơn phiên bản không nhãn tương ứng, vì vậy chúng ta sẽ khảo sát bài toán đếm có nhãn trước.
+Trong toán học tổ hợp, đếm đồ thị (Graph Enumeration) là một nhánh nghiên cứu các bài toán đếm số lượng đồ thị thỏa mãn những tính chất nhất định. [Hàm sinh](../poly/intro.md), [Định lý đếm Pólya](./polya.md), [Phương pháp ký hiệu](../poly/symbolic-method.md#phép-dựng-cycle-của-tập-hợp) và [OEIS](https://oeis.org/) là những công cụ toán học quan trọng nhất khi giải quyết lớp bài toán này. Đếm đồ thị có thể được chia thành hai nhóm bài toán lớn: đồ thị có nhãn và đồ thị không nhãn. Trong đa số trường hợp[^1], phiên bản có nhãn đơn giản hơn phiên bản không nhãn tương ứng, vì vậy chúng ta sẽ khảo sát bài toán đếm có nhãn trước.
 
 [^1]: Có lẽ cây nhị phân không nhãn là một phản ví dụ; trong trường hợp cấu trúc đơn giản, nhóm hoán vị tương ứng là nhóm đơn vị (Identity Group), khi đó phiên bản có nhãn có thể thu được trực tiếp bằng cách nhân thêm $n!$.
 
 ## Cây có nhãn
 
-Đó chính là công thức Cayley, xem bài viết [Dãy Prüfer](../../graph/prufer.md); chúng ta cũng có thể sử dụng [Định lý ma trận cây Kirchhoff](../../graph/matrix-tree.md) hoặc [Hàm sinh](../poly/intro.md#生成函数) và [Định lý Lagrange](https://codeforces.com/blog/entry/104184) để thu được kết quả này.
+Đó chính là công thức Cayley, xem bài viết [Dãy Prüfer](../../graph/prufer.md); chúng ta cũng có thể sử dụng [Định lý ma trận cây Kirchhoff](../../graph/matrix-tree.md) hoặc [Hàm sinh](../poly/intro.md#hàm-sinh) và [Định lý Lagrange](https://codeforces.com/blog/entry/104184) để thu được kết quả này.
 
 ### Bài tập
 
@@ -60,11 +60,11 @@ H(x) &= \sum_{n=1} \frac{g_n}{(n-1)!} x^n
 \end{align}
 $$
 
-Thay vào đẳng thức trên ta được $CG = H$, sử dụng [Nghịch đảo đa thức](../poly/elementary-func.md#%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%B1%82%E9%80%86) rồi nhân chập để giải ra $C(x)$.
+Thay vào đẳng thức trên ta được $CG = H$, sử dụng [Nghịch đảo đa thức](../poly/elementary-func.md#nghịch-đảo-đa-thức) rồi nhân chập để giải ra $C(x)$.
 
 #### Phương pháp 3: Đa thức exp
 
-Một cách làm khác là sử dụng [ý nghĩa tổ hợp của đa thức exp trong EGF](../poly/egf.md#egf-%E4%B8%AD%E5%A4%9A%E9%A1%B9%E5%BC%8F-exp-%E7%9A%84%E7%BB%84%E5%90%88%E6%84%8F%E4%B9%89). Gọi EGF của dãy đồ thị liên thông có nhãn và đồ thị đơn lần lượt là $C(x)$ và $G(x)$, khi đó chúng có quan hệ sau:
+Một cách làm khác là sử dụng [ý nghĩa tổ hợp của đa thức exp trong EGF](../poly/egf.md#ý-nghĩa-tổ-hợp-của-exp-đa-thức-trong-egf). Gọi EGF của dãy đồ thị liên thông có nhãn và đồ thị đơn lần lượt là $C(x)$ và $G(x)$, khi đó chúng có quan hệ sau:
 
 $$
 \begin{align}
@@ -73,7 +73,7 @@ C(x) &= \ln(G(x))
 \end{align}
 $$
 
-Sử dụng [Logarit đa thức](../poly/elementary-func.md#多项式对数函数--指数函数) để giải ra $C(x)$.
+Sử dụng [Logarit đa thức](../poly/elementary-func.md#hàm-logarit--hàm-mũ-đa-thức) để giải ra $C(x)$.
 
 ## Đồ thị Euler và đồ thị hai phía có nhãn
 
@@ -228,7 +228,7 @@ $$
 
 ## Công thức Riddell
 
-Cách dùng $\exp$ trên EGF như trên đôi khi được gọi là công thức Riddell cho đồ thị có nhãn (Riddell's formula for labeled graphs), còn [biến đổi Euler](../poly/symbolic-method.md#%E9%9B%86%E5%90%88%E7%9A%84-multiset-%E6%9E%84%E9%80%A0) của hàm sinh đôi khi được gọi là công thức Riddell cho đồ thị không nhãn (Riddell's formula for unlabeled graphs). Khái niệm sau xuất hiện sớm nhất trong nghiên cứu của Euler về số phân hoạch; ngoài việc giải quyết các bài toán đếm đồ thị, nó còn xuất hiện trong bài toán cái túi không giới hạn (Unbounded Knapsack).
+Cách dùng $\exp$ trên EGF như trên đôi khi được gọi là công thức Riddell cho đồ thị có nhãn (Riddell's formula for labeled graphs), còn [biến đổi Euler](../poly/symbolic-method.md#phép-dựng-multiset-của-tập-hợp) của hàm sinh đôi khi được gọi là công thức Riddell cho đồ thị không nhãn (Riddell's formula for unlabeled graphs). Khái niệm sau xuất hiện sớm nhất trong nghiên cứu của Euler về số phân hoạch; ngoài việc giải quyết các bài toán đếm đồ thị, nó còn xuất hiện trong bài toán Knapsack không giới hạn (Unbounded Knapsack).
 
 Với dãy số $a_i$ cho trước và OGF tương ứng $A(x)$, định nghĩa biến đổi Euler của $A(x)$ là:
 

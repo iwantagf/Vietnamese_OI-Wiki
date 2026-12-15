@@ -54,7 +54,7 @@ Khi đó, ta chỉ cần tìm giá trị lớn nhất của biểu thức ở v�
 ??? note "Lời giải"
     Bài toán này có thêm ràng buộc mẫu số ít nhất bằng $W$, do đó không thể tiếp tục sử dụng thuật toán tham lam như bài trước.
     
-    Ta có thể nghĩ đến quy hoạch động cái túi 0-1 (0-1 Knapsack). Coi $b_i$ là khối lượng của món đồ thứ $i$ và $a_i-mid\times b_i$ là giá trị của món đồ thứ $i$, khi đó bài toán được quy về bài toán cái túi. Như vậy $dp[n][W]$ chính là giá trị lớn nhất cần tìm.
+    Ta có thể nghĩ đến DP Knapsack 0-1. Coi $b_i$ là khối lượng của món đồ thứ $i$ và $a_i-mid\times b_i$ là giá trị của món đồ thứ $i$, khi đó bài toán được quy về bài toán Knapsack. Như vậy $dp[n][W]$ chính là giá trị lớn nhất cần tìm.
     
     Trong quá trình DP, tổng khối lượng các món đồ có thể vượt quá $W$, lúc này chỉ cần coi như bằng $W$ là được.
 

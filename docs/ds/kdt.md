@@ -186,7 +186,7 @@ Dưới đây là code tham khảo sử dụng nhóm nhị phân.
     Độ phức tạp thời gian trường hợp xấu nhất khi dùng k-D Tree cho một lần truy vấn điểm gần nhất vẫn là $O(n)$, nhưng đây vẫn là một thuật toán ăn điểm rất tốt, xin lưu ý khi sử dụng. Phần giảng giải về truy vấn lân cận ở đây chỉ nhằm tăng cường sự hiểu biết về cấu trúc k-D Tree.
 
 ???+ note "Bài tập ví dụ [Luogu P1429 Cặp điểm gần nhất trên mặt phẳng (Bản nâng cao)](https://www.luogu.com.cn/problem/P1429)"
-    Cho $n$ điểm $(x_i,y_i)$ trên mặt phẳng, hãy tìm [khoảng cách Euclid](../geometry/distance.md#欧氏距离) giữa hai điểm gần nhất trên mặt phẳng.
+    Cho $n$ điểm $(x_i,y_i)$ trên mặt phẳng, hãy tìm [khoảng cách Euclid](../geometry/distance.md#khoảng-cách-euclid) giữa hai điểm gần nhất trên mặt phẳng.
     
     $2\le n\le 200000 , 0\le x_i,y_i\le 10^9$
 

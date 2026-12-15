@@ -2,45 +2,45 @@ Trước khi bắt đầu bài viết, toàn thể thành viên nhóm dự án *
 
 Trang này sẽ liệt kê các quy chuẩn định dạng và phương châm biên tập được khuyến nghị sử dụng trong quá trình viết bài cho **OI Wiki**. Trước khi soạn thảo hoặc chỉnh sửa trang Wiki, vui lòng đọc kỹ các nội dung dưới đây để giúp bạn hoàn thành nội dung với chất lượng cao nhất.
 
-Nếu bạn đã nóng lòng muốn bắt tay vào làm ngay, hãy đọc trước hai mục [Bản tóm tắt (TL;DR)](#ban-tom-tat-tldr) và [Minh họa bằng hình ảnh](#minh-hoa-bang-hinh-anh).
+Nếu bạn đã nóng lòng muốn bắt tay vào làm ngay, hãy đọc trước hai mục [Bản tóm tắt (TL;DR)](#bản-tóm-tắt-tldr) và [Minh họa bằng hình ảnh](#minh-họa-bằng-hình-ảnh).
 
 ??? abstract "Changelog"
     **Lưu ý**: Chỉ ghi nhận các thay đổi liên quan đến viết bài, rà soát, v.v., không ghi nhận các chỉnh sửa nhỏ về định dạng.
     
-    | Thời gian  | Nội dung chính                                                                                                          | Liên kết Issue/Pull Request liên quan                                                                        |
-    | ---------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-    | 2026-11-07 | Bổ sung yêu cầu định dạng cho mục Đọc thêm, làm rõ sự khác biệt với Tài liệu tham khảo và chú thích                     | [#7140](https://github.com/OI-wiki/OI-wiki/pull/7140)                                                        |
-    | 2026-02-22 | Hoàn thiện các quy định liên quan đến sử dụng dấu ngoặc kép                                                             | [#6793](https://github.com/OI-wiki/OI-wiki/pull/6793)                                                        |
-    | 2026-01-07 | Yêu cầu sử dụng dấu chấm toàn giác thay cho dấu chấm câu tiếng Trung                                                    | [#6746](https://github.com/OI-wiki/OI-wiki/pull/6746)                                                        |
-    | 2025-08-10 | Thêm yêu cầu định dạng cho chính sổ tay định dạng;<br>Mã nguồn: Bổ sung yêu cầu liên quan đến đoạn mã (snippet)          | [#6412](https://github.com/OI-wiki/OI-wiki/pull/6412)                                                        |
-    | 2025-08-10 | Thêm mục Changelog và TL;DR                                                                                             | [#6409](https://github.com/OI-wiki/OI-wiki/pull/6409)                                                        |
-    | 2024-10-08 | Mã nguồn: Hoàn thiện yêu cầu định dạng để phù hợp với kiểm thử đa nền tảng                                              | [#5912](https://github.com/OI-wiki/OI-wiki/pull/5912), [#5924](https://github.com/OI-wiki/OI-wiki/pull/5924) |
-    | 2024-03-26 | Khi trích dẫn liên kết bài tập OJ, sử dụng liên kết gốc thay vì liên kết gương (mirror)                                 | [#5482](https://github.com/OI-wiki/OI-wiki/pull/5482)                                                        |
-    | 2023-10-09 | Plugin giao diện: Bổ sung yêu cầu định dạng cho thẻ tab[^note6]                                                         | [#5152](https://github.com/OI-wiki/OI-wiki/pull/5152)                                                        |
-    | 2023-07-23 | Đối với nội dung tải xuống và cài đặt công cụ, yêu cầu trích dẫn tài liệu chính thức                                    | [#5023](https://github.com/OI-wiki/OI-wiki/pull/5023)                                                        |
-    | 2023-04-15 | Bổ sung quy chuẩn sử dụng dấu ngoặc kép                                                                                 | [#4792](https://github.com/OI-wiki/OI-wiki/pull/4792)                                                        |
-    | 2023-03-28 | LaTeX: Bảng ký hiệu toán học                                                                                            | [#4587](https://github.com/OI-wiki/OI-wiki/pull/4587)                                                        |
-    | 2023-03-02 | Bổ sung quy chuẩn sử dụng dấu câu toàn giác/bán giác và dấu nối (dash/hyphen)                                           | [#4726](https://github.com/OI-wiki/OI-wiki/pull/4726)                                                        |
-    | 2022-12-13 | Plugin giao diện: Loại bỏ yêu cầu kiểu đổ bóng cho khung thu gọn lồng nhau                                              | [#4500](https://github.com/OI-wiki/OI-wiki/pull/4500)                                                        |
-    | 2022-08-09 | Khi dẫn liên kết nội bộ tới một mục cụ thể, sử dụng tiêu đề tiếng Trung                                                 | [#4057](https://github.com/OI-wiki/OI-wiki/pull/4057)                                                        |
-    | 2022-06-12 | Hoàn thiện các yêu cầu liên quan đến thay đổi mục lục[^note4]                                                           | [#4043](https://github.com/OI-wiki/OI-wiki/pull/4043)                                                        |
-    | 2021-09-09 | Plugin giao diện: Bổ sung yêu cầu liên quan đến khung thu gọn                                                           | [#3517](https://github.com/OI-wiki/OI-wiki/pull/3517)                                                        |
-    | 2021-09-03 | LaTeX: `\Leftrightarrow` $\to$ `\iff`                                                                                   | [#3499](https://github.com/OI-wiki/OI-wiki/pull/3499)                                                        |
-    | 2021-08-18 | Mã nguồn: Bổ sung yêu cầu định dạng cho mã nguồn bài tập ví dụ                                                          | [#3447](https://github.com/OI-wiki/OI-wiki/pull/3447)                                                        |
-    | 2021-08-12 | Hình ảnh: Ưu tiên sử dụng định dạng APNG cho ảnh động                                                                   | [#3422](https://github.com/OI-wiki/OI-wiki/pull/3422)                                                        |
-    | 2021-06-29 | Hình ảnh: Khuyến nghị nộp kèm tệp nguồn                                                                                 | [#3255](https://github.com/OI-wiki/OI-wiki/pull/3255)                                                        |
-    | 2021-05-29 | Mã nguồn: Bỏ yêu cầu không xuống dòng với dấu ngoặc nhọn, bổ sung yêu cầu về tính dễ đọc                                | [#3197](https://github.com/OI-wiki/OI-wiki/pull/3197)                                                        |
-    | 2021-03-15 | Bảo trì trang: Chuẩn hóa cách thức gộp Pull Request[^note5]                                                             | [#3061](https://github.com/OI-wiki/OI-wiki/pull/3061)                                                        |
-    | 2021-02-01 | LaTeX: `\lt` $\to$ `<`, `\gt` $\to$ `>`                                                                                 | [#2950](https://github.com/OI-wiki/OI-wiki/pull/2950)                                                        |
-    | 2021-01-27 | Khuyến nghị lưu bản sao lưu liên kết ngoài trên [Internet Archive](https://web.archive.org/)                            | [#2918](https://github.com/OI-wiki/OI-wiki/pull/2918)                                                        |
-    | 2020-09-19 | Bảo trì trang: Yêu cầu viết tiêu đề Commit Message và Pull Request[^note4]                                              | [#2744](https://github.com/OI-wiki/OI-wiki/pull/2744)                                                        |
-    | 2020-10-18 | Hình ảnh: Ưu tiên sử dụng định dạng SVG                                                                                 | [#2215](https://github.com/OI-wiki/OI-wiki/pull/2215)                                                        |
-    | 2020-08-05 | LaTeX: Bổ sung yêu cầu định dạng cho biến có nhiều chữ cái                                                              | [#2502](https://github.com/OI-wiki/OI-wiki/pull/2502)                                                        |
-    | 2020-07-28 | LaTeX: Môi trường `cases` không được vượt quá hai cột                                                                   | [#2466](https://github.com/OI-wiki/OI-wiki/pull/2466)                                                        |
-    | 2020-07-24 | LaTeX: `{n \choose m}` $\to$ `\dbinom{n}{m}`                                                                            | [#2442](https://github.com/OI-wiki/OI-wiki/pull/2442)                                                        |
-    | 2020-07-20 | Markdown: Cấm sử dụng cú pháp gạch ngang chữ (strikethrough)                                                            | [#2422](https://github.com/OI-wiki/OI-wiki/pull/2422)                                                        |
+    | Thời gian  | Nội dung chính                                                                                                                   | Liên kết Issue/Pull Request liên quan                                                                        |
+    | ---------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+    | 2026-11-07 | Bổ sung yêu cầu định dạng cho mục Đọc thêm, làm rõ sự khác biệt với Tài liệu tham khảo và chú thích                              | [#7140](https://github.com/OI-wiki/OI-wiki/pull/7140)                                                        |
+    | 2026-02-22 | Hoàn thiện các quy định liên quan đến sử dụng dấu ngoặc kép                                                                      | [#6793](https://github.com/OI-wiki/OI-wiki/pull/6793)                                                        |
+    | 2026-01-07 | Yêu cầu sử dụng dấu chấm toàn giác thay cho dấu chấm câu tiếng Trung                                                             | [#6746](https://github.com/OI-wiki/OI-wiki/pull/6746)                                                        |
+    | 2025-08-10 | Thêm yêu cầu định dạng cho chính sổ tay định dạng;<br>Mã nguồn: Bổ sung yêu cầu liên quan đến đoạn mã (snippet)                  | [#6412](https://github.com/OI-wiki/OI-wiki/pull/6412)                                                        |
+    | 2025-08-10 | Thêm mục Changelog và TL;DR                                                                                                      | [#6409](https://github.com/OI-wiki/OI-wiki/pull/6409)                                                        |
+    | 2024-10-08 | Mã nguồn: Hoàn thiện yêu cầu định dạng để phù hợp với kiểm thử đa nền tảng                                                       | [#5912](https://github.com/OI-wiki/OI-wiki/pull/5912), [#5924](https://github.com/OI-wiki/OI-wiki/pull/5924) |
+    | 2024-03-26 | Khi trích dẫn liên kết bài tập OJ, sử dụng liên kết gốc thay vì liên kết gương (mirror)                                          | [#5482](https://github.com/OI-wiki/OI-wiki/pull/5482)                                                        |
+    | 2023-10-09 | Plugin giao diện: Bổ sung yêu cầu định dạng cho thẻ tab[^note6]                                                                  | [#5152](https://github.com/OI-wiki/OI-wiki/pull/5152)                                                        |
+    | 2023-07-23 | Đối với nội dung tải xuống và cài đặt công cụ, yêu cầu trích dẫn tài liệu chính thức                                             | [#5023](https://github.com/OI-wiki/OI-wiki/pull/5023)                                                        |
+    | 2023-04-15 | Bổ sung quy chuẩn sử dụng dấu ngoặc kép                                                                                          | [#4792](https://github.com/OI-wiki/OI-wiki/pull/4792)                                                        |
+    | 2023-03-28 | LaTeX: Bảng ký hiệu toán học                                                                                                     | [#4587](https://github.com/OI-wiki/OI-wiki/pull/4587)                                                        |
+    | 2023-03-02 | Bổ sung quy chuẩn sử dụng dấu câu toàn giác/bán giác và dấu nối (dash/hyphen)                                                    | [#4726](https://github.com/OI-wiki/OI-wiki/pull/4726)                                                        |
+    | 2022-12-13 | Plugin giao diện: Loại bỏ yêu cầu kiểu đổ bóng cho khung thu gọn lồng nhau                                                       | [#4500](https://github.com/OI-wiki/OI-wiki/pull/4500)                                                        |
+    | 2022-08-09 | Khi dẫn liên kết nội bộ tới một mục cụ thể, sử dụng tiêu đề tiếng Trung                                                          | [#4057](https://github.com/OI-wiki/OI-wiki/pull/4057)                                                        |
+    | 2022-06-12 | Hoàn thiện các yêu cầu liên quan đến thay đổi mục lục[^note4]                                                                    | [#4043](https://github.com/OI-wiki/OI-wiki/pull/4043)                                                        |
+    | 2021-09-09 | Plugin giao diện: Bổ sung yêu cầu liên quan đến khung thu gọn                                                                    | [#3517](https://github.com/OI-wiki/OI-wiki/pull/3517)                                                        |
+    | 2021-09-03 | LaTeX: `\Leftrightarrow` $\to$ `\iff`                                                                                            | [#3499](https://github.com/OI-wiki/OI-wiki/pull/3499)                                                        |
+    | 2021-08-18 | Mã nguồn: Bổ sung yêu cầu định dạng cho mã nguồn bài tập ví dụ                                                                   | [#3447](https://github.com/OI-wiki/OI-wiki/pull/3447)                                                        |
+    | 2021-08-12 | Hình ảnh: Ưu tiên sử dụng định dạng APNG cho ảnh động                                                                            | [#3422](https://github.com/OI-wiki/OI-wiki/pull/3422)                                                        |
+    | 2021-06-29 | Hình ảnh: Khuyến nghị nộp kèm tệp nguồn                                                                                          | [#3255](https://github.com/OI-wiki/OI-wiki/pull/3255)                                                        |
+    | 2021-05-29 | Mã nguồn: Bỏ yêu cầu không xuống dòng với dấu ngoặc nhọn, bổ sung yêu cầu về tính dễ đọc                                         | [#3197](https://github.com/OI-wiki/OI-wiki/pull/3197)                                                        |
+    | 2021-03-15 | Bảo trì trang: Chuẩn hóa cách thức gộp Pull Request[^note5]                                                                      | [#3061](https://github.com/OI-wiki/OI-wiki/pull/3061)                                                        |
+    | 2021-02-01 | LaTeX: `\lt` $\to$ `<`, `\gt` $\to$ `>`                                                                                          | [#2950](https://github.com/OI-wiki/OI-wiki/pull/2950)                                                        |
+    | 2021-01-27 | Khuyến nghị lưu bản sao lưu liên kết ngoài trên [Internet Archive](https://web.archive.org/)                                     | [#2918](https://github.com/OI-wiki/OI-wiki/pull/2918)                                                        |
+    | 2020-09-19 | Bảo trì trang: Yêu cầu viết tiêu đề Commit Message và Pull Request[^note4]                                                       | [#2744](https://github.com/OI-wiki/OI-wiki/pull/2744)                                                        |
+    | 2020-10-18 | Hình ảnh: Ưu tiên sử dụng định dạng SVG                                                                                          | [#2215](https://github.com/OI-wiki/OI-wiki/pull/2215)                                                        |
+    | 2020-08-05 | LaTeX: Bổ sung yêu cầu định dạng cho biến có nhiều chữ cái                                                                       | [#2502](https://github.com/OI-wiki/OI-wiki/pull/2502)                                                        |
+    | 2020-07-28 | LaTeX: Môi trường `cases` không được vượt quá hai cột                                                                            | [#2466](https://github.com/OI-wiki/OI-wiki/pull/2466)                                                        |
+    | 2020-07-24 | LaTeX: `{n \choose m}` $\to$ `\dbinom{n}{m}`                                                                                     | [#2442](https://github.com/OI-wiki/OI-wiki/pull/2442)                                                        |
+    | 2020-07-20 | Markdown: Cấm sử dụng cú pháp gạch ngang chữ (strikethrough)                                                                     | [#2422](https://github.com/OI-wiki/OI-wiki/pull/2422)                                                        |
     | 2020-07-19 | Plugin giao diện: Yêu cầu giữ khoảng trắng thụt lề ở dòng trống trong khung thu gọn[^note3];<br>LaTeX: Bổ sung yêu cầu công thức | [#2412](https://github.com/OI-wiki/OI-wiki/pull/2412)                                                        |
-    | 2020-07-11 | Phiên bản đầu tiên                                                                                                      | [#2350](https://github.com/OI-wiki/OI-wiki/pull/2350)                                                        |
+    | 2020-07-11 | Phiên bản đầu tiên                                                                                                               | [#2350](https://github.com/OI-wiki/OI-wiki/pull/2350)                                                        |
 
 ## Bản tóm tắt (TL;DR)
 
@@ -114,8 +114,8 @@ Nếu bạn đã nóng lòng muốn bắt tay vào làm ngay, hãy đọc trư�
 ## Yêu cầu định dạng đối với tài liệu này
 
 -   <span id="FREQ-1">FREQ-1</span>: Khi sửa đổi các mục của sổ tay định dạng cần đồng thời bổ sung Changelog. Nếu chỉ sửa lỗi định dạng nhỏ thì không cần bổ sung Changelog.
--   <span id="FREQ-2">FREQ-2</span>: Ngoại trừ mục [Bản tóm tắt (TL;DR)](#ban-tom-tat-tldr), các mục trong sổ tay định dạng đều cần có mã số không trùng lặp, khớp với biểu thức chính quy `(?<category>[A-Z]{4})-(?<id>[1-9][0-9]*(?:\.[1-9][0-9]*)*)`, trong đó `category` cần mang ý nghĩa trực quan. Văn bản giải thích không cần mã số.
--   <span id="FREQ-3">FREQ-3</span>: Các mục trong [Bản tóm tắt (TL;DR)](#ban-tom-tat-tldr) phải xuất phát từ nội dung các chương khác trong sổ tay định dạng, và ở cuối mục cần trích dẫn mã số mục tương ứng.
+-   <span id="FREQ-2">FREQ-2</span>: Ngoại trừ mục [Bản tóm tắt (TL;DR)](#bản-tóm-tắt-tldr), các mục trong sổ tay định dạng đều cần có mã số không trùng lặp, khớp với biểu thức chính quy `(?<category>[A-Z]{4})-(?<id>[1-9][0-9]*(?:\.[1-9][0-9]*)*)`, trong đó `category` cần mang ý nghĩa trực quan. Văn bản giải thích không cần mã số.
+-   <span id="FREQ-3">FREQ-3</span>: Các mục trong [Bản tóm tắt (TL;DR)](#bản-tóm-tắt-tldr) phải xuất phát từ nội dung các chương khác trong sổ tay định dạng, và ở cuối mục cần trích dẫn mã số mục tương ứng.
 -   <span id="FREQ-4">FREQ-4</span>: Mã số của mục một khi đã xác định thì không nên thay đổi. Nếu thực sự cần thay đổi (như xóa, gộp mục), phải ghi chú bằng văn bản tương tự như "Đã bãi bỏ", "Chuyển sang XXXX-id".
 
 ## Yêu cầu đối với tài liệu đóng góp
@@ -140,7 +140,7 @@ Khi bạn dự định đóng góp nội dung cho một phần nào đó, bạn 
 
 -   <span id="SAVE-6">SAVE-6</span>: Vui lòng đảm bảo tính ổn định của các liên kết trích dẫn trong tài liệu của bạn. **Không khuyến khích** trích dẫn tài nguyên từ các dịch vụ **tự dựng** (như bài tập trên OJ tự dựng). Khuyến nghị khi thêm liên kết ngoài hãy đồng thời lưu liên kết đó vào Internet Archive[^webarchive] để phòng trường hợp liên kết không thể thay thế bị hỏng.
 
--   <span id="SAVE-7">SAVE-7</span>: Với liên kết nội bộ trong trang web, vui lòng bỏ tên miền trang web và sử dụng đường dẫn tương đối trỏ tới tệp `.md` tương ứng. Ví dụ, trong trang này (`intro/format`) khi liên kết tới phần giới thiệu mục linh tinh (`misc`), nên dùng `[Giới thiệu mục linh tinh](../misc/index.md)`. Có thể thêm hash vào liên kết để trỏ tới một mục cụ thể, ví dụ [`[Quy chuẩn định dạng thông tin Pull Request](./htc.md#quy-chuan-dinh-dang-thong-tin-pull-request)`](./htc.md#quy-chuan-dinh-dang-thong-tin-pull-request); giá trị hash có thể lấy qua nút nằm bên phải mỗi tiêu đề hoặc từ liên kết trong mục lục bên phải trang web.
+-   <span id="SAVE-7">SAVE-7</span>: Với liên kết nội bộ trong trang web, vui lòng bỏ tên miền trang web và sử dụng đường dẫn tương đối trỏ tới tệp `.md` tương ứng. Ví dụ, trong trang này (`intro/format`) khi liên kết tới phần giới thiệu mục linh tinh (`misc`), nên dùng `[Giới thiệu mục linh tinh](../misc/index.md)`. Có thể thêm hash vào liên kết để trỏ tới một mục cụ thể, ví dụ [`[Quy chuẩn định dạng thông tin Pull Request](./htc.md#quy-chuẩn-định-dạng-thông-tin-pull-request)`](./htc.md#quy-chuẩn-định-dạng-thông-tin-pull-request); giá trị hash có thể lấy qua nút nằm bên phải mỗi tiêu đề hoặc từ liên kết trong mục lục bên phải trang web.
 
 ### Tính hợp lý của tài liệu
 
@@ -164,7 +164,7 @@ Khi bạn dự định đóng góp nội dung cho một phần nào đó, bạn 
 
         Trang ví dụ: [WSL (Windows 10)](../tools/wsl.md)
 
-Trừ trường hợp nội dung hiện có chất lượng quá thấp, khuyến nghị đóng góp theo hướng **bổ sung** thay vì ghi đè trực tiếp. Nếu chưa chắc chắn, có thể tham khảo mục [Kênh trao đổi trong Giới thiệu dự án](./about.md#kenh-trao-doi) để liên hệ với nhóm dự án **OI Wiki**.
+Trừ trường hợp nội dung hiện có chất lượng quá thấp, khuyến nghị đóng góp theo hướng **bổ sung** thay vì ghi đè trực tiếp. Nếu chưa chắc chắn, có thể tham khảo mục [Kênh trao đổi trong Giới thiệu dự án](./about.md#kênh-trao-đổi) để liên hệ với nhóm dự án **OI Wiki**.
 
 ### Yêu cầu định dạng cơ bản của tài liệu
 
@@ -403,7 +403,7 @@ Nếu còn thắc mắc về `mkdocs-material` (giao diện mà chúng ta sử d
         
         Độ phức tạp thời gian tệ nhất khi không dùng hợp nhất theo kích thước/hạng (heuristic merge) mà chỉ dùng nén đường đi (path compression) là $O(m\log n)$, điều này đã được chứng minh trong bài báo của Tarjan[^tarjan].
         
-        Nén đường đi trong một lần hợp nhất có thể gây ra rất nhiều thay đổi, đôi khi không phù hợp để sử dụng; ví dụ trong DSU bền bỉ (Persistent DSU), chia để trị trên Segment Tree + DSU, thông thường chỉ sử dụng hợp nhất theo kích thước/hạng. Về thảo luận liên quan đến tối ưu nén đường đi nhị phân, có thể đọc phần đọc thêm để tìm hiểu chi tiết.
+        Nén đường đi trong một lần hợp nhất có thể gây ra rất nhiều thay đổi, đôi khi không phù hợp để sử dụng; ví dụ trong Persistent DSU, chia để trị trên Segment Tree + DSU, thông thường chỉ sử dụng hợp nhất theo kích thước/hạng. Về thảo luận liên quan đến tối ưu nén đường đi nhị phân, có thể đọc phần đọc thêm để tìm hiểu chi tiết.
 
 #### Yêu cầu định dạng nội dung văn bản
 
@@ -472,7 +472,7 @@ Nếu còn thắc mắc về `mkdocs-material` (giao diện mà chúng ta sử d
 
     -   <span id="CONT-10.2.4">CONT-10.2.4</span>: Không khuyến khích dùng macro để định nghĩa hằng số, khuyến khích dùng trực tiếp các từ khóa `constexpr`/`const` để định nghĩa hằng số.
 
-    -   <span id="CONT-10.2.5">CONT-10.2.5</span>: Không khuyến khích dùng từ khóa `inline` cho hàm, xem chi tiết tại [Tối ưu biên dịch](../lang/optimizations.md#inline---noi-tuyen).
+    -   <span id="CONT-10.2.5">CONT-10.2.5</span>: Không khuyến khích dùng từ khóa `inline` cho hàm, xem chi tiết tại [Tối ưu biên dịch](../lang/optimizations.md#inline---nội-tuyến).
 
     -   <span id="CONT-10.2.6">CONT-10.2.6</span>: Hạn chế tối đa các kỹ thuật lập trình meta template phức tạp như type traits, chuyên biệt hóa từng phần (partial specialization). Nếu thực sự cần dùng, phải thêm chú thích giải thích ý nghĩa.
 
@@ -565,22 +565,22 @@ LaTeX là lựa chọn hàng đầu để dàn trang công thức, chúng ta c�
 
 Chúng ta có thể dùng một bảng để tổng kết lại các nội dung trên. Lưu ý bảng này không liệt kê cách dùng của mọi ký hiệu mà chỉ đưa ra các lỗi thường gặp. Các trường hợp tương tự có thể suy ra tương ứng.
 
-| Cách dùng không đúng quy định                       | Hiệu ứng hiển thị | Cách dùng đúng quy định                  | Hiệu ứng hiển thị                      |
-| --------------------------------------------------- | ----------------- | ---------------------------------------- | -------------------------------------- |
-| `$log, ln, lg$`                                     | $log, ln, lg$     | `$\log$, $\ln$, $\lg$`                   | $\log$, $\ln$, $\lg$                   |
-| `$sin, cos, tan$`                                   | $sin, cos, tan$   | `$\sin$, $\cos$, $\tan$`                 | $\sin$, $\cos$, $\tan$                 |
-| `$gcd, lcm$`                                        | $gcd, lcm$        | `$\gcd$, $\operatorname{lcm}$`           | $\gcd$, $\operatorname{lcm}$           |
-| `$e$, $\text{e}$, e` (cơ số logarit tự nhiên)       | $e$, $\text{e}$, e | `$\mathrm{e}$`                          | $\mathrm{e}$                           |
-| `$i$, $\text{i}$, i` (đơn vị ảo)                    | $i$, $\text{i}$, i | `$\mathrm{i}$`                          | $\mathrm{i}$                           |
-| `$ 小于 a 的质数 $`                                 | $小于 a 的质数$   | `Số nguyên tố nhỏ hơn $a$`               | Số nguyên tố nhỏ hơn $a$               |
-| `$...$`                                             | $...$             | `$\cdots$, $\ldots$, $\vdots$, $\ddots$` | $\cdots$, $\ldots$, $\vdots$, $\ddots$ |
-| `$a*b$` (nhân hai số)                               | $a*b$             | `$a\times b$, $a\cdot b$`                | $a\times b$, $a\cdot b$                |
-| `$SPFA$` (tên tiếng Anh)                            | $SPFA$            | `SPFA`                                   | SPFA                                   |
-| `$a==b$`                                            | $a==b$            | `$a=b$`                                  | $a=b$                                  |
-| `$f[i][j][k]$`                                      | $f[i][j][k]$      | `$f_{i,j,k}$, $f(i,j,k)$`                | $f_{i,j,k}$, $f(i,j,k)$                |
-| `$R,N^*$` (tập hợp)                                 | $R,N^*$           | `$\mathbf{R}$, $\mathbf{N}^*$`           | $\mathbf{R}$, $\mathbf{N}^*$           |
-| `$\emptyset$`                                       | $\emptyset$       | `$\varnothing$`                          | $\varnothing$                          |
-| `$size$`                                            | $size$            | `$\textit{size}$`                        | $\textit{size}$                        |
+| Cách dùng không đúng quy định                 | Hiệu ứng hiển thị  | Cách dùng đúng quy định                  | Hiệu ứng hiển thị                      |
+| --------------------------------------------- | ------------------ | ---------------------------------------- | -------------------------------------- |
+| `$log, ln, lg$`                               | $log, ln, lg$      | `$\log$, $\ln$, $\lg$`                   | $\log$, $\ln$, $\lg$                   |
+| `$sin, cos, tan$`                             | $sin, cos, tan$    | `$\sin$, $\cos$, $\tan$`                 | $\sin$, $\cos$, $\tan$                 |
+| `$gcd, lcm$`                                  | $gcd, lcm$         | `$\gcd$, $\operatorname{lcm}$`           | $\gcd$, $\operatorname{lcm}$           |
+| `$e$, $\text{e}$, e` (cơ số logarit tự nhiên) | $e$, $\text{e}$, e | `$\mathrm{e}$`                           | $\mathrm{e}$                           |
+| `$i$, $\text{i}$, i` (đơn vị ảo)              | $i$, $\text{i}$, i | `$\mathrm{i}$`                           | $\mathrm{i}$                           |
+| `$ 小于 a 的质数 $`                           | $小于 a 的质数$    | `Số nguyên tố nhỏ hơn $a$`               | Số nguyên tố nhỏ hơn $a$               |
+| `$...$`                                       | $...$              | `$\cdots$, $\ldots$, $\vdots$, $\ddots$` | $\cdots$, $\ldots$, $\vdots$, $\ddots$ |
+| `$a*b$` (nhân hai số)                         | $a*b$              | `$a\times b$, $a\cdot b$`                | $a\times b$, $a\cdot b$                |
+| `$SPFA$` (tên tiếng Anh)                      | $SPFA$             | `SPFA`                                   | SPFA                                   |
+| `$a==b$`                                      | $a==b$             | `$a=b$`                                  | $a=b$                                  |
+| `$f[i][j][k]$`                                | $f[i][j][k]$       | `$f_{i,j,k}$, $f(i,j,k)$`                | $f_{i,j,k}$, $f(i,j,k)$                |
+| `$R,N^*$` (tập hợp)                           | $R,N^*$            | `$\mathbf{R}$, $\mathbf{N}^*$`           | $\mathbf{R}$, $\mathbf{N}^*$           |
+| `$\emptyset$`                                 | $\emptyset$        | `$\varnothing$`                          | $\varnothing$                          |
+| `$size$`                                      | $size$             | `$\textit{size}$`                        | $\textit{size}$                        |
 
 #### Yêu cầu định dạng bổ sung cho công thức toán học
 
@@ -707,7 +707,7 @@ Nếu bạn cần thêm bài tập ví dụ:
 -   <span id="CODE-3.7">CODE-3.7</span>: Không sử dụng các định nghĩa macro tương tự `#define int long long`.
 -   <span id="CODE-3.8">CODE-3.8</span>: Nếu cần dùng [nhập/xuất có định dạng kiểu C](https://en.cppreference.com/w/cpp/io/c#Formatted_input.2Foutput), hãy đặc biệt lưu ý cách viết đặc tả định dạng: như `size_t` ứng với `%zu`, `ptrdiff_t` ứng với `%td`. Ví dụ khi in kích thước của một container STL, mã nên viết dạng `printf("%zu", container.size());`.
 -   <span id="CODE-3.9">CODE-3.9</span>: Do thư viện `<chrono>` của `libstdc++` trong môi trường kiểm thử hiện tại đang có [BUG](https://github.com/actions/runner-images/issues/8659), vui lòng tránh sử dụng thư viện `<chrono>`.
--   <span id="CODE-3.10">CODE-3.10</span>: Do `long` và `unsigned long` có kích thước 32-bit ở một số môi trường kiểm thử nhưng lại là 64-bit ở các môi trường khác, để đảm bảo hành vi mã nhất quán trên mọi nền tảng, không khuyến khích dùng hai kiểu này. Khuyến khích dùng [các kiểu số nguyên độ rộng cố định](../lang/var.md#cac-kieu-so-nguyen-do-rong-co-dinh).
+-   <span id="CODE-3.10">CODE-3.10</span>: Do `long` và `unsigned long` có kích thước 32-bit ở một số môi trường kiểm thử nhưng lại là 64-bit ở các môi trường khác, để đảm bảo hành vi mã nhất quán trên mọi nền tảng, không khuyến khích dùng hai kiểu này. Khuyến khích dùng [các kiểu số nguyên độ rộng cố định](../lang/var.md#kiểu-số-nguyên-độ-rộng-cố-định).
 -   <span id="CODE-3.11">CODE-3.11</span>: Không khuyến khích dùng các hàm không chuẩn như `__gcd`, `__int128`, loạt hàm `__builtin_`. Nếu cần sử dụng, phải đảm bảo mã của bạn vượt qua kiểm thử đa nền tảng, ví dụ [đoạn mã này](https://github.com/OI-wiki/OI-wiki/blob/4af83d6db6017f4c36db6d4a7583bbc3f6257484/docs/ds/code/tree-decompose/tree-decompose_1.cpp#L24-L47) cung cấp cài đặt đa nền tảng cho hàm thành viên `_Find_first()` đặc trưng của `libstdc++` trong [std::bitset](../lang/csl/bitset.md).
 
 Ngoài ra, để nâng cao tính dễ đọc của mã nguồn, khuyến nghị tuân thủ [CONT-10](#CONT-10).

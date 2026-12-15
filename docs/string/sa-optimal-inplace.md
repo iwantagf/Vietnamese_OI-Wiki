@@ -5,7 +5,7 @@ Chương này giới thiệu thuật toán tại chỗ có độ phức tạp th
 
 ## Thiết lập tổng quát
 
-Chuỗi mục tiêu là $\texttt{Pat}$, mảng hậu tố là $\texttt{SA}$, chỉ số của chuỗi bắt đầu từ 0, ký tự kết thúc là lính canh (sentinel), giả sử đặt là 0.
+String mục tiêu là $\texttt{Pat}$, Suffix Array là $\texttt{SA}$, chỉ số của string bắt đầu từ 0, ký tự kết thúc là lính canh (sentinel), giả sử đặt là 0.
 
 ## Sắp xếp hậu tố trên bảng chữ cái số nguyên
 
@@ -13,9 +13,9 @@ Phần này có thể xem như phiên bản tại chỗ (in-place) của thuật
 
 Vì đây là thuật toán có chi tiết tương đối rõ ràng nhất trong bài báo gốc, cài đặt cũng tương đối đơn giản, đồng thời là nền tảng để hiểu các thuật toán sau đó, nên đây là trọng tâm giới thiệu của bài viết này.
 
-Nguyên lý tại chỗ là dùng chuỗi $\texttt{Pat}$ đã đổi tên để thay thế cho bucket S, L, và dùng thêm các thao tác $O(n)$ để thay thế cho mảng phân loại ký tự.
+Nguyên lý tại chỗ là dùng string $\texttt{Pat}$ đã đổi tên để thay thế cho bucket S, L, và dùng thêm các thao tác $O(n)$ để thay thế cho mảng phân loại ký tự.
 
-### Đổi tên chuỗi mục tiêu Pat
+### Đổi tên string mục tiêu Pat { #đổi-tên-chuỗi-mục-tiêu-pat }
 
 Nói đơn giản, chúng ta sẽ đổi tên $\texttt{Pat}$ mà không làm thay đổi thứ tự tương đối về độ lớn của các hậu tố, rồi dùng $\texttt{Pat}$ sau khi đổi tên thay thế cho các bucket S, L ban đầu để trỏ tới đầu bucket hoặc cuối bucket.
 
@@ -124,7 +124,7 @@ $$
 
 Ở giai đoạn này, do chỉ cần dịch chuyển và quét mỗi bucket đúng một lần nên độ phức tạp thời gian là $O(n)$.
 
-### Sắp xếp cảm ứng các chuỗi con LMS
+### Sắp xếp cảm ứng các substring LMS { #sắp-xếp-cảm-ứng-các-chuỗi-con-lms }
 
 #### Sắp xếp cảm ứng các tiền tố LMS
 
@@ -139,7 +139,7 @@ $$
 \end{aligned}
 $$
 
-#### Đưa các chuỗi con LMS đã sắp xếp về cuối SA
+#### Đưa các substring LMS đã sắp xếp về cuối SA { #đưa-các-chuỗi-con-lms-đã-sắp-xếp-về-cuối-sa }
 
 $$
 \begin{aligned}
@@ -148,11 +148,11 @@ $$
 \end{aligned}
 $$
 
-### Xây dựng chuỗi mục tiêu con thu gọn kích thước Pat1
+### Xây dựng string mục tiêu con thu gọn kích thước Pat1 { #xây-dựng-chuỗi-mục-tiêu-con-thu-gọn-kích-thước-pat1 }
 
-Quét từ trái sang phải các chuỗi con LMS ở cuối $\texttt{SA}$, xác định quan hệ thứ tự ("đổi tên") của chúng, và lưu giá trị đã đổi tên của $\texttt{SA[i]}$ vào $\texttt{SA}\left[\left\lfloor\frac{\texttt{SA}[i]}{2} \right\rfloor\right]$.
+Quét từ trái sang phải các substring LMS ở cuối $\texttt{SA}$, xác định quan hệ thứ tự ("đổi tên") của chúng, và lưu giá trị đã đổi tên của $\texttt{SA[i]}$ vào $\texttt{SA}\left[\left\lfloor\frac{\texttt{SA}[i]}{2} \right\rfloor\right]$.
 
-Do các ký tự LMS không đứng cạnh nhau nên sẽ không xảy ra xung đột; cách làm này đặt các giá trị sau khi đổi tên theo đúng thứ tự ban đầu của các chuỗi con tương ứng trong $\texttt{Pat}$:
+Do các ký tự LMS không đứng cạnh nhau nên sẽ không xảy ra xung đột; cách làm này đặt các giá trị sau khi đổi tên theo đúng thứ tự ban đầu của các substring tương ứng trong $\texttt{Pat}$:
 
 $$
 \begin{aligned}
@@ -172,7 +172,7 @@ $$
 
 ### Giải đệ quy Pat1 để hoàn thành việc sắp xếp các hậu tố LMS
 
-Giống như SA-IS, giải đệ quy bài toán sắp xếp hậu tố cho chuỗi thu gọn $\texttt{Pat1}$ ở đầu $\texttt{SA}$, kết quả lưu vào cuối $\texttt{SA}$:
+Giống như SA-IS, giải đệ quy bài toán sắp xếp hậu tố cho string thu gọn $\texttt{Pat1}$ ở đầu $\texttt{SA}$, kết quả lưu vào cuối $\texttt{SA}$:
 
 $$
 \begin{aligned}
@@ -802,7 +802,7 @@ Những bạn có hứng thú tìm hiểu tạm thời chỉ có thể tự đ�
 
 ## Sắp xếp hậu tố trên bảng chữ cái tổng quát chỉ đọc
 
-Kiến thức tiên quyết là Merge Sort (sắp xếp trộn) và Heap Sort (sắp xếp vun đống).
+Kiến thức tiên quyết là Merge Sort (sắp xếp trộn) và Heap Sort (Heap Sort).
 
 Do người viết còn nghi ngờ về độ phức tạp thời gian của phương pháp xác định loại ký tự trong đó, nên ở đây xin phép không giới thiệu thêm, khuyến nghị tự đọc bài báo gốc để tìm hiểu.
 

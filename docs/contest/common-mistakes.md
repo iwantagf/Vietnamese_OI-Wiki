@@ -26,7 +26,8 @@ Ví dụ:
         // query là hàm tự định nghĩa trả về kiểu long long
         printf("%lld\n", max(0, query(1, 1, n, l, r)));
 
-        // Lỗi: không có instance nào của hàm nạp chồng "std::max" khớp với danh sách đối số
+        // Lỗi: không có instance nào của hàm nạp chồng "std::max" khớp với danh sách
+        // đối số
         ```
 
 -   Sử dụng `goto` và `switch-case` làm nhảy qua bước khởi tạo của một số biến cục bộ.
@@ -48,7 +49,8 @@ Khi mắc những lỗi này, chương trình tuy vẫn biên dịch được nh
           printf("No");
 
         // Dù giá trị ngẫu nhiên của n là bao nhiêu, kết quả in ra chắc chắn là Yes
-        // Cảnh báo: toán tử không hợp lệ: thực hiện phép gán hằng số trong ngữ cảnh Boolean. Nên cân nhắc dùng "==".
+        // Cảnh báo: toán tử không hợp lệ: thực hiện phép gán hằng số trong ngữ cảnh
+        // Boolean. Nên cân nhắc dùng "==".
         ```
 
     -   Nếu thực sự muốn dùng `=` trong câu lệnh vốn thường dùng `==` (ví dụ `while (foo = bar)`) mà không muốn nhận Warning, bạn có thể dùng **hai lớp ngoặc đơn**: `while ((foo = bar))`.
@@ -63,7 +65,8 @@ Khi mắc những lỗi này, chương trình tuy vẫn biên dịch được nh
         // Đúng
         std::cout << ((1 << 1) + 1);
 
-        // Cảnh báo: "<<": kiểm tra khả năng sai thứ tự ưu tiên toán tử; dùng dấu ngoặc đơn để làm rõ thứ tự ưu tiên
+        // Cảnh báo: "<<": kiểm tra khả năng sai thứ tự ưu tiên toán tử; dùng dấu ngoặc
+        // đơn để làm rõ thứ tự ưu tiên
         ```
 
 -   Sử dụng từ khóa bổ trợ `static` không đúng cách.
@@ -112,9 +115,10 @@ Khi mắc những lỗi này, chương trình tuy vẫn biên dịch được nh
     -   Ví dụ:
 
         ```cpp
-        // Ý định ban đầu: << đầu tiên là toán tử đã nạp chồng, biểu thị xuất dữ liệu; << thứ hai là toán tử dịch bit, biểu thị dịch trái 1
-        // đi 1 bit. Nhưng do quên thêm ngoặc đơn, trình biên dịch hiểu << thứ hai
-        // cũng là toán tử xuất dữ liệu, dẫn đến kết quả in ra khác với dự kiến. Sai: std::cout << 1 << 1; Đúng:
+        // Ý định ban đầu: << đầu tiên là toán tử đã nạp chồng, biểu thị xuất dữ liệu;
+        // << thứ hai là toán tử dịch bit, biểu thị dịch trái 1 đi 1 bit. Nhưng do quên
+        // thêm ngoặc đơn, trình biên dịch hiểu << thứ hai cũng là toán tử xuất dữ liệu,
+        // dẫn đến kết quả in ra khác với dự kiến. Sai: std::cout << 1 << 1; Đúng:
         std::cout << (1 << 1);
         ```
 
@@ -140,18 +144,20 @@ Trình biên dịch không thể phát hiện những lỗi này; bạn chỉ c�
     -   Ví dụ:
 
         ```cpp
-        // Ví dụ này minh họa hậu quả của việc dùng lẫn hai cách IO sau khi tắt đồng bộ với stdio
-        // Khuyến nghị chạy từng bước để quan sát hiệu ứng
+        // Ví dụ này minh họa hậu quả của việc dùng lẫn hai cách IO sau khi tắt đồng bộ
+        // với stdio Khuyến nghị chạy từng bước để quan sát hiệu ứng
         #include <cstdio>
         #include <iostream>
 
         int main() {
-          // Sau khi tắt đồng bộ, cin/cout sẽ dùng bộ đệm riêng thay vì đồng bộ đầu ra sang bộ đệm
-          // của scanf/printf, từ đó giảm thời gian IO
+          // Sau khi tắt đồng bộ, cin/cout sẽ dùng bộ đệm riêng thay vì đồng bộ đầu ra
+          // sang bộ đệm của scanf/printf, từ đó giảm thời gian IO
           std::ios::sync_with_stdio(false);
-          // Với cout, khi xuống dòng bằng '\n', nội dung được đưa vào bộ đệm chứ không in ra ngay lập tức
+          // Với cout, khi xuống dòng bằng '\n', nội dung được đưa vào bộ đệm chứ không
+          // in ra ngay lập tức
           std::cout << "a\n";
-          // '\n' của printf sẽ xả (flush) bộ đệm của printf, dẫn đến thứ tự đầu ra bị lệch
+          // '\n' của printf sẽ xả (flush) bộ đệm của printf, dẫn đến thứ tự đầu ra bị
+          // lệch
           printf("b\n");
           std::cout << "c\n";
           // Khi chương trình kết thúc, bộ đệm của cout mới được xuất ra
@@ -169,7 +175,7 @@ Trình biên dịch không thể phát hiện những lỗi này; bạn chỉ c�
         ```
 
 -   Lỗi tính toán khi cài đặt Hash mà không dùng `unsigned`.
-    -   Phép dịch phải trên số âm sẽ điền bit 1 vào bit cao nhất. Xem thêm: [Toán tử bit](../lang/op.md#位操作符).
+    -   Phép dịch phải trên số âm sẽ điền bit 1 vào bit cao nhất. Xem thêm: [Toán tử bit](../lang/op.md#toán-tử-thao-tác-bit).
 
 -   Không xóa hoặc không chú thích lại các câu lệnh in ra để debug.
 
@@ -226,7 +232,7 @@ Trình biên dịch không thể phát hiện những lỗi này; bạn chỉ c�
 ???+ warning "Cảnh báo"
     Trong các kỳ thi chính thức, ban tổ chức sẽ cố gắng đảm bảo môi trường làm bài của thí sinh giống với môi trường chấm bài cuối cùng.
     
-    Nội dung mục này chỉ áp dụng cho các kỳ thi thử, v.v., và chúng tôi cũng khuyến nghị người ra đề cố gắng để dữ liệu tuân theo [Định dạng dữ liệu](problemsetting.md#数据的格式).
+    Nội dung mục này chỉ áp dụng cho các kỳ thi thử, v.v., và chúng tôi cũng khuyến nghị người ra đề cố gắng để dữ liệu tuân theo [Định dạng dữ liệu](problemsetting.md#định-dạng-của-dữ-liệu).
 
 Các hệ điều hành khác nhau sử dụng các ký hiệu khác nhau để đánh dấu xuống dòng; dưới đây là ký tự xuống dòng của một số hệ thống phổ biến:
 
@@ -244,7 +250,7 @@ Dưới đây là các cách khắc phục:
 
 -   Dùng `cin` để đọc, **điều này có thể làm tăng hằng số thời gian của mã nguồn**.
 
--   Dùng `scanf("%s",str)` để đọc một chuỗi, sau đó lấy `str[0]` làm ký tự cần đọc.
+-   Dùng `scanf("%s",str)` để đọc một string, sau đó lấy `str[0]` làm ký tự cần đọc.
 
 -   Dùng `scanf(" %c",&c)` để lọc bỏ toàn bộ ký tự khoảng trắng.
 
@@ -267,13 +273,13 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
 
     -   Mảng cạnh của đồ thị vô hướng không mở rộng kích thước gấp 2 lần.
 
-    -   Cây phân đoạn (Segment Tree) không cấp phát kích thước gấp 4 lần.
+    -   Segment Tree không cấp phát kích thước gấp 4 lần.
 
     -   Nhìn nhầm giới hạn dữ liệu, thiếu một chữ số 0.
 
     -   Ước lượng sai độ phức tạp không gian của thuật toán.
 
-    -   Khi viết cây phân đoạn (Segment Tree), gọi `pushup` hoặc `pushdown` tại nút lá.
+    -   Khi viết Segment Tree, gọi `pushup` hoặc `pushdown` tại nút lá.
 
         Cách làm đúng: không được vượt quá biên, nhớ kiểm tra lại mã nguồn để đảm bảo mọi chỉ số `x` được truy cập đều nằm trong phạm vi chỉ số đã định nghĩa.
 
@@ -283,7 +289,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
 
     Bạn có thể thêm cờ `-Wall` vào tùy chọn biên dịch để kiểm tra xem trình biên dịch có đưa ra cảnh báo về hàm thiếu `return` hay không.
 
--   Cố gắng sửa đổi hằng chuỗi (string literal).
+-   Cố gắng sửa đổi string literal.
 
     ???+ warning "Ví dụ"
         ```cpp
@@ -292,7 +298,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
         p[1] = 'i';
         ```
 
-    Việc cố sửa đổi hằng chuỗi như vậy sẽ gây ra **hành vi không xác định**; cần sử dụng kiểu dữ liệu **phù hợp** khác, chẳng hạn như `std::string` hoặc `char[]`.
+    Việc cố sửa đổi string literal như vậy sẽ gây ra **hành vi không xác định**; cần sử dụng kiểu dữ liệu **phù hợp** khác, chẳng hạn như `std::string` hoặc `char[]`.
 
 -   Giải phóng nhiều lần hoặc giải tham chiếu (dereference) bất hợp pháp một vùng nhớ.
 
@@ -414,7 +420,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
 
 -   Dùng mở rộng macro để viết min/max.
 
-    Lỗi này sẽ làm tăng đáng kể thời gian chạy của chương trình, thậm chí ảnh hưởng trực tiếp đến độ phức tạp thời gian của mã nguồn. Rất thường gặp khi người mới học viết cây phân đoạn (Segment Tree).
+    Lỗi này sẽ làm tăng đáng kể thời gian chạy của chương trình, thậm chí ảnh hưởng trực tiếp đến độ phức tạp thời gian của mã nguồn. Rất thường gặp khi người mới học viết Segment Tree.
 
     Cách viết sai phổ biến như sau:
 
@@ -443,7 +449,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
     }
     ```
 
--   Dùng toán tử `+` để nối thêm ký tự vào chuỗi `std::string`.
+-   Dùng toán tử `+` để nối thêm ký tự vào string `std::string`.
 
     Lỗi này sẽ tạo ra một biến `string` tạm thời, chỉnh sửa xong rồi mới gán lại vào biến ban đầu. Trình biên dịch không thể tối ưu hóa lỗi này, và khi dữ liệu lớn có thể làm suy giảm độ phức tạp thời gian.
 
@@ -467,7 +473,7 @@ Hành vi không xác định (UB) sẽ dẫn đến kết quả khó lường, c
     a += b;
     ```
 
-    [Cách viết này](https://godbolt.org/z/eGh33Grf3) sẽ nối trực tiếp ký tự `b` vào chuỗi `a`, chỉ gọi một lần `operator+=`. Để so sánh hiệu năng chi tiết hơn, có thể tham khảo [Benchmark](https://quick-bench.com/q/JNDGl7HgOszNG-bo7AgVc42owv4).
+    [Cách viết này](https://godbolt.org/z/eGh33Grf3) sẽ nối trực tiếp ký tự `b` vào string `a`, chỉ gọi một lần `operator+=`. Để so sánh hiệu năng chi tiết hơn, có thể tham khảo [Benchmark](https://quick-bench.com/q/JNDGl7HgOszNG-bo7AgVc42owv4).
 
 -   Quên xóa thao tác đọc/ghi tệp (trên một số OJ).
 

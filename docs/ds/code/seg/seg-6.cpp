@@ -82,8 +82,9 @@ void add(int l, int r, int s, int t, int i, ll z) {
   up(i);
 }
 
-ll getans(int l, int r, int s, int t,
-          int i) {  // Lấy đáp án, có thể xem phần lazy tag ở trên để dễ hiểu hơn
+ll getans(
+    int l, int r, int s, int t,
+    int i) {  // Lấy đáp án, có thể xem phần lazy tag ở trên để dễ hiểu hơn
   int mid = s + ((t - s) >> 1);
   ll tot = 0;
   if (l <= s && t <= r) return sum[i];

@@ -104,7 +104,7 @@ Trong các kỳ thi OI thông thường, độ khó tư duy nên chiếm phần 
 
 Trên mạng có rất nhiều tài liệu hướng dẫn LaTeX, chẳng hạn như:
 
--   [Nhập môn LaTeX](../tools/latex.md#图表)
+-   [Nhập môn LaTeX](../tools/latex.md#hình-ảnh)
 -   [Tổng hợp công thức toán học LaTeX](https://www.luogu.com.cn/blog/IowaBattleship/latex-gong-shi-tai-quan)
 -   [Các lệnh và ký hiệu trong LaTeX](https://blog.csdn.net/anxiaoxi45/article/details/39449445)
 
@@ -202,13 +202,13 @@ Nếu có nhiều đáp án hợp lệ, có thể in ra một đáp án bất k�
 
 Theo yêu cầu của CF, giới hạn dữ liệu cần được viết ngay trong phần định dạng đầu vào, nhưng ở trong nước (Trung Quốc), giới hạn dữ liệu thường được viết ở cuối đề bài.
 
-Lỗi dễ mắc phải nhất ở phần giới hạn dữ liệu là thiếu sót. Mọi số và mọi xâu ký tự trong đầu vào đều phải có giới hạn rõ ràng. Các ví dụ về định dạng đầu vào/đầu ra ở trên đã đưa ra một số cách viết giới hạn dữ liệu chuẩn xác.
+Lỗi dễ mắc phải nhất ở phần giới hạn dữ liệu là thiếu sót. Mọi số và mọi string trong đầu vào đều phải có giới hạn rõ ràng. Các ví dụ về định dạng đầu vào/đầu ra ở trên đã đưa ra một số cách viết giới hạn dữ liệu chuẩn xác.
 
 Những thiếu sót thường gặp ở giới hạn dữ liệu:
 
 1.  Thiếu chữ «nguyên» trong «số nguyên».
 2.  Đề bài chỉ nói là «số nguyên» chứ không nói «số nguyên dương», và trong giới hạn dữ liệu chỉ có cận trên mà không có cận dưới.
-3.  Xâu ký tự không nêu rõ bảng chữ cái (tập ký tự).
+3.  String không nêu rõ bảng chữ cái (tập ký tự).
 4.  Số thực không nêu rõ số chữ số sau dấu phẩy.
 5.  Một số biến không được cho giới hạn.
 
@@ -382,7 +382,8 @@ int main(int argc, char* argv[]) {
   printf("%d %d %d\n", n, m, k);
   for (i = 0; i < n; ++i) {
     printf("%d%c", p[i], " \n"[i == n - 1]);
-    // Dùng xâu ký tự như mảng, ở giữa in dấu cách, cuối dòng in xuống dòng, là mẹo hay dùng khi tạo test
+    // Dùng xâu ký tự như mảng, ở giữa in dấu cách, cuối dòng in xuống dòng, là
+    // mẹo hay dùng khi tạo test
   }
 
   return 0;
@@ -430,7 +431,7 @@ Dưới đây cung cấp một số yêu cầu về định dạng dữ liệu �
 > 3.  Đầu và cuối của bất kỳ dòng nào đều không có ký tự khoảng trắng.
 > 4.  Không có quá 1 dấu cách liên tiếp.
 
-Dữ liệu được sinh trên môi trường Windows thường có định dạng xuống dòng là `\r\n`, trong khi các hệ thống chấm bài phổ biến đều chạy trên môi trường Linux với định dạng xuống dòng là `\n`. Nếu đọc dữ liệu có định dạng xuống dòng của Windows trên môi trường Linux, có thể dẫn đến lỗi xử lý ký tự xuống dòng bất thường khi đọc xâu, từ đó khiến kết quả chạy chương trình ở các môi trường khác nhau bị khác nhau; nếu trên môi trường Linux đem so sánh đầu ra sinh trên Linux với đầu ra chuẩn sinh trên Windows, có thể phát sinh sự khác biệt khi so sánh do định dạng xuống dòng khác nhau. Để giữ hành vi chương trình nhất quán, định dạng xuống dòng của mọi dữ liệu bắt buộc phải được chuyển đổi sang định dạng xuống dòng của môi trường chạy chương trình.
+Dữ liệu được sinh trên môi trường Windows thường có định dạng xuống dòng là `\r\n`, trong khi các hệ thống chấm bài phổ biến đều chạy trên môi trường Linux với định dạng xuống dòng là `\n`. Nếu đọc dữ liệu có định dạng xuống dòng của Windows trên môi trường Linux, có thể dẫn đến lỗi xử lý ký tự xuống dòng bất thường khi đọc string, từ đó khiến kết quả chạy chương trình ở các môi trường khác nhau bị khác nhau; nếu trên môi trường Linux đem so sánh đầu ra sinh trên Linux với đầu ra chuẩn sinh trên Windows, có thể phát sinh sự khác biệt khi so sánh do định dạng xuống dòng khác nhau. Để giữ hành vi chương trình nhất quán, định dạng xuống dòng của mọi dữ liệu bắt buộc phải được chuyển đổi sang định dạng xuống dòng của môi trường chạy chương trình.
 
 Thông thường có thể sinh dữ liệu định dạng xuống dòng Linux bằng các cách sau:
 

@@ -25,15 +25,15 @@ Cây AA tuân theo các quy tắc tương tự như cây đỏ-đen, nhưng bổ
 
 Mỗi nút của cây AA duy trì một trường **level**, tương tự như mỗi nút của cây đỏ-đen duy trì một trường color ("RED" hoặc "BLACK"). Quy định về level thỏa mãn 5 điều kiện sau:
 
-1. Level của mỗi nút lá là 1.
+1.  Level của mỗi nút lá là 1.
 
-2. Level của mỗi con trái bằng level của nút cha trừ đi 1.
+2.  Level của mỗi con trái bằng level của nút cha trừ đi 1.
 
-3. Level của mỗi con phải bằng level của nút cha hoặc bằng level của nút cha trừ đi 1.
+3.  Level của mỗi con phải bằng level của nút cha hoặc bằng level của nút cha trừ đi 1.
 
-4. Level của mỗi cháu phải nhỏ hơn nghiêm ngặt so với level của nút ông.
+4.  Level của mỗi cháu phải nhỏ hơn nghiêm ngặt so với level của nút ông.
 
-5. Mỗi nút có level lớn hơn 1 đều có hai nút con.
+5.  Mỗi nút có level lớn hơn 1 đều có hai nút con.
 
 ![aa-tree-4](images/aa-tree-4.svg)
 

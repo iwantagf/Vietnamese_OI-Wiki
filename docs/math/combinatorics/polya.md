@@ -14,7 +14,7 @@ Kiến thức tiên quyết: [Hoán vị và chỉnh hợp](../permutation.md)
 
 ## Bổ đề Burnside
 
-Đọc thêm: [Bổ đề Burnside](../algebra/group-theory.md#burnside-引理)
+Đọc thêm: [Bổ đề Burnside](../algebra/group-theory.md#bổ-đề-burnside)
 
 Định lý đếm Pólya là ứng dụng và mở rộng của bổ đề Burnside. Trước khi giới thiệu định lý đếm Pólya, ta cần ôn lại ngắn gọn nội dung của bổ đề Burnside.
 
@@ -93,12 +93,12 @@ Kiến thức tiên quyết: [Hoán vị và chỉnh hợp](../permutation.md)
     
     Áp dụng kết quả này để tính lại số cách tô màu vòng cổ. Các điểm bất động của những phép xoay này có thể liệt kê như sau.
     
-    | Thao tác |      Điểm bất động        |
-    | :---: | :-----------------------: |
-    | $r_0$ |            $X$            |
-    | $r_1$ |      $\{BBBB,RRRR\}$      |
-    | $r_2$ | $\{BBBB,BRBR,RBRB,RRRR\}$ |
-    | $r_3$ |      $\{BBBB,RRRR\}$      |
+    | Thao tác |       Điểm bất động       |
+    | :------: | :-----------------------: |
+    |   $r_0$  |            $X$            |
+    |   $r_1$  |      $\{BBBB,RRRR\}$      |
+    |   $r_2$  | $\{BBBB,BRBR,RBRB,RRRR\}$ |
+    |   $r_3$  |      $\{BBBB,RRRR\}$      |
     
     Do đó, số lượng nhóm bằng
     
@@ -127,7 +127,7 @@ Phân tích trong ví dụ có thể mở rộng ra trường hợp tổng quát
     
     Ở đây, $X^g=\{x\in X:gx=x\}$ là tập hợp các điểm bất động dưới tác động của $g\in G$.
 
-Chứng minh của nó gần như bê nguyên phân tích trong ví dụ trên. Tuy nhiên, trong ví dụ ta đã sử dụng một nhận xét rằng kết quả tác động của nhóm $G$ lên một phần tử đơn lẻ $x$ có "tính tuần hoàn" nhất định, nên số lần lặp lại của chu kỳ này bằng số lượng phép toán có thể biến $x$ thành chính nó. Nhận xét này đúng trong trường hợp tổng quát, nhưng vì cấu trúc của nhóm $G$ có thể rất phức tạp nên "tính tuần hoàn" của nó chưa chắc đã trực quan như trong ví dụ. Để phát biểu chặt chẽ nhận xét này, cần dùng đến [Định lý quỹ đạo - ổn định hóa (orbit-stabilizer theorem)](../algebra/group-theory.md#稳定化子) trong lý thuyết nhóm.
+Chứng minh của nó gần như bê nguyên phân tích trong ví dụ trên. Tuy nhiên, trong ví dụ ta đã sử dụng một nhận xét rằng kết quả tác động của nhóm $G$ lên một phần tử đơn lẻ $x$ có "tính tuần hoàn" nhất định, nên số lần lặp lại của chu kỳ này bằng số lượng phép toán có thể biến $x$ thành chính nó. Nhận xét này đúng trong trường hợp tổng quát, nhưng vì cấu trúc của nhóm $G$ có thể rất phức tạp nên "tính tuần hoàn" của nó chưa chắc đã trực quan như trong ví dụ. Để phát biểu chặt chẽ nhận xét này, cần dùng đến [Định lý quỹ đạo - ổn định hóa (orbit-stabilizer theorem)](../algebra/group-theory.md#nhóm-ổn-định-hóa) trong lý thuyết nhóm.
 
 Khi áp dụng, chỉ cần liệt kê mọi phép đối xứng và chỉ ra số điểm bất động của mỗi phép toán là có thể giải quyết bài toán đếm tương ứng. Dưới đây là một ứng dụng phức tạp hơn một chút.
 
@@ -163,7 +163,7 @@ So với bổ đề Burnside, cải tiến của định lý đếm Pólya là c
 
 Việc chọn một cách tô màu cho cấu trúc, diễn đạt bằng ngôn ngữ toán học, chính là chọn một ánh xạ $f:X\rightarrow C$ từ tập hợp $X$ các đối tượng có thể tô màu của cấu trúc đó (như hạt của vòng cổ, mặt của khối lập phương, v.v.) vào tập màu $C$. Vì vậy, tập hợp các cách tô màu là $C^X$. Nhóm đối xứng không gian $G$ của cấu trúc tác động lên cấu trúc, tự nhiên cũng kéo theo tác động lên tập $X$. Phép đối xứng này luôn tương ứng với một song ánh trên tập $X$, tức là một **phép thế** (permutation).[^perm-group]
 
-Bây giờ hãy phân tích cấu trúc của tập điểm bất động $(C^X)^g$. Với $g$ cho trước, xem nó như một phép thế trên $X$; đối chiếu với phân tích trong ví dụ ta có thể thấy: nếu vị trí $x$ trong $X$ sau một số hữu hạn lần lặp lại phép toán $g$ có thể di chuyển tới vị trí $y$, thì để là điểm bất động $f\in (C^X)^g$, tất yếu phải thỏa mãn $f(x)=f(y)$. Dùng ngôn ngữ quỹ đạo ở mục trước: vì vị trí $x$ và vị trí $y$ nằm trên cùng một quỹ đạo dưới tác động[^g-act] của phép toán $g$, nên chúng cần được tô cùng màu. Dùng ngôn ngữ phép thế: trong [phân rã chu trình](../permutation.md#轮换表示) của phép thế $g$, vị trí $x$ và vị trí $y$ nằm trong cùng một chu trình, do đó cần được tô cùng màu. Việc tô màu cho các chu trình khác nhau trong phân rã chu trình không nhất thiết phải giống nhau mà có thể tô độc lập, nên số vùng có thể tô màu độc lập lúc này chính là $c(g)$, tức là số lượng chu trình trong phân rã chu trình của $g$.
+Bây giờ hãy phân tích cấu trúc của tập điểm bất động $(C^X)^g$. Với $g$ cho trước, xem nó như một phép thế trên $X$; đối chiếu với phân tích trong ví dụ ta có thể thấy: nếu vị trí $x$ trong $X$ sau một số hữu hạn lần lặp lại phép toán $g$ có thể di chuyển tới vị trí $y$, thì để là điểm bất động $f\in (C^X)^g$, tất yếu phải thỏa mãn $f(x)=f(y)$. Dùng ngôn ngữ quỹ đạo ở mục trước: vì vị trí $x$ và vị trí $y$ nằm trên cùng một quỹ đạo dưới tác động[^g-act] của phép toán $g$, nên chúng cần được tô cùng màu. Dùng ngôn ngữ phép thế: trong [phân rã chu trình](../permutation.md#biểu-diễn-xích) của phép thế $g$, vị trí $x$ và vị trí $y$ nằm trong cùng một chu trình, do đó cần được tô cùng màu. Việc tô màu cho các chu trình khác nhau trong phân rã chu trình không nhất thiết phải giống nhau mà có thể tô độc lập, nên số vùng có thể tô màu độc lập lúc này chính là $c(g)$, tức là số lượng chu trình trong phân rã chu trình của $g$.
 
 Từ đó, số lượng điểm bất động của phép toán $g$ chính là $|C|^{c(g)}$. Thay kết luận này vào bổ đề Burnside, ta thu được **Định lý đếm Pólya** (Pólya enumeration theorem) phiên bản không trọng số.
 
@@ -219,9 +219,9 @@ Là một ứng dụng đơn giản của định lý đếm Pólya, dưới đ�
     \frac{6+0+2+0}{4}=2.
     $$
 
-Từ ví dụ này có thể rút ra phương pháp tính như sau. Đối với bài toán giới hạn số lượng của các màu khác nhau, ta cũng tô màu riêng cho từng chu trình của các phép thế trong nhóm đối xứng không gian, nhưng cần sao cho số lần mỗi màu được sử dụng bằng đúng số lượng cho trước. Các bài toán tổ hợp như vậy thường không có nghiệm tường minh; ngoại trừ các trường hợp đặc biệt có thể tính bằng [phương pháp tổ hợp](../combinatorics/combination.md), thông thường cần coi nó như [bài toán cái túi (Knapsack)](../../dp/knapsack/basic.md) để giải.
+Từ ví dụ này có thể rút ra phương pháp tính như sau. Đối với bài toán giới hạn số lượng của các màu khác nhau, ta cũng tô màu riêng cho từng chu trình của các phép thế trong nhóm đối xứng không gian, nhưng cần sao cho số lần mỗi màu được sử dụng bằng đúng số lượng cho trước. Các bài toán tổ hợp như vậy thường không có nghiệm tường minh; ngoại trừ các trường hợp đặc biệt có thể tính bằng [phương pháp tổ hợp](../combinatorics/combination.md), thông thường cần coi nó như [bài toán Knapsack](../../dp/knapsack/basic.md) để giải.
 
-Thông qua hàm sinh có thể đưa ra đáp án cho dạng bài toán đếm này. Cho một phép thế $g$, nếu [kiểu chu trình](../permutation.md#置换的型) của nó là $1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}$, tức là nó có $\alpha_k$ chu trình độ dài $k$, và mỗi chu trình có thể được tô bằng một trong $m$ màu, thì trong hàm sinh
+Thông qua hàm sinh có thể đưa ra đáp án cho dạng bài toán đếm này. Cho một phép thế $g$, nếu [kiểu chu trình](../permutation.md#dạng-của-phép-thế) của nó là $1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}$, tức là nó có $\alpha_k$ chu trình độ dài $k$, và mỗi chu trình có thể được tô bằng một trong $m$ màu, thì trong hàm sinh
 
 $$
 \prod_{k=1}^n\left(\sum_{i=1}^mx_i^k\right)^{\alpha_k}
@@ -275,7 +275,7 @@ Phát biểu của định lý có sử dụng khái niệm chỉ số chu trìn
 
 ### Ứng dụng
 
-Định lý đếm Pólya phiên bản có trọng số đóng vai trò quan trọng trong các bài toán đếm tổ hợp. Ở đây chỉ thảo luận ngắn gọn về ứng dụng của nó, phần thảo luận tổng quát hơn có thể tham khảo tại [Phương pháp hình thức hóa cho các bài toán tổ hợp](../poly/symbolic-method.md#有限制的构造).
+Định lý đếm Pólya phiên bản có trọng số đóng vai trò quan trọng trong các bài toán đếm tổ hợp. Ở đây chỉ thảo luận ngắn gọn về ứng dụng của nó, phần thảo luận tổng quát hơn có thể tham khảo tại [Phương pháp hình thức hóa cho các bài toán tổ hợp](../poly/symbolic-method.md#phép-dựng-có-ràng-buộc).
 
 ???+ example "Vòng cổ kim cương"
     Có một chiếc vòng cổ gồm 4 hạt giống nhau, trên mỗi hạt có thể đính một số viên kim cương. Nếu có 4 viên kim cương, có tổng cộng bao nhiêu cách đính kim cương khác nhau về bản chất? (Hai cách đính kim cương được coi là giống nhau nếu chúng có thể trùng khít lên nhau thông qua việc xoay vòng cổ.)
@@ -308,7 +308,7 @@ Ví dụ này cho thấy định lý đếm Pólya phiên bản có trọng số
 
 ## Các nhóm đối xứng không gian thường gặp
 
-Một trong những điểm khó của các bài toán liên quan đến đếm Pólya nằm ở việc phân tích cấu trúc của nhóm hoán vị. Ở đây, ta thảo luận ngắn gọn cấu trúc của các nhóm đối xứng không gian thường gặp và mô tả chúng bằng chỉ số chu trình. Cần lưu ý rằng, đối với nhóm đối xứng không gian của cùng một cấu trúc, nếu xét tập hợp các đối tượng chịu tác động khác nhau, thì [tác động nhóm](../algebra/group-theory.md#群作用) tương ứng cũng sẽ khác nhau, và do đó biểu diễn phép thế của chúng cũng khác nhau. Ví dụ, tác động của nhóm đối xứng không gian của hình lập phương lên các đỉnh, các cạnh và các mặt của nó lần lượt tương ứng với nhóm hoán vị đỉnh, nhóm hoán vị cạnh và nhóm hoán vị mặt của hình lập phương; số lượng đỉnh, cạnh, mặt khác nhau nên các nhóm hoán vị này cũng như chỉ số chu trình tương ứng đương nhiên khác nhau. Vì vậy, khi giải một bài toán cụ thể, không thể bỏ qua việc chỉ định đối tượng chịu tác động nhóm.
+Một trong những điểm khó của các bài toán liên quan đến đếm Pólya nằm ở việc phân tích cấu trúc của nhóm hoán vị. Ở đây, ta thảo luận ngắn gọn cấu trúc của các nhóm đối xứng không gian thường gặp và mô tả chúng bằng chỉ số chu trình. Cần lưu ý rằng, đối với nhóm đối xứng không gian của cùng một cấu trúc, nếu xét tập hợp các đối tượng chịu tác động khác nhau, thì [tác động nhóm](../algebra/group-theory.md#tác-động-nhóm) tương ứng cũng sẽ khác nhau, và do đó biểu diễn phép thế của chúng cũng khác nhau. Ví dụ, tác động của nhóm đối xứng không gian của hình lập phương lên các đỉnh, các cạnh và các mặt của nó lần lượt tương ứng với nhóm hoán vị đỉnh, nhóm hoán vị cạnh và nhóm hoán vị mặt của hình lập phương; số lượng đỉnh, cạnh, mặt khác nhau nên các nhóm hoán vị này cũng như chỉ số chu trình tương ứng đương nhiên khác nhau. Vì vậy, khi giải một bài toán cụ thể, không thể bỏ qua việc chỉ định đối tượng chịu tác động nhóm.
 
 ??? info "Mối quan hệ giữa nhóm đối xứng không gian và nhóm hoán vị"
     Mặc dù hai khái niệm này rất giống nhau, nhưng chúng tuyệt đối không phải là cùng một đối tượng. Nói bằng ngôn ngữ lý thuyết nhóm, cho nhóm đối xứng không gian $G$ và tác động nhóm của nó lên tập hợp $X$, biểu diễn phép thế của tác động nhóm thực chất cung cấp một đồng cấu $\varphi$ từ nhóm $G$ vào nhóm đối xứng $S_X$, hơn nữa biểu diễn phép thế này trong ngữ cảnh đếm tổ hợp thường là trung thực, tức $\ker\varphi=\{e\}$, do đó đồng cấu $\varphi$ thực chất là một phép nhúng từ nhóm $G$ vào trong nhóm $S_X$. Nhóm hoán vị trong bài viết chính là ảnh của phép nhúng này, tức $\varphi(G)$, và nó đẳng cấu với chính nhóm đối xứng không gian $G$. Vì vậy, đối với cùng một nhóm đối xứng không gian $G$ trên một cấu trúc, nếu cách chọn tác động nhóm khác nhau, nó sẽ đẳng cấu với các nhóm hoán vị $\varphi(G)$ khác nhau, và kéo theo có chỉ số chu trình khác nhau (các nhóm hoán vị đẳng cấu với nhau chưa chắc đã có cùng chỉ số chu trình).
@@ -320,7 +320,7 @@ Cho một cấu trúc, nhóm đối xứng không gian của nó là tập hợp
 -   Tồn tại phép đối xứng đồng nhất, tức bản thân việc giữ nguyên cấu trúc không đổi cũng được coi là một phép toán;
 -   Mọi phép toán đều tồn tại phép toán nghịch đảo của nó, có thể triệt tiêu hiệu ứng của phép toán đã cho.
 
-[Nhóm](../algebra/basic.md#群) là sự trừu tượng hóa của mọi khái niệm thỏa mãn các điều kiện này. Việc thảo luận về cấu trúc của nhóm chính là nội dung nghiên cứu chính của [lý thuyết nhóm](../algebra/group-theory.md). Các phân tích ở đây chủ yếu tập trung vào nhóm đối xứng không gian, và việc thảo luận cấu trúc của nó cũng chủ yếu áp dụng góc nhìn hình học. Phần này đưa ra các ví dụ thường gặp để độc giả nắm được hướng tiếp cận phổ biến khi phân tích dạng bài toán này.
+[Nhóm](../algebra/basic.md#nhóm) là sự trừu tượng hóa của mọi khái niệm thỏa mãn các điều kiện này. Việc thảo luận về cấu trúc của nhóm chính là nội dung nghiên cứu chính của [lý thuyết nhóm](../algebra/group-theory.md). Các phân tích ở đây chủ yếu tập trung vào nhóm đối xứng không gian, và việc thảo luận cấu trúc của nó cũng chủ yếu áp dụng góc nhìn hình học. Phần này đưa ra các ví dụ thường gặp để độc giả nắm được hướng tiếp cận phổ biến khi phân tích dạng bài toán này.
 
 ### Nhóm cyclic
 
@@ -388,7 +388,7 @@ $$
 
 Cho $n$ phần tử, toàn bộ các phép thế trên chúng tạo thành một nhóm, gọi là nhóm đối xứng bậc $n$ (symmetric group), ký hiệu là $S_n$. Nó mô tả toàn bộ tính đối xứng mà $n$ phần tử này có thể sở hữu. Nó cũng chính là biểu diễn phép thế của tác động các phép đối xứng này lên tập hợp phần tử.
 
-Theo phân tích trong bài viết [Hoán vị và phép thế](../permutation.md#置换的型), chỉ số chu trình của nó là
+Theo phân tích trong bài viết [Hoán vị và phép thế](../permutation.md#dạng-của-phép-thế), chỉ số chu trình của nó là
 
 $$
 Z(S_n)=\sum_{\alpha_1+2\alpha_2+\cdots+n\alpha_n=n}\frac{t_1^{\alpha_1}t_2^{\alpha_2}\cdots t_n^{\alpha_n}}{1^{\alpha_1}2^{\alpha_2}\cdots n^{\alpha_n}\alpha_1!\alpha_2!\cdots\alpha_n!}.
@@ -501,7 +501,7 @@ Những bài tập này chỉ cần phân tích cấu trúc của nhóm hoán v�
 -   [TRANSP2 - Transposing is Even More Fun](https://www.spoj.com/problems/TRANSP2/)
 -   [Luogu P3307 \[SDOI2013\] Vòng cổ](https://www.luogu.com.cn/problem/P3307)
 
-Khi tổ hợp màu có thể sử dụng bị giới hạn, cần dùng Quy hoạch động (DP) cái túi hoặc phương pháp tổ hợp để tính số cách tô màu cho các chu trình.
+Khi tổ hợp màu có thể sử dụng bị giới hạn, cần dùng DP Knapsack hoặc phương pháp tổ hợp để tính số cách tô màu cho các chu trình.
 
 -   [Luogu P1446 \[HNOI2008\] Cards](https://www.luogu.com.cn/problem/P1446)
 -   [UVA10601 Cubes](https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=1542)

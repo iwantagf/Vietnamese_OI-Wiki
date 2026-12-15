@@ -2,7 +2,7 @@ Thao tác bit là các phép toán một ngôi và hai ngôi trên biểu diễn
 
 ## Số nguyên và dãy bit
 
-Xem thêm: [Kiểu số nguyên](../lang/var.md#整数类型), [Phương pháp số bù](./numeral-sys/base.md#补数法)
+Xem thêm: [Kiểu số nguyên](../lang/var.md#kiểu-số-nguyên), [Phương pháp số bù](./numeral-sys/base.md#phương-pháp-phần-bù)
 
 Chúng ta gọi một dãy có độ dài cố định chỉ gồm `0` hoặc `1` là dãy bit. Bit ngoài cùng bên trái gọi là bit cao nhất (MSB), bit ngoài cùng bên phải gọi là bit thấp nhất (LSB).
 
@@ -39,7 +39,7 @@ Việc chuyển dãy bit về số nguyên cũng rất dễ thực hiện: với
 
 ## Phép toán bit
 
-Phép toán bit là các phép toán áp dụng một số [hàm Boolean](./boolean-algebra.md#布尔函数) lên từng bit của dãy bit. Một cách hình thức, với hàm Boolean $f:\mathbf{B}^k\to \mathbf{B}$, phép toán bit là hàm có dạng
+Phép toán bit là các phép toán áp dụng một số [hàm Boolean](./boolean-algebra.md#hàm-boolean) lên từng bit của dãy bit. Một cách hình thức, với hàm Boolean $f:\mathbf{B}^k\to \mathbf{B}$, phép toán bit là hàm có dạng
 
 $$
 \begin{aligned}
@@ -52,12 +52,12 @@ trong đó $m$ là độ dài của dãy bit. Tương tự, ta thường chỉ x
 
 Thông thường, ta xem **đảo bit (NOT)**, **AND theo bit**, **OR theo bit**, **XOR theo bit** là các phép toán bit cơ bản; các phép toán bit còn lại đều có thể tạo thành bằng cách kết hợp các phép toán này.
 
-| Phép toán bit | Ký hiệu toán học              | Hàm Boolean tương ứng | Toán tử C++     | Giải thích                                              |
-| ------------- | ----------------------------- | --------------------- | --------------- | ------------------------------------------------------- |
-| Đảo bit (NOT) | $\operatorname{NOT}$          | $\lnot$               | `~`             | $0$ thành $1$, $1$ thành $0$                            |
-| AND theo bit  | $\operatorname{AND}$          | $\land$               | `&`             | Chỉ bằng $1$ khi cả hai bit tương ứng đều bằng $1$      |
-| OR theo bit   | $\operatorname{OR}$           | $\lor$                | <code>\|</code> | Bằng $1$ khi có ít nhất một trong hai bit tương ứng là $1$ |
-| XOR theo bit  | $\oplus$, $\operatorname{XOR}$ | $\oplus$              | `^`             | Chỉ bằng $1$ khi hai bit tương ứng khác nhau            |
+| Phép toán bit | Ký hiệu toán học               | Hàm Boolean tương ứng | Toán tử C++     | Giải thích                                                 |
+| ------------- | ------------------------------ | --------------------- | --------------- | ---------------------------------------------------------- |
+| Đảo bit (NOT) | $\operatorname{NOT}$           | $\lnot$               | `~`             | $0$ thành $1$, $1$ thành $0$                               |
+| AND theo bit  | $\operatorname{AND}$           | $\land$               | `&`             | Chỉ bằng $1$ khi cả hai bit tương ứng đều bằng $1$         |
+| OR theo bit   | $\operatorname{OR}$            | $\lor$                | <code>\|</code> | Bằng $1$ khi có ít nhất một trong hai bit tương ứng là $1$ |
+| XOR theo bit  | $\oplus$, $\operatorname{XOR}$ | $\oplus$              | `^`             | Chỉ bằng $1$ khi hai bit tương ứng khác nhau               |
 
 ???+ warning "Warning"
     Lưu ý phân biệt giữa phép toán bit và hàm Boolean.
@@ -100,7 +100,7 @@ Trong trường hợp không gây nhầm lẫn, phần dưới đây sẽ lượ
 
 ## Dịch bit
 
-Xem thêm: [Toán tử bit trong C++](../lang/op.md#位操作符).
+Xem thêm: [Toán tử bit trong C++](../lang/op.md#toán-tử-thao-tác-bit).
 
 Dịch bit là một loại phép toán hai ngôi "dịch chuyển các bit của dãy bit sang trái hoặc sang phải", tham số thứ nhất là dãy bit, tham số thứ hai thường là một số nguyên không âm. Dịch sang trái gọi là **dịch trái**, dịch sang phải gọi là **dịch phải**. Tùy theo cách điền vào các vị trí trống sau khi dịch, phép dịch bit được chia thành **dịch số học** (arithmetic shift), **dịch logic** (logical shift), và **dịch vòng** (circular shift). Trong đó:
 
@@ -110,8 +110,8 @@ Dịch bit là một loại phép toán hai ngôi "dịch chuyển các bit củ
 
 Ví dụ với dãy bit $8$ bit `10 01 01 10`:
 
-| Thao tác                | Kết quả       |
-| ----------------------- | ------------- |
+| Thao tác                 | Kết quả       |
+| ------------------------ | ------------- |
 | Dịch trái số học $2$ bit | `01 01 10 00` |
 | Dịch phải số học $2$ bit | `11 10 01 01` |
 | Dịch trái logic $2$ bit  | `01 01 10 00` |
@@ -119,7 +119,7 @@ Ví dụ với dãy bit $8$ bit `10 01 01 10`:
 | Dịch trái vòng $2$ bit   | `01 01 10 10` |
 | Dịch phải vòng $2$ bit   | `10 10 01 01` |
 
-Trong C++, ta dùng `a << b` để biểu diễn dịch trái và `a >> b` để biểu diễn dịch phải; quy tắc dịch bit cụ thể được áp dụng xem tại [Toán tử bit trong C++](../lang/op.md#位操作符).
+Trong C++, ta dùng `a << b` để biểu diễn dịch trái và `a >> b` để biểu diễn dịch phải; quy tắc dịch bit cụ thể được áp dụng xem tại [Toán tử bit trong C++](../lang/op.md#toán-tử-thao-tác-bit).
 
 Ta có thể cài đặt dịch vòng bằng đoạn mã sau:
 
@@ -132,7 +132,7 @@ Ta có thể cài đặt dịch vòng bằng đoạn mã sau:
 
 Thao tác bit thường có ba công dụng:
 
-1.  Thực hiện hiệu quả một số phép toán, thay thế các cách làm kém hiệu quả khác. Xem [Tối ưu hóa trình biên dịch #Giảm độ mạnh phép toán](../lang/optimizations.md#强度削减-strength-reduction).
+1.  Thực hiện hiệu quả một số phép toán, thay thế các cách làm kém hiệu quả khác. Xem [Strength Reduction](../lang/optimizations.md#giảm-độ-mạnh-phép-toán-strength-reduction).
 2.  [Biểu diễn tập hợp](./binary-set.md) (thường dùng trong [Quy hoạch động trạng thái](../dp/state.md)).
 3.  Bản thân đề bài yêu cầu thực hiện thao tác bit.
 
@@ -160,6 +160,8 @@ Nhân (chia) một số với lũy thừa nguyên không âm của 2:
 ### Lấy giá trị tuyệt đối
 
 Trên một số máy tính, hiệu năng cao hơn `n > 0 ? n : -n`.
+
+Ví dụ dùng `n >> 31` để lấy dấu của số nguyên có dấu 32 bit. Trong Python, công thức này áp dụng cho $-2^{31} \le n < 2^{31}$. Với số nguyên Python bất kỳ, dùng `abs(n)`. Trong C++, kết quả của $n = -2^{31}$ vượt phạm vi biểu diễn của `int` 32 bit.
 
 === "C++"
     ```cpp

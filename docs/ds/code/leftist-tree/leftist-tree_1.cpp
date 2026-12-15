@@ -65,7 +65,8 @@ int main() {
         x = find(x);
         kill[x] = true;
         f[x] = f[t[x].ls] = f[t[x].rs] = merge(t[x].ls, t[x].rs);
-        // Do các đỉnh trong heap có thể find tới x nên f[x] cũng cần được cập nhật
+        // Do các đỉnh trong heap có thể find tới x nên f[x] cũng cần được cập
+        // nhật
         cout << t[x].val << '\n';
       } else
         cout << "0\n";

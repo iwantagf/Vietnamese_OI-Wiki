@@ -18,14 +18,14 @@ Sau khi chương trình kết thúc bình thường, đầu ra của thí sinh s
 
 Sau khi quá trình này kết thúc, hệ thống chấm bài sẽ căn cứ vào trạng thái chạy của chương trình để đưa ra các **kết quả chấm bài** khác nhau[^note5]:
 
--   Accepted（AC）：Chương trình của thí sinh được chấp nhận.
--   Compile Error（CE）：Chương trình của thí sinh không thể biên dịch bình thường.
--   Wrong Answer（WA）：Chương trình của thí sinh kết thúc bình thường, nhưng đầu ra của chương trình không khớp với đầu ra của test case.
--   Presentation Error（PE）：Chương trình của thí sinh kết thúc bình thường, nhưng định dạng không đúng yêu cầu[^note6].
--   Runtime Error（RE）：Chương trình của thí sinh kết thúc bất thường (giá trị trả về khi chương trình kết thúc khác 0).
--   Time Limit Exceeded（TLE）：Thời gian chạy của chương trình thí sinh vượt quá giới hạn thời gian đã cho.
--   Memory Limit Exceeded（MLE）：Dung lượng bộ nhớ tối đa mà chương trình thí sinh chiếm dụng vượt quá giới hạn bộ nhớ đã cho.
--   Output Limit Exceeded（OLE）：Lượng nội dung mà chương trình thí sinh xuất ra vượt quá giới hạn tối đa.
+-   Accepted (AC): Chương trình của thí sinh được chấp nhận.
+-   Compile Error (CE): Chương trình của thí sinh không thể biên dịch bình thường.
+-   Wrong Answer (WA): Chương trình của thí sinh kết thúc bình thường, nhưng đầu ra của chương trình không khớp với đầu ra của test case.
+-   Presentation Error (PE): Chương trình của thí sinh kết thúc bình thường, nhưng định dạng không đúng yêu cầu[^note6].
+-   Runtime Error (RE): Chương trình của thí sinh kết thúc bất thường (giá trị trả về khi chương trình kết thúc khác 0).
+-   Time Limit Exceeded (TLE): Thời gian chạy của chương trình thí sinh vượt quá giới hạn thời gian đã cho.
+-   Memory Limit Exceeded (MLE): Dung lượng bộ nhớ tối đa mà chương trình thí sinh chiếm dụng vượt quá giới hạn bộ nhớ đã cho.
+-   Output Limit Exceeded (OLE): Lượng nội dung mà chương trình thí sinh xuất ra vượt quá giới hạn tối đa.
 
 Trong các kỳ thi ICPC, chương trình của bạn cần đạt trạng thái AC trên tất cả các test case của một bài toán thì mới được tính là vượt qua bài toán đó. Trong các kỳ thi OI, khi đạt trạng thái AC ở một test case, bạn có thể nhận được số điểm của test case đó[^note7].
 

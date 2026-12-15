@@ -10,7 +10,7 @@ Cụ thể, toàn bộ cây được chia thành nhiều chuỗi để ghép th�
 
 Heavy-Light Decomposition có thể chia bất kỳ đường đi nào trên cây thành không quá $O(\log n)$ chuỗi liên tiếp; các đỉnh trên mỗi chuỗi có độ sâu khác nhau (tức là một chuỗi đi từ dưới lên trên, trong đó LCA của tất cả các đỉnh trên chuỗi chính là một đầu mút của chuỗi).
 
-Heavy-Light Decomposition cũng đảm bảo thứ tự DFS của các đỉnh trên mỗi chuỗi được chia là liên tiếp, do đó có thể dễ dàng sử dụng các cấu trúc dữ liệu duy trì dãy (như Cây phân đoạn - Segment Tree) để duy trì thông tin trên đường đi của cây. Ví dụ:
+Heavy-Light Decomposition cũng đảm bảo thứ tự DFS của các đỉnh trên mỗi chuỗi được chia là liên tiếp, do đó có thể dễ dàng sử dụng các cấu trúc dữ liệu duy trì dãy (như Segment Tree - Segment Tree) để duy trì thông tin trên đường đi của cây. Ví dụ:
 
 1.  Cập nhật giá trị của tất cả các đỉnh **trên đường đi giữa hai đỉnh bất kỳ trên cây**.
 2.  Truy vấn **tổng / cực trị / các thông tin khác (có thể duy trì bằng cấu trúc dữ liệu trên dãy và dễ dàng gộp lại)** của trọng số các đỉnh **trên đường đi giữa hai đỉnh bất kỳ trên cây**.
@@ -89,7 +89,7 @@ Trước tiên, ta đưa ra một số ký hiệu:
 -   $\operatorname{siz}(x)$ biểu thị số lượng nút trong cây con của nút $x$.
 -   $\operatorname{son}(x)$ biểu thị **nút con nặng** của nút $x$.
 -   $\operatorname{top}(x)$ biểu thị nút đầu của **chuỗi nặng** chứa nút $x$ (nút có độ sâu nhỏ nhất trên chuỗi).
--   $\operatorname{dfn}(x)$ biểu thị **thứ tự DFS** của nút $x$, cũng là chỉ số của nó trong Cây phân đoạn (Segment Tree).
+-   $\operatorname{dfn}(x)$ biểu thị **thứ tự DFS** của nút $x$, cũng là chỉ số của nó trong Segment Tree.
 -   $\operatorname{rnk}(x)$ biểu thị chỉ số nút tương ứng với thứ tự DFS, ta có $\operatorname{rnk}(\operatorname{dfn}(x))=x$.
 
 Ta thực hiện hai lượt DFS để tiền xử lý các giá trị này, trong đó lượt DFS thứ nhất tính $\operatorname{fa}(x)$, $\operatorname{dep}(x)$, $\operatorname{siz}(x)$, $\operatorname{son}(x)$, còn lượt DFS thứ hai tính $\operatorname{top}(x)$, $\operatorname{dfn}(x)$, $\operatorname{rnk}(x)$.
@@ -162,7 +162,7 @@ $$
 \end{array}
 $$
 
-Thứ tự DFS trên một chuỗi là liên tiếp, nên có thể dùng Cây phân đoạn (Segment Tree) hoặc Cây chỉ số nhị phân (Fenwick Tree / BIT) để duy trì.
+Thứ tự DFS trên một chuỗi là liên tiếp, nên có thể dùng Segment Tree hoặc Fenwick Tree (BIT) để duy trì.
 
 Mỗi lần chọn chuỗi có đỉnh đầu sâu hơn để nhảy lên trên, cho đến khi hai điểm nằm trên cùng một chuỗi.
 
@@ -206,7 +206,7 @@ Do thông tin mà HLD duy trì là tĩnh, không hỗ trợ thay đổi cấu tr
 
 Đối với thao tác cập nhật và truy vấn đường đi, vì đường đi đơn giữa hai đỉnh trên cây là duy nhất nên không thay đổi khi đổi gốc, ta xử lý giống như bình thường.
 
-Đối với thao tác cập nhật và truy vấn cây con, ý tưởng chung là ánh xạ cây con sau khi đổi gốc về cây con trên cây ban đầu. Điều này đòi hỏi phải xét các trường hợp về vị trí tương đối giữa gốc của cây con đang thao tác, gốc của toàn bộ cây sau khi đổi gốc, và gốc của cây ban đầu. Chi tiết cụ thể xem tại [ví dụ bên dưới: 「LOJ 139. Heavy-Light Decomposition」](#bai-tap-vi-du).
+Đối với thao tác cập nhật và truy vấn cây con, ý tưởng chung là ánh xạ cây con sau khi đổi gốc về cây con trên cây ban đầu. Điều này đòi hỏi phải xét các trường hợp về vị trí tương đối giữa gốc của cây con đang thao tác, gốc của toàn bộ cây sau khi đổi gốc, và gốc của cây ban đầu. Chi tiết cụ thể xem tại [ví dụ bên dưới: 「LOJ 139. Heavy-Light Decomposition」](#bài-tập-ví-dụ).
 
 ## Bài tập ví dụ
 
@@ -222,7 +222,7 @@ Phần này minh họa cách áp dụng Heavy-Light Decomposition thông qua cá
     Đảm bảo $1\le n\le 30000$, $0\le q\le 200000$.
 
 ??? note "Lời giải"
-    Theo đề bài và các tính chất đã nêu ở trên, Cây phân đoạn (Segment Tree) cần hỗ trợ ba thao tác:
+    Theo đề bài và các tính chất đã nêu ở trên, Segment Tree cần hỗ trợ ba thao tác:
     
     1.  Cập nhật một điểm;
     2.  Truy vấn giá trị lớn nhất trên đoạn;
@@ -234,11 +234,11 @@ Phần này minh họa cách áp dụng Heavy-Light Decomposition thông qua cá
     
     Vấn đề là làm thế nào để cập nhật/truy vấn đường đi giữa hai nút.
     
-    Hãy nhớ lại cách chúng ta dùng **Nâng nhị phân (Binary Lifting) để tìm LCA**. Đầu tiên, ta **đưa hai nút lên cùng một độ sâu, sau đó cho cả hai nút cùng nhảy lên**. Với HLD, ta cũng có thể dùng tư tưởng tương tự.
+    Hãy nhớ lại cách chúng ta dùng **Binary Lifting để tìm LCA**. Đầu tiên, ta **đưa hai nút lên cùng một độ sâu, sau đó cho cả hai nút cùng nhảy lên**. Với HLD, ta cũng có thể dùng tư tưởng tương tự.
     
     Trong quá trình nhảy lên, nếu nút hiện tại nằm trên chuỗi nặng, nhảy lên đỉnh đầu của chuỗi nặng đó; nếu nút hiện tại không nằm trên chuỗi nặng (tức đang ở đầu chuỗi), nhảy lên nút cha một bước. Lặp lại như vậy cho đến khi hai nút trùng nhau (nằm trên cùng một chuỗi nặng). Trên đường đi, cập nhật/truy vấn thông tin các đoạn tương ứng.
     
-    Với mỗi truy vấn, đi qua tối đa $O(\log n)$ chuỗi nặng, độ phức tạp của Cây phân đoạn trên mỗi chuỗi nặng là $O(\log n)$, do đó tổng độ phức tạp thời gian là $O(n\log n+q\log^2 n)$. Trên thực tế, số lượng chuỗi nặng khó đạt tới $O(\log n)$ (chỉ có thể đạt tối đa trên cây nhị phân đầy đủ), nên HLD thường có hằng số khá nhỏ.
+    Với mỗi truy vấn, đi qua tối đa $O(\log n)$ chuỗi nặng, độ phức tạp của Segment Tree trên mỗi chuỗi nặng là $O(\log n)$, do đó tổng độ phức tạp thời gian là $O(n\log n+q\log^2 n)$. Trên thực tế, số lượng chuỗi nặng khó đạt tới $O(\log n)$ (chỉ có thể đạt tối đa trên cây nhị phân đầy đủ), nên HLD thường có hằng số khá nhỏ.
 
 ??? note "Code tham khảo"
     ```cpp
@@ -259,13 +259,13 @@ Tiếp theo là một bài mẫu Heavy-Light Decomposition có thao tác đổi 
     $1 \le n,m \le 10^5$.
 
 ??? note "Lời giải"
-    Trước tiên, chạy DFS với gốc là $1$ để tiền xử lý các thông tin cần thiết cho HLD. Để thuận tiện diễn đạt, gọi cây có gốc là $1$ là "cây ban đầu", và cây sau khi trải qua một số thao tác đổi gốc là "cây hiện tại". Trong quá trình thao tác, cần duy trì biến $\textit{root}$ là gốc của cây hiện tại. Vì Cây phân đoạn lưu trữ thông tin theo thứ tự DFS của cây ban đầu, nên mỗi khi truy vấn hoặc cập nhật, ta cần chuyển đổi thao tác trên cây hiện tại về cây ban đầu.
+    Trước tiên, chạy DFS với gốc là $1$ để tiền xử lý các thông tin cần thiết cho HLD. Để thuận tiện diễn đạt, gọi cây có gốc là $1$ là "cây ban đầu", và cây sau khi trải qua một số thao tác đổi gốc là "cây hiện tại". Trong quá trình thao tác, cần duy trì biến $\textit{root}$ là gốc của cây hiện tại. Vì Segment Tree lưu trữ thông tin theo thứ tự DFS của cây ban đầu, nên mỗi khi truy vấn hoặc cập nhật, ta cần chuyển đổi thao tác trên cây hiện tại về cây ban đầu.
     
     Với thao tác đổi gốc, ta chỉ cần gán $\textit{root}\gets u$. Với thao tác trên đường đi, vì việc đổi gốc không làm thay đổi đường đi nên ta thực hiện trực tiếp thao tác tương ứng trên cây ban đầu.
     
     Trọng tâm là xử lý bài toán thao tác trên cây con. Ta xét các trường hợp dựa trên vị trí tương đối giữa $u$ và $\textit{root}$:
     
-    -   $u = \textit{root}$: Đây là trường hợp đặc biệt nhất, tương đương với việc thao tác trên toàn bộ cây. Khi đó, chỉ cần gắn nhãn hoặc truy vấn đáp án trực tiếp tại nút gốc của Cây phân đoạn.
+    -   $u = \textit{root}$: Đây là trường hợp đặc biệt nhất, tương đương với việc thao tác trên toàn bộ cây. Khi đó, chỉ cần gắn nhãn hoặc truy vấn đáp án trực tiếp tại nút gốc của Segment Tree.
     -   $u$ là tổ tiên của $\textit{root}$ trên cây ban đầu, tức là $u$ nằm trên đường đi đơn từ $1$ đến $\textit{root}$.
     
         Đây là trường hợp cần chú ý nhất. Định nghĩa $v$ là điểm có độ sâu nhỏ nhất (khác $u$) trên đường đi đơn từ $u$ đến $\textit{root}$ trên cây ban đầu; có thể thấy phần nằm ngoài $v$ và cây con của $v$ trên cây ban đầu chính là $u$ và cây con của $u$ trên cây hiện tại.
@@ -438,7 +438,7 @@ Ta xét việc tìm các nút trên chuỗi nặng chứa nó và đưa vào b�
 
 Theo tính chất của Long-Chain Decomposition, $k-2^i \le 2^i \leq d$, nói cách khác, ta có thể tìm được tổ tiên bậc $k$ của nút này trong $O(1)$ trên bảng của chuỗi nặng đó.
 
-Tiền xử lý cần dùng nâng nhị phân để tính tổ tiên bậc $2^i$, đồng thời cần tiền xử lý bảng tương ứng cho mỗi chuỗi nặng.
+Tiền xử lý cần dùng Binary Lifting để tính tổ tiên bậc $2^i$, đồng thời cần tiền xử lý bảng tương ứng cho mỗi chuỗi nặng.
 
 Độ phức tạp tiền xử lý là $O(n\log n)$, độ phức tạp truy vấn là $O(1)$.
 

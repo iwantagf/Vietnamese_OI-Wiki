@@ -3,7 +3,7 @@
 
 Bài viết này giới thiệu về dãy Prüfer (Prüfer code), một phương pháp biểu diễn một cây có nhãn bằng một dãy số nguyên duy nhất.
 
-Sử dụng dãy Prüfer có thể chứng minh [Công thức Cayley](#cong-thuc-cayley-cayleys-formula) (Cayley's formula). Đồng thời chúng ta cũng sẽ trình bày cách tính số phương án thêm cạnh vào một đồ thị để đồ thị trở nên liên thông.
+Sử dụng dãy Prüfer có thể chứng minh [Công thức Cayley](#công-thức-cayley-cayleys-formula) (Cayley's formula). Đồng thời chúng ta cũng sẽ trình bày cách tính số phương án thêm cạnh vào một đồ thị để đồ thị trở nên liên thông.
 
 **Lưu ý**: Chúng ta không xét cây chỉ có $1$ đỉnh.
 
@@ -13,7 +13,7 @@ Sử dụng dãy Prüfer có thể chứng minh [Công thức Cayley](#cong-thuc
 
 Dãy Prüfer có thể biểu diễn một cây có nhãn gồm $n$ đỉnh bằng $n-2$ số nguyên trong đoạn $[1,n]$. Bạn cũng có thể hiểu nó như một song ánh giữa tập các cây khung của đồ thị đầy đủ và tập các dãy số. Nó thường được sử dụng trong các bài toán đếm tổ hợp.
 
-Heinz Prüfer đã phát minh ra dãy này vào năm 1918 để chứng minh [Công thức Cayley](#cong-thuc-cayley-cayleys-formula).
+Heinz Prüfer đã phát minh ra dãy này vào năm 1918 để chứng minh [Công thức Cayley](#công-thức-cayley-cayleys-formula).
 
 ### Xây dựng dãy Prüfer cho cây
 
@@ -277,7 +277,7 @@ Chứng minh như thế nào? Có rất nhiều cách, nhưng chứng minh bằn
 
 ## Số phương án làm đồ thị liên thông
 
-Dãy Prüfer có thể mạnh mẽ hơn bạn nghĩ. Nó có thể tạo ra những công thức tổng quát hơn cả [Công thức Cayley](#cong-thuc-cayley-cayleys-formula). Ví dụ bài toán sau:
+Dãy Prüfer có thể mạnh mẽ hơn bạn nghĩ. Nó có thể tạo ra những công thức tổng quát hơn cả [Công thức Cayley](#công-thức-cayley-cayleys-formula). Ví dụ bài toán sau:
 
 > Một đồ thị vô hướng có nhãn gồm $n$ đỉnh và $m$ cạnh có $k$ thành phần liên thông. Chúng ta muốn thêm $k-1$ cạnh để cả đồ thị trở nên liên thông. Hãy tính số phương án.
 
@@ -298,7 +298,7 @@ $$
 Bây giờ ta cần duyệt tất cả các dãy $d$, biểu thức trở thành:
 
 $$
-\sum_{d_i\ge 1，\sum_{i=1}^kd_i=2k-2}\binom{k-2}{d_1-1,d_2-1,\cdots,d_k-1}\cdot \prod_{i=1}^k{s_i}^{d_i}
+\sum_{d_i\ge 1,\sum_{i=1}^kd_i=2k-2}\binom{k-2}{d_1-1,d_2-1,\cdots,d_k-1}\cdot \prod_{i=1}^k{s_i}^{d_i}
 $$
 
 Được rồi, đây là một biểu thức trông khá khó chịu. Nhưng đừng hoảng! Chúng ta có định lý đa thức (multinomial theorem):
@@ -310,7 +310,7 @@ $$
 Vậy ta thực hiện đổi biến trên biểu thức ban đầu, đặt $e_i=d_i-1$, hiển nhiên $\sum_{i=1}^ke_i=k-2$, khi đó biểu thức ban đầu trở thành:
 
 $$
-\sum_{e_i\ge 0，\sum_{i=1}^ke_i=k-2}\binom{k-2}{e_1,e_2,\cdots,e_k}\cdot \prod_{i=1}^k{s_i}^{e_i+1}
+\sum_{e_i\ge 0,\sum_{i=1}^ke_i=k-2}\binom{k-2}{e_1,e_2,\cdots,e_k}\cdot \prod_{i=1}^k{s_i}^{e_i+1}
 $$
 
 Rút gọn ta thu được:

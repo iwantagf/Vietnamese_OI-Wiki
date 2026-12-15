@@ -127,4 +127,4 @@ Dưới đây là một ví dụ về việc sử dụng phương pháp duyệt 
 
 ## Tài liệu tham khảo và chú thích
 
-[^1]: [Sắp xếp theo thùng (Bucket Sort)](../basic/bucket-sort.md), [Bài toán phần tử chiếm đa số](../misc/main-element.md#离线算法) và [Giải thích về cấu trúc dữ liệu bucket trên Stack Overflow](https://stackoverflow.com/questions/42399355/what-is-a-bucket-or-double-bucket-data-structure) (tiếng Anh)
+[^1]: [Sắp xếp theo thùng (Bucket Sort)](../basic/bucket-sort.md), [Bài toán phần tử chiếm đa số](../misc/main-element.md#thuật-toán-ngoại-tuyến-offline) và [Giải thích về cấu trúc dữ liệu bucket trên Stack Overflow](https://stackoverflow.com/questions/42399355/what-is-a-bucket-or-double-bucket-data-structure) (tiếng Anh)

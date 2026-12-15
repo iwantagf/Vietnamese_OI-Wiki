@@ -229,7 +229,7 @@ Cho đa thức $f\left(x\right),g\left(x\right)$, tìm thương $Q\left(x\right)
 
 ### Cách giải
 
-Nhận thấy nếu khử được ảnh hưởng của $R\left(x\right)$ thì có thể giải trực tiếp bằng [Nghịch đảo đa thức](#多项式求逆).
+Nhận thấy nếu khử được ảnh hưởng của $R\left(x\right)$ thì có thể giải trực tiếp bằng [Nghịch đảo đa thức](#nghịch-đảo-đa-thức).
 
 Xét phép biến đổi
 
@@ -273,7 +273,7 @@ Cho đa thức $f(x)$, tìm $\ln{f(x)}$ và $\exp{f(x)}$ theo modulo $x^{n}$.
 #### Phương pháp thông thường
 
 === "Hàm logarit đa thức"
-    Trước hết, đối với đa thức $f(x)$, nếu $\ln{f(x)}$ tồn tại, thì theo [định nghĩa](./intro.md#复合) của nó, nó phải thỏa mãn:
+    Trước hết, đối với đa thức $f(x)$, nếu $\ln{f(x)}$ tồn tại, thì theo [định nghĩa](./intro.md#phép-hợp) của nó, nó phải thỏa mãn:
     
     $$
     [x^{0}]f(x)=1
@@ -412,7 +412,7 @@ Cho đa thức $f\left(x\right)$, tìm $\sin{f\left(x\right)}, \cos{f\left(x\rig
 
 ### Cách giải
 
-Trước hết, từ [công thức Euler](../complex.md#欧拉公式) $\left(\mathrm{e}^{\mathrm{i}x} = \cos{x} + \mathrm{i}\sin{x}\right)$ có thể suy ra [một biểu diễn khác của hàm lượng giác](https://en.wikipedia.org/wiki/Trigonometric_functions#Relationship_to_exponential_function_and_complex_numbers):
+Trước hết, từ [công thức Euler](../complex.md#công-thức-euler) $\left(\mathrm{e}^{\mathrm{i}x} = \cos{x} + \mathrm{i}\sin{x}\right)$ có thể suy ra [một biểu diễn khác của hàm lượng giác](https://en.wikipedia.org/wiki/Trigonometric_functions#Relationship_to_exponential_function_and_complex_numbers):
 
 $$
 \begin{aligned}

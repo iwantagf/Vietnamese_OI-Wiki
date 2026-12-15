@@ -109,9 +109,9 @@ Quá trình trên được gọi là cài đặt không đệ quy / cài đặt 
 
 1.  Một số bài toán mà lời giải chuẩn được người ra đề thiết kế là dsu on tree
 
-    Ví dụ như [CF741D](http://codeforces.com/problemset/problem/741/D). Cho một cây, trọng số của mỗi nút là các chữ cái từ `'a'` đến `'v'`, mỗi truy vấn yêu cầu tìm một đường đi trong một cây con sao cho các ký tự trên đường đi đó sau khi sắp xếp lại trở thành một xâu đối xứng (palindrome).
+    Ví dụ như [CF741D](http://codeforces.com/problemset/problem/741/D). Cho một cây, trọng số của mỗi nút là các chữ cái từ `'a'` đến `'v'`, mỗi truy vấn yêu cầu tìm một đường đi trong một cây con sao cho các ký tự trên đường đi đó sau khi sắp xếp lại trở thành một string đối xứng (palindrome).
 
-    Vì là sắp xếp lại để thành xâu đối xứng, nên một ký tự xuất hiện hai lần coi như không xuất hiện, nói cách khác, đường đi này thỏa mãn **có nhiều nhất một ký tự xuất hiện lẻ lần**.
+    Vì là sắp xếp lại để thành string đối xứng, nên một ký tự xuất hiện hai lần coi như không xuất hiện, nói cách khác, đường đi này thỏa mãn **có nhiều nhất một ký tự xuất hiện lẻ lần**.
 
     Cách làm thông thường là DFS với mỗi nút, cứ đến một nút lại vét cạn tất cả các chữ cái để tìm đường đi có giá trị XOR với nó cho kết quả có số bit 1 không quá 1, rồi lấy giá trị lớn nhất; như vậy tốn $O(n^2\log n)$, có thể dùng dsu on tree tối ưu xuống $O(n\log^2n)$. Về cách làm cụ thể, có thể tham khảo phần đọc thêm bên dưới.
 

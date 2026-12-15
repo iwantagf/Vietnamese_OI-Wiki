@@ -4,7 +4,7 @@ Bài viết này giới thiệu ba cách định nghĩa định thức. Có th�
 
 ## Định nghĩa bằng phương pháp hoán vị toàn phần
 
-Kiến thức tiên quyết: [Hoán vị](../permutation.md), [Số nghịch thế](../permutation.md#逆序数).
+Kiến thức tiên quyết: [Hoán vị](../permutation.md), [Số nghịch thế](../permutation.md#số-nghịch-thế).
 
 Khi tính thủ công các định thức bậc thấp, có thể sử dụng phương pháp này; độ phức tạp thời gian của nó ở mức giai thừa.
 
@@ -122,7 +122,7 @@ $$
 
 Kiến thức tiên quyết: [Phép biến đổi sơ cấp](./elementary-operations.md).
 
-Ký hiệu $D_i(k)$ là [ma trận nhân hệ số](./elementary-operations.md#倍乘矩阵), $P_{ij}$ là [ma trận hoán vị](./elementary-operations.md#对换矩阵), $T_{ij}(k)$ là [ma trận cộng bội](./elementary-operations.md#倍加矩阵).
+Ký hiệu $D_i(k)$ là [ma trận nhân hệ số](./elementary-operations.md#ma-trận-nhân), $P_{ij}$ là [ma trận hoán vị](./elementary-operations.md#ma-trận-đổi-chỗ), $T_{ij}(k)$ là [ma trận cộng bội](./elementary-operations.md#ma-trận-cộng-bội).
 
 Đối với một phép toán $\det$ trên ma trận $A$ bậc $n$, nếu thỏa mãn bốn tính chất sau đây thì được gọi là định thức:
 
@@ -150,7 +150,7 @@ Ký hiệu $D_i(k)$ là [ma trận nhân hệ số](./elementary-operations.md#�
     \det I = 1
     $$
 
-Sử dụng các tính chất liên quan đến phép biến đổi sơ cấp của định thức, ta có thể dễ dàng tính thủ công các định thức bậc cao hơn. Phương pháp [tính định thức bằng «Khử Gauss»](../numerical/gauss.md#行列式计算) cũng sử dụng tính chất này, với độ phức tạp thời gian là $O(n^3)$.
+Sử dụng các tính chất liên quan đến phép biến đổi sơ cấp của định thức, ta có thể dễ dàng tính thủ công các định thức bậc cao hơn. Phương pháp [tính định thức bằng «Khử Gauss»](../numerical/gauss.md#tính-định-thức) cũng sử dụng tính chất này, với độ phức tạp thời gian là $O(n^3)$.
 
 Các tính chất trên cũng có một số hệ quả:
 

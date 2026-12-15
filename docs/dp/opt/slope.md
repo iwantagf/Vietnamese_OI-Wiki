@@ -7,7 +7,7 @@ author: Marcythm, hsfzLZH1, abc1763613206, greyqz, Ir1d, billchenchina, Chrogeek
     
     $1\le n\le 5\times 10^4, 1\le L, c_i\le 10^7$.
 
-### Cách làm DP ngây thơ
+### Cách làm DP naive { #cách-làm-dp-ngây-thơ }
 
 Gọi $f_i$ là chi phí nhỏ nhất để chia $i$ vật phẩm đầu tiên thành các đoạn.
 

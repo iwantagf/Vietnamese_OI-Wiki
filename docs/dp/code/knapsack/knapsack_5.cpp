@@ -18,11 +18,13 @@ int main() {
   W = (h2 - h1) * 60 + (m2 - m1);
   // --8<-- [start:core]
   for (int i = 1; i <= n; i++) {
-    if (cnt[i] == 0) {  // Nếu số lượng không giới hạn, dùng phần lõi của bài toán balo không giới hạn
+    if (cnt[i] == 0) {  // Nếu số lượng không giới hạn, dùng phần lõi của bài
+                        // toán Knapsack không giới hạn
       for (int weight = w[i]; weight <= W; weight++) {
         dp[weight] = max(dp[weight], dp[weight - w[i]] + v[i]);
       }
-    } else {  // Vật phẩm có giới hạn, dùng phần lõi của bài toán balo giới hạn; cách này cũng xử lý được bài toán balo 0-1
+    } else {  // Vật phẩm có giới hạn, dùng phần lõi của bài toán Knapsack giới
+              // hạn; cách này cũng xử lý được bài toán Knapsack 0-1
       for (int weight = W; weight >= w[i]; weight--) {
         for (int k = 1; k * w[i] <= weight && k <= cnt[i]; k++) {
           dp[weight] = max(dp[weight], dp[weight - k * w[i]] + k * v[i]);

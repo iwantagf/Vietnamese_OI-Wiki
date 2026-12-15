@@ -14,7 +14,8 @@ int main() {
   for (int i = 1; i <= w; i++) dp[i][0] = 1;  // Khởi tạo
   for (int i = 1; i <= b; i++) dp[0][i] = 0;
   for (int i = 1; i <= w; i++) {
-    for (int j = 1; j <= b; j++) {  // Dưới đây là chuyển trạng thái xác suất theo đề bài
+    for (int j = 1; j <= b;
+         j++) {  // Dưới đây là chuyển trạng thái xác suất theo đề bài
       dp[i][j] += (double)i / (i + j);
       if (j >= 3) {
         dp[i][j] += (double)j / (i + j) * (j - 1) / (i + j - 1) * (j - 2) /

@@ -34,7 +34,8 @@ struct hungarian {  // km
   }
 
   void addEdge(int u, int v, int w) {
-    g[u][v] = max(w, 0);  // Giá trị âm thà không ghép còn hơn, nên đặt bằng 0 không ảnh hưởng
+    g[u][v] = max(w, 0);  // Giá trị âm thà không ghép còn hơn, nên đặt bằng 0
+                          // không ảnh hưởng
   }
 
   bool check(int v) {

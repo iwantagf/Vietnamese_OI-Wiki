@@ -55,7 +55,7 @@ $$
 f(x)=\sum_{i=1}^ny_i\cdot\prod_{j\neq i}\dfrac{x-x_j}{x_i-x_j}
 $$
 
-Độ phức tạp thời gian của cài đặt thông thường là $O(n^2)$, có thể tối ưu xuống $O(n\log^2 n)$, xem thêm [Nội suy nhanh đa thức](../poly/multipoint-eval-interpolation.md#多项式的快速插值).
+Độ phức tạp thời gian của cài đặt thông thường là $O(n^2)$, có thể tối ưu xuống $O(n\log^2 n)$, xem thêm [Nội suy nhanh đa thức](../poly/multipoint-eval-interpolation.md#nội-suy-nhanh-đa-thức).
 
 ???+ note "[Luogu P4781【Mẫu】Nội suy Lagrange](https://www.luogu.com.cn/problem/P4781)"
     Cho $n$ cặp điểm $(x_i,y_i)$ và $k$, với $\forall i,j$ có $i\neq j \iff x_i\neq x_j$, $f(x_i)\equiv y_i\pmod{998244353}$ và $\deg(f(x)) < n$ (định nghĩa $\deg(0)=-\infty$), tìm $f(k)\bmod{998244353}$.

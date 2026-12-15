@@ -38,7 +38,7 @@ Cuối cùng, độ phức tạp thời gian của phần tính toán là $\Thet
 
 Trước hết, giống như bài trước, cần rời rạc hóa toàn bộ ma trận. Tuy nhiên cần lưu ý rằng, ở bài này ngoài việc chia khối trên dữ liệu, còn cần chia khối trên miền giá trị của các số thì mới có thể tìm ra đáp án.
 
-Ở đây cũng cần dùng tối ưu hóa sắp xếp chẵn lẻ (odd-even sorting), xem chi tiết tại [Thuật toán Mo's Algorithm thông thường](../misc/mo-algo.md#普通莫队的优化).
+Ở đây cũng cần dùng tối ưu hóa sắp xếp chẵn lẻ (odd-even sorting), xem chi tiết tại [Thuật toán Mo's Algorithm thông thường](../misc/mo-algo.md#tối-ưu-hóa-mos-algorithm-thông-thường).
 
 Trong bài này, giới hạn thời gian không quá rộng rãi, cần chú ý tối ưu hằng số thời gian trong code. Giá trị kích thước khối tính được nhìn chung khá nhỏ: khi $n,\ q$ đều đạt giá trị lớn nhất thì kích thước khối vào khoảng $11$, có thể đặt trực tiếp thành hằng số để tiết kiệm thời gian chạy.
 

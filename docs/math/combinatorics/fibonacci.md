@@ -255,7 +255,7 @@ Sử dụng các kết quả trên, dựa vào thuật toán phân tích thừa 
     --8<-- "docs/math/code/combinatorics/fibonacci/pisano_estimate.cpp:pisano"
     ```
 
-Chu kỳ thu được theo cách này có thể chỉ là một bội số của chu kỳ Pisano. Để thu được chu kỳ Pisano chính xác, ta có thể tiếp tục xét các ước của chu kỳ đó; hoặc có thể tính trực tiếp bằng [Thuật toán BSGS](../number-theory/discrete-logarithm.md#大步小步算法) với độ phức tạp thời gian $O(\sqrt{m})$.
+Chu kỳ thu được theo cách này có thể chỉ là một bội số của chu kỳ Pisano. Để thu được chu kỳ Pisano chính xác, ta có thể tiếp tục xét các ước của chu kỳ đó; hoặc có thể tính trực tiếp bằng [Thuật toán BSGS](../number-theory/discrete-logarithm.md#thuật-toán-bước-lớn-bước-nhỏ-baby-step-giant-step) với độ phức tạp thời gian $O(\sqrt{m})$.
 
 ### Chứng minh
 
@@ -269,7 +269,7 @@ $$
 A^k = \begin{pmatrix} 1&1\\1&0 \end{pmatrix}^k \equiv I \pmod{m}.
 $$
 
-Nói cách khác, nó chính là [cấp](../algebra/group-theory.md#阶) của ma trận $A$ theo modulo $m$[^mod-m].
+Nói cách khác, nó chính là [cấp](../algebra/group-theory.md#cấp) của ma trận $A$ theo modulo $m$[^mod-m].
 
 Đối với trường hợp modulo lũy thừa số nguyên tố $m=p^e$, ta có thể liên hệ với trường hợp modulo số nguyên tố tương ứng thông qua lập luận nâng lũy thừa kinh điển. Đặt $k=\pi(p^e)$, khi đó tồn tại ma trận vuông cấp hai $\Lambda$ sao cho
 
@@ -277,13 +277,13 @@ $$
 A^k = p^e\Lambda + I 
 $$
 
-thỏa mãn. Do đó, theo [Định lý nhị thức](./combination.md#二项式定理), ta có
+thỏa mãn. Do đó, theo [Định lý nhị thức](./combination.md#định-lý-nhị-thức), ta có
 
 $$
 A^{kp} = (p^e\Lambda + I)^p = I + \sum_{i=1}^p\binom{p}{i}(p^e\Lambda)^i \equiv I\pmod{p^{e+1}}. 
 $$
 
-Vì vậy, theo [tính chất của cấp](../number-theory/primitive-root.md#幂的循环结构), ta có $\pi(p^{e+1})\mid kp = p\pi(p^e)$. Quy nạp theo $e$, ta biết $\pi(p^e)\mid p^{e-1}\pi(p)$ luôn đúng.
+Vì vậy, theo [tính chất của cấp](../number-theory/primitive-root.md#cấu-trúc-tuần-hoàn-của-lũy-thừa), ta có $\pi(p^{e+1})\mid kp = p\pi(p^e)$. Quy nạp theo $e$, ta biết $\pi(p^e)\mid p^{e-1}\pi(p)$ luôn đúng.
 
 Đối với trường hợp modulo số nguyên tố $p$, bài viết này thảo luận hai cách chứng minh.
 
@@ -311,7 +311,7 @@ Vì vậy, theo [tính chất của cấp](../number-theory/primitive-root.md#�
         \end{aligned}
         $$
     
-        Trong quá trình rút gọn, ta đã sử dụng các kết luận sau: theo [Định lý Lucas](../number-theory/lucas.md), với mọi $0 < k < p$ đều có $\dbinom{p}{k}\equiv 0\pmod{p}$, và với mọi $1 < k < p$ đều có $\dbinom{p+1}{k}\equiv 0\pmod{p}$; theo [Định lý nhỏ Fermat](../number-theory/fermat.md#费马小定理), ta có $2^{p-1}\equiv 5^{p-1}\equiv 1\pmod{p}$; với $p\equiv 1,4\pmod{5}$, thì $p$ là thặng dư bậc hai modulo $5$, áp dụng [Luật thuận nghịch bậc hai](../number-theory/quad-residue.md#二次互反律), $5$ cũng là thặng dư bậc hai modulo $p$, do đó $5^{(p-1)/2} \equiv 1\pmod{p}$. Từ đây, ta có $(F_p,F_{p+1}) \equiv (F_1,F_2) \pmod{p}$, nên $(p-1)$ là một chu kỳ theo modulo $p$. Vậy $\pi(p)\mid(p-1)$.
+        Trong quá trình rút gọn, ta đã sử dụng các kết luận sau: theo [Định lý Lucas](../number-theory/lucas.md), với mọi $0 < k < p$ đều có $\dbinom{p}{k}\equiv 0\pmod{p}$, và với mọi $1 < k < p$ đều có $\dbinom{p+1}{k}\equiv 0\pmod{p}$; theo [Định lý nhỏ Fermat](../number-theory/fermat.md#định-lý-nhỏ-fermat), ta có $2^{p-1}\equiv 5^{p-1}\equiv 1\pmod{p}$; với $p\equiv 1,4\pmod{5}$, thì $p$ là thặng dư bậc hai modulo $5$, áp dụng [Luật thuận nghịch bậc hai](../number-theory/quad-residue.md#luật-tương-hỗ-bậc-hai), $5$ cũng là thặng dư bậc hai modulo $p$, do đó $5^{(p-1)/2} \equiv 1\pmod{p}$. Từ đây, ta có $(F_p,F_{p+1}) \equiv (F_1,F_2) \pmod{p}$, nên $(p-1)$ là một chu kỳ theo modulo $p$. Vậy $\pi(p)\mid(p-1)$.
     -   Nếu $p\equiv 2,3\pmod{5}$, thì
     
         $$
@@ -326,7 +326,7 @@ Vì vậy, theo [tính chất của cấp](../number-theory/primitive-root.md#�
     Như vậy chứng minh hoàn tất. Hạn chế của phương pháp này là nó phụ thuộc rất nhiều vào công thức số hạng tổng quát của dãy Fibonacci, nên khó mở rộng trực tiếp cho trường hợp tổng quát.
 
 === "Sử dụng mở rộng trường"
-    Một cách chứng minh khác là tìm cách tính trực tiếp cấp của ma trận $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$. [Đa thức đặc trưng](../linear-algebra/char-poly.md) của nó là $f(x) = x^2-x-1$, với biệt thức tương ứng là $\Delta = 5$. Với modulo $p=5$, ta có $\Delta\equiv 0\pmod{5}$, ma trận $A$ có hai giá trị riêng bằng nhau $\lambda=3$ và không thể chéo hóa, cần tính riêng. Với modulo $p\equiv 1,4\pmod{5}$, theo luật thuận nghịch bậc hai, biệt thức $\Delta=5$ là thặng dư bậc hai modulo $p$, ma trận $A$ có hai giá trị riêng phân biệt $\lambda_1\neq\lambda_2$ trong trường $\mathbf F_p$, cấp của ma trận $A$ chính là $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, chắc chắn chia hết $|\mathbf F_p^\times|=p-1$. Với modulo $p\equiv 2,3\pmod{5}$, theo luật thuận nghịch bậc hai, biệt thức $\Delta=5$ là bất thặng dư bậc hai modulo $p$, ma trận $A$ không có giá trị riêng trong trường $\mathbf F_p$, mà chỉ có hai giá trị riêng phân biệt $\lambda_1\neq\lambda_2$ trong [mở rộng trường](../algebra/field-theory.md#域的扩张) $\mathbf F_p[\sqrt{5}]$. Do tự đồng cấu Frobenius $x\mapsto x^p$ hoán đổi hai nghiệm, ta có $\lambda_2=\lambda_1^p$, suy ra $\lambda_1^{p+1}=\lambda_2^{p+1}=\lambda_1\lambda_2=-1$, hay $\lambda_1^{2(p+1)}=\lambda_2^{2(p+1)}=1$. Từ đó, cấp của ma trận $A$ chính là $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, chắc chắn chia hết $2(p+1)$. Kết quả này hoàn toàn trùng khớp với phương pháp trước.
+    Một cách chứng minh khác là tìm cách tính trực tiếp cấp của ma trận $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$. [Đa thức đặc trưng](../linear-algebra/char-poly.md) của nó là $f(x) = x^2-x-1$, với biệt thức tương ứng là $\Delta = 5$. Với modulo $p=5$, ta có $\Delta\equiv 0\pmod{5}$, ma trận $A$ có hai giá trị riêng bằng nhau $\lambda=3$ và không thể chéo hóa, cần tính riêng. Với modulo $p\equiv 1,4\pmod{5}$, theo luật thuận nghịch bậc hai, biệt thức $\Delta=5$ là thặng dư bậc hai modulo $p$, ma trận $A$ có hai giá trị riêng phân biệt $\lambda_1\neq\lambda_2$ trong trường $\mathbf F_p$, cấp của ma trận $A$ chính là $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, chắc chắn chia hết $|\mathbf F_p^\times|=p-1$. Với modulo $p\equiv 2,3\pmod{5}$, theo luật thuận nghịch bậc hai, biệt thức $\Delta=5$ là bất thặng dư bậc hai modulo $p$, ma trận $A$ không có giá trị riêng trong trường $\mathbf F_p$, mà chỉ có hai giá trị riêng phân biệt $\lambda_1\neq\lambda_2$ trong [mở rộng trường](../algebra/field-theory.md#mở-rộng-trường) $\mathbf F_p[\sqrt{5}]$. Do tự đồng cấu Frobenius $x\mapsto x^p$ hoán đổi hai nghiệm, ta có $\lambda_2=\lambda_1^p$, suy ra $\lambda_1^{p+1}=\lambda_2^{p+1}=\lambda_1\lambda_2=-1$, hay $\lambda_1^{2(p+1)}=\lambda_2^{2(p+1)}=1$. Từ đó, cấp của ma trận $A$ chính là $\operatorname{lcm}(\operatorname{ord}(\lambda_1),\operatorname{ord}(\lambda_2))$, chắc chắn chia hết $2(p+1)$. Kết quả này hoàn toàn trùng khớp với phương pháp trước.
 
 Tóm lại, đối với các trường hợp khác nhau, ta tương ứng có:
 

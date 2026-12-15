@@ -279,7 +279,7 @@ Lấy [Dãy Fibonacci (Fibonacci Sequence)](../combinatorics/fibonacci.md) làm 
 
 Nếu có một bài toán yêu cầu bạn tìm giá trị số hạng thứ $n$ của dãy Fibonacci, cách đơn giản nhất chính là tính truy hồi trực tiếp. Nhưng nếu giới hạn của $n$ đạt đến mức $10^{18}$, tính truy hồi trực tiếp sẽ không khả thi; lúc này ta có thể cân nhắc tăng tốc truy hồi bằng ma trận.
 
-Theo [dạng ma trận của công thức truy hồi](../combinatorics/fibonacci.md#矩阵形式) dãy Fibonacci:
+Theo [dạng ma trận của công thức truy hồi](../combinatorics/fibonacci.md#dạng-ma-trận) dãy Fibonacci:
 
 $$
 \begin{bmatrix}
@@ -407,7 +407,7 @@ $$
     
     Tiểu W là khán giả (duy nhất) của tiểu L, đã xem toàn bộ buổi biểu diễn và nhận được từng quả cầu pha lê mà tiểu L dung hợp trong suốt buổi diễn. Tiểu W muốn biết giá trị năng lượng của ba thuộc tính chứa trong các quả cầu pha lê này lần lượt là bao nhiêu.
 
-Do phép nhân ma trận có tính chất kết hợp và phân phối, việc sửa đổi trên một điểm có thể mở rộng một cách tự nhiên ra cả đoạn, tức là sau khi suy ra ma trận, ta có thể trực tiếp dùng Cây phân đoạn (Segment Tree) để duy trì tích ma trận trên đoạn.
+Do phép nhân ma trận có tính chất kết hợp và phân phối, việc sửa đổi trên một điểm có thể mở rộng một cách tự nhiên ra cả đoạn, tức là sau khi suy ra ma trận, ta có thể trực tiếp dùng Segment Tree để duy trì tích ma trận trên đoạn.
 
 Dưới đây là một vài ví dụ.
 

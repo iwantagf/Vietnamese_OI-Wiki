@@ -101,10 +101,11 @@ Vì vậy nhất định phải loại bỏ cuối hàng đợi trước rồi m
     friend bool operator<(seg x, seg y) {
       db t1 = atan2((x.b - x.a).y, (x.b - x.a).x);
       db t2 = atan2((y.b - y.a).y, (y.b - y.a).x);  // Tính góc cực
-      if (fabs(t1 - t2) > eps)                      // Nếu góc cực không bằng nhau
+      if (fabs(t1 - t2) > eps)  // Nếu góc cực không bằng nhau
         return t1 < t2;
       return (y.a - x.a) * (y.b - x.a) >
-             eps;  // Kiểm tra vector x nằm phía nào của y, đưa vector nằm bên trái nhất lên trước
+             eps;  // Kiểm tra vector x nằm phía nào của y, đưa vector nằm bên trái
+                   // nhất lên trước
     }
     ```
 
@@ -121,16 +122,18 @@ Vì vậy nhất định phải loại bỏ cuối hàng đợi trước rồi m
       if (s[i] != s[i - 1]) {
         // Chú ý phải kiểm tra cuối hàng đợi trước
         while (r - l > 1 && (s[i].b - t[r]) * (s[i].a - t[r]) >
-                                eps)  // Nếu giao điểm trước nằm bên phải vector thì đẩy cuối hàng đợi ra
+                                eps)  // Nếu giao điểm trước nằm bên phải vector thì
+                                      // đẩy cuối hàng đợi ra
           --r;
         while (r - l > 1 && (s[i].b - t[l + 2]) * (s[i].a - t[l + 2]) >
-                                eps)  // Nếu giao điểm đầu tiên nằm bên phải vector thì đẩy đầu hàng đợi ra
+                                eps)  // Nếu giao điểm đầu tiên nằm bên phải vector
+                                      // thì đẩy đầu hàng đợi ra
           ++l;
         q[++r] = s[i];
         if (r - l > 1) t[r] = its(q[r], q[r - 1]);  // Tìm giao điểm mới
       }
-    while (r - l > 1 &&
-           (q[l + 1].b - t[r]) * (q[l + 1].a - t[r]) > eps)  // Chú ý xóa các phần tử thừa
+    while (r - l > 1 && (q[l + 1].b - t[r]) * (q[l + 1].a - t[r]) >
+                            eps)  // Chú ý xóa các phần tử thừa
       --r;
     t[r + 1] = its(q[l + 1], q[r]);  // Tìm lại giao điểm mới
     ++r;

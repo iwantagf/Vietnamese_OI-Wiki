@@ -53,13 +53,15 @@ void dfs1(int u, int p, bool keep) {
     if (v != p && v != big[u]) {
       dfs1(v, u, false);
     }
-  // Tính đáp án cho con nặng và giữ lại dữ liệu trong quá trình tính (để kế thừa)
+  // Tính đáp án cho con nặng và giữ lại dữ liệu trong quá trình tính (để kế
+  // thừa)
   if (big[u]) {
     dfs1(big[u], u, true);
   }
   for (int v : g[u])
     if (v != p && v != big[u]) {
-      // Thứ tự DFS của các đỉnh trong cây con tạo thành một đoạn liên tiếp, có thể duyệt trực tiếp
+      // Thứ tự DFS của các đỉnh trong cây con tạo thành một đoạn liên tiếp, có
+      // thể duyệt trực tiếp
       for (int i = L[v]; i <= R[v]; i++) {
         add(Node[i]);
       }

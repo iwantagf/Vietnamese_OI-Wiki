@@ -2,7 +2,7 @@ author: HeRaNO, Zhoier, Ir1d, Xeonacid, wangdehu, ouuan, ranwen, ananbaobeichicu
 
 ## Giới thiệu
 
-Cây chỉ số nhị phân (Fenwick Tree / BIT) là một cấu trúc dữ liệu có lượng mã nguồn nhỏ, hỗ trợ **cập nhật điểm** và **truy vấn đoạn**.
+Fenwick Tree (BIT) là một cấu trúc dữ liệu có lượng mã nguồn nhỏ, hỗ trợ **cập nhật điểm** và **truy vấn đoạn**.
 
 ??? note "«Cập nhật điểm» và «Truy vấn đoạn» là gì?"
     Giả sử có bài toán như sau:
@@ -33,11 +33,11 @@ Cần lưu ý rằng:
     -   Có thể dùng hai Fenwick Tree để xử lý giá trị lớn nhất/nhỏ nhất trên đoạn, xem [Efficient Range Minimum Queries using Binary Indexed Trees](http://history.ioinformatics.org/oi/files/volume9.pdf#page=41).
     -   Trang này cũng sẽ giới thiệu một dạng Fenwick Tree mở rộng với độ phức tạp thời gian $\Theta(\log^2n)$ hỗ trợ truy vấn các thông tin không có phép toán nghịch đảo.
 
-Thực tế, tập hợp các bài toán mà Fenwick Tree giải được là tập con của các bài toán mà Cây phân đoạn (Segment Tree) giải được: những gì Fenwick Tree làm được thì Segment Tree chắc chắn làm được; những gì Segment Tree làm được thì Fenwick Tree chưa chắc làm được. Tuy nhiên, code của Fenwick Tree ngắn hơn Segment Tree rất nhiều và hằng số thời gian cũng nhỏ hơn, nên vẫn rất đáng để học.
+Thực tế, tập hợp các bài toán mà Fenwick Tree giải được là tập con của các bài toán mà Segment Tree giải được: những gì Fenwick Tree làm được thì Segment Tree chắc chắn làm được; những gì Segment Tree làm được thì Fenwick Tree chưa chắc làm được. Tuy nhiên, code của Fenwick Tree ngắn hơn Segment Tree rất nhiều và hằng số thời gian cũng nhỏ hơn, nên vẫn rất đáng để học.
 
 Đôi khi, với sự hỗ trợ của mảng hiệu (Difference Array) và mảng phụ trợ, Fenwick Tree còn có thể giải được các bài toán mạnh hơn như **cộng đoạn, truy vấn điểm** và **cộng đoạn, truy vấn tổng đoạn**.
 
-## Cây chỉ số nhị phân (Fenwick Tree)
+## Fenwick Tree { #cây-chỉ-số-nhị-phân-fenwick-tree }
 
 ### Cảm nhận ban đầu
 
@@ -118,8 +118,8 @@ Làm thế nào để tính `lowbit`? Dựa vào kiến thức phép toán bit, 
     === "C++"
         ```cpp
         int lowbit(int x) {
-          // Số tạo bởi bit 1 thấp nhất và toàn bộ các bit 0 phía sau trong biểu diễn nhị phân của x.
-          // lowbit(0b01011000) == 0b00001000
+          // Số tạo bởi bit 1 thấp nhất và toàn bộ các bit 0 phía sau trong biểu diễn
+          // nhị phân của x. lowbit(0b01011000) == 0b00001000
           //          ~~~~^~~~
           // lowbit(0b01110010) == 0b00000010
           //          ~~~~~~^~
@@ -417,7 +417,8 @@ Dưới đây đưa ra trực tiếp code cho bài toán «cộng đoạn, truy 
           int v1 = k * v;
           while (k <= n) {
             t1[k] += v, t2[k] += v1;
-            // Chú ý không được viết là t2[k] += k * v, vì giá trị của k lúc này không còn là chỉ số của mảng gốc nữa
+            // Chú ý không được viết là t2[k] += k * v, vì giá trị của k lúc này không
+            // còn là chỉ số của mảng gốc nữa
             k += lowbit(k);
           }
         }
@@ -432,7 +433,9 @@ Dưới đây đưa ra trực tiếp code cho bài toán «cộng đoạn, truy 
         }
         
         void add1(int l, int r, int v) {
-          add(l, v), add(r + 1, -v);  // Chuyển phép cộng đoạn thành hai phép cộng điểm nhờ mảng hiệu
+          add(l, v),
+              add(r + 1,
+                  -v);  // Chuyển phép cộng đoạn thành hai phép cộng điểm nhờ mảng hiệu
         }
         
         long long getsum1(int l, int r) {
@@ -539,7 +542,8 @@ Dưới đây là code cho thao tác cộng điểm, truy vấn tổng ma trận
         void add(int x, int y, int v) {
           for (int i = x; i <= n; i += lowbit(i)) {
             for (int j = y; j <= m; j += lowbit(j)) {
-              // Chú ý ở đây bắt buộc phải tạo biến vòng lặp, không thể dùng trực tiếp while (x <= n) như mảng 1 chiều
+              // Chú ý ở đây bắt buộc phải tạo biến vòng lặp, không thể dùng trực tiếp
+              // while (x <= n) như mảng 1 chiều
               c[i][j] += v;
             }
           }
@@ -642,7 +646,8 @@ Dưới đây là code cài đặt:
       for (int X = x; X <= n; X += lowbit(X))
         for (int Y = y; Y <= m; Y += lowbit(Y)) {
           t1[X][Y] += z;
-          t2[X][Y] += z * x;  // Chú ý là z * x chứ không phải z * X, phía sau tương tự
+          t2[X][Y] +=
+              z * x;  // Chú ý là z * x chứ không phải z * X, phía sau tương tự
           t3[X][Y] += z * y;
           t4[X][Y] += z * x * y;
         }
@@ -703,7 +708,7 @@ Bài toán này có thể rời rạc hóa: nếu miền giá trị của dãy g
 
 Cách làm này có độ phức tạp thời gian là $\Theta(\log^2n)$.
 
-Hãy xét việc dùng nâng nhị phân (Binary Lifting) để thay thế tìm kiếm nhị phân.
+Hãy xét việc dùng Binary Lifting để thay thế tìm kiếm nhị phân.
 
 Đặt $x = 0$, $\mathrm{sum} = 0$, duyệt $i$ từ $\log_2n$ giảm dần về $0$:
 
@@ -754,7 +759,7 @@ Nhờ vậy, độ phức tạp thời gian giảm xuống còn $\Theta(\log n)$
 
 ### Cặp nghịch thế toàn cục (Thứ tự bộ phận 2 chiều toàn cục)
 
-Đọc thêm và tham khảo cài đặt tại: [Cặp nghịch thế](../math/permutation.md#逆序数)
+Đọc thêm và tham khảo cài đặt tại: [Cặp nghịch thế](../math/permutation.md#số-nghịch-thế)
 
 Cặp nghịch thế toàn cục cũng có thể được giải quyết khéo léo bằng Fenwick Tree trọng số. Bài toán như sau: cho dãy $a$ độ dài $n$, tìm số lượng cặp chỉ số $(i, j)$ trong $a$ thỏa mãn $i < j$ và $a[i] > a[j]$.
 
@@ -800,7 +805,7 @@ Ngoài ra, đối với bài toán cặp nghịch thế ban đầu, còn một c
 
 Lý do: các phần tử xuất hiện trong $b[x + 1 \ldots V]$ chắc chắn lớn hơn $x = a[j]$ hiện tại, và việc duyệt xuôi $j$ tự nhiên đảm bảo các phần tử đã có trong mảng trọng số này có chỉ số $i$ trên mảng gốc nhỏ hơn chỉ số $j$ đang duyệt.
 
-Bên cạnh đó, việc đếm cặp nghịch thế còn có thể giải quyết thông qua [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md#逆序对). Phương pháp này có thể tránh được việc rời rạc hóa. Độ phức tạp thời gian cũng là $O(n\log n)$. Cài đặt tham khảo cho cả hai thuật toán đều nằm trong chương [Cặp nghịch thế](../math/permutation.md#逆序数).
+Bên cạnh đó, việc đếm cặp nghịch thế còn có thể giải quyết thông qua [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md#cặp-nghịch-thế). Phương pháp này có thể tránh được việc rời rạc hóa. Độ phức tạp thời gian cũng là $O(n\log n)$. Cài đặt tham khảo cho cả hai thuật toán đều nằm trong chương [Cặp nghịch thế](../math/permutation.md#số-nghịch-thế).
 
 ## Fenwick Tree duy trì thông tin không có phép toán nghịch đảo
 

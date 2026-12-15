@@ -183,7 +183,8 @@ void contract() {
     } while (a == b && Q[a]);
     if (a == b) break;
     if (!mark[a]) continue;
-    // Co chu trình vừa tìm thấy, đánh số lại các đỉnh trong chu trình và cập nhật tổng trọng số.
+    // Co chu trình vừa tìm thấy, đánh số lại các đỉnh trong chu trình và cập
+    // nhật tổng trọng số.
     for (a = b, n++; a != n; a = p) {
       id.fa[a] = fa[a] = n;
       if (Q[a]) Q[a]->constant -= ed[a]->w;

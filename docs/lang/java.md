@@ -30,17 +30,17 @@ Giống như C/C++, Java sử dụng `//` và `/* */` để chú thích tương 
 
 ### Kiểu dữ liệu cơ bản
 
-| Tên kiểu |                  Ý nghĩa                  |
-| :------: | :---------------------------------------: |
-| boolean  |           Kiểu logic (Boolean)            |
-|   byte   |                 Kiểu byte                 |
-|   char   |                Kiểu ký tự                 |
-|  double  | Số thực dấu phẩy động độ chính xác kép    |
-|  float   | Số thực dấu phẩy động độ chính xác đơn    |
-|   int    |              Kiểu số nguyên               |
-|   long   |            Kiểu số nguyên dài             |
-|  short   |            Kiểu số nguyên ngắn            |
-|   null   |                Rỗng (null)                |
+| Tên kiểu |                 Ý nghĩa                |
+| :------: | :------------------------------------: |
+|  boolean |          Kiểu logic (Boolean)          |
+|   byte   |                Kiểu byte               |
+|   char   |               Kiểu ký tự               |
+|  double  | Số thực dấu phẩy động độ chính xác kép |
+|   float  | Số thực dấu phẩy động độ chính xác đơn |
+|    int   |             Kiểu số nguyên             |
+|   long   |           Kiểu số nguyên dài           |
+|   short  |           Kiểu số nguyên ngắn          |
+|   null   |               Rỗng (null)              |
 
 ### Khai báo biến
 
@@ -67,9 +67,9 @@ final double PI = 3.1415926;
 int[] ary = new int[10];
 ```
 
-### Chuỗi (String)
+### String { #chuỗi-string }
 
--   Chuỗi là một lớp (class) được tích hợp sẵn trong Java.
+-   Kiểu String là một lớp (class) được tích hợp sẵn trong Java.
 
 ```java
 // Cách đơn giản nhất để khởi tạo một biến chuỗi như sau
@@ -121,12 +121,12 @@ class Test {
 
 Có thể xuất biến theo định dạng.
 
-| Ký hiệu |    Ý nghĩa     |
+| Ký hiệu |     Ý nghĩa    |
 | :-----: | :------------: |
-|  `%f`   |  Kiểu số thực  |
-|  `%s`   |   Kiểu chuỗi   |
-|  `%d`   | Kiểu số nguyên |
-|  `%c`   |   Kiểu ký tự   |
+|   `%f`  |  Kiểu số thực  |
+|   `%s`  |   Kiểu string  |
+|   `%d`  | Kiểu số nguyên |
+|   `%c`  |   Kiểu ký tự   |
 
 ```java
 class Test {

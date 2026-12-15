@@ -98,7 +98,7 @@ Bội chung nhỏ nhất có các tính chất sau:
 -   $(ab,bc,ca)[a,b,c]=|abc|$;
 -   $\dfrac{(a,b,c)^2}{(a,b)(b,c)(a,c)}=\dfrac{[a,b,c]^2}{[a,b][b,c][a,c]}$.
 
-Các tính chất này đều có thể chứng minh thông qua định nghĩa hoặc [Định lý phân tích duy nhất](#算术基本定理), trong đó cách chứng minh bằng Định lý phân tích duy nhất dễ hiểu hơn.
+Các tính chất này đều có thể chứng minh thông qua định nghĩa hoặc [Định lý phân tích duy nhất](#định-lý-cơ-bản-của-số-học), trong đó cách chứng minh bằng Định lý phân tích duy nhất dễ hiểu hơn.
 
 ### Nguyên tố cùng nhau
 
@@ -148,7 +148,7 @@ Chỉnh sửa nhẹ mệnh đề đảo của bổ đề cơ bản của số h�
     Với số nguyên $p\ne 0,\pm 1$, nếu với mọi số nguyên $a_1,a_2$ thỏa mãn $p\mid a_1a_2$ đều có $p\mid a_1$ hoặc $p\mid a_2$, thì $p$ được gọi là số nguyên tố.
 
 ??? tip "Mẹo"
-    Động lực của định nghĩa này có thể tìm thấy trong [Ideal nguyên tố](../algebra/ring-theory.md#素理想).
+    Động lực của định nghĩa này có thể tìm thấy trong [Ideal nguyên tố](../algebra/ring-theory.md#i-đê-an-nguyên-tố).
 
 ???+ note "Định lý cơ bản của số học (Định lý phân tích duy nhất)"
     Cho số nguyên dương $a$, khi đó luôn có biểu diễn:
@@ -187,7 +187,7 @@ $b$ trong biểu thức là thặng dư của $a$ theo modulo $m$, khái niệm 
 
 Các tính chất của phép đồng dư:
 
--   Đồng dư là [quan hệ tương đương](../order-theory.md#二元关系), tức là phép đồng dư có
+-   Đồng dư là [quan hệ tương đương](../order-theory.md#quan-hệ-hai-ngôi), tức là phép đồng dư có
     -   Tính phản xạ: $a\equiv a\pmod m$.
     -   Tính đối xứng: Nếu $a\equiv b\pmod m$, thì $b\equiv a\pmod m$.
     -   Tính bắc cầu: Nếu $a\equiv b\pmod m,b\equiv c\pmod m$, thì $a\equiv c\pmod m$.
@@ -236,7 +236,7 @@ Không khó để nhận thấy:
 -   Với mọi số nguyên $a$, $a+\mathbf{Z}_m=\mathbf{Z}_m$;
 -   Với mọi số nguyên $b$ nguyên tố cùng nhau với $m$, $b\mathbf{Z}_m=\mathbf{Z}_m$.
 
-Từ định nghĩa [Nhóm thương](../algebra/group-theory.md#商群), ta có $\mathbf{Z}_m=\mathbf{Z}/m\mathbf{Z}$, nên đôi khi chúng ta cũng dùng $\mathbf{Z}/m\mathbf{Z}$ để biểu thị $\mathbf{Z}_m$.
+Từ định nghĩa [Nhóm thương](../algebra/group-theory.md#nhóm-thương), ta có $\mathbf{Z}_m=\mathbf{Z}/m\mathbf{Z}$, nên đôi khi chúng ta cũng dùng $\mathbf{Z}/m\mathbf{Z}$ để biểu thị $\mathbf{Z}_m$.
 
 Theo [Nguyên lý Dirichlet](../combinatorics/drawer-principle.md), ta có:
 
@@ -336,7 +336,7 @@ Với số nguyên dương $m$, ta có định lý sau:
     là hệ thặng dư **rút gọn** theo modulo $m$.
 
 ???+ tip "Mẹo"
-    Định lý này tương đương với việc chứng minh hàm phi Euler là [hàm nhân tính](#积性函数).
+    Định lý này tương đương với việc chứng minh hàm phi Euler là [hàm nhân tính](#hàm-nhân-tính).
 
 ???+ note "Chứng minh"
     Gọi $Z_{m_1},Z_{m_2}$ lần lượt là hệ thặng dư đầy đủ theo modulo $m_1,m_2$, ta đã chứng minh được
@@ -518,11 +518,11 @@ Việc suy ra các công thức tổng này cũng như các dạng tổng quát 
 
 Để xem thêm các tính chất và ứng dụng của hàm làm tròn, có thể tham khảo các trang sau:
 
--   Phép toán lấy dư: $n\bmod m = n - \left\lfloor\dfrac{n}{m}\right\rfloor m$. Nó có thể dùng để [tối ưu hóa phép toán lấy dư số nguyên](./mod-arithmetic.md#相关算法).
--   Sử dụng Bổ đề Gauss để chứng minh [Luật tương hỗ bậc hai](./quad-residue.md#二次互反律).
+-   Phép toán lấy dư: $n\bmod m = n - \left\lfloor\dfrac{n}{m}\right\rfloor m$. Nó có thể dùng để [tối ưu hóa phép toán lấy dư số nguyên](./mod-arithmetic.md#các-thuật-toán-liên-quan).
+-   Sử dụng Bổ đề Gauss để chứng minh [Luật tương hỗ bậc hai](./quad-residue.md#luật-tương-hỗ-bậc-hai).
 -   [Chia khối số học](./sqrt-decomposition.md), đặc biệt là phần chứng minh tính chất của nó.
--   [Công thức Legendre](./factorial.md#legendre-公式) để tính số mũ của thừa số nguyên tố trong giai thừa.
--   [Dãy Beatty](../game-theory/impartial-game.md#wythoff-游戏), Định lý Rayleigh và trò chơi Wythoff.
+-   [Công thức Legendre](./factorial.md#công-thức-legendre) để tính số mũ của thừa số nguyên tố trong giai thừa.
+-   [Dãy Beatty](../game-theory/impartial-game.md#trò-chơi-wythoff), Định lý Rayleigh và trò chơi Wythoff.
 
 ## Tài liệu tham khảo và Chú thích
 

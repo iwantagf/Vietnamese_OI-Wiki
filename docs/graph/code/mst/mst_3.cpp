@@ -36,11 +36,12 @@ void kruskal() {
   int ans = 0;  // Lưu tổng chi phí
   for (int i = 1; i <= m; i++) {
     int xr = findroot(g[i].u), yr = findroot(g[i].v);
-    if (xr != yr) {        // Nếu nút cha khác nhau
-      Merge(xr, yr);       // Hợp nhất
-      tot++;               // Tăng số cạnh
-      ans += g[i].w;       // Tăng chi phí
-      if (tot == n - k) {  // Kiểm tra số cạnh đã chọn có tạo đủ k kẹo bông gòn không
+    if (xr != yr) {   // Nếu nút cha khác nhau
+      Merge(xr, yr);  // Hợp nhất
+      tot++;          // Tăng số cạnh
+      ans += g[i].w;  // Tăng chi phí
+      if (tot ==
+          n - k) {  // Kiểm tra số cạnh đã chọn có tạo đủ k kẹo bông gòn không
         cout << ans << '\n';
         return;
       }

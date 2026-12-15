@@ -11,7 +11,7 @@ Hàm heuristic dựa trên thông tin sẵn có để ước lượng giá trị
 Do khái niệm khá trừu tượng, ở đây chúng ta sẽ dùng bài tập ví dụ để giải thích.
 
 ???+ note "[「NOIP2005 Bảng Phổ cập」Hái thuốc](https://www.luogu.com.cn/problem/P1048)"
-    Tóm tắt đề bài: Có $N$ loại vật phẩm và một chiếc ba lô có sức chứa $W$. Mỗi loại vật phẩm có hai thuộc tính là trọng lượng $w_i$ và giá trị $v_i$. Yêu cầu chọn một số vật phẩm (mỗi loại chỉ được chọn một lần) bỏ vào ba lô sao cho tổng giá trị của các vật phẩm trong ba lô là lớn nhất, và tổng trọng lượng của các vật phẩm trong ba lô không vượt quá sức chứa của ba lô.
+    Tóm tắt đề bài: Có $N$ loại vật phẩm và một chiếc túi có sức chứa $W$. Mỗi loại vật phẩm có hai thuộc tính là trọng lượng $w_i$ và giá trị $v_i$. Yêu cầu chọn một số vật phẩm (mỗi loại chỉ được chọn một lần) bỏ vào túi sao cho tổng giá trị của các vật phẩm trong túi là lớn nhất, và tổng trọng lượng của các vật phẩm trong túi không vượt quá sức chứa của túi.
 
 ??? note "Hướng dẫn giải"
     Ta viết một hàm ước lượng $f$ để cắt tỉa toàn bộ các nhánh $0$ vô ích (tức là cắt bỏ hàng loạt các nhánh không chọn vô dụng).

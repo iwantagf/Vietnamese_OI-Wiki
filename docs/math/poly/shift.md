@@ -89,7 +89,7 @@ Kết quả thu được giống với phương pháp trên.
 
 ### Phương pháp công thức nội suy Lagrange
 
-Xét [công thức nội suy Lagrange](../numerical/interp.md#lagrange-插值法)
+Xét [công thức nội suy Lagrange](../numerical/interp.md#phương-pháp-nội-suy-lagrange)
 
 $$
 \begin{aligned}
@@ -397,7 +397,7 @@ $$
     Cho trước các hệ số của mọi $P_k$, và $a_0,a_1,\dots,a_{m-1}$, hãy tìm $a_n$.
     Lấy modulo $998244353$. $n\le6\times10^8$, $1\le m,d\le7$, giới hạn thời gian $7s$.
 
-Để mô tả một cách hệ thống hơn quá trình xây dựng ma trận trong các bài tập ví dụ trên, chúng ta đưa vào khái niệm [ma trận $\lambda$](../linear-algebra/jordan.md#lambda-%E7%9F%A9%E9%98%B5).
+Để mô tả một cách hệ thống hơn quá trình xây dựng ma trận trong các bài tập ví dụ trên, chúng ta đưa vào khái niệm [ma trận $\lambda$](../linear-algebra/jordan.md#ma-trận-lambda).
 
 Để cài đặt truy hồi hệ số đa thức, ta cần chú ý rằng trong quá trình của thuật toán giai thừa nhanh, các giá trị điểm ta duy trì thực chất không phải là $n!$, mà là $\prod_{i=0}^{T-1}(aT+i)$, tức là **mối quan hệ bội số giữa một cặp giá trị điểm**.
 

@@ -129,7 +129,7 @@ Chọn tiếp mục `Quản lý Plugin` để quản lý các plugin của bạn
 2.  Tìm một tệp có tên dạng "XXX.dll" (thường đặt theo tên plugin).
 3.  Trên thanh công cụ của Notepad++, nhấn `Plugin` và chọn `Mở thư mục Plugin` trong danh sách.
 4.  Đặt tệp DLL vừa tìm được vào thư mục đó, sau đó khởi động lại Notepad++.
-5.  [Tùy chọn] Xóa tệp vừa sao chép, **nhưng đừng xóa thư mục mới được tạo ra!**
+5.  \[Tùy chọn] Xóa tệp vừa sao chép, **nhưng đừng xóa thư mục mới được tạo ra!**
 
 Mẹo: Nếu thử nhiều lần không thành công, bạn có thể thử tạo một thư mục mới trùng tên với plugin, rồi đặt tệp ".dll" vào trong thư mục vừa tạo
 

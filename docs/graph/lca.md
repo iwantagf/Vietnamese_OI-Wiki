@@ -30,11 +30,11 @@ Hoặc trước tiên điều chỉnh đỉnh có độ sâu lớn hơn nhảy l
 
 Thuật toán cơ bản cần DFS toàn bộ cây khi tiền xử lý với độ phức tạp thời gian là $O(n)$, độ phức tạp thời gian cho mỗi truy vấn là $\Theta(n)$. Nếu cây thỏa mãn tính chất ngẫu nhiên, độ phức tạp thời gian sẽ liên quan đến chiều cao kỳ vọng của cây ngẫu nhiên đó.
 
-### Thuật toán Nâng nhị phân (Binary Lifting)
+### Thuật toán Binary Lifting { #thuật-toán-nâng-nhị-phân-binary-lifting }
 
 #### Quá trình
 
-Thuật toán Nâng nhị phân là cách tìm LCA kinh điển nhất, là phiên bản cải tiến của thuật toán cơ bản. Bằng cách tiền xử lý mảng $\text{fa}_{x,i}$, con trỏ có thể di chuyển nhanh chóng, giảm đáng kể số lần nhảy. $\text{fa}_{x,i}$ biểu thị tổ tiên thứ $2^i$ của đỉnh $x$. Mảng $\text{fa}_{x,i}$ có thể được tiền xử lý thông qua DFS.
+Thuật toán Binary Lifting là cách tìm LCA kinh điển nhất, là phiên bản cải tiến của thuật toán cơ bản. Bằng cách tiền xử lý mảng $\text{fa}_{x,i}$, con trỏ có thể di chuyển nhanh chóng, giảm đáng kể số lần nhảy. $\text{fa}_{x,i}$ biểu thị tổ tiên thứ $2^i$ của đỉnh $x$. Mảng $\text{fa}_{x,i}$ có thể được tiền xử lý thông qua DFS.
 
 Bây giờ hãy xem cách tối ưu các bước nhảy này:
 Ở giai đoạn đầu tiên khi điều chỉnh con trỏ, cần đưa hai đỉnh $u,v$ nhảy về cùng một độ sâu. Tính hiệu độ sâu của hai đỉnh $u,v$, gọi là $y$. Phân tích $y$ theo hệ nhị phân, ta có thể tối ưu $y$ lần nhảy thành "số lượng bit `1` trong biểu diễn nhị phân của $y$" lần nhảy.
@@ -42,8 +42,8 @@ Bây giờ hãy xem cách tối ưu các bước nhảy này:
 
 #### Tính chất
 
-Độ phức tạp thời gian tiền xử lý của thuật toán Nâng nhị phân là $O(n \log n)$, độ phức tạp thời gian cho mỗi truy vấn là $O(\log n)$.
-Ngoài ra, thuật toán Nâng nhị phân có thể hoán đổi hai chiều của mảng `fa` để đặt chiều nhỏ hơn lên trước. Làm vậy giúp giảm số lần cache miss và tăng hiệu năng chương trình.
+Độ phức tạp thời gian tiền xử lý của thuật toán Binary Lifting là $O(n \log n)$, độ phức tạp thời gian cho mỗi truy vấn là $O(\log n)$.
+Ngoài ra, thuật toán Binary Lifting có thể hoán đổi hai chiều của mảng `fa` để đặt chiều nhỏ hơn lên trước. Làm vậy giúp giảm số lần cache miss và tăng hiệu năng chương trình.
 
 ??? note "Bài tập ví dụ"
     [HDU 2586 How far away?](https://acm.hdu.edu.cn/showproblem.php?pid=2586) Truy vấn đường đi ngắn nhất trên cây.
@@ -71,7 +71,7 @@ Thuật toán Tarjan là một **thuật toán ngoại tuyến (offline)**, cầ
 
 Thuật toán Tarjan cần khởi tạo DSU, nên độ phức tạp thời gian tiền xử lý là $O(n)$.
 
-Thuật toán Tarjan cơ bản xử lý toàn bộ $m$ truy vấn có độ phức tạp thời gian là $O(m \alpha(m+n, n) + n)$, tuy nhiên hằng số của thuật toán Tarjan lớn hơn so với thuật toán Nâng nhị phân. Tồn tại cách cài đặt $O(m + n)$.
+Thuật toán Tarjan cơ bản xử lý toàn bộ $m$ truy vấn có độ phức tạp thời gian là $O(m \alpha(m+n, n) + n)$, tuy nhiên hằng số của thuật toán Tarjan lớn hơn so với thuật toán Binary Lifting. Tồn tại cách cài đặt $O(m + n)$.
 
 ???+ warning "Lưu ý"
     Không tồn tại chuyện "DSU sử dụng trong thuật toán Tarjan LCA cơ bản có tính chất đặc biệt khiến độ phức tạp thời gian cho mỗi lần gọi hàm `find()` là $O(1)$ khấu hao".
@@ -123,7 +123,8 @@ Khi đã có dãy Euler, bài toán LCA có thể được chuyển về bài to
     
     void init() {
       for (int i = 2; i <= tot + 1; ++i)
-        lg[i] = lg[i >> 1] + 1;  // Tiền xử lý lg thay cho hàm thư viện log2 để tối ưu hằng số
+        lg[i] = lg[i >> 1] +
+                1;  // Tiền xử lý lg thay cho hàm thư viện log2 để tối ưu hằng số
       for (int i = 1; i <= tot; i++) st[0][i] = depth[i], rev[0][i] = dfn[i];
       for (int i = 1; i <= lg[tot]; i++)
         for (int j = 1; j + (1 << i) - 1 <= tot; j++)
@@ -178,7 +179,7 @@ Khi không có các thao tác link và cut, độ phức tạp thời gian cho m
 
 Ở trên đã đề cập đến việc chuyển bài toán LCA sang bài toán RMQ nhờ thứ tự Euler, với điểm nghẽn nằm ở RMQ. Nếu có thể giải RMQ trong $O(n) \sim O(1)$, thì cũng có thể tìm LCA trong $O(n) \sim O(1)$.
 
-Nhận thấy thứ tự Euler thỏa mãn hiệu giữa hai số liền kề là 1 hoặc -1, nên có thể sử dụng [±1 RMQ](../topic/rmq.md#加减-1-rmq) với độ phức tạp $O(n) \sim O(1)$.
+Nhận thấy thứ tự Euler thỏa mãn hiệu giữa hai số liền kề là 1 hoặc -1, nên có thể sử dụng [±1 RMQ](../topic/rmq.md#1-rmq) với độ phức tạp $O(n) \sim O(1)$.
 
 Độ phức tạp thời gian $O(n) \sim O(1)$, độ phức tạp không gian $O(n)$, hỗ trợ truy vấn trực tuyến (online), hằng số lớn.
 

@@ -19,13 +19,13 @@ Tương tự như tập hợp trong toán học, trong `set` sẽ không xuất 
 
 `set` cung cấp các loại iterator sau:
 
-1.  `begin()/cbegin()`   
+1.  `begin()/cbegin()`  
     Trả về iterator trỏ tới phần tử đầu tiên, trong đó `*begin = front`.
-2.  `end()/cend()`   
+2.  `end()/cend()`  
     Trả về iterator trỏ tới vị trí đánh dấu cuối mảng, lưu ý là vị trí này không chứa phần tử nào.
-3.  `rbegin()/crbegin()`   
+3.  `rbegin()/crbegin()`  
     Trả về iterator ngược trỏ tới phần tử đầu tiên của mảng đảo ngược, có thể hiểu là phần tử cuối cùng của container xuôi.
-4.  `rend()/crend()`   
+4.  `rend()/crend()`  
     Trả về iterator trỏ tới vị trí ngay sau phần tử cuối cùng của mảng đảo ngược, tương ứng với vị trí ngay trước phần tử đầu tiên của container, không chứa phần tử nào.
 
 Trong các iterator liệt kê ở trên, những iterator có chứa chữ cái `c` là iterator chỉ đọc (const iterator), bạn không thể sửa đổi giá trị phần tử trong `set` thông qua iterator chỉ đọc. Nếu bản thân một `set` là chỉ đọc (const), thì iterator thông thường và iterator chỉ đọc của nó hoàn toàn tương đương nhau. Iterator chỉ đọc được hỗ trợ từ C++11 trở đi.
@@ -47,7 +47,7 @@ Trong các iterator liệt kê ở trên, những iterator có chứa chữ cái
 ???+ warning "Độ phức tạp thời gian của `nth_element`"
     `set` không cung cấp sẵn `nth_element`. Việc sử dụng `nth_element` trong thư viện `algorithm` để tìm phần tử lớn thứ $k$ có độ phức tạp thời gian là $O(n)$.
     
-    Nếu cần cài đặt chức năng tìm phần tử lớn thứ $k$ trong $O(\log n)$ của cây nhị phân cân bằng, bạn cần tự viết tay cây nhị phân cân bằng hoặc Cây phân đoạn trọng số (Weight Segment Tree), hoặc chọn sử dụng cây nhị phân cân bằng trong thư viện `pb_ds`.
+    Nếu cần cài đặt chức năng tìm phần tử lớn thứ $k$ trong $O(\log n)$ của cây nhị phân cân bằng, bạn cần tự viết tay cây nhị phân cân bằng hoặc Segment Tree trọng số (Weight Segment Tree), hoặc chọn sử dụng cây nhị phân cân bằng trong thư viện `pb_ds`.
 
 ### Ví dụ sử dụng
 
@@ -122,7 +122,7 @@ Trong `map` sẽ không tồn tại các phần tử có khóa giống nhau, cò
 
 #### Sử dụng `map` để lưu trữ trạng thái phức tạp
 
-Trong quá trình tìm kiếm, đôi khi chúng ta cần lưu trữ một số trạng thái khá phức tạp (như tọa độ, các giá trị không thể rời rạc hóa, chuỗi ký tự, v.v.) cùng với đáp án liên quan đến chúng (như số bước tối thiểu để đạt tới trạng thái này). `map` có thể dùng để thực hiện chức năng này. Trong đó, khóa là trạng thái, còn giá trị là đáp án tương ứng. Ví dụ dưới đây minh họa cách sử dụng `map` để lưu trữ trạng thái được biểu diễn bằng `string`.
+Trong quá trình tìm kiếm, đôi khi chúng ta cần lưu trữ một số trạng thái khá phức tạp (như tọa độ, các giá trị không thể rời rạc hóa, string, v.v.) cùng với đáp án liên quan đến chúng (như số bước tối thiểu để đạt tới trạng thái này). `map` có thể dùng để thực hiện chức năng này. Trong đó, khóa là trạng thái, còn giá trị là đáp án tương ứng. Ví dụ dưới đây minh họa cách sử dụng `map` để lưu trữ trạng thái được biểu diễn bằng `string`.
 
 ```cpp
 // Lưu trữ trạng thái và đáp án tương ứng
@@ -165,11 +165,11 @@ for (auto x : s) cout << x << endl;
 
 ## Tùy chỉnh cách so sánh
 
-Trong trường hợp mặc định, hàm so sánh của `set` là `<` (nếu không phải kiểu dữ liệu cơ bản thì cần [nạp chồng toán tử `<`](../op-overload.md#比较运算符)). Tuy nhiên, trong một số trường hợp đặc biệt, chúng ta muốn tùy chỉnh cách so sánh bên trong `set`.
+Trong trường hợp mặc định, hàm so sánh của `set` là `<` (nếu không phải kiểu dữ liệu cơ bản thì cần [nạp chồng toán tử `<`](../op-overload.md#toán-tử-so-sánh)). Tuy nhiên, trong một số trường hợp đặc biệt, chúng ta muốn tùy chỉnh cách so sánh bên trong `set`.
 
 Lúc này ta có thể truyền vào bộ so sánh (comparator) tùy chỉnh.
 
-Cụ thể, ta cần định nghĩa một lớp (class/struct), và trong lớp đó [nạp chồng toán tử `()`](../op-overload.md#函数调用运算符).
+Cụ thể, ta cần định nghĩa một lớp (class/struct), và trong lớp đó [nạp chồng toán tử `()`](../op-overload.md#toán-tử-gọi-hàm).
 
 Ví dụ, nếu muốn duy trì một `set` lưu trữ số nguyên sao cho giá trị lớn hơn đứng trước, ta có thể cài đặt như sau:
 

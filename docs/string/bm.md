@@ -6,7 +6,7 @@ Thuật toán KMP tận dụng triệt để thông tin từ phép khớp tiền
 
 ## Giới thiệu
 
-Ta đặt xâu mẫu $pat$ ở đầu xâu văn bản $string$, sao cho ký tự đầu tiên của chúng thẳng hàng với nhau.
+Ta đặt string mẫu $pat$ ở đầu string văn bản $string$, sao cho ký tự đầu tiên của chúng thẳng hàng với nhau.
 
 $$
 \begin{aligned}
@@ -18,7 +18,7 @@ $$
 
 Ta quy ước các định nghĩa sau đây và sẽ không nhắc lại ở phần sau:
 
-Độ dài của $pat$ là $patlen$, đặc biệt đối với xâu đánh chỉ số từ 0, quy định $patlastpos=patlen-1$ là vị trí ký tự cuối cùng của xâu $pat$;
+Độ dài của $pat$ là $patlen$, đặc biệt đối với string đánh chỉ số từ 0, quy định $patlastpos=patlen-1$ là vị trí ký tự cuối cùng của string $pat$;
 
 Độ dài của $string$ là $stringlen$, $stringlastpos = stringlen-1$.
 
@@ -32,7 +32,7 @@ Nếu ta biết ký tự $char$ này không nằm trong $pat$, thì ta không c�
 
 Tổng quát hơn, **nếu vị trí của ký tự $char$ xuất hiện ở gần cuối nhất (tức là ngoài cùng bên phải) trong $pat$ cách đầu cuối $delta_1$ ký tự**,
 
-thì ta không cần so khớp nữa mà có thể trượt trực tiếp $pat$ sang phải $delta_1$ ký tự: nếu khoảng cách trượt nhỏ hơn $delta_1$, thì ngay cả ký tự $char$ này cũng không thể khớp được, và đương nhiên xâu mẫu $pat$ cũng không thể khớp.
+thì ta không cần so khớp nữa mà có thể trượt trực tiếp $pat$ sang phải $delta_1$ ký tự: nếu khoảng cách trượt nhỏ hơn $delta_1$, thì ngay cả ký tự $char$ này cũng không thể khớp được, và đương nhiên string mẫu $pat$ cũng không thể khớp.
 
 Do đó, trừ khi ký tự $char$ có thể khớp với ký tự cuối cùng của $pat$, nếu không $string$ phải nhảy qua $delta_1$ ký tự (tương đương với việc trượt $pat$ sang phải $delta_1$ ký tự). Đồng thời, ta có thể thu được một hàm $delta_1(char)$ để tính $delta_1$:
 
@@ -50,7 +50,7 @@ Cần lưu ý rằng hiển nhiên bảng này chỉ cần tính đến vị tr�
 
 Bây giờ giả sử $char$ đã khớp với ký tự cuối cùng của $pat$, vậy ta sẽ xem ký tự trước $char$ và ký tự áp chót của $pat$ có khớp nhau không:
 
-Nếu có, ta tiếp tục lùi lại cho đến khi toàn bộ xâu mẫu $pat$ khớp hoàn toàn (lúc này ta đã tìm thấy thành công một lần xuất hiện của $pat$ trên $string$);
+Nếu có, ta tiếp tục lùi lại cho đến khi toàn bộ string mẫu $pat$ khớp hoàn toàn (lúc này ta đã tìm thấy thành công một lần xuất hiện của $pat$ trên $string$);
 
 Hoặc, cũng có thể sau khi khớp xong $m$ ký tự cuối cùng của $pat$, ta bị không khớp tại ký tự thứ $m+1$ tính từ cuối lên; lúc này ta muốn trượt $pat$ sang phải đến vị trí tiếp theo có khả năng khớp, tất nhiên là trượt càng xa càng tốt.
 
@@ -68,9 +68,9 @@ Tuy nhiên, ta vẫn có cơ hội nhảy qua nhiều ký tự hơn nữa, hãy 
 
 ### Nhận xét 3(b)
 
-Nếu ta biết $m$ ký tự tiếp theo của $string$ khớp với $m$ ký tự cuối của $pat$, giả sử xâu con này là $subpat$,
+Nếu ta biết $m$ ký tự tiếp theo của $string$ khớp với $m$ ký tự cuối của $pat$, giả sử substring này là $subpat$,
 
-ta còn biết phía sau ký tự không khớp $char$ trong $string$ là xâu con khớp với $subpat$; và nếu phía trước ký tự tương ứng với vị trí không khớp trên $pat$ có tồn tại $subpat$, ta có thể trượt $pat$ sang phải một đoạn,
+ta còn biết phía sau ký tự không khớp $char$ trong $string$ là substring khớp với $subpat$; và nếu phía trước ký tự tương ứng với vị trí không khớp trên $pat$ có tồn tại $subpat$, ta có thể trượt $pat$ sang phải một đoạn,
 
 sao cho $subpat$ xuất hiện phía trước ký tự tương ứng trên $pat$ tại vị trí không khớp (gọi là lần xuất hiện lại hợp lý — plausible reoccurrence, viết tắt là pr) thẳng hàng với $subpat$ của $string$. Nếu trên $pat$ có nhiều $subpat$, theo thứ tự khớp hậu tố từ phải sang trái, ta lấy cái đầu tiên (rightmost plausible reoccurrence, viết tắt là rpr).
 
@@ -172,7 +172,7 @@ Bây giờ ta thấy mọi ký tự trên $pat$ đều bằng ký tự tương �
 
 #### Giải thích
 
-Bây giờ hãy xem một thuật toán sử dụng $delta_1$ và $delta_2$ để so khớp xâu như sau:
+Bây giờ hãy xem một thuật toán sử dụng $delta_1$ và $delta_2$ để so khớp string như sau:
 
 $$
 \begin{array}{ll}
@@ -199,7 +199,7 @@ Nếu thuật toán trên $\textbf{return}\ false$, chứng tỏ $pat$ không n�
 
 Tiếp theo hãy mô tả chi tiết hơn hàm $rpr(j)$ — nền tảng để tính $delta_2$.
 
-Theo định nghĩa trước đó, $rpr(j)$ biểu thị vị trí xuất hiện lại hợp lý ngoài cùng bên phải trước $pat[j]$ của xâu con $subpat=pat[j+1\dots patlastpos]$ khi không khớp tại $pat[j]$.
+Theo định nghĩa trước đó, $rpr(j)$ biểu thị vị trí xuất hiện lại hợp lý ngoài cùng bên phải trước $pat[j]$ của substring $subpat=pat[j+1\dots patlastpos]$ khi không khớp tại $pat[j]$.
 
 Nói cách khác, cần tìm một giá trị $k$ tốt nhất sao cho $pat[k\dots k+patlastpos-j-1]=pat[j+1\dots patlastpos]$, ngoài ra cần xét thêm hai trường hợp đặc biệt:
 
@@ -316,9 +316,9 @@ i \gets patlastpos \\
 \end{array}
 $$
 
-Trong đó $large$ đóng nhiều vai trò: một là thực hiện bước nhảy ký tự xấu nhanh chóng tương tự thuật toán Horspool sẽ giới thiệu sau, hai là hỗ trợ kiểm tra xem việc tìm kiếm xâu đã kết thúc hay chưa.
+Trong đó $large$ đóng nhiều vai trò: một là thực hiện bước nhảy ký tự xấu nhanh chóng tương tự thuật toán Horspool sẽ giới thiệu sau, hai là hỗ trợ kiểm tra xem việc tìm kiếm string đã kết thúc hay chưa.
 
-Sau khi cải tiến, so với thuật toán gốc, khi nhảy theo **Nhận xét 1** không cần tính thêm $delta_2$ mỗi lần nữa, hiệu năng tìm kiếm xâu trên bảng chữ cái thông thường được nâng cao rõ rệt.
+Sau khi cải tiến, so với thuật toán gốc, khi nhảy theo **Nhận xét 1** không cần tính thêm $delta_2$ mỗi lần nữa, hiệu năng tìm kiếm string trên bảng chữ cái thông thường được nâng cao rõ rệt.
 
 ## Chi tiết xây dựng delta2
 
@@ -328,9 +328,9 @@ Trong bài báo của Boyer và Moore[^bm] đăng trên tạp chí *Communicatio
 
 còn thảo luận về cách cài đặt cụ thể để xây dựng $delta_2$ xuất hiện trong bài báo chính thức về thuật toán KMP[^kmp] do Knuth, Morris và Pratt đồng công bố trên *SIAM Journal on Computing* vào tháng 6 năm 1977.
 
-### Thuật toán ngây thơ
+### Thuật toán naive { #thuật-toán-ngây-thơ }
 
-Trước khi giới thiệu thuật toán xây dựng $delta_2$ của Knuth, dựa theo định nghĩa, ta có một thuật toán ngây thơ phù hợp cho các bài toán quy mô nhỏ:
+Trước khi giới thiệu thuật toán xây dựng $delta_2$ của Knuth, dựa theo định nghĩa, ta có một thuật toán naive phù hợp cho các bài toán quy mô nhỏ:
 
 1.  Với mỗi vị trí `i` trong đoạn `[0, patlen)`, dựa vào độ dài của `subpat` để xác định khoảng vị trí xuất hiện lại của nó, tức là `[-subpatlen, i]`;
 2.  Duyệt các vị trí xuất hiện lại khả dĩ theo thứ tự từ phải sang trái để so sánh từng ký tự, tìm vị trí xuất hiện lại ngoài cùng bên phải của `subpat` thỏa mãn yêu cầu của $delta_2$;
@@ -467,7 +467,7 @@ Hơn nữa theo định nghĩa của $delta_2$, ký tự kế tiếp (tức ký 
 
 Điều này gợi ý rất rõ ràng cho ta: có thể dùng một quá trình tương tự như tính hàm tiền tố để tính trường hợp thứ ba, chỉ khác là hàm tiền tố bị đảo ngược trái phải:
 
--   Hai con trỏ lần lượt trỏ vào đầu trái của xâu con và vị trí «tiền tố» của tiền tố-hậu tố chung dài nhất của xâu con, di chuyển từ phải sang trái; khi phát hiện hai ký tự đang trỏ bằng nhau thì tiếp tục di chuyển, lúc này tương đương với việc «tiền tố» dài ra;
+-   Hai con trỏ lần lượt trỏ vào đầu trái của substring và vị trí «tiền tố» của tiền tố-hậu tố chung dài nhất của substring, di chuyển từ phải sang trái; khi phát hiện hai ký tự đang trỏ bằng nhau thì tiếp tục di chuyển, lúc này tương đương với việc «tiền tố» dài ra;
 -   Khi hai ký tự không bằng nhau, phần bằng nhau trước đó đã thỏa mãn yêu cầu về lần xuất hiện lại của $delta_2$, đồng thời lùi con trỏ trỏ vào vị trí «tiền tố» cho đến khi tạo thành cặp ký tự bằng nhau mới hoặc ra ngoài biên.
 
 Giống như hàm tiền tố, cần một mảng phụ để phục vụ việc lùi lại; ta có thể tận dụng không gian của mảng tiền tố đã tạo khi tính trường hợp thứ hai trước đó.
@@ -558,7 +558,7 @@ Dưới đây giới thiệu thuật toán Galil[^galil-rule] có ý tưởng đ
 
 ### Quy tắc Galil
 
-Giả sử một xâu $pat$ là tiền tố của xâu $UUUU\dots$ được tạo thành bằng cách lặp lại $n$ lần một xâu con $U$ nào đó, khi đó ta gọi $U$ là một chu kỳ của $pat$.
+Giả sử một string $pat$ là tiền tố của string $UUUU\dots$ được tạo thành bằng cách lặp lại $n$ lần một substring $U$ nào đó, khi đó ta gọi $U$ là một chu kỳ của $pat$.
 
 Ví dụ, $pat: \texttt{ABCABCAB}$ là tiền tố của $\texttt{ABCABCABC}$ (lặp lại của $\texttt{ABC}$), nên độ dài $3$ của $\texttt{ABC}$ chính là độ dài chu kỳ của $pat$ này, tức là $pat$ thỏa mãn $pat[i] = pat[i+3]$.
 
@@ -963,13 +963,13 @@ Cũng được cài đặt trong `stringlib` của CPython, sử dụng hai số
 
 ## Phân tích lý thuyết
 
-Dưới đây là hiệu năng của các thuật toán trên bảng chữ cái thông thường, trục tung tương tự như chi phí thực thi (cost chỉ chi phí khi không khớp sau khi khớp thành công $m$ ký tự, skip chỉ xác suất trượt sang phải $k$ ký tự khi xảy ra không khớp), giá trị càng nhỏ hiệu năng càng tốt. Trục hoành là độ dài của xâu mẫu $pat$:
+Dưới đây là hiệu năng của các thuật toán trên bảng chữ cái thông thường, trục tung tương tự như chi phí thực thi (cost chỉ chi phí khi không khớp sau khi khớp thành công $m$ ký tự, skip chỉ xác suất trượt sang phải $k$ ký tự khi xảy ra không khớp), giá trị càng nhỏ hiệu năng càng tốt. Trục hoành là độ dài của string mẫu $pat$:
 
-![Biểu đồ so sánh hiệu năng các thuật toán tìm kiếm xâu](./images/BM/plot256.svg)
+![Biểu đồ so sánh hiệu năng các thuật toán tìm kiếm string](./images/BM/plot256.svg)
 
 Hiệu năng trên bảng chữ cái nhỏ (chuỗi cặp bazơ DNA {A, C, T, G}):
 
-![Biểu đồ so sánh hiệu năng các thuật toán tìm kiếm xâu trên bảng chữ cái nhỏ](./images/BM/plot4.svg)
+![Biểu đồ so sánh hiệu năng các thuật toán tìm kiếm string trên bảng chữ cái nhỏ](./images/BM/plot4.svg)
 
 Tóm lại, khi bảng chữ cái lớn (ví dụ tìm kiếm thông thường hằng ngày), hiệu năng vượt trội của dòng thuật toán Boyer–Moore chủ yếu dựa vào bảng $delta_1$ để thực hiện nhảy ký tự;
 

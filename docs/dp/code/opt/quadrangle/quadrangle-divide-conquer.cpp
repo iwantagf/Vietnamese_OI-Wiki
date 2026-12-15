@@ -15,7 +15,8 @@ val_t f[N];             // Giá trị tối ưu
 int opt[N];             // Điểm quyết định tối ưu nhỏ nhất
 
 // Đệ quy giải quyết các bài toán trong [l,r]
-// Biết rằng điểm quyết định tối ưu nhỏ nhất của chúng chắc chắn nằm trong đoạn [opt_l, opt_r]
+// Biết rằng điểm quyết định tối ưu nhỏ nhất của chúng chắc chắn nằm trong đoạn
+// [opt_l, opt_r]
 void calc(int l, int r, int opt_l, int opt_r) {
   int mid = (l + r) / 2;
   // Tìm điểm quyết định tối ưu cho bài toán mid
@@ -25,7 +26,8 @@ void calc(int l, int r, int opt_l, int opt_r) {
       opt[mid] = j;
     }
   }
-  // Dựa vào tính đơn điệu của điểm quyết định để suy ra đoạn quyết định cho hai phần trái phải, xử lý đệ quy
+  // Dựa vào tính đơn điệu của điểm quyết định để suy ra đoạn quyết định cho hai
+  // phần trái phải, xử lý đệ quy
   if (l < mid) calc(l, mid - 1, opt_l, opt[mid]);
   if (r > mid) calc(mid + 1, r, opt[mid], opt_r);
 }
@@ -34,7 +36,8 @@ void calc(int l, int r, int opt_l, int opt_r) {
 void solve(int n) {
   // Trước mỗi lần gọi hàm đệ quy, đều cần xóa sạch mảng f
   std::fill(f + 1, f + n + 1, inf);
-  // Ban đầu, chỉ biết tất cả điểm quyết định của bài toán [1,n] chắc chắn nằm trong [1,n]
+  // Ban đầu, chỉ biết tất cả điểm quyết định của bài toán [1,n] chắc chắn nằm
+  // trong [1,n]
   calc(1, n, 1, n);
 }
 

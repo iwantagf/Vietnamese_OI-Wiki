@@ -1,4 +1,4 @@
-Kiến thức tiền đề: [Phép toán bit](./bit.md#位运算), [Số nguyên và dãy bit](./bit.md#整数与位序列).
+Kiến thức tiền đề: [Phép toán bit](./bit.md#phép-toán-bit), [Số nguyên và dãy bit](./bit.md#số-nguyên-và-dãy-bit).
 
 Biểu diễn nhị phân của một số có thể được xem như một tập hợp ($0$ biểu thị không nằm trong tập hợp, $1$ biểu thị nằm trong tập hợp). Ví dụ, tập hợp $\{1,3,4,8\}$ có thể được biểu diễn thành $(100011010)_2$. Do đó, các phép toán bit tương ứng cũng có thể được xem là các phép toán trên tập hợp.
 

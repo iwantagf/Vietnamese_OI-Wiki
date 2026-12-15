@@ -36,7 +36,7 @@ Tâm tuyệt đối của đồ thị có thể nằm trên một đỉnh nào �
 
 ### Quy trình
 
-1.  Sử dụng thuật toán đường đi ngắn nhất mọi cặp đỉnh ([Floyd](./shortest-path.md#floyd-算法), [Johnson](./shortest-path.md#johnson-全源最短路径算法), v.v.) để tính mảng $d$;
+1.  Sử dụng thuật toán đường đi ngắn nhất mọi cặp đỉnh ([Floyd](./shortest-path.md#thuật-toán-floyd), [Johnson](./shortest-path.md#thuật-toán-tìm-đường-đi-ngắn-nhất-mọi-cặp-đỉnh-johnson), v.v.) để tính mảng $d$;
 
 2.  Tìm $\textit{rk}(i,j)$ và sắp xếp tăng dần;
 

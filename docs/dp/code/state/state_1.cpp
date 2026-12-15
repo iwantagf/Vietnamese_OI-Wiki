@@ -12,7 +12,8 @@ void dfs(int x, int num, int cur) {
   }
   dfs(x, num, cur + 1);  // Không đặt quân vua ở vị trí cur
   dfs(x + (1 << cur), num + 1,
-      cur + 2);  // Đặt quân vua ở vị trí cur, các vị trí kề nó không thể đặt quân vua nữa
+      cur + 2);  // Đặt quân vua ở vị trí cur, các vị trí kề nó không thể đặt
+                 // quân vua nữa
 }
 
 bool compatible(int j, int x) {
@@ -29,7 +30,8 @@ int main() {
   for (int i = 2; i <= n; i++)
     for (int j = 1; j <= cnt; j++)
       for (int x = 1; x <= cnt; x++) {
-        if (!compatible(j, x)) continue;  // Loại bỏ phép chuyển trạng thái không hợp lệ
+        if (!compatible(j, x))
+          continue;  // Loại bỏ phép chuyển trạng thái không hợp lệ
         for (int l = sta[j]; l <= k; l++) f[i][j][l] += f[i - 1][x][l - sta[j]];
       }
   long long ans = 0;

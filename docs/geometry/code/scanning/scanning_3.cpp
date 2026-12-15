@@ -74,7 +74,8 @@ int main() {
     op[++tot] = ope(2, q[i].a - 1, q[i].d, i);
     op[++tot] = ope(2, q[i].c, q[i].b - 1, i);
   }
-  std::sort(op + 1, op + tot + 1);  // Sắp xếp các thao tác theo hoành độ, ưu tiên thực hiện thao tác thêm điểm trước
+  std::sort(op + 1, op + tot + 1);  // Sắp xếp các thao tác theo hoành độ, ưu
+                                    // tiên thực hiện thao tác thêm điểm trước
   for (int i = 1; i <= tot; i++) {
     if (op[i].type == 0)
       add(op[i].y, 1);

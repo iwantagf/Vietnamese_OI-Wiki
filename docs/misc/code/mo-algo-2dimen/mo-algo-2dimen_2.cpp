@@ -9,7 +9,8 @@ int nn;
 
 int blockId[501], blocklen;               // Chia khối
 int rangeblockId[250001], rangeblocklen;  // Chia khối miền giá trị
-int counts[250001], countsum[501];        // Số lần xuất hiện của giá trị và tổng của khối miền giá trị
+int counts[250001], countsum[501];  // Số lần xuất hiện của giá trị và tổng của
+                                    // khối miền giá trị
 
 struct Position {
   int x, y;

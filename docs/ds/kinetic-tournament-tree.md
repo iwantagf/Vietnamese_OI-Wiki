@@ -1,6 +1,6 @@
 author: Jerry3128
 
-Kiến thức tiên quyết: [Cây phân đoạn (Segment Tree)](./seg.md)
+Kiến thức tiên quyết: [Segment Tree](./seg.md)
 
 ## Đặt vấn đề
 
@@ -44,13 +44,13 @@ Trong cộng đồng lập trình thi đấu, cấu trúc này trở nên phổ 
 
 ### Cấu trúc cơ bản
 
-Trước tiên, hãy xét việc dùng cấu trúc tương tự cây phân đoạn (Segment Tree) để duy trì giá trị lớn nhất tĩnh. Khi dựng cây, trọng số của mỗi nút không phải lá lấy giá trị lớn hơn trong trọng số của hai nút con. Sau khi thực hiện $O(n)$ lần so sánh, trọng số của nút gốc chính là giá trị lớn nhất toàn cục. Bây giờ, các trọng số bắt đầu thay đổi. Chỉ cần KTT có thể phát hiện ra mỗi lần nguồn gốc của giá trị lớn nhất tại một nút trên cây thay đổi, chúng ta có thể duy trì được giá trị lớn nhất toàn cục.
+Trước tiên, hãy xét việc dùng cấu trúc tương tự Segment Tree để duy trì giá trị lớn nhất tĩnh. Khi dựng cây, trọng số của mỗi nút không phải lá lấy giá trị lớn hơn trong trọng số của hai nút con. Sau khi thực hiện $O(n)$ lần so sánh, trọng số của nút gốc chính là giá trị lớn nhất toàn cục. Bây giờ, các trọng số bắt đầu thay đổi. Chỉ cần KTT có thể phát hiện ra mỗi lần nguồn gốc của giá trị lớn nhất tại một nút trên cây thay đổi, chúng ta có thể duy trì được giá trị lớn nhất toàn cục.
 
 Để KTT có thể phát hiện mỗi lần nguồn gốc giá trị lớn nhất trên cây thay đổi, đối với nút $x$ trên cây cùng hai hàm $f_L$ và $f_R$ do con trái và con phải của nó cung cấp, ta định nghĩa chứng chỉ là "mối quan hệ lớn nhỏ giữa $f_L$ và $f_R$ không đổi". Khi chứng chỉ mất hiệu lực, cần đi dọc theo đường đi trên cây để tìm nút có chứng chỉ bị mất hiệu lực và cập nhật thông tin của nó. Để duy trì thời điểm mỗi chứng chỉ mất hiệu lực, ta nhận thấy thời điểm chứng chỉ mất hiệu lực chính là lúc hai hàm có giá trị bằng nhau; khi đó bài toán trở thành tìm hoành độ giao điểm của hai hàm tuyến tính, có thể giải quyết trong thời gian $O(1)$.
 
-Bằng cách duy trì cho mỗi nút trên cây hàm đạt giá trị lớn nhất tại $0$, thời điểm chứng chỉ hiện tại mất hiệu lực, cũng như thời điểm mất hiệu lực sớm nhất của chứng chỉ trong toàn bộ cây con, ta có thể tìm được nút tương ứng và cập nhật thông tin khi chứng chỉ mất hiệu lực. Những thông tin trên là thông tin của bản thân các hàm. Tiếp theo, xét thao tác tịnh tiến đoạn: do lượng tịnh tiến có tính cộng dồn, ta có thể duy trì bằng nhãn lười (lazy tag).
+Bằng cách duy trì cho mỗi nút trên cây hàm đạt giá trị lớn nhất tại $0$, thời điểm chứng chỉ hiện tại mất hiệu lực, cũng như thời điểm mất hiệu lực sớm nhất của chứng chỉ trong toàn bộ cây con, ta có thể tìm được nút tương ứng và cập nhật thông tin khi chứng chỉ mất hiệu lực. Những thông tin trên là thông tin của bản thân các hàm. Tiếp theo, xét thao tác tịnh tiến đoạn: do lượng tịnh tiến có tính cộng dồn, ta có thể duy trì bằng lazy tag.
 
-Ta định nghĩa nhãn lười $\Delta_v$ biểu thị mọi hàm tại các nút khác trong cây con của nút $v$ đều phải được tịnh tiến sang trái $\Delta_v$ đơn vị. Lúc này, đối với nút $v$ trên cây, một thao tác mới muốn tịnh tiến đoạn toàn bộ các hàm trong cây con của nó sang trái $\delta$, tức là $f(x)\leftarrow f(x+\delta)$. Ta cần cập nhật nhãn lười: $\Delta_v\leftarrow \Delta_v + \delta$, tức là cộng dồn độ lệch cho tất cả các nút khác trong cây con. Đồng thời, việc tịnh tiến sang trái cũng đồng nghĩa với sự thay đổi giá trị hàm tại điểm $0$. Ta có thể thấy nếu hoành độ mất hiệu lực của chứng chỉ là $t$, thì sau khi tịnh tiến, hoành độ mất hiệu lực phải là $t-\delta$; lúc này, nếu $t-\delta$ vượt qua điểm $0$, nghĩa là chứng chỉ đã mất hiệu lực, cần đệ quy xuống dưới để tìm nút chứa chứng chỉ đó, cập nhật nút đó và đẩy thông tin mới lên tới gốc. Quá trình này có thể thực hiện đồng thời cùng với thao tác sửa đổi.
+Ta định nghĩa lazy tag $\Delta_v$ biểu thị mọi hàm tại các nút khác trong cây con của nút $v$ đều phải được tịnh tiến sang trái $\Delta_v$ đơn vị. Lúc này, đối với nút $v$ trên cây, một thao tác mới muốn tịnh tiến đoạn toàn bộ các hàm trong cây con của nó sang trái $\delta$, tức là $f(x)\leftarrow f(x+\delta)$. Ta cần cập nhật lazy tag: $\Delta_v\leftarrow \Delta_v + \delta$, tức là cộng dồn độ lệch cho tất cả các nút khác trong cây con. Đồng thời, việc tịnh tiến sang trái cũng đồng nghĩa với sự thay đổi giá trị hàm tại điểm $0$. Ta có thể thấy nếu hoành độ mất hiệu lực của chứng chỉ là $t$, thì sau khi tịnh tiến, hoành độ mất hiệu lực phải là $t-\delta$; lúc này, nếu $t-\delta$ vượt qua điểm $0$, nghĩa là chứng chỉ đã mất hiệu lực, cần đệ quy xuống dưới để tìm nút chứa chứng chỉ đó, cập nhật nút đó và đẩy thông tin mới lên tới gốc. Quá trình này có thể thực hiện đồng thời cùng với thao tác sửa đổi.
 
 Từ đó ta có thể thu được cách cài đặt đơn giản.
 
@@ -63,7 +63,7 @@ Từ đó ta có thể thu được cách cài đặt đơn giản.
 
 Để chứng minh độ phức tạp thời gian của KTT, cần sử dụng phân tích thế năng (potential analysis).
 
-Gọi $d(x)$ là độ sâu của nút $x$ trên cây phân đoạn, độ sâu của nút gốc là $1$. Định nghĩa thế năng của nút $x$ trên cây phân đoạn là:
+Gọi $d(x)$ là độ sâu của nút $x$ trên Segment Tree, độ sâu của nút gốc là $1$. Định nghĩa thế năng của nút $x$ trên Segment Tree là:
 
 $$
 \alpha(x) = \begin{cases}
@@ -116,7 +116,7 @@ Nếu đối tượng chúng ta duy trì không phải hàm tuyến tính mà l�
 
 Đối với cùng bài toán trên, ta sử dụng phân tích thế năng.
 
-Gọi $d(x)$ là độ sâu của nút $x$ trên cây phân đoạn, độ sâu của nút gốc là $1$. Định nghĩa $I(x)$ biểu thị số giao điểm sau điểm $0$ của hai hàm được so sánh tại nút $x$. Định nghĩa thế năng của nút $x$ trên cây phân đoạn là:
+Gọi $d(x)$ là độ sâu của nút $x$ trên Segment Tree, độ sâu của nút gốc là $1$. Định nghĩa $I(x)$ biểu thị số giao điểm sau điểm $0$ của hai hàm được so sánh tại nút $x$. Định nghĩa thế năng của nút $x$ trên Segment Tree là:
 
 $$
 \alpha(x)=d(x)^{\log_2(s+1)}I(x)

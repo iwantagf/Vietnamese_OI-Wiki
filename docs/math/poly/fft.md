@@ -2,7 +2,7 @@ author: H-J-Granger, ranwen, abc1763613206, Ahacad, Allenyou1126, AndrewWayne, A
 
 Kiến thức tiên quyết: [Số phức](../complex.md).
 
-Bài viết này sẽ giới thiệu một thuật toán hỗ trợ tính tích của hai đa thức bậc $n$ trong thời gian $O(n\log n)$, hiệu quả hơn so với thuật toán ngây thơ $O(n^2)$. Vì phép nhân hai số nguyên cũng có thể được xem như phép nhân đa thức, thuật toán này cũng có thể tăng tốc phép nhân số nguyên lớn.
+Bài viết này sẽ giới thiệu một thuật toán hỗ trợ tính tích của hai đa thức bậc $n$ trong thời gian $O(n\log n)$, hiệu quả hơn so với thuật toán naive $O(n^2)$. Vì phép nhân hai số nguyên cũng có thể được xem như phép nhân đa thức, thuật toán này cũng có thể tăng tốc phép nhân số nguyên lớn.
 
 ## Giới thiệu
 
@@ -24,7 +24,7 @@ C ={}& A \times B \\
 \end{aligned}
 $$
 
-Rõ ràng, hệ số $c_i$ của đa thức $C$ thỏa mãn $c_i = \sum_{j = 0}^i a_j b_{i - j}$. Trong thuật toán ngây thơ này, độ phức tạp thời gian để tính mỗi số hạng là $O(n)$, có tổng cộng $O(n)$ số hạng, nên độ phức tạp thời gian là $O(n^2)$.
+Rõ ràng, hệ số $c_i$ của đa thức $C$ thỏa mãn $c_i = \sum_{j = 0}^i a_j b_{i - j}$. Trong thuật toán naive này, độ phức tạp thời gian để tính mỗi số hạng là $O(n)$, có tổng cộng $O(n)$ số hạng, nên độ phức tạp thời gian là $O(n^2)$.
 
 Liệu có thể giảm độ phức tạp thời gian xuống không? Sử dụng Biến đổi Fourier nhanh (FFT), ta có thể giảm xuống còn $O(n \log n)$.
 
@@ -250,9 +250,10 @@ Cần lưu ý rằng, vì sử dụng căn phức của đơn vị, ta cần đ�
       Comp *g = f, *h = f + n / 2;
       // Đệ quy DFT
       DFT(g, n / 2, rev), DFT(h, n / 2, rev);
-      // cur là căn phức của đơn vị hiện tại, với k = 0 thì căn đơn vị tương ứng là omega^0_n = 1.
-      // step là bước nhảy giữa hai căn đơn vị, tức thỏa mãn omega^k_n = step*omega^{k-1}_n,
-      // định nghĩa tương đương với exp(I*(-2*M_PI/n*rev))
+      // cur là căn phức của đơn vị hiện tại, với k = 0 thì căn đơn vị tương ứng là
+      // omega^0_n = 1. step là bước nhảy giữa hai căn đơn vị, tức thỏa mãn
+      // omega^k_n = step*omega^{k-1}_n, định nghĩa tương đương với
+      // exp(I*(-2*M_PI/n*rev))
       Comp cur(1, 0), step(cos(2 * M_PI / n), sin(-2 * M_PI * rev / n));
       for (int k = 0; k < n / 2;
            ++k) {  // F(omega^k_n) = G(omega^k_{n/2}) + omega^k_n*H(omega^k_{n/2})
@@ -296,17 +297,19 @@ Theo định nghĩa của nó, ta có thể tính kết quả sau biến đổi 
      * len phải là lũy thừa của 2
      */
     void change(Complex y[], int len) {
-      // Ban đầu i là 0...01, còn j là 10...0, đối xứng ngược nhau trong hệ nhị phân.
-      // Sau đó i tăng dần từng 1, còn j vẫn duy trì đối xứng ngược với i, cho đến khi i = 1...11.
+      // Ban đầu i là 0...01, còn j là 10...0, đối xứng ngược nhau trong hệ nhị
+      // phân. Sau đó i tăng dần từng 1, còn j vẫn duy trì đối xứng ngược với i, cho
+      // đến khi i = 1...11.
       for (int i = 1, j = len / 2, k; i < len - 1; i++) {
-        // Hoán đổi hai phần tử có chỉ số là đảo bit của nhau, i < j đảm bảo chỉ hoán đổi một lần
+        // Hoán đổi hai phần tử có chỉ số là đảo bit của nhau, i < j đảm bảo chỉ
+        // hoán đổi một lần
         if (i < j) swap(y[i], y[j]);
-        // i cộng 1 bình thường, j cộng 1 kiểu đảo ngược, luôn giữ i và j là đảo bit của nhau.
-        // Ở đây k đại diện cho bit cao nhất có giá trị 0. j trừ đi các bit cao toàn 1 trước,
-        // cho đến khi gặp bit 0, rồi cộng thêm vào là được.
+        // i cộng 1 bình thường, j cộng 1 kiểu đảo ngược, luôn giữ i và j là đảo bit
+        // của nhau. Ở đây k đại diện cho bit cao nhất có giá trị 0. j trừ đi các
+        // bit cao toàn 1 trước, cho đến khi gặp bit 0, rồi cộng thêm vào là được.
         // Xét số lần lật bit trong j, bit cao nhất sẽ lật n lần,
-        // bit cao thứ hai sẽ lật n/2 lần, cứ thế tiếp tục, nên độ phức tạp thời gian là:
-        // T(n) = n + n/2 + n/4 + ... = O(n)
+        // bit cao thứ hai sẽ lật n/2 lần, cứ thế tiếp tục, nên độ phức tạp thời
+        // gian là: T(n) = n + n/2 + n/4 + ... = O(n)
         k = len / 2;
         while (j >= k) {
           j = j - k;
@@ -507,13 +510,15 @@ Do đó hàm FFT của chúng ta có thể gộp cả DFT và IDFT làm một. C
     void fft(Complex y[], int len, int on) {
       // Hoán vị đảo bit
       change(y, len);
-      // Mô phỏng quá trình gộp, ban đầu gộp từ độ dài 1 thành độ dài 2, gộp mãi đến độ dài len.
+      // Mô phỏng quá trình gộp, ban đầu gộp từ độ dài 1 thành độ dài 2, gộp mãi đến
+      // độ dài len.
       for (int h = 2; h <= len; h <<= 1) {
         // wn: khoảng cách của căn phức đơn vị hiện tại: w^1_h
         Complex wn(cos(2 * PI / h), sin(on * 2 * PI / h));
         // Gộp, tổng cộng len / h lần.
         for (int j = 0; j < len; j += h) {
-          // Tính căn phức đơn vị hiện tại, ban đầu là 1 = w^0_n, sau đó tăng theo bước wn: w^1_n
+          // Tính căn phức đơn vị hiện tại, ban đầu là 1 = w^0_n, sau đó tăng theo
+          // bước wn: w^1_n
           // ...
           Complex w(1, 0);
           for (int k = j; k < j + h / 2; k++) {
@@ -523,14 +528,16 @@ Do đó hàm FFT của chúng ta có thể gộp cả DFT và IDFT làm một. C
             // Đây chính là cộng kết quả chia để trị của hai phần lại
             y[k] = u + t;
             y[k + h / 2] = u - t;
-            // omega trong nửa sau của "step" chắc chắn đối nhau với omega trong "nửa đầu"
-            // Điểm trên "vòng tròn đỏ" quay đủ một vòng thì "quay lại", quay nửa vòng vừa đúng thành số đối
-            // Bình phương của số đối của một số bằng bình phương của chính số đó
+            // omega trong nửa sau của "step" chắc chắn đối nhau với omega trong
+            // "nửa đầu" Điểm trên "vòng tròn đỏ" quay đủ một vòng thì "quay lại",
+            // quay nửa vòng vừa đúng thành số đối Bình phương của số đối của một số
+            // bằng bình phương của chính số đó
             w = w * wn;
           }
         }
       }
-      // Nếu là IDFT, mỗi phần tử của ma trận nghịch đảo không chỉ lấy nghịch đảo của phần tử gốc mà còn phải chia cho độ dài len.
+      // Nếu là IDFT, mỗi phần tử của ma trận nghịch đảo không chỉ lấy nghịch đảo
+      // của phần tử gốc mà còn phải chia cho độ dài len.
       if (on == -1) {
         for (int i = 0; i < len; i++) {
           y[i].x /= len;
@@ -549,8 +556,9 @@ Do đó hàm FFT của chúng ta có thể gộp cả DFT và IDFT làm một. C
      */
     void fft(Complex y[], int len, int on) {
       change(y, len);
-      for (int h = 2; h <= len; h <<= 1) {             // Mô phỏng quá trình gộp
-        Complex wn(cos(2 * PI / h), sin(2 * PI / h));  // Tính căn phức đơn vị hiện tại
+      for (int h = 2; h <= len; h <<= 1) {  // Mô phỏng quá trình gộp
+        Complex wn(cos(2 * PI / h),
+                   sin(2 * PI / h));  // Tính căn phức đơn vị hiện tại
         for (int j = 0; j < len; j += h) {
           Complex w(1, 0);  // Tính căn phức đơn vị hiện tại
           for (int k = j; k < j + h / 2; k++) {
@@ -558,9 +566,10 @@ Do đó hàm FFT của chúng ta có thể gộp cả DFT và IDFT làm một. C
             Complex t = w * y[k + h / 2];
             y[k] = u + t;  // Đây chính là cộng kết quả chia để trị của hai phần lại
             y[k + h / 2] = u - t;
-            // omega trong nửa sau của "step" chắc chắn đối nhau với omega trong "nửa đầu"
-            // Điểm trên "vòng tròn đỏ" quay đủ một vòng thì "quay lại", quay nửa vòng vừa đúng thành số đối
-            // Bình phương của số đối của một số bằng bình phương của chính số đó
+            // omega trong nửa sau của "step" chắc chắn đối nhau với omega trong
+            // "nửa đầu" Điểm trên "vòng tròn đỏ" quay đủ một vòng thì "quay lại",
+            // quay nửa vòng vừa đúng thành số đối Bình phương của số đối của một số
+            // bằng bình phương của chính số đó
             w = w * wn;
           }
         }

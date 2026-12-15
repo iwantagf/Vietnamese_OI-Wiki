@@ -14,9 +14,9 @@ Xét ví dụ dưới đây:
     Mỗi ngày, một thợ làm đồ ăn sáng có thể làm ra một số lượng nhất định bánh bao và quẩy; hai món ăn sáng này rất được thực khách ưa chuộng. Để tối đa hóa lợi nhuận, người thợ muốn làm nhiều đồ ăn sáng nhất có thể, nhưng trong thực tế lại bị giới hạn bởi nhiều nguồn lực như nguyên liệu và thời gian. Vì vậy, người thợ đã thống kê lượng nguyên liệu cần thiết, thời gian chế biến và lợi nhuận tương ứng cho mỗi phần ăn sáng như bảng dưới đây:
     
     | Đồ ăn sáng | Dầu thực vật | Bột mì | Thời gian | Lợi nhuận |
-    | :--: | :----: | :--: | :--: | :--: |
-    | Bánh bao |   $4$  |  $7$ |  $8$ |  $5$ |
-    | Quẩy |   $7$  |  $3$ |  $6$ |  $6$ |
+    | :--------: | :----------: | :----: | :-------: | :-------: |
+    |  Bánh bao  |      $4$     |   $7$  |    $8$    |    $5$    |
+    |    Quẩy    |      $7$     |   $3$  |    $6$    |    $6$    |
     
     Giả sử mỗi ngày người thợ có thể mua tối đa $66$ đơn vị dầu thực vật và $60$ đơn vị bột mì, đồng thời có thể dành tối đa $96$ đơn vị thời gian chế biến. Vậy người thợ nên sắp xếp số lượng sản xuất bánh bao và quẩy như thế nào để lợi nhuận mỗi ngày là lớn nhất?
 
@@ -124,7 +124,7 @@ $$
 Trong đó, $x=(x_i)\in\mathbf R^n$ là các biến quyết định, $b=(b_j)\in\mathbf R^m$ và $A=(a_{ji})\in\mathbf R^{m\times n}$ là các hằng số xuất hiện trong ràng buộc. Kích thước của bài toán quy hoạch tuyến tính là số lượng biến quyết định và số lượng ràng buộc của nó.
 
 ???+ tip "Bất đẳng thức vectơ"
-    Trong bài viết này sẽ nhiều lần xuất hiện các bất đẳng thức vectơ như $b \ge 0$. Tổng quát, đối với hai vectơ $x,y\in\mathbf R^n$, bất đẳng thức $x\le y$ có nghĩa là $\forall i(x_i\le y_i)$, tức là so sánh theo nghĩa số thực trên từng chiều. Quan hệ này là một [quan hệ thứ tự bộ phận](./order-theory.md#二元关系) trên không gian vectơ, nghĩa là tồn tại trường hợp hai vectơ không thể so sánh được với nhau.
+    Trong bài viết này sẽ nhiều lần xuất hiện các bất đẳng thức vectơ như $b \ge 0$. Tổng quát, đối với hai vectơ $x,y\in\mathbf R^n$, bất đẳng thức $x\le y$ có nghĩa là $\forall i(x_i\le y_i)$, tức là so sánh theo nghĩa số thực trên từng chiều. Quan hệ này là một [quan hệ thứ tự bộ phận](./order-theory.md#quan-hệ-hai-ngôi) trên không gian vectơ, nghĩa là tồn tại trường hợp hai vectơ không thể so sánh được với nhau.
 
 Việc chọn dạng chuẩn chỉ nhằm thuận tiện cho trình bày chứ không có gì đặc biệt, bởi mọi bài toán quy hoạch tuyến tính đều có thể viết tương đương dưới một trong sáu dạng sau:
 
@@ -201,7 +201,7 @@ Tập hợp tất cả các nghiệm khả thi $\mathcal D\subseteq\mathbf R^n$ 
     4.  Đa bào, tức là đa diện bị chặn. Đặc biệt, các đa bào $-1$, $0$, $1$, $2$, $3$ chiều chính là tập rỗng, điểm, đoạn thẳng, đa giác và đa diện (theo nghĩa thông thường). Một tập hợp là đa bào khi và chỉ khi nó là bao lồi $\{\sum_i\alpha_ix_i:\alpha_i\ge 0,~\sum_i\alpha_i=1\}$ của hữu hạn điểm $\{x_i\}$. Một đa bào $k$ chiều được sinh bởi bao lồi của ít nhất $k+1$ điểm.
     5.  **Đơn hình** (simplex), tức là đa bào $k$ chiều được sinh bởi đúng $k+1$ điểm. Đây là đa bào $k$ chiều đơn giản nhất. Đặc biệt, các đơn hình $-1$, $0$, $1$, $2$, $3$ chiều lần lượt là tập rỗng, điểm, đoạn thẳng, tam giác và tứ diện. Ví dụ đơn giản nhất của đơn hình $k$ chiều chính là $\{x\in\mathbf R^{k+1}:x_i\ge 0,~\sum_ix_i=1\}$. Thực chất, mọi đơn hình $k$ chiều đều có thể đưa về trường hợp đặc biệt này thông qua phép biến đổi afin (tức phép tịnh tiến và phép co giãn). Cần lưu ý rằng phương pháp đơn hình không thực sự chạy trên một đơn hình.
     
-    Mọi đa diện đều có thể xem là [tổng Minkowski](../geometry/convex-hull.md#闵可夫斯基和) của một nón đa diện và một đa bào: thành phần thứ nhất mô tả phần không bị chặn của đa diện, còn thành phần thứ hai mô tả hình dạng phần bị chặn của đa diện. Nón đa diện này là duy nhất: nón đa diện thu được khi phân tích đa diện $\{x\in\mathbf R^n:Ax\le b\}$ nhất định là $\{x\in\mathbf R^n:Ax\le 0\}$.
+    Mọi đa diện đều có thể xem là [tổng Minkowski](../geometry/convex-hull.md#tổng-minkowski) của một nón đa diện và một đa bào: thành phần thứ nhất mô tả phần không bị chặn của đa diện, còn thành phần thứ hai mô tả hình dạng phần bị chặn của đa diện. Nón đa diện này là duy nhất: nón đa diện thu được khi phân tích đa diện $\{x\in\mathbf R^n:Ax\le b\}$ nhất định là $\{x\in\mathbf R^n:Ax\le 0\}$.
 
 Nghiệm của bài toán quy hoạch tuyến tính gắn bó chặt chẽ với cấu trúc của đa diện. Với đa diện $\mathcal D\subseteq\mathbf R^n$ và vectơ $c\in\mathbf R^n\setminus\{0\}$, xét bài toán quy hoạch tuyến tính $P$ sau (trường hợp cực tiểu hóa có thể bàn luận tương tự):
 
@@ -215,7 +215,7 @@ Xét về mặt hình học, điều này tương đương với việc tịnh t
 
 -   Miền khả thi $\mathcal D$ khác rỗng, nhưng chứa một tia có vectơ chỉ phương $d$ thỏa mãn $c^Td>0$, tức là tồn tại $x_0\in\mathbf R^n$ sao cho $x_0+td\in\mathcal D$ đúng với mọi $t\ge 0$. Vì ta có thể liên tục tịnh tiến siêu phẳng $H$ theo hướng vectơ $c$, và trong quá trình tịnh tiến đó tập $H\cap\mathcal D$ luôn chứa ít nhất một điểm thuộc tia này nên chắc chắn khác rỗng, hàm mục tiêu $c^Tx = c^Tx_0 + tc^Td$ có thể nhận giá trị lớn tùy ý. Khi đó, bài toán $P$ được gọi là **không bị chặn** (unbounded), và giá trị tối ưu của nó được quy ước là $+\infty$.
 
--   Miền khả thi $\mathcal D$ khác rỗng và không chứa bất kỳ tia nào như vậy. Khi đó, bài toán $P$ được gọi là **bị chặn** (bounded). Ký hiệu $z^*\in\mathbf R$ là giá trị tối ưu của bài toán $P$. Siêu phẳng $H^*:c^Tx = z^*$ nằm ở một vị trí tới hạn: nó giao với đa diện $\mathcal D$, và $\mathcal D$ nằm hoàn toàn trong nửa không gian $\{x:c^Tx\le z^*\}$. Siêu phẳng như vậy được gọi là một **siêu phẳng tựa** (supporting hyperplane) của đa diện $\mathcal D$. Tập nghiệm tối ưu của bài toán $P$ chính là $H^*\cap\mathcal D$. Là giao của siêu phẳng tựa và đa diện, tập $H^*\cap\mathcal D$ nhất định là một đa diện và nằm trên biên của $\mathcal D$. Nó được gọi là một **mặt** (face) của đa diện $\mathcal D$. Nói một cách hình ảnh, đa diện được bao bởi các mặt này. Ngoài các mặt được tạo thành từ giao của siêu phẳng tựa và đa diện, nói chung đa diện còn có hai mặt nữa: tập rỗng và chính đa diện đó. Tất cả các mặt của đa diện dưới quan hệ bao hàm tập hợp tạo thành cấu trúc [dàn](../math/order-theory.md#有向集与格) (lattice).
+-   Miền khả thi $\mathcal D$ khác rỗng và không chứa bất kỳ tia nào như vậy. Khi đó, bài toán $P$ được gọi là **bị chặn** (bounded). Ký hiệu $z^*\in\mathbf R$ là giá trị tối ưu của bài toán $P$. Siêu phẳng $H^*:c^Tx = z^*$ nằm ở một vị trí tới hạn: nó giao với đa diện $\mathcal D$, và $\mathcal D$ nằm hoàn toàn trong nửa không gian $\{x:c^Tx\le z^*\}$. Siêu phẳng như vậy được gọi là một **siêu phẳng tựa** (supporting hyperplane) của đa diện $\mathcal D$. Tập nghiệm tối ưu của bài toán $P$ chính là $H^*\cap\mathcal D$. Là giao của siêu phẳng tựa và đa diện, tập $H^*\cap\mathcal D$ nhất định là một đa diện và nằm trên biên của $\mathcal D$. Nó được gọi là một **mặt** (face) của đa diện $\mathcal D$. Nói một cách hình ảnh, đa diện được bao bởi các mặt này. Ngoài các mặt được tạo thành từ giao của siêu phẳng tựa và đa diện, nói chung đa diện còn có hai mặt nữa: tập rỗng và chính đa diện đó. Tất cả các mặt của đa diện dưới quan hệ bao hàm tập hợp tạo thành cấu trúc [dàn](../math/order-theory.md#tập-có-hướng-và-dàn) (lattice).
 
     Số chiều của một mặt của đa diện $d$ chiều nhất định là một số nguyên nằm giữa $-1$ và $d$. Mặt có số chiều $0$ (tức là một điểm) được gọi là **đỉnh** (vertex) hoặc **điểm góc** (corner point) của đa diện $\mathcal D$, mặt có số chiều $1$ được gọi là **cạnh** (edge) của đa diện $\mathcal D$, còn mặt có số chiều $d-1$ được gọi là **mặt cực đại** (facet) của đa diện $\mathcal D$. Tuy nhiên, không phải mọi đa diện đều có đỉnh. Vì mặt của một mặt của đa diện vẫn là mặt của đa diện, và chỉ có không gian con afin mới không có mặt khác rỗng nhỏ hơn ngặt, nên mọi mặt cực tiểu của đa diện $\mathcal D$ đều là không gian con afin. Hơn nữa, các mặt cực tiểu của cùng một đa diện có cùng số chiều; đặc biệt, số chiều các mặt cực tiểu của đa diện $\mathcal D=\{x\in\mathbf R^n:Ax\le b\}$ là $n-\operatorname{rank}A$.
 
@@ -280,16 +280,16 @@ Trong đó, các biến quyết định $y_1,y_2,y_3$ của bài toán đối ng
 
 Quan hệ tương ứng giữa bài toán gốc $P$ và bài toán đối ngẫu $D$ như sau:
 
-|  Bài toán cực tiểu hóa  |  Bài toán cực đại hóa  |
-| :----------: | :----------: |
-| Ràng buộc lớn hơn hoặc bằng |   Biến không âm   |
-| Ràng buộc nhỏ hơn hoặc bằng |   Biến không dương   |
-|   Ràng buộc đẳng thức   |  Biến không ràng buộc  |
-|   Biến không âm   | Ràng buộc nhỏ hơn hoặc bằng |
-|   Biến không dương   | Ràng buộc lớn hơn hoặc bằng |
-|  Biến không ràng buộc  |   Ràng buộc đẳng thức   |
-| Hệ số hàm mục tiêu | Hằng số vế phải ràng buộc |
-| Hằng số vế phải ràng buộc | Hệ số hàm mục tiêu |
+|    Bài toán cực tiểu hóa    |     Bài toán cực đại hóa    |
+| :-------------------------: | :-------------------------: |
+| Ràng buộc lớn hơn hoặc bằng |        Biến không âm        |
+| Ràng buộc nhỏ hơn hoặc bằng |       Biến không dương      |
+|     Ràng buộc đẳng thức     |     Biến không ràng buộc    |
+|        Biến không âm        | Ràng buộc nhỏ hơn hoặc bằng |
+|       Biến không dương      | Ràng buộc lớn hơn hoặc bằng |
+|     Biến không ràng buộc    |     Ràng buộc đẳng thức     |
+|      Hệ số hàm mục tiêu     |  Hằng số vế phải ràng buộc  |
+|  Hằng số vế phải ràng buộc  |      Hệ số hàm mục tiêu     |
 
 Đặc biệt, bài toán đối ngẫu của bài toán quy hoạch tuyến tính dạng chuẩn
 
@@ -344,7 +344,7 @@ Sử dụng bổ đề Farkas, ta có thể thu được cách xác định tín
     Bài toán quy hoạch tuyến tính không bị chặn khi và chỉ khi nó khả thi và bài toán đối ngẫu của nó không khả thi.
 
 ??? note "Chứng minh"
-    Ta vẫn xét bài toán gốc ở dạng chuẩn làm ví dụ. Đối với bài toán quy hoạch tuyến tính dạng tổng quát, chỉ cần đưa nó về dạng chuẩn trước là được, vì các phép biến đổi nêu ở [phần trước](#标准形式) không làm thay đổi tính khả thi và tính bị chặn của bài toán cũng như bài toán đối ngẫu của nó.
+    Ta vẫn xét bài toán gốc ở dạng chuẩn làm ví dụ. Đối với bài toán quy hoạch tuyến tính dạng tổng quát, chỉ cần đưa nó về dạng chuẩn trước là được, vì các phép biến đổi nêu ở [phần trước](#dạng-chuẩn) không làm thay đổi tính khả thi và tính bị chặn của bài toán cũng như bài toán đối ngẫu của nó.
     
     Một mặt, nếu bài toán gốc không bị chặn thì hiển nhiên nó khả thi và giá trị tối ưu của nó là $-\infty$. Khi đó, bài toán đối ngẫu nhất định không khả thi, nếu không thì giá trị tối ưu của nó sẽ không nhỏ hơn một số thực nào đó, mâu thuẫn với định lý đối ngẫu yếu.
     
@@ -534,7 +534,7 @@ mục trước đã chỉ ra rằng, để tìm nghiệm tối ưu của chúng,
 
 Trong quá trình này, thực chất chỉ có bài toán $(DRP)$ là thực sự cần giải; nó liên hệ với bài toán $(RP)$ thông qua định lý đối ngẫu mạnh. Bài toán $(DRP)$ cung cấp một hướng để cải thiện nghiệm của bài toán đối ngẫu, hơn nữa so với chính bài toán đối ngẫu $(D)$, dạng của bài toán $(DRP)$ đơn giản hơn nhiều. Bài toán $(DRP)$ luôn khả thi ($y=0$ là một nghiệm khả thi), còn ràng buộc $y\le 1$ chỉ là một điều kiện chuẩn hóa giúp đảm bảo bài toán $(DRP)$ bị chặn.
 
-Trong lập trình thi đấu, phương pháp gốc‑đối ngẫu được ứng dụng rộng rãi cho nhiều bài toán tối ưu tổ hợp. Chẳng hạn như [thuật toán Hungary](../graph/graph-matching/bigraph-weight-match.md#hungarian-algorithmkuhnmunkres-algorithm) cho bài toán cặp ghép cực đại có trọng số trên đồ thị hai phía, [thuật toán triệt tiêu chu trình âm](../graph/flow/min-cost.md) và [thuật toán SSP (thuật toán gốc‑đối ngẫu)](../graph/flow/min-cost.md#ssp-算法) cho luồng cực đại chi phí cực tiểu, [thuật toán Dijkstra](../graph/shortest-path.md#dijkstra-算法) cho đường đi ngắn nhất, [thuật toán đường tăng luồng Ford–Fulkerson](../graph/flow/max-flow.md#fordfulkerson-增广) cho luồng cực đại, v.v. đều có thể xem là ứng dụng trực tiếp của phương pháp gốc‑đối ngẫu.
+Trong lập trình thi đấu, phương pháp gốc‑đối ngẫu được ứng dụng rộng rãi cho nhiều bài toán tối ưu tổ hợp. Chẳng hạn như [thuật toán Hungary](../graph/graph-matching/bigraph-weight-match.md#hungarian-algorithm-kuhnmunkres-algorithm) cho bài toán cặp ghép cực đại có trọng số trên đồ thị hai phía, [thuật toán triệt tiêu chu trình âm](../graph/flow/min-cost.md) và [thuật toán SSP (thuật toán gốc‑đối ngẫu)](../graph/flow/min-cost.md#thuật-toán-ssp) cho luồng cực đại chi phí cực tiểu, [thuật toán Dijkstra](../graph/shortest-path.md#thuật-toán-dijkstra) cho đường đi ngắn nhất, [thuật toán đường tăng luồng Ford–Fulkerson](../graph/flow/max-flow.md#tăng-luồng-fordfulkerson) cho luồng cực đại, v.v. đều có thể xem là ứng dụng trực tiếp của phương pháp gốc‑đối ngẫu.
 
 ## Quy hoạch nguyên
 
@@ -551,7 +551,7 @@ $$
 
 trong đó $A\in\mathbf R^{m\times n}$, $b\in\mathbf R^m$, $c\in\mathbf R^n$. Nói cách khác, quy hoạch tuyến tính nguyên là bài toán thu được khi thêm điều kiện ràng buộc các biến quyết định phải là số nguyên vào bài toán quy hoạch tuyến tính.
 
-Ràng buộc nguyên làm tăng đáng kể độ phức tạp của bài toán quy hoạch nguyên. Nhiều bài toán tối ưu tổ hợp, chẳng hạn như bài toán cái túi (knapsack), bài toán thỏa mãn tính đúng sai (SAT) và rất nhiều bài toán tối ưu trong lý thuyết đồ thị, đều có thể biểu diễn dưới dạng mô hình quy hoạch nguyên, và đa số các bài toán này đã được chứng minh là NP-khó.
+Ràng buộc nguyên làm tăng đáng kể độ phức tạp của bài toán quy hoạch nguyên. Nhiều bài toán tối ưu tổ hợp, chẳng hạn như bài toán Knapsack, bài toán thỏa mãn tính đúng sai (SAT) và rất nhiều bài toán tối ưu trong lý thuyết đồ thị, đều có thể biểu diễn dưới dạng mô hình quy hoạch nguyên, và đa số các bài toán này đã được chứng minh là NP-khó.
 
 ### Ma trận hoàn toàn đơn mô-đun
 
@@ -588,7 +588,7 @@ Một câu hỏi tự nhiên được đặt ra là: liệu có tồn tại đi�
     
     chính là một nghiệm nguyên nằm trên mặt cực tiểu đó.
 
-Trong các mô hình lý thuyết đồ thị phổ biến, ma trận hệ số của bài toán quy hoạch tuyến tính tương ứng với luồng trên mạng, đường đi ngắn nhất, đồ thị hai phía, v.v. đều là ma trận hoàn toàn đơn mô-đun. Do đó, chỉ cần các bài toán này chỉ chứa tham số nguyên, thì nghiệm tối ưu của chúng luôn có thể lấy là số nguyên, mà không cần lo lắng nghiệm của bài toán quy hoạch tuyến tính ứng với luồng phân số hay cặp ghép phân số. Vì vậy, các bài toán như [luồng cực đại](../graph/flow/max-flow.md), [lát cắt cực tiểu](../graph/flow/min-cut.md), [luồng cực đại chi phí cực tiểu](../graph/flow/min-cost.md), [đường đi ngắn nhất](../graph/shortest-path.md), [hệ bất đẳng thức sai phân](../graph/diff-constraints.md), [cặp ghép cực đại (có trọng số) và tập phủ đỉnh cực tiểu trên đồ thị hai phía](../graph/graph-matching/bigraph-match.md#线性规划形式) đều có thể quy về bài toán quy hoạch tuyến tính để giải. Hơn nữa, luồng cực đại và lát cắt cực tiểu, đường đi ngắn nhất và hệ bất đẳng thức sai phân, cặp ghép cực đại và tập phủ đỉnh cực tiểu trên đồ thị hai phía từng cặp một là bài toán đối ngẫu của nhau.
+Trong các mô hình lý thuyết đồ thị phổ biến, ma trận hệ số của bài toán quy hoạch tuyến tính tương ứng với luồng trên mạng, đường đi ngắn nhất, đồ thị hai phía, v.v. đều là ma trận hoàn toàn đơn mô-đun. Do đó, chỉ cần các bài toán này chỉ chứa tham số nguyên, thì nghiệm tối ưu của chúng luôn có thể lấy là số nguyên, mà không cần lo lắng nghiệm của bài toán quy hoạch tuyến tính ứng với luồng phân số hay cặp ghép phân số. Vì vậy, các bài toán như [luồng cực đại](../graph/flow/max-flow.md), [lát cắt cực tiểu](../graph/flow/min-cut.md), [luồng cực đại chi phí cực tiểu](../graph/flow/min-cost.md), [đường đi ngắn nhất](../graph/shortest-path.md), [hệ bất đẳng thức sai phân](../graph/diff-constraints.md), [cặp ghép cực đại (có trọng số) và tập phủ đỉnh cực tiểu trên đồ thị hai phía](../graph/graph-matching/bigraph-match.md#dạng-quy-hoạch-tuyến-tính) đều có thể quy về bài toán quy hoạch tuyến tính để giải. Hơn nữa, luồng cực đại và lát cắt cực tiểu, đường đi ngắn nhất và hệ bất đẳng thức sai phân, cặp ghép cực đại và tập phủ đỉnh cực tiểu trên đồ thị hai phía từng cặp một là bài toán đối ngẫu của nhau.
 
 Ngoài ra, còn có một số mô hình đồ thị phổ biến mà tập tất cả các nghiệm khả thi của chúng tình cờ chính là toàn bộ các đỉnh của một đa bào có mọi đỉnh đều là điểm nguyên. Do đó, ta có thể khéo léo lựa chọn các ràng buộc sao cho nghiệm của bài toán tối ưu tổ hợp tương ứng chính là nghiệm tối ưu của một bài toán quy hoạch tuyến tính nào đó. Chẳng hạn, các mô hình đồ thị như cặp ghép trên đồ thị tổng quát và cây khung đều thuộc trường hợp này, vì vậy các bài toán như [cặp ghép cực đại (có trọng số) trên đồ thị tổng quát](../graph/graph-matching/general-weight-match.md) và [cây khung nhỏ nhất](../graph/mst.md) cũng có thể quy về bài toán quy hoạch tuyến tính.
 

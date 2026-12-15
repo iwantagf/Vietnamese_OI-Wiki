@@ -37,7 +37,8 @@ int main() {
   uniform_int_distribution<> dis(1, 6);
 
   for (int n = 0; n < 10; ++n)
-    // Dùng dis để biến đổi unsigned int ngẫu nhiên do gen sinh ra thành int trong [1, 6]
+    // Dùng dis để biến đổi unsigned int ngẫu nhiên do gen sinh ra thành int
+    // trong [1, 6]
     cout << dis(gen) << ' ';
   cout << '\n';
   return 0;

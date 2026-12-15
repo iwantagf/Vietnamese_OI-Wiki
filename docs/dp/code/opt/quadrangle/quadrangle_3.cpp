@@ -17,7 +17,8 @@ void work() {
   for (int i = 1; i <= n; ++i) {
     if (q.size() && r.front() < i) all.pop_front();  // Xóa đầu hàng đợi
     if (q.size()) l.front() = i;
-    for (; q.size() && f(q.back(), l.back()) >= f(i, l.back());)  // Xóa cuối hàng đợi
+    for (; q.size() &&
+           f(q.back(), l.back()) >= f(i, l.back());)  // Xóa cuối hàng đợi
       all.pop_back();
     if (q.empty())  // Thêm vào hàng đợi
       q.emplace_back(i), l.emplace_back(i), r.emplace_back((int)n);

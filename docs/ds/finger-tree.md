@@ -57,7 +57,7 @@ Tầng trên cùng có các phần tử kiểu $a$, tầng kế tiếp có các 
 
 ### Thao tác hàng đợi hai đầu (Deque)
 
-Finger Tree cũng có thể dùng để tạo hàng đợi hai đầu (deque) hiệu quả. Dù cấu trúc có bền bỉ (persistent) hay không, mọi thao tác đều chỉ mất thời gian khấu hao `Θ(1)`. Nó có thể được xem như một sự mở rộng của hàng đợi hai đầu ngầm định (implicit deque)[^okasaki1999purely]:
+Finger Tree cũng có thể dùng để tạo hàng đợi hai đầu (deque) hiệu quả. Dù cấu trúc có persistent hay không, mọi thao tác đều chỉ mất thời gian khấu hao `Θ(1)`. Nó có thể được xem như một sự mở rộng của hàng đợi hai đầu ngầm định (implicit deque)[^okasaki1999purely]:
 
 1.  Thay thế các cặp (pair) bằng nút 2-3 mang lại đủ sự linh hoạt để hỗ trợ nối (concatenation) hiệu quả. (Để duy trì các thao tác deque trong thời gian hằng số, phải mở rộng Digit lên tối đa bốn phần tử.)
 2.  Chú thích các nút trong bằng monoid cho phép thực hiện phép tách (split) hiệu quả.
@@ -74,22 +74,22 @@ data Digit a = One a | Two a a | Three a a a
 
 Finger Tree cung cấp khả năng truy cập vào các «ngón tay» (lá) của cây — nơi lưu trữ dữ liệu — trong thời gian hằng số khấu hao, cùng với thời gian logarit theo kích thước phần nhỏ hơn cho thao tác nối và tách. Nó cũng lưu trong mỗi nút trong kết quả của việc áp dụng một số phép toán kết hợp lên các nút con cháu của nó. Dữ liệu «tóm tắt» lưu trong nút trong có thể được dùng để cung cấp chức năng cho các cấu trúc dữ liệu khác ngoài cây.
 
-| Thao tác                      | Finger Tree            | Cây 2-3 có chú thích (annotated 2-3 tree) | Danh sách (list)     | Vector         |
-| ----------------------------- | ---------------------- | ----------------------------------------- | -------------------- | -------------- |
-| `cons`,`snoc`                 | $O(1)$                 | $O(\log n)$                               | $O(1)$/$O(n)$        | $O(n)$         |
-| `viewl`,`viewr`               | $O(1)$                 | $O(\log n)$                               | $O(1)$/$O(n)$        | $O(1)$         |
-| `measure`/`length`            | $O(1)$                 | $O(1)$                                    | $O(n)$               | $O(1)$         |
-| `append`                      | $O(\log \min(l1, l2))$ | $O(\log n)$                               | $O(n)$               | $O(m+n)$       |
-| `split`                       | $O(\log \min(n, l-n))$ | $O(\log n)$                               | $O(n)$               | $O(1)$         |
-| `replicate`                   | $O(\log n)$            | $O(\log n)$                               | $O(n)$               | $O(n)$         |
-| `fromList`,`toList`,`reverse` | $O(l)$/$O(l)$/$O(l)$   | $O(l)$                                    | $O(1)$/$O(1)$/$O(n)$ | $O(n)$         |
-| `index`                       | $O(\log \min(n, l-n))$ | $O(\log n)$                               | $O(n)$               | $O(1)$         |
+| Thao tác                      | Finger Tree            | Cây 2-3 có chú thích (annotated 2-3 tree) | Danh sách (list)     | Vector   |
+| ----------------------------- | ---------------------- | ----------------------------------------- | -------------------- | -------- |
+| `cons`,`snoc`                 | $O(1)$                 | $O(\log n)$                               | $O(1)$/$O(n)$        | $O(n)$   |
+| `viewl`,`viewr`               | $O(1)$                 | $O(\log n)$                               | $O(1)$/$O(n)$        | $O(1)$   |
+| `measure`/`length`            | $O(1)$                 | $O(1)$                                    | $O(n)$               | $O(1)$   |
+| `append`                      | $O(\log \min(l1, l2))$ | $O(\log n)$                               | $O(n)$               | $O(m+n)$ |
+| `split`                       | $O(\log \min(n, l-n))$ | $O(\log n)$                               | $O(n)$               | $O(1)$   |
+| `replicate`                   | $O(\log n)$            | $O(\log n)$                               | $O(n)$               | $O(n)$   |
+| `fromList`,`toList`,`reverse` | $O(l)$/$O(l)$/$O(l)$   | $O(l)$                                    | $O(1)$/$O(1)$/$O(n)$ | $O(n)$   |
+| `index`                       | $O(\log \min(n, l-n))$ | $O(\log n)$                               | $O(n)$               | $O(1)$   |
 
 ## Ứng dụng
 
 Finger Tree có thể được dùng để xây dựng các loại cây khác. Ví dụ, gắn nhãn nút trong bằng độ ưu tiên nhỏ nhất của các nút con sẽ tạo ra hàng đợi ưu tiên; gắn nhãn nút bằng số lượng lá trong các nút con sẽ tạo ra danh sách/mảng đánh chỉ số. Các ứng dụng khác bao gồm dãy truy cập ngẫu nhiên (như đã nêu trên), dãy có thứ tự và cây khoảng (interval tree).
 
-Finger Tree có thể cung cấp các thao tác đẩy (push), đảo ngược (reverse), lấy ra (pop) trong thời gian trung bình $O(1)$, nối (append) và tách (split) trong $O(\log n)$; đồng thời có thể thích ứng cho dãy đánh chỉ số hoặc dãy đã sắp xếp. Cũng như mọi cấu trúc dữ liệu hàm, về bản chất nó là cấu trúc bền bỉ (persistent); nghĩa là các phiên bản cũ của cây luôn được giữ lại.
+Finger Tree có thể cung cấp các thao tác đẩy (push), đảo ngược (reverse), lấy ra (pop) trong thời gian trung bình $O(1)$, nối (append) và tách (split) trong $O(\log n)$; đồng thời có thể thích ứng cho dãy đánh chỉ số hoặc dãy đã sắp xếp. Cũng như mọi cấu trúc dữ liệu hàm, về bản chất nó là cấu trúc persistent; nghĩa là các phiên bản cũ của cây luôn được giữ lại.
 
 Về mặt cài đặt, `Seq` cho dãy hữu hạn trong thư viện chuẩn của Haskell sử dụng Finger Tree 2-3 ([Data.Sequence](https://hackage.haskell.org/package/containers-0.6.5.1/docs/Data-Sequence.html)), và mô-đun `BatFingerTree` trong OCaml ([cài đặt](https://ocaml-batteries-team.github.io/batteries-included/hdoc2/BatFingerTree.html)) cũng sử dụng cấu trúc dữ liệu Finger Tree tổng quát. Finger Tree có thể được cài đặt có hoặc không có đánh giá lười (lazy evaluation), nhưng đánh giá lười cho phép cài đặt đơn giản hơn.
 

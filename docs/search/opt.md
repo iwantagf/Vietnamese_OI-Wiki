@@ -12,7 +12,8 @@ Trước tiên hãy xem một đoạn mẫu tìm kiếm theo chiều sâu, các 
 int ans = trường hợp tệ nhất, now;  // now là đáp án hiện tại
 
 void dfs(giá trị truyền vào) {
-  if (đã đến đích) ans = chọn kết quả tốt nhất giữa lời giải hiện tại và lời giải đã có;
+  if (đã đến đích)
+    ans = chọn kết quả tốt nhất giữa lời giải hiện tại và lời giải đã có;
   for (duyệt qua mọi khả năng)
     if (khả thi) {
       thực hiện thao tác;
@@ -39,8 +40,11 @@ int g[MAXN];  // Khai báo mảng lưu nhớ
 int ans = trường hợp tệ nhất, now;
 
 void dfs(giá trị truyền vào) {
-  if (g[quy mô] != giá trị không hợp lệ) return;  // Hoặc ghi nhận lời giải, tùy trường hợp
-  if (đã đến đích) ans = chọn kết quả tốt nhất giữa lời giải hiện tại và lời giải đã có;  // Xuất lời giải, tùy trường hợp
+  if (g[quy mô] != giá trị không hợp lệ)
+    return;  // Hoặc ghi nhận lời giải, tùy trường hợp
+  if (đã đến đích)
+    ans = chọn kết quả tốt nhất giữa lời giải hiện tại và lời giải đã
+        có;  // Xuất lời giải, tùy trường hợp
   for (duyệt qua mọi khả năng)
     if (khả thi) {
       thực hiện thao tác;
@@ -67,7 +71,8 @@ int ans = trường hợp tệ nhất, now;
 
 void dfs(giá trị truyền vào) {
   if (now tệ hơn đáp án của ans) return;
-  if (đã đến đích) ans = chọn kết quả tốt nhất giữa lời giải hiện tại và lời giải đã có;
+  if (đã đến đích)
+    ans = chọn kết quả tốt nhất giữa lời giải hiện tại và lời giải đã có;
   for (duyệt qua mọi khả năng)
     if (khả thi) {
       thực hiện thao tác;
@@ -88,7 +93,8 @@ int ans = trường hợp tệ nhất, now;
 
 void dfs(giá trị truyền vào) {
   if (lời giải hiện tại đã không còn khả thi) return;
-  if (đã đến đích) ans = chọn kết quả tốt nhất giữa lời giải hiện tại và lời giải đã có;
+  if (đã đến đích)
+    ans = chọn kết quả tốt nhất giữa lời giải hiện tại và lời giải đã có;
   for (duyệt qua mọi khả năng)
     if (khả thi) {
       thực hiện thao tác;

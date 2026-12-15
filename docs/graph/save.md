@@ -108,7 +108,7 @@ Duyệt toàn bộ đồ thị: $O(nm)$.
 
 Do hiệu suất duyệt của việc lưu cạnh trực tiếp rất thấp, phương pháp này thường không được dùng để duyệt đồ thị.
 
-Trong [Thuật toán Kruskal](./mst.md#kruskal-算法), vì cần sắp xếp các cạnh theo trọng số nên cần lưu cạnh trực tiếp.
+Trong [Thuật toán Kruskal](./mst.md#thuật-toán-kruskal), vì cần sắp xếp các cạnh theo trọng số nên cần lưu cạnh trực tiếp.
 
 Một số bài toán cần dựng đồ thị nhiều lần (như đồ thị gốc và đồ thị đảo), có thể dùng nhiều cấu trúc dữ liệu để lưu riêng từng đồ thị, hoặc lưu trực tiếp tất cả các cạnh rồi khi cần mới dựa vào đó để dựng đồ thị.
 

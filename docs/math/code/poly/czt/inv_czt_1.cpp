@@ -99,9 +99,9 @@ std::vector<uint> Product(std::vector<uint> f, std::vector<uint> g) {
 // The Middle Product Algorithm I.
 // Appl. Algebra Eng. Commun. Comput. 14(6): 415-438 (2004)
 // url: https://inria.hal.science/inria-00071921/document
-// Khác một chút so với bài báo là ta cho độ dài của f lớn hơn hoặc bằng độ dài của g,
-// sau đó tính các hệ số bậc cao của fg, tức là tính fg mod x^m,
-// rồi bỏ đi phần hệ số bị "nhiễu".
+// Khác một chút so với bài báo là ta cho độ dài của f lớn hơn hoặc bằng độ dài
+// của g, sau đó tính các hệ số bậc cao của fg, tức là tính fg mod x^m, rồi bỏ
+// đi phần hệ số bị "nhiễu".
 std::vector<uint> MiddleProduct(std::vector<uint> f, std::vector<uint> g) {
   assert(!g.empty());
   const int m = f.size();

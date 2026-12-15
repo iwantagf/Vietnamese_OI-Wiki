@@ -38,7 +38,8 @@ int main() {
 
   add_front(n - 1, m - 1, 3, 0);
 
-  while (!q.empty()) {  // Quá trình tìm kiếm cụ thể có thể tham khảo lời giải ở trên
+  while (!q.empty()) {  // Quá trình tìm kiếm cụ thể có thể tham khảo lời giải ở
+                        // trên
     int x = q[0], y = q[1], dir = q[2];
     q.pop_front();
     q.pop_front();

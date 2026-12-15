@@ -99,7 +99,8 @@ void add(int L, int R, int v, int u = 1, int l = 1, int r = n) {
 
 void tomin(int L, int R, int v, int u = 1, int l = 1, int r = n) {
   if (R < l || r < L || t[u].mx <= v) return;
-  if (L <= l && r <= R && t[u].mx2 < v) return push_min(u, v);  // BUG: quên return
+  if (L <= l && r <= R && t[u].mx2 < v)
+    return push_min(u, v);  // BUG: quên return
   int mid = (l + r) >> 1;
   pushdown(u, l, r);
   tomin(L, R, v, u << 1, l, mid), tomin(L, R, v, u << 1 | 1, mid + 1, r);

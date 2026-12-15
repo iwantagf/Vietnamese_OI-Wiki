@@ -27,7 +27,8 @@ void solve(int n) {
       f[j][i] = inf;
       for (int k = opt[j][i - 1]; k <= opt[j + 1][i]; ++k)
         if (f[j][i] > f[j][k] + f[k + 1][i] + w(j, i)) {
-          f[j][i] = f[j][k] + f[k + 1][i] + w(j, i);  // Cập nhật giá trị trạng thái
+          f[j][i] =
+              f[j][k] + f[k + 1][i] + w(j, i);  // Cập nhật giá trị trạng thái
           opt[j][i] = k;  // Cập nhật điểm quyết định tối ưu (nhỏ nhất)
         }
     }

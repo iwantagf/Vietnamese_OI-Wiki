@@ -20,14 +20,14 @@ Kiến thức tiên quyết: [Các khái niệm cơ bản về đại số trừ
     
     Ở đây, dùng $r$ để chỉ phép quay thuận chiều kim đồng hồ, dùng $s$ để chỉ phép lật qua đường nối đỉnh $1$ với tâm tam giác; các phép biến đổi hợp thành từ phải sang trái, tức là $sr$ biểu thị thực hiện phép quay ($r$) trước rồi mới thực hiện phép lật ($s$). Hai phép biến đổi là khác nhau khi và chỉ khi có ít nhất một đỉnh của tam giác nằm ở vị trí khác nhau sau hai phép biến đổi đó.
     
-    |  Ký hiệu  |            Phép biến đổi            |  Cấp | Biểu diễn phép thế |
-    | :----: | :------------------------: | :-: | :------: |
-    |   $e$  |   Phép biến đổi đồng nhất, tức không làm gì cả   |  1  |   $(1)$  |
-    |   $r$  |   Quay thuận chiều kim đồng hồ $120^\circ$   |  3  |  $(123)$ |
-    |  $r^2$ |   Quay thuận chiều kim đồng hồ $240^\circ$   |  3  |  $(132)$ |
-    |   $s$  |    Lật qua đường nối đỉnh $1$ với tâm   |  2  |  $(23)$  |
-    |  $sr$  | Quay $120^\circ$ trước, sau đó lật |  2  |  $(13)$  |
-    | $sr^2$ | Quay $240^\circ$ trước, sau đó lật |  2  |  $(12)$  |
+    | Ký hiệu |                 Phép biến đổi                | Cấp | Biểu diễn phép thế |
+    | :-----: | :------------------------------------------: | :-: | :----------------: |
+    |   $e$   | Phép biến đổi đồng nhất, tức không làm gì cả |  1  |        $(1)$       |
+    |   $r$   |   Quay thuận chiều kim đồng hồ $120^\circ$   |  3  |       $(123)$      |
+    |  $r^2$  |   Quay thuận chiều kim đồng hồ $240^\circ$   |  3  |       $(132)$      |
+    |   $s$   |      Lật qua đường nối đỉnh $1$ với tâm      |  2  |       $(23)$       |
+    |   $sr$  |      Quay $120^\circ$ trước, sau đó lật      |  2  |       $(13)$       |
+    |  $sr^2$ |      Quay $240^\circ$ trước, sau đó lật      |  2  |       $(12)$       |
     
     Dễ dàng kiểm tra rằng các phép biến đổi này thực sự tạo thành một nhóm. Chẳng hạn, phần tử đơn vị của nhóm này là $e$, còn phần tử nghịch đảo của $sr$ là chính nó. Hơn nữa, nhóm $D_6$ không phải là nhóm giao hoán, ví dụ có thể kiểm tra trực tiếp $rs=sr^{-1}$.
     
@@ -111,7 +111,7 @@ Cấp của phần tử luôn không lớn hơn cấp của nhóm; thực tế, 
     
     Đặc biệt, số lượng phần tử sinh của $C_n$ là $\varphi(n)$, ở đây $\varphi(\cdot)$ là [hàm phi Euler](../number-theory/euler-totient.md).
 
-Là một ứng dụng của thảo luận trên, để ý rằng cấp của nhóm nhân các số nguyên modulo $n$ là $\varphi(n)$, cấp của bất kỳ phần tử $a$ nào trong nhóm đều là ước của nó, do đó tất yếu có $a^{\varphi(n)}=1$. Đây chính là [Định lý Euler](../number-theory/fermat.md#欧拉定理), bởi vì các phần tử trong nhóm này chính là tất cả các số nguyên tố cùng nhau với $n$.
+Là một ứng dụng của thảo luận trên, để ý rằng cấp của nhóm nhân các số nguyên modulo $n$ là $\varphi(n)$, cấp của bất kỳ phần tử $a$ nào trong nhóm đều là ước của nó, do đó tất yếu có $a^{\varphi(n)}=1$. Đây chính là [Định lý Euler](../number-theory/fermat.md#định-lý-euler), bởi vì các phần tử trong nhóm này chính là tất cả các số nguyên tố cùng nhau với $n$.
 
 ### Lớp ghép
 
@@ -644,11 +644,11 @@ Cho nhóm cyclic $C_{n}$, nếu theo Định lý cơ bản của số học có 
 ??? example "Ví dụ: Phân loại nhóm Abel cấp 24"
     Làm ví dụ minh họa, thông qua định lý có thể biết tất cả các nhóm Abel cấp 24 có tổng cộng ba loại, liệt kê như sau.
     
-    |        Phân tích nhân tử bất biến       |             Phân tích ước sơ cấp            |
-    | :-----------------------: | :---------------------------------: |
-    |          $C_{24}$         |         $C_{3}\times C_{8}$         |
-    |    $C_{2}\times C_{12}$   |     $C_2\times C_{3}\times C_4$     |
-    | $C_2\times C_2\times C_6$ | $C_2\times C_2\times C_2\times C_3$ |
+    | Phân tích nhân tử bất biến |         Phân tích ước sơ cấp        |
+    | :------------------------: | :---------------------------------: |
+    |          $C_{24}$          |         $C_{3}\times C_{8}$         |
+    |    $C_{2}\times C_{12}$    |     $C_2\times C_{3}\times C_4$     |
+    |  $C_2\times C_2\times C_6$ | $C_2\times C_2\times C_2\times C_3$ |
 
 ## Tài liệu tham khảo và chú thích
 
@@ -667,7 +667,7 @@ Cho nhóm cyclic $C_{n}$, nếu theo Định lý cơ bản của số học có 
 
 [^cayley]: Bản thân Định lý Cayley không phản ánh quá nhiều thông tin về cấu trúc của chính nhóm đó, bởi vì kích thước của nhóm $S_G$ thường rất lớn, rất khó nói một nhóm con nào đó của nó có kích thước đúng bằng $|G|$ sở hữu những tính chất xác định nào. Tuy nhiên, sự phát triển ban đầu của lý thuyết nhóm chủ yếu tập trung vào nhóm phép thế. Vì vậy, Định lý Cayley thực chất đang nói rằng mọi cấu trúc nhóm có thể có đều là những đối tượng đã được nghiên cứu đầy đủ này. Mặc dù khi nghiên cứu thực tế, cần những công cụ tinh tế hơn.
 
-[^conjugate]: Tổng quát hơn, các phần tử liên hợp trong nhóm phép thế tất yếu có cùng [kiểu](../permutation.md#置换的型).
+[^conjugate]: Tổng quát hơn, các phần tử liên hợp trong nhóm phép thế tất yếu có cùng [kiểu](../permutation.md#dạng-của-phép-thế).
 
 [^proof-abelian]: Tham khảo Milne, J.S. (2021) Group Theory trang 25.
 

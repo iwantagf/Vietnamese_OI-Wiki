@@ -2,7 +2,7 @@ author: Ir1d, Tiphereth-A, sshwy, ksyx, Marcythm, orzAtalod, Xeonacid, Enter-tai
 
 ## Tổng quan
 
-AC (Aho–Corasick) Automaton là một otomat được xây dựng **dựa trên cấu trúc của Trie**, kết hợp với **tư tưởng của KMP**, dùng để giải quyết các bài toán như khớp nhiều xâu mẫu (multi-pattern matching).
+AC (Aho–Corasick) Automaton là một otomat được xây dựng **dựa trên cấu trúc của Trie**, kết hợp với **tư tưởng của KMP**, dùng để giải quyết các bài toán như khớp nhiều string mẫu (multi-pattern matching).
 
 Về bản chất, AC Automaton là một otomat trên Trie.
 
@@ -12,35 +12,35 @@ Trước khi đọc bài viết này, vui lòng đọc trước [KMP](./kmp.md) 
 
 Nói một cách đơn giản, việc xây dựng một AC Automaton gồm hai bước:
 
-1.  Cấu trúc Trie cơ bản: đưa tất cả các xâu mẫu vào một cây Trie;
+1.  Cấu trúc Trie cơ bản: đưa tất cả các string mẫu vào một cây Trie;
 2.  Tư tưởng KMP: xây dựng con trỏ fail cho tất cả các nút trên cây Trie.
 
-Sau khi xây dựng xong, ta có thể sử dụng nó để thực hiện khớp nhiều xâu mẫu.
+Sau khi xây dựng xong, ta có thể sử dụng nó để thực hiện khớp nhiều string mẫu.
 
 ## Xây dựng Trie
 
-Ban đầu, AC Automaton sẽ chèn một số xâu mẫu vào một Trie, sau đó xây dựng AC Automaton trên Trie đó. Trie này chỉ là Trie thông thường, cứ dựng cây theo phương pháp dựng Trie ban đầu là được.
+Ban đầu, AC Automaton sẽ chèn một số string mẫu vào một Trie, sau đó xây dựng AC Automaton trên Trie đó. Trie này chỉ là Trie thông thường, cứ dựng cây theo phương pháp dựng Trie ban đầu là được.
 
-Cần lưu ý rằng các nút trong Trie biểu diễn tiền tố của một xâu mẫu nào đó. Trong phần sau, chúng ta cũng sẽ gọi chúng là trạng thái. Một nút biểu diễn một trạng thái, còn các cạnh của Trie chính là các phép chuyển trạng thái.
+Cần lưu ý rằng các nút trong Trie biểu diễn tiền tố của một string mẫu nào đó. Trong phần sau, chúng ta cũng sẽ gọi chúng là trạng thái. Một nút biểu diễn một trạng thái, còn các cạnh của Trie chính là các phép chuyển trạng thái.
 
-Một cách hình thức, dùng các xâu mẫu $s_1,s_2,\cdots,s_n$ để xây dựng Trie, ký hiệu tập hợp tất cả các trạng thái của nó là $Q$.
+Một cách hình thức, dùng các string mẫu $s_1,s_2,\cdots,s_n$ để xây dựng Trie, ký hiệu tập hợp tất cả các trạng thái của nó là $Q$.
 
 ## Con trỏ fail
 
-AC Automaton sử dụng một con trỏ fail để hỗ trợ việc khớp nhiều xâu mẫu.
+AC Automaton sử dụng một con trỏ fail để hỗ trợ việc khớp nhiều string mẫu.
 
 Con trỏ fail của trạng thái $u$ trỏ tới một trạng thái khác $v$, trong đó $v\in Q$, và $v$ là hậu tố dài nhất của $u$ (tức là trong số các trạng thái hậu tố thì chọn trạng thái dài nhất làm con trỏ fail).
 
 So sánh con trỏ fail với con trỏ next trong [KMP](./kmp.md):
 
 1.  Điểm giống nhau: cả hai đều là con trỏ dùng để nhảy khi xảy ra không khớp (mismatch).
-2.  Điểm khác nhau: con trỏ next tìm Border dài nhất (tức tiền tố và hậu tố giống nhau dài nhất), còn con trỏ fail trỏ tới hậu tố dài nhất khớp với trạng thái hiện tại trong số tiền tố của tất cả các xâu mẫu.
+2.  Điểm khác nhau: con trỏ next tìm Border dài nhất (tức tiền tố và hậu tố giống nhau dài nhất), còn con trỏ fail trỏ tới hậu tố dài nhất khớp với trạng thái hiện tại trong số tiền tố của tất cả các string mẫu.
 
-Bởi vì KMP chỉ khớp với một xâu mẫu, còn AC Automaton phải khớp với nhiều xâu mẫu. Có khả năng nút mà con trỏ fail trỏ tới tương ứng với một xâu mẫu khác, tiền tố của hai xâu không giống nhau.
+Bởi vì KMP chỉ khớp với một string mẫu, còn AC Automaton phải khớp với nhiều string mẫu. Có khả năng nút mà con trỏ fail trỏ tới tương ứng với một string mẫu khác, tiền tố của hai string không giống nhau.
 
 Tóm lại, con trỏ fail của AC Automaton trỏ tới trạng thái hậu tố dài nhất của trạng thái hiện tại.
 
-Lưu ý: Khi AC Automaton thực hiện khớp, tại cùng một vị trí có thể khớp được nhiều xâu mẫu.
+Lưu ý: Khi AC Automaton thực hiện khớp, tại cùng một vị trí có thể khớp được nhiều string mẫu.
 
 ### Xây dựng con trỏ
 
@@ -58,7 +58,7 @@ Như vậy là hoàn thành việc xây dựng $\operatorname{fail}(u)$.
 
 ### Ví dụ
 
-Dưới đây sử dụng hoạt ảnh để minh họa quá trình xây dựng con trỏ fail cho Trie gồm các xâu $\mathtt{i}$, $\mathtt{he}$, $\mathtt{his}$, $\mathtt{she}$, $\mathtt{hers}$:
+Dưới đây sử dụng hoạt ảnh để minh họa quá trình xây dựng con trỏ fail cho Trie gồm các string $\mathtt{i}$, $\mathtt{he}$, $\mathtt{his}$, $\mathtt{she}$, $\mathtt{hers}$:
 
 1.  Nút màu vàng: nút hiện tại $u$.
 2.  Nút màu xanh lục: biểu thị các nút đã duyệt BFS xong.
@@ -135,11 +135,11 @@ Sau đó bắt đầu BFS: mỗi lần lấy nút $u$ ở đầu hàng đợi ($
 1.  Nếu $\operatorname{trans}(u, c)$ tồn tại, ta gán con trỏ fail của $\operatorname{trans}(u, c)$ bằng $\operatorname{trans}(\operatorname{fail}(u), c)$. Theo mô tả trước đó, lẽ ra ta phải dùng vòng lặp `while` để liên tục nhảy con trỏ fail, kiểm tra xem có tồn tại nút ứng với ký tự $c$ hay không rồi mới gán, nhưng ở đây nhờ xử lý đặc biệt đã đơn giản hóa phần code này, sẽ được giải thích ở bên dưới;
 2.  Ngược lại, cho $\operatorname{trans}(u, c)$ trỏ tới trạng thái $\operatorname{trans}(\operatorname{fail}(u), c)$.
 
-Cách xử lý ở đây là thông qua câu lệnh `else` để sửa đổi cấu trúc của Trie, liên kết trạng thái không tồn tại trong Trie tới trạng thái tương ứng của con trỏ fail. Trong Trie ban đầu, mỗi nút đại diện cho một xâu $S$, là tiền tố của một xâu mẫu nào đó. Còn sau khi sửa đổi cấu trúc Trie, mặc dù đã thêm nhiều quan hệ chuyển trạng thái, nhưng xâu mà nút (trạng thái) đại diện là không đổi.
+Cách xử lý ở đây là thông qua câu lệnh `else` để sửa đổi cấu trúc của Trie, liên kết trạng thái không tồn tại trong Trie tới trạng thái tương ứng của con trỏ fail. Trong Trie ban đầu, mỗi nút đại diện cho một string $S$, là tiền tố của một string mẫu nào đó. Còn sau khi sửa đổi cấu trúc Trie, mặc dù đã thêm nhiều quan hệ chuyển trạng thái, nhưng string mà nút (trạng thái) đại diện là không đổi.
 
-Còn $\operatorname{trans}(S, c)$ tương đương với việc thêm một ký tự $c$ vào sau $S$ để trở thành một trạng thái khác $S'$. Nếu $S'$ tồn tại, điều đó có nghĩa tồn tại một xâu mẫu có tiền tố là $S'$, ngược lại ta cho $\operatorname{trans}(S, c)$ trỏ tới $\operatorname{trans}(\operatorname{fail}(S), c)$. Do xâu tương ứng với $\operatorname{fail}(S)$ là hậu tố của $S$, nên xâu tương ứng với $\operatorname{trans}(\operatorname{fail}(S), c)$ cũng là hậu tố của $S'$.
+Còn $\operatorname{trans}(S, c)$ tương đương với việc thêm một ký tự $c$ vào sau $S$ để trở thành một trạng thái khác $S'$. Nếu $S'$ tồn tại, điều đó có nghĩa tồn tại một string mẫu có tiền tố là $S'$, ngược lại ta cho $\operatorname{trans}(S, c)$ trỏ tới $\operatorname{trans}(\operatorname{fail}(S), c)$. Do string tương ứng với $\operatorname{fail}(S)$ là hậu tố của $S$, nên string tương ứng với $\operatorname{trans}(\operatorname{fail}(S), c)$ cũng là hậu tố của $S'$.
 
-Nói cách khác, khi nhảy trên Trie, ta chỉ nhảy từ $S$ sang $S'$, tương đương với việc khớp được một $S'$; nhưng khi nhảy trên AC Automaton, ta sẽ nhảy từ $S$ sang hậu tố của $S'$, tức là ta khớp một ký tự $c$, sau đó bỏ đi một phần tiền tố của $S$. Việc bỏ đi tiền tố hiển nhiên là có thể khớp được. Đồng thời nếu xâu văn bản có thể khớp với $S$, hiển nhiên nó cũng có thể khớp với hậu tố của $S$, nên con trỏ fail cũng đang làm nhiệm vụ bỏ đi phần tiền tố. Cái gọi là con trỏ fail thực chất chính là một tập hợp hậu tố của $S$.
+Nói cách khác, khi nhảy trên Trie, ta chỉ nhảy từ $S$ sang $S'$, tương đương với việc khớp được một $S'$; nhưng khi nhảy trên AC Automaton, ta sẽ nhảy từ $S$ sang hậu tố của $S'$, tức là ta khớp một ký tự $c$, sau đó bỏ đi một phần tiền tố của $S$. Việc bỏ đi tiền tố hiển nhiên là có thể khớp được. Đồng thời nếu string văn bản có thể khớp với $S$, hiển nhiên nó cũng có thể khớp với hậu tố của $S$, nên con trỏ fail cũng đang làm nhiệm vụ bỏ đi phần tiền tố. Cái gọi là con trỏ fail thực chất chính là một tập hợp hậu tố của $S$.
 
 Mảng con `son` của nút trên Trie còn có một cách hiểu khác khá đơn giản: nếu bị không khớp tại vị trí $u$, ta sẽ nhảy tới vị trí $\operatorname{fail}(u)$. Lưu ý rằng điều này có thể khiến ta phải nhảy nhiều lần dọc theo mảng fail mới tới được vị trí tiếp theo có thể khớp. Vì vậy ta có thể dùng `son` để lưu trực tiếp vị trí tiếp theo có thể khớp, như vậy đảm bảo được độ phức tạp thời gian của chương trình.
 
@@ -166,7 +166,7 @@ Chiến lược ban đầu là tìm con trỏ fail, nên ta nhảy tới $\opera
 
 Đó chính là hai việc mà `build` hoàn thành: xây dựng con trỏ fail và dựng đồ thị Trie. Đồ thị Trie cũng đóng vai trò then chốt khi truy vấn.
 
-## Khớp nhiều xâu mẫu
+## Khớp nhiều string mẫu { #khớp-nhiều-xâu-mẫu }
 
 Tiếp theo phân tích hàm khớp `query`:
 
@@ -201,7 +201,7 @@ Tiếp theo phân tích hàm khớp `query`:
 
 ### Giải thích
 
-Ở đây $u$ đóng vai trò là nút đang khớp hiện tại trên Trie, `res` là đáp án trả về. Vòng lặp duyệt qua xâu cần khớp, $u$ theo dõi ký tự hiện tại trên Trie. Sử dụng con trỏ fail để tìm ra tất cả các xâu mẫu khớp được và cộng dồn vào đáp án. Sau đó xóa số lần xuất hiện của xâu đã khớp về 0 (đánh dấu `-1`), như vậy sẽ không đếm trùng cùng một xâu. Ở trên chúng ta đã phân tích rằng cấu trúc Trie thực chất là một hàm trans, và sau khi xây dựng xong hàm này, khi khớp xâu, ta sẽ bỏ đi một phần tiền tố để đạt được sự khớp ở mức tối thiểu. Con trỏ fail lại trỏ tới nhiều trạng thái khớp hơn. Cuối cùng xem một hình minh họa. Đối với otomat vừa rồi:
+Ở đây $u$ đóng vai trò là nút đang khớp hiện tại trên Trie, `res` là đáp án trả về. Vòng lặp duyệt qua string cần khớp, $u$ theo dõi ký tự hiện tại trên Trie. Sử dụng con trỏ fail để tìm ra tất cả các string mẫu khớp được và cộng dồn vào đáp án. Sau đó xóa số lần xuất hiện của string đã khớp về 0 (đánh dấu `-1`), như vậy sẽ không đếm trùng cùng một string. Ở trên chúng ta đã phân tích rằng cấu trúc Trie thực chất là một hàm trans, và sau khi xây dựng xong hàm này, khi khớp string, ta sẽ bỏ đi một phần tiền tố để đạt được sự khớp ở mức tối thiểu. Con trỏ fail lại trỏ tới nhiều trạng thái khớp hơn. Cuối cùng xem một hình minh họa. Đối với otomat vừa rồi:
 
 ![](./images/ac-automaton3.svg)
 
@@ -211,7 +211,7 @@ Ta bắt đầu từ nút gốc thử khớp $\mathtt{ushersheishis}$, khi đó 
 
 1.  Nút màu đỏ: nút $p$.
 2.  Mũi tên màu hồng: bước nhảy của $p$ trên otomat.
-3.  Cạnh màu xanh lam: xâu mẫu khớp thành công.
+3.  Cạnh màu xanh lam: string mẫu khớp thành công.
 4.  Nút màu xanh lam: biểu thị nút (trạng thái) khi nhảy con trỏ fail.
 
 ## Tối ưu hóa hiệu năng
@@ -232,7 +232,7 @@ Như vậy việc khớp trên AC Automaton có thể được chuyển thành b
 
 Quan sát thấy thời gian chủ yếu bị lãng phí ở việc lần nào cũng phải nhảy fail. Nếu ta có thể ghi nhận trước, rồi cuối cùng cộng dồn một lượt, thì hiệu năng sẽ được tối ưu.
 
-Do đó ta dựa theo cây fail để thực hiện một lần sắp xếp Topo trên cây hướng vào gốc (in-tree), là có thể tính ra số lần xuất hiện của tất cả các xâu mẫu trong một lần.
+Do đó ta dựa theo cây fail để thực hiện một lần sắp xếp Topo trên cây hướng vào gốc (in-tree), là có thể tính ra số lần xuất hiện của tất cả các string mẫu trong một lần.
 
 Hàm `build` dựa trên nền tảng ban đầu, bổ sung thêm phần thống kê bậc vào để chuẩn bị cho sắp xếp Topo.
 
@@ -314,7 +314,7 @@ Code đầy đủ vui lòng xem ở mẫu tổng kết 3.
 
 Phần này sẽ lấy bài [P2292 \[HNOI2004\] L 语言](https://www.luogu.com.cn/problem/P2292) làm ví dụ minh họa.
 
-Không khó để nghĩ ra một ý tưởng ngây thơ: xây dựng AC Automaton, trên AC Automaton chuyển trạng thái qua tất cả các xâu con của con trỏ fail, cuối cùng lấy giá trị lớn nhất để thu được đáp án.
+Không khó để nghĩ ra một ý tưởng ngây thơ: xây dựng AC Automaton, trên AC Automaton chuyển trạng thái qua tất cả các substring của con trỏ fail, cuối cùng lấy giá trị lớn nhất để thu được đáp án.
 
 Code chính như sau. Nếu chưa quen với các định nghĩa kiểu dữ liệu trong code, có thể xem code đầy đủ ở cuối phần này trước:
 
@@ -343,7 +343,7 @@ Nhưng độ phức tạp của ý tưởng này không phải tuyến tính (v�
 
 Nút thắt cổ chai về thời gian hiện tại chủ yếu nằm ở bước nhảy fail, nếu có thể tối ưu nó xuống $O(1)$, thì có thể đảm bảo giải quyết toàn bộ bài toán trong thời gian tuyến tính chặt chẽ.
 
-Ta có thể lưu lại các độ dài xâu con có thể có trong $20$ chữ cái trước đó, nén vào trong trạng thái và lưu ở mỗi nút con.
+Ta có thể lưu lại các độ dài substring có thể có trong $20$ chữ cái trước đó, nén vào trong trạng thái và lưu ở mỗi nút con.
 
 Do đó `build` có thể viết như sau:
 
@@ -391,7 +391,7 @@ Sau đó khi truy vấn có thể bỏ đi vòng lặp nhảy fail, đơn giản
     }
     ```
 
-Biến `tr[u].stat` của chúng ta duy trì tập hợp độ dài trên toàn bộ chuỗi fail bắt đầu từ nút $u$ (vì tập độ dài nhỏ hơn $32$ nên không bị ảnh hưởng), còn `st` thì duy trì tập hợp độ dài của $32$ vị trí trước đó (do nén trạng thái tràn số tự nhiên) khi xâu truy vấn đi tới hiện tại.
+Biến `tr[u].stat` của chúng ta duy trì tập hợp độ dài trên toàn bộ chuỗi fail bắt đầu từ nút $u$ (vì tập độ dài nhỏ hơn $32$ nên không bị ảnh hưởng), còn `st` thì duy trì tập hợp độ dài của $32$ vị trí trước đó (do nén trạng thái tràn số tự nhiên) khi string truy vấn đi tới hiện tại.
 
 Sau phép toán `&`, nếu kết quả khác $0$, điều đó đại diện cho giao của hai tập hợp độ dài là khác rỗng, lúc này ta đã tìm thấy một lần khớp.
 
@@ -402,7 +402,7 @@ Sau phép toán `&`, nếu kết quả khác $0$, điều đó đại diện cho
 
 ## Tổng kết
 
-Độ phức tạp thời gian: định nghĩa $|s_i|$ là độ dài của xâu mẫu, $|S|$ là độ dài của xâu văn bản, $|\Sigma|$ là kích thước của bảng chữ cái (hằng số, thường là $26$). Nếu có nối đồ thị Trie, độ phức tạp thời gian là $O(\sum|s_i|+n|\Sigma|+|S|)$, trong đó $n$ là số lượng nút trong AC Automaton, và tối đa có thể đạt tới $O(\sum|s_i|)$. Nếu không nối đồ thị Trie, và tránh duyệt các con rỗng khi xây dựng con trỏ fail, độ phức tạp thời gian là $O(\sum|s_i|+|S|)$.
+Độ phức tạp thời gian: định nghĩa $|s_i|$ là độ dài của string mẫu, $|S|$ là độ dài của string văn bản, $|\Sigma|$ là kích thước của bảng chữ cái (hằng số, thường là $26$). Nếu có nối đồ thị Trie, độ phức tạp thời gian là $O(\sum|s_i|+n|\Sigma|+|S|)$, trong đó $n$ là số lượng nút trong AC Automaton, và tối đa có thể đạt tới $O(\sum|s_i|)$. Nếu không nối đồ thị Trie, và tránh duyệt các con rỗng khi xây dựng con trỏ fail, độ phức tạp thời gian là $O(\sum|s_i|+|S|)$.
 
 ??? note "Code tham khảo cho bài mẫu [Luogu P3808 AC 自动机（简单版）](https://www.luogu.com.cn/problem/P3808)"
     ```cpp

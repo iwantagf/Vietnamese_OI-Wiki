@@ -4,7 +4,7 @@ Bài viết này trình bày Định lý nhỏ Fermat, Định lý Euler và phi
 
 ## Định lý nhỏ Fermat
 
-**Định lý nhỏ Fermat** (Fermat's little theorem) là một trong những định lý cơ bản nhất của lý thuyết số. Nó cũng là cơ sở lý thuyết của [Kiểm tra nguyên tố Fermat](./prime.md#fermat-素性测试).
+**Định lý nhỏ Fermat** (Fermat's little theorem) là một trong những định lý cơ bản nhất của lý thuyết số. Nó cũng là cơ sở lý thuyết của [Kiểm tra nguyên tố Fermat](./prime.md#kiểm-tra-tính-nguyên-tố-fermat).
 
 ???+ note "Định lý nhỏ Fermat"
     Giả sử $p$ là số nguyên tố. Với mọi số nguyên $a$ thỏa mãn $p\nmid a$, ta đều có $a^{p-1}\equiv 1\pmod p$.
@@ -54,7 +54,7 @@ Hai quan hệ đồng dư này tương đương khi $p\nmid a$; còn khi $p\mid 
     
     Trong đó, bước thứ hai áp dụng giả thiết quy nạp. Do đó, theo quy nạp toán học, Định lý nhỏ Fermat đúng.
 
-Định lý đảo của Định lý nhỏ Fermat không đúng. Ngay cả khi với mọi $a$ nguyên tố cùng nhau với $n$ đều có $a^{n-1}\equiv 1\pmod n$, thì $n$ cũng chưa chắc là số nguyên tố. Thảo luận chi tiết xem tại mục [Kiểm tra nguyên tố Fermat](./prime.md#fermat-素性测试).
+Định lý đảo của Định lý nhỏ Fermat không đúng. Ngay cả khi với mọi $a$ nguyên tố cùng nhau với $n$ đều có $a^{n-1}\equiv 1\pmod n$, thì $n$ cũng chưa chắc là số nguyên tố. Thảo luận chi tiết xem tại mục [Kiểm tra nguyên tố Fermat](./prime.md#kiểm-tra-tính-nguyên-tố-fermat).
 
 ## Định lý Euler
 
@@ -70,7 +70,7 @@ Hai quan hệ đồng dư này tương đương khi $p\nmid a$; còn khi $p\mid 
     R = \{r\in\mathbf N : 0 < r < m,~\gcd(r,m)=1\}.
     $$
     
-    Đây là [hệ thặng dư thu gọn](./basic.md#同余类与剩余系) modulo $m$. Theo định nghĩa của hàm Euler, ta có $|R|=\varphi(m)$. Tương tự như trên, nhân các phần tử với $a$ tương đương với việc hoán vị tập hợp này:
+    Đây là [hệ thặng dư thu gọn](./basic.md#lớp-đồng-dư-và-hệ-thặng-dư) modulo $m$. Theo định nghĩa của hàm Euler, ta có $|R|=\varphi(m)$. Tương tự như trên, nhân các phần tử với $a$ tương đương với việc hoán vị tập hợp này:
     
     $$
     R = \{ar\bmod m: r\in R\}.
@@ -84,7 +84,7 @@ Hai quan hệ đồng dư này tương đương khi $p\nmid a$; còn khi $p\mid 
     
     Lặp lại lập luận trước đó, rút gọn $\prod_{r\in R}r$, ta thu được $a^{\varphi(m)}\equiv 1\pmod m$.
 
-Với số nguyên tố $p$, ta có $\varphi(p)=p-1$, do đó Định lý nhỏ Fermat là một trường hợp đặc biệt của Định lý Euler. Ngoài ra, số mũ $\varphi(m)$ trong Định lý Euler nhìn chung không phải là số mũ nhỏ nhất làm cho đẳng thức này đúng. Nó có thể được cải tiến xuống $\lambda(m)$, trong đó $\lambda(\cdot)$ là [Hàm Carmichael](./primitive-root.md#carmichael-函数). Về bối cảnh đại số của các kết quả liên quan, có thể tham khảo mục [Nhóm nhân của các lớp đồng dư số nguyên](../algebra/ring-theory.md#应用整数同余类的乘法群).
+Với số nguyên tố $p$, ta có $\varphi(p)=p-1$, do đó Định lý nhỏ Fermat là một trường hợp đặc biệt của Định lý Euler. Ngoài ra, số mũ $\varphi(m)$ trong Định lý Euler nhìn chung không phải là số mũ nhỏ nhất làm cho đẳng thức này đúng. Nó có thể được cải tiến xuống $\lambda(m)$, trong đó $\lambda(\cdot)$ là [Hàm Carmichael](./primitive-root.md#hàm-carmichael). Về bối cảnh đại số của các kết quả liên quan, có thể tham khảo mục [Nhóm nhân của các lớp đồng dư số nguyên](../algebra/ring-theory.md#ứng-dụng-nhóm-nhân-các-lớp-đồng-dư-số-nguyên).
 
 ## Định lý Euler mở rộng
 
@@ -212,7 +212,7 @@ Mục này trình bày một ứng dụng kinh điển của Định lý Euler m
     
     Bất đẳng thức này chỉ có thể xảy ra khi $a \ge 2$, nên biểu thức vế trái không nhỏ hơn $2^{\varphi(m)}$. Tuy nhiên, $2^{\varphi(m)} < m$ chỉ xảy ra khi $m = 6$.[^phi-ineq] Thay vào bất đẳng thức trên, ta được $a^{k\bmod 2 + 2} < 6 \le a^{k}$. Ở biểu thức vế trái, nếu $k$ chẵn thì số mũ là $2$, suy ra $a = 2$ và $k \ge 4$; nếu $k$ lẻ thì số mũ là $3$, vô nghiệm. Tóm lại, việc mất thông tin vượt ngưỡng chỉ xảy ra khi $m=6,~a=2$ và $k\ge 4$ là số chẵn.
     
-    Dưới đây chứng minh rằng trong trường hợp này, việc mất thông tin vượt ngưỡng không ảnh hưởng đến các phép tính tiếp theo. Chỉ xét các trường hợp không tầm thường $a_i\ge 2$ (khi $a_i\le 1$ thì giá trị lũy thừa không vượt quá $1$, không bao giờ vượt ngưỡng). Modulo ở tầng trong là $6$, nên modulo $m_1$ sau khi quay lui một tầng thỏa mãn $\varphi(m_1)=6$, chỉ có thể là một trong các giá trị $7,9,14,18$. Khi quay lui đến tầng này, cần tính $r_{m_1}(a_1^{k_1})$, trong đó $k_1$ đáng lẽ phải là $10$, nhưng thực tế lại là $4$. Nhưng với mọi $a_1$ và các giá trị $m_1$ này, ta đều có $a_1^{4}\equiv a_1^{10}\pmod {m_1}$. Để thấy điều này, chú ý rằng trong phần [Chứng minh](#严格证明) Định lý Euler mở rộng ở trên ta đã có: với mọi $a$ và $m$, độ dài $k_0$ trước khi số dư lũy thừa $a^k\bmod m$ đi vào chu kỳ đều không vượt quá $\nu_+(m):=\max\{\nu_p(m) : p\mid m\}$, và độ dài chu kỳ là ước của $\varphi(m)$. Mà $\nu_+(m_1)\le 2$, nên $k_1=4$ đã đi vào chu kỳ, và nó cách $10$ đúng $\varphi(m_1)=6$, tức là đồng dư thức trên luôn đúng. Do đó thông tin số dư là đúng. Tiếp theo xét thông tin vượt ngưỡng. Vì giá trị thực ở tầng trong là $2^k\ge 16>10$, nên $a_1^{2^k}\ge a_1^{10}\ge m_1$, tầng này luôn phải đánh dấu vượt ngưỡng. Nhưng tầng này chỉ trả về việc $a_1^4$ có vượt ngưỡng hay không; khả năng sai duy nhất là $a_1^4<m_1$, tức chỉ có thể là $a_1=2,~m_1=18$. Các trường hợp còn lại đều đã đánh dấu vượt ngưỡng đúng, tiếp tục quay lui tự nhiên sẽ đúng. Còn khi $a_1=2,~m_1=18$, lẽ ra phải trả về $34$, thực tế trả về $16$, cần quay lui thêm một tầng nữa, lúc này $m_2$ chỉ có thể là một trong các giá trị $19,27,38,54$. Lúc này luôn có $\nu_+(m_2)\le 3 < 16$ và $34-16=\varphi(m_2)$, nên thông tin số dư đúng; hơn nữa $a_2^{16}\ge m_2$ luôn đúng, nên thông tin vượt ngưỡng cũng đúng. Do đó kết quả lúc này đúng, và các bước quay lui tiếp theo tất yếu cũng đúng.
+    Dưới đây chứng minh rằng trong trường hợp này, việc mất thông tin vượt ngưỡng không ảnh hưởng đến các phép tính tiếp theo. Chỉ xét các trường hợp không tầm thường $a_i\ge 2$ (khi $a_i\le 1$ thì giá trị lũy thừa không vượt quá $1$, không bao giờ vượt ngưỡng). Modulo ở tầng trong là $6$, nên modulo $m_1$ sau khi quay lui một tầng thỏa mãn $\varphi(m_1)=6$, chỉ có thể là một trong các giá trị $7,9,14,18$. Khi quay lui đến tầng này, cần tính $r_{m_1}(a_1^{k_1})$, trong đó $k_1$ đáng lẽ phải là $10$, nhưng thực tế lại là $4$. Nhưng với mọi $a_1$ và các giá trị $m_1$ này, ta đều có $a_1^{4}\equiv a_1^{10}\pmod {m_1}$. Để thấy điều này, chú ý rằng trong phần [Chứng minh](#chứng-minh-chặt-chẽ) Định lý Euler mở rộng ở trên ta đã có: với mọi $a$ và $m$, độ dài $k_0$ trước khi số dư lũy thừa $a^k\bmod m$ đi vào chu kỳ đều không vượt quá $\nu_+(m):=\max\{\nu_p(m) : p\mid m\}$, và độ dài chu kỳ là ước của $\varphi(m)$. Mà $\nu_+(m_1)\le 2$, nên $k_1=4$ đã đi vào chu kỳ, và nó cách $10$ đúng $\varphi(m_1)=6$, tức là đồng dư thức trên luôn đúng. Do đó thông tin số dư là đúng. Tiếp theo xét thông tin vượt ngưỡng. Vì giá trị thực ở tầng trong là $2^k\ge 16>10$, nên $a_1^{2^k}\ge a_1^{10}\ge m_1$, tầng này luôn phải đánh dấu vượt ngưỡng. Nhưng tầng này chỉ trả về việc $a_1^4$ có vượt ngưỡng hay không; khả năng sai duy nhất là $a_1^4<m_1$, tức chỉ có thể là $a_1=2,~m_1=18$. Các trường hợp còn lại đều đã đánh dấu vượt ngưỡng đúng, tiếp tục quay lui tự nhiên sẽ đúng. Còn khi $a_1=2,~m_1=18$, lẽ ra phải trả về $34$, thực tế trả về $16$, cần quay lui thêm một tầng nữa, lúc này $m_2$ chỉ có thể là một trong các giá trị $19,27,38,54$. Lúc này luôn có $\nu_+(m_2)\le 3 < 16$ và $34-16=\varphi(m_2)$, nên thông tin số dư đúng; hơn nữa $a_2^{16}\ge m_2$ luôn đúng, nên thông tin vượt ngưỡng cũng đúng. Do đó kết quả lúc này đúng, và các bước quay lui tiếp theo tất yếu cũng đúng.
     
     Vì modulo ở các tầng giảm nghiêm ngặt nên $m=6$ xuất hiện tối đa một lần. Tóm lại, khi sử dụng kỹ thuật lấy modulo này để tính lũy thừa nhiều tầng, thông tin số dư ở mọi tầng đều đúng, và tối đa chỉ có hai tầng bị sai thông tin vượt ngưỡng. Chú ý rằng trong chứng minh không giả sử cơ số ở các tầng lấy lũy thừa giống nhau, nên kết luận cũng đúng cho trường hợp các cơ số khác nhau.
 

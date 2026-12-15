@@ -733,7 +733,7 @@ Do đó
 
 $F_n(x)=\prod\limits_{i=0}^{n-1}(x+i)=\dfrac{(x+n-1)!}{(x-1)!}$
 
-Đây thực chất là lũy thừa tăng giai thừa (rising factorial) bậc $n$ của $x$, ký hiệu là $x^{\overline n}$. Biểu thức này tất nhiên có thể tính bằng cách chia để trị nhân đa thức trong $O(n\log^2n)$, nhưng sử dụng các phương pháp liên quan đến lũy thừa tăng có thể tính được trong $O(n\log n)$, xem chi tiết tại [Dịch chuyển đa thức | Dịch chuyển giá trị điểm liên tiếp](../poly/shift.md#同一行第一类无符号-stirling-数).
+Đây thực chất là lũy thừa tăng giai thừa (rising factorial) bậc $n$ của $x$, ký hiệu là $x^{\overline n}$. Biểu thức này tất nhiên có thể tính bằng cách chia để trị nhân đa thức trong $O(n\log^2n)$, nhưng sử dụng các phương pháp liên quan đến lũy thừa tăng có thể tính được trong $O(n\log n)$, xem chi tiết tại [Dịch chuyển đa thức | Dịch chuyển giá trị điểm liên tiếp](../poly/shift.md#số-stirling-loại-một-không-dấu-trên-cùng-một-hàng).
 
 ### Tính số Stirling loại một trên cùng một cột
 

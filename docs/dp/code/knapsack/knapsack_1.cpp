@@ -8,7 +8,8 @@ int main() {
   for (int i = 1; i <= n; i++) cin >> w[i] >> v[i];  // Đọc dữ liệu
   for (int i = 1; i <= n; i++)
     for (int l = W; l >= w[i]; l--)
-      if (f[l - w[i]] + v[i] > f[l]) f[l] = f[l - w[i]] + v[i];  // Phương trình trạng thái
+      if (f[l - w[i]] + v[i] > f[l])
+        f[l] = f[l - w[i]] + v[i];  // Phương trình trạng thái
   cout << f[W];
   return 0;
 }

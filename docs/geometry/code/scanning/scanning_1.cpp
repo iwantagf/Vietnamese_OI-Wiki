@@ -4,7 +4,7 @@
 using ll = long long;
 constexpr int N = 1e5 + 1;
 
-int n, a[N * 2], tot;   // a[] và tot dùng để rời rạc hóa x
+int n, a[N * 2], tot;  // a[] và tot dùng để rời rạc hóa x
 ll v[N * 8], w[N * 8];  // Số lần đoạn được phủ hoàn toàn, độ dài đã được phủ
 
 struct St {
@@ -17,8 +17,8 @@ int f(int y) {  // Rời rạc hóa, ánh xạ tọa độ sang chỉ số trong
 
 void up(int u, int ul, int ur) {  // pushup
   if (v[u]) w[u] = a[ur] - a[ul];
-  // Nếu gọi w[u*2+1] tại nút lá, cây phân đoạn cần cấp phát kích thước gấp 8 lần
-  // Nhân với hai cạnh trên dưới của hình chữ nhật sẽ là gấp 16 lần
+  // Nếu gọi w[u*2+1] tại nút lá, cây phân đoạn cần cấp phát kích thước gấp 8
+  // lần Nhân với hai cạnh trên dưới của hình chữ nhật sẽ là gấp 16 lần
   else if (ul + 1 == ur)
     w[u] = 0;
   else
@@ -48,14 +48,16 @@ int main() {
   for (int i = 1; i < n * 2; i++)
     if (a[i] != a[tot - 1]) a[tot++] = a[i];  // Rời rạc hóa
 
-  std::sort(b, b + n * 2,
-            [](St &i, St &j) -> bool { return i.y < j.y; });  // Sắp xếp các thao tác
+  std::sort(b, b + n * 2, [](St &i, St &j) -> bool {
+    return i.y < j.y;
+  });  // Sắp xếp các thao tác
 
   ll sum = 0;
   add(f(b[0].x1), f(b[0].x2), 1);
   for (int i = 1; i < n * 2; i++) {
     int x1 = f(b[i].x1), x2 = f(b[i].x2);
-    sum += (b[i].y - b[i - 1].y) * w[0];  // Tính tổng diện tích từng hình chữ nhật nhỏ
+    sum += (b[i].y - b[i - 1].y) *
+           w[0];  // Tính tổng diện tích từng hình chữ nhật nhỏ
     add(x1, x2, b[i].o);
   }
   std::cout << sum << '\n';

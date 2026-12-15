@@ -129,9 +129,11 @@ Mã tham khảo như sau:
       double mid = (l + r) / 2;
       double fl = simpson(l, mid), fr = simpson(mid, r);
       if (abs(fl + fr - ans) <= 15 * eps && step < 0)
-        return fl + fr + (fl + fr - ans) / 15;  // Nếu đủ tương đồng thì trả về trực tiếp
+        return fl + fr +
+               (fl + fr - ans) / 15;  // Nếu đủ tương đồng thì trả về trực tiếp
       return asr(l, mid, eps / 2, fl, step - 1) +
-             asr(mid, r, eps / 2, fr, step - 1);  // Ngược lại chia thành hai đoạn và đệ quy giải
+             asr(mid, r, eps / 2, fr,
+                 step - 1);  // Ngược lại chia thành hai đoạn và đệ quy giải
     }
     
     double calc(double l, double r, double eps) {

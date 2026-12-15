@@ -39,7 +39,8 @@ Cần chỉ rõ namespace vì tên lớp trùng với `std`.
 // __gnu_pbds::priority_queue<int, greater<int>>;
 // __gnu_pbds::priority_queue<int, greater<int>, pairing_heap_tag>;
 __gnu_pbds::priority_queue<int>::point_iterator id;  // Point-type iterator
-// Cả khi modify và push đều trả về một point_iterator, phần dưới sẽ trình bày chi tiết cách dùng
+// Cả khi modify và push đều trả về một point_iterator, phần dưới sẽ trình bày
+// chi tiết cách dùng
 id = q.push(1);
 ```
 
@@ -56,13 +57,13 @@ id = q.push(1);
 
 Tag được sử dụng quyết định độ phức tạp thời gian của từng thao tác:
 
-|                        | push                                         | pop                                          | modify                                       | erase                                        | Join              |
-| ---------------------- | -------------------------------------------- | :------------------------------------------- | -------------------------------------------- | -------------------------------------------- | ----------------- |
-| `pairing_heap_tag`     | $O(1)$                                       | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | $O(1)$            |
-| `binary_heap_tag`      | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | $\Theta(n)$                                  | $\Theta(n)$                                  | $\Theta(n)$       |
-| `binomial_heap_tag`    | Tệ nhất $\Theta(\log(n))$ Khấu hao $O(1)$     | $\Theta(\log(n))$                            | $\Theta(\log(n))$                            | $\Theta(\log(n))$                            | $\Theta(\log(n))$ |
-| `rc_binomial_heap_tag` | $O(1)$                                       | $\Theta(\log(n))$                            | $\Theta(\log(n))$                            | $\Theta(\log(n))$                            | $\Theta(\log(n))$ |
-| `thin_heap_tag`        | $O(1)$                                       | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(n)$ Khấu hao $O(1)$           | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | $\Theta(n)$       |
+|                        | push                                           | pop                                            | modify                                         | erase                                          | Join              |
+| ---------------------- | ---------------------------------------------- | :--------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ----------------- |
+| `pairing_heap_tag`     | $O(1)$                                         | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | $O(1)$            |
+| `binary_heap_tag`      | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | $\Theta(n)$                                    | $\Theta(n)$                                    | $\Theta(n)$       |
+| `binomial_heap_tag`    | Tệ nhất $\Theta(\log(n))$ Khấu hao $O(1)$      | $\Theta(\log(n))$                              | $\Theta(\log(n))$                              | $\Theta(\log(n))$                              | $\Theta(\log(n))$ |
+| `rc_binomial_heap_tag` | $O(1)$                                         | $\Theta(\log(n))$                              | $\Theta(\log(n))$                              | $\Theta(\log(n))$                              | $\Theta(\log(n))$ |
+| `thin_heap_tag`        | $O(1)$                                         | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | Tệ nhất $\Theta(\log(n))$ Khấu hao $O(1)$      | Tệ nhất $\Theta(n)$ Khấu hao $\Theta(\log(n))$ | $\Theta(n)$       |
 
 ## Ví dụ
 
@@ -72,8 +73,8 @@ Tag được sử dụng quyết định độ phức tạp thời gian của t�
 #include <ext/pb_ds/priority_queue.hpp>
 #include <iostream>
 using namespace __gnu_pbds;
-// Do hướng tới OIer, bài viết lấy heap thường dùng: pairing_heap_tag làm ví dụ mẫu
-// Để trải nghiệm đọc tốt hơn, định nghĩa alias như sau:
+// Do hướng tới OIer, bài viết lấy heap thường dùng: pairing_heap_tag làm ví dụ
+// mẫu Để trải nghiệm đọc tốt hơn, định nghĩa alias như sau:
 using pair_heap = __gnu_pbds::priority_queue<int>;
 pair_heap q1;  // Max-heap, Pairing Heap
 pair_heap q2;

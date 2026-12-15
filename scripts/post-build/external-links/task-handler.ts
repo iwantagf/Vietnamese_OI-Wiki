@@ -7,8 +7,8 @@ const rawSiteUrl =
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "https://vietnamese-oi-wiki.vercel.app/");
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://vietnamese-oi-wiki.vercel.app/");
 const ROOT_URL = new URL(rawSiteUrl);
 
 export const taskHandler = new (class implements TaskHandler<void> {

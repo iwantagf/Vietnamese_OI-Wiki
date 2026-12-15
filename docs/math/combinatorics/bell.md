@@ -40,7 +40,7 @@ $B_{n+1}$ là số cách phân hoạch của một tập hợp gồm $n+1$ phầ
 
 Tiếp tục như vậy ta thu được công thức trên.
 
-Mỗi số Bell đều bằng tổng của các [Số Stirling loại hai](./stirling.md#第二类斯特林数stirling-number) tương ứng.
+Mỗi số Bell đều bằng tổng của các [Số Stirling loại hai](./stirling.md#số-stirling-loại-hai-stirling-number) tương ứng.
 Bởi vì số Stirling loại hai là số cách phân hoạch tập hợp có lực lượng $n$ thành đúng $k$ tập hợp khác rỗng.
 
 $$
@@ -137,7 +137,7 @@ $$
 \hat B(x) = \exp\left(\mathrm{e}^x - 1\right)
 $$
 
-Sau khi tiền xử lý $n$ số hạng đầu của $\mathrm{e}^x - 1$, thực hiện một lần [Hàm mũ đa thức (exp)](../poly/elementary-func.md#多项式对数函数--指数函数) là có thể thu được $n$ số Bell đầu tiên. Điểm nghẽn độ phức tạp thời gian nằm ở hàm mũ đa thức, có thể đạt được độ phức tạp thời gian $O(n \log n)$.
+Sau khi tiền xử lý $n$ số hạng đầu của $\mathrm{e}^x - 1$, thực hiện một lần [Hàm mũ đa thức (exp)](../poly/elementary-func.md#hàm-logarit--hàm-mũ-đa-thức) là có thể thu được $n$ số Bell đầu tiên. Điểm nghẽn độ phức tạp thời gian nằm ở hàm mũ đa thức, có thể đạt được độ phức tạp thời gian $O(n \log n)$.
 
 ## Tài liệu tham khảo
 

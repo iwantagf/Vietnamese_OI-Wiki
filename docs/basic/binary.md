@@ -35,15 +35,18 @@ Nếu cho đến khi phạm vi xét trở nên rỗng, tức $l>r$, mà vẫn kh
 ### Cài đặt
 
 ```cpp
-int binary_search(int x, int l = 1, int r = n) {  // Tìm chỉ số của số x trong mảng tăng dần
-  int ret = -1;                                   // Trả về -1 nếu không tìm thấy
+int binary_search(int x, int l = 1,
+                  int r = n) {  // Tìm chỉ số của số x trong mảng tăng dần
+  int ret = -1;                 // Trả về -1 nếu không tìm thấy
   while (l <= r) {
-    int mid = (l + r) >> 1;  // l + r có thể bị tràn số, xem chi tiết ở Note bên dưới
+    int mid =
+        (l + r) >> 1;  // l + r có thể bị tràn số, xem chi tiết ở Note bên dưới
     if (a[mid] < x)
       l = mid + 1;
     else if (a[mid] > x)
       r = mid - 1;
-    else {  // Kiểm tra bằng nhau sau cùng vì đa số trường hợp tìm kiếm là lớn hơn hoặc nhỏ hơn
+    else {  // Kiểm tra bằng nhau sau cùng vì đa số trường hợp tìm kiếm là lớn
+            // hơn hoặc nhỏ hơn
       ret = mid;
       break;
     }
@@ -53,12 +56,12 @@ int binary_search(int x, int l = 1, int r = n) {  // Tìm chỉ số của số 
 ```
 
 ???+ note "Note"
-    -   Tham khảo [Tối ưu hóa trình biên dịch #Dịch bit thay cho phép nhân](../lang/optimizations.md#移位代替乘法), khi $s$ là số có dấu và đảm bảo được $s\ge 0$, `s >> 1` tốn ít lệnh hơn `s / 2`.
+    -   Tham khảo [Tối ưu hóa trình biên dịch #Dịch bit thay cho phép nhân](../lang/optimizations.md#dùng-phép-dịch-bit-thay-cho-phép-nhân), khi $s$ là số có dấu và đảm bảo được $s\ge 0$, `s >> 1` tốn ít lệnh hơn `s / 2`.
     
     -   Khi $l$ hoặc $r$ rất lớn, $l+r$ có thể bị tràn số. Nếu lúc đó $r-l$ không bị tràn số, có thể thay `(l + r) >> 1` trong code thành `l + ((r - l) >> 1)`.
 
 ???+ warning "Warning"
-    Khi $s$ là số lẻ âm, kết quả của `s >> 1` và `s / 2` lệch nhau $1$, không giống nhau. Nguyên nhân là phép trước làm tròn về âm vô cùng (được đưa vào chuẩn từ C++20, trước đó phụ thuộc vào trình biên dịch), còn phép sau làm tròn về $0$. Xem chi tiết tại [Toán tử bit trong C++](../lang/op.md#位操作符). Do đó khi $l + r$ có thể âm, `(l + r) / 2` có thể lấy giá trị bằng $r$, dẫn đến **vòng lặp vô hạn** trong cách viết `r = mid`. Ví dụ khi $l = -1,~r = 0$, `(l + r) / 2` bằng $0$. Khi cài đặt code cần chú ý sự khác biệt này.
+    Khi $s$ là số lẻ âm, kết quả của `s >> 1` và `s / 2` lệch nhau $1$, không giống nhau. Nguyên nhân là phép trước làm tròn về âm vô cùng (được đưa vào chuẩn từ C++20, trước đó phụ thuộc vào trình biên dịch), còn phép sau làm tròn về $0$. Xem chi tiết tại [Toán tử bit trong C++](../lang/op.md#toán-tử-thao-tác-bit). Do đó khi $l + r$ có thể âm, `(l + r) / 2` có thể lấy giá trị bằng $r$, dẫn đến **vòng lặp vô hạn** trong cách viết `r = mid`. Ví dụ khi $l = -1,~r = 0$, `(l + r) / 2` bằng $0$. Khi cài đặt code cần chú ý sự khác biệt này.
 
 ### bsearch
 
@@ -79,7 +82,7 @@ Có thể dùng `lower_bound` để thực hiện chức năng gần như tươn
 
 ## Chặt nhị phân kết quả
 
-Chặt nhị phân kết quả là thuật toán tận dụng tính chất có thứ tự tổng quát của đáp án bài toán (thường còn gọi là tính đơn điệu), sử dụng phương pháp tương tự tìm kiếm nhị phân để nhanh chóng tìm ra đáp án.
+Chặt nhị phân kết quả áp dụng tìm kiếm nhị phân lên các giá trị ứng viên khi hàm kiểm tra một giá trị có thỏa mãn điều kiện hay không là đơn điệu.
 
 Nếu không có giải thích đặc biệt, chặt nhị phân kết quả thường ám chỉ chặt nhị phân kết quả trong phạm vi số nguyên, tức biết trước đáp án chắc chắn là số nguyên.
 
@@ -88,26 +91,26 @@ Các bài toán có thể áp dụng chặt nhị phân kết quả thường c�
 1.  Nếu cho trước một số $x$ bất kỳ, dễ dàng kiểm tra xem $x$ có thỏa mãn điều kiện hay không;
 2.  Có thể khoanh vùng một cận trên và cận dưới sơ bộ cho đáp án của bài toán, tức là có thể xác định $L$ và $R$ sao cho nếu đáp án $x$ tồn tại thì $x$ chắc chắn thỏa mãn $L\le x \le R$;
 3.  Phạm vi giữa cận trên và cận dưới sơ bộ rất lớn, nếu duyệt từng giá trị một và kiểm tra sẽ bị quá thời gian (TLE);
-4.  Điều kiện $P$ có tính chất có thứ tự tổng quát.
+4.  Kết quả kiểm tra điều kiện $P$ chỉ có thể đổi một lần khi xét các giá trị từ $L$ đến $R$ theo thứ tự tăng dần.
 
-Giả sử tồn tại một hàm $f(x)$, $f(x)=1$ khi và chỉ khi $x$ thỏa mãn điều kiện $P$, ngược lại $f(x)=0$, thì có thể định nghĩa tính chất có thứ tự tổng quát của điều kiện $P$ theo cách sau:
+Gọi $f(x)$ là hàm kiểm tra điều kiện $P$: $f(x)=1$ nếu $x$ thỏa mãn $P$, và $f(x)=0$ nếu không. Khi đó, $f$ có thể đơn điệu theo một trong hai chiều:
 
 -   Nếu với mọi $L\le i<j \le R$, $f(i)\le f(j)$, tức $f(x)$ đơn điệu không giảm. Khi viết các giá trị $f(i)$ với $i=L,\dots,R$ thành một dãy 01, nó có dạng `00...011...1`. Lúc này chặt nhị phân kết quả có thể tìm ra **giá trị nhỏ nhất** thỏa mãn điều kiện $P$.
 
 -   Nếu với mọi $L \le i<j \le R$, $f(i)\ge f(j)$, tức $f(x)$ đơn điệu không tăng. Dãy 01 tương ứng có dạng `11...100...0`. Lúc này chặt nhị phân kết quả có thể tìm ra **giá trị lớn nhất** thỏa mãn điều kiện $P$.
 
-Nói cách khác, tính chất có thứ tự thứ nhất nghĩa là: nếu biết $x$ thỏa mãn điều kiện $P$, thì mọi số lớn hơn $x$ chắc chắn đều thỏa mãn điều kiện $P$. Chặt nhị phân kết quả có thể tìm ra giá trị $x$ phù hợp với mô tả "các số nhỏ hơn nó đều không thỏa mãn điều kiện $P$, còn nó và các số lớn hơn nó đều thỏa mãn điều kiện $P$".
+Nếu $f$ đơn điệu không giảm và $x$ thỏa mãn $P$, thì mọi giá trị lớn hơn $x$ trong khoảng xét cũng thỏa mãn $P$. Chặt nhị phân tìm giá trị đầu tiên thỏa mãn $P$.
 
-Còn tính chất có thứ tự thứ hai nghĩa là: nếu biết $x$ thỏa mãn điều kiện $P$, thì mọi số nhỏ hơn $x$ chắc chắn đều thỏa mãn điều kiện $P$. Chặt nhị phân kết quả có thể tìm ra giá trị $x$ phù hợp với mô tả "nó và các số nhỏ hơn nó đều thỏa mãn điều kiện $P$, còn các số lớn hơn nó đều không thỏa mãn điều kiện $P$".
+Nếu $f$ đơn điệu không tăng và $x$ thỏa mãn $P$, thì mọi giá trị nhỏ hơn $x$ trong khoảng xét cũng thỏa mãn $P$. Chặt nhị phân tìm giá trị cuối cùng thỏa mãn $P$.
 
 ### Quá trình
 
-Lấy ví dụ dùng chặt nhị phân kết quả để tìm giá trị nhỏ nhất (lúc này thuật toán yêu cầu bài toán thỏa mãn tính chất có thứ tự thứ nhất đã nêu ở trên). Giả sử cận dưới và cận trên sơ bộ của đáp án là $L$ và $R$.
+Lấy ví dụ dùng chặt nhị phân kết quả để tìm giá trị nhỏ nhất (lúc này thuật toán yêu cầu $f$ đơn điệu không giảm). Giả sử cận dưới và cận trên sơ bộ của đáp án là $L$ và $R$.
 
 Gọi $l,r$ biểu thị rằng hiện tại có thể chắc chắn đáp án $x$ thỏa mãn $l \le x \le r$. Tương tự tìm kiếm nhị phân, ban đầu gán $l\gets L$, $r\gets R$. Mỗi lần ta kiểm tra xem $\textit{mid}=\left\lfloor\dfrac{l+r}{2}\right\rfloor$ có thỏa mãn điều kiện $P$ hay không, rồi xét các trường hợp:
 
--   Nếu $\textit{mid}$ không thỏa mãn điều kiện (tức $f(\textit{mid})$ bằng $0$), theo tính chất có thứ tự của bài toán, lúc này mọi số nhỏ hơn hoặc bằng $\textit{mid}$ đều không thỏa mãn điều kiện và đều không cần xét nữa, vì vậy gán $l\gets \textit{mid}+1$, giữ nguyên $r$.
--   Nếu $\textit{mid}$ thỏa mãn điều kiện (tức $f(\textit{mid})$ bằng $1$), theo tính chất có thứ tự của bài toán, lúc này mọi số lớn hơn hoặc bằng $\textit{mid}$ đều thỏa mãn điều kiện, nhưng vì đề bài yêu cầu giá trị nhỏ nhất nên mọi số lớn hơn $\textit{mid}$ không cần xét nữa, chỉ cần xét các số nhỏ hơn hoặc bằng $\textit{mid}$. Lúc này gán $r \gets \textit{mid}$, giữ nguyên $l$.
+-   Nếu $\textit{mid}$ không thỏa mãn điều kiện (tức $f(\textit{mid})$ bằng $0$), do $f$ đơn điệu không giảm, lúc này mọi số nhỏ hơn hoặc bằng $\textit{mid}$ đều không thỏa mãn điều kiện và đều không cần xét nữa, vì vậy gán $l\gets \textit{mid}+1$, giữ nguyên $r$.
+-   Nếu $\textit{mid}$ thỏa mãn điều kiện (tức $f(\textit{mid})$ bằng $1$), do $f$ đơn điệu không giảm, lúc này mọi số lớn hơn hoặc bằng $\textit{mid}$ đều thỏa mãn điều kiện, nhưng vì đề bài yêu cầu giá trị nhỏ nhất nên mọi số lớn hơn $\textit{mid}$ không cần xét nữa, chỉ cần xét các số nhỏ hơn hoặc bằng $\textit{mid}$. Lúc này gán $r \gets \textit{mid}$, giữ nguyên $l$.
 
 Khi phạm vi đáp án thỏa mãn $l=r$ (tức không còn thỏa mãn $l<r$), thuật toán kết thúc. Lúc này $l$ hoặc $r$ chính là đáp án.
 
@@ -121,7 +124,7 @@ Dựa theo mô tả thuật toán ở trên, ta có thể viết cài đặt nh�
 
 ```cpp
 // Tìm số nguyên x nhỏ nhất trong [L, R] thỏa mãn điều kiện P, yêu cầu L <= R
-// Điều kiện P cần thỏa mãn tính chất có thứ tự thứ nhất, tức f(x) đơn điệu không giảm
+// Hàm kiểm tra f(x) phải đơn điệu không giảm
 // Trong cài đặt code, thông thường check(x) = f(x)
 // Nếu trong đoạn không có nghiệm, trả về -1
 int binary_search_min(int L, int R) {
@@ -224,15 +227,15 @@ Hai cách viết này cho thấy tính đúng đắn của cài đặt nhị ph�
 
 Khi thảo luận về cách cài đặt, cần phân biệt rõ "khoảng vẫn đang chờ tìm kiếm" và "khoảng đảm bảo chứa đáp án cuối cùng": do điều kiện biên khác nhau, hai khoảng này không nhất thiết giống nhau, không thể yêu cầu đồng loạt rằng đáp án luôn phải nằm trong khoảng đang chờ tìm kiếm.
 
-Dưới đây liệt kê một số cách viết phổ biến. Đều giả sử $L\le R$, bài toán thỏa mãn tính chất có thứ tự thứ nhất, và giá trị khả thi nhỏ nhất $\textit{ans}$ tồn tại. Vị trí của đáp án lấy theo cột "Bất biến vị trí đáp án".
+Dưới đây liệt kê một số cách viết phổ biến. Đều giả sử $L\le R$, $f$ đơn điệu không giảm, và giá trị khả thi nhỏ nhất $\textit{ans}$ tồn tại. Vị trí của đáp án lấy theo cột "Bất biến vị trí đáp án".
 
-| Cách viết                                                     | $l,r$ ban đầu   | Điều kiện lặp | $\textit{mid}$                            | Khi $f(\textit{mid})=1$ | Khi $f(\textit{mid})=0$ | Bất biến vị trí đáp án    | Khi kết thúc | Trả về |
-| ------------------------------------------------------------- | --------------- | ------------- | ----------------------------------------- | ----------------------- | ----------------------- | ------------------------- | ------------ | ------ |
-| Đoạn đóng $[l,r]$, loại bỏ phần đã xét                        | $l=L,\ r=R$     | $l\le r$      | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}-1$  | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r+1$ | $l=r+1$      | $l$    |
-| Đoạn đóng $[l,r]$, giữ lại đáp án                             | $l=L,\ r=R$     | $l<r$         | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r$   | $l=r$        | $l$    |
-| Đoạn nửa mở $[l,r)$, loại bỏ phần đã xét                      | $l=L,\ r=R+1$   | $l<r$         | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r$   | $l=r$        | $l$    |
-| Đoạn nửa mở $(l,r]$, giữ lại đáp án                           | $l=L-1,\ r=R$   | $l+1<r$       | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}$    | $l<\textit{ans}\le r$     | $l+1=r$      | $r$    |
-| Khoảng mở $(l,r)$, duy trì hai biên                           | $l=L-1,\ r=R+1$ | $l+1<r$       | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}$    | $l<\textit{ans}\le r$     | $l+1=r$      | $r$    |
+| Cách viết                                | $l,r$ ban đầu   | Điều kiện lặp | $\textit{mid}$                            | Khi $f(\textit{mid})=1$ | Khi $f(\textit{mid})=0$ | Bất biến vị trí đáp án    | Khi kết thúc | Trả về |
+| ---------------------------------------- | --------------- | ------------- | ----------------------------------------- | ----------------------- | ----------------------- | ------------------------- | ------------ | ------ |
+| Đoạn đóng $[l,r]$, loại bỏ phần đã xét   | $l=L,\ r=R$     | $l\le r$      | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}-1$  | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r+1$ | $l=r+1$      | $l$    |
+| Đoạn đóng $[l,r]$, giữ lại đáp án        | $l=L,\ r=R$     | $l<r$         | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r$   | $l=r$        | $l$    |
+| Đoạn nửa mở $[l,r)$, loại bỏ phần đã xét | $l=L,\ r=R+1$   | $l<r$         | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}+1$  | $l\le\textit{ans}\le r$   | $l=r$        | $l$    |
+| Đoạn nửa mở $(l,r]$, giữ lại đáp án      | $l=L-1,\ r=R$   | $l+1<r$       | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}$    | $l<\textit{ans}\le r$     | $l+1=r$      | $r$    |
+| Khoảng mở $(l,r)$, duy trì hai biên      | $l=L-1,\ r=R+1$ | $l+1<r$       | $\left\lfloor\dfrac{l+r}{2}\right\rfloor$ | $r\gets\textit{mid}$    | $l\gets\textit{mid}$    | $l<\textit{ans}\le r$     | $l+1=r$      | $r$    |
 
 Trong bảng còn có vài điểm cần giải thích thêm:
 
@@ -247,7 +250,7 @@ Các bài toán cực tiểu hóa giá trị lớn nhất và cực đại hóa 
 
 Lấy bài toán cực tiểu hóa giá trị lớn nhất làm ví dụ. Thông thường mỗi phương án tương ứng với một tập hợp $S$ cần xét. Nếu yêu cầu trong tất cả các phương án, làm cho giá trị lớn nhất của các số trong tập $S$ tương ứng với phương án đó đạt cực tiểu, ta có thể chuyển đổi bài toán thành: tìm $k$ nhỏ nhất sao cho tồn tại phương án thỏa mãn $\max(S) \le k$.
 
-Mà bài toán này lại có tính chất có thứ tự tổng quát: nếu tồn tại phương án thỏa mãn $\max(S) \le k$, thì với $i\ge k$, phương án đó cũng thỏa mãn $\max(S)\le i$. Do đó với $i \ge k$, tồn tại phương án thỏa mãn $\max(S) \le i$, cũng phù hợp với điều kiện đề bài. Vì vậy có thể giải quyết bằng chặt nhị phân kết quả. Bài toán cực đại hóa giá trị nhỏ nhất tương tự.
+Hàm kiểm tra trong bài toán này đơn điệu không giảm: nếu tồn tại phương án thỏa mãn $\max(S) \le k$, thì với $i\ge k$, phương án đó cũng thỏa mãn $\max(S)\le i$. Do đó với $i \ge k$, tồn tại phương án thỏa mãn $\max(S) \le i$, cũng phù hợp với điều kiện đề bài. Vì vậy có thể giải quyết bằng chặt nhị phân kết quả. Bài toán cực đại hóa giá trị nhỏ nhất tương tự.
 
 ### Tìm kiếm nhị phân trong STL
 
@@ -258,7 +261,7 @@ Thư viện chuẩn C++ đã cài đặt sẵn:
 -   Hàm tìm kiếm phần tử đầu tiên không nhỏ hơn giá trị cho trước [`std::lower_bound`](https://zh.cppreference.com/w/cpp/algorithm/lower_bound).
 -   Hàm tìm kiếm phần tử đầu tiên lớn hơn giá trị cho trước [`std::upper_bound`](https://zh.cppreference.com/w/cpp/algorithm/upper_bound).
 
-Cả hai đều được cài đặt bằng tìm kiếm nhị phân, nên trước khi gọi bắt buộc phải đảm bảo các phần tử đã có thứ tự (chú ý, thứ tự ở đây tính theo hàm so sánh bên dưới, không nhất thiết là thứ tự theo nghĩa toán học), như vậy bài toán tương ứng với cả hai mới thỏa mãn tính chất có thứ tự tổng quát (tức là đối với `std::lower_bound`, nếu $a_i$ không nhỏ hơn giá trị cho trước, thì các số sau $i$ cũng không nhỏ hơn giá trị cho trước; đối với `std::upper_bound`, nếu $a_i$ lớn hơn giá trị cho trước, thì các số sau $i$ cũng lớn hơn giá trị cho trước).
+Cả hai đều được cài đặt bằng tìm kiếm nhị phân, nên trước khi gọi bắt buộc phải đảm bảo các phần tử đã có thứ tự (chú ý, thứ tự ở đây tính theo hàm so sánh bên dưới, không nhất thiết là thứ tự theo nghĩa toán học), như vậy bài toán tương ứng với cả hai mới có hàm kiểm tra đơn điệu (tức là đối với `std::lower_bound`, nếu $a_i$ không nhỏ hơn giá trị cho trước, thì các số sau $i$ cũng không nhỏ hơn giá trị cho trước; đối với `std::upper_bound`, nếu $a_i$ lớn hơn giá trị cho trước, thì các số sau $i$ cũng lớn hơn giá trị cho trước).
 
 `std::lower_bound` và `std::upper_bound` đều có bốn tham số, lần lượt là:
 
@@ -290,8 +293,8 @@ Cả hai đều được định nghĩa trong tệp tiêu đề `<algorithm>`.
     ```cpp
     int A[100005];  // Mảng toàn cục ví dụ
     
-    // compare so sánh giá trị được trỏ tới bởi hai con trỏ int: *p1 > *p2 trả về số dương,
-    // bằng nhau trả về 0, nhỏ hơn trả về số âm
+    // compare so sánh giá trị được trỏ tới bởi hai con trỏ int: *p1 > *p2 trả về số
+    // dương, bằng nhau trả về 0, nhỏ hơn trả về số âm
     int compare(const void*, const void*);
     
     // Tìm địa chỉ của phần tử đầu tiên không nhỏ hơn phần tử cần tìm
@@ -330,11 +333,11 @@ C++11 đã giới thiệu [`std::partition_point`](https://zh.cppreference.com/w
 `std::partition_point` có ba tham số, lần lượt là:
 
 -   `first`, `last`: giống như trên.
--   `p`: một [vị từ](../lang/csl/container.md#关联式容器) một ngôi. Đây là một đối tượng có thể gọi được (callable), hỗ trợ truyền vào một tham số $v$ và trả về giá trị boolean biểu thị $v$ có thỏa mãn điều kiện phân hoạch hay không.
+-   `p`: một [vị từ](../lang/csl/container.md#container-liên-kết) một ngôi. Đây là một đối tượng có thể gọi được (callable), hỗ trợ truyền vào một tham số $v$ và trả về giá trị boolean biểu thị $v$ có thỏa mãn điều kiện phân hoạch hay không.
 
 Giả sử dãy truyền vào là $a$, thì hàm này trả về iterator của phần tử đầu tiên không thỏa mãn điều kiện phân hoạch, tức là trả về iterator trỏ tới phần tử có chỉ số $x$ nhỏ nhất thỏa mãn $p(a_x)$ bằng `false`.
 
-Dãy này cần phải đã được phân hoạch, tức cần thỏa mãn tính chất có thứ tự tổng quát thứ hai đã nêu ở trên. Nói cách khác, nếu xếp kết quả $p(v)$ của mỗi phần tử $v$ trong dãy thành một dãy 01, thì dãy đó có dạng `11...100...0`, và hàm này trả về iterator tương ứng với số $0$ đầu tiên.
+Dãy này cần phải đã được phân hoạch, tức kết quả của vị từ phải đơn điệu không tăng dọc theo dãy. Nói cách khác, nếu xếp kết quả $p(v)$ của mỗi phần tử $v$ trong dãy thành một dãy 01, thì dãy đó có dạng `11...100...0`, và hàm này trả về iterator tương ứng với số $0$ đầu tiên.
 
 ??? note "Mối quan hệ giữa `std::partition_point` với `std::lower_bound` và `std::upper_bound`"
     Thực ra, `std::lower_bound` và `std::upper_bound` là dạng đặc biệt của `std::partition_point`.
@@ -363,7 +366,8 @@ Nếu dùng `while (r - l > eps)`, độ phức tạp thời gian của chặt n
 #### Cài đặt
 
 ```cpp
-double binary_search_iter(double L, double R) {  // Cài đặt với số lần lặp cố định
+double binary_search_iter(double L,
+                          double R) {  // Cài đặt với số lần lặp cố định
   double l = L, r = R;
   for (int i = 0; i < 100; ++i) {
     double mid = (l + r) / 2;
@@ -375,7 +379,8 @@ double binary_search_iter(double L, double R) {  // Cài đặt với số lần
   return r;
 }
 
-const double eps = 1e-7;  // Yêu cầu độ chính xác, thường lấy 1/100 độ chính xác đề bài yêu cầu hoặc nhỏ hơn
+const double eps = 1e-7;  // Yêu cầu độ chính xác, thường lấy 1/100 độ chính xác
+                          // đề bài yêu cầu hoặc nhỏ hơn
 
 double binary_search_eps(double L, double R) {  // Cài đặt theo eps
   double l = L, r = R;
@@ -405,7 +410,7 @@ double binary_search_eps(double L, double R) {  // Cài đặt theo eps
     Mirko rất quan tâm đến việc bảo vệ sinh thái, nên anh ta sẽ không chặt quá nhiều gỗ. Đây chính là lý do anh ta đặt lưỡi cưa của máy đốn gỗ ở mức cao nhất có thể. Nhiệm vụ của bạn là giúp Mirko tìm ra chiều cao nguyên lớn nhất $H$ của lưỡi cưa sao cho anh ta có thể thu được ít nhất $M$ mét gỗ. Tức là, nếu nâng lưỡi cưa cao thêm $1$ mét nữa, anh ta sẽ không thu được đủ $M$ mét gỗ.
 
 ??? note "Hướng giải quyết"
-    Chúng ta có thể duyệt đáp án từ $0$ đến $10^9$, nhưng cách viết ngây thơ này chắc chắn không thể đạt điểm tối đa, vì duyệt từ $0$ đến $10^9$ quá tốn thời gian. Có thể tìm kiếm nhị phân các đáp án ứng viên trong $[0,~10^9]$, và kiểm tra tính khả thi của đáp án ứng viên (thường dùng phương pháp tham lam). **Đây chính là chặt nhị phân kết quả.**
+    Chúng ta có thể duyệt đáp án từ $0$ đến $10^9$, nhưng cách viết naive này chắc chắn không thể đạt điểm tối đa, vì duyệt từ $0$ đến $10^9$ quá tốn thời gian. Có thể tìm kiếm nhị phân các đáp án ứng viên trong $[0,~10^9]$, và kiểm tra tính khả thi của đáp án ứng viên (thường dùng phương pháp tham lam). **Đây chính là chặt nhị phân kết quả.**
 
 ??? note "Code tham khảo"
     ```cpp

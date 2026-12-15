@@ -52,7 +52,8 @@ int main() {
 
   for (int i = 0; i < M; i++) {
     d[i] = LLONG_MAX;
-    // Trong bài này h đạt tới cận trên của ll, nếu dùng ll thì bắt buộc phải đặt giá trị ban đầu là LLONG_MAX
+    // Trong bài này h đạt tới cận trên của ll, nếu dùng ll thì bắt buộc phải
+    // đặt giá trị ban đầu là LLONG_MAX
   }
   d[0] = 0;
 

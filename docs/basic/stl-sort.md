@@ -82,7 +82,7 @@ Hàm `std::sort` là hàm sắp xếp của thư viện C++ được sử dụng
 
 Trong các chuẩn C++ cũ hơn, nó chỉ yêu cầu độ phức tạp thời gian **trung bình** đạt $O(n\log n)$. Chuẩn C++11 và các chuẩn về sau yêu cầu độ phức tạp thời gian **trong trường hợp xấu nhất** đạt $O(n\log n)$.
 
-Chuẩn C++ không quy định nghiêm ngặt thuật toán cài đặt của hàm này, cách cài đặt cụ thể phụ thuộc vào thư viện chuẩn. Ví dụ, các bản cài đặt trong [libstdc++ 14.2.0](https://github.com/gcc-mirror/gcc/blob/releases/gcc-14.2.0/libstdc%2B%2B-v3/include/bits/stl_algo.h#L1876-L1908) và [libc++ 20.1.8](https://github.com/llvm/llvm-project/blob/llvmorg-20.1.8/libcxx/include/__algorithm/sort.h#L709-L727) đều sử dụng [Introsort](./quick-sort.md#内省排序).
+Chuẩn C++ không quy định nghiêm ngặt thuật toán cài đặt của hàm này, cách cài đặt cụ thể phụ thuộc vào thư viện chuẩn. Ví dụ, các bản cài đặt trong [libstdc++ 14.2.0](https://github.com/gcc-mirror/gcc/blob/releases/gcc-14.2.0/libstdc%2B%2B-v3/include/bits/stl_algo.h#L1876-L1908) và [libc++ 20.1.8](https://github.com/llvm/llvm-project/blob/llvmorg-20.1.8/libcxx/include/__algorithm/sort.h#L709-L727) đều sử dụng [Introsort](./quick-sort.md#introsort-sắp-xếp-nội-tỉnh).
 
 ## std::nth\_element
 
@@ -136,7 +136,7 @@ Chọn ra `k` phần tử đứng đầu nhất theo thứ tự sắp xếp củ
 
 Nguyên lý:
 
-Ý tưởng của `std::partial_sort` là: thực hiện thao tác `make_heap()` lên đoạn `[first, mid)` trong container ban đầu để dựng một max-heap, sau đó so sánh từng phần tử trong `[mid, last)` với `first`, đảm bảo phần tử tại `first` là giá trị lớn nhất trong heap. Nếu phần tử đang xét nhỏ hơn giá trị lớn nhất đó, thì hoán đổi vị trí hai phần tử và điều chỉnh lại các phần tử trong `[first, mid)` để duy trì tính chất max-heap. Sau khi so sánh xong, thực hiện một lần sắp xếp vun đống `sort_heap()` lên các phần tử trong `[first, mid)` để sắp xếp chúng theo thứ tự tăng dần. Chú ý rằng thứ tự heap và thứ tự tăng dần là khác nhau.
+Ý tưởng của `std::partial_sort` là: thực hiện thao tác `make_heap()` lên đoạn `[first, mid)` trong container ban đầu để dựng một max-heap, sau đó so sánh từng phần tử trong `[mid, last)` với `first`, đảm bảo phần tử tại `first` là giá trị lớn nhất trong heap. Nếu phần tử đang xét nhỏ hơn giá trị lớn nhất đó, thì hoán đổi vị trí hai phần tử và điều chỉnh lại các phần tử trong `[first, mid)` để duy trì tính chất max-heap. Sau khi so sánh xong, thực hiện một lần Heap Sort `sort_heap()` lên các phần tử trong `[first, mid)` để sắp xếp chúng theo thứ tự tăng dần. Chú ý rằng thứ tự heap và thứ tự tăng dần là khác nhau.
 
 ## Tự định nghĩa phép so sánh
 
@@ -169,15 +169,19 @@ bool cmp(const data u1, const data u2) {
 }
 
 // ...
-std::sort(da + 1, da + 1 + 10);  // Dùng toán tử < được định nghĩa trong struct, sắp xếp tăng dần
-std::sort(da + 1, da + 1 + 10, cmp);  // Dùng hàm cmp để so sánh, sắp xếp giảm dần
+std::sort(
+    da + 1,
+    da + 1 +
+        10);  // Dùng toán tử < được định nghĩa trong struct, sắp xếp tăng dần
+std::sort(da + 1, da + 1 + 10,
+          cmp);  // Dùng hàm cmp để so sánh, sắp xếp giảm dần
 ```
 
 ### Thứ tự yếu nghiêm ngặt
 
-Xem thêm: [Ứng dụng trong C++ - Lý thuyết thứ tự](../math/order-theory.md#c-中的应用)
+Xem thêm: [Ứng dụng trong C++ - Lý thuyết thứ tự](../math/order-theory.md#ứng-dụng-trong-c)
 
-Toán tử dùng để sắp xếp bắt buộc phải thỏa mãn [Thứ tự yếu nghiêm ngặt](../math/order-theory.md#二元关系), nếu không sẽ xảy ra các tình huống không lường trước được (như lỗi thực thi runtime error, không thể sắp xếp đúng).
+Toán tử dùng để sắp xếp bắt buộc phải thỏa mãn [Thứ tự yếu nghiêm ngặt](../math/order-theory.md#quan-hệ-hai-ngôi), nếu không sẽ xảy ra các tình huống không lường trước được (như lỗi thực thi runtime error, không thể sắp xếp đúng).
 
 Các cách làm sai phổ biến:
 

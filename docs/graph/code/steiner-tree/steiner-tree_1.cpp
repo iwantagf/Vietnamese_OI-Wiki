@@ -59,7 +59,8 @@ int main() {
   for (int s = 1; s < (1 << k); s++) {
     for (int i = 1; i <= n; i++) {
       for (int subs = s & (s - 1); subs;
-           subs = s & (subs - 1))  // DP trạng thái (bitmask DP), có thể xem giải thích chi tiết trong phần lời giải
+           subs = s & (subs - 1))  // DP trạng thái (bitmask DP), có thể xem
+                                   // giải thích chi tiết trong phần lời giải
         dp[i][s] = min(dp[i][s], dp[i][subs] + dp[i][s ^ subs]);
       if (dp[i][s] != INF) q.push(P(dp[i][s], i));
     }

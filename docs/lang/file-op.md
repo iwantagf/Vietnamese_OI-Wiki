@@ -8,9 +8,9 @@ C/C++ chia tệp thành tệp văn bản và tệp nhị phân. Tệp văn bản
 
 ## Các bước thao tác với tệp
 
-1. Mở tệp, trỏ con trỏ tệp vào tệp và xác định kiểu mở tệp;  
-2. Thực hiện các thao tác đọc, ghi trên tệp (những thao tác chủ yếu dùng trong thi đấu, các thao tác khác tạm thời không đề cập);  
-3. Đóng tệp sau khi sử dụng xong.
+1.  Mở tệp, trỏ con trỏ tệp vào tệp và xác định kiểu mở tệp;
+2.  Thực hiện các thao tác đọc, ghi trên tệp (những thao tác chủ yếu dùng trong thi đấu, các thao tác khác tạm thời không đề cập);
+3.  Đóng tệp sau khi sử dụng xong.
 
 ## Hàm `freopen`
 

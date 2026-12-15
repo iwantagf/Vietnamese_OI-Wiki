@@ -26,14 +26,14 @@ assert(-5 % -3 == -2);
 
 ## Lớp số nguyên modulo
 
-Số học modulo có thể được xem là thực hiện các phép toán trên các [lớp đồng dư](./basic.md#同余类与剩余系) theo một modulo nào đó. Nếu dùng một `struct` để biểu diễn một lớp đồng dư, và đóng gói các phép toán cộng, trừ, nhân giữa các lớp đồng dư thành phương thức của `struct` hoặc nạp chồng toán tử, thì số học modulo có thể được cài đặt một cách tự nhiên thành một lớp số nguyên modulo. Dưới đây là một ví dụ đơn giản hỗ trợ phép cộng, trừ, nhân và lũy thừa nhanh cho số nguyên có dấu $32$ bit với modulo $M < 2^{30}$:
+Số học modulo có thể được xem là thực hiện các phép toán trên các [lớp đồng dư](./basic.md#lớp-đồng-dư-và-hệ-thặng-dư) theo một modulo nào đó. Nếu dùng một `struct` để biểu diễn một lớp đồng dư, và đóng gói các phép toán cộng, trừ, nhân giữa các lớp đồng dư thành phương thức của `struct` hoặc nạp chồng toán tử, thì số học modulo có thể được cài đặt một cách tự nhiên thành một lớp số nguyên modulo. Dưới đây là một ví dụ đơn giản hỗ trợ phép cộng, trừ, nhân và lũy thừa nhanh cho số nguyên có dấu $32$ bit với modulo $M < 2^{30}$:
 
 ???+ example "Một lớp số nguyên modulo đơn giản"
     ```cpp
     --8<-- "docs/math/code/mod-arithmetic/mod-arithmetic.cpp:core"
     ```
 
-Cách cài đặt này chủ ý giảm số lần thực hiện phép toán modulo, vì phép lấy dư thường tốn thời gian hơn nhiều so với các phép cộng, trừ, nhân hay so sánh thông thường. Trong phần chú thích của mã nguồn có cung cấp cách cài đặt tương đương và trực tiếp hơn. Ý tưởng chính của các tối ưu hóa đơn giản này là: khi cộng hoặc trừ hai số nguyên trong $[0, M)$, kết quả chắc chắn nằm trong khoảng $(-M, 2M)$, do đó có thể đưa về lại khoảng $[0, M)$ chỉ bằng một phép cộng hoặc trừ. Phép tính lũy thừa trong cài đặt này sử dụng kỹ thuật [Lũy thừa nhanh](../binary-exponentiation.md#模意义下取幂).
+Cách cài đặt này chủ ý giảm số lần thực hiện phép toán modulo, vì phép lấy dư thường tốn thời gian hơn nhiều so với các phép cộng, trừ, nhân hay so sánh thông thường. Trong phần chú thích của mã nguồn có cung cấp cách cài đặt tương đương và trực tiếp hơn. Ý tưởng chính của các tối ưu hóa đơn giản này là: khi cộng hoặc trừ hai số nguyên trong $[0, M)$, kết quả chắc chắn nằm trong khoảng $(-M, 2M)$, do đó có thể đưa về lại khoảng $[0, M)$ chỉ bằng một phép cộng hoặc trừ. Phép tính lũy thừa trong cài đặt này sử dụng kỹ thuật [Lũy thừa nhanh](../binary-exponentiation.md#lũy-thừa-theo-modulo).
 
 Ngoài các phép toán cơ bản này, ta còn có thể thực hiện các phép toán sau dưới nhiều dạng modulo khác nhau:
 
@@ -41,9 +41,9 @@ Ngoài các phép toán cơ bản này, ta còn có thể thực hiện các ph�
 -   [Phép chia](./linear-equation.md)
 -   [Giai thừa](./factorial.md)
 -   [Số tổ hợp](./lucas.md)
--   [Khai căn bậc hai](./quad-residue.md#模意义下开平方)
+-   [Khai căn bậc hai](./quad-residue.md#khai-căn-bậc-hai-theo-modulo)
 -   [Logarit rời rạc](./discrete-logarithm.md)
--   [Khai căn](./residue.md#模意义下开方)
+-   [Khai căn](./residue.md#khai-căn-theo-modulo)
 
 Các phép toán này thường dễ thực hiện hơn khi modulo là số nguyên tố. Với modulo là hợp số, ta thường cần đến phiên bản mở rộng của thuật toán tương ứng và [Định lý số dư Trung Hoa](./crt.md). Phần lớn các phép toán modulo này có thể được quy về việc giải một phương trình đồng dư nào đó. Để tìm hiểu phương pháp tổng quát giải phương trình đồng dư, có thể tham khảo trang [Phương trình đồng dư](./congruence-equation.md).
 
@@ -107,7 +107,7 @@ $$
 
 Nếu chọn $R = 2^k$, thì giá trị $\left\lfloor\dfrac{R}{m}\right\rfloor$ ở vế phải có thể được tiền xử lý, còn phép chia cho $R$ có thể thực hiện bằng phép dịch bit. Vì vậy, để tính thương bằng vế phải, ta chỉ cần một phép nhân và một phép dịch bit. Sau đó thay vào biểu thức $a\bmod m$, ta thu được giá trị ước lượng $z'$ của phần dư cần tìm.
 
-Bây giờ ta phân tích sai số của cách làm này. [Hàm làm tròn](./basic.md#取整函数) có tính chất: với mọi $x > y > 0$ đều có $\lfloor x\rfloor - \lfloor y\rfloor \le \lceil x - y\rceil$. Do đó, sai số là
+Bây giờ ta phân tích sai số của cách làm này. [Hàm làm tròn](./basic.md#hàm-làm-tròn) có tính chất: với mọi $x > y > 0$ đều có $\lfloor x\rfloor - \lfloor y\rfloor \le \lceil x - y\rceil$. Do đó, sai số là
 
 $$
 \begin{aligned}
@@ -203,7 +203,7 @@ $$
 
 Nói cách khác, thương này và $xR^{-1}\bmod m$ sai khác nhau tối đa một lượng $m$. Chỉ cần kiểm tra nếu thương nhỏ hơn $0$ thì cộng thêm $m$ là thu được $\operatorname{REDC}(x)$. Để tính thương này, chỉ cần hai phép nhân nguyên, một phép trừ nguyên và hai phép toán bit (lần lượt là lấy dư và chia cho $R = 2^k$). Vì thế, thao tác rút gọn Montgomery có thể thực hiện rất hiệu quả.
 
-Để thực hiện nhân modulo Montgomery, cần tiền xử lý một loạt các hằng số. Trước hết, trong rút gọn Montgomery cần dùng $m' = m^{-1}\bmod R$, có thể tính bằng phương pháp Newton–Hensel giới thiệu ở [bên dưới](#模-2-的幂次的整数类). Tiếp theo, khi quy các thao tác khác nhau về rút gọn Montgomery, còn liên quan đến các hằng số như $R^2\bmod m$. Để có được nó, ta cần tính $R\bmod m$ một lần, cộng với chính nó để được $2R\bmod m$. Sau đó, xem nó như dạng Montgomery của $2$, tính lũy thừa nhanh trực tiếp để thu được $2^k R\bmod m = R^2\bmod m$.
+Để thực hiện nhân modulo Montgomery, cần tiền xử lý một loạt các hằng số. Trước hết, trong rút gọn Montgomery cần dùng $m' = m^{-1}\bmod R$, có thể tính bằng phương pháp Newton–Hensel giới thiệu ở [bên dưới](#lớp-số-nguyên-modulo-lũy-thừa-của-2). Tiếp theo, khi quy các thao tác khác nhau về rút gọn Montgomery, còn liên quan đến các hằng số như $R^2\bmod m$. Để có được nó, ta cần tính $R\bmod m$ một lần, cộng với chính nó để được $2R\bmod m$. Sau đó, xem nó như dạng Montgomery của $2$, tính lũy thừa nhanh trực tiếp để thu được $2^k R\bmod m = R^2\bmod m$.
 
 Làm ví dụ, cài đặt nhân modulo Montgomery cho số nguyên có dấu $32$ bit như sau:
 
@@ -233,7 +233,7 @@ Làm ví dụ, cài đặt tham khảo cho phép tìm nghịch đảo số nguy�
     --8<-- "docs/math/code/mod-arithmetic/mod-32-inv-pow.cpp:inv"
     ```
 
-Tiếp theo, bàn về phép tính lũy thừa: cho $x, a, b$ và modulo $m = 2^e~(e > 2)$, cần tính $xa^b\bmod m$, trong đó $a$ là số lẻ. Theo [phân tích](./primitive-root.md#递推公式) về cấu trúc nhân của các số nguyên modulo $2^e$, $a$ luôn có thể viết dưới dạng $\pm g^\ell$[^mod-2-g], và dấu âm xuất hiện khi và chỉ khi $a \equiv 3 \pmod 4$. Với trường hợp này, ta có thể thay $a$ bằng $-a$, rồi nhân kết quả cuối cùng với $(-1)^b$. Vì vậy, từ đây về sau có thể giả sử $a \equiv 1 \pmod 4$. Lúc này, ý tưởng cốt lõi của thuật toán là viết $a$ dưới dạng $g^{L(a)}\bmod m$, sau đó dùng $xg^{bL(a)}\bmod m$ để tính lũy thừa cần tìm.
+Tiếp theo, bàn về phép tính lũy thừa: cho $x, a, b$ và modulo $m = 2^e~(e > 2)$, cần tính $xa^b\bmod m$, trong đó $a$ là số lẻ. Theo [phân tích](./primitive-root.md#công-thức-truy-hồi) về cấu trúc nhân của các số nguyên modulo $2^e$, $a$ luôn có thể viết dưới dạng $\pm g^\ell$[^mod-2-g], và dấu âm xuất hiện khi và chỉ khi $a \equiv 3 \pmod 4$. Với trường hợp này, ta có thể thay $a$ bằng $-a$, rồi nhân kết quả cuối cùng với $(-1)^b$. Vì vậy, từ đây về sau có thể giả sử $a \equiv 1 \pmod 4$. Lúc này, ý tưởng cốt lõi của thuật toán là viết $a$ dưới dạng $g^{L(a)}\bmod m$, sau đó dùng $xg^{bL(a)}\bmod m$ để tính lũy thừa cần tìm.
 
 Tính $L(a)$ chính là tính logarit rời rạc $\operatorname{ind}_g a$. Nhận thấy, chỉ cần $a \equiv 1 \pmod 4$ thì $a$ luôn viết được dưới dạng:
 
@@ -241,7 +241,7 @@ $$
 a \equiv (2^{e_1}+1)(2^{e_2}+1)\cdots(2^{e_s}+1) \pmod{m},
 $$
 
-trong đó $1 < e_1 < e_2 < \cdots < e_s < e$. Điều này là do khi khai triển trực tiếp tích trên, có thể thấy bit có nghĩa thấp thứ hai bằng $1$ trong biểu diễn nhị phân của $a$ chính là bit thứ $e_1$ (đánh chỉ số từ $0$), từ đó có thể tìm ra biểu diễn này một cách đệ quy. Theo [tính chất](./discrete-logarithm.md#性质) của logarit rời rạc, ta có
+trong đó $1 < e_1 < e_2 < \cdots < e_s < e$. Điều này là do khi khai triển trực tiếp tích trên, có thể thấy bit có nghĩa thấp thứ hai bằng $1$ trong biểu diễn nhị phân của $a$ chính là bit thứ $e_1$ (đánh chỉ số từ $0$), từ đó có thể tìm ra biểu diễn này một cách đệ quy. Theo [tính chất](./discrete-logarithm.md#tính-chất) của logarit rời rạc, ta có
 
 $$
 4L(a) \equiv 4L(2^{e_1}+1) + 4L(2^{e_2}+1) + \cdots + 4L(2^{e_s}+1) \pmod{m}. 
@@ -249,7 +249,7 @@ $$
 
 Vì modulo của logarit rời rạc bằng bậc $\delta_m(g) = 2^{e-2} = m / 4$, nên ở đây ta nhân trực tiếp cả phương trình đồng dư với $4$ để đảm bảo việc tính toán có thể thực hiện trong hệ thặng dư modulo $m$. Nhờ đó, chỉ cần tiền xử lý tất cả các giá trị $4L(2^d + 1)$ với $1 < d < e$ là có thể tính nhanh giá trị của $4L(a)$.
 
-Ngược lại, từ $L(a)$ cũng rất dễ tìm được giá trị của $g^{L(a)}\bmod m$. Theo [định lý nhị thức](../combinatorics/combination.md#二项式定理), với mọi $1 < d < e$, ta đều có
+Ngược lại, từ $L(a)$ cũng rất dễ tìm được giá trị của $g^{L(a)}\bmod m$. Theo [định lý nhị thức](../combinatorics/combination.md#định-lý-nhị-thức), với mọi $1 < d < e$, ta đều có
 
 $$
 \begin{aligned}

@@ -4,7 +4,7 @@ Nhớ lại khái niệm vector cơ sở trong hình học không gian ở toán
 
 Không gian Euclid ba chiều là một [không gian tuyến tính](./vector-space.md) đặc biệt; khi tổng quát hóa vector cơ sở của không gian Euclid ba chiều lên không gian tuyến tính tổng quát, ta thu được cơ sở tuyến tính.
 
-Các ứng dụng liên quan đến cơ sở tuyến tính trong OI thường chỉ liên quan đến hai loại không gian tuyến tính: không gian tuyến tính thực $n$ chiều $\mathbf{R}^n$ và không gian tuyến tính $n$ chiều trên [trường Boolean](https://en.wikipedia.org/wiki/Boolean_domain) $\mathbf{Z}_2^n$, chúng tôi sẽ trình bày chi tiết trong mục [Ứng dụng](#应用). Nếu bạn chưa quen với đại số tuyến tính, bạn nên bắt đầu đọc từ phần ứng dụng.
+Các ứng dụng liên quan đến cơ sở tuyến tính trong OI thường chỉ liên quan đến hai loại không gian tuyến tính: không gian tuyến tính thực $n$ chiều $\mathbf{R}^n$ và không gian tuyến tính $n$ chiều trên [trường Boolean](https://en.wikipedia.org/wiki/Boolean_domain) $\mathbf{Z}_2^n$, chúng tôi sẽ trình bày chi tiết trong mục [Ứng dụng](#ứng-dụng). Nếu bạn chưa quen với đại số tuyến tính, bạn nên bắt đầu đọc từ phần ứng dụng.
 
 Dưới đây sẽ giới thiệu cơ sở tuyến tính xuất phát từ không gian tuyến tính tổng quát, đồng thời đưa ra các tính chất thường gặp của cơ sở tuyến tính.
 
@@ -259,7 +259,7 @@ Tìm giao của hai cơ sở tuyến tính, nói một cách chặt chẽ, là t
 
 Giả sử hai cơ sở tuyến tính cần tìm giao lần lượt là $\alpha$ và $\beta$. Thuật toán tìm giao cơ sở tuyến tính chỉ cần điều chỉnh thuật toán hợp nhất trực tiếp như sau: (lấy cơ sở tuyến tính XOR làm ví dụ)
 
--   Thử chèn vector $\beta_j$ trong cơ sở tuyến tính $\beta$ vào $\alpha$ bằng [phương pháp tham lam](#贪心法), và khởi tạo giao của hai cơ sở tuyến tính $\gamma$ là tập rỗng;
+-   Thử chèn vector $\beta_j$ trong cơ sở tuyến tính $\beta$ vào $\alpha$ bằng [phương pháp tham lam](#phương-pháp-tham-lam), và khởi tạo giao của hai cơ sở tuyến tính $\gamma$ là tập rỗng;
 -   Khi chèn, cần ghi lại đóng góp của các phần tử trong cơ sở tuyến tính $\beta$ vào vector đang chèn. Cụ thể, duy trì một vector mới $b$, khởi tạo bằng $\beta_j$, hơn nữa, nếu vector đang chèn được lấy XOR với vector ở vị trí thứ $x$ trong cơ sở tuyến tính, thì đóng góp $b$ cũng phải lấy XOR một lần với đóng góp $b_x$ được ghi tại vị trí thứ $x$;
 -   Nếu chèn thành công và chèn được vector $\beta_j'$ vào vị trí thứ $x$ của cơ sở tuyến tính, thì cập nhật $b_x$ được ghi tại vị trí thứ $x$ thành đóng góp $b$ của các phần tử trong cơ sở tuyến tính $\beta$ trong quá trình thu được $\beta_j'$;
 -   Nếu chèn không thành công, thì chèn đóng góp $b$ của các phần tử trong cơ sở tuyến tính $\beta$ ghi nhận được trong quá trình đó vào $\gamma$.
@@ -313,7 +313,7 @@ Các bước cụ thể như sau:
 -   Chèn các phần tử $\beta_j$ trong $\beta$ vào $\gamma$ dưới dạng $(\beta_j,0)$;
 -   Trong tất cả các phần tử khác không $(c_k,d_k)$ của cơ sở tuyến tính $\gamma$ thu được sau cùng, tập các thành phần $c_k$ của những vector có $c_k$ khác không tạo thành cơ sở tuyến tính cho hợp của $\alpha$ và $\beta$, còn tập các thành phần $d_k$ của những vector có $c_k$ bằng không tạo thành cơ sở tuyến tính cho giao của $\alpha$ và $\beta$.
 
-Phương pháp xây dựng cơ sở tuyến tính trong thuật toán có thể là [phương pháp tham lam](#贪心法) hoặc [phương pháp khử Gauss](#高斯消元法), miễn là đảm bảo cơ sở tuyến tính trong $\gamma$ tạo thành ma trận bậc thang theo hàng.
+Phương pháp xây dựng cơ sở tuyến tính trong thuật toán có thể là [phương pháp tham lam](#phương-pháp-tham-lam) hoặc [phương pháp khử Gauss](#phương-pháp-khử-gauss), miễn là đảm bảo cơ sở tuyến tính trong $\gamma$ tạo thành ma trận bậc thang theo hàng.
 
 So sánh các bước khử của thuật toán Zassenhaus với thuật toán cơ bản ở trên, không khó nhận ra rằng thuật toán Zassenhaus dựa trên phương pháp tham lam tương đương với thuật toán cơ bản duy trì đóng góp của các phần tử trong $\alpha$. Nếu chuyển sang chèn toàn bộ $(\alpha_i,0)$ trước, rồi mới chèn toàn bộ $(\beta_j,\beta_j)$, thì thuật toán Zassenhaus dựa trên phương pháp tham lam sẽ tương đương với thuật toán cơ bản duy trì đóng góp của các phần tử trong $\beta$. Theo tính tương đương của các bước khử, tính đúng đắn của thuật toán Zassenhaus cũng được đảm bảo.
 
@@ -334,7 +334,7 @@ Ngoài ra, có thể đưa ra một chứng minh đại số độc lập và t�
     \end{aligned}
     $$
     
-    Theo [định lý liên quan đến ánh xạ tuyến tính](./linear-mapping.md#线性映射的核空间与像空间), ta có $\dim H = \dim\pi(H)+\dim\ker\pi = \dim(U+W)+\dim(U\cap W)$.
+    Theo [định lý liên quan đến ánh xạ tuyến tính](./linear-mapping.md#không-gian-hạt-nhân-và-không-gian-ảnh-của-ánh-xạ-tuyến-tính), ta có $\dim H = \dim\pi(H)+\dim\ker\pi = \dim(U+W)+\dim(U\cap W)$.
     
     Các cột đầu của một ma trận bậc thang theo hàng vẫn là một ma trận bậc thang theo hàng, do đó số hàng có $c_k\neq 0$ đúng bằng hạng hàng của $\alpha\cup\beta$, tức là $\dim(U+W)$; hơn nữa, tập các $c_k$ ở những hàng này tạo thành một cơ sở của $U+W$. Các hàng khác không còn lại có đúng $\dim(U\cap W)$ hàng, và đều thỏa mãn $c_k=0$. Đối với $d_k$ ở các hàng này, vì $(0,d_k)\in\ker\pi$ nên $d_k\in U\cap W$; hơn nữa, $(0,d_k)$ là các hàng của ma trận bậc thang theo hàng nên tất yếu độc lập tuyến tính, điều này chứng tỏ các $d_k$ này đều độc lập tuyến tính. Tổng hợp lại, các $d_k$ này là một hệ độc lập tuyến tính có kích thước $\dim(U\cap W)$ trong không gian giao $U\cap W$, nên tất yếu cũng là một cơ sở của không gian đó.
 
@@ -363,7 +363,7 @@ $$
 
 Biểu thức này chẳng qua chỉ là viết lại phần diễn giải ở đoạn trên bằng ngôn ngữ hình thức. Điều nó gợi ý cho chúng ta là để duy trì dấu thời gian của mỗi vector $v$ trong cơ sở tuyến tính, chỉ cần tham lam chọn vector mới nhất có thể để thay thế vector cũ.
 
-Dựa trên [phương pháp tham lam](#贪心法) đã nêu ở trên để xây dựng cơ sở tuyến tính, cơ sở tuyến tính tiền tố điều chỉnh quá trình xây dựng như sau:
+Dựa trên [phương pháp tham lam](#phương-pháp-tham-lam) đã nêu ở trên để xây dựng cơ sở tuyến tính, cơ sở tuyến tính tiền tố điều chỉnh quá trình xây dựng như sau:
 
 -   Lưu một dấu thời gian $t_x$ cho mỗi vector $a_x$ được giữ lại trong cơ sở tuyến tính, ban đầu đều đặt bằng $0$;
 -   Để thêm vector thứ $i$ là $v$ trong dãy, vẫn duyệt từ bit cao xuống bit thấp, nhưng đồng thời cần ghi nhận thời gian hiện tại $i$;
@@ -371,7 +371,7 @@ Dựa trên [phương pháp tham lam](#贪心法) đã nêu ở trên để xây
     -   Nếu $i>t_x$, tức vector cần thêm có thời gian muộn hơn, thì đặt $a_x$ bằng $v$, cập nhật dấu thời gian thành $i$, và lấy kết quả của $a_x$ cũ XOR với $v$ là $a_x\oplus v$ để tiếp tục quá trình thêm theo thời gian $t_x$ đã ghi nhận trước đó;
     -   Nếu $i<t_x$, tức vector cần thêm có thời gian sớm hơn, thì không cập nhật $a_x$ và $t_x$, chỉ cần lấy $v$ XOR với $a_x$ rồi tiếp tục thêm.
 
-Nói cách khác, nếu vị trí bit hiện tại có thể biểu diễn bằng vector mới hơn, thì dùng trực tiếp vector mới hơn; ngược lại, giữ nguyên vector cũ. Khi cập nhật vector ở vị trí $x$, không thể lưu kết quả XOR $a_x\oplus v$ vào vị trí $x$, vì dấu thời gian của kết quả XOR $a_x\oplus v$ là $\min\{t(a_x),t(v)\}=t(a_x)$, nhỏ hơn dấu thời gian $t(v)$ của biến $v$ cần thêm. Vì lý do tương tự, quá trình cập nhật ngược lên trên khi xây dựng cơ sở tuyến tính bằng [phương pháp khử Gauss](#高斯消元法) có thể phá vỡ tính chất của dấu thời gian, nên không còn phù hợp để xây dựng cơ sở tuyến tính tiền tố.
+Nói cách khác, nếu vị trí bit hiện tại có thể biểu diễn bằng vector mới hơn, thì dùng trực tiếp vector mới hơn; ngược lại, giữ nguyên vector cũ. Khi cập nhật vector ở vị trí $x$, không thể lưu kết quả XOR $a_x\oplus v$ vào vị trí $x$, vì dấu thời gian của kết quả XOR $a_x\oplus v$ là $\min\{t(a_x),t(v)\}=t(a_x)$, nhỏ hơn dấu thời gian $t(v)$ của biến $v$ cần thêm. Vì lý do tương tự, quá trình cập nhật ngược lên trên khi xây dựng cơ sở tuyến tính bằng [phương pháp khử Gauss](#phương-pháp-khử-gauss) có thể phá vỡ tính chất của dấu thời gian, nên không còn phù hợp để xây dựng cơ sở tuyến tính tiền tố.
 
 Mã nguồn bài mẫu như sau:
 
@@ -380,7 +380,7 @@ Mã nguồn bài mẫu như sau:
     --8<-- "docs/math/code/basis/prefix_basis.cpp"
     ```
 
-Nếu cần truy vấn trực tuyến (online), cũng có thể dùng không gian $O(mn)$ để lưu lại cơ sở tuyến tính tiền tố tại mỗi tiền tố rồi mới truy vấn; cách này có thể xem như một dạng cơ sở tuyến tính "bền bỉ" (persistent). Nếu cần dùng đến tính chất của cơ sở tuyến tính thu được từ phương pháp khử Gauss, có thể xử lý riêng khi truy vấn.
+Nếu cần truy vấn trực tuyến (online), cũng có thể dùng không gian $O(mn)$ để lưu lại cơ sở tuyến tính tiền tố tại mỗi tiền tố rồi mới truy vấn; cách này có thể xem như một dạng cơ sở tuyến tính "persistent" (persistent). Nếu cần dùng đến tính chất của cơ sở tuyến tính thu được từ phương pháp khử Gauss, có thể xử lý riêng khi truy vấn.
 
 ### Bài tập luyện tập
 

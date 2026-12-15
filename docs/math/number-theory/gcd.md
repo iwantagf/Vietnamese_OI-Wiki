@@ -10,7 +10,7 @@
 
 Đối với các số nguyên $a_1,\dots,a_n$ không đồng thời bằng $0$, ước chung lớn nhất của chúng được ký hiệu là $\gcd(a_1,\dots,a_n)$, và khi không gây nhầm lẫn có thể viết gọn là $(a_1,\dots,a_n)$.
 
-Các tính chất của ước chung lớn nhất và bội chung nhỏ nhất xem tại [Cơ sở lý thuyết số](./basic.md#最大公约数与最小公倍数).
+Các tính chất của ước chung lớn nhất và bội chung nhỏ nhất xem tại [Cơ sở lý thuyết số](./basic.md#ước-chung-lớn-nhất-và-bội-chung-nhỏ-nhất).
 
 Vậy làm thế nào để tìm ước chung lớn nhất? Trước tiên ta xét trường hợp hai số.
 
@@ -182,13 +182,15 @@ Các phép toán số lớn cần cài đặt: phép trừ, so sánh lớn nhỏ
     Big gcd(Big a, Big b) {
       if (a == 0) return b;
       if (b == 0) return a;
-      // Ghi lại số lần xuất hiện thừa số chung 2 của a và b, countr_zero biểu thị số chữ số 0 ở cuối trong hệ nhị phân
+      // Ghi lại số lần xuất hiện thừa số chung 2 của a và b, countr_zero biểu thị
+      // số chữ số 0 ở cuối trong hệ nhị phân
       int atimes = countr_zero(a);
       int btimes = countr_zero(b);
       int mintimes = min(atimes, btimes);
       a >>= atimes;
       for (;;) {
-        // Thừa số chung 2 của a và b đã được tính rồi, về sau không thể xảy ra trường hợp a là số chẵn
+        // Thừa số chung 2 của a và b đã được tính rồi, về sau không thể xảy ra
+        // trường hợp a là số chẵn
         b >>= btimes;
         // Đảm bảo a<=b
         if (a > b) swap(a, b);
@@ -203,7 +205,7 @@ Các phép toán số lớn cần cài đặt: phép trừ, so sánh lớn nhỏ
 Đoạn code trên tham khảo cách cài đặt `std::gcd` trong C++17 của [libstdc++](https://github.com/gcc-mirror/gcc/blob/1667962ae755db27965778b8c8c684c6c0c4da21/libstdc%2B%2B-v3/include/std/numeric#L173) và [MSVC](https://github.com/microsoft/STL/blob/9aca22477df4eed3222b4974746ee79129eb44e7/stl/inc/numeric#L591). Trong phạm vi dữ liệu `unsigned int` và `unsigned long long`, nếu có thể tính `countr_zero` với tốc độ cực nhanh, thì thuật toán Stein sẽ nhanh hơn thuật toán Euclid, nhưng ngược lại thì có thể chậm hơn thuật toán Euclid.
 
 ???+ note "Về countr_zero"
-    1.  gcc có [hàm tích hợp sẵn (Built-in)](../bit.md#gcc-内建函数) `__builtin_ctz` (32 bit) hoặc `__builtin_ctzll` (64 bit) có thể thay thế cho `countr_zero` trong đoạn code trên;
+    1.  gcc có [hàm tích hợp sẵn (Built-in)](../bit.md#hàm-nội-dựng-built-in-của-gcc) `__builtin_ctz` (32 bit) hoặc `__builtin_ctzll` (64 bit) có thể thay thế cho `countr_zero` trong đoạn code trên;
     2.  Bắt đầu từ C++20, tệp tiêu đề `<bit>` đã bao gồm [`std::countr_zero`](https://en.cppreference.com/w/cpp/numeric/countr_zero);
     3.  Nếu không dùng các hàm không nằm trong thư viện chuẩn, và cũng không thể dùng chuẩn C++20, đoạn code dưới đây là một cách cài đặt đạt $O(1)$ sau khi tiền xử lý trong mô hình Word-RAM with multiplication:
     
@@ -222,7 +224,8 @@ Các phép toán số lớn cần cài đặt: phép trừ, so sánh lớn nhỏ
     Còn đối với phép toán số lớn, nếu cách cài đặt tương tự `bitset`, thì kết hợp với cách cài đặt `countr_zero` ở trên có thể hoàn thành trong độ phức tạp thời gian `O(n / w)`. Nhưng nếu không tiện tách theo từng bit nhị phân, thì chỉ có thể kiểm tra trực tiếp lũy thừa lớn nhất của $2$ là ước, độ phức tạp thời gian tùy thuộc vào cách cài đặt. Ví dụ:
     
     ```cpp
-    // Số nhị phân Big cài đặt theo thứ tự little-endian, yêu cầu có thể duyệt qua từng phần tử
+    // Số nhị phân Big cài đặt theo thứ tự little-endian, yêu cầu có thể duyệt qua
+    // từng phần tử
     int countr_zero(Big a) {
       int ans = 0;
       for (auto x : a) {
@@ -353,10 +356,10 @@ Dưới đây là chứng minh cho tính chất này.
     -   Khi $\gcd(a,b)=b$, $a\bmod b=0$, chắc chắn sẽ kết thúc đệ quy ở tầng tiếp theo.  
         Thu được $x_1=0,y_1=1$, hiển nhiên $a,b\ge 1\ge |x_1|,|y_1|$.
     -   Khi $\gcd(a,b)\not= b$, giả sử $|x_2|\le (a\bmod b),|y_2|\le b$.  
-        Vì $x_1=y_2,y_1=x_2-{\left\lfloor\dfrac{a}{b}\right\rfloor}y_2$   
+        Vì $x_1=y_2,y_1=x_2-{\left\lfloor\dfrac{a}{b}\right\rfloor}y_2$  
         Nên $|x_1|=|y_2|\le b,|y_1|\le|x_2|+|{\left\lfloor\dfrac{a}{b}\right\rfloor}y_2|\le (a\bmod b)+{\left\lfloor\dfrac{a}{b}\right\rfloor}|y_2|$  
-        $\le a-{\left\lfloor\dfrac{a}{b}\right\rfloor}b+{\left\lfloor\dfrac{a}{b}\right\rfloor}|y_2|\le a-{\left\lfloor\dfrac{a}{b}\right\rfloor}(b-|y_2|)$   
-        $a\bmod b=a-{\left\lfloor\dfrac{a}{b}\right\rfloor}b\le a-{\left\lfloor\dfrac{a}{b}\right\rfloor}(b-|y_2|)\le a$   
+        $\le a-{\left\lfloor\dfrac{a}{b}\right\rfloor}b+{\left\lfloor\dfrac{a}{b}\right\rfloor}|y_2|\le a-{\left\lfloor\dfrac{a}{b}\right\rfloor}(b-|y_2|)$  
+        $a\bmod b=a-{\left\lfloor\dfrac{a}{b}\right\rfloor}b\le a-{\left\lfloor\dfrac{a}{b}\right\rfloor}(b-|y_2|)\le a$  
         Do đó $|x_1|\le b,|y_1|\le a$ đúng.
 
 ### Viết thuật toán Euclid mở rộng bằng phương pháp lặp

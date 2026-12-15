@@ -36,8 +36,9 @@ void change(Complex y[], int len) {
   for (int i = 1, j = len / 2; i < len - 1; i++) {
     if (i < j) std::swap(y[i], y[j]);
 
-    // Hoán đổi các phần tử có chỉ số đảo ngược nhau, i < j đảm bảo chỉ hoán đổi một lần
-    // i tăng +1 bình thường, j tăng +1 theo kiểu đảo bit, luôn giữ i và j là đảo ngược của nhau
+    // Hoán đổi các phần tử có chỉ số đảo ngược nhau, i < j đảm bảo chỉ hoán đổi
+    // một lần i tăng +1 bình thường, j tăng +1 theo kiểu đảo bit, luôn giữ i và
+    // j là đảo ngược của nhau
     k = len / 2;
 
     while (j >= k) {

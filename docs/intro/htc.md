@@ -4,7 +4,7 @@ Bài viết này sẽ trình bày chủ yếu về quy trình viết bài khi th
 
 ## Hướng dẫn đóng góp
 
-Trước khi chỉnh sửa, vui lòng xem qua [Hướng dẫn đóng góp OI Wiki](https://github.com/OI-wiki/OI-wiki/blob/master/.github/CONTRIBUTING.md) và [Phương châm dự án](./about.md#phuong-cham-du-an) để phối hợp và trao đổi tốt hơn với các cộng tác viên trong cộng đồng.
+Trước khi chỉnh sửa, vui lòng xem qua [Hướng dẫn đóng góp OI Wiki](https://github.com/OI-wiki/OI-wiki/blob/master/.github/CONTRIBUTING.md) và [Phương châm dự án](./about.md#phương-châm-dự-án) để phối hợp và trao đổi tốt hơn với các cộng tác viên trong cộng đồng.
 
 ## Tham gia cộng tác
 
@@ -22,7 +22,7 @@ Trước khi chỉnh sửa, vui lòng xem qua [Hướng dẫn đóng góp OI Wik
 
 Chúng tôi trân trọng nhiệt huyết và công sức của mỗi cộng tác viên, đồng thời hiểu rằng trình độ chuyên môn của mọi người không giống nhau. Hãy cùng nhau hợp tác, chung tay vun đắp khu vườn tri thức này, dùng nội dung chuẩn xác và chuyên nghiệp để giúp đỡ nhiều độc giả hơn. Rất mong chờ sự đóng góp của bạn! Xin trích một câu nói của Wikipedia tại đây:
 
-> Đừng ngại chỉnh sửa, hãy mạnh dạn cập nhật trang![^ref1]
+> Đừng ngại chỉnh sửa, hãy mạnh dạn cập nhật trang\![^ref1]
 
 ### Chỉnh sửa trên GitHub
 
@@ -38,19 +38,19 @@ Việc tham gia viết bài cho **OI Wiki** **cần** có một tài khoản Git
 1.  Tìm trang tương ứng trên **OI Wiki**;
 2.  Nhấn nút **「Chỉnh sửa trang này」** (<i class="md-icon">edit</i>) ở góc trên bên phải phần nội dung chính (bên trái mục lục); sau khi xác nhận bạn đã đọc trang này và [Sổ tay định dạng](./format.md), nhấn nút để chuyển tới GitHub tiến hành chỉnh sửa theo hướng dẫn;
 3.  Viết nội dung bạn muốn sửa vào khung soạn thảo. Lưu ý, trong quá trình chỉnh sửa và gửi thay đổi sau đó, vui lòng **tắt phần mềm dịch tự động**, vì nó có thể gây ra những rắc rối không đáng có (ví dụ tệp bạn sửa đôi khi bị đổi tên sai, làm ảnh hưởng đến cấu trúc thư mục);
-4.  Sau khi viết xong, cuộn xuống cuối trang, điền thông điệp commit theo [Quy chuẩn định dạng thông điệp commit](#quy-chuan-dinh-dang-thong-diep-commit) trong bài viết này, rồi nhấn nút **Propose changes** để gửi thay đổi. Sau khi nhấn nút, GitHub sẽ tự động tạo cho bạn một nhánh (fork) của kho lưu trữ **OI Wiki** và thêm commit của bạn vào nhánh đó.
-5.  GitHub sẽ tự động chuyển đến trang kho lưu trữ nhánh của bạn; lúc này phía trên trang sẽ hiện nút **Create pull request** màu xanh lá. Sau khi nhấn vào, GitHub sẽ chuyển sang trang tạo Pull Request. Cuộn xuống kiểm tra lại các thay đổi mình đã thực hiện để đảm bảo không có sai sót, viết thông tin Pull Request theo quy chuẩn trong mục [Quy chuẩn định dạng thông tin Pull Request](#quy-chuan-dinh-dang-thong-tin-pull-request) của bài viết này, rồi nhấn nút **Create pull request** màu xanh lá trên trang để tạo Pull Request.
+4.  Sau khi viết xong, cuộn xuống cuối trang, điền thông điệp commit theo [Quy chuẩn định dạng thông điệp commit](#quy-chuẩn-định-dạng-thông-điệp-commit) trong bài viết này, rồi nhấn nút **Propose changes** để gửi thay đổi. Sau khi nhấn nút, GitHub sẽ tự động tạo cho bạn một nhánh (fork) của kho lưu trữ **OI Wiki** và thêm commit của bạn vào nhánh đó.
+5.  GitHub sẽ tự động chuyển đến trang kho lưu trữ nhánh của bạn; lúc này phía trên trang sẽ hiện nút **Create pull request** màu xanh lá. Sau khi nhấn vào, GitHub sẽ chuyển sang trang tạo Pull Request. Cuộn xuống kiểm tra lại các thay đổi mình đã thực hiện để đảm bảo không có sai sót, viết thông tin Pull Request theo quy chuẩn trong mục [Quy chuẩn định dạng thông tin Pull Request](#quy-chuẩn-định-dạng-thông-tin-pull-request) của bài viết này, rồi nhấn nút **Create pull request** màu xanh lá trên trang để tạo Pull Request.
 6.  Nếu không có trục trặc gì, Pull Request của bạn đã được gửi thành công tới kho lưu trữ, chỉ cần chờ quản trị viên duyệt và gộp vào kho lưu trữ chính là xong.
 
 Trong thời gian chờ được gộp, bạn có thể góp ý, thả thích hoặc không thích cho Pull Request của người khác. Nếu có thông báo mới, ở góc trên bên phải trang web sẽ hiện nhắc nhở, kèm theo thông báo qua email (tùy thuộc vào cách nhận thông báo bạn cấu hình trong phần cài đặt cá nhân).
 
 #### Chỉnh sửa nội dung nhiều trang cùng lúc
 
-Nếu bạn cần chỉnh sửa đồng thời nội dung của nhiều trang không liên quan đến nhau, vui lòng làm theo mục [Chỉnh sửa nội dung trong một trang đơn lẻ](#chinh-sua-noi-dung-trong-mot-trang-don-le) ở trên để sửa lần lượt từng trang.
+Nếu bạn cần chỉnh sửa đồng thời nội dung của nhiều trang không liên quan đến nhau, vui lòng làm theo mục [Chỉnh sửa nội dung trong một trang đơn lẻ](#chỉnh-sửa-nội-dung-trong-một-trang-đơn-lẻ) ở trên để sửa lần lượt từng trang.
 
 1.  Mở kho lưu trữ [OI-Wiki/OI-Wiki](https://github.com/OI-Wiki/OI-Wiki), nhấn phím <kbd>.</kbd> trên bàn phím (hoặc đổi `github.com` trong URL thành `github.dev`)[^ref2] để vào trình soạn thảo VS Code phiên bản web của GitHub;
 2.  Thực hiện các thay đổi đối với tệp nguồn của trang trong trình soạn thảo; bạn có thể dùng nút xem trước ở góc trên bên phải (hoặc nhấn tổ hợp phím <kbd>Ctrl+K</kbd><kbd>V</kbd>) để mở giao diện xem trước ở bên phải;
-3.  Sau khi sửa xong, mở tab Source Control ở bên trái, điền thông điệp commit theo [Quy chuẩn định dạng thông điệp commit](#quy-chuan-dinh-dang-thong-diep-commit) trong bài viết này rồi commit. Khi commit, hệ thống sẽ hỏi có tạo nhánh cho kho lưu trữ này không, hãy nhấn nút **Fork Repository** màu xanh lá.
+3.  Sau khi sửa xong, mở tab Source Control ở bên trái, điền thông điệp commit theo [Quy chuẩn định dạng thông điệp commit](#quy-chuẩn-định-dạng-thông-điệp-commit) trong bài viết này rồi commit. Khi commit, hệ thống sẽ hỏi có tạo nhánh cho kho lưu trữ này không, hãy nhấn nút **Fork Repository** màu xanh lá.
 4.  Sau khi commit, ở chính giữa phía trên trang web sẽ bật lên một hộp thoại nhắc: ở hộp thoại đầu tiên hãy điền tiêu đề, ở hộp thoại thứ hai điền tên nhánh đích của kho lưu trữ cho lần gửi này. Sau đó ở góc dưới bên phải sẽ hiện thông báo dạng `Created Pull Request #1 for OI-Wiki/OI-Wiki.`, nhấn vào liên kết chữ xanh là có thể xem Pull Request đó.
 
 #### Bổ sung thay đổi vào Pull Request
@@ -59,8 +59,8 @@ Nếu bạn cần chỉnh sửa đồng thời nội dung của nhiều trang kh
 2.  Ngay dưới tiêu đề của trang Pull Request sẽ có một dòng chữ dạng `<ID của bạn> wants to merge x commits into OI-wiki:master from <ID của bạn>:patch-1`, hãy nhấn vào phần `<ID của bạn>:patch-1`.
 3.  Bạn sẽ được chuyển hướng về kho lưu trữ nhánh của mình, và tên nhánh ở góc trên bên trái danh sách tệp chính là tên nhánh bạn đã dùng để gửi Pull Request (trong ví dụ này là `patch-1`).
 4.  Thực hiện các thay đổi bạn cần.
-    -   Nếu bạn cần chỉnh sửa một tệp đơn lẻ hoặc nhiều trang không liên quan đến nhau, hãy tìm trực tiếp tệp bạn cần và chỉnh sửa; sau khi sửa xong, cuộn xuống cuối trang, điền thông điệp commit theo [Quy chuẩn định dạng thông điệp commit](#quy-chuan-dinh-dang-thong-diep-commit) trong bài viết này rồi nhấn nút **Commit changes** để gửi thay đổi.
-    -   Nếu bạn cần chỉnh sửa nhiều tệp, nhấn phím <kbd>.</kbd> trên bàn phím (hoặc đổi `github.com` trong URL thành `github.dev`)[^ref2] để vào trình soạn thảo VS Code phiên bản web của GitHub và chỉnh sửa. Sau đó dùng tab Source Control bên trái, điền thông điệp commit theo [Quy chuẩn định dạng thông điệp commit](#quy-chuan-dinh-dang-thong-diep-commit) và commit thay đổi.
+    -   Nếu bạn cần chỉnh sửa một tệp đơn lẻ hoặc nhiều trang không liên quan đến nhau, hãy tìm trực tiếp tệp bạn cần và chỉnh sửa; sau khi sửa xong, cuộn xuống cuối trang, điền thông điệp commit theo [Quy chuẩn định dạng thông điệp commit](#quy-chuẩn-định-dạng-thông-điệp-commit) trong bài viết này rồi nhấn nút **Commit changes** để gửi thay đổi.
+    -   Nếu bạn cần chỉnh sửa nhiều tệp, nhấn phím <kbd>.</kbd> trên bàn phím (hoặc đổi `github.com` trong URL thành `github.dev`)[^ref2] để vào trình soạn thảo VS Code phiên bản web của GitHub và chỉnh sửa. Sau đó dùng tab Source Control bên trái, điền thông điệp commit theo [Quy chuẩn định dạng thông điệp commit](#quy-chuẩn-định-dạng-thông-điệp-commit) và commit thay đổi.
 5.  Lúc này các thay đổi của bạn sẽ tự động được bổ sung vào Pull Request của bạn.
 
 ### Sử dụng Git để chỉnh sửa cục bộ

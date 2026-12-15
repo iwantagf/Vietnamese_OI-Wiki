@@ -17,7 +17,8 @@ int main() {
     for (int t = 1; t < i; ++t) c[i][t] = c[i - 1][t - 1] + c[i - 1][t];
     fill(f, f + K + 1, INF);
     f[0] = 0;
-    // Mỗi vật phẩm lớn đóng góp c[i][t] cách, dùng cái túi không giới hạn để tìm số vật phẩm ít nhất.
+    // Mỗi vật phẩm lớn đóng góp c[i][t] cách, dùng Knapsack không giới hạn để
+    // tìm số vật phẩm ít nhất.
     for (int t = 0; t <= i; ++t) {
       for (int j = c[i][t]; j <= K; ++j) {
         if (f[j - c[i][t]] + 1 < f[j]) {

@@ -1,5 +1,6 @@
 // Một bài toán dãy con tăng dài nhất (LIS) 2 chiều
-// Để xác định một phần tử có nằm trong dãy con tăng dài nhất hay không, có thể chạy CDQ hai lần xuôi và ngược
+// Để xác định một phần tử có nằm trong dãy con tăng dài nhất hay không, có thể
+// chạy CDQ hai lần xuôi và ngược
 #include <algorithm>
 #include <iomanip>
 #include <iostream>

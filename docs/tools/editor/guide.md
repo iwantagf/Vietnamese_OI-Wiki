@@ -16,27 +16,27 @@ Xem tại <https://www.noi.cn/xw/2009-03-23/714714.shtml> hoặc cài đặt the
 #### Các tệp thư viện động và tên gói cần thiết
 
 | Thư viện động       | Tên gói Arch     | Tên gói Debian | Tên gói Fedora | Tên gói openSUSE x86 | Tên gói openSUSE x86\_64 |
-| ------------------- | ---------------- | -------------- | -------------- | -------------------- | ----------------------- |
-| libpng12.so.0       | lib32-libpng12   | libpng12       | libpng12       | libpng12-0           | libpng12-0-32bit        |
-| libSM.so.6          | lib32-libsm      | libsm6         | libSM          | libSM6               | libSM6-32bit            |
-| libICE.so.6         | lib32-libice     | libice6        | libICE         | libICE6              | libICE6-32bit           |
-| libXi.so.6          | lib32-libxi      | libxi6         | libXi          | libXi6               | libXi6-32bit            |
-| libXrender.so.1     | lib32-libxrender | libxrender1    | libXrender     | libXrender1          | libXrender1-32bit       |
-| libXrandr.so.2      | lib32-libxrandr  | libxrandr      | libXrandr      | libXrandr2           | libXrandr2-32bit        |
-| libfreetype.so.6    | lib32-freetype2  | libfreetype6   | freetype       | libfreetype6         | libfreetype6-32bit      |
-| libfontconfig.so.1  | lib32-fontconfig | libfontconfig1 | fontconfig     | libfontconfig1       | libfontconfig1-32bit    |
-| libXext.so.6        | lib32-libxext    | libxext6       | libXext        | libXext6             | libXext6-32bit          |
-| libX11.so.6         | lib32-libx11     | libx11-6       | libX11         | libX11-6             | libX11-6-32bit          |
-| libz.so.1           | lib32-zlib       | zlib1g         | zlib           | libz1                | libz1-32bit             |
-| libgthread-2.0.so.0 | lib32-glib2      | libglib2.0-0   | glib2          | libgthread-2\_0-0    | libgthread-2\_0-0-32bit |
-| libglib-2.0.so.0    | lib32-glib2      | libglib2.0-0   | glib2          | libglib2\_0-0        | libglib2\_0-0-32bit     |
-| libstdc++.so.6      | lib32-gcc-libs   | libstdc++6     | libstdc++      | libstdc++6           | libstdc++6-32bit        |
-| libgcc\_s.so.1      | lib32-gcc-libs   | lib32gcc1      | libgcc         | libgcc\_s1           | libgcc\_s1              |
-| librt.so.1          | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit             |
-| libpthread.so.0     | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit             |
-| libdl.so.2          | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit             |
-| libm.so.6           | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit             |
-| libc.so.6           | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit             |
+| ------------------- | ---------------- | -------------- | -------------- | -------------------- | ------------------------ |
+| libpng12.so.0       | lib32-libpng12   | libpng12       | libpng12       | libpng12-0           | libpng12-0-32bit         |
+| libSM.so.6          | lib32-libsm      | libsm6         | libSM          | libSM6               | libSM6-32bit             |
+| libICE.so.6         | lib32-libice     | libice6        | libICE         | libICE6              | libICE6-32bit            |
+| libXi.so.6          | lib32-libxi      | libxi6         | libXi          | libXi6               | libXi6-32bit             |
+| libXrender.so.1     | lib32-libxrender | libxrender1    | libXrender     | libXrender1          | libXrender1-32bit        |
+| libXrandr.so.2      | lib32-libxrandr  | libxrandr      | libXrandr      | libXrandr2           | libXrandr2-32bit         |
+| libfreetype.so.6    | lib32-freetype2  | libfreetype6   | freetype       | libfreetype6         | libfreetype6-32bit       |
+| libfontconfig.so.1  | lib32-fontconfig | libfontconfig1 | fontconfig     | libfontconfig1       | libfontconfig1-32bit     |
+| libXext.so.6        | lib32-libxext    | libxext6       | libXext        | libXext6             | libXext6-32bit           |
+| libX11.so.6         | lib32-libx11     | libx11-6       | libX11         | libX11-6             | libX11-6-32bit           |
+| libz.so.1           | lib32-zlib       | zlib1g         | zlib           | libz1                | libz1-32bit              |
+| libgthread-2.0.so.0 | lib32-glib2      | libglib2.0-0   | glib2          | libgthread-2\_0-0    | libgthread-2\_0-0-32bit  |
+| libglib-2.0.so.0    | lib32-glib2      | libglib2.0-0   | glib2          | libglib2\_0-0        | libglib2\_0-0-32bit      |
+| libstdc++.so.6      | lib32-gcc-libs   | libstdc++6     | libstdc++      | libstdc++6           | libstdc++6-32bit         |
+| libgcc\_s.so.1      | lib32-gcc-libs   | lib32gcc1      | libgcc         | libgcc\_s1           | libgcc\_s1               |
+| librt.so.1          | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit              |
+| libpthread.so.0     | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit              |
+| libdl.so.2          | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit              |
+| libm.so.6           | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit              |
+| libc.so.6           | lib32-glibc      | libc6          | glibc          | glibc                | glibc-32bit              |
 
 #### Cài đặt trên Debian hoặc Ubuntu
 

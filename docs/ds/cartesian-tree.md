@@ -38,11 +38,15 @@ Hiển nhiên mỗi phần tử vào và ra khỏi chuỗi phải tối đa mộ
 ```cpp
 // stk duy trì chỉ số trong dãy tương ứng với các nút trên Cartesian Tree
 for (int i = 1; i <= n; i++) {
-  int k = top;  // top biểu thị đỉnh ngăn xếp trước thao tác, k biểu thị đỉnh ngăn xếp hiện tại
+  int k = top;  // top biểu thị đỉnh ngăn xếp trước thao tác, k biểu thị đỉnh
+                // ngăn xếp hiện tại
   while (k > 0 && w[stk[k]] > w[i]) k--;  // Duy trì các nút trên chuỗi phải
   if (k) rs[stk[k]] = i;  // Phần tử đỉnh ngăn xếp.con phải := phần tử hiện tại
-  if (k < top) ls[i] = stk[k + 1];  // Phần tử hiện tại.con trái := phần tử vừa bị pop ra trước đó
-  stk[++k] = i;                     // Đưa phần tử hiện tại vào ngăn xếp
+  if (k < top)
+    ls[i] =
+        stk[k +
+            1];  // Phần tử hiện tại.con trái := phần tử vừa bị pop ra trước đó
+  stk[++k] = i;  // Đưa phần tử hiện tại vào ngăn xếp
   top = k;
 }
 ```

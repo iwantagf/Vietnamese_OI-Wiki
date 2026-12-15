@@ -81,13 +81,13 @@ Nếu chỉ dùng danh sách kề không có thứ tự để lưu cạnh, và m
 
 Phần cài đặt tham khảo sử dụng cấu trúc Quad-edge[^quad-edge] để duy trì thứ tự xoay của các cạnh. Mỗi cạnh vô hướng được lưu bằng bốn cạnh có hướng, trong đó hai cạnh biểu diễn hai chiều của đồ thị gốc, hai cạnh còn lại biểu diễn hai chiều của đồ thị đối ngẫu. Các bản ghi của cùng một nhóm được lưu liên tiếp nhau, vì vậy chỉ cần duy trì điểm gốc của mỗi cạnh có hướng và cạnh ngược chiều kim đồng hồ tiếp theo có cùng điểm gốc, là có thể thực hiện các thao tác sau trong thời gian $O(1)$:
 
-| Thao tác        | Ý nghĩa                                                             |
-| --------------- | ------------------------------------------------------------------- |
-| `rev(e)`        | Cạnh ngược chiều                                                    |
-| `onext(e)`      | Cạnh ngược chiều kim đồng hồ tiếp theo có cùng điểm gốc             |
-| `oprev(e)`      | Cạnh ngược chiều kim đồng hồ liền trước có cùng điểm gốc            |
-| `lnext(e)`      | Tiến thêm một cạnh dọc theo biên của mặt bên trái                   |
-| `onext(rev(e))` | Lùi lại một cạnh dọc theo biên của mặt bên phải                     |
+| Thao tác        | Ý nghĩa                                                  |
+| --------------- | -------------------------------------------------------- |
+| `rev(e)`        | Cạnh ngược chiều                                         |
+| `onext(e)`      | Cạnh ngược chiều kim đồng hồ tiếp theo có cùng điểm gốc  |
+| `oprev(e)`      | Cạnh ngược chiều kim đồng hồ liền trước có cùng điểm gốc |
+| `lnext(e)`      | Tiến thêm một cạnh dọc theo biên của mặt bên trái        |
+| `onext(rev(e))` | Lùi lại một cạnh dọc theo biên của mặt bên phải          |
 
 `splice(a, b)` đồng thời chỉnh sửa quan hệ xoay của cả đồ thị gốc và đồ thị đối ngẫu, dùng để ghép nối hoặc tách rời chu trình chứa hai cạnh. `connect(a, b)` nối điểm cuối của `a` và điểm đầu của `b` trong cùng một mặt. Khi xóa cạnh, tách hai chiều của nó khỏi các chu trình tương ứng. Các thao tác topo này chỉ cần sửa đổi một số lượng hằng số bản ghi; phần cài đặt tham khảo dùng mảng động để cấp phát và thu hồi cạnh, với thời gian khấu hao là $O(1)$.
 
@@ -120,7 +120,7 @@ Sau khi dựng DT, tận dụng thứ tự xoay của các cạnh có sẵn đ�
 
 [Luogu P6362 平面欧几里得最小生成树](https://www.luogu.com.cn/problem/P6362) Ứng dụng kinh điển của phép chia tam giác
 
-[SGU 383 Caravans](https://codeforces.com/problemsets/acmsguru/problem/99999/383) Phép chia tam giác + Nâng nhị phân (Binary Lifting)
+[SGU 383 Caravans](https://codeforces.com/problemsets/acmsguru/problem/99999/383) Phép chia tam giác + Binary Lifting
 
 [ContestHunter. 无尽的毁灭](http://noi-test.zzstep.com/contest/Beta%20Round%20%EF%BC%832%20%28%E6%96%B0%E7%96%86%E7%9C%81%E9%98%9F%E4%BA%92%E6%B5%8BWeek1-Day2%29/%E6%97%A0%E5%B0%BD%E7%9A%84%E6%AF%81%E7%81%AD) Chia tam giác tìm đồ thị đối ngẫu để dựng biểu đồ Voronoi
 

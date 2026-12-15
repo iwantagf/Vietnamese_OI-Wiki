@@ -50,11 +50,11 @@ Trong ứng dụng thực tế, ta thường sử dụng một hàm `solve(l,r)`
     
     Suy nghĩ một chút sẽ thấy điều kiện $a_{i} \leq a_{j}$ không còn tác dụng gì nữa: vì $i$ không lớn hơn $mid$, còn $j$ lớn hơn $mid$, nên $i$ chắc chắn nhỏ hơn $j$; do đã sắp xếp dãy theo $a$, nên chắc chắn có $a_{i} \leq a_{j}$. Bây giờ chỉ còn lại hai điều kiện ràng buộc: $b_{i} \leq b_{j}$ và $c_{i} \leq c_{j}$. Dựa vào điều kiện này, ta có thể duyệt từng $j$ và tìm xem có bao nhiêu $i$ thỏa mãn điều kiện.
     
-    Để thuận tiện cho việc duyệt, sắp xếp tất cả các điểm trong $(l,mid)$ và $(mid+1,r)$ theo giá trị $b$ từ nhỏ đến lớn. Sau đó lần lượt duyệt từng $j$, chèn tất cả các điểm $i$ có $b_{i} \leq b_{j}$ vào một cấu trúc dữ liệu nào đó (ở đây ta chọn [Cây chỉ số nhị phân (Fenwick Tree / BIT)](../ds/fenwick.md)). Lúc này, truy vấn số điểm trong cây chỉ số nhị phân có giá trị $c$ nhỏ hơn hoặc bằng $c_{j}$ sẽ thu được số lượng $i$ có thể ghép cặp hợp lệ với điểm $j$.
+    Để thuận tiện cho việc duyệt, sắp xếp tất cả các điểm trong $(l,mid)$ và $(mid+1,r)$ theo giá trị $b$ từ nhỏ đến lớn. Sau đó lần lượt duyệt từng $j$, chèn tất cả các điểm $i$ có $b_{i} \leq b_{j}$ vào một cấu trúc dữ liệu nào đó (ở đây ta chọn [Fenwick Tree (BIT)](../ds/fenwick.md)). Lúc này, truy vấn số điểm trong Fenwick Tree có giá trị $c$ nhỏ hơn hoặc bằng $c_{j}$ sẽ thu được số lượng $i$ có thể ghép cặp hợp lệ với điểm $j$.
     
-    Khi chèn một điểm có giá trị $c$ bằng $x$, ta cộng $1$ vào vị trí $x$ của cây chỉ số nhị phân; còn thao tác truy vấn xem trong cây chỉ số nhị phân có bao nhiêu điểm nhỏ hơn hoặc bằng $x$ thực chất chính là tính [Mảng cộng dồn (Prefix Sum)](../basic/prefix-sum.md). Chỉ cần ta thực hiện [rời rạc hóa](../misc/discrete.md) cho tất cả các giá trị $c$ từ trước, độ phức tạp của ta sẽ chính xác.
+    Khi chèn một điểm có giá trị $c$ bằng $x$, ta cộng $1$ vào vị trí $x$ của Fenwick Tree; còn thao tác truy vấn xem trong Fenwick Tree có bao nhiêu điểm nhỏ hơn hoặc bằng $x$ thực chất chính là tính [Mảng cộng dồn (Prefix Sum)](../basic/prefix-sum.md). Chỉ cần ta thực hiện [rời rạc hóa](../misc/discrete.md) cho tất cả các giá trị $c$ từ trước, độ phức tạp của ta sẽ chính xác.
     
-    Với mỗi $j$, ta đều cần chèn tất cả các điểm $i$ có $b_{i} \leq b_{j}$ vào cây chỉ số nhị phân. Vì tất cả $i$ và $j$ đều đã được sắp xếp theo giá trị $b$ từ trước, nên chỉ cần dùng kỹ thuật hai con trỏ để chèn điểm vào cây chỉ số nhị phân, số lần thao tác chèn vào cây chỉ số nhị phân có thể giảm từ $O(n^2)$ xuống còn $O(n)$.
+    Với mỗi $j$, ta đều cần chèn tất cả các điểm $i$ có $b_{i} \leq b_{j}$ vào Fenwick Tree. Vì tất cả $i$ và $j$ đều đã được sắp xếp theo giá trị $b$ từ trước, nên chỉ cần dùng kỹ thuật hai con trỏ để chèn điểm vào Fenwick Tree, số lần thao tác chèn vào Fenwick Tree có thể giảm từ $O(n^2)$ xuống còn $O(n)$.
     
     Thông qua quy trình thuật toán như vậy, ta đã xử lý xong thông tin về các cặp điểm loại thứ hai trong thời gian $O(n\log n)$. Lúc này, độ phức tạp thời gian của thuật toán là $T(n)=T(\lfloor \frac{n}{2} \rfloor)+T(\lceil \frac{n}{2} \rceil)+O(n\log n)=O(n\log^2n)$.
 
@@ -75,7 +75,7 @@ Trong ứng dụng thực tế, ta thường sử dụng một hàm `solve(l,r)`
 
 ## Chia để trị CDQ tối ưu hóa chuyển trạng thái Quy hoạch động 1D/1D
 
-Nội dung liên quan: [Tối ưu hóa DP bằng chia để trị CDQ](../dp/opt/dp-opt.md#cdq-分治优化-dp)
+Nội dung liên quan: [Tối ưu hóa DP bằng chia để trị CDQ](../dp/opt/dp-opt.md#tối-ưu-hóa-dp-bằng-cdq)
 
 Quy hoạch động 1D/1D chỉ một lớp bài toán DP cụ thể, đặc trưng của dạng bài này là mảng DP có một chiều và bước chuyển trạng thái là $O(n)$. Nếu điều kiện thuận lợi, đôi khi có thể thông qua chia để trị CDQ để giảm độ phức tạp thời gian của chúng từ $O(n^2)$ xuống $O(n\log^2n)$.
 
@@ -96,7 +96,7 @@ Quá trình chuyển trạng thái này tương đối theo khuôn mẫu. Giả 
 3.  Xử lý tất cả các quan hệ chuyển trạng thái với $l \leq j \leq mid$, $mid+1 \leq i \leq r$;
 4.  Gọi đệ quy `solve(mid+1,r)`.
 
-Cách làm ở bước thứ ba gần giống với chia để trị CDQ tìm thứ tự bộ ba. Khi xử lý các quan hệ chuyển trạng thái $l \leq j \leq mid$, $mid+1 \leq i \leq r$, ta sẽ thấy không cần phải quan tâm đến điều kiện ràng buộc $j < i$ nữa. Do đó, ta vẫn sắp xếp tất cả các điểm $i$ và điểm $j$ theo giá trị $a$, sau đó dùng hai con trỏ chèn các điểm $j$ vào cây chỉ số nhị phân, cuối cùng truy vấn giá trị lớn nhất trên tiền tố để cập nhật $dp_{i}$ là được.
+Cách làm ở bước thứ ba gần giống với chia để trị CDQ tìm thứ tự bộ ba. Khi xử lý các quan hệ chuyển trạng thái $l \leq j \leq mid$, $mid+1 \leq i \leq r$, ta sẽ thấy không cần phải quan tâm đến điều kiện ràng buộc $j < i$ nữa. Do đó, ta vẫn sắp xếp tất cả các điểm $i$ và điểm $j$ theo giá trị $a$, sau đó dùng hai con trỏ chèn các điểm $j$ vào Fenwick Tree, cuối cùng truy vấn giá trị lớn nhất trên tiền tố để cập nhật $dp_{i}$ là được.
 
 ### Chứng minh tính đúng đắn của quá trình chuyển trạng thái
 
@@ -112,7 +112,7 @@ Cây đệ quy của chia để trị CDQ được minh họa như dưới đây
 
 ![Cây đệ quy của chia để trị CDQ](./images/cdq-divide.svg)
 
-Khi thực thi quy trình thuật toán vừa rồi, lấy điểm $8$ làm ví dụ, giá trị DP của nó được cập nhật hoàn tất trong 3 hàm là `solve(1,8)`, `solve(5,8)`, `solve(7,8)`, và các điểm dùng để cập nhật cho nó trong ba lần đó lần lượt nằm trong ba đoạn rời nhau là $(1,4)$, $(5,6)$, $(7,7)$; lại lấy điểm $5$ làm ví dụ, giá trị DP của nó được giải quyết trong hàm `solve(1,8)`, và đoạn cập nhật cho nó là $(1,4)$. Quan sát kỹ sẽ thấy giá trị DP của một điểm $i$ được cập nhật $\log$ lần, hơn nữa các đoạn cập nhật cho nó chính xác là $\log$ đoạn được tách ra của $(1,i-1)$ trên Cây phân đoạn (Segment Tree). Do đó, ta thực sự đảm bảo rằng mọi $j$ hợp lệ đều đã cập nhật cho điểm $i$, thỏa mãn điều kiện thứ 2.
+Khi thực thi quy trình thuật toán vừa rồi, lấy điểm $8$ làm ví dụ, giá trị DP của nó được cập nhật hoàn tất trong 3 hàm là `solve(1,8)`, `solve(5,8)`, `solve(7,8)`, và các điểm dùng để cập nhật cho nó trong ba lần đó lần lượt nằm trong ba đoạn rời nhau là $(1,4)$, $(5,6)$, $(7,7)$; lại lấy điểm $5$ làm ví dụ, giá trị DP của nó được giải quyết trong hàm `solve(1,8)`, và đoạn cập nhật cho nó là $(1,4)$. Quan sát kỹ sẽ thấy giá trị DP của một điểm $i$ được cập nhật $\log$ lần, hơn nữa các đoạn cập nhật cho nó chính xác là $\log$ đoạn được tách ra của $(1,i-1)$ trên Segment Tree. Do đó, ta thực sự đảm bảo rằng mọi $j$ hợp lệ đều đã cập nhật cho điểm $i$, thỏa mãn điều kiện thứ 2.
 
 Tiếp theo, phân tích luồng thực thi thuật toán của chúng ta:
 
@@ -130,7 +130,7 @@ Tiếp theo, phân tích luồng thực thi thuật toán của chúng ta:
 
 Thông qua việc mô phỏng luồng hàm, ta phát hiện ra một điều: mỗi khi `solve(l,r)` kết thúc, các giá trị DP của đoạn $(l,r)$ sẽ được tính toán xong toàn bộ. Vì mỗi lần ta thực thi hàm chuyển trạng thái, `solve(l,mid)` đã kết thúc rồi, nên mọi quá trình chuyển trạng thái mà ta thực thi đều hợp lệ, thỏa mãn điều kiện thứ 1.
 
-Từ quá trình vừa rồi có thể thấy, nếu coi cây đệ quy của chia để trị CDQ như một Cây phân đoạn, thì chia để trị CDQ chính là **hàm duyệt trung thứ tự (in-order traversal)** của Cây phân đoạn này, điều này tương đương với việc xử lý tất cả các giá trị DP theo thứ tự, chỉ là tách rời thứ tự chuyển trạng thái ra, do đó thuật toán đúng.
+Từ quá trình vừa rồi có thể thấy, nếu coi cây đệ quy của chia để trị CDQ như một Segment Tree, thì chia để trị CDQ chính là **hàm duyệt trung thứ tự (in-order traversal)** của Segment Tree này, điều này tương đương với việc xử lý tất cả các giá trị DP theo thứ tự, chỉ là tách rời thứ tự chuyển trạng thái ra, do đó thuật toán đúng.
 
 ### Bài tập ví dụ
 
@@ -167,7 +167,7 @@ Lưu ý rằng, nếu các thao tác sửa đổi **độc lập** với nhau, t
     Duy trì một mảng hai chiều, hỗ trợ cộng thêm một số vào bên trong một vùng hình chữ nhật, và mỗi lần truy vấn tổng của một vùng hình chữ nhật.
 
 ??? note "Hướng dẫn giải"
-    Đối với phiên bản không có sửa đổi của bài toán này, tức là "Cho một mảng hai chiều, nhiều lần truy vấn tổng của một vùng hình chữ nhật", có một cách làm kinh điển là kết hợp Đường quét (Sweep Line) với Cây phân đoạn (Segment Tree). Cách làm cụ thể là trước tiên tách mỗi hình chữ nhật thành hai thao tác chèn và xóa, tiếp theo tách mỗi truy vấn thành dạng hiệu của các mảng cộng dồn hai chiều, cuối cùng xử lý ngoại tuyến. Tuy nhiên, bài toán gốc có kèm theo sửa đổi nên không thể sử dụng trực tiếp cách làm này.
+    Đối với phiên bản không có sửa đổi của bài toán này, tức là "Cho một mảng hai chiều, nhiều lần truy vấn tổng của một vùng hình chữ nhật", có một cách làm kinh điển là kết hợp Đường quét (Sweep Line) với Segment Tree. Cách làm cụ thể là trước tiên tách mỗi hình chữ nhật thành hai thao tác chèn và xóa, tiếp theo tách mỗi truy vấn thành dạng hiệu của các mảng cộng dồn hai chiều, cuối cùng xử lý ngoại tuyến. Tuy nhiên, bài toán gốc có kèm theo sửa đổi nên không thể sử dụng trực tiếp cách làm này.
     
     Thử sử dụng chia để trị CDQ cho bài toán này. Ta đưa toàn bộ các thao tác truy vấn và sửa đổi về xử lý ngoại tuyến. Các thao tác này tạo thành một dãy và có $O(N^2)$ cặp quan hệ sửa đổi - truy vấn. Vẫn sử dụng quy trình chung của chia để trị CDQ, chia tất cả các quan hệ thành ba loại, trong tầng chia để trị này chỉ xử lý các quan hệ sửa đổi - truy vấn vượt qua $mid$, các quan hệ sửa đổi - truy vấn còn lại giải quyết bằng đệ quy.
     
@@ -207,11 +207,11 @@ Lưu ý rằng, nếu các thao tác sửa đổi **độc lập** với nhau, t
     Tóm tắt đề bài trong một câu: Cho một đồ thị hỗ trợ sửa đổi động trọng số cạnh, yêu cầu sau mỗi lần sửa đổi trọng số cạnh, xuất ra tổng trọng số nhỏ nhất của Cây khung nhỏ nhất (MST) của đồ thị này.
 
 ??? note "Hướng dẫn giải"
-    Thực tế, có một cách làm kết hợp chia để trị trên Cây phân đoạn với LCT có thể giải quyết bài toán này, nhưng hằng số thời gian của cách cài đặt này quá lớn, có thể cần các kỹ thuật tối ưu hằng số tinh vi mới vượt qua được bài này, do đó có thể cân nhắc dùng chia để trị CDQ để giải quyết.
+    Thực tế, có một cách làm kết hợp chia để trị trên Segment Tree với LCT có thể giải quyết bài toán này, nhưng hằng số thời gian của cách cài đặt này quá lớn, có thể cần các kỹ thuật tối ưu hằng số tinh vi mới vượt qua được bài này, do đó có thể cân nhắc dùng chia để trị CDQ để giải quyết.
     
     Khác với các bài toán mà chia để trị CDQ thông thường giải quyết, lúc này khi sử dụng chia để trị CDQ không có quan hệ sửa đổi và truy vấn để ta thực hiện chia để trị, vì không thể xét riêng lẻ xem "việc sửa đổi một cạnh đóng góp gì cho Cây khung nhỏ nhất của toàn bộ đồ thị". Tư tưởng chia để trị CDQ truyền thống dường như không dễ áp dụng.
     
-    Từ bài tập ví dụ vừa rồi có thể thấy, chia để trị CDQ và Cây phân đoạn có mối liên hệ đặc biệt: chia để trị CDQ ngầm xây dựng một Cây phân đoạn (vì cây đệ quy của chia để trị CDQ chính là một Cây phân đoạn). CDQ thông thường là xét mối liên hệ giữa con trái và con phải của Cây phân đoạn. Còn bài toán này cần xét mối quan hệ giữa cha và con; nói cách khác, khi ta xử lý đoạn `solve(l,r)`, nếu có thể tìm cách làm cho quy mô của đồ thị trở thành một biến liên quan đến độ dài đoạn, thì có thể giải quyết được bài toán này.
+    Từ bài tập ví dụ vừa rồi có thể thấy, chia để trị CDQ và Segment Tree có mối liên hệ đặc biệt: chia để trị CDQ ngầm xây dựng một Segment Tree (vì cây đệ quy của chia để trị CDQ chính là một Segment Tree). CDQ thông thường là xét mối liên hệ giữa con trái và con phải của Segment Tree. Còn bài toán này cần xét mối quan hệ giữa cha và con; nói cách khác, khi ta xử lý đoạn `solve(l,r)`, nếu có thể tìm cách làm cho quy mô của đồ thị trở thành một biến liên quan đến độ dài đoạn, thì có thể giải quyết được bài toán này.
     
     Vậy cụ thể thiết kế thuật toán như thế nào?
     

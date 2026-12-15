@@ -2,24 +2,24 @@
 
 ![](images/hashtable.svg)
 
-Bảng băm (Hash Table), còn gọi là bảng tán xạ, là một cấu trúc dữ liệu lưu trữ dữ liệu dưới dạng "key-value". Lưu trữ dữ liệu dưới dạng "key-value" có nghĩa là bất kỳ khóa (key) nào cũng tương ứng duy nhất với một vị trí trong bộ nhớ. Chỉ cần nhập khóa cần tìm kiếm, ta có thể nhanh chóng tìm thấy giá trị (value) tương ứng của nó. Có thể hiểu bảng băm như một loại mảng nâng cao, trong đó chỉ số của mảng này có thể là số nguyên rất lớn, số thực, chuỗi ký tự hoặc thậm chí là struct.
+Bảng băm (Hash Table), còn gọi là bảng tán xạ, là một cấu trúc dữ liệu lưu trữ dữ liệu dưới dạng "key-value". Lưu trữ dữ liệu dưới dạng "key-value" có nghĩa là bất kỳ khóa (key) nào cũng tương ứng duy nhất với một vị trí trong bộ nhớ. Chỉ cần nhập khóa cần tìm kiếm, ta có thể nhanh chóng tìm thấy giá trị (value) tương ứng của nó. Có thể hiểu bảng băm như một loại mảng nâng cao, trong đó chỉ số của mảng này có thể là số nguyên rất lớn, số thực, string hoặc thậm chí là struct.
 
 ## Hàm băm (Hash Function)
 
-Để khóa tương ứng với một vị trí trong bộ nhớ, ta cần tính chỉ số cho khóa, tức là tính xem dữ liệu này nên được đặt ở đâu. Hàm tính chỉ số dựa trên khóa này được gọi là hàm băm (hash function), hay còn gọi là hàm tán xạ. Ví dụ, nếu khóa là số căn cước công dân của một người, hàm băm có thể là 4 chữ số cuối của số đó, hoặc tất nhiên cũng có thể là 4 chữ số đầu. "Số đuôi điện thoại" thường dùng trong đời sống cũng là một loại hàm băm. Trong các ứng dụng thực tế, khóa có thể là thứ phức tạp hơn, chẳng hạn như số thực, chuỗi ký tự, struct, v.v., lúc này cần thiết kế hàm băm phù hợp tùy theo tình huống cụ thể. Hàm băm phải dễ tính toán và cố gắng làm cho các chỉ số tính ra phân bố đều.
+Để khóa tương ứng với một vị trí trong bộ nhớ, ta cần tính chỉ số cho khóa, tức là tính xem dữ liệu này nên được đặt ở đâu. Hàm tính chỉ số dựa trên khóa này được gọi là hàm băm (hash function), hay còn gọi là hàm tán xạ. Ví dụ, nếu khóa là số căn cước công dân của một người, hàm băm có thể là 4 chữ số cuối của số đó, hoặc tất nhiên cũng có thể là 4 chữ số đầu. "Số đuôi điện thoại" thường dùng trong đời sống cũng là một loại hàm băm. Trong các ứng dụng thực tế, khóa có thể là thứ phức tạp hơn, chẳng hạn như số thực, string, struct, v.v., lúc này cần thiết kế hàm băm phù hợp tùy theo tình huống cụ thể. Hàm băm phải dễ tính toán và cố gắng làm cho các chỉ số tính ra phân bố đều.
 
 Sau khi có thể tính chỉ số cho key, chúng ta có thể biết giá trị value tương ứng với mỗi khóa nên được đặt ở đâu. Giả sử chúng ta dùng mảng `a` để lưu trữ dữ liệu, hàm băm là `f`, thì cặp khóa-giá trị `(key, value)` sẽ được đặt tại `a[f(key)]`. Bất kể khóa thuộc kiểu dữ liệu gì và phạm vi lớn đến đâu, `f(key)` đều là một số nguyên nằm trong phạm vi chấp nhận được và có thể dùng làm chỉ số của mảng.
 
 Trong OI, kiểu khóa phổ biến nhất hẳn là số nguyên. Khi phạm vi của khóa nhỏ, có thể dùng trực tiếp khóa làm chỉ số mảng, nhưng khi phạm vi của khóa lớn, chẳng hạn như lấy số nguyên trong phạm vi $10^9$ làm khóa, thì cần phải dùng đến bảng băm. Thông thường, người ta lấy khóa chia lấy dư (modulo) cho một số nguyên tố lớn làm chỉ số, tức là chọn $f(x)=x \bmod M$ làm hàm băm.
 
-Một trường hợp phổ biến khác là key là chuỗi ký tự. Do mảng không hỗ trợ chỉ số dạng chuỗi, mà việc chuyển chuỗi thành số để lưu trữ lại có thể tránh việc so sánh chuỗi nhiều lần, nên trong OI, thông thường người ta không dùng trực tiếp chuỗi làm khóa, mà tính giá trị băm (hash) của chuỗi trước, rồi mới lấy giá trị băm đó làm khóa để chèn vào bảng băm. Về giá trị băm của chuỗi, chúng ta thường áp dụng tư tưởng hệ cơ số, coi chuỗi như một số ở hệ cơ số $127$. Khi đó, với mỗi chuỗi $s$ có độ dài $n$, ta có:
+Một trường hợp phổ biến khác là key là string. Do mảng không hỗ trợ chỉ số dạng string, mà việc chuyển string thành số để lưu trữ lại có thể tránh việc so sánh string nhiều lần, nên trong OI, thông thường người ta không dùng trực tiếp string làm khóa, mà tính giá trị băm (hash) của string trước, rồi mới lấy giá trị băm đó làm khóa để chèn vào bảng băm. Về giá trị băm của string, chúng ta thường áp dụng tư tưởng hệ cơ số, coi string như một số ở hệ cơ số $127$. Khi đó, với mỗi string $s$ có độ dài $n$, ta có:
 
 $x = s_0 \cdot 127^0 + s_1 \cdot 127^1 + s_2 \cdot 127^2 + \dots + s_{n-1} \cdot 127^{n-1}$
 
 Chúng ta có thể lấy $x$ thu được chia lấy dư cho $2^{64}$ (tức là giá trị lớn nhất của `unsigned long long` cộng thêm 1). Như vậy, hiện tượng tràn số tự nhiên của `unsigned long long` sẽ tương đương với phép toán modulo, giúp thao tác trở nên thuận tiện hơn.
 
-Phương pháp này tuy đơn giản nhưng không hoàn hảo. Có thể tạo bộ test khiến phương pháp này xảy ra xung đột (tức là hai chuỗi có kết quả của $x$ sau khi lấy dư cho $2^{64}$ giống nhau).  
-Chúng ta có thể sử dụng phương pháp băm kép (Double Hash): chọn hai số nguyên tố lớn $a, b$. Chỉ khi giá trị băm của hai chuỗi chia lấy dư cho $a$ và chia lấy dư cho $b$ đều bằng nhau, chúng ta mới coi hai chuỗi này bằng nhau. Cách này có thể làm giảm đáng kể xác suất xung đột băm.
+Phương pháp này tuy đơn giản nhưng không hoàn hảo. Có thể tạo bộ test khiến phương pháp này xảy ra xung đột (tức là hai string có kết quả của $x$ sau khi lấy dư cho $2^{64}$ giống nhau).  
+Chúng ta có thể sử dụng phương pháp băm kép (Double Hash): chọn hai số nguyên tố lớn $a, b$. Chỉ khi giá trị băm của hai string chia lấy dư cho $a$ và chia lấy dư cho $b$ đều bằng nhau, chúng ta mới coi hai string này bằng nhau. Cách này có thể làm giảm đáng kể xác suất xung đột băm.
 
 ## Xung đột
 

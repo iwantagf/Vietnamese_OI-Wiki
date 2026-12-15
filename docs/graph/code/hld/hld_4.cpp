@@ -9,7 +9,8 @@ std::vector<int> G[N];
 
 int idx, fa[N], dep[N], siz[N], son[N], top[N], dfn[N], rnk[N];
 
-struct SegmentTree {  // Cài đặt Cây phân đoạn (Segment Tree) cho cộng đoạn, tính tổng đoạn
+struct SegmentTree {  // Cài đặt Cây phân đoạn (Segment Tree) cho cộng đoạn,
+                      // tính tổng đoạn
   lint sum[N << 2], lzy[N << 2];
 
   void maketag(int u, int l, int r, lint x) {
@@ -147,7 +148,8 @@ int main() {
     else if (op == 3)
       std::cin >> w, modify_subtree(u, w);  // Cập nhật cây con
     else if (op == 4)
-      std::cin >> v, std::cout << query_path(u, v) << "\n";  // Truy vấn đường đi
+      std::cin >> v,
+          std::cout << query_path(u, v) << "\n";  // Truy vấn đường đi
     else
       std::cout << query_subtree(u) << "\n";  // Truy vấn cây con
   }

@@ -50,8 +50,8 @@ map<pair<int, int>, int> edges;
 int main(int argc, char* argv[]) {
   registerTestlibCmd(argc, argv);
   int n = inf.readInt();  // Không cần readSpace() hay readEoln()
-  int m = inf.readInt();  // vì không cần kiểm tra tính hợp lệ của đầu vào chuẩn trong checker
-                          // (đã có validator)
+  int m = inf.readInt();  // vì không cần kiểm tra tính hợp lệ của đầu vào chuẩn
+                          // trong checker (đã có validator)
   for (int i = 0; i < m; i++) {
     int a = inf.readInt();
     int b = inf.readInt();
@@ -76,7 +76,8 @@ int main(int argc, char* argv[]) {
   int pvalue = 0;
   vector<int> ppath;
   vector<bool> used(n);
-  int plen = ouf.readInt(2, n, "number of vertices");  // Ít nhất bao gồm hai đỉnh s và t
+  int plen = ouf.readInt(
+      2, n, "number of vertices");  // Ít nhất bao gồm hai đỉnh s và t
   for (int i = 0; i < plen; i++) {
     int v = ouf.readInt(1, n, format("path[%d]", i + 1).c_str());
     if (used[v - 1])  // Kiểm tra mỗi cạnh có chỉ được dùng một lần không
@@ -211,24 +212,28 @@ Lưu ý rằng cách viết này đồng thời kiểm tra xem đáp án chuẩn
     // ....
     int k = ouf.readInt();
     vector<int> lst;
-    for (int i = 0; i < k; i++)  // k = 0 và k = -5 ở đây có tác dụng giống nhau (không đi vào thân vòng lặp)
+    for (int i = 0; i < k; i++)  // k = 0 và k = -5 ở đây có tác dụng giống nhau
+                                 // (không đi vào thân vòng lặp)
       lst.push_back(ouf.readInt());
     // Nhưng chúng ta không muốn chấp nhận một danh sách có độ dài -5, đúng không?
     // ....
     int pos = ouf.readInt();
     int x = A[pos];
-    // Có thể sẽ có người in ra -42, 2147483456 hoặc một số không hợp lệ khác khiến checker bị RE
+    // Có thể sẽ có người in ra -42, 2147483456 hoặc một số không hợp lệ khác khiến
+    // checker bị RE
     ```
 
     -   Ví dụ tốt
 
     ```cpp
     // ....
-    int k = ouf.readInt(0, n);  // Độ dài không hợp lệ sẽ bị chấm WA ngay lập tức thay vì tiếp tục kiểm tra gây RE
+    int k = ouf.readInt(0, n);  // Độ dài không hợp lệ sẽ bị chấm WA ngay lập tức
+                                // thay vì tiếp tục kiểm tra gây RE
     vector<int> lst;
     for (int i = 0; i < k; i++) lst.push_back(ouf.readInt());
     // ....
-    int pos = ouf.readInt(0, (int)A.size() - 1);  // Tránh lỗi vượt quá phạm vi (out of range)
+    int pos = ouf.readInt(
+        0, (int)A.size() - 1);  // Tránh lỗi vượt quá phạm vi (out of range)
     int x = A[pos];
     // ....
     ```
@@ -253,7 +258,7 @@ Một số checker thường dùng gồm:
 
 -   ncmp: so sánh các số nguyên 64-bit theo thứ tự.
 -   rcmp4: so sánh các số thực theo thứ tự, sai số tối đa chấp nhận được (sai số tuyệt đối hoặc sai số tương đối) không vượt quá $10^{-4}$ (ngoài ra còn có rcmp6, rcmp9, v.v. với các mức yêu cầu độ chính xác khác nhau, cách dùng tương tự rcmp4).
--   wcmp: so sánh các chuỗi ký tự theo thứ tự (không chứa khoảng trắng, ký tự xuống dòng hoặc các ký tự trắng khác).
+-   wcmp: so sánh các string theo thứ tự (không chứa khoảng trắng, ký tự xuống dòng hoặc các ký tự trắng khác).
 -   yesno: so sánh YES và NO, không phân biệt chữ hoa chữ thường.
 
     **Bài viết này chủ yếu được dịch từ [Checkers with testlib.h - Codeforces](https://codeforces.com/blog/entry/18431). Kho lưu trữ GitHub của `testlib.h` là [MikeMirzayanov/testlib](https://github.com/MikeMirzayanov/testlib).**

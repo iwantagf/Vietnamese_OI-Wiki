@@ -1,4 +1,4 @@
-Interactor, tức trình tương tác, được dùng để tương tác với chương trình của thí sinh trong bài toán tương tác. Để tìm hiểu về bài toán tương tác, xem [Giới thiệu dạng bài - Bài toán tương tác](../../contest/problems.md#交互题).
+Interactor, tức trình tương tác, được dùng để tương tác với chương trình của thí sinh trong bài toán tương tác. Để tìm hiểu về bài toán tương tác, xem [Giới thiệu dạng bài - Bài toán tương tác](../../contest/problems.md#bài-toán-tương-tác).
 
 ???+ note "Note"
     Testlib chỉ hỗ trợ bài toán tương tác theo dạng Codeforces, tức hai chương trình tương tác với nhau. Không hỗ trợ dạng NOI nơi thí sinh viết hàm để tương tác với các hàm khác.

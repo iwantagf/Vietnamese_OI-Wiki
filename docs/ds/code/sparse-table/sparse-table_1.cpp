@@ -21,7 +21,8 @@ int main() {
   for (int i = 1; i <= n; i++) cin >> f[0][i];
   for (int j = 1; j <= logN; j++)
     for (int i = 1; i + (1 << j) - 1 <= n; i++)
-      f[j][i] = max(f[j - 1][i], f[j - 1][i + (1 << (j - 1))]);  // Cài đặt chi tiết bảng ST
+      f[j][i] = max(f[j - 1][i],
+                    f[j - 1][i + (1 << (j - 1))]);  // Cài đặt chi tiết bảng ST
   for (int i = 1; i <= m; i++) {
     int x, y;
     cin >> x >> y;

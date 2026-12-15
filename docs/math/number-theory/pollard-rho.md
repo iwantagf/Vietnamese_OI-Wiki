@@ -2,11 +2,11 @@
 
 Cho một số nguyên dương $N \in \mathbf{N}_{+}$, hãy tìm nhanh một [ước không tầm thường](./basic.md) của nó.
 
-Xét thuật toán ngây thơ: các ước phân bố thành từng cặp, tất cả các ước của $N$ có thể chia làm hai phần, tức $[2, \sqrt N]$ và $[\sqrt N+1,N)$. Chỉ cần duyệt qua các số trong $[2, \sqrt N]$, rồi dựa vào phép chia là có thể tìm ra ít nhất hai ước. Độ phức tạp thời gian của phương pháp này là $O(\sqrt N)$.
+Xét thuật toán naive: các ước phân bố thành từng cặp, tất cả các ước của $N$ có thể chia làm hai phần, tức $[2, \sqrt N]$ và $[\sqrt N+1,N)$. Chỉ cần duyệt qua các số trong $[2, \sqrt N]$, rồi dựa vào phép chia là có thể tìm ra ít nhất hai ước. Độ phức tạp thời gian của phương pháp này là $O(\sqrt N)$.
 
 Khi $N\ge10^{18}$, thời gian chạy của thuật toán này là không thể chấp nhận được, ta mong muốn có thuật toán tối ưu hơn. Một ý tưởng là dùng phương pháp ngẫu nhiên, đoán xem một số có phải là ước của $N$ hay không; nếu may mắn thì có thể tìm ra đáp án trong độ phức tạp thời gian $O(1)$, nhưng với dữ liệu $N\ge10^{18}$, xác suất đoán trúng là $\frac{1}{10^{18}}$ và số lần đoán kỳ vọng là $10^{18}$. Nếu đoán trong khoảng $[2,\sqrt N]$ thì tỷ lệ thành công sẽ lớn hơn một chút. Ta mong muốn có cách để tối ưu hóa việc đoán này.
 
-## Thuật toán ngây thơ
+## Thuật toán naive { #thuật-toán-ngây-thơ }
 
 Thuật toán đơn giản nhất là duyệt $[2, \sqrt N]$.
 
@@ -20,7 +20,8 @@ Thuật toán đơn giản nhất là duyệt $[2, \sqrt N]$.
           result.push_back(i);
         }
       }
-      if (N != 1) {  // Chứng tỏ sau khi thực hiện các phép chia, N còn lại một số nguyên tố
+      if (N != 1) {  // Chứng tỏ sau khi thực hiện các phép chia, N còn lại một số
+                     // nguyên tố
         result.push_back(N);
       }
       return result;
@@ -149,7 +150,8 @@ Mỗi lần ta gán $d=\gcd(|x_i-x_j|,N)$, kiểm tra xem $d$ có thỏa mãn $1
     === "C++"
         ```cpp
         ll Pollard_Rho(ll N) {
-          if (N == 4) return 2;  // Vì lúc đầu nhảy hai bước nên cần xử lý riêng trường hợp 4
+          if (N == 4)
+            return 2;  // Vì lúc đầu nhảy hai bước nên cần xử lý riêng trường hợp 4
           ll c = rand() % (N - 1) + 1;
           ll t = f(0, c, N);
           ll r = f(f(0, c, N), c, N);
@@ -263,7 +265,7 @@ Số lần lặp kỳ vọng trong thuật toán Pollard Rho là $O(\sqrt p)$, v
 
 Bài tập ví dụ: [P4718【Mẫu】Thuật toán Pollard-Rho](https://www.luogu.com.cn/problem/P4718)
 
-Với một số $n$, dùng [thuật toán Miller–Rabin](./prime.md#millerrabin-素性测试) để kiểm tra xem có phải số nguyên tố hay không; nếu đúng thì có thể trả về trực tiếp, ngược lại dùng thuật toán Pollard Rho tìm một ước $p$, chia $n$ cho ước $p$. Sau đó phân tích đệ quy $n$ và $p$, dùng Miller–Rabin kiểm tra xem có xuất hiện ước nguyên tố không, rồi cập nhật bằng max\_factor là có thể tìm được ước nguyên tố lớn nhất. Vì dữ liệu của bài này quá lớn, phương pháp phát hiện chu trình Floyd không đủ nhanh, nên ở đây áp dụng phương pháp tối ưu hóa bằng nhân đôi.
+Với một số $n$, dùng [thuật toán Miller–Rabin](./prime.md#kiểm-tra-tính-nguyên-tố-millerrabin) để kiểm tra xem có phải số nguyên tố hay không; nếu đúng thì có thể trả về trực tiếp, ngược lại dùng thuật toán Pollard Rho tìm một ước $p$, chia $n$ cho ước $p$. Sau đó phân tích đệ quy $n$ và $p$, dùng Miller–Rabin kiểm tra xem có xuất hiện ước nguyên tố không, rồi cập nhật bằng max\_factor là có thể tìm được ước nguyên tố lớn nhất. Vì dữ liệu của bài này quá lớn, phương pháp phát hiện chu trình Floyd không đủ nhanh, nên ở đây áp dụng phương pháp tối ưu hóa bằng nhân đôi.
 
 ??? note "Cài đặt"
     ```cpp

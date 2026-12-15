@@ -9,7 +9,7 @@ author: HeRaNO, Ir1d, konnyakuxzy, ksyx, Xeonacid, konnyakuxzy, greyqz, sshwy, y
     
     Với tất cả các test, $2\le n\le 2.5\times 10^5,1\le m\le 5\times 10^5,\sum k_i\le 5\times 10^5,1\le k_i\le n-1$.
 
-### Cách làm ngây thơ
+### Cách làm naive { #cách-làm-ngây-thơ }
 
 Trong bài toán trên, nếu số đỉnh của cây ít, ta có thể chạy DP trực tiếp.
 
@@ -128,11 +128,13 @@ void build_virtual_tree() {
     a[++len] = lca(h[i], h[i + 1]);  // Chèn LCA
   }
   a[++len] = h[m];
-  sort(a + 1, a + len + 1, cmp);  // Sắp xếp tất cả các đỉnh trên cây ảo theo thứ tự DFS
+  sort(a + 1, a + len + 1,
+       cmp);  // Sắp xếp tất cả các đỉnh trên cây ảo theo thứ tự DFS
   len = unique(a + 1, a + len + 1) - a - 1;  // Loại bỏ trùng lặp
   for (int i = 1, lc; i < len; ++i) {
     lc = lca(a[i], a[i + 1]);
-    conn(lc, a[i + 1]);  // Nối cạnh, nếu có trọng số cạnh thì là distance(lc, a[i + 1])
+    conn(lc, a[i + 1]);  // Nối cạnh, nếu có trọng số cạnh thì là distance(lc,
+                         // a[i + 1])
   }
 }
 ```
@@ -235,29 +237,35 @@ Code C++ để dựng cây ảo đại khái trông như thế này:
     void build() {
       sort(h + 1, h + k + 1, cmp);
       sta[top = 1] = 1, g.sz = 0, g.head[1] = -1;
-      // Đẩy đỉnh 1 vào ngăn xếp, làm rỗng danh sách kề của đỉnh 1, đặt số cạnh của danh sách kề bằng 0
+      // Đẩy đỉnh 1 vào ngăn xếp, làm rỗng danh sách kề của đỉnh 1, đặt số cạnh của
+      // danh sách kề bằng 0
       for (int i = 1, l; i <= k; ++i)
         if (h[i] != 1) {
           // Nếu đỉnh 1 là đỉnh quan trọng thì không thêm trùng lặp
           l = lca(h[i], sta[top]);
           // Tính LCA của đỉnh hiện tại và đỉnh đầu ngăn xếp
           if (l != sta[top]) {
-            // Nếu LCA khác phần tử đầu ngăn xếp, chứng tỏ đỉnh hiện tại không nằm trên chuỗi đang lưu trong ngăn xếp
+            // Nếu LCA khác phần tử đầu ngăn xếp, chứng tỏ đỉnh hiện tại không nằm
+            // trên chuỗi đang lưu trong ngăn xếp
             while (id[l] < id[sta[top - 1]])
               // Khi thứ tự DFS của đỉnh lớn thứ hai lớn hơn thứ tự DFS của LCA
               g.push(sta[top - 1], sta[top]), top--;
-            // Nối và lấy ra khỏi ngăn xếp phần chuỗi không trùng với chuỗi chứa đỉnh hiện tại
+            // Nối và lấy ra khỏi ngăn xếp phần chuỗi không trùng với chuỗi chứa
+            // đỉnh hiện tại
             if (id[l] > id[sta[top - 1]])
-              // Nếu LCA khác đỉnh lớn thứ hai (dấu lớn hơn ở đây thực chất không khác gì dấu khác)
+              // Nếu LCA khác đỉnh lớn thứ hai (dấu lớn hơn ở đây thực chất không
+              // khác gì dấu khác)
               g.head[l] = -1, g.push(l, sta[top]), sta[top] = l;
-            // Chứng tỏ LCA là lần đầu vào ngăn xếp, làm rỗng danh sách kề của nó, sau khi nối cạnh thì bỏ đỉnh đầu ngăn xếp và đẩy LCA
-            // vào ngăn xếp
+            // Chứng tỏ LCA là lần đầu vào ngăn xếp, làm rỗng danh sách kề của nó,
+            // sau khi nối cạnh thì bỏ đỉnh đầu ngăn xếp và đẩy LCA vào ngăn xếp
             else
               g.push(l, sta[top--]);
-            // Chứng tỏ LCA chính là đỉnh lớn thứ hai, lấy thẳng đỉnh đầu ngăn xếp ra
+            // Chứng tỏ LCA chính là đỉnh lớn thứ hai, lấy thẳng đỉnh đầu ngăn xếp
+            // ra
           }
           g.head[h[i]] = -1, sta[++top] = h[i];
-          // Đỉnh hiện tại chắc chắn là lần đầu vào ngăn xếp, làm rỗng danh sách kề và đẩy vào ngăn xếp
+          // Đỉnh hiện tại chắc chắn là lần đầu vào ngăn xếp, làm rỗng danh sách kề
+          // và đẩy vào ngăn xếp
         }
       for (int i = 1; i < top; ++i)
         g.push(sta[i], sta[i + 1]);  // Nối nốt chuỗi cuối cùng còn lại

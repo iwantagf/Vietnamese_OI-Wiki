@@ -19,7 +19,8 @@ int qpow(int a, int b) {
 int A[MAXN][MAXN], B[MAXN][MAXN], t[MAXN][MAXN], id[MAXN];
 
 // Khử Gauss O(n^3)
-// Khi truyền B nghĩa là tính ma trận nghịch đảo, truyền nullptr thì chỉ cần tính hạng của ma trận
+// Khi truyền B nghĩa là tính ma trận nghịch đảo, truyền nullptr thì chỉ cần
+// tính hạng của ma trận
 void Gauss(int A[][MAXN], int B[][MAXN], int n) {
   if (B) {
     memset(B, 0, sizeof(t));
@@ -109,7 +110,8 @@ int main() {
   Gauss(A, nullptr, n);
 
   for (int i = 1; i <= n; i++)
-    if (A[id[i]][id[i]]) vertices[++sub_n] = i;  // Tìm một ma trận con đầy hạng cực đại
+    if (A[id[i]][id[i]])
+      vertices[++sub_n] = i;  // Tìm một ma trận con đầy hạng cực đại
 
   for (int i = 1; i <= sub_n; i++)
     for (int j = 1; j <= sub_n; j++) A[i][j] = t[vertices[i]][vertices[j]];
@@ -120,8 +122,9 @@ int main() {
     if (!girl[vertices[i]])
       for (int j = i + 1; j <= sub_n; j++)
         if (!girl[vertices[j]] && t[vertices[i]][vertices[j]] && B[j][i]) {
-          // Chú ý cách viết câu lệnh if trên, hiện tại t là bản sao của ma trận kề,
-          // phần tử hàng j cột i của ma trận nghịch đảo khác 0 khi và chỉ khi cạnh này khả thi
+          // Chú ý cách viết câu lệnh if trên, hiện tại t là bản sao của ma trận
+          // kề, phần tử hàng j cột i của ma trận nghịch đảo khác 0 khi và chỉ
+          // khi cạnh này khả thi
           girl[vertices[i]] = vertices[j];
           girl[vertices[j]] = vertices[i];
 

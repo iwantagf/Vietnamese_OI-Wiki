@@ -18,7 +18,7 @@ Tuy nhiên, đối với đa số các hàm cần giải, thuật toán leo đ�
 
 ## Cài đặt cụ thể
 
-Thuật toán leo đồi thường đưa thêm tham số nhiệt độ (tương tự như luyện kim mô phỏng). Ví von một chút, thuật toán leo đồi giống như một chú thỏ say rượu đang nhảy trên núi: mỗi lần nó đều nhảy về phía mà nó cho là cao hơn (thường chỉ là một xu hướng không chính xác); hiển nhiên có lúc nó có thể nhảy một phát lên đỉnh núi, nhưng cũng có thể nhảy quá đà sang phía bên kia. Không sao cả, sau khi nhảy lố sang bên kia thì chú thỏ lại nhảy ngược trở về. Rõ ràng quá trình này khá vô ích vì chú thỏ sẽ mãi không tìm được lối ra, nên trong quá trình đó chú thỏ dần bình tĩnh lại và nhảy cẩn trọng hơn ở mỗi bước, thu hẹp khoảng cách nhảy để tiến tới điểm tối ưu phù hợp.
+Thuật toán leo đồi thường đưa thêm tham số nhiệt độ (tương tự như Simulated Annealing). Ví von một chút, thuật toán leo đồi giống như một chú thỏ say rượu đang nhảy trên núi: mỗi lần nó đều nhảy về phía mà nó cho là cao hơn (thường chỉ là một xu hướng không chính xác); hiển nhiên có lúc nó có thể nhảy một phát lên đỉnh núi, nhưng cũng có thể nhảy quá đà sang phía bên kia. Không sao cả, sau khi nhảy lố sang bên kia thì chú thỏ lại nhảy ngược trở về. Rõ ràng quá trình này khá vô ích vì chú thỏ sẽ mãi không tìm được lối ra, nên trong quá trình đó chú thỏ dần bình tĩnh lại và nhảy cẩn trọng hơn ở mỗi bước, thu hẹp khoảng cách nhảy để tiến tới điểm tối ưu phù hợp.
 
 Quá trình chú thỏ dần tỉnh táo lại chính là quá trình giảm nhiệt, tức là tham số nhiệt độ sẽ giảm dần liên tục trong quá trình leo đồi.
 
@@ -66,4 +66,4 @@ Vấn đề có thể phát sinh khi xử lý theo cách này là vượt quá g
 
 ## Nhược điểm
 
-Thực ra nhược điểm của thuật toán leo đồi đã được đề cập ở trên: nó rất dễ bị kẹt tại một nghiệm tối ưu cục bộ. Khi hàm mục tiêu không phải là hàm đơn đỉnh, nhược điểm này là chí mạng. Vì vậy chúng ta cần giới thiệu [**Luyện kim mô phỏng**](./simulated-annealing.md).
+Thực ra nhược điểm của thuật toán leo đồi đã được đề cập ở trên: nó rất dễ bị kẹt tại một nghiệm tối ưu cục bộ. Khi hàm mục tiêu không phải là hàm đơn đỉnh, nhược điểm này là chí mạng. Vì vậy chúng ta cần giới thiệu [**Simulated Annealing**](./simulated-annealing.md).

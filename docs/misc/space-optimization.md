@@ -41,10 +41,10 @@ Do đó, ta cần ít nhất $\log_2 n$ bit để lưu trữ một số nguyên 
 
 Ví dụ:
 
--   Trong [Cây phân đoạn bền bỉ (Persistent Segment Tree)](../ds/persistent-seg.md), vì mỗi lần cập nhật chỉ tạo ra $O(\log n)$ nút mới, ta không cần lưu trữ toàn bộ cây phân đoạn của mọi phiên bản mà chỉ cần lưu lại các nút mới.
+-   Trong [Persistent Segment Tree](../ds/persistent-seg.md), vì mỗi lần cập nhật chỉ tạo ra $O(\log n)$ nút mới, ta không cần lưu trữ toàn bộ Segment Tree của mọi phiên bản mà chỉ cần lưu lại các nút mới.
 -   Xét việc [Lưu trữ đồ thị](../graph/save.md): đối với đồ thị thưa, nếu dùng ma trận kề sẽ phải lưu rất nhiều giá trị $0$ vô ích, nên thông thường người ta dùng danh sách kề để lưu đồ thị thưa.
 -   Mỗi phần tử của mảng `bool` đều chiếm một byte bộ nhớ; khi cần thiết có thể thay thế bằng `std::vector<bool>` hoặc [bitset](../lang/csl/bitset.md), trong đó mỗi phần tử chỉ chiếm một bit.
--   Trong [Quy hoạch động cái túi (Knapsack DP)](../dp/knapsack/basic.md), đối với bài toán cái túi 0-1, mỗi lần tính giá trị DP chỉ dùng đến dữ liệu của lần tính trước đó, nên có thể dùng mảng trượt (rolling array) để tối ưu không gian, chỉ cần lưu giá trị DP hiện tại.
+-   Trong [DP Knapsack](../dp/knapsack/basic.md), đối với bài toán Knapsack 0-1, mỗi lần tính giá trị DP chỉ dùng đến dữ liệu của lần tính trước đó, nên có thể dùng mảng trượt (rolling array) để tối ưu không gian, chỉ cần lưu giá trị DP hiện tại.
 
 ### Tận dụng tính chất của dữ liệu
 

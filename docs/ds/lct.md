@@ -34,7 +34,7 @@ Các thao tác phổ biến bao gồm kiểm tra tính liên thông giữa hai �
 ### Nhìn lại Heavy-Light Decomposition từ góc độ của LCT
 
 -   Phân rã toàn bộ cây dựa theo kích thước cây con và đánh số lại các đỉnh.
--   Ta thấy sau khi đánh số lại, trên cây hình thành các đoạn liên tiếp ứng với từng chuỗi, và có thể dùng Cây phân đoạn (Segment Tree) để thực hiện các thao tác trên đoạn.
+-   Ta thấy sau khi đánh số lại, trên cây hình thành các đoạn liên tiếp ứng với từng chuỗi, và có thể dùng Segment Tree để thực hiện các thao tác trên đoạn.
 
 ### Chuyển sang bài toán cây động
 
@@ -155,15 +155,16 @@ void PushDown(int p) {
 void Rotate(int x) {
   int y = f[x], z = f[y], k = Get(x);
   if (!isRoot(y)) ch[z][ch[z][1] == y] = x;
-  // Dòng trên nhất định phải viết trước, Splay thường không cần vì không có isRoot (sẽ giải thích sau)
+  // Dòng trên nhất định phải viết trước, Splay thường không cần vì không có
+  // isRoot (sẽ giải thích sau)
   ch[y][k] = ch[x][!k], f[ch[x][!k]] = y;
   ch[x][!k] = y, f[y] = x, f[x] = z;
   PushUp(y), PushUp(x);
 }
 
 void Splay(int x) {
-  Update(
-      x);  // Sắp thấy ngay bên dưới. Trước khi Splay cần PushDown toàn bộ các đỉnh trên đường đi mà phép xoay sẽ đi qua
+  Update(x);  // Sắp thấy ngay bên dưới. Trước khi Splay cần PushDown toàn bộ
+              // các đỉnh trên đường đi mà phép xoay sẽ đi qua
   for (int fa; fa = f[x], !isRoot(x); Rotate(x)) {
     if (!isRoot(fa)) Rotate(Get(fa) == Get(x) ? fa : x);
   }
@@ -177,8 +178,10 @@ Dưới đây là các hàm đặc trưng riêng của LCT.
 ### `isRoot()`
 
 ```cpp
-// Như đã nói ở trên, LCT có tính chất là nếu một con không phải con thực thì cha của nó sẽ không trỏ tới nó
-// Vì vậy khi một đỉnh vừa không phải con trái của cha nó, vừa không phải con phải của cha nó, thì nó chính là gốc của Splay hiện tại
+// Như đã nói ở trên, LCT có tính chất là nếu một con không phải con thực thì
+// cha của nó sẽ không trỏ tới nó Vì vậy khi một đỉnh vừa không phải con trái
+// của cha nó, vừa không phải con phải của cha nó, thì nó chính là gốc của Splay
+// hiện tại
 #define isRoot(x) (ch[f[x]][0] != x && ch[f[x]][1] != x)
 ```
 
@@ -186,8 +189,9 @@ Dưới đây là các hàm đặc trưng riêng của LCT.
 
 ```cpp
 // Access là thao tác cốt lõi của LCT,
-// giả sử ta muốn tính toán trên một đường đi, và đường đi đó vừa đúng là một Splay hiện tại,
-// thì có thể lấy trực tiếp thông tin của nó. Hãy xem qua đoạn code trước, rồi kết hợp hình vẽ để theo dõi quá trình
+// giả sử ta muốn tính toán trên một đường đi, và đường đi đó vừa đúng là một
+// Splay hiện tại, thì có thể lấy trực tiếp thông tin của nó. Hãy xem qua đoạn
+// code trước, rồi kết hợp hình vẽ để theo dõi quá trình
 int Access(int x) {
   int p;
   for (p = 0; x; p = x, x = f[x]) {
@@ -201,7 +205,7 @@ int Access(int x) {
 
     ![initial tree](images/lct-access-1.svg)
 
--   Cây phụ trợ của nó có thể trông như thế này (tùy cách dựng hình mà cấu trúc LCT có thể khác nhau).
+-   Cây phụ trợ của nó có thể trông như thế này (tùy cách xây dựng mà cấu trúc LCT có thể khác nhau).
 
     ![initial auxtree](images/lct-access-2.svg)
 
@@ -364,11 +368,11 @@ Trong đó, độ phức tạp thời gian của `Access` chủ yếu đến t�
 
     -   Định nghĩa hàm thế năng $\Phi = \sum_{x \in T} w(x)$, trong đó $T$ biểu thị tập hợp tất cả các đỉnh.
 
-    Từ phần phân tích [Độ phức tạp thời gian của Splay](./splay.md#时间复杂度), dễ thấy độ phức tạp thời gian khấu hao của thao tác `splay` là $O(\log n)$.
+    Từ phần phân tích [Độ phức tạp thời gian của Splay](./splay.md#độ-phức-tạp-thời-gian), dễ thấy độ phức tạp thời gian khấu hao của thao tác `splay` là $O(\log n)$.
 
 2.  Duyệt cạnh ảo
 
-    Tham khảo [Heavy-Light Decomposition](../graph/hld.md#重链剖分), định nghĩa hai loại cạnh ảo:
+    Tham khảo [Heavy-Light Decomposition](../graph/hld.md#heavy-light-decomposition-phân-rã-chuỗi-nặng), định nghĩa hai loại cạnh ảo:
 
     -   **Cạnh ảo nặng**: cạnh ảo từ đỉnh $v$ lên đỉnh cha của nó, thỏa mãn $size(v) > \frac{1}{2} size(parent(v))$.
 
@@ -464,7 +468,7 @@ Khi đẩy nhãn xuống, cần chú ý thứ tự: đẩy nhãn nhân xuống t
         }
         if (add[x]) {
           if (ch[x][0])
-            add[ch[x][0]] = (add[x][0] + add[x]) % mod,
+            add[ch[x][0]] = (add[ch[x][0]] + add[x]) % mod,
             val[ch[x][0]] = (val[ch[x][0]] + add[x]) % mod,
             sum[ch[x][0]] = (sum[ch[x][0]] + add[x] * siz[ch[x][0]] % mod) % mod;
           if (ch[x][1])

@@ -77,8 +77,9 @@ int main() {
       s[i + n + 1] = y2;
     }
     sort(s + 1, s + (2 * n + 1));  // Rời rạc hóa
-    sort(p, p + 2 * n, cmp);  // Sắp xếp hoành độ các cạnh hình chữ nhật theo thứ tự tăng dần
-    build(1, 1, 2 * n);       // Dựng cây
+    sort(p, p + 2 * n,
+         cmp);  // Sắp xếp hoành độ các cạnh hình chữ nhật theo thứ tự tăng dần
+    build(1, 1, 2 * n);  // Dựng cây
     memset(lazy, 0, sizeof(lazy));
     update(1, p[0].y1, p[0].y2, p[0].flag);
     for (int i = 1; i < 2 * n; i++) {

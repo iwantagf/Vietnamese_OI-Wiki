@@ -5,7 +5,7 @@ Chương này giới thiệu sơ lược về đại số trừu tượng. Hiệ
 Để giúp độc giả hình dung rõ hơn những lợi ích có thể thu được khi đọc phần nội dung này, dưới đây là một số ví dụ trong lập trình thi đấu có thể liên quan đến kiến thức đại số trừu tượng:
 
 -   Nhiều định lý trong số học và đa thức là trường hợp đặc biệt của các kết quả trong đại số trừu tượng;
--   Trong cấu trúc dữ liệu, các cấu trúc như [Cây phân đoạn (Segment Tree)](../../ds/seg.md) có thể duy trì thông tin của vị nhóm (monoid), và quan hệ truy hồi của nhiều bài toán quy hoạch động (DP) có thể được trừu tượng hóa thành cấu trúc vị nhóm như vậy;
+-   Trong cấu trúc dữ liệu, các cấu trúc như [Segment Tree](../../ds/seg.md) có thể duy trì thông tin của vị nhóm (monoid), và quan hệ truy hồi của nhiều bài toán quy hoạch động (DP) có thể được trừu tượng hóa thành cấu trúc vị nhóm như vậy;
 -   Trong toán tổ hợp, việc phát biểu chặt chẽ và chứng minh [Định lý đếm Pólya](../combinatorics/polya.md) cần sử dụng các khái niệm liên quan đến lý thuyết nhóm.
 
 Dựa trên cơ sở đó, chương này sẽ tập trung giới thiệu những kiến thức nền tảng không thể bỏ qua và các phần liên quan trực tiếp đến những ứng dụng trên. Để mở đầu, bài viết này giới thiệu các khái niệm cơ bản về nhóm, vành và trường.
@@ -36,9 +36,9 @@ Nhóm xuất hiện rất phổ biến. Nói một cách dễ hiểu, mọi phé
 
 ???+ example "Ví dụ về nhóm"
     -   **Nhóm đối xứng** (symmetric group): Tập hợp tất cả các [hoán vị](../permutation.md) trên tập $M$, tức là các song ánh từ $M$ vào chính $M$, tạo thành nhóm $S_M$ dưới phép hợp ánh xạ. Phần tử đơn vị là phép biến đổi đồng nhất, phần tử nghịch đảo là ánh xạ ngược (song ánh chắc chắn tồn tại ánh xạ ngược). Nếu tập $M$ hữu hạn và có kích thước $n$, người ta thường ký hiệu là $S_n$, gọi là nhóm đối xứng bậc $n$.
-    -   Nhóm đối xứng không gian (symmetry group): Đối với một hình hình học, toàn bộ các phép biến đổi có thể làm nó trùng khít với chính nó cũng tạo thành một nhóm dưới phép hợp ánh xạ. Điều này mô tả tính đối xứng không gian của hình hình học đó. Các ví dụ cụ thể có thể tham khảo [Các nhóm đối xứng không gian thường gặp](../combinatorics/polya.md#常见空间对称群).
+    -   Nhóm đối xứng không gian (symmetry group): Đối với một hình hình học, toàn bộ các phép biến đổi có thể làm nó trùng khít với chính nó cũng tạo thành một nhóm dưới phép hợp ánh xạ. Điều này mô tả tính đối xứng không gian của hình hình học đó. Các ví dụ cụ thể có thể tham khảo [Các nhóm đối xứng không gian thường gặp](../combinatorics/polya.md#các-nhóm-đối-xứng-không-gian-thường-gặp).
     -   Nhóm cộng các số nguyên: Tập số nguyên $\mathbf Z$ dưới phép cộng $+$ tạo thành nhóm $(\mathbf Z,+)$. Phần tử đơn vị là $0$, phần tử nghịch đảo là số đối.
-    -   Nhóm nhân các số nguyên modulo $n$ (multiplicative group of integers modulo $n$): Với một modulo $n$, tất cả các [lớp đồng dư](../number-theory/basic.md#同余类与剩余系) tương ứng với các số nguyên nguyên tố cùng nhau với $n$ tạo thành nhóm $((\mathbf Z/n\mathbf Z)^\times,\times)$ dưới phép nhân. Phần tử đơn vị là $\bar 1$, phần tử nghịch đảo chính là [nghịch đảo modulo](../number-theory/inverse.md) $n$ (lớp đồng dư tương ứng), sự tồn tại của nó được đảm bảo bởi [Định lý Bézout](../number-theory/bezouts.md). Phân tích cấu trúc cụ thể tham khảo [Nhóm nhân các số nguyên modulo $n$](./ring-theory.md#应用整数同余类的乘法群).
+    -   Nhóm nhân các số nguyên modulo $n$ (multiplicative group of integers modulo $n$): Với một modulo $n$, tất cả các [lớp đồng dư](../number-theory/basic.md#lớp-đồng-dư-và-hệ-thặng-dư) tương ứng với các số nguyên nguyên tố cùng nhau với $n$ tạo thành nhóm $((\mathbf Z/n\mathbf Z)^\times,\times)$ dưới phép nhân. Phần tử đơn vị là $\bar 1$, phần tử nghịch đảo chính là [nghịch đảo modulo](../number-theory/inverse.md) $n$ (lớp đồng dư tương ứng), sự tồn tại của nó được đảm bảo bởi [Định lý Bézout](../number-theory/bezouts.md). Phân tích cấu trúc cụ thể tham khảo [Nhóm nhân các số nguyên modulo $n$](./ring-theory.md#ứng-dụng-nhóm-nhân-các-lớp-đồng-dư-số-nguyên).
     -   Nhóm tuyến tính tổng quát (general linear group): Toàn bộ các ma trận vuông khả nghịch kích thước $n$ trên trường số $F$ tạo thành nhóm $GL_n(F)$ dưới phép nhân ma trận. Phần tử đơn vị là ma trận đơn vị, phần tử nghịch đảo là ma trận nghịch đảo.
 
 Để hiểu rõ hơn định nghĩa của nhóm, hãy thử đối chiếu với một vài ví dụ không phải là nhóm.
@@ -133,7 +133,7 @@ Một số ví dụ đơn giản nhất về vành như sau.
 ???+ example "Ví dụ về vành"
     -   Vành không (zero ring): Tập $\{0\}$ dưới phép cộng $+$ và phép nhân $\times$ thông thường tạo thành một vành, gọi là vành không. Đây là vành duy nhất chỉ có một phần tử, và cũng là vành duy nhất có phần tử đơn vị phép cộng bằng phần tử đơn vị phép nhân.
     -   Vành số nguyên: Tập số nguyên $\mathbf Z$ cùng với phép cộng $+$ và phép nhân $\times$ được định nghĩa thông thường trên đó tạo thành vành $(\mathbf Z,+,\times)$. Thực tế, đây là một miền nguyên, nhưng không phải là vành chia.
-    -   Vành đa thức: Với một vành $R$, có thể định nghĩa trên đó [vành đa thức](./ring-theory.md#多项式环) $R[x]$. Nếu $R$ là miền nguyên thì vành đa thức này chắc chắn là miền nguyên.
+    -   Vành đa thức: Với một vành $R$, có thể định nghĩa trên đó [vành đa thức](./ring-theory.md#vành-đa-thức) $R[x]$. Nếu $R$ là miền nguyên thì vành đa thức này chắc chắn là miền nguyên.
     -   Quaternion: Tương tự số phức, có thể xét tập hợp $\mathbf H=\{a+b\mathrm{i}+c\mathrm{j}+d\mathrm{k}:a,b,c,d\in\mathbf R\}$ và định nghĩa phép cộng, phép nhân trên đó; ở đây, phép nhân của $\mathrm{i},\mathrm{j},\mathrm{k}$ thỏa mãn
     
         $$
@@ -188,7 +188,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
     Cho một cây gồm $n$ đỉnh có trọng số ở các đỉnh, thực hiện $m$ lần sửa đổi trọng số đỉnh. Sau mỗi lần sửa đổi, cần in ra tổng trọng số của tập độc lập có trọng số lớn nhất trên cây. Bài toán bắt buộc xử lý trực tuyến (online).
 
 ???+ note "Phân tích hướng giải"
-    Đây là bài toán mẫu về DP động (Dynamic DP); một cách cài đặt có độ phức tạp đúng cần sử dụng đến [Cây tìm kiếm nhị phân cân bằng toàn cục](../../ds/global-bst.md), mã nguồn mẫu cụ thể cũng nằm ở trang tương ứng. Ở đây chỉ dựa vào ngữ cảnh của bài toán này để phân tích quá trình mô hình hóa.
+    Đây là bài toán mẫu về Dynamic DP; một cách cài đặt có độ phức tạp đúng cần sử dụng đến [Cây tìm kiếm nhị phân cân bằng toàn cục](../../ds/global-bst.md), mã nguồn mẫu cụ thể cũng nằm ở trang tương ứng. Ở đây chỉ dựa vào ngữ cảnh của bài toán này để phân tích quá trình mô hình hóa.
     
     Để làm nổi bật trọng tâm, tạm thời chưa xét cách xử lý cấu trúc cây của cây tìm kiếm nhị phân cân bằng toàn cục, mà chuyển sang xét bài toán DP tìm tập độc lập có trọng số lớn nhất trên một xích (chain). Xét lần lượt từng đỉnh trên xích $[1,n]$, với đỉnh $i$ ta có thể chọn ($1$) hoặc không chọn ($0$). Lần lượt đặt lời giải tối ưu của bài toán con trên $[1,i]$ trong hai trường hợp này là $f_{i,1}$ và $f_{i,0}$. Khi đó, có thể viết phương trình DP là
     
@@ -205,7 +205,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
     (f_{i,1},f_{i,0})=g(f_{i-1,1},f_{i-1,0};w_i).
     $$
     
-    Đây là một chuỗi các ánh xạ từ $\mathbf R^2$ vào $\mathbf R^2$, đưa $(f_{i-1,1},f_{i-1,0})$ tới $(f_{i,1},f_{i,0})$; diễn đạt theo ngôn ngữ của nhóm, các phép biến đổi này tạo thành một vị nhóm (monoid) dưới phép hợp ánh xạ. Đây chính xác là thứ mà Cây phân đoạn (Segment Tree) có thể duy trì.
+    Đây là một chuỗi các ánh xạ từ $\mathbf R^2$ vào $\mathbf R^2$, đưa $(f_{i-1,1},f_{i-1,0})$ tới $(f_{i,1},f_{i,0})$; diễn đạt theo ngôn ngữ của nhóm, các phép biến đổi này tạo thành một vị nhóm (monoid) dưới phép hợp ánh xạ. Đây chính xác là thứ mà Segment Tree có thể duy trì.
     
     Tuy nhiên, những phép biến đổi chứa tham số $g(\cdot;w_i)$ như vậy nếu không có cấu trúc đặc biệt thì một ánh xạ tổng quát từ $\mathbf R^2$ vào $\mathbf R^2$ không thể biểu diễn bằng dữ liệu hữu hạn chiều. Ở đây cần một nhận xét khác: nếu trên $\mathbf R\cup\{-\infty\}$, ta định nghĩa $\max$ làm phép cộng và $+$ làm phép nhân, thì $\mathbf R\cup\{-\infty\}$ tạo thành một cấu trúc tương tự vành; ở đây, $-\infty$ là phần tử đơn vị phép cộng, $0$ là phần tử đơn vị phép nhân. Nhưng nó không phải là vành, vì không phải mọi phần tử trong đó đều có nghịch đảo phép cộng. Cấu trúc như vậy gọi là nửa vành[^semiring], và nửa vành do $(\mathbf R\cup\{-\infty\},\max,+)$ tạo thành ở đây được gọi là **nửa vành nhiệt đới** (tropical semiring).
     
@@ -222,7 +222,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
     =\left(\begin{matrix}-\infty&w_i\\0&0\end{matrix}\right)\left(\begin{matrix}f_{i-1,1}\\f_{i-1,0}\end{matrix}\right).
     $$
     
-    Nhờ đó, chỉ cần dùng Cây phân đoạn duy trì tích ma trận trên nửa vành nhiệt đới này là có thể giải quyết bài toán DP động với nhiều lần sửa đổi trên xích.
+    Nhờ đó, chỉ cần dùng Segment Tree duy trì tích ma trận trên nửa vành nhiệt đới này là có thể giải quyết bài toán Dynamic DP với nhiều lần sửa đổi trên xích.
     
     Bây giờ quay lại phiên bản trên cây của bài toán này. Với đỉnh $i$ trên cây, ký hiệu tập các đỉnh con của nó là $S(i)$, khi đó phương trình DP tại đây là
     
@@ -251,7 +251,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
     \end{aligned}
     $$
     
-    tổng hợp phần đóng góp của các con nhẹ (light children). Theo mô tả ở trên, các phép biến đổi này đều có thể viết dưới dạng ma trận trên nửa vành nhiệt đới, do đó toàn bộ bài toán có thể được duy trì trên Cây phân đoạn sau khi thực hiện HLD. Tuy nhiên, việc dùng trực tiếp HLD kết hợp Cây phân đoạn có độ phức tạp mỗi lần sửa đổi là $O(\log^2n)$, nên cần dùng đến Cây tìm kiếm nhị phân cân bằng toàn cục đã đề cập ở trên để tối ưu xuống $O(\log n)$, tất nhiên cũng có thể dùng LCT để duy trì.
+    tổng hợp phần đóng góp của các con nhẹ (light children). Theo mô tả ở trên, các phép biến đổi này đều có thể viết dưới dạng ma trận trên nửa vành nhiệt đới, do đó toàn bộ bài toán có thể được duy trì trên Segment Tree sau khi thực hiện HLD. Tuy nhiên, việc dùng trực tiếp HLD kết hợp Segment Tree có độ phức tạp mỗi lần sửa đổi là $O(\log^2n)$, nên cần dùng đến Cây tìm kiếm nhị phân cân bằng toàn cục đã đề cập ở trên để tối ưu xuống $O(\log n)$, tất nhiên cũng có thể dùng LCT để duy trì.
     
     Nửa vành nhiệt đới cùng các phép toán ma trận trên nó được đề cập ở đây thực tế không hề hiếm gặp. Nếu thay $\max$ ở trên bằng $\min$, thì nửa vành nhiệt đới tương ứng thường được dùng trong bài toán đường đi ngắn nhất. Nếu ma trận vuông $A$ kích thước $n$ cho biết trọng số cạnh (ngắn nhất) giữa hai đỉnh trong một đồ thị có $n$ đỉnh, thì phần tử ở vị trí $(i,j)$ của $A^k$ chính là khoảng cách ngắn nhất từ đỉnh $i$ đến đỉnh $j$ qua tối đa $k$ cạnh; đặc biệt, $A^n$ chính là ma trận khoảng cách của đồ thị đó. Khi cài đặt thực tế, người ta không tính lũy thừa ma trận này một cách trực tiếp (vét cạn), mà sử dụng thuật toán Floyd với độ phức tạp $O(n^3)$.
 
@@ -260,7 +260,7 @@ Cuối cùng, lấy bài toán dưới đây làm ví dụ để minh họa các
 -   Dummit, D.S. and Foote, R.M. (2004) Abstract Algebra. 3rd Edition, John Wiley & Sons, Inc.
 -   [Tropical semiring - Wikipedia](https://en.wikipedia.org/wiki/Tropical_semiring)
 
-[^oi-wiki-not-wikipedia]: Bởi vì [OI Wiki không phải là bách khoa toàn thư](../../intro/what-oi-wiki-is-not.md#oi-wiki-不是百科全书).
+[^oi-wiki-not-wikipedia]: Bởi vì [OI Wiki không phải là bách khoa toàn thư](../../intro/what-oi-wiki-is-not.md#oi-wiki-không-phải-là-bách-khoa-toàn-thư).
 
 [^ring-wiki]: [Ring（mathematics）- Wikipedia](https://en.wikipedia.org/wiki/Ring_%28mathematics%29)
 

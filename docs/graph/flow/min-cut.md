@@ -119,7 +119,7 @@ Nếu cần tìm lát cắt có số lượng cạnh cắt nhỏ nhất, chỉ c
 
     Các cạnh cắt của lát cắt cực tiểu trên đồ thị mới chắc chắn không chứa cạnh dung lượng $\infty$, tức là không có cung thặng dư nào đi từ $S$ sang $T$. Do đó, trong lát cắt cực tiểu của đồ thị mới, các cạnh xuôi của đồ thị ban đầu đều bão hòa và các cạnh ngược đều không có luồng, điều này chứng tỏ dung lượng của nó bằng luồng cực đại và cũng chắc chắn là lát cắt cực tiểu của đồ thị ban đầu. Ngược lại, mọi lát cắt cực tiểu của đồ thị ban đầu đều có các cạnh xuôi bão hòa, nên dung lượng của nó trong đồ thị mới chính là số lượng cạnh cắt của nó. Vì vậy, lát cắt cực tiểu của đồ thị mới chính là lát cắt cực tiểu có ít cạnh cắt nhất của đồ thị ban đầu.
 
-    ??? warning "Sai lầm thường gặp: \"Chỉ đặt dung lượng cạnh chưa bão hòa thành $\infty$\""
+    ??? warning "Sai lầm thường gặp: "Chỉ đặt dung lượng cạnh chưa bão hòa thành $\infty$""
         Cách làm này có một phiên bản sai rất hay gặp: sau khi tìm luồng cực đại, đặt dung lượng cạnh đã bão hòa thành $1$ và cạnh chưa bão hòa thành $\infty$, rồi chạy thẳng lát cắt cực tiểu. Cách làm này có vẻ hợp trực giác nhưng thực ra là sai. Phản ví dụ như hình dưới đây.
         
         ![](images/min-cut-1.svg)

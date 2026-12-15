@@ -25,9 +25,9 @@ Vì vậy hôm nay chúng ta hãy cùng nhau cài đặt một máy tính đơn 
 
 ## Lưu trữ
 
-Thông thường người ta dùng chuỗi ký tự để biểu diễn số lớn, mỗi ký tự biểu diễn một chữ số thập phân. Do đó có thể nói, tính toán giá trị độ chính xác cao thực chất là một dạng xử lý chuỗi đặc biệt.
+Thông thường người ta dùng string để biểu diễn số lớn, mỗi ký tự biểu diễn một chữ số thập phân. Do đó có thể nói, tính toán giá trị độ chính xác cao thực chất là một dạng xử lý string đặc biệt.
 
-Khi đọc chuỗi vào, chữ số có hàng cao nhất nằm ở đầu chuỗi (vị trí chỉ số nhỏ). Nhưng theo thói quen, vị trí có chỉ số nhỏ nhất lại lưu **chữ số hàng thấp nhất**, tức là lưu chuỗi đảo ngược. Nguyên nhân của việc làm này là do độ dài của số có thể thay đổi, nhưng chúng ta muốn các chữ số có cùng trọng số luôn được căn thẳng hàng với nhau (ví dụ, muốn tất cả các chữ số hàng đơn vị đều ở chỉ số `[0]`, tất cả các chữ số hàng chục đều ở chỉ số `[1]`……); đồng thời, các phép cộng, trừ, nhân nói chung đều bắt đầu từ hàng đơn vị (hãy nhớ lại phép tính đặt tính ở tiểu học), tất cả những điều này đều mang lại lý do đầy đủ cho việc «lưu trữ đảo ngược».
+Khi đọc string vào, chữ số có hàng cao nhất nằm ở đầu string (vị trí chỉ số nhỏ). Nhưng theo thói quen, vị trí có chỉ số nhỏ nhất lại lưu **chữ số hàng thấp nhất**, tức là lưu string đảo ngược. Nguyên nhân của việc làm này là do độ dài của số có thể thay đổi, nhưng chúng ta muốn các chữ số có cùng trọng số luôn được căn thẳng hàng với nhau (ví dụ, muốn tất cả các chữ số hàng đơn vị đều ở chỉ số `[0]`, tất cả các chữ số hàng chục đều ở chỉ số `[1]`……); đồng thời, các phép cộng, trừ, nhân nói chung đều bắt đầu từ hàng đơn vị (hãy nhớ lại phép tính đặt tính ở tiểu học), tất cả những điều này đều mang lại lý do đầy đủ cho việc «lưu trữ đảo ngược».
 
 Từ đây về sau chúng ta sẽ luôn tuân theo quy ước này. Định nghĩa một hằng số `LEN = 1004` biểu thị độ dài tối đa mà chương trình có thể chứa.
 
@@ -123,9 +123,10 @@ Tức là bắt đầu từ hàng thấp nhất, cộng hai chữ số ở vị 
 void add(int a[], int b[], int c[]) {
   clear(c);
 
-  // Trong cài đặt số lớn, thường đặt độ dài tối đa của mảng LEN lớn hơn một chút so với đầu vào có thể có
-  // Sau đó bỏ qua vài vòng lặp cuối, làm như vậy có thể lược bỏ được kha khá xử lý trường hợp biên
-  // Vì đầu vào thực tế không vượt quá 1000 chữ số, nên ở đây lặp đến LEN - 1 = 1003 là đã đủ
+  // Trong cài đặt số lớn, thường đặt độ dài tối đa của mảng LEN lớn hơn một
+  // chút so với đầu vào có thể có Sau đó bỏ qua vài vòng lặp cuối, làm như vậy
+  // có thể lược bỏ được kha khá xử lý trường hợp biên Vì đầu vào thực tế không
+  // vượt quá 1000 chữ số, nên ở đây lặp đến LEN - 1 = 1003 là đã đủ
   for (int i = 0; i < LEN - 1; ++i) {
     // Cộng các chữ số ở vị trí tương ứng
     c[i] += a[i] + b[i];
@@ -308,9 +309,11 @@ void mul_short(int a[], int b, int c[]) {
 
     if (c[i] >= 10) {
       // Xử lý nhớ
-      // c[i] / 10 tức thương của phép chia trở thành giá trị tăng thêm của phần nhớ
+      // c[i] / 10 tức thương của phép chia trở thành giá trị tăng thêm của phần
+      // nhớ
       c[i + 1] += c[i] / 10;
-      // Còn c[i] % 10 tức số dư của phép chia trở thành giá trị giữ lại ở hàng hiện tại
+      // Còn c[i] % 10 tức số dư của phép chia trở thành giá trị giữ lại ở hàng
+      // hiện tại
       c[i] %= 10;
     }
   }
@@ -334,9 +337,11 @@ void mul(int a[], int b[], int c[]) {
   clear(c);
 
   for (int i = 0; i < LEN - 1; ++i) {
-    // Ở đây tính trực tiếp chữ số thứ i từ thấp đến cao của kết quả, đồng thời xử lý luôn phần nhớ
-    // Vòng lặp thứ i cộng thêm vào c[i] tổng tất cả các tích của a[p] và b[q] thỏa mãn p + q = i
-    // Hiệu quả của cách làm này giống hệt việc thực hiện phép tính như hình trên rồi mới cộng tổng ở cuối, chỉ là một cách cài đặt ngắn gọn hơn
+    // Ở đây tính trực tiếp chữ số thứ i từ thấp đến cao của kết quả, đồng thời
+    // xử lý luôn phần nhớ Vòng lặp thứ i cộng thêm vào c[i] tổng tất cả các
+    // tích của a[p] và b[q] thỏa mãn p + q = i Hiệu quả của cách làm này giống
+    // hệt việc thực hiện phép tính như hình trên rồi mới cộng tổng ở cuối, chỉ
+    // là một cách cài đặt ngắn gọn hơn
     for (int j = 0; j <= i; ++j) c[i] += a[j] * b[i - j];
 
     if (c[i] >= 10) {
@@ -360,10 +365,12 @@ Phép chia dài đặt tính thực chất có thể coi như một quá trình 
 Chương trình tham khảo cài đặt một hàm `greater_eq()` dùng để kiểm tra xem số bị chia lấy chỉ số `last_dg` làm hàng thấp nhất có thể trừ tiếp cho số chia mà vẫn giữ không âm hay không. Sau đó với mỗi chữ số của thương, liên tục gọi `greater_eq()`, và khi điều kiện thỏa mãn thì dùng phép trừ số lớn để trừ số chia khỏi số dư, tức là mô phỏng quá trình chia đặt tính.
 
 ```cpp
-// Kiểm tra xem số bị chia a lấy chỉ số last_dg làm hàng thấp nhất có thể trừ tiếp cho số chia b mà vẫn không âm hay không
-// len là độ dài của số chia b, tránh phải tính lại nhiều lần
+// Kiểm tra xem số bị chia a lấy chỉ số last_dg làm hàng thấp nhất có thể trừ
+// tiếp cho số chia b mà vẫn không âm hay không len là độ dài của số chia b,
+// tránh phải tính lại nhiều lần
 bool greater_eq(int a[], int b[], int last_dg, int len) {
-  // Có khả năng phần còn lại của số bị chia dài hơn số chia, trong trường hợp này dài hơn tối đa 1 chữ số, nên chỉ cần kiểm tra như vậy
+  // Có khả năng phần còn lại của số bị chia dài hơn số chia, trong trường hợp
+  // này dài hơn tối đa 1 chữ số, nên chỉ cần kiểm tra như vậy
   if (a[last_dg + len] != 0) return true;
   // So sánh từng chữ số từ hàng cao đến hàng thấp
   for (int i = len - 1; i >= 0; --i) {
@@ -389,7 +396,8 @@ void div(int a[], int b[], int c[], int d[]) {
   }
 
   // c là thương
-  // d là phần còn lại của số bị chia, sau khi thuật toán kết thúc tự nhiên trở thành số dư
+  // d là phần còn lại của số bị chia, sau khi thuật toán kết thúc tự nhiên trở
+  // thành số dư
   for (int i = 0; i < la; ++i) d[i] = a[i];
   for (int i = la - lb; i >= 0; --i) {
     // Tính chữ số thứ i của thương
@@ -614,12 +622,14 @@ Phương pháp tuy nhìn có vẻ đơn giản, nhưng khi cài đặt cụ th�
 
 ??? note "Cài đặt tham khảo phép chia đặt tính hiệu quả với số lớn nén chữ số"
     ```cpp
-    // Template và cài đặt đầy đủ https://baobaobear.github.io/post/20210228-bigint1/
-    // Trừ đi kết quả của b nhân với mul rồi dịch trái offset vị trí, phục vụ cho phép chia
+    // Template và cài đặt đầy đủ
+    // https://baobaobear.github.io/post/20210228-bigint1/ Trừ đi kết quả của b nhân
+    // với mul rồi dịch trái offset vị trí, phục vụ cho phép chia
     BigIntSimple &sub_mul(const BigIntSimple &b, int mul, int offset) {
       if (mul == 0) return *this;
       int borrow = 0;
-      // Khác với phép trừ, borrow có thể rất lớn, không thể dùng cách viết của phép trừ
+      // Khác với phép trừ, borrow có thể rất lớn, không thể dùng cách viết của phép
+      // trừ
       for (size_t i = 0; i < b.v.size(); ++i) {
         borrow += v[i + offset] - b.v[i] * mul - BIGINT_BASE + 1;
         v[i + offset] = borrow % BIGINT_BASE + BIGINT_BASE - 1;
@@ -639,13 +649,16 @@ Phương pháp tuy nhìn có vẻ đơn giản, nhưng khi cài đặt cụ th�
       r = *this;
       if (absless(b)) return d;
       d.v.resize(v.size() - b.v.size() + 1);
-      // Tính trước nghịch đảo của 3 chữ số cao nhất của số chia + 1, nếu 3 chữ số cao nhất là a3, a2, a1
-      // Thì db là nghịch đảo của a3 + a2/base + (a1+1)/base^2, cuối cùng dùng phép nhân để ước lượng từng chữ số của thương
+      // Tính trước nghịch đảo của 3 chữ số cao nhất của số chia + 1, nếu 3 chữ số
+      // cao nhất là a3, a2, a1 Thì db là nghịch đảo của a3 + a2/base +
+      // (a1+1)/base^2, cuối cùng dùng phép nhân để ước lượng từng chữ số của thương
       // Cách này khi BIGINT_BASE <= 32768 có thể dùng trong phạm vi int32
-      // Nhưng ngay cả khi dùng int64, cũng chỉ dùng được khi BIGINT_BASE <= 131072 (do giới hạn độ chính xác của double)
-      // Có thể đảm bảo mối quan hệ giữa kết quả ước lượng q' và kết quả thực tế q thỏa mãn q' <= q <= q' + 1
-      // Do đó việc thử thương mỗi chữ số trung bình chỉ cần một lần, chỉ cần xử lý nhớ đồng loạt ở phía sau là được
-      // Nếu muốn sử dụng base lớn hơn, thì cần đổi sang phương án thử thương khác
+      // Nhưng ngay cả khi dùng int64, cũng chỉ dùng được khi BIGINT_BASE <= 131072
+      // (do giới hạn độ chính xác của double) Có thể đảm bảo mối quan hệ giữa kết
+      // quả ước lượng q' và kết quả thực tế q thỏa mãn q' <= q <= q' + 1 Do đó việc
+      // thử thương mỗi chữ số trung bình chỉ cần một lần, chỉ cần xử lý nhớ đồng
+      // loạt ở phía sau là được Nếu muốn sử dụng base lớn hơn, thì cần đổi sang
+      // phương án thử thương khác
       double t = (b.get((unsigned)b.v.size() - 2) +
                   (b.get((unsigned)b.v.size() - 3) + 1.0) / BIGINT_BASE);
       double db = 1.0 / (b.v.back() + t / BIGINT_BASE);
@@ -654,7 +667,8 @@ Phương pháp tuy nhìn có vẻ đơn giản, nhưng khi cài đặt cụ th�
         int m = std::max((int)(db * rm), r.get(i + 1));
         r.sub_mul(b, m, j);
         d.v[j] += m;
-        if (!r.get(i + 1))  // Kiểm tra xem chữ số cao nhất đã bằng 0 chưa, tránh trường hợp cực đoan
+        if (!r.get(i + 1))  // Kiểm tra xem chữ số cao nhất đã bằng 0 chưa, tránh
+                            // trường hợp cực đoan
           --i, --j;
       }
       r.trim();
@@ -727,7 +741,8 @@ Toàn bộ quá trình có thể cài đặt bằng đệ quy. Để rõ ràng h
     ```cpp
     int *karatsuba_polymul(int n, int *a, int *b) {
       if (n <= 32) {
-        // Khi quy mô nhỏ thì tính trực tiếp, tránh tổn thất hiệu năng do tiếp tục đệ quy mang lại
+        // Khi quy mô nhỏ thì tính trực tiếp, tránh tổn thất hiệu năng do tiếp tục
+        // đệ quy mang lại
         int *r = new int[n * 2 + 1]();
         for (int i = 0; i <= n; ++i)
           for (int j = 0; j <= n; ++j) r[i + j] += a[i] * b[j];
@@ -775,7 +790,7 @@ Toàn bộ quá trình có thể cài đặt bằng đệ quy. Để rõ ràng h
     ```
 
 ??? note "Về `new` và `delete`"
-    Xem [Memory Pool](../contest/common-tricks.md#内存池).
+    Xem [Memory Pool](../contest/common-tricks.md#memory-pool-bể-bộ-nhớ).
 
 Tuy nhiên cách cài đặt như vậy tồn tại một vấn đề: trong hệ cơ số $b$, mỗi hệ số của đa thức đều có thể đạt tới bậc $n \cdot b^2$, trong cài đặt số lớn nén chữ số có thể gây tràn số nguyên (integer overflow); còn nếu xử lý nhớ ngay trong phép nhân đa thức, thì kết quả của $x_1 + x_0$ và $y_1 + y_0$ có thể đạt tới $2 \cdot b^m$, làm tăng thêm một chữ số (nếu dùng cách tính $x_1 - x_0$, thì bắt buộc phải xử lý đặc biệt trường hợp số âm). Do đó, cần lựa chọn cách cài đặt tùy theo tình huống ứng dụng thực tế.
 
@@ -951,7 +966,8 @@ Nếu quy mô dữ liệu đạt tới $10^{10^5}$ hoặc lớn hơn, phép nhâ
     
     Big Big::operator/(const int& b) const {
       Big res;
-      // Số dư sau khi nhân với MAXN + 1 có thể vượt quá phạm vi của int, cần sử dụng long long
+      // Số dư sau khi nhân với MAXN + 1 có thể vượt quá phạm vi của int, cần sử
+      // dụng long long
       long long down = 0;
       for (int i = len - 1; i >= 0; --i) {
         long long cur = a[i] + down * (MAXN + 1);
@@ -964,7 +980,8 @@ Nếu quy mô dữ liệu đạt tới $10^{10^5}$ hoặc lớn hơn, phép nhâ
     }
     
     int Big::operator%(const int& b) const {
-      // Số dư sau khi nhân với MAXN + 1 có thể vượt quá phạm vi của int, cần sử dụng long long
+      // Số dư sau khi nhân với MAXN + 1 có thể vượt quá phạm vi của int, cần sử
+      // dụng long long
       long long d = 0;
       for (int i = len - 1; i >= 0; --i) d = (d * (MAXN + 1) + a[i]) % b;
       return d;

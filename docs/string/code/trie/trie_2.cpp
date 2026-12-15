@@ -19,7 +19,8 @@ void get(int x) {
   int res = 0;
   for (int i = 30, u = 1; i >= 0; --i) {
     int c = ((x >> i) & 1);
-    if (ch[u][c ^ 1]) {  // Nếu có thể đi sang cây con khác với bit hiện tại thì đi sang hướng đó
+    if (ch[u][c ^ 1]) {  // Nếu có thể đi sang cây con khác với bit hiện tại thì
+                         // đi sang hướng đó
       u = ch[u][c ^ 1];
       res |= (1 << i);
     } else

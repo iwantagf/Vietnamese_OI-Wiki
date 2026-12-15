@@ -4,7 +4,7 @@ author: Ir1d, 0xis-cn
 
 **Scapegoat Tree** là một loại cây cân bằng theo trọng lượng (weight-balanced tree) dựa vào thao tác tái cấu trúc để duy trì sự cân bằng. Sau các thao tác chèn và xóa, Scapegoat Tree sẽ kiểm tra xem cây có bị mất cân bằng hay không; nếu mất cân bằng, nó sẽ thực hiện tái cấu trúc có mục tiêu để khôi phục sự cân bằng.
 
-Thông thường, Scapegoat Tree không hỗ trợ các thao tác trên đoạn và không thể bền bỉ hoàn toàn; tuy nhiên, nó có ưu điểm là cài đặt đơn giản và hằng số nhỏ.
+Thông thường, Scapegoat Tree không hỗ trợ các thao tác trên đoạn và không thể fully persistent; tuy nhiên, nó có ưu điểm là cài đặt đơn giản và hằng số nhỏ.
 
 ## Cấu trúc cơ bản và các thao tác
 

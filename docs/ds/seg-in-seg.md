@@ -6,17 +6,17 @@ Trong lập trình thi đấu, khi cần duy trì thông tin nhiều chiều, ta
 
 ## Nguyên lý cài đặt
 
-Dưới đây, ta xét cách dùng cây lồng cây để thực hiện cập nhật một điểm và truy vấn vùng trên mặt phẳng hai chiều. Xét cây phân đoạn (Segment Tree) lớp ngoài: các cây con của $n$ nút ở tầng đáy từ $1$ đến $n$ lần lượt đại diện cho cây phân đoạn của các hàng từ $1$ đến $n$. Khi đó, nút cha tương ứng của các nút tầng đáy này sẽ đại diện cho vùng hợp bởi các cây con của hai nút con của nó.
+Dưới đây, ta xét cách dùng cây lồng cây để thực hiện cập nhật một điểm và truy vấn vùng trên mặt phẳng hai chiều. Xét Segment Tree lớp ngoài: các cây con của $n$ nút ở tầng đáy từ $1$ đến $n$ lần lượt đại diện cho Segment Tree của các hàng từ $1$ đến $n$. Khi đó, nút cha tương ứng của các nút tầng đáy này sẽ đại diện cho vùng hợp bởi các cây con của hai nút con của nó.
 
 ## Tính chất
 
 ### Độ phức tạp không gian
 
-Thông thường, ta không thể tạo một cây phân đoạn con cho mọi nút của cây phân đoạn lớp ngoài vì bộ nhớ yêu cầu quá lớn. Cây lồng cây thường áp dụng chiến lược cấp phát nút động (dynamic node allocation). Với mỗi lần cập nhật, ta sẽ đi qua $\log{n}$ nút trên cây phân đoạn lớp ngoài, và trên cây con của mỗi nút lại liên quan đến $\log{n}$ nút, do đó không gian phát sinh tối đa cho một lần cập nhật là $\log^2{n}$.
+Thông thường, ta không thể tạo một Segment Tree con cho mọi nút của Segment Tree lớp ngoài vì bộ nhớ yêu cầu quá lớn. Cây lồng cây thường áp dụng chiến lược cấp phát nút động (dynamic node allocation). Với mỗi lần cập nhật, ta sẽ đi qua $\log{n}$ nút trên Segment Tree lớp ngoài, và trên cây con của mỗi nút lại liên quan đến $\log{n}$ nút, do đó không gian phát sinh tối đa cho một lần cập nhật là $\log^2{n}$.
 
 ### Độ phức tạp thời gian
 
-Khi truy vấn, ta thực hiện $\log{n}$ thao tác trên cây phân đoạn lớp ngoài, mỗi lần lại thực hiện $\log{n}$ thao tác trên một cây phân đoạn lớp trong, nên độ phức tạp thời gian là $\log^2{n}$.
+Khi truy vấn, ta thực hiện $\log{n}$ thao tác trên Segment Tree lớp ngoài, mỗi lần lại thực hiện $\log{n}$ thao tác trên một Segment Tree lớp trong, nên độ phức tạp thời gian là $\log^2{n}$.
 Thao tác cập nhật có độ phức tạp giống với thao tác truy vấn, cũng là $\log^2{n}$.
 
 ## Bài tập ví dụ kinh điển

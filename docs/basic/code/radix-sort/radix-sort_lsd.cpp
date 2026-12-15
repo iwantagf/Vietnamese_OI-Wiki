@@ -17,7 +17,8 @@ void counting_sort(int p) {
   for (int i = 1; i <= n; ++i) ++cnt[a[i].key[p]];
   for (int i = 1; i <= w; ++i) cnt[i] += cnt[i - 1];
   // Để đảm bảo tính ổn định của sắp xếp, vòng lặp i ở đây phải chạy từ n về 1
-  // Tức là khi hai phần tử có giá trị khóa bằng nhau, phần tử đứng sau ban đầu vẫn phải đứng sau sau khi sắp xếp
+  // Tức là khi hai phần tử có giá trị khóa bằng nhau, phần tử đứng sau ban đầu
+  // vẫn phải đứng sau sau khi sắp xếp
   for (int i = n; i >= 1; --i) b[cnt[a[i].key[p]]--] = a[i];
   memcpy(a, b, sizeof(a));
 }

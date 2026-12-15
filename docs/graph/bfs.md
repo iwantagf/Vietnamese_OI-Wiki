@@ -171,11 +171,8 @@ while (hàng đợi không rỗng) {
   int u = phần tử đầu hàng đợi;
   xóa phần tử đầu hàng đợi;
   for (duyệt các đỉnh kề của u) {
-    cập nhật dữ liệu
-    if (...)
-      thêm vào đầu hàng đợi;
-    else
-      thêm vào cuối hàng đợi;
+    cập nhật dữ liệu if (...) thêm vào đầu hàng đợi;
+    else thêm vào cuối hàng đợi;
   }
 }
 ```
@@ -206,7 +203,7 @@ Tất nhiên, mỗi đỉnh có thể được đưa vào hàng đợi nhiều l
 
 So với BFS dùng hàng đợi thông thường, độ phức tạp thời gian tăng thêm một thừa số $\log n$ do phải duy trì hàng đợi ưu tiên. Tuy nhiên, BFS thông thường có thể khiến mỗi đỉnh vào và ra khỏi hàng đợi nhiều lần, làm độ phức tạp thời gian lên tới $O(n^2)$ chứ không phải $O(n)$. Vì vậy BFS hàng đợi ưu tiên thường vẫn nhanh hơn.
 
-Ơ? Nghe sao giống thuật toán [Dijkstra](./shortest-path.md#dijkstra-算法) tối ưu bằng heap thế nhỉ? Thực tế, Dijkstra tối ưu bằng heap chính là BFS hàng đợi ưu tiên.
+Ơ? Nghe sao giống thuật toán [Dijkstra](./shortest-path.md#thuật-toán-dijkstra) tối ưu bằng heap thế nhỉ? Thực tế, Dijkstra tối ưu bằng heap chính là BFS hàng đợi ưu tiên.
 
 ## Bài tập
 

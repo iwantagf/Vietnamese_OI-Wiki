@@ -115,7 +115,8 @@ Duyệt qua tất cả các đỉnh chưa ghép để tìm đường tăng, tổ
             if (match[v] == -1) {
               v = -1;
             } else {
-              v = orig[parent[match[v]]];  // Tiếp tục tìm từ đỉnh cha của đỉnh ghép cặp
+              v = orig[parent[match[v]]];  // Tiếp tục tìm từ đỉnh cha của đỉnh ghép
+                                           // cặp
             }
           }
           swap(v, u);
@@ -167,7 +168,8 @@ Duyệt qua tất cả các đỉnh chưa ghép để tìm đường tăng, tổ
                 augment(u);          // Tìm đường tăng
                 return true;
               }
-              // Tìm thấy đỉnh đã ghép, đẩy đỉnh ghép cặp với nó vào queue để mở rộng cây xen kẽ
+              // Tìm thấy đỉnh đã ghép, đẩy đỉnh ghép cặp với nó vào queue để mở
+              // rộng cây xen kẽ
               label[match[u]] = 0;
               q.push(match[u]);
               continue;

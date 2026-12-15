@@ -4,11 +4,11 @@ Size Balanced Tree (SBT) là một loại cây tìm kiếm nhị phân tự cân
 
 So với cây tìm kiếm nhị phân thông thường, mỗi nút $N$ của SBT chỉ cần duy trì thêm một trường số nguyên `size`, dùng để lưu trữ số lượng nút trong cây con có gốc là $N$. Định nghĩa cụ thể của kiểu nút `Node` như sau:
 
-| Identifier | Type    | Description                                     |
-| ---------- | ------- | ----------------------------------------------- |
-| `left`     | `Node*` | Tham chiếu nút con trái                         |
-| `right`    | `Node*` | Tham chiếu nút con phải                         |
-| `size`     | `int`   | Số lượng nút trong cây con có gốc tại nút này   |
+| Identifier | Type    | Description                                   |
+| ---------- | ------- | --------------------------------------------- |
+| `left`     | `Node*` | Tham chiếu nút con trái                       |
+| `right`    | `Node*` | Tham chiếu nút con phải                       |
+| `size`     | `int`   | Số lượng nút trong cây con có gốc tại nút này |
 
 ## Tính chất
 

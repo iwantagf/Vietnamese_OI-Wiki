@@ -89,7 +89,7 @@ DFS có thể được cài đặt bằng cách sử dụng [Ngăn xếp (Stack)
 
 Thứ tự tính toán khi hàm gọi đệ quy giống hệt thứ tự thêm và xóa phần tử của ngăn xếp, vì vậy vùng địa chỉ ảo mà các lời gọi hàm chiếm giữ được gọi là ngăn xếp lời gọi hàm (Call Stack), và DFS có thể được cài đặt bằng đệ quy.
 
-Sử dụng [Danh sách kề (Adjacency List)](./save.md#邻接表) để lưu trữ đồ thị:
+Sử dụng [Danh sách kề (Adjacency List)](./save.md#danh-sách-kề) để lưu trữ đồ thị:
 
 === "C++"
     ```cpp
@@ -116,7 +116,7 @@ Sử dụng [Danh sách kề (Adjacency List)](./save.md#邻接表) để lưu t
                 dfs(v)
     ```
 
-Lấy [Linked Forward Star](./save.md#链式前向星) làm ví dụ:
+Lấy [Linked Forward Star](./save.md#forward-star-liên-kết) làm ví dụ:
 
 === "C++"
     ```cpp
@@ -175,4 +175,4 @@ Lưu ý: Thứ tự DFS của cây cũng không duy nhất.
 
 Trong quá trình DFS, nếu ghi lại mỗi đỉnh được thăm từ đỉnh nào tới, cấu trúc cây thu được gọi là cây DFS. Cây DFS là một cây khung của đồ thị ban đầu.
 
-[Cây DFS](./scc.md#dfs-生成树) có nhiều tính chất, ví dụ như có thể dùng để tìm [Thành phần liên thông mạnh (SCC)](./scc.md).
+[Cây DFS](./scc.md#cây-khung-dfs) có nhiều tính chất, ví dụ như có thể dùng để tìm [Thành phần liên thông mạnh (SCC)](./scc.md).

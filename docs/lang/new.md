@@ -30,17 +30,18 @@ auto& e = a;  // e có kiểu int&, không có chi phí sao chép
 
 int main() {
   int a = 1926;
-  decltype(a) b;                 // Suy luận theo thực thể, b có kiểu int
-  decltype(1 + 1) c;             // Suy luận theo biểu thức, c có kiểu int
-  decltype((a)) d = a;           // Suy luận theo biểu thức, d có kiểu int&!
-  std::vector<decltype(b)> vec;  // Suy luận theo thực thể, vec có kiểu std::vector<int>
+  decltype(a) b;        // Suy luận theo thực thể, b có kiểu int
+  decltype(1 + 1) c;    // Suy luận theo biểu thức, c có kiểu int
+  decltype((a)) d = a;  // Suy luận theo biểu thức, d có kiểu int&!
+  std::vector<decltype(b)>
+      vec;  // Suy luận theo thực thể, vec có kiểu std::vector<int>
   return 0;
 }
 ```
 
 ## constexpr
 
-> Xem thêm [Biểu thức hằng constexpr (C++11)](const.md#常量表达式-constexprc11)
+> Xem thêm [Biểu thức hằng constexpr (C++11)](const.md#biểu-thức-hằng-constexpr-c11)
 
 ## Vòng lặp `for` dựa trên phạm vi (Range-based `for` loop)
 
@@ -183,9 +184,11 @@ int main() {
   std::tuple<int, int, std::string, std::vector<int>> tup =
       std::make_tuple(817, 114, "514", vec);
 
-  // Dùng get<> để lấy phần tử con, biểu thức trong ngoặc nhọn phải là biểu thức hằng nguyên
+  // Dùng get<> để lấy phần tử con, biểu thức trong ngoặc nhọn phải là biểu thức
+  // hằng nguyên
   for (auto i : std::get<expr>(tup)) std::cout << i << " ";
-  // Phần tử đầu tiên có chỉ số là 0, nên std::get<3> cho ta một std::vector<int>
+  // Phần tử đầu tiên có chỉ số là 0, nên std::get<3> cho ta một
+  // std::vector<int>
   return 0;
 }
 ```
@@ -204,10 +207,10 @@ std::cout << d.size() << ' ' << d[2] << std::endl;
 
 ### Hàm thành viên
 
-| Hàm         | Tác dụng                                    |
-| ----------- | ------------------------------------------- |
+| Hàm         | Tác dụng                                      |
+| ----------- | --------------------------------------------- |
 | `operator=` | Gán nội dung của một `tuple` cho `tuple` khác |
-| `swap`      | Hoán đổi nội dung của hai `tuple`           |
+| `swap`      | Hoán đổi nội dung của hai `tuple`             |
 
 Ví dụ:
 
@@ -220,13 +223,13 @@ tupB.swap(tupA);
 
 ### Hàm không phải thành viên
 
-| Hàm             | Tác dụng                                                         |
-| --------------- | ---------------------------------------------------------------- |
-| `make_tuple`    | Tạo một đối tượng `tuple`, kiểu của nó được xác định theo từng đối số thực tế |
-| `std::get`      | Truy cập phần tử chỉ định theo kiểu tuple                        |
-| `std::tie`      | Gán các giá trị trong tuple vào các biến đã có                   |
-| `operator==`, v.v. | So sánh các giá trị trong `tuple` theo thứ tự từ điển            |
-| `std::swap`     | Thuật toán `std::swap` được chuyên biệt hóa                      |
+| Hàm                | Tác dụng                                                                      |
+| ------------------ | ----------------------------------------------------------------------------- |
+| `make_tuple`       | Tạo một đối tượng `tuple`, kiểu của nó được xác định theo từng đối số thực tế |
+| `std::get`         | Truy cập phần tử chỉ định theo kiểu tuple                                     |
+| `std::tie`         | Gán các giá trị trong tuple vào các biến đã có                                |
+| `operator==`, v.v. | So sánh các giá trị trong `tuple` theo thứ tự từ điển                         |
+| `std::swap`        | Thuật toán `std::swap` được chuyên biệt hóa                                   |
 
 Ví dụ:
 
@@ -262,7 +265,7 @@ std::cout << x << std::endl;
 ## std::function
 
 ???+ warning "Lưu ý chi phí hiệu năng"
-    `std::function` sẽ tạo ra một mức chi phí hiệu năng nhất định; qua kiểm thử [Benchmark](./lambda.md#lambda-中的递归), thông thường nó gây suy giảm hiệu năng từ 2 đến 3 lần trở lên.
+    `std::function` sẽ tạo ra một mức chi phí hiệu năng nhất định; qua kiểm thử [Benchmark](./lambda.md#đệ-quy-trong-lambda), thông thường nó gây suy giảm hiệu năng từ 2 đến 3 lần trở lên.
     
     Nguyên nhân là do nó sử dụng kỹ thuật xóa kiểu (type erasure), thường được hiện thực thông qua cơ chế hàm ảo (virtual function), mà việc gọi hàm ảo sẽ phát sinh thêm [chi phí](https://stackoverflow.com/questions/5057382/what-is-the-performance-overhead-of-stdfunction).
     
@@ -414,7 +417,8 @@ void func(C... args) {
   (std::cout << ... << args) << std::endl;
   // Cú pháp 4, tương đương với ↓
   // ( ( ( std::cout << 1 ) << 2.1 ) << true ) << std::endl;
-  // Xuất ra: 12.11  Lưu ý true được xuất thành 1, vì ở đây không chỉ định boolalpha
+  // Xuất ra: 12.11  Lưu ý true được xuất thành 1, vì ở đây không chỉ định
+  // boolalpha
 
   std::cout << (args && ...) << std::endl;
   // Cú pháp 1, tương đương với ↓
@@ -512,7 +516,10 @@ int main() {
         return vec | std::views::filter([](int i) { return 0 == i % 2; });
       }();
     
-      for (int i : view) cout << i << ' ';  // hành vi không xác định lúc chạy (runtime undefined behavior)
+      for (int i : view)
+        cout
+            << i
+            << ' ';  // hành vi không xác định lúc chạy (runtime undefined behavior)
     
       return 0;
     }
@@ -561,9 +568,10 @@ using namespace std;
 
 int main() {
   const auto& inputs = views::iota(0u, 9u);  // Sinh dãy số nguyên từ 0 đến 8
-  const auto& chunks = inputs | views::chunk(3);  // Chia dãy thành các khối, mỗi khối 3 phần tử
-  const auto& cartesian_product =
-      views::cartesian_product(chunks, chunks);  // Tính tích Descartes của các khối với chính nó
+  const auto& chunks =
+      inputs | views::chunk(3);  // Chia dãy thành các khối, mỗi khối 3 phần tử
+  const auto& cartesian_product = views::cartesian_product(
+      chunks, chunks);  // Tính tích Descartes của các khối với chính nó
 
   for (const auto [l_chunk, r_chunk] : cartesian_product)
     // Tính tổng các số nguyên trong hai khối thuộc tích Descartes

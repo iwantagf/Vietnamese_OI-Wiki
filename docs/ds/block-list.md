@@ -42,9 +42,9 @@ list<vector<char>> orz_list;
 
 ### Giới thiệu và thư viện
 
-`rope` trong libstdc++ cũng đóng vai trò như danh sách liên kết khối, nó được cài đặt bằng cây cân bằng bền bỉ, có thể thực hiện truy cập ngẫu nhiên cũng như các thao tác chèn, xóa phần tử.
+`rope` trong libstdc++ cũng đóng vai trò như danh sách liên kết khối, nó được cài đặt bằng Persistent Balanced Tree, có thể thực hiện truy cập ngẫu nhiên cũng như các thao tác chèn, xóa phần tử.
 
-Do `rope` không được cài đặt bằng danh sách liên kết khối nên độ phức tạp thời gian của nó khác với danh sách liên kết khối mà giống với cây cân bằng bền bỉ (tức $O(\log n)$).
+Do `rope` không được cài đặt bằng danh sách liên kết khối nên độ phức tạp thời gian của nó khác với danh sách liên kết khối mà giống với Persistent Balanced Tree (tức $O(\log n)$).
 
 Cách khai báo thư viện như sau:
 
@@ -58,14 +58,14 @@ using namespace __gnu_cxx;
 
 ### Các thao tác cơ bản
 
-|         Thao tác         |                         Tác dụng                        |
-| :------------------------: | :-----------------------------------------------------: |
-|        `rope<int> a`       | Khởi tạo `rope` (rất giống với các container như `vector`) |
-|      `a.push_back(x)`      |               Thêm phần tử `x` vào cuối `a`             |
-|     `a.insert(pos, x)`     |         Thêm phần tử `x` vào vị trí thứ `pos` của `a`   |
-|      `a.erase(pos, x)`     |        Xóa `x` phần tử tại vị trí thứ `pos` của `a`     |
-|     `a.at(x)` hoặc `a[x]`  |              Truy cập phần tử thứ `x` của `a`           |
-| `a.length()` hoặc `a.size()` |                Lấy kích thước của `a`                  |
+|           Thao tác           |                          Tác dụng                          |
+| :--------------------------: | :--------------------------------------------------------: |
+|         `rope<int> a`        | Khởi tạo `rope` (rất giống với các container như `vector`) |
+|       `a.push_back(x)`       |                Thêm phần tử `x` vào cuối `a`               |
+|      `a.insert(pos, x)`      |        Thêm phần tử `x` vào vị trí thứ `pos` của `a`       |
+|       `a.erase(pos, x)`      |        Xóa `x` phần tử tại vị trí thứ `pos` của `a`        |
+|     `a.at(x)` hoặc `a[x]`    |              Truy cập phần tử thứ `x` của `a`              |
+| `a.length()` hoặc `a.size()` |                   Lấy kích thước của `a`                   |
 
 ## Bài tập ví dụ
 

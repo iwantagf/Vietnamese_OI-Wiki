@@ -1,4 +1,4 @@
-Bài viết này trình bày về bài toán xử lý cực trị lịch sử trên đoạn bằng Cây phân đoạn (Segment Tree) được thầy Cát (吉如一 - Ji Ruyi) đề cập trong [Luận văn đội tuyển quốc gia năm 2016](https://github.com/OI-wiki/libs/blob/master/%E9%9B%86%E8%AE%AD%E9%98%9F%E5%8E%86%E5%B9%B4%E8%AE%BA%E6%96%87/%E5%9B%BD%E5%AE%B6%E9%9B%86%E8%AE%AD%E9%98%9F2016%E8%AE%BA%E6%96%87%E9%9B%86.pdf).
+Bài viết này trình bày về bài toán xử lý cực trị lịch sử trên đoạn bằng Segment Tree được thầy Cát (吉如一 - Ji Ruyi) đề cập trong [Luận văn đội tuyển quốc gia năm 2016](https://github.com/OI-wiki/libs/blob/master/%E9%9B%86%E8%AE%AD%E9%98%9F%E5%8E%86%E5%B9%B4%E8%AE%BA%E6%96%87/%E5%9B%BD%E5%AE%B6%E9%9B%86%E8%AE%AD%E9%98%9F2016%E8%AE%BA%E6%96%87%E9%9B%86.pdf).
 
 ## Cực trị trên đoạn
 
@@ -100,9 +100,9 @@ Chương này đưa ra bốn bài tập ví dụ, lần lượt trình bày về
 
 ## Bài toán cực trị lịch sử
 
-### Cực trị lịch sử không phải là Bền bỉ (Persistent)
+### Cực trị lịch sử không phải là Persistent { #cực-trị-lịch-sử-không-phải-là-bền-bỉ-persistent }
 
-Lưu ý rằng bài toán cực trị lịch sử được nói đến trong chương này khác với cái gọi là cấu trúc dữ liệu bền bỉ (Persistent). Loại bài toán đặc biệt này được chúng tôi gọi là bài toán cực trị lịch sử. Bài toán cực trị lịch sử có thể chia làm ba loại.
+Lưu ý rằng bài toán cực trị lịch sử được nói đến trong chương này khác với cái gọi là cấu trúc dữ liệu persistent. Loại bài toán đặc biệt này được chúng tôi gọi là bài toán cực trị lịch sử. Bài toán cực trị lịch sử có thể chia làm ba loại.
 
 #### Giá trị lớn nhất lịch sử
 
@@ -169,7 +169,7 @@ Thao tác gán trên đoạn sẽ biến tất cả các số thành cùng một
 1.  Gộp một số nhãn thao tác cộng trừ, chưa từng tiếp nhận nhãn gán.
 2.  Nhãn của thao tác gán, không còn cái gọi là nhãn cộng trừ nữa (nhãn cộng trừ được chuyển hóa thành nhãn gán).
 
-Từ đó ta tách nhãn $Pre$ của nút này thành $(P_1,P_2)$. $P_1$ biểu thị nhãn cộng trừ lớn nhất ở giai đoạn thứ nhất; $P_2$ biểu thị nhãn gán lớn nhất ở giai đoạn thứ hai. Sử dụng phương pháp tương tự, ta có thể thực hiện đẩy nhãn và cập nhật thông tin cho chúng. Độ phức tạp thời gian là $O(m\log n)$ (bài toán này không có thao tác lấy cực trị trên đoạn với $x$ đâu nhé~).
+Từ đó ta tách nhãn $Pre$ của nút này thành $(P_1,P_2)$. $P_1$ biểu thị nhãn cộng trừ lớn nhất ở giai đoạn thứ nhất; $P_2$ biểu thị nhãn gán lớn nhất ở giai đoạn thứ hai. Sử dụng phương pháp tương tự, ta có thể thực hiện đẩy nhãn và cập nhật thông tin cho chúng. Độ phức tạp thời gian là $O(m\log n)$ (bài toán này không có thao tác lấy cực trị trên đoạn với $x$ đâu nhé\~).
 
 ```cpp
 --8<-- "docs/ds/code/seg-beats/seg-beats_3.cpp"

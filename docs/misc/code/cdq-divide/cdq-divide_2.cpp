@@ -1,4 +1,5 @@
-// Biến đổi kỹ sẽ ra công thức tương tự thứ tự từng phần 3 chiều, cơ bản là một bài mẫu thứ tự từng phần 3 chiều
+// Biến đổi kỹ sẽ ra công thức tương tự thứ tự từng phần 3 chiều, cơ bản là một
+// bài mẫu thứ tự từng phần 3 chiều
 #include <algorithm>
 #include <iostream>
 using namespace std;

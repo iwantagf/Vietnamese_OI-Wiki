@@ -10,9 +10,9 @@ Tư tưởng cơ bản của chia khối là phân chia dữ liệu gốc một 
 
 Độ phức tạp thời gian của chia khối chủ yếu phụ thuộc vào kích thước khối (block size). Thông thường có thể dùng bất đẳng thức AM-GM để tìm ra kích thước khối tối ưu cho một bài toán cụ thể, cùng với độ phức tạp thời gian tương ứng.
 
-Chia khối là một tư tưởng rất linh hoạt. So với Cây chỉ số nhị phân (Fenwick Tree / BIT) và Cây phân đoạn (Segment Tree), ưu điểm của chia khối là tính tổng quát cao hơn, có thể duy trì nhiều loại thông tin mà Cây chỉ số nhị phân và Cây phân đoạn không thể duy trì được.
+Chia khối là một tư tưởng rất linh hoạt. So với Fenwick Tree (BIT) và Segment Tree, ưu điểm của chia khối là tính tổng quát cao hơn, có thể duy trì nhiều loại thông tin mà Fenwick Tree và Segment Tree không thể duy trì được.
 
-Tất nhiên, nhược điểm của chia khối là độ phức tạp tiệm cận không tốt bằng Cây phân đoạn và Cây chỉ số nhị phân.
+Tất nhiên, nhược điểm của chia khối là độ phức tạp tiệm cận không tốt bằng Segment Tree và Fenwick Tree.
 
 Tuy nhiên, trong đa số các bài toán, chia khối vẫn là một lựa chọn khá tốt để giải quyết vấn đề.
 

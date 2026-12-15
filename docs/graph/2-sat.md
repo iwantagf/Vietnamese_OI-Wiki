@@ -15,7 +15,7 @@ SAT là viết tắt của bài toán thỏa mãn (Satisfiability). Dạng tổn
 
 Sử dụng phương trình Boolean để biểu diễn bài toán trên. Đặt $a$ biểu thị $x_a$ đúng ($\neg a$ biểu thị $x_a$ sai). Nếu có một người đưa ra yêu cầu lần lượt là $a$ và $b$, tức $(a \vee b)$ (ít nhất một trong hai biến $a, b$ thỏa mãn). Dựng đồ thị có hướng cho các mối quan hệ giữa các biến này, biểu diễn việc $a$ đúng hoặc không đúng bằng các đỉnh trong đồ thị, $\neg a\to b$ $\neg b\to a$, biểu thị nếu $a$ **không thỏa mãn** thì $b$ **nhất định phải thỏa mãn**; tương tự, nếu $b$ **không thỏa mãn** thì $a$ **nhất định phải thỏa mãn**. Sau khi dựng đồ thị, ta có thể dùng thuật toán gộp đỉnh để giải bài toán 2-SAT.
 
-|   Biểu thức gốc    |            Dựng đồ thị           |
+|    Biểu thức gốc   |            Dựng đồ thị           |
 | :----------------: | :------------------------------: |
 |   $\neg a \vee b$  | $a \to b$ và $\neg b \to \neg a$ |
 |     $a \vee b$     | $\neg a \to b$ và $\neg b \to a$ |

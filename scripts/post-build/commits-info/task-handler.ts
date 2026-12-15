@@ -36,12 +36,12 @@ async function readCommitsLog(sourceFilePath: string): Promise<{ commitDate: Dat
        *   - `p`: Prints the substituted line.
        *   - `i`: Makes the regex case-insensitive.
        */
-      `git log --follow '--pretty=format:>%cD%n<%aE%n%w(0,2,2)%b' $FILENAME | sed -nE 's/^((>.+)|(<.+)|  Co-Authored-By: .+?(<.+)>)/\\2\\3\\4/pi'`
+      `git log --follow '--pretty=format:>%cD%n<%aE%n%w(0,2,2)%b' -- "$FILENAME" | sed -nE 's/^((>.+)|(<.+)|  Co-Authored-By: .+?(<.+)>)/\\2\\3\\4/pi'`
     ],
     {
       env: {
         ...process.env,
-        FILENAME: `docs${sourceFilePath}`
+        FILENAME: sourceFilePath
       }
     }
   );
@@ -87,24 +87,23 @@ export const taskHandler = new (class implements TaskHandler<AuthorUserMap> {
     const $ = document.querySelector.bind(document);
     const $$ = document.querySelectorAll.bind(document);
 
-    $("html").setAttribute("lang", "zh-Hans");
+    const editLink = $(".page_edit_url");
+    const editUrl = editLink?.getAttribute("href");
+    const source = editUrl?.match(/^(https:\/\/github\.com\/[^/]+\/[^/]+)\/edit\/([^/]+)\/(docs\/[^?#]+\.md)$/);
+    if (source) {
+      const [, repository, branch, sourceFilePath] = source;
+      $(".edit_history").setAttribute("href", `${repository}/commits/${branch}/${sourceFilePath}`);
 
-    // The path of .md file relative to /docs, starting with a leading "/"
-    const sourceFilePath = ($(".page_edit_url").getAttribute("href") || "").split("?ref=")[1];
-    if (sourceFilePath) {
-      // Set link to git history
-      $(".edit_history").setAttribute("href", `https://github.com/${GITHUB_REPO}/commits/master/docs${sourceFilePath}`);
-
-      const commitsLog = await readCommitsLog(sourceFilePath);
+      const commitsLog = await readCommitsLog(decodeURIComponent(sourceFilePath));
 
       // "本页面最近更新"
       const latestDate = new Date(
         commitsLog.map(l => +new Date(l.commitDate)).reduce((latest, current) => Math.max(latest, current))
       );
-      $(".facts_modified").textContent =
-        latestDate.toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false }) +
-        " " +
-        latestDate.toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
+      $(".facts_modified").textContent = latestDate.toLocaleString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour12: false
+      });
 
       // "本页面贡献者"
       const authors = Object.entries(
@@ -149,10 +148,9 @@ export const taskHandler = new (class implements TaskHandler<AuthorUserMap> {
         .join(", ");
     } else {
       // Pages without source
-      $(".edit_history").setAttribute("href", `https://github.com/${GITHUB_REPO}/commits/master`);
-      $(".facts_modified").textContent = "无更新";
-      $(".page_contributors").textContent = "（自动生成）";
-      $(".page_edit_url").setAttribute("href", "#");
+      $(".facts_modified").textContent = "Chưa có cập nhật";
+      $(".page_contributors").textContent = "Tạo tự động";
+      editLink?.setAttribute("href", "#");
     }
   }
 })();

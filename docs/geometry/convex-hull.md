@@ -50,7 +50,8 @@ Thông thường không cần giữ lại các điểm nằm trên cạnh của 
         tp = 0;                       // Khởi tạo ngăn xếp
         std::sort(p + 1, p + 1 + n);  // Sắp xếp các điểm
         stk[++tp] = 1;
-        // Thêm phần tử đầu tiên vào ngăn xếp và không cập nhật used, để phần tử 1 cũng cập nhật ngăn xếp đơn điệu khi khép kín bao lồi ở cuối
+        // Thêm phần tử đầu tiên vào ngăn xếp và không cập nhật used, để phần tử 1 cũng
+        // cập nhật ngăn xếp đơn điệu khi khép kín bao lồi ở cuối
         for (int i = 2; i <= n; ++i) {
           while (tp >= 2  // Toán tử * ở dòng dưới được nạp chồng thành tích có hướng
                  && (p[stk[tp]] - p[stk[tp - 1]]) * (p[i] - p[stk[tp]]) <= 0)

@@ -82,7 +82,8 @@ int tim[30];
 
 void pushdown(int dep)  // Co cạnh (Contraction)
 {
-  tr.clear();  // Cần sao chép một bản ở đây để tránh không hoàn tác được thao tác
+  tr.clear();  // Cần sao chép một bản ở đây để tránh không hoàn tác được thao
+               // tác
   for (int i = 0; i < ve[dep].size(); i++) {
     tr.push_back(ve[dep][i]);
   }

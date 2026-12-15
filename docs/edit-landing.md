@@ -25,5 +25,5 @@ Sau khi đọc xong, hãy nhấp vào nút bên dưới để bắt đầu chỉ
         }
         return dft;
     }
-    document.getElementById("btn-startedit").href = "https://github.com/OI-wiki/OI-wiki/edit/master/docs" + getQueryVariable("ref", "");
+    document.getElementById("btn-startedit").href = "https://github.com/iwantagf/Vietnamese_OI-Wiki/edit/main/docs" + getQueryVariable("ref", "");
 </script>

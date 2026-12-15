@@ -54,7 +54,7 @@ $$
 \end{cases}
 $$
 
-Lưu ý rằng ở đây không thể duyệt trực tiếp tất cả các tập hợp rồi kiểm tra xem có phải tập con hay không, mà nên sử dụng kỹ thuật [Duyệt tập con](../math/binary-set.md#遍历所有掩码的子掩码) để đạt được độ phức tạp thời gian $O(3^n)$.
+Lưu ý rằng ở đây không thể duyệt trực tiếp tất cả các tập hợp rồi kiểm tra xem có phải tập con hay không, mà nên sử dụng kỹ thuật [Duyệt tập con](../math/binary-set.md#duyệt-mặt-nạ-con-của-mọi-mặt-nạ) để đạt được độ phức tạp thời gian $O(3^n)$.
 
 ### Cài đặt
 

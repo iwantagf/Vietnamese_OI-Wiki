@@ -2,7 +2,7 @@ author: countercurrent-time, StudyingFather
 
 IOI từ thế kỷ trước đã xuất hiện bài tương tác. Mặc dù trong những năm gần đây bài tương tác ít xuất hiện ở các kỳ thi cấp thấp hơn cấp tỉnh, nhưng trong năm 2019, chuỗi kỳ thi NOI liên tiếp xuất hiện hai bài tương tác là 《P5208\[WC2019]I 君的商店》 và 《P5473\[NOI2019]I 君的探险》, điều này có thể báo hiệu rằng bài tương tác đang quay trở lại với chuỗi kỳ thi NOI.
 
-Bài tương tác không đòi hỏi nhiều kiến thức thuật toán nền tảng, thường cũng không có giới hạn thời gian quá khắt khe; mức độ tối ưu của chương trình thường chỉ phụ thuộc vào giới hạn số lần tương tác. Vì vậy khi học bài tương tác, nên luyện tập theo độ khó tăng dần. Nếu muốn rèn luyện tư duy thuật toán chứ không chỉ đơn thuần học thuộc thuật toán, thì việc giải các bài tương tác là một phương pháp rất tốt. Dù bài tương tác thường ít yêu cầu kiến thức thuật toán sẵn có, nhưng vẫn nên nắm vững một số thuật toán ở mức nâng cao và cấp tỉnh trước khi thử sức, bởi khi đó tư duy thuật toán và nền tảng kiến thức đã đạt đến một mức độ nhất định. Phần giới thiệu cơ bản về bài tương tác có thể tham khảo tại [Giới thiệu dạng bài - Bài tương tác](./problems.md#交互题) trên **OI Wiki**.
+Bài tương tác không đòi hỏi nhiều kiến thức thuật toán nền tảng, thường cũng không có giới hạn thời gian quá khắt khe; mức độ tối ưu của chương trình thường chỉ phụ thuộc vào giới hạn số lần tương tác. Vì vậy khi học bài tương tác, nên luyện tập theo độ khó tăng dần. Nếu muốn rèn luyện tư duy thuật toán chứ không chỉ đơn thuần học thuộc thuật toán, thì việc giải các bài tương tác là một phương pháp rất tốt. Dù bài tương tác thường ít yêu cầu kiến thức thuật toán sẵn có, nhưng vẫn nên nắm vững một số thuật toán ở mức nâng cao và cấp tỉnh trước khi thử sức, bởi khi đó tư duy thuật toán và nền tảng kiến thức đã đạt đến một mức độ nhất định. Phần giới thiệu cơ bản về bài tương tác có thể tham khảo tại [Giới thiệu dạng bài - Bài tương tác](./problems.md#bài-toán-tương-tác) trên **OI Wiki**.
 
 Các lỗi đặc thù của bài tương tác:
 
@@ -54,7 +54,7 @@ Danh sách liên kết có tối đa $5 \times 10 ^ 4$ phần tử, nhưng ta ch
 
 Với trường hợp $n < 2000$ ta duyệt trực tiếp; khi $n \ge 2000$, ta chọn ngẫu nhiên 1000 điểm, lúc này khoảng cách kỳ vọng giữa các điểm là rất nhỏ, ta chỉ cần bắt đầu duyệt xuôi từ giá trị lớn nhất nhỏ hơn $x$, có thể chứng minh trước khi chạm tới điểm được chọn tiếp theo thì ta đã tìm ra đáp án. Trong quá trình duyệt, hễ gặp phần tử lớn hơn hoặc bằng $x$ là có thể dừng ngay.
 
-Mặc dù ý tưởng tổng thể đơn giản, nhưng trên thực tế, nếu chưa từng học qua các thuật toán ngẫu nhiên không hoàn hảo như tôi luyện mô phỏng (Simulated Annealing), việc nghĩ ra hướng này có thể khá khó khăn.
+Mặc dù ý tưởng tổng thể đơn giản, nhưng trên thực tế, nếu chưa từng học qua các thuật toán ngẫu nhiên không hoàn hảo như Simulated Annealing, việc nghĩ ra hướng này có thể khá khó khăn.
 
 Đồng thời vì Codeforces có cơ chế hack, nhiều người cố tình đánh sập các bài nộp không khởi tạo random seed, nên trước hàm `random_shuffle()` cần gọi `srand((size_t)new char)`.
 
@@ -378,8 +378,8 @@ Tuy nhiên chất lượng code chuẩn của Lưu Nhữ Giai vẫn cao hơn r�
       fflush(stdout);
     }
     
-    // Quy tắc một tay bám tường, vì Path sát tường là chu trình kín cực đại nên chỉ cần trong quá trình
-    // đi dọc theo Path không gặp chướng ngại vật là được
+    // Quy tắc một tay bám tường, vì Path sát tường là chu trình kín cực đại nên chỉ
+    // cần trong quá trình đi dọc theo Path không gặp chướng ngại vật là được
     void wall_follower_init(point x, int last, int wallside, point s) {
       if (x == s && !path.empty()) return;
       if (x.check(wallside) == Path) {
@@ -453,8 +453,9 @@ Tuy nhiên chất lượng code chuẩn của Lưu Nhữ Giai vẫn cao hơn r�
     }
     
     // Xác định bản thân hiện đang ở x, dùng phương pháp "dò đá qua sông",
-    // chỉ cần đi dọc theo hướng tránh được chướng ngại vật, ô chưa biết và cổng dịch chuyển tới Path là được.
-    // Dùng khi tìm cổng dịch chuyển và ghép cặp cổng dịch chuyển
+    // chỉ cần đi dọc theo hướng tránh được chướng ngại vật, ô chưa biết và cổng
+    // dịch chuyển tới Path là được. Dùng khi tìm cổng dịch chuyển và ghép cặp cổng
+    // dịch chuyển
     void bfs(point s, point t, std::vector<int>& v) {
       static int map[N][N] = {};
       memset(map, -1, sizeof(map));
@@ -479,7 +480,8 @@ Tuy nhiên chất lượng code chuẩn của Lưu Nhữ Giai vẫn cao hơn r�
       std::reverse(v.begin(), v.end());
     }
     
-    bool move(point s, point t, std::stack<int>& st) {  // Dùng khi đến gần cổng dịch chuyển
+    bool move(point s, point t,
+              std::stack<int>& st) {  // Dùng khi đến gần cổng dịch chuyển
       static std::vector<int> v;
       v.clear();
       bfs(s, t, v);

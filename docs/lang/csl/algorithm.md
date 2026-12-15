@@ -2,7 +2,7 @@ STL cung cấp khoảng 100 hàm mẫu (template) cài đặt thuật toán, ch�
 
 -   `find`: Tìm kiếm tuần tự. `find(v.begin(), v.end(), value)`, trong đó `value` là giá trị cần tìm.
 
--   `reverse`: Đảo ngược mảng, chuỗi. `reverse(v.begin(), v.end())` hoặc `reverse(a + begin, a + end)`.
+-   `reverse`: Đảo ngược mảng, string. `reverse(v.begin(), v.end())` hoặc `reverse(a + begin, a + end)`.
 
 -   `unique`: Loại bỏ các phần tử trùng lặp liền kề trong container. `unique(ForwardIterator first, ForwardIterator last)`, giá trị trả về là iterator trỏ đến vị trí kết thúc của container **sau khi khử trùng lặp**, kích thước của container gốc không thay đổi. Kết hợp sử dụng với `sort` có thể khử trùng lặp hoàn toàn cho cả container.
 
@@ -64,8 +64,8 @@ STL cung cấp khoảng 100 hàm mẫu (template) cài đặt thuật toán, ch�
         ```cpp
         int N = 10, a[] = {1, 1, 2, 4, 5, 5, 7, 7, 9, 9}, x = 5;
         int i = lower_bound(a, a + N, x) - a, j = upper_bound(a, a + N, x) - a;
-        // a[0] ~ a[i - 1] là các phần tử nhỏ hơn x, a[i] ~ a[j - 1] là các phần tử bằng x,
-        // a[j] ~ a[N - 1] là các phần tử lớn hơn x
+        // a[0] ~ a[i - 1] là các phần tử nhỏ hơn x, a[i] ~ a[j - 1] là các phần tử bằng
+        // x, a[j] ~ a[N - 1] là các phần tử lớn hơn x
         cout << i << " " << j << endl;
         ```
 -   Sử dụng `partial_sum` để tính mảng cộng dồn (Prefix Sum) của các phần tử trong $src$ và lưu vào $dst$.
@@ -83,9 +83,11 @@ STL cung cấp khoảng 100 hàm mẫu (template) cài đặt thuật toán, ch�
     ???+ note "Cài đặt"
         ```cpp
         int N = 10, a[] = {1, 1, 2, 4, 5, 5, 8, 8, 9, 9}, x = 6;
-        // lower_bound sẽ trả về địa chỉ của phần tử đầu tiên lớn hơn hoặc bằng x trong a, i tính ra là chỉ số của nó
+        // lower_bound sẽ trả về địa chỉ của phần tử đầu tiên lớn hơn hoặc bằng x trong
+        // a, i tính ra là chỉ số của nó
         int i = lower_bound(a, a + N, x) - a;
-        // Trong hai trường hợp sau, a[i] (phần tử đầu tiên >= x trong a) chính là đáp án:
+        // Trong hai trường hợp sau, a[i] (phần tử đầu tiên >= x trong a) chính là đáp
+        // án:
         // 1. Phần tử nhỏ nhất trong a cũng lớn hơn hoặc bằng x;
         // 2. Trong a tồn tại phần tử >= x, và phần tử đầu tiên >= x (a[i])
         // gần x hơn so với phần tử cuối cùng < x (a[i - 1]);
@@ -101,7 +103,8 @@ STL cung cấp khoảng 100 hàm mẫu (template) cài đặt thuật toán, ch�
         ```cpp
         int N = 10, a[] = {1, 3, 3, 7, 2, 5, 1, 2, 4, 6}, k = 3;
         sort(a, a + N);
-        // unique sẽ trả về địa chỉ ngay sau phần tử cuối cùng của mảng sau khi khử trùng lặp, cnt tính ra là độ dài mảng sau khi khử trùng lặp
+        // unique sẽ trả về địa chỉ ngay sau phần tử cuối cùng của mảng sau khi khử
+        // trùng lặp, cnt tính ra là độ dài mảng sau khi khử trùng lặp
         int cnt = unique(a, a + N) - a;
         cout << a[k - 1];
         ```

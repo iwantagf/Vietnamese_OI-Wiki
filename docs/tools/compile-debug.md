@@ -109,32 +109,32 @@ Dưới đây là các lệnh thường dùng được liệt kê theo phân lo�
 
 ### Lệnh gdb cơ bản
 
-| Lệnh              | Mô tả                                       |
-| ----------------- | ------------------------------------------- |
-| `help`            | Hiển thị thông tin trợ giúp                 |
-| `quit`            | Thoát gdb                                   |
-| `file [filename]` | Tải chương trình cần gỡ lỗi `[filename]`    |
+| Lệnh              | Mô tả                                    |
+| ----------------- | ---------------------------------------- |
+| `help`            | Hiển thị thông tin trợ giúp              |
+| `quit`            | Thoát gdb                                |
+| `file [filename]` | Tải chương trình cần gỡ lỗi `[filename]` |
 
 ### Lệnh điều khiển chạy chương trình
 
-| Lệnh                 | Mô tả                                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------------- |
-| `run`                | Chạy chương trình cho đến khi gặp điểm dừng (breakpoint) hoặc chương trình kết thúc       |
-| `continue`           | Tiếp tục chạy cho đến khi gặp điểm dừng hoặc chương trình kết thúc                        |
-| `next`               | Thực thi từng bước, khi gặp lời gọi hàm thì không đi vào bên trong hàm                    |
-| `step`               | Thực thi từng bước, khi gặp lời gọi hàm thì đi vào bên trong hàm                          |
-| `finish`             | Chạy cho đến khi hàm hiện tại trả về rồi dừng lại chờ lệnh                                |
-| `until [num]`        | Chạy đến dòng số `[num]` được chỉ định rồi dừng lại chờ lệnh                              |
-| `break [num]`        | Đặt điểm dừng tại dòng `[num]`; chương trình chạy đến dòng này sẽ dừng lại chờ lệnh       |
+| Lệnh                 | Mô tả                                                                                               |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| `run`                | Chạy chương trình cho đến khi gặp điểm dừng (breakpoint) hoặc chương trình kết thúc                 |
+| `continue`           | Tiếp tục chạy cho đến khi gặp điểm dừng hoặc chương trình kết thúc                                  |
+| `next`               | Thực thi từng bước, khi gặp lời gọi hàm thì không đi vào bên trong hàm                              |
+| `step`               | Thực thi từng bước, khi gặp lời gọi hàm thì đi vào bên trong hàm                                    |
+| `finish`             | Chạy cho đến khi hàm hiện tại trả về rồi dừng lại chờ lệnh                                          |
+| `until [num]`        | Chạy đến dòng số `[num]` được chỉ định rồi dừng lại chờ lệnh                                        |
+| `break [num]`        | Đặt điểm dừng tại dòng `[num]`; chương trình chạy đến dòng này sẽ dừng lại chờ lệnh                 |
 | `condition [id] [p]` | Đặt điều kiện cho điểm dừng có số hiệu `[id]`; điểm dừng chỉ kích hoạt khi biểu thức `[p]` thỏa mãn |
-| `ignore [id] [num]`  | Bỏ qua `[num]` lần kích hoạt đầu tiên của điểm dừng                                       |
-| `delete [id]`        | Xóa điểm dừng có số hiệu được chỉ định                                                    |
-| `disable [id]`       | Vô hiệu hóa điểm dừng có số hiệu được chỉ định                                            |
-| `enable [id]`        | Kích hoạt điểm dừng có số hiệu được chỉ định                                              |
-| `list`               | Liệt kê mã nguồn, tiếp tục từ vị trí lần trước, mỗi lần liệt kê 10 dòng                   |
-| `list [num]`         | Liệt kê mã nguồn lấy dòng `[num]` làm trung tâm                                           |
-| `list [func-name]`   | Liệt kê mã nguồn lấy hàm được chỉ định làm trung tâm                                      |
-| `call [function]`    | Gọi hàm và in ra giá trị trả về                                                           |
+| `ignore [id] [num]`  | Bỏ qua `[num]` lần kích hoạt đầu tiên của điểm dừng                                                 |
+| `delete [id]`        | Xóa điểm dừng có số hiệu được chỉ định                                                              |
+| `disable [id]`       | Vô hiệu hóa điểm dừng có số hiệu được chỉ định                                                      |
+| `enable [id]`        | Kích hoạt điểm dừng có số hiệu được chỉ định                                                        |
+| `list`               | Liệt kê mã nguồn, tiếp tục từ vị trí lần trước, mỗi lần liệt kê 10 dòng                             |
+| `list [num]`         | Liệt kê mã nguồn lấy dòng `[num]` làm trung tâm                                                     |
+| `list [func-name]`   | Liệt kê mã nguồn lấy hàm được chỉ định làm trung tâm                                                |
+| `call [function]`    | Gọi hàm và in ra giá trị trả về                                                                     |
 
 `break [num]` sẽ xuất ra số hiệu của điểm dừng; bạn cũng có thể dùng `break [func-name]` để đặt điểm dừng theo hàm;
 
@@ -142,59 +142,59 @@ Bạn cũng có thể dùng `break [num] [p]` khi đặt điểm dừng để đ
 
 ### Lệnh khung ngăn xếp (stack frame)
 
-| Lệnh        | Mô tả                                      |
-| ----------- | ------------------------------------------ |
-| `info args` | Xem tham số của hàm                        |
-| `backtrace` | Xem các cấp lời gọi hàm và tham số         |
-| `frame`     | Chọn khung ngăn xếp                        |
-| `up`        | Di chuyển lên một cấp khung ngăn xếp       |
-| `down`      | Di chuyển xuống một cấp khung ngăn xếp     |
+| Lệnh        | Mô tả                                  |
+| ----------- | -------------------------------------- |
+| `info args` | Xem tham số của hàm                    |
+| `backtrace` | Xem các cấp lời gọi hàm và tham số     |
+| `frame`     | Chọn khung ngăn xếp                    |
+| `up`        | Di chuyển lên một cấp khung ngăn xếp   |
+| `down`      | Di chuyển xuống một cấp khung ngăn xếp |
 
 ### Lệnh biến
 
-| Lệnh               | Mô tả                                                                                  |
-| ------------------ | -------------------------------------------------------------------------------------- |
-| `print [p]`        | In giá trị của biểu thức `[p]`; thông qua biểu thức có thể sửa đổi giá trị của biến    |
-| `display [p]`      | In giá trị của biểu thức `[p]` mỗi khi tạm dừng, nhưng không đi vào trong hàm          |
+| Lệnh               | Mô tả                                                                                     |
+| ------------------ | ----------------------------------------------------------------------------------------- |
+| `print [p]`        | In giá trị của biểu thức `[p]`; thông qua biểu thức có thể sửa đổi giá trị của biến       |
+| `display [p]`      | In giá trị của biểu thức `[p]` mỗi khi tạm dừng, nhưng không đi vào trong hàm             |
 | `watch [var]`      | Theo dõi giá trị biến `[var]`; khi biến bị ghi, giá trị sẽ tự động được in ra và tạm dừng |
-| `rwatch [var]`     | Theo dõi giá trị biến `[var]`; khi biến bị đọc, giá trị sẽ tự động được in ra          |
-| `awatch [var]`     | Khi biến `[var]` bị đọc hoặc ghi, giá trị sẽ tự động được in ra và tạm dừng            |
-| `set [assignment]` | Thực thi câu lệnh gán                                                                  |
+| `rwatch [var]`     | Theo dõi giá trị biến `[var]`; khi biến bị đọc, giá trị sẽ tự động được in ra             |
+| `awatch [var]`     | Khi biến `[var]` bị đọc hoặc ghi, giá trị sẽ tự động được in ra và tạm dừng               |
+| `set [assignment]` | Thực thi câu lệnh gán                                                                     |
 
 Cả hai lệnh `display` và `print` đều hỗ trợ điều khiển định dạng đầu ra bằng cách thêm ngay sau lệnh dấu `/` và ký tự định dạng, ví dụ `print/display [var]` (in giá trị biến `[var]` theo hệ thập phân); các ký tự định dạng được hỗ trợ gồm:
 
-| Ký tự định dạng | Định dạng tương ứng                           |
-| --------------- | --------------------------------------------- |
-| `d`             | Hiển thị biến theo định dạng thập phân        |
-| `x`             | Hiển thị biến theo định dạng thập lục phân    |
-| `a`             | Hiển thị biến theo định dạng thập lục phân    |
-| `t`             | Hiển thị biến theo định dạng nhị phân         |
-| `c`             | Hiển thị biến theo định dạng ký tự            |
-| `f`             | Hiển thị biến theo định dạng dấu phẩy động    |
-| `u`             | Hiển thị số nguyên không dấu theo thập phân   |
-| `o`             | Hiển thị biến theo định dạng bát phân         |
+| Ký tự định dạng | Định dạng tương ứng                         |
+| --------------- | ------------------------------------------- |
+| `d`             | Hiển thị biến theo định dạng thập phân      |
+| `x`             | Hiển thị biến theo định dạng thập lục phân  |
+| `a`             | Hiển thị biến theo định dạng thập lục phân  |
+| `t`             | Hiển thị biến theo định dạng nhị phân       |
+| `c`             | Hiển thị biến theo định dạng ký tự          |
+| `f`             | Hiển thị biến theo định dạng dấu phẩy động  |
+| `u`             | Hiển thị số nguyên không dấu theo thập phân |
+| `o`             | Hiển thị biến theo định dạng bát phân       |
 
 ### Lệnh thông tin
 
-| Lệnh               | Mô tả                                                 |
-| ------------------ | ----------------------------------------------------- |
-| `info breakpoints` | Liệt kê tất cả các điểm dừng                          |
-| `info locals`      | Liệt kê các biến cục bộ của khung ngăn xếp hiện tại   |
-| `info args`        | Liệt kê các tham số hàm của khung ngăn xếp hiện tại   |
-| `info threads`     | Liệt kê tất cả các luồng                              |
-| `info program`     | Hiển thị trạng thái hiện tại của chương trình         |
-| `info registers`   | Hiển thị giá trị của các thanh ghi hiện tại           |
-| `info frame`       | Hiển thị thông tin của khung ngăn xếp hiện tại        |
+| Lệnh               | Mô tả                                               |
+| ------------------ | --------------------------------------------------- |
+| `info breakpoints` | Liệt kê tất cả các điểm dừng                        |
+| `info locals`      | Liệt kê các biến cục bộ của khung ngăn xếp hiện tại |
+| `info args`        | Liệt kê các tham số hàm của khung ngăn xếp hiện tại |
+| `info threads`     | Liệt kê tất cả các luồng                            |
+| `info program`     | Hiển thị trạng thái hiện tại của chương trình       |
+| `info registers`   | Hiển thị giá trị của các thanh ghi hiện tại         |
+| `info frame`       | Hiển thị thông tin của khung ngăn xếp hiện tại      |
 
 ### Lệnh khác
 
-| Lệnh                          | Mô tả                                                                      |
-| ----------------------------- | -------------------------------------------------------------------------- |
-| `enable pretty-printer`       | Kích hoạt pretty-printer, cho phép in các STL container theo dạng dễ đọc   |
-| `checkpoint`[^checkpoint]     | Tạo điểm kiểm tra (checkpoint), có thể quay lại điểm kiểm tra đó           |
-| `restart [num]`[^checkpoint]  | Quay lại điểm kiểm tra thứ `[num]`                                         |
-| `save breakpoints [filename]` | Lưu các điểm dừng vào tệp                                                  |
-| `source [filename]`           | Nạp tệp điểm dừng                                                          |
+| Lệnh                          | Mô tả                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| `enable pretty-printer`       | Kích hoạt pretty-printer, cho phép in các STL container theo dạng dễ đọc |
+| `checkpoint`[^checkpoint]     | Tạo điểm kiểm tra (checkpoint), có thể quay lại điểm kiểm tra đó         |
+| `restart [num]`[^checkpoint]  | Quay lại điểm kiểm tra thứ `[num]`                                       |
+| `save breakpoints [filename]` | Lưu các điểm dừng vào tệp                                                |
+| `source [filename]`           | Nạp tệp điểm dừng                                                        |
 
 ???+ tip "Mẹo"
     Phần lớn các lệnh gỡ lỗi của gdb có thể viết tắt bằng các chữ cái xác định duy nhất lệnh đó, ví dụ `breakpoint` viết tắt thành `b`, `step` viết tắt thành `s`, `info args` viết tắt thành `i ar`. Xem chi tiết qua lệnh `help`.

@@ -2,19 +2,19 @@ Trước khi đọc bài viết này, vui lòng đọc trước bài [Automaton]
 
 ## Định nghĩa
 
-Automaton dãy (Sequence Automaton) là một automaton chấp nhận và chỉ chấp nhận các dãy con của một xâu ký tự.
+Sequence Automaton là một automaton chấp nhận và chỉ chấp nhận các dãy con (subsequence) của một string.
 
-Trong bài viết này, ta dùng $s$ để chỉ xâu ký tự đó.
+Trong bài viết này, ta dùng $s$ để chỉ string đó.
 
 ### Trạng thái
 
-Nếu $s$ chứa $n$ ký tự, thì automaton dãy gồm $n+1$ trạng thái.
+Nếu $s$ chứa $n$ ký tự, thì Sequence Automaton gồm $n+1$ trạng thái.
 
 Gọi $t$ là một dãy con của $s$, khi đó $\delta(start, t)$ là vị trí cuối cùng của $t$ trong lần xuất hiện đầu tiên của nó trong $s$.
 
 Nói cách khác, một trạng thái $i$ biểu diễn hiệu giữa tập các dãy con của tiền tố $s[1..i]$ và tập các dãy con của tiền tố $s[1..i-1]$.
 
-Tất cả các trạng thái trên automaton dãy đều là trạng thái chấp nhận.
+Tất cả các trạng thái trên Sequence Automaton đều là trạng thái chấp nhận.
 
 ### Chuyển trạng thái
 
@@ -45,20 +45,20 @@ $$
 
 ## Bài tập ví dụ
 
-???+ example "[「HEOI2015」Xâu con không chung ngắn nhất](https://loj.ac/problem/2123)"
-    Cho hai xâu $A$ và $B$ gồm các chữ cái tiếng Anh viết thường ($1\le |A|, |B|\le 2000$), hãy tìm:
+???+ example "[「HEOI2015」Substring không chung ngắn nhất](https://loj.ac/problem/2123)"
+    Cho hai string $A$ và $B$ gồm các chữ cái tiếng Anh viết thường ($1\le |A|, |B|\le 2000$), hãy tìm:
     
-    1.  Một xâu con ngắn nhất của $A$ mà không phải là xâu con của $B$;
-    2.  Một xâu con ngắn nhất của $A$ mà không phải là dãy con của $B$;
-    3.  Một dãy con ngắn nhất của $A$ mà không phải là xâu con của $B$;
+    1.  Một substring ngắn nhất của $A$ mà không phải là substring của $B$;
+    2.  Một substring ngắn nhất của $A$ mà không phải là dãy con của $B$;
+    3.  Một dãy con ngắn nhất của $A$ mà không phải là substring của $B$;
     4.  Một dãy con ngắn nhất của $A$ mà không phải là dãy con của $B$.
 
 ??? note "Lời giải"
     Hai yêu cầu 1 và 3 của bài toán cần sử dụng Suffix Automaton, và cách làm tương tự nhau, ở đây chỉ trình bày lời giải cho hai yêu cầu 2 và 4.
     
-    Yêu cầu thứ 2 khá đơn giản: duyệt các xâu con của $A$ rồi đưa vào automaton dãy của $B$, nếu không được chấp nhận thì cập nhật vào đáp án.
+    Yêu cầu thứ 2 khá đơn giản: duyệt các substring của $A$ rồi đưa vào Sequence Automaton của $B$, nếu không được chấp nhận thì cập nhật vào đáp án.
     
-    Yêu cầu thứ 4 cần dùng quy hoạch động (DP). Gọi $f(i, j)$ là số ký tự tối thiểu cần thêm vào khi đang ở trạng thái $i$ trong automaton dãy của $A$ và trạng thái $j$ trong automaton dãy của $B$ để tạo thành một dãy không phải là dãy con chung. Công thức chuyển trạng thái là:
+    Yêu cầu thứ 4 cần dùng quy hoạch động (DP). Gọi $f(i, j)$ là số ký tự tối thiểu cần thêm vào khi đang ở trạng thái $i$ trong Sequence Automaton của $A$ và trạng thái $j$ trong Sequence Automaton của $B$ để tạo thành một dãy không phải là dãy con chung. Công thức chuyển trạng thái là:
     
     $$
     f(i, j)=\min_{\delta_A(i,c)\ne \textit{null}}f(\delta_A(i, c), \delta_B(j, c))+1.

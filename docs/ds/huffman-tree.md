@@ -74,9 +74,9 @@ Khi thiết kế mã độ dài thay đổi, cần xét đến tính duy nhất 
 
 Cây Huffman có thể dùng để dựng **mã tiền tố ngắn nhất**, tức là **Mã hóa Huffman (Huffman Code)**, với các bước dựng như sau:
 
-1.  Đặt tập ký tự cần mã hóa là: $d_1,d_2,\dots,d_n$, tần suất xuất hiện của chúng trong chuỗi là: $w_1,w_2,\dots,w_n$.
+1.  Đặt tập ký tự cần mã hóa là: $d_1,d_2,\dots,d_n$, tần suất xuất hiện của chúng trong string là: $w_1,w_2,\dots,w_n$.
 2.  Lấy $d_1,d_2,\dots,d_n$ làm các nút lá, và $w_1,w_2,\dots,w_n$ làm trọng số của các nút lá để dựng một cây Huffman.
-3.  Quy ước nhánh trái của cây mã hóa Huffman đại diện cho $0$, nhánh phải đại diện cho $1$, khi đó chuỗi các số $0$, $1$ tạo thành từ đường đi từ nút gốc đến mỗi nút lá chính là mã của ký tự tương ứng với nút lá đó.
+3.  Quy ước nhánh trái của cây mã hóa Huffman đại diện cho $0$, nhánh phải đại diện cho $1$, khi đó string các số $0$, $1$ tạo thành từ đường đi từ nút gốc đến mỗi nút lá chính là mã của ký tự tương ứng với nút lá đó.
 
 ![](./images/huffman-tree-3.svg)
 
@@ -103,7 +103,8 @@ Cây Huffman có thể dùng để dựng **mã tiền tố ngắn nhất**, t�
       }
     
       for (int i = 1; i < n; i++) {  // Lặp n-1 lần để dựng cây Huffman
-        int minn = -1, minnSub;  // minn là chỉ số gốc cây có giá trị nhỏ nhất, minnSub là chỉ số gốc cây có giá trị nhỏ thứ hai
+        int minn = -1, minnSub;  // minn là chỉ số gốc cây có giá trị nhỏ nhất,
+                                 // minnSub là chỉ số gốc cây có giá trị nhỏ thứ hai
         for (int j = 0; j < n; j++) {
           if (forest[j] != NULL && minn == -1) {
             minn = j;
@@ -132,7 +133,7 @@ Cây Huffman có thể dùng để dựng **mã tiền tố ngắn nhất**, t�
         root->lchild = forest[minn];
         root->rchild = forest[minnSub];
     
-        forest[minn] = root;     // Gán con trỏ trỏ tới cây mới vào vị trí minn
+        forest[minn] = root;  // Gán con trỏ trỏ tới cây mới vào vị trí minn
         forest[minnSub] = NULL;  // Vị trí minnSub để trống
       }
       return root;
@@ -148,7 +149,9 @@ Cây Huffman có thể dùng để dựng **mã tiền tố ngắn nhất**, t�
     
     using Htree = HNode *;
     
-    int getWPL(Htree root, int len) {  // Cài đặt đệ quy, tính WPL cho cây Huffman đã được dựng sẵn
+    int getWPL(
+        Htree root,
+        int len) {  // Cài đặt đệ quy, tính WPL cho cây Huffman đã được dựng sẵn
       if (root == NULL)
         return 0;
       else {

@@ -102,7 +102,7 @@ $$
 D(n) = \left\{\left\lfloor\dfrac{n}{x}\right\rfloor : 1 \le x \le n,~x\in\mathbf N_+\right\}.
 $$
 
-Tập này vừa là tập tất cả độ cao của các khối, vừa là tập tất cả đầu mút phải của các khối. Lưu ý rằng theo [tính chất](./sqrt-decomposition.md#性质) của phân khối số học, tập hợp này chứa mọi giá trị nguyên $1\le x\le\sqrt{n}$, do đó biết giá trị của $F,G$ tại $D(n)$ tương đương với biết giá trị của $f,g$ tại mọi $1\le x\le\sqrt{n}$. Kích thước của tập này là $\Theta(\sqrt{n})$, nên khi tính $H(n)$, ta chỉ cần biết giá trị của $F,G$ trên một tập thưa. Nhận xét này là chìa khóa để tối ưu hóa việc tính tổng tiền tố của hàm số học.
+Tập này vừa là tập tất cả độ cao của các khối, vừa là tập tất cả đầu mút phải của các khối. Lưu ý rằng theo [tính chất](./sqrt-decomposition.md#tính-chất) của phân khối số học, tập hợp này chứa mọi giá trị nguyên $1\le x\le\sqrt{n}$, do đó biết giá trị của $F,G$ tại $D(n)$ tương đương với biết giá trị của $f,g$ tại mọi $1\le x\le\sqrt{n}$. Kích thước của tập này là $\Theta(\sqrt{n})$, nên khi tính $H(n)$, ta chỉ cần biết giá trị của $F,G$ trên một tập thưa. Nhận xét này là chìa khóa để tối ưu hóa việc tính tổng tiền tố của hàm số học.
 
 ## Sàng khối và tích chập của nó
 
@@ -114,9 +114,9 @@ $$
 
 Mục này thảo luận về cách tính bài toán **tích chập sàng khối**: khi đã biết sàng khối của $f,g$, hãy tìm sàng khối của tích chập Dirichlet $h = f\ast g$.
 
-### Thuật toán ngây thơ
+### Thuật toán naive { #thuật-toán-ngây-thơ }
 
-Thuật toán ngây thơ coi việc tính sàng khối như $|D(n)|$ lần tính giá trị tại điểm của tổng tiền tố. Tổng độ phức tạp thời gian khi làm vậy là
+Thuật toán naive coi việc tính sàng khối như $|D(n)|$ lần tính giá trị tại điểm của tổng tiền tố. Tổng độ phức tạp thời gian khi làm vậy là
 
 $$
 \begin{aligned}
@@ -157,7 +157,7 @@ $$
 
 Khi $z=\left(\dfrac{n}{\log n}\right)^{2/3}$, tổng độ phức tạp thời gian đạt cực tiểu là $O\left(n^{2/3}(\log n)^{1/3}\right)$.
 
-Tất nhiên, độ phức tạp của việc [tính giá trị tại điểm](./dirichlet.md#dirichlet-卷积的计算) tích chập Dirichlet phụ thuộc vào tính chất của $f,g,h$. Đối với các trường hợp $f,g,h$ có tính chất đặc biệt, điểm chia tối ưu và độ phức tạp có đôi chút khác biệt:
+Tất nhiên, độ phức tạp của việc [tính giá trị tại điểm](./dirichlet.md#tính-toán-tích-chập-dirichlet) tích chập Dirichlet phụ thuộc vào tính chất của $f,g,h$. Đối với các trường hợp $f,g,h$ có tính chất đặc biệt, điểm chia tối ưu và độ phức tạp có đôi chút khác biệt:
 
 -   Nếu $f$ hoặc $g$ là hàm nhân tính, thì khi $z=\left(\dfrac{n}{\log\log n}\right)^{2/3}$, tổng độ phức tạp thời gian đạt cực tiểu là $O\left(n^{2/3}(\log\log n)^{1/3}\right)$.
 -   Nếu $h$ là hàm nhân tính, thì khi $z=n^{2/3}$, tổng độ phức tạp thời gian đạt cực tiểu là $O(n^{2/3})$.
@@ -248,7 +248,7 @@ $$
 G(n) = \dfrac{1}{f(1)}\left(H(n)-\sum_{x=2}^{\lfloor x_0\rfloor}f(x)G\left(\left\lfloor\dfrac{n}{x}\right\rfloor\right) - \sum_{y=1}^{\lfloor y_0\rfloor}F\left(\left\lfloor\dfrac{n}{y}\right\rfloor\right)g(y) + F(\lfloor x_0\rfloor)G(\lfloor y_0\rfloor)\right).
 $$
 
-Dù ở dạng nào, đây cũng là một hệ thức truy hồi cho $G(n)$. Để tính giá trị $G(n)$, ta cần tính giá trị của $G$ tại $D(n)\setminus\{n\}$. Vì $D(n)$ có [cấu trúc đệ quy](./sqrt-decomposition.md#性质), tức là với $m\in D(n)$ thì luôn có $D(m)\subseteq D(n)$, nên trong toàn bộ quá trình tính đệ quy, ta chỉ cần tính giá trị của $G$ tại mỗi phần tử thuộc $D(n)$ đúng một lần. Nói cách khác, khi tính $G(n)$, ta thực chất thu được cả sàng khối $\mathcal S_g(n)$ của $g$.
+Dù ở dạng nào, đây cũng là một hệ thức truy hồi cho $G(n)$. Để tính giá trị $G(n)$, ta cần tính giá trị của $G$ tại $D(n)\setminus\{n\}$. Vì $D(n)$ có [cấu trúc đệ quy](./sqrt-decomposition.md#tính-chất), tức là với $m\in D(n)$ thì luôn có $D(m)\subseteq D(n)$, nên trong toàn bộ quá trình tính đệ quy, ta chỉ cần tính giá trị của $G$ tại mỗi phần tử thuộc $D(n)$ đúng một lần. Nói cách khác, khi tính $G(n)$, ta thực chất thu được cả sàng khối $\mathcal S_g(n)$ của $g$.
 
 Khi cài đặt cụ thể, có thể dùng phương pháp đệ quy kết hợp ghi nhớ (memoization) để tránh tính lặp lại. Tất nhiên, cũng có thể dùng phương pháp lặp, tính lần lượt giá trị $G$ tại từng điểm trong $D(n)$ theo thứ tự tăng dần. Khi đó, các tổng trong công thức có thể tính bằng phân khối số học hoặc bằng phương pháp hyperbol Dirichlet.
 
@@ -272,7 +272,7 @@ Khi $g$ là hàm nhân tính, có thể áp dụng sàng tuyến tính, tức $T
     \end{aligned}
     $$
     
-    Sử dụng ý tưởng chứng minh tương tự [Định lý thợ](../../basic/complexity.md#主定理), có thể chỉ ra rằng số hạng cuối cùng chi phối tốc độ tăng của biểu thức này, và $T(n)\in\Theta(n^\alpha)$, trong đó $\alpha\approx 1.73$ là nghiệm của $\zeta(\alpha)=2$.
+    Sử dụng ý tưởng chứng minh tương tự [Định lý thợ](../../basic/complexity.md#định-lý-master), có thể chỉ ra rằng số hạng cuối cùng chi phối tốc độ tăng của biểu thức này, và $T(n)\in\Theta(n^\alpha)$, trong đó $\alpha\approx 1.73$ là nghiệm của $\zeta(\alpha)=2$.
 
 Khi áp dụng sàng Dujiao để tính tổng tiền tố của hàm số học $g$, điều quan trọng là tìm được các hàm $f,h$ thích hợp sao cho $h=f\ast g$ và sàng khối của cả $f,h$ đều dễ tính. Đôi khi, các hàm $f,h$ như vậy là hiển nhiên; đôi khi cần suy luận bằng các tính chất của tích chập Dirichlet, hoặc cũng có thể tìm phân tích tương ứng thông qua việc tính hàm sinh Dirichlet hoặc chuỗi Bell (khi thỏa mãn tính nhân tính). Các ví dụ dưới đây minh họa những trường hợp này.
 
@@ -349,7 +349,7 @@ Mục này giới thiệu một số bài toán tính tổng tiền tố của h
     
     Trong đó, $F(n) = \dfrac{1}{2}n(n+1)$. Biểu thức này có thể tính bằng phân khối số học, nhưng cần tiền xử lý tổng tiền tố của $d^2\varphi(d)$.
     
-    Để làm điều này, có thể sử dụng sàng Dujiao. Đặt $f(n)=(\operatorname{id}^2\varphi)(n)$ và $S(n)=\sum_{i=1}^n f(i)$. Chìa khóa để áp dụng sàng Dujiao là xây dựng hàm $g$ sao cho cả $f\ast g$ và $g$ đều có thể tính tổng nhanh chóng. Phần trên đã thảo luận cách tiền xử lý tổng tiền tố của $\varphi$ bằng sàng Dujiao, vốn chỉ cần dùng hệ thức $\operatorname{id} = \varphi\ast 1$. So với $\varphi$, hàm $f$ ở đây có thêm $\operatorname{id}^2$. Vì $\operatorname{id}$ là hàm nhân tính hoàn toàn, theo [tính chất](./dirichlet.md#性质) của tích chập Dirichlet, chỉ cần nhân tương tự từng số hạng với $\operatorname{id}^2$, ta thu được
+    Để làm điều này, có thể sử dụng sàng Dujiao. Đặt $f(n)=(\operatorname{id}^2\varphi)(n)$ và $S(n)=\sum_{i=1}^n f(i)$. Chìa khóa để áp dụng sàng Dujiao là xây dựng hàm $g$ sao cho cả $f\ast g$ và $g$ đều có thể tính tổng nhanh chóng. Phần trên đã thảo luận cách tiền xử lý tổng tiền tố của $\varphi$ bằng sàng Dujiao, vốn chỉ cần dùng hệ thức $\operatorname{id} = \varphi\ast 1$. So với $\varphi$, hàm $f$ ở đây có thêm $\operatorname{id}^2$. Vì $\operatorname{id}$ là hàm nhân tính hoàn toàn, theo [tính chất](./dirichlet.md#tính-chất) của tích chập Dirichlet, chỉ cần nhân tương tự từng số hạng với $\operatorname{id}^2$, ta thu được
     
     $$
     \operatorname{id}^3 = f \ast \operatorname{id}^2.
@@ -357,7 +357,7 @@ Mục này giới thiệu một số bài toán tính tổng tiền tố của h
     
     Vì tổng tiền tố của $\operatorname{id}^2(n)=n^2$ và $\operatorname{id}^3(n)=n^3$ đều có thể tính trong thời gian $O(1)$, tổng tiền tố của $f$ có thể được tiền xử lý trong thời gian $O(n^{2/3})$. Kết hợp với phân khối số học, tổng độ phức tạp thời gian vẫn là $O(n^{2/3})$.
     
-    Một phương pháp khác để biểu diễn hàm nhân tính tương tự dưới dạng thương của hai hàm (theo nghĩa tích chập Dirichlet) là sử dụng [hàm sinh Dirichlet](./dirichlet.md#dirichlet-生成函数).
+    Một phương pháp khác để biểu diễn hàm nhân tính tương tự dưới dạng thương của hai hàm (theo nghĩa tích chập Dirichlet) là sử dụng [hàm sinh Dirichlet](./dirichlet.md#hàm-sinh-dirichlet).
 
 ??? note "Cài đặt tham khảo"
     ```cpp

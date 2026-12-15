@@ -1,8 +1,8 @@
 author: sshwy
 
-Định nghĩa một dãy ngoặc đúng (balanced bracket sequence) là chuỗi chỉ gồm $($ và $)$ thỏa mãn:
+Định nghĩa một dãy ngoặc đúng (balanced bracket sequence) là string chỉ gồm $($ và $)$ thỏa mãn:
 
--   Chuỗi rỗng $\varepsilon$ là một dãy ngoặc đúng.
+-   String rỗng $\varepsilon$ là một dãy ngoặc đúng.
 -   Nếu $s$ là dãy ngoặc đúng thì $(s)$ cũng là dãy ngoặc đúng.
 -   Nếu $s,t$ đều là dãy ngoặc đúng thì $st$ cũng là dãy ngoặc đúng.
 

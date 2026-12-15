@@ -112,7 +112,7 @@ Vậy cái này cũng có thể tính bằng số tổ hợp rồi. Mảng $a$ c
     
     $n\leq 10^3,S\leq 10^5$.
 
-Nếu dùng quy hoạch động cái túi thì độ phức tạp là $O(4nS)$, không thể đáp ứng được. Đặc điểm rõ ràng nhất của bài này là tổng cộng chỉ có bốn loại tiền xu. Trừu tượng hóa mô hình, thực chất bài toán yêu cầu tìm số nghiệm nguyên không âm của phương trình $\sum_{i=1}^4C_ix_i=S,x_i\leq D_i$.
+Nếu dùng DP Knapsack thì độ phức tạp là $O(4nS)$, không thể đáp ứng được. Đặc điểm rõ ràng nhất của bài này là tổng cộng chỉ có bốn loại tiền xu. Trừu tượng hóa mô hình, thực chất bài toán yêu cầu tìm số nghiệm nguyên không âm của phương trình $\sum_{i=1}^4C_ix_i=S,x_i\leq D_i$.
 
 Áp dụng cách làm bao hàm - loại trừ tương tự, tính chất của $x_i$ là $x_i\leq D_i$. Áp dụng công thức nguyên lý bao hàm - loại trừ, cuối cùng ta cần giải:
 
@@ -120,7 +120,7 @@ $$
 \sum_{i=1}^4C_ix_i=S-\sum_{i=1}^kC_{a_i}(D_{a_i}+1)
 $$
 
-Đây chính là bài toán cái túi vô hạn. Bài toán này có thể tiền xử lý, tính cả các truy vấn thì tổng độ phức tạp là $O(4S+2^4n)$.
+Đây chính là bài toán Knapsack vô hạn. Bài toán này có thể tiền xử lý, tính cả các truy vấn thì tổng độ phức tạp là $O(4S+2^4n)$.
 
 ??? note "Cài đặt"
     ```cpp
@@ -367,7 +367,7 @@ $$
 
 ## Bao hàm - loại trừ Min-max
 
-Đối với dãy $\{x_i\}$ thỏa mãn quan hệ [thứ tự toàn phần](../order-theory.md#偏序集) và các phần tử trong đó có tính cộng trừ được, đặt độ dài của dãy là $n$, và đặt $S=\{1,2,3,\cdots,n\}$, khi đó ta có:
+Đối với dãy $\{x_i\}$ thỏa mãn quan hệ [thứ tự toàn phần](../order-theory.md#tập-sắp-thứ-tự-bộ-phận) và các phần tử trong đó có tính cộng trừ được, đặt độ dài của dãy là $n$, và đặt $S=\{1,2,3,\cdots,n\}$, khi đó ta có:
 
 $$
 \max_{i\in S}{x_i}=\sum_{T\subseteq S}{(-1)^{|T|-1}\min_{j\in T}{x_j}}

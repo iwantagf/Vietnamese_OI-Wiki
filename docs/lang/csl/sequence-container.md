@@ -14,7 +14,7 @@ Trong nhiều trường hợp, chúng ta không thể mở sẵn không gian l�
 
 #### `vector` nạp chồng các toán tử so sánh và toán tử gán
 
-`vector` nạp chồng sáu toán tử so sánh, thực hiện theo thứ tự từ điển, giúp chúng ta dễ dàng kiểm tra hai container có bằng nhau hay không (độ phức tạp tuyến tính theo kích thước container). Ví dụ, có thể dùng `vector<char>` để so sánh chuỗi (tất nhiên, dùng `std::string` vẫn nhanh và tiện hơn). Ngoài ra, `vector` cũng nạp chồng toán tử gán, giúp việc sao chép mảng trở nên thuận tiện hơn.
+`vector` nạp chồng sáu toán tử so sánh, thực hiện theo thứ tự từ điển, giúp chúng ta dễ dàng kiểm tra hai container có bằng nhau hay không (độ phức tạp tuyến tính theo kích thước container). Ví dụ, có thể dùng `vector<char>` để so sánh string (tất nhiên, dùng `std::string` vẫn nhanh và tiện hơn). Ngoài ra, `vector` cũng nạp chồng toán tử gán, giúp việc sao chép mảng trở nên thuận tiện hơn.
 
 #### Khởi tạo `vector` tiện lợi
 
@@ -31,26 +31,33 @@ Tham khảo các ví dụ trong đoạn mã sau (giả sử bạn đã `using` c
 ```cpp
 // 1. Tạo vector rỗng; độ phức tạp hằng số
 vector<int> v0;
-// 1+. Câu lệnh này đảm bảo khi chèn 3 phần tử đầu tiên vào vector sẽ có độ phức tạp thời gian hằng số
+// 1+. Câu lệnh này đảm bảo khi chèn 3 phần tử đầu tiên vào vector sẽ có độ phức
+// tạp thời gian hằng số
 v0.reserve(3);
-// 2. Tạo một vector có kích thước ban đầu là 3, giá trị mặc định của các phần tử là 0; độ phức tạp tuyến tính
+// 2. Tạo một vector có kích thước ban đầu là 3, giá trị mặc định của các phần
+// tử là 0; độ phức tạp tuyến tính
 vector<int> v1(3);
-// 3. Tạo một vector có kích thước ban đầu là 3, giá trị mặc định của các phần tử là 2; độ phức tạp tuyến tính
+// 3. Tạo một vector có kích thước ban đầu là 3, giá trị mặc định của các phần
+// tử là 2; độ phức tạp tuyến tính
 vector<int> v2(3, 2);
-// 4. Tạo một vector có kích thước ban đầu là 3, giá trị mặc định của các phần tử là 1,
-// và sử dụng bộ cấp phát (allocator) của v2; độ phức tạp tuyến tính
+// 4. Tạo một vector có kích thước ban đầu là 3, giá trị mặc định của các phần
+// tử là 1, và sử dụng bộ cấp phát (allocator) của v2; độ phức tạp tuyến tính
 vector<int> v3(3, 1, v2.get_allocator());
-// 5. Tạo một vector v4 là bản sao của v2, các phần tử giống hệt v2; độ phức tạp tuyến tính
+// 5. Tạo một vector v4 là bản sao của v2, các phần tử giống hệt v2; độ phức tạp
+// tuyến tính
 vector<int> v4(v2);
-// 6. Tạo một vector v5 là bản sao của v4, nội dung là {v4[1], v4[2]}; độ phức tạp tuyến tính
+// 6. Tạo một vector v5 là bản sao của v4, nội dung là {v4[1], v4[2]}; độ phức
+// tạp tuyến tính
 vector<int> v5(v4.begin() + 1, v4.begin() + 3);
-// 7. Di chuyển v2 sang vector v6 mới tạo mà không sao chép; độ phức tạp hằng số; cần C++11
+// 7. Di chuyển v2 sang vector v6 mới tạo mà không sao chép; độ phức tạp hằng
+// số; cần C++11
 vector<int> v6(std::move(v2));  // hoặc v6 = std::move(v2);
 ```
 
 ??? note "Mã kiểm thử"
     ```cpp
-    // Dưới đây là mã kiểm thử, các bạn quan tâm có thể tự biên dịch và chạy thử đoạn mã này.
+    // Dưới đây là mã kiểm thử, các bạn quan tâm có thể tự biên dịch và chạy thử
+    // đoạn mã này.
     cout << "v1 = ";
     copy(v1.begin(), v1.end(), ostream_iterator<int>(cout, " "));
     cout << endl;
@@ -171,48 +178,48 @@ Thư viện chuẩn cung cấp một bản đặc biệt hóa (specialization) r
 
 #### Hàm thành viên được định nghĩa ngầm định
 
-| Hàm | Tác dụng |
-| ----------- | ---------------------------------------------------- |
+| Hàm         | Tác dụng                                                                       |
+| ----------- | ------------------------------------------------------------------------------ |
 | `operator=` | Ghi đè từng phần tử của `array` bằng các phần tử tương ứng từ một `array` khác |
 
 #### Truy cập phần tử
 
-| Hàm | Tác dụng |
-| ------------ | ----------------------------------- |
-| `at` | Truy cập phần tử chỉ định, đồng thời kiểm tra vượt quá giới hạn |
+| Hàm          | Tác dụng                                                        |
+| ------------ | --------------------------------------------------------------- |
+| `at`         | Truy cập phần tử chỉ định, đồng thời kiểm tra vượt quá giới hạn |
 | `operator[]` | Truy cập phần tử chỉ định, **không** kiểm tra vượt quá giới hạn |
-| `front` | Truy cập phần tử đầu tiên |
-| `back` | Truy cập phần tử cuối cùng |
-| `data` | Trả về con trỏ trỏ tới phần tử đầu tiên của mảng trong bộ nhớ |
+| `front`      | Truy cập phần tử đầu tiên                                       |
+| `back`       | Truy cập phần tử cuối cùng                                      |
+| `data`       | Trả về con trỏ trỏ tới phần tử đầu tiên của mảng trong bộ nhớ   |
 
 `at` sẽ ném ra `std::out_of_range` nếu gặp trường hợp `pos >= size()`.
 
 #### Dung lượng
 
-| Hàm | Tác dụng |
-| ---------- | ---------------------- |
-| `empty` | Kiểm tra container có rỗng không |
-| `size` | Trả về số lượng phần tử đang chứa |
+| Hàm        | Tác dụng                                   |
+| ---------- | ------------------------------------------ |
+| `empty`    | Kiểm tra container có rỗng không           |
+| `size`     | Trả về số lượng phần tử đang chứa          |
 | `max_size` | Trả về số lượng phần tử tối đa có thể chứa |
 
 Vì mỗi `array` đều là container có kích thước cố định, giá trị trả về của `size()` bằng giá trị trả về của `max_size()`.
 
 ### Thao tác
 
-| Hàm | Tác dụng |
-| ------ | ---------------- |
+| Hàm    | Tác dụng                                 |
+| ------ | ---------------------------------------- |
 | `fill` | Điền đầy container bằng giá trị chỉ định |
-| `swap` | Hoán đổi nội dung |
+| `swap` | Hoán đổi nội dung                        |
 
 **Lưu ý, việc hoán đổi hai `array` có độ phức tạp $\Theta(\text{size})$, chứ không phải $O(1)$ như các container STL thông thường.**
 
 ### Hàm không phải thành viên
 
-| Hàm | Tác dụng |
-| --------------- | ----------------------------- |
+| Hàm               | Tác dụng                                              |
+| ----------------- | ----------------------------------------------------- |
 | `operator==` v.v. | So sánh các giá trị trong `array` theo thứ tự từ điển |
-| `std::get` | Truy cập một phần tử của `array` |
-| `std::swap` | Thuật toán `std::swap` được đặc biệt hóa |
+| `std::get`        | Truy cập một phần tử của `array`                      |
+| `std::swap`       | Thuật toán `std::swap` được đặc biệt hóa              |
 
 Dưới đây là một ví dụ sử dụng `array`:
 
@@ -230,7 +237,7 @@ for (int i = 0; i != v0.size(); ++i) cout << v0[i] << " ";
 
 ## `deque`
 
-`std::deque` là cấu trúc dữ liệu [hàng đợi hai đầu](../../ds/queue.md#双端队列) do STL cung cấp. Nó cung cấp thao tác chèn và xóa với độ phức tạp tuyến tính, cùng với truy cập ngẫu nhiên trong độ phức tạp hằng số.
+`std::deque` là cấu trúc dữ liệu [hàng đợi hai đầu](../../ds/queue.md#hàng-đợi-hai-đầu) do STL cung cấp. Nó cung cấp thao tác chèn và xóa với độ phức tạp tuyến tính, cùng với truy cập ngẫu nhiên trong độ phức tạp hằng số.
 
 ### Cách sử dụng `deque`
 
@@ -243,15 +250,19 @@ Tham khảo đoạn mã sau (giả sử bạn đã `using` các kiểu liên qua
 ```cpp
 // 1. Định nghĩa một hàng đợi hai đầu kiểu int rỗng v0
 deque<int> v0;
-// 2. Định nghĩa một hàng đợi hai đầu kiểu int v1, đặt kích thước ban đầu là 10; độ phức tạp tuyến tính
+// 2. Định nghĩa một hàng đợi hai đầu kiểu int v1, đặt kích thước ban đầu là 10;
+// độ phức tạp tuyến tính
 deque<int> v1(10);
-// 3. Định nghĩa một hàng đợi hai đầu kiểu int v2, khởi tạo gồm 10 số 1; độ phức tạp tuyến tính
+// 3. Định nghĩa một hàng đợi hai đầu kiểu int v2, khởi tạo gồm 10 số 1; độ phức
+// tạp tuyến tính
 deque<int> v2(10, 1);
 // 4. Sao chép hàng đợi hai đầu v1 đã có; độ phức tạp tuyến tính
 deque<int> v3(v1);
-// 5. Tạo một deque v4 là bản sao của v2, nội dung là từ v4[0] đến v4[2]; độ phức tạp tuyến tính
+// 5. Tạo một deque v4 là bản sao của v2, nội dung là từ v4[0] đến v4[2]; độ
+// phức tạp tuyến tính
 deque<int> v4(v2.begin(), v2.begin() + 3);
-// 6. Di chuyển v2 sang deque v5 mới tạo mà không sao chép; độ phức tạp hằng số; cần C++11
+// 6. Di chuyển v2 sang deque v5 mới tạo mà không sao chép; độ phức tạp hằng số;
+// cần C++11
 deque<int> v5(std::move(v2));
 ```
 

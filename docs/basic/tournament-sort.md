@@ -2,7 +2,7 @@ Trang này sẽ giới thiệu ngắn gọn về sắp xếp giải đấu (Tour
 
 ## Định nghĩa
 
-Sắp xếp giải đấu (tiếng Anh: Tournament sort), còn được gọi là sắp xếp chọn dạng cây (tree selection sort), là phiên bản tối ưu của [sắp xếp chọn](./selection-sort.md) và là một biến thể của [sắp xếp vun đống](./heap-sort.md) (đều sử dụng cây nhị phân đầy đủ). Dựa trên sắp xếp chọn, thuật toán sử dụng hàng đợi ưu tiên để tìm phần tử tiếp theo cần chọn.
+Sắp xếp giải đấu (tiếng Anh: Tournament sort), còn được gọi là sắp xếp chọn dạng cây (tree selection sort), là phiên bản tối ưu của [sắp xếp chọn](./selection-sort.md) và là một biến thể của [Heap Sort](./heap-sort.md) (đều sử dụng cây nhị phân đầy đủ). Dựa trên sắp xếp chọn, thuật toán sử dụng hàng đợi ưu tiên để tìm phần tử tiếp theo cần chọn.
 
 ## Giới thiệu
 
@@ -20,7 +20,7 @@ Sau mỗi vòng so sánh $n$ phần tử, ta thu được $\left\lceil\dfrac{n}{
 
 ![tournament-sort2](./images/tournament-sort2.svg)
 
-Sau khi hoàn thành một lượt "giải đấu", cần loại bỏ phần tử vừa được chọn. Ta gán trực tiếp giá trị của nó thành $\infty$ (thao tác này tương tự như trong [sắp xếp vun đống](./heap-sort.md)), sau đó tổ chức lại "giải đấu" để chọn ra phần tử nhỏ thứ hai.
+Sau khi hoàn thành một lượt "giải đấu", cần loại bỏ phần tử vừa được chọn. Ta gán trực tiếp giá trị của nó thành $\infty$ (thao tác này tương tự như trong [Heap Sort](./heap-sort.md)), sau đó tổ chức lại "giải đấu" để chọn ra phần tử nhỏ thứ hai.
 
 Sau đó cứ lặp lại thao tác này cho đến khi toàn bộ các phần tử được sắp xếp có thứ tự.
 

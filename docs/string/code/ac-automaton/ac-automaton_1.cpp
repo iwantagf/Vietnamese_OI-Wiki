@@ -32,8 +32,9 @@ void insert(char s[]) {
   int u = 0;
   for (int i = 1; s[i]; i++) {
     int &son = tr[u].son[s[i] - 'a'];  // Tham chiếu tới nút con tiếp theo
-    if (!son) son = ++tot, tr[son].init();  // Nếu chưa có thì chèn nút mới và khởi tạo
-    u = son;                                // Tiếp tục từ nút tiếp theo
+    if (!son)
+      son = ++tot, tr[son].init();  // Nếu chưa có thì chèn nút mới và khởi tạo
+    u = son;                        // Tiếp tục từ nút tiếp theo
   }
   tr[u].cnt++;
 }
@@ -46,13 +47,14 @@ void build() {
     int u = q.front();
     q.pop();
     for (int i = 0; i < 26; i++) {
-      if (tr[u].son[i]) {                               // Tồn tại nút con tương ứng
-        tr[tr[u].son[i]].fail = tr[tr[u].fail].son[i];  // Chỉ cần nhảy con trỏ fail một lần
-        q.push(tr[u].son[i]);                           // Và thêm vào hàng đợi
+      if (tr[u].son[i]) {  // Tồn tại nút con tương ứng
+        tr[tr[u].son[i]].fail =
+            tr[tr[u].fail].son[i];  // Chỉ cần nhảy con trỏ fail một lần
+        q.push(tr[u].son[i]);       // Và thêm vào hàng đợi
       } else
         tr[u].son[i] =
-            tr[tr[u].fail]
-                .son[i];  // Nối trạng thái không tồn tại trên Trie tới trạng thái tương ứng của con trỏ fail
+            tr[tr[u].fail].son[i];  // Nối trạng thái không tồn tại trên Trie
+                                    // tới trạng thái tương ứng của con trỏ fail
     }
   }
 }

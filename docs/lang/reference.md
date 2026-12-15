@@ -40,14 +40,16 @@ Nơi thường dùng tham chiếu lvalue nhất là tham số hàm, nhằm trán
 // s trong tham số là tham chiếu, khi gọi hàm sẽ không xảy ra sao chép
 char& char_number(std::string& s, std::size_t n) {
   s += s;  // 's' và 'str' trong main()
-           // là cùng một đối tượng, ở đây cũng cho thấy lvalue có thể đặt ở vế phải dấu bằng
+           // là cùng một đối tượng, ở đây cũng cho thấy lvalue có thể đặt ở vế
+           // phải dấu bằng
   return s.at(n);  // string::at() trả về tham chiếu tới char
 }
 
 int main() {
   std::string str = "Test";
-  char_number(str, 1) = 'a';  // Giá trị trả về của hàm là lvalue, có thể được gán
-  std::cout << str << '\n';   // Xuất ra "TastTest"
+  char_number(str, 1) =
+      'a';  // Giá trị trả về của hàm là lvalue, có thể được gán
+  std::cout << str << '\n';  // Xuất ra "TastTest"
 }
 ```
 
@@ -63,9 +65,11 @@ using namespace std;
 
 int main() {
   string s1 = "Test";
-  // string&& r1 = s1; // Lỗi: không thể gắn vào lvalue, cần std::move hoặc static_cast
+  // string&& r1 = s1; // Lỗi: không thể gắn vào lvalue, cần std::move hoặc
+  // static_cast
 
-  const string& r2 = s1 + s1;  // Hợp lệ: tham chiếu lvalue tới hằng kéo dài vòng đời
+  const string& r2 =
+      s1 + s1;  // Hợp lệ: tham chiếu lvalue tới hằng kéo dài vòng đời
   // r2 += "Test"; // Lỗi: không thể sửa đổi thông qua tham chiếu tới hằng
   cout << r2 << '\n';
 
@@ -73,7 +77,8 @@ int main() {
   r3 += "Test";
   cout << r3 << '\n';
 
-  const string& r4 = r3;  // Tham chiếu rvalue có thể chuyển đổi sang lvalue có const
+  const string& r4 =
+      r3;  // Tham chiếu rvalue có thể chuyển đổi sang lvalue có const
   cout << r4 << '\n';
 
   string& r5 = r3;  // Tham chiếu rvalue có thể chuyển đổi sang lvalue
@@ -127,7 +132,8 @@ Dưới đây là các ví dụ phổ biến về tham chiếu treo:
 
       const char& ref = str.front();
 
-      str.append("world");  // Có thể cấp phát lại bộ nhớ, khiến vùng nhớ ref trỏ tới bị giải phóng
+      str.append("world");  // Có thể cấp phát lại bộ nhớ, khiến vùng nhớ ref trỏ
+                            // tới bị giải phóng
 
       std::cout << ref << std::endl;  // Hành vi không xác định
     }
@@ -191,11 +197,11 @@ int main() {
 }
 ```
 
-Tuy nhiên, không phải lúc nào cũng cần làm vậy, ví dụ như [tối ưu hóa giá trị trả về của hàm](./value-category.md#常见误区).
+Tuy nhiên, không phải lúc nào cũng cần làm vậy, ví dụ như [tối ưu hóa giá trị trả về của hàm](./value-category.md#những-nhầm-lẫn-thường-gặp).
 
 ### Tham chiếu rvalue kéo dài vòng đời biến tạm
 
-Về mặt ngữ nghĩa, biến tạm có thể phát sinh thêm thao tác sao chép hoặc di chuyển; mặc dù trong đa số trường hợp trình biên dịch có thể tối ưu thông qua [loại bỏ sao chép (copy elision)](./value-category.md#复制消除), nhưng tham chiếu có thể buộc trình biên dịch bỏ qua các thao tác dư thừa này, tránh sự thiếu chắc chắn.
+Về mặt ngữ nghĩa, biến tạm có thể phát sinh thêm thao tác sao chép hoặc di chuyển; mặc dù trong đa số trường hợp trình biên dịch có thể tối ưu thông qua [loại bỏ sao chép (copy elision)](./value-category.md#lược-bỏ-sao-chép), nhưng tham chiếu có thể buộc trình biên dịch bỏ qua các thao tác dư thừa này, tránh sự thiếu chắc chắn.
 
 ## Tài liệu tham khảo
 

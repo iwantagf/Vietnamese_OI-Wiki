@@ -10,19 +10,19 @@ Kiến thức tiên quyết: [Độ phức tạp thời gian](../basic/complexit
 
 Một **bảng chữ cái (alphabet)** là một tập hợp hữu hạn khác rỗng, các phần tử trong tập hợp này được gọi là **ký hiệu / ký tự (symbol)**.
 
-Gọi $\Sigma^\ast$ là tập hợp các xâu được tạo thành bằng cách nối một số nguyên không âm các ký tự trong $\Sigma$, một **ngôn ngữ (language)** trên bảng chữ cái $\Sigma$ là một tập con của $\Sigma^\ast$.
+Gọi $\Sigma^\ast$ là tập hợp các string được tạo thành bằng cách nối một số nguyên không âm các ký tự trong $\Sigma$, một **ngôn ngữ (language)** trên bảng chữ cái $\Sigma$ là một tập con của $\Sigma^\ast$.
 
-Lưu ý rằng "ngôn ngữ" ở đây là một khái niệm trừu tượng: xâu ký tự theo nghĩa thông thường là một ngôn ngữ, và tập hợp tất cả các đồ thị có hướng không chu trình (DAG) cũng có thể là một ngôn ngữ (có thể thiết lập song ánh giữa xâu nhị phân 01 và đồ thị có hướng, không cần tìm hiểu cách làm cụ thể).
+Lưu ý rằng "ngôn ngữ" ở đây là một khái niệm trừu tượng: string theo nghĩa thông thường là một ngôn ngữ, và tập hợp tất cả các đồ thị có hướng không chu trình (DAG) cũng có thể là một ngôn ngữ (có thể thiết lập song ánh giữa string nhị phân 01 và đồ thị có hướng, không cần tìm hiểu cách làm cụ thể).
 
-Vì mọi ngôn ngữ đều có thể chuyển đổi về dạng xâu 01, nên trong phần dưới đây, nếu không nói gì thêm thì mặc định $\Sigma=\{0, 1\}$.
+Vì mọi ngôn ngữ đều có thể chuyển đổi về dạng string 01, nên trong phần dưới đây, nếu không nói gì thêm thì mặc định $\Sigma=\{0, 1\}$.
 
 ### Bài toán quyết định
 
-Bài toán quyết định (decision problem) là bài toán chỉ có thể trả lời bằng YES/NO, về bản chất là xác định xem một xâu có thuộc về một ngôn ngữ hay không, tức là: $f:\Sigma^\ast\rightarrow\{0, 1\}, f(x)=1\iff x\in L$ là một bài toán quyết định đối với bảng chữ cái $\Sigma$ và ngôn ngữ $L$. Ví dụ, "kiểm tra xem một đồ thị có phải là đồ thị có hướng không chu trình hay không" là một bài toán quyết định.
+Bài toán quyết định (decision problem) là bài toán chỉ có thể trả lời bằng YES/NO, về bản chất là xác định xem một string có thuộc về một ngôn ngữ hay không, tức là: $f:\Sigma^\ast\rightarrow\{0, 1\}, f(x)=1\iff x\in L$ là một bài toán quyết định đối với bảng chữ cái $\Sigma$ và ngôn ngữ $L$. Ví dụ, "kiểm tra xem một đồ thị có phải là đồ thị có hướng không chu trình hay không" là một bài toán quyết định.
 
 Bài toán quyết định thường được chọn làm đối tượng nghiên cứu của lý thuyết tính toán nhờ tính đơn giản của nó. Trong bài viết này, nếu không nói gì thêm, "bài toán" đều chỉ "bài toán quyết định"; tất nhiên, đôi khi một số mệnh đề cũng có thể mở rộng một cách đơn giản sang các bài toán khác.
 
-Một ngôn ngữ cũng có thể dùng để chỉ bài toán quyết định "xác định xem một xâu có thuộc ngôn ngữ này hay không", do đó, "ngôn ngữ" và "bài toán" có thể được xem là đồng nghĩa.
+Một ngôn ngữ cũng có thể dùng để chỉ bài toán quyết định "xác định xem một string có thuộc ngôn ngữ này hay không", do đó, "ngôn ngữ" và "bài toán" có thể được xem là đồng nghĩa.
 
 ### Bài toán hàm
 
@@ -97,7 +97,7 @@ Tức là: tồn tại một máy Turing vạn năng (universal Turing machine) 
 
 Đối với một bài toán quyết định, nếu tồn tại một máy Turing luôn dừng sau hữu hạn bước và có thể quyết định đúng bài toán đó, thì bài toán này **khả tính Turing** (Turing computable), ngược lại là **không khả tính Turing** (Turing uncomputable).
 
-Vì máy Turing có thể được mã hóa bằng số tự nhiên nên số lượng máy Turing là vô hạn đếm được, trong khi số lượng ngôn ngữ (tức tập hợp các xâu nhị phân) là vô hạn không đếm được, mà mỗi máy Turing quyết định tối đa một ngôn ngữ, nên chắc chắn tồn tại các bài toán không khả tính Turing.
+Vì máy Turing có thể được mã hóa bằng số tự nhiên nên số lượng máy Turing là vô hạn đếm được, trong khi số lượng ngôn ngữ (tức tập hợp các string nhị phân) là vô hạn không đếm được, mà mỗi máy Turing quyết định tối đa một ngôn ngữ, nên chắc chắn tồn tại các bài toán không khả tính Turing.
 
 ### Bài toán dừng
 
@@ -169,7 +169,7 @@ $$
 \mathsf{EXPTIME}=\bigcup\limits_{k\in\mathbb{N}}\mathsf{DTIME}(2^{n^k})
 $$
 
-Phiên bản làm yếu của bài toán dừng — cho trước mã của một máy Turing và một số nguyên dương $k$, xác định xem máy Turing này có dừng trong vòng $k$ bước hay không — là một bài toán thuộc lớp $\mathsf{EXPTIME}$. Bởi vì lời giải của bài toán này cần thời gian $O(k)$, mà số $k$ có thể được mã hóa thành một xâu nhị phân có độ dài $O(\log k)$.
+Phiên bản làm yếu của bài toán dừng — cho trước mã của một máy Turing và một số nguyên dương $k$, xác định xem máy Turing này có dừng trong vòng $k$ bước hay không — là một bài toán thuộc lớp $\mathsf{EXPTIME}$. Bởi vì lời giải của bài toán này cần thời gian $O(k)$, mà số $k$ có thể được mã hóa thành một string nhị phân có độ dài $O(\log k)$.
 
 ### NTIME
 
@@ -195,7 +195,7 @@ Nói cách khác, nếu có thể giải bài toán NP-hard $H$ trong một đơ
 
 Nếu một bài toán vừa thuộc lớp $\mathsf{NP}$ vừa là NP-hard, thì bài toán này là NP-đầy đủ (NP-complete), hay còn gọi là bài toán NPC.
 
-Một số bài toán NPC kinh điển: phiên bản quyết định của bài toán người du lịch (TSP), phiên bản quyết định của bài toán tập độc lập cực đại, phiên bản quyết định của bài toán phủ đỉnh cực tiểu, phiên bản quyết định của bài toán đường đi dài nhất, phiên bản quyết định của bài toán quy hoạch nguyên 0-1, bài toán phủ tập hợp, bài toán tô màu đồ thị, bài toán cái túi (knapsack), bài toán ghép 3 chiều, phiên bản quyết định của bài toán lát cắt cực đại (Max-Cut).
+Một số bài toán NPC kinh điển: phiên bản quyết định của bài toán người du lịch (TSP), phiên bản quyết định của bài toán tập độc lập cực đại, phiên bản quyết định của bài toán phủ đỉnh cực tiểu, phiên bản quyết định của bài toán đường đi dài nhất, phiên bản quyết định của bài toán quy hoạch nguyên 0-1, bài toán phủ tập hợp, bài toán tô màu đồ thị, bài toán Knapsack, bài toán ghép 3 chiều, phiên bản quyết định của bài toán lát cắt cực đại (Max-Cut).
 
 Phiên bản hàm của bài toán NPC thường là NP-hard, ví dụ: "kiểm tra xem trong một đồ thị có tồn tại clique kích thước $k$ hay không" vừa thuộc lớp $\mathsf{NP}$ vừa là NP-hard, do đó nó là một bài toán NPC; còn phiên bản hàm của nó là "tìm clique lớn nhất của một đồ thị" không phải bài toán NPC, nhưng phiên bản hàm này vẫn là NP-hard.
 
@@ -225,7 +225,7 @@ $$
 
 ### #P
 
-Các bài toán lớp $\mathsf{\#P}$ không phải là bài toán quyết định, mà là bài toán đếm liên quan đến các bài toán lớp $\mathsf{NP}$: đếm số lượng lời giải của một bài toán lớp $\mathsf{NP}$ là một bài toán thuộc lớp $\mathsf{\#P}$. Nói cách khác, đếm xem một xâu được chấp nhận tại bao nhiêu nhánh của một máy Turing không tất định luôn dừng trong thời gian đa thức là một bài toán lớp $\mathsf{\#P}$.
+Các bài toán lớp $\mathsf{\#P}$ không phải là bài toán quyết định, mà là bài toán đếm liên quan đến các bài toán lớp $\mathsf{NP}$: đếm số lượng lời giải của một bài toán lớp $\mathsf{NP}$ là một bài toán thuộc lớp $\mathsf{\#P}$. Nói cách khác, đếm xem một string được chấp nhận tại bao nhiêu nhánh của một máy Turing không tất định luôn dừng trong thời gian đa thức là một bài toán lớp $\mathsf{\#P}$.
 
 Đếm số lượng cặp ghép hoặc cặp ghép hoàn hảo của một đồ thị thông thường hay đồ thị hai phía đều là #P-đầy đủ (#P-complete), bài toán quyết định tương ứng là "kiểm tra xem một đồ thị có tồn tại cặp ghép (hoàn hảo) hay không".
 
@@ -233,7 +233,7 @@ Các bài toán lớp $\mathsf{\#P}$ không phải là bài toán quyết địn
 
 Nếu tồn tại một máy Turing tất định có thể quyết định một ngôn ngữ trong không gian $O(f(|x|))$ khi đầu vào là $x$, thì ngôn ngữ này thuộc lớp $\mathsf{DSPACE}(f(n))$.
 
--   $\mathsf{REG}=\mathsf{DSPACE}(O(1))$, tức ngôn ngữ chính quy (regular language), cũng là ngôn ngữ mà ô-tô-mát có thể quyết định.
+-   $\mathsf{REG}=\mathsf{DSPACE}(O(1))$, tức ngôn ngữ chính quy (regular language), cũng là ngôn ngữ mà automaton có thể quyết định.
 
 -   $\mathsf{L}=\mathsf{DSPACE}(O(\log n))$, cần lưu ý rằng không gian mà máy Turing sử dụng không bao gồm không gian chiếm dụng bởi đầu vào.
 
@@ -279,7 +279,7 @@ Ví dụ, thuật toán Euclid để tính ước chung lớn nhất có độ p
 
 Nếu thời gian chạy của một thuật toán là đa thức theo miền giá trị, thì nó được gọi là có **thời gian giả đa thức** (pseudo-polynomial time). Thuật toán có thời gian giả đa thức có thể là thời gian đa thức hoặc không; lý do có thể không phải thời gian đa thức là vì để biểu diễn một số nguyên dương có độ lớn $n$ thường chỉ cần $O(\log n)$ bit nhị phân, nên thuật toán có thời gian đa thức theo miền giá trị thường có thời gian hàm mũ theo độ dài đầu vào. Mặc dù theo định nghĩa thời gian giả đa thức cũng có thể là thời gian đa thức, nhưng khi nói một thuật toán có thời gian giả đa thức, thông thường là nói thuật toán đó không chạy trong thời gian đa thức.
 
-Ví dụ, bài toán cái túi (knapsack) là bài toán NP-hard, nhưng nó có lời giải thời gian giả đa thức dựa trên Quy hoạch động (DP).
+Ví dụ, bài toán Knapsack là bài toán NP-hard, nhưng nó có lời giải thời gian giả đa thức dựa trên Quy hoạch động (DP).
 
 Nếu một bài toán NPC/NP-hard có lời giải thời gian giả đa thức, thì bài toán này được gọi là bài toán **weakly NPC** / **weakly NP-hard**. Nếu một bài toán NPC/NP-hard không có lời giải thời gian giả đa thức với giả thiết $\mathsf{P} \ne \mathsf{NP}$, thì bài toán này được gọi là bài toán **strongly NPC** / **strongly NP-hard**.
 
@@ -289,7 +289,7 @@ Nếu một bài toán NPC/NP-hard có lời giải thời gian giả đa thức
 
 Đôi khi, cần phải cho máy Turing biết mình đã dùng bao nhiêu thời gian, ví dụ như ép máy Turing dừng lại sau khi chạy $T(n)$ bước. Nhưng nếu bản thân thời gian tính $T(n)$ đã vượt quá $T(n)$, điều này sẽ không thể thực hiện được. Vì vậy, người ta đưa ra khái niệm hàm khả dựng thời gian (time-constructible function) để tránh các vấn đề như vậy.
 
-Nếu tồn tại máy Turing $M$ sao cho khi đầu vào là $1^n$ ($n$ chữ số 1), $M$ có thể dừng trong thời gian $O(f(n))$ và xuất ra biểu diễn nhị phân của $f(n)$ (lưu ý, đầu ra của máy Turing ở đây không phải chấp nhận / không chấp nhận mà là một xâu, đầu ra có thể được thực hiện trên băng giấy), thì $f(n)$ là một **hàm khả dựng thời gian**.
+Nếu tồn tại máy Turing $M$ sao cho khi đầu vào là $1^n$ ($n$ chữ số 1), $M$ có thể dừng trong thời gian $O(f(n))$ và xuất ra biểu diễn nhị phân của $f(n)$ (lưu ý, đầu ra của máy Turing ở đây không phải chấp nhận / không chấp nhận mà là một string, đầu ra có thể được thực hiện trên băng giấy), thì $f(n)$ là một **hàm khả dựng thời gian**.
 
 Vì việc đọc đầu vào cần thời gian $O(n)$, nên các hàm không phải hằng số có bậc $o(n)$ đều không phải là hàm khả dựng thời gian.
 

@@ -1,6 +1,6 @@
 ## Giới thiệu
 
-Pairing Heap (đống ghép cặp) là một cấu trúc dữ liệu hỗ trợ các thao tác như chèn, truy vấn/xóa phần tử nhỏ nhất, hợp nhất, thay đổi giá trị phần tử, v.v., thuộc loại đống có thể hợp nhất (mergeable heap). Cấu trúc này có ưu điểm là tốc độ nhanh và cấu trúc đơn giản, nhưng do độ phức tạp của nó là độ phức tạp khấu hao (amortized complexity) dựa trên phân tích thế năng nên không thể làm bền bỉ (persistent).
+Pairing Heap (đống ghép cặp) là một cấu trúc dữ liệu hỗ trợ các thao tác như chèn, truy vấn/xóa phần tử nhỏ nhất, hợp nhất, thay đổi giá trị phần tử, v.v., thuộc loại đống có thể hợp nhất (mergeable heap). Cấu trúc này có ưu điểm là tốc độ nhanh và cấu trúc đơn giản, nhưng do độ phức tạp của nó là độ phức tạp khấu hao (amortized complexity) dựa trên phân tích thế năng nên không thể làm persistent.
 
 ## Định nghĩa
 
@@ -17,8 +17,9 @@ Cách làm này giúp việc cài đặt Pairing Heap dễ dàng hơn và cũng 
 struct Node {
   T v;  // T là kiểu dữ liệu của trọng số
   Node *child, *sibling;
-  // child trỏ tới nút con đầu tiên của nút này, sibling trỏ tới anh em tiếp theo của nút này.
-  // Nếu nút này không có con/anh em tiếp theo thì con trỏ trỏ tới nullptr.
+  // child trỏ tới nút con đầu tiên của nút này, sibling trỏ tới anh em tiếp
+  // theo của nút này. Nếu nút này không có con/anh em tiếp theo thì con trỏ trỏ
+  // tới nullptr.
 };
 ```
 
@@ -46,7 +47,9 @@ Lưu ý rằng danh sách liên kết các nút con của một nút được s�
       // Nếu có một nút rỗng thì trả về trực tiếp nút còn lại
       if (x == nullptr) return y;
       if (y == nullptr) return x;
-      if (x->v > y->v) std::swap(x, y);  // Sau khi swap, x là đống có trọng số nhỏ, y là đống có trọng số lớn
+      if (x->v > y->v)
+        std::swap(x, y);  // Sau khi swap, x là đống có trọng số nhỏ, y là đống có
+                          // trọng số lớn
       // Đặt y làm con của x
       y->sibling = x->child;
       x->child = y;
@@ -81,7 +84,8 @@ Trước tiên cài đặt một hàm phụ trợ `merges`, có tác dụng hợ
     ```cpp
     Node* merges(Node* x) {
       if (x == nullptr || x->sibling == nullptr)
-        return x;  // Nếu cây rỗng hoặc không có anh em tiếp theo thì không cần hợp nhất nữa, return.
+        return x;  // Nếu cây rỗng hoặc không có anh em tiếp theo thì không cần hợp
+                   // nhất nữa, return.
       Node* y = x->sibling;                // y là anh em tiếp theo của x
       Node* c = y->sibling;                // c là anh em kế tiếp nữa
       x->sibling = y->sibling = nullptr;   // Tách rời
@@ -120,7 +124,8 @@ Trước tiên định nghĩa của nút được sửa thành:
       LL v;
       int id;
       Node *child, *sibling;
-      Node *father;  // Thêm mới: con trỏ cha, nếu nút là gốc thì trỏ tới nút rỗng nullptr
+      Node *father;  // Thêm mới: con trỏ cha, nếu nút là gốc thì trỏ tới nút rỗng
+                     // nullptr
     };
     ```
 
@@ -163,8 +168,8 @@ Do đó ta tách toàn bộ cây con gốc `x` ra; lúc này cả hai cây đề
 
 ???+ note "Cài đặt"
     ```cpp
-    // root là gốc của đống, x là nút cần thao tác, v là trọng số mới, khi gọi cần đảm bảo v <= x->v
-    // Giá trị trả về là nút gốc mới
+    // root là gốc của đống, x là nút cần thao tác, v là trọng số mới, khi gọi cần
+    // đảm bảo v <= x->v Giá trị trả về là nút gốc mới
     Node *decrease_key(Node *root, Node *x, LL v) {
       x->v = v;                 // Cập nhật trọng số
       if (x == root) return x;  // Nếu x là gốc thì trả về trực tiếp

@@ -65,13 +65,13 @@ trong đó $f(x) \in \mathbb{C}\left\lbrack x\right\rbrack_{< n}$ và $q \in \ma
 
 ### Thuật toán Bostan–Schost
 
-Nhắc lại [công thức nội suy Lagrange](../numerical/interp.md#lagrange-插值法) là
+Nhắc lại [công thức nội suy Lagrange](../numerical/interp.md#phương-pháp-nội-suy-lagrange) là
 
 $$
 f(x) = \sum_{i = 0}^{n - 1}\left(f\left(x_i\right)\prod_{0 \leq j < n \atop j \neq i} \frac{x - x_j}{x_i - x_j}\right)
 $$
 
-với $x_i \neq x_j$ đúng với mọi $i \neq j$. Tương tự như trong [Nội suy đa thức nhanh](./multipoint-eval-interpolation.md#多项式的快速插值), ta đặt $M(x) := \prod_{i = 0}^{n - 1}\left(x - x_i\right)$, theo quy tắc L'Hôpital, ta có
+với $x_i \neq x_j$ đúng với mọi $i \neq j$. Tương tự như trong [Nội suy đa thức nhanh](./multipoint-eval-interpolation.md#nội-suy-nhanh-đa-thức), ta đặt $M(x) := \prod_{i = 0}^{n - 1}\left(x - x_i\right)$, theo quy tắc L'Hôpital, ta có
 
 $$
 M'(x_i) = \lim_{x \to x_i} \frac{M(x)}{x - x_i} = \prod_{0 \leq j < n \atop j \neq i}\left(x_i - x_j\right)

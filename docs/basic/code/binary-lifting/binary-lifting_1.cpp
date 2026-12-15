@@ -4,13 +4,16 @@ using namespace std;
 constexpr int mod = 1000000007;
 
 int modadd(int a, int b) {
-  if (a + b >= mod) return a + b - mod;  // Dùng phép trừ thay cho phép chia lấy dư để tăng tốc độ tính toán
+  if (a + b >= mod)
+    return a + b - mod;  // Dùng phép trừ thay cho phép chia lấy dư để tăng tốc
+                         // độ tính toán
   return a + b;
 }
 
 int vi[1000005];
 
-int go[60][1000005];  // Khai báo mảng lớn hơn một chút để tránh tràn chỉ số, nên đặt chiều nhỏ hơn ở phía trước
+int go[60][1000005];  // Khai báo mảng lớn hơn một chút để tránh tràn chỉ số,
+                      // nên đặt chiều nhỏ hơn ở phía trước
 int sum[60][1000005];
 
 int main() {
@@ -39,7 +42,8 @@ int main() {
   int ans = 0;
   int curx = 1;
   for (int i = 0; m; ++i) {
-    if (m & (1ll << i)) {  // Xem phần phép toán bit; kiểm tra xem bit thứ i của m có bằng 1 hay không
+    if (m & (1ll << i)) {  // Xem phần phép toán bit; kiểm tra xem bit thứ i của
+                           // m có bằng 1 hay không
       ans = modadd(ans, sum[i][curx]);
       curx = go[i][curx];
       m ^= 1ll << i;  // Đặt bit thứ i về 0

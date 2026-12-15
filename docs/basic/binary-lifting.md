@@ -1,10 +1,10 @@
 author: Ir1d, ShadowsEpic, Fomalhauthmj, siger-young, MingqiHuang, Xeonacid, hsfzLZH1, orzAtalod, NachtgeistW
 
-Trang này sẽ giới thiệu ngắn gọn về phương pháp Nâng nhị phân (Binary Lifting).
+Trang này sẽ giới thiệu ngắn gọn về phương pháp Binary Lifting.
 
 ## Định nghĩa
 
-Nâng nhị phân (binary lifting), đúng như tên gọi, có nghĩa là «tăng trưởng theo cấp số nhân». Khi thực hiện truy hồi, nếu không gian trạng thái quá lớn khiến phép truy hồi tuyến tính thông thường không đáp ứng được yêu cầu về độ phức tạp thời gian và không gian, chúng ta có thể dùng cách tăng trưởng theo bội số: chỉ tính trước các giá trị tại những vị trí có chỉ số là lũy thừa nguyên của $k$ trong không gian trạng thái làm đại diện. Khi cần giá trị tại các vị trí khác, dựa vào tính chất «mọi số nguyên đều có thể biểu diễn thành tổng của một số lũy thừa của $k$», ta sử dụng các giá trị đại diện đã tính trước đó để ghép thành giá trị mong muốn. Do đó, việc sử dụng thuật toán nâng nhị phân cũng đòi hỏi không gian trạng thái của bài toán phải có tính chất phân hoạch được theo các lũy thừa của $k$. Thông thường, $k$ được chọn bằng $2$.[^ref1]
+Binary Lifting, đúng như tên gọi, có nghĩa là «tăng trưởng theo cấp số nhân». Khi thực hiện truy hồi, nếu không gian trạng thái quá lớn khiến phép truy hồi tuyến tính thông thường không đáp ứng được yêu cầu về độ phức tạp thời gian và không gian, chúng ta có thể dùng cách tăng trưởng theo bội số: chỉ tính trước các giá trị tại những vị trí có chỉ số là lũy thừa nguyên của $k$ trong không gian trạng thái làm đại diện. Khi cần giá trị tại các vị trí khác, dựa vào tính chất «mọi số nguyên đều có thể biểu diễn thành tổng của một số lũy thừa của $k$», ta sử dụng các giá trị đại diện đã tính trước đó để ghép thành giá trị mong muốn. Do đó, việc sử dụng thuật toán Binary Lifting cũng đòi hỏi không gian trạng thái của bài toán phải có tính chất phân hoạch được theo các lũy thừa của $k$. Thông thường, $k$ được chọn bằng $2$.[^ref1]
 
 Phương pháp này được ứng dụng trong rất nhiều thuật toán, trong đó phổ biến nhất là bài toán RMQ và tìm [LCA (Tổ tiên chung gần nhất)](../graph/lca.md).
 
@@ -14,9 +14,9 @@ Phương pháp này được ứng dụng trong rất nhiều thuật toán, tro
 
 Xem thêm: [Chuyên đề RMQ](../topic/rmq.md).
 
-RMQ là viết tắt của Range Maximum/Minimum Query, tức bài toán truy vấn giá trị lớn nhất (nhỏ nhất) trên đoạn. Phương pháp áp dụng tư tưởng nâng nhị phân để giải bài toán RMQ là [Sparse Table](../ds/sparse-table.md).
+RMQ là viết tắt của Range Maximum/Minimum Query, tức bài toán truy vấn giá trị lớn nhất (nhỏ nhất) trên đoạn. Phương pháp áp dụng tư tưởng Binary Lifting để giải bài toán RMQ là [Sparse Table](../ds/sparse-table.md).
 
-### Nâng nhị phân trên cây tìm LCA
+### Binary Lifting trên cây tìm LCA { #nâng-nhị-phân-trên-cây-tìm-lca }
 
 Xem thêm: [Tổ tiên chung gần nhất (LCA)](../graph/lca.md).
 

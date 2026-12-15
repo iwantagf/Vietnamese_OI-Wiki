@@ -87,7 +87,7 @@ public class Main {
 ### Phân tích và so sánh giữa phương pháp Kattio + StringTokenizer và phương pháp StreamTokenizer
 
 1.  `StreamTokenizer` sử dụng ít bộ nhớ hơn so với `StringTokenizer`. Khi lời giải chuẩn Java bị MLE, bạn có thể thử dùng `StreamTokenizer`, nhưng `StreamTokenizer` sẽ bị mất độ chính xác và gặp sự cố khi đọc một số loại dữ liệu;
-    -   Trong mã nguồn của `StreamTokenizer` có thuộc tính `Type`, `Type` này quyết định kiểu dữ liệu dựa trên nội dung đầu vào. Nếu đầu vào là chuỗi **bắt đầu bằng chữ số** như `123oi`, nó sẽ ép kiểu thành `double`, do đó khi đọc kiểu `String` bằng kiểu `double` sẽ ném ra ngoại lệ;
+    -   Trong mã nguồn của `StreamTokenizer` có thuộc tính `Type`, `Type` này quyết định kiểu dữ liệu dựa trên nội dung đầu vào. Nếu đầu vào là string **bắt đầu bằng chữ số** như `123oi`, nó sẽ ép kiểu thành `double`, do đó khi đọc kiểu `String` bằng kiểu `double` sẽ ném ra ngoại lệ;
     -   `StreamTokenizer` sẽ bị mất độ chính xác khi đọc các số lớn hơn `1e14`;
 2.  Khi sử dụng `PrintWriter`, cần đóng luồng xuất bằng `close()` trước khi chương trình kết thúc, hoặc dùng `flush()` để xả bộ đệm khi cần xuất dữ liệu, nếu không nội dung sẽ không được ghi ra console/tệp tin.
 3.  `Kattio` kế thừa từ lớp `PrintWriter`, đối tượng của nó có đầy đủ chức năng của `PrintWriter`, do đó có thể gọi trực tiếp các hàm của lớp `PrintWriter` để xuất dữ liệu, đồng thời giữ `StringTokenizer` làm biến thành viên để xử lý. Trong khi đó, lớp `Main` ở cách thứ hai dùng cả `StreamTokenizer` và `PrintWriter` làm biến thành viên nên cách sử dụng hơi khác một chút.
@@ -123,31 +123,31 @@ class Main {
 
 Dưới đây đều dùng `this` để thay thế cho `BigInteger` hiện tại:
 
-|            Tên hàm           |                       Chức năng                      |
-| :-------------------------: | :---------------------------------------------: |
-|           `abs()`           |               Trả về giá trị tuyệt đối của `this`              |
-|          `negate()`         |               Trả về số đối của `this`              |
-|    `add(BigInteger val)`    |            Trả về tổng của `this` và `val`            |
-|  `subtract(BigInteger val)` |            Trả về hiệu của `this` và `val`            |
-|  `multiply(BigInteger val)` |            Trả về tích của `this` và `val`            |
-|   `divide(BigInteger val)`  |            Trả về thương của `this` và `val`            |
-| `remainder(BigInteger val)` |          Trả về số dư khi chia `this` cho `val`          |
-|    `mod(BigInteger val)`    |          Trả về giá trị `this` modulo `val`          |
-|        `pow(int val)`       |            Trả về `this` mũ `val`            |
-|    `and(BigInteger val)`    |          Trả về phép AND từng bit của `this` và `val`          |
-|     `or(BigInteger val)`    |          Trả về phép OR từng bit của `this` và `val`          |
-|           `not()`           |              Trả về phép đảo bit của `this`             |
-|    `xor(BigInteger val)`    |         Trả về phép XOR từng bit của `this` và `val`         |
-|      `shiftLeft(int n)`     |             Trả về `this` dịch trái `n` bit             |
-|     `shiftRight(int n)`     |             Trả về `this` dịch phải `n` bit             |
-|    `max(BigInteger val)`    |          Trả về giá trị lớn hơn giữa `this` và `val`          |
-|    `min(BigInteger val)`    |          Trả về giá trị nhỏ hơn giữa `this` và `val`          |
+|           Tên hàm           |                                     Chức năng                                    |
+| :-------------------------: | :------------------------------------------------------------------------------: |
+|           `abs()`           |                        Trả về giá trị tuyệt đối của `this`                       |
+|          `negate()`         |                             Trả về số đối của `this`                             |
+|    `add(BigInteger val)`    |                          Trả về tổng của `this` và `val`                         |
+|  `subtract(BigInteger val)` |                          Trả về hiệu của `this` và `val`                         |
+|  `multiply(BigInteger val)` |                          Trả về tích của `this` và `val`                         |
+|   `divide(BigInteger val)`  |                         Trả về thương của `this` và `val`                        |
+| `remainder(BigInteger val)` |                      Trả về số dư khi chia `this` cho `val`                      |
+|    `mod(BigInteger val)`    |                        Trả về giá trị `this` modulo `val`                        |
+|        `pow(int val)`       |                              Trả về `this` mũ `val`                              |
+|    `and(BigInteger val)`    |                   Trả về phép AND từng bit của `this` và `val`                   |
+|     `or(BigInteger val)`    |                    Trả về phép OR từng bit của `this` và `val`                   |
+|           `not()`           |                          Trả về phép đảo bit của `this`                          |
+|    `xor(BigInteger val)`    |                   Trả về phép XOR từng bit của `this` và `val`                   |
+|      `shiftLeft(int n)`     |                          Trả về `this` dịch trái `n` bit                         |
+|     `shiftRight(int n)`     |                          Trả về `this` dịch phải `n` bit                         |
+|    `max(BigInteger val)`    |                    Trả về giá trị lớn hơn giữa `this` và `val`                   |
+|    `min(BigInteger val)`    |                    Trả về giá trị nhỏ hơn giữa `this` và `val`                   |
 |         `bitCount()`        | Trả về số lượng bit `1` trong biểu diễn nhị phân của `this` (không tính bit dấu) |
-|        `bitLength()`        |     Trả về độ dài nhị phân của `this` (không tính bit dấu)    |
+|        `bitLength()`        |              Trả về độ dài nhị phân của `this` (không tính bit dấu)              |
 |     `getLowestSetBit()`     |        Trả về vị trí bit `1` ngoài cùng bên phải trong nhị phân của `this`       |
-| `compareTo(BigInteger val)` |           So sánh giá trị của `this` và `val`           |
-|         `toString()`        |        Trả về chuỗi biểu diễn hệ thập phân của `this`       |
-|    `toString(int radix)`    |    Trả về chuỗi biểu diễn hệ cơ số `radix` của `this`    |
+| `compareTo(BigInteger val)` |                        So sánh giá trị của `this` và `val`                       |
+|         `toString()`        |                  Trả về string biểu diễn hệ thập phân của `this`                 |
+|    `toString(int radix)`    |                Trả về string biểu diễn hệ cơ số `radix` của `this`               |
 
 Ví dụ minh họa như sau:
 
@@ -352,13 +352,13 @@ public class Main {
 
 Dưới đây đều dùng `this` để thay thế cho `BigInteger` hiện tại:
 
-|                Tên hàm                |                        Chức năng                       |
-| :----------------------------------: | :-----------------------------------------------: |
+|                Tên hàm               |                                         Chức năng                                         |
+| :----------------------------------: | :---------------------------------------------------------------------------------------: |
 |         `gcd(BigInteger val)`        | Trả về ước chung lớn nhất của giá trị tuyệt đối của `this` và giá trị tuyệt đối của `val` |
-|      `isProbablePrime(int val)`      |       Trả về giá trị boolean cho biết `this` có phải là số nguyên tố hay không      |
-|         `nextProbablePrime()`        |            Trả về số nguyên tố đầu tiên lớn hơn `this`           |
-| `modPow(BigInteger b, BigInteger p)` |         Trả về giá trị của `this` mũ `b` modulo `p`        |
-|      `modInverse(BigInteger p)`      |       Trả về nghịch đảo modular của `this` theo modulo `p`       |
+|      `isProbablePrime(int val)`      |          Trả về giá trị boolean cho biết `this` có phải là số nguyên tố hay không         |
+|         `nextProbablePrime()`        |                        Trả về số nguyên tố đầu tiên lớn hơn `this`                        |
+| `modPow(BigInteger b, BigInteger p)` |                        Trả về giá trị của `this` mũ `b` modulo `p`                        |
+|      `modInverse(BigInteger p)`      |                    Trả về nghịch đảo modular của `this` theo modulo `p`                   |
 
 Ví dụ minh họa như sau:
 
@@ -413,7 +413,7 @@ public class Main {
 }
 ```
 
-Về các kiến thức liên quan đến Miller–Rabin, bạn có thể tham khảo [Kiểm tra tính nguyên tố Miller–Rabin](../math/number-theory/prime.md#millerrabin-素性测试).
+Về các kiến thức liên quan đến Miller–Rabin, bạn có thể tham khảo [Kiểm tra tính nguyên tố Miller–Rabin](../math/number-theory/prime.md#kiểm-tra-tính-nguyên-tố-millerrabin).
 
 ## Kiểu dữ liệu nguyên thủy và Kiểu dữ liệu bao đóng
 
@@ -422,15 +422,15 @@ Về các kiến thức liên quan đến Miller–Rabin, bạn có thể tham k
 Các kiểu nguyên thủy không có đặc tính hướng đối tượng. Để chúng có thể tham gia vào lập trình hướng đối tượng, Java cung cấp các lớp bao đóng (wrapper class) tương ứng cho tám kiểu nguyên thủy, lần lượt là `Byte`, `Double`, `Float`, `Integer`, `Long`, `Short`, `Character` và `Boolean`. Mối quan hệ tương ứng giữa chúng như sau:
 
 | Kiểu dữ liệu nguyên thủy | Kiểu dữ liệu bao đóng |
-| :----------: | :----------: |
-|    `byte`    |    `Byte`    |
-|    `short`   |    `Short`   |
-|   `boolean`  |   `Boolean`  |
-|    `char`    |  `Character` |
-|     `int`    |   `Integer`  |
-|    `long`    |    `Long`    |
-|    `float`   |    `Float`   |
-|   `double`   |   `Double`   |
+| :----------------------: | :-------------------: |
+|          `byte`          |         `Byte`        |
+|          `short`         |        `Short`        |
+|         `boolean`        |       `Boolean`       |
+|          `char`          |      `Character`      |
+|           `int`          |       `Integer`       |
+|          `long`          |         `Long`        |
+|          `float`         |        `Float`        |
+|         `double`         |        `Double`       |
 
 ### Sự khác biệt
 
@@ -489,12 +489,12 @@ Mỗi thành viên có thuộc tính truy cập khác nhau. Dù lớp con kế t
 
 Bảng dưới đây liệt kê quyền truy cập trong lớp con đối với các thành viên lớp cha có thuộc tính truy cập khác nhau:
 
-|  Thuộc tính truy cập thành viên lớp cha |           Ý nghĩa trong lớp cha           |                                   Ý nghĩa trong lớp con                                   |
-| :---------------: | :--------------------------------: | :--------------------------------------------------------------------------------: |
-|      `public`     |            Mở cho mọi lớp truy cập            |                                    Mở cho mọi lớp truy cập                                    |
-|    `protected`    | Chỉ các lớp khác trong cùng gói, chính nó và lớp con mới có thể truy cập |                         Chỉ các lớp khác trong cùng gói, chính nó và lớp con mới có thể truy cập                         |
-| Mặc định (`default`) |       Chỉ các lớp khác trong cùng gói mới có thể truy cập       | Nếu lớp con và lớp cha nằm trong cùng một gói, chỉ các lớp khác trong cùng gói mới có thể truy cập; nếu không thì tương đương `private`, không thể truy cập |
-|     `private`     |          Chỉ chính nó mới có thể truy cập          |                                      Không thể truy cập                                      |
+| Thuộc tính truy cập thành viên lớp cha |                           Ý nghĩa trong lớp cha                          |                                                                    Ý nghĩa trong lớp con                                                                    |
+| :------------------------------------: | :----------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                `public`                |                          Mở cho mọi lớp truy cập                         |                                                                   Mở cho mọi lớp truy cập                                                                   |
+|               `protected`              | Chỉ các lớp khác trong cùng gói, chính nó và lớp con mới có thể truy cập |                                           Chỉ các lớp khác trong cùng gói, chính nó và lớp con mới có thể truy cập                                          |
+|          Mặc định (`default`)          |            Chỉ các lớp khác trong cùng gói mới có thể truy cập           | Nếu lớp con và lớp cha nằm trong cùng một gói, chỉ các lớp khác trong cùng gói mới có thể truy cập; nếu không thì tương đương `private`, không thể truy cập |
+|                `private`               |                     Chỉ chính nó mới có thể truy cập                     |                                                                      Không thể truy cập                                                                     |
 
 ## Đa hình
 
@@ -588,7 +588,7 @@ x -> 2 * x
 (String s) -> System.out.print(s)
 ```
 
-Lấy ví dụ bộ so sánh tùy chỉnh sắp xếp mảng chuỗi theo độ dài, biểu thức lambda có thể áp dụng theo dạng sau.
+Lấy ví dụ bộ so sánh tùy chỉnh sắp xếp mảng string theo độ dài, biểu thức lambda có thể áp dụng theo dạng sau.
 
 ```java
 import java.util.Arrays;
@@ -642,7 +642,7 @@ Trong đó, `->` là một ký hiệu suy dẫn, biểu thị cặp ngoặc phí
 
 Cách sử dụng giao diện hàm như sau:
 
-???+ example "Xuất các chuỗi có độ dài là bội của 2"
+???+ example "Xuất các string có độ dài là bội của 2"
     ```java
     import java.io.PrintWriter;
     
@@ -785,13 +785,13 @@ public class Main {
 
 Dưới đây đều dùng `this` thay thế cho `List<Integer>` hiện tại:
 
-|           Tên hàm          |                        Chức năng                       |
-| :-----------------------: | :-----------------------------------------------: |
-|          `size()`         |                 Trả về độ dài của `this`                |
-|     `add(Integer val)`    |           Chèn phần tử `val` vào cuối `this`           |
-| `add(int idx, Integer e)` |        Chèn phần tử `e` vào vị trí `idx` của `this`       |
+|          Tên hàm          |                                        Chức năng                                       |
+| :-----------------------: | :------------------------------------------------------------------------------------: |
+|          `size()`         |                                Trả về độ dài của `this`                                |
+|     `add(Integer val)`    |                           Chèn phần tử `val` vào cuối `this`                           |
+| `add(int idx, Integer e)` |                      Chèn phần tử `e` vào vị trí `idx` của `this`                      |
 |       `get(int idx)`      | Trả về giá trị tại vị trí thứ `idx` trong `this`, nếu vượt giới hạn sẽ ném ra ngoại lệ |
-| `set(int idx, Integer e)` |       Sửa giá trị tại vị trí thứ `idx` trong `this` thành `e`       |
+| `set(int idx, Integer e)` |                 Sửa giá trị tại vị trí thứ `idx` trong `this` thành `e`                |
 
 Ví dụ sử dụng và so sánh sự khác biệt:
 
@@ -935,14 +935,14 @@ Queue<Integer> q2 = new PriorityQueue<>((x, y) -> {return y - x;});  // Max-heap
 
 Trong bảng dưới đây, hàng đợi được định nghĩa là `Queue<Integer>`.
 
-|        Tên hàm        |                                      Chức năng                                     |
-| :------------------: | :---------------------------------------------------------------------------: |
-|       `size()`       |                                Trả về độ dài hàng đợi hiện tại                               |
-|  `add(Integer val)`  |         Chèn `val` vào hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng của hàng đợi sẽ ném ra ngoại lệ         |
+|        Tên hàm       |                                                         Chức năng                                                         |
+| :------------------: | :-----------------------------------------------------------------------------------------------------------------------: |
+|       `size()`       |                                              Trả về độ dài hàng đợi hiện tại                                              |
+|  `add(Integer val)`  |             Chèn `val` vào hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng của hàng đợi sẽ ném ra ngoại lệ             |
 | `offer(Integer val)` | Chèn `val` vào hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng của hàng đợi thì chèn thất bại nhưng không ném ngoại lệ |
-|      `isEmpty()`     |                      Kiểm tra hàng đợi có rỗng không, nếu rỗng trả về `true`                      |
-|       `peek()`       |                      Trả về phần tử đầu hàng đợi, nếu hàng đợi rỗng trả về `null`                      |
-|       `poll()`       |                   Trả về và xóa phần tử đầu hàng đợi, nếu hàng đợi rỗng trả về `null`                   |
+|      `isEmpty()`     |                                  Kiểm tra hàng đợi có rỗng không, nếu rỗng trả về `true`                                  |
+|       `peek()`       |                                Trả về phần tử đầu hàng đợi, nếu hàng đợi rỗng trả về `null`                               |
+|       `poll()`       |                            Trả về và xóa phần tử đầu hàng đợi, nếu hàng đợi rỗng trả về `null`                            |
 
 Ví dụ sử dụng và so sánh sự khác biệt:
 
@@ -1017,24 +1017,24 @@ public class Main {
 
 Trong bảng dưới đây, hàng đợi được định nghĩa là `Deque<Integer>`.
 
-|           Tên hàm          |                                      Chức năng                                     |
-| :-----------------------: | :---------------------------------------------------------------------------: |
-|  `addFirst(Integer val)`  |         Chèn `val` vào đầu hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng sẽ ném ra ngoại lệ         |
-| `offerFirst(Integer val)` | Chèn `val` vào đầu hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng thì chèn thất bại nhưng không ném ngoại lệ |
-|      `removeFirst()`      |                  Trả về và xóa phần tử đầu hàng đợi; nếu hàng đợi rỗng sẽ ném ra ngoại lệ                 |
-|       `pollFirst()`       |                Trả về và xóa phần tử đầu hàng đợi; nếu hàng đợi rỗng trả về `null`                |
-|       `peekFirst()`       |                   Trả về phần tử đầu hàng đợi; nếu hàng đợi rỗng trả về `null`                   |
-|    `push(Integer val)`    |                      Chèn `val` vào đầu hàng đợi, tương đương `addFirst`                     |
-|          `pop()`          |                    Trả về và xóa phần tử đầu hàng đợi, tương đương `removeFirst`                   |
-|         `remove()`        |                       Xóa phần tử đầu hàng đợi, tương đương `removeFirst`                      |
-|          `poll()`         |                        Xóa phần tử đầu hàng đợi, tương đương `pollFirst`                       |
-|   `addLast(Integer val)`  |         Chèn `val` vào cuối hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng sẽ ném ra ngoại lệ         |
+|          Tên hàm          |                                                     Chức năng                                                     |
+| :-----------------------: | :---------------------------------------------------------------------------------------------------------------: |
+|  `addFirst(Integer val)`  |              Chèn `val` vào đầu hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng sẽ ném ra ngoại lệ             |
+| `offerFirst(Integer val)` |  Chèn `val` vào đầu hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng thì chèn thất bại nhưng không ném ngoại lệ |
+|      `removeFirst()`      |                      Trả về và xóa phần tử đầu hàng đợi; nếu hàng đợi rỗng sẽ ném ra ngoại lệ                     |
+|       `pollFirst()`       |                        Trả về và xóa phần tử đầu hàng đợi; nếu hàng đợi rỗng trả về `null`                        |
+|       `peekFirst()`       |                            Trả về phần tử đầu hàng đợi; nếu hàng đợi rỗng trả về `null`                           |
+|    `push(Integer val)`    |                                Chèn `val` vào đầu hàng đợi, tương đương `addFirst`                                |
+|          `pop()`          |                           Trả về và xóa phần tử đầu hàng đợi, tương đương `removeFirst`                           |
+|         `remove()`        |                                Xóa phần tử đầu hàng đợi, tương đương `removeFirst`                                |
+|          `poll()`         |                                 Xóa phần tử đầu hàng đợi, tương đương `pollFirst`                                 |
+|   `addLast(Integer val)`  |             Chèn `val` vào cuối hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng sẽ ném ra ngoại lệ             |
 |  `offerLast(Integer val)` | Chèn `val` vào cuối hàng đợi; nếu khi chèn vi phạm giới hạn dung lượng thì chèn thất bại nhưng không ném ngoại lệ |
-|       `removeLast()`      |                  Trả về và xóa phần tử cuối hàng đợi; nếu hàng đợi rỗng sẽ ném ra ngoại lệ                 |
-|        `pollLast()`       |                Trả về và xóa phần tử cuối hàng đợi; nếu hàng đợi rỗng trả về `null`                |
-|        `peekLast()`       |                   Trả về phần tử cuối hàng đợi; nếu hàng đợi rỗng trả về `null`                   |
-|     `add(Integer val)`    |                      Chèn `val` vào cuối hàng đợi, tương đương `addLast`                      |
-|    `offer(Integer val)`   |                     Chèn `val` vào cuối hàng đợi, tương đương `offerLast`                     |
+|       `removeLast()`      |                     Trả về và xóa phần tử cuối hàng đợi; nếu hàng đợi rỗng sẽ ném ra ngoại lệ                     |
+|        `pollLast()`       |                        Trả về và xóa phần tử cuối hàng đợi; nếu hàng đợi rỗng trả về `null`                       |
+|        `peekLast()`       |                           Trả về phần tử cuối hàng đợi; nếu hàng đợi rỗng trả về `null`                           |
+|     `add(Integer val)`    |                                Chèn `val` vào cuối hàng đợi, tương đương `addLast`                                |
+|    `offer(Integer val)`   |                               Chèn `val` vào cuối hàng đợi, tương đương `offerLast`                               |
 
 #### Thao tác ngăn xếp
 
@@ -1133,16 +1133,16 @@ TreeSet<Integer> s4 = new TreeSet<>((x, y) -> {return y - x;});  // Giảm dần
 
 Trong bảng dưới đây đều dùng `this` để thay thế cho `TreeSet<Integer>` hiện tại.
 
-|         Tên hàm         |                                      Chức năng                                     |
-| :--------------------: | :---------------------------------------------------------------------------: |
-|        `first()`       |  Trả về phần tử đầu tiên (nhỏ nhất) trong `this`, nếu tập hợp rỗng thì ném `NoSuchElementException`  |
+|         Tên hàm        |                                              Chức năng                                              |
+| :--------------------: | :-------------------------------------------------------------------------------------------------: |
+|        `first()`       |  Trả về phần tử đầu tiên (nhỏ nhất) trong `this`, nếu tập hợp rỗng thì ném `NoSuchElementException` |
 |        `last()`        | Trả về phần tử cuối cùng (lớn nhất) trong `this`, nếu tập hợp rỗng thì ném `NoSuchElementException` |
-|  `floor(Integer val)`  |            Trả về phần tử lớn nhất trong `this` nhỏ hơn hoặc bằng `val`, không có thì trả về `null`           |
-| `ceiling(Integer val)` |            Trả về phần tử nhỏ nhất trong `this` lớn hơn hoặc bằng `val`, không có thì trả về `null`           |
-|  `higher(Integer val)` |              Trả về phần tử nhỏ nhất trong `this` lớn hơn `val`, không có thì trả về `null`             |
-|  `lower(Integer val)`  |              Trả về phần tử lớn nhất trong `this` nhỏ hơn `val`, không có thì trả về `null`             |
-|      `pollFirst()`     |                Trả về và xóa phần tử đầu tiên trong `this`, không có thì trả về `null`                |
-|      `pollLast()`      |               Trả về và xóa phần tử cuối cùng trong `this`, không có thì trả về `null`               |
+|  `floor(Integer val)`  |       Trả về phần tử lớn nhất trong `this` nhỏ hơn hoặc bằng `val`, không có thì trả về `null`      |
+| `ceiling(Integer val)` |       Trả về phần tử nhỏ nhất trong `this` lớn hơn hoặc bằng `val`, không có thì trả về `null`      |
+|  `higher(Integer val)` |            Trả về phần tử nhỏ nhất trong `this` lớn hơn `val`, không có thì trả về `null`           |
+|  `lower(Integer val)`  |            Trả về phần tử lớn nhất trong `this` nhỏ hơn `val`, không có thì trả về `null`           |
+|      `pollFirst()`     |               Trả về và xóa phần tử đầu tiên trong `this`, không có thì trả về `null`               |
+|      `pollLast()`      |               Trả về và xóa phần tử cuối cùng trong `this`, không có thì trả về `null`              |
 
 Ví dụ mã nguồn:
 
@@ -1179,14 +1179,14 @@ public class Main {
 
 #### Các phương thức thường dùng của Set
 
-|           Tên hàm          |                                Chức năng                                |
-| :-----------------------: | :----------------------------------------------------------------: |
-|          `size()`         |                         Trả về kích thước của tập hợp hiện tại                         |
-|     `add(Integer val)`    |                          Chèn `val` vào tập hợp                         |
-|  `contains(Integer val)`  |                     Kiểm tra trong tập hợp có phần tử `val` không                     |
-|   `addAll(Collection e)`  |                Thêm tất cả phần tử trong container `e` vào tập hợp hiện tại               |
+|          Tên hàm          |                                                        Chức năng                                                        |
+| :-----------------------: | :---------------------------------------------------------------------------------------------------------------------: |
+|          `size()`         |                                          Trả về kích thước của tập hợp hiện tại                                         |
+|     `add(Integer val)`    |                                                  Chèn `val` vào tập hợp                                                 |
+|  `contains(Integer val)`  |                                      Kiểm tra trong tập hợp có phần tử `val` không                                      |
+|   `addAll(Collection e)`  |                               Thêm tất cả phần tử trong container `e` vào tập hợp hiện tại                              |
 | `retainAll(Collection e)` | Xóa các phần tử trong tập hợp hiện tại không xuất hiện trong container `e`, tức là tìm giao của tập hợp hiện tại và `e` |
-| `removeAll(Collection e)` |  Xóa các phần tử trong tập hợp hiện tại xuất hiện trong container `e`, tức là tìm hiệu của tập hợp hiện tại và `e`  |
+| `removeAll(Collection e)` |    Xóa các phần tử trong tập hợp hiện tại xuất hiện trong container `e`, tức là tìm hiệu của tập hợp hiện tại và `e`    |
 
 ```java
 import java.io.PrintWriter;
@@ -1288,13 +1288,13 @@ Map<Integer, Integer> map4 = new TreeMap<>((x, y) -> {return y - x;});  // Giả
 
 Dưới đây đều dùng `this` thay thế cho `Map<Integer, Integer>` hiện tại:
 
-|               Tên hàm              |                    Chức năng                    |
-| :-------------------------------: | :----------------------------------------: |
-| `put(Integer key, Integer value)` |        Chèn `<key, value>` vào `this`       |
-|              `size()`             |             Trả về kích thước của `this`             |
+|              Tên hàm              |                                Chức năng                                |
+| :-------------------------------: | :---------------------------------------------------------------------: |
+| `put(Integer key, Integer value)` |                      Chèn `<key, value>` vào `this`                     |
+|              `size()`             |                       Trả về kích thước của `this`                      |
 |     `containsKey(Integer key)`    | Kiểm tra trong `this` có tồn tại phần tử nào có khóa là `key` hay không |
-|         `get(Integer key)`        |   Trả về giá trị tương ứng với phần tử có khóa `key` trong `this`  |
-|             `keySet()`            |    Trả về khóa của tất cả các phần tử trong `this` dưới dạng một tập hợp    |
+|         `get(Integer key)`        |     Trả về giá trị tương ứng với phần tử có khóa `key` trong `this`     |
+|             `keySet()`            |  Trả về khóa của tất cả các phần tử trong `this` dưới dạng một tập hợp  |
 
 Ví dụ sử dụng:
 

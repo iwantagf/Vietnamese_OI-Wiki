@@ -2,11 +2,12 @@
 #include <iostream>
 using namespace std;
 int id[50005], len;
-// id biểu thị số hiệu của khối, len=sqrt(n), tức là s trong lời giải trên, độ phức tạp thời gian tối ưu khi là sqrt
+// id biểu thị số hiệu của khối, len=sqrt(n), tức là s trong lời giải trên, độ
+// phức tạp thời gian tối ưu khi là sqrt
 long long a[50005], b[50005], s[50005];
 
-// Mảng a biểu thị mảng dữ liệu, mảng b ghi nhận giá trị cộng toàn khối của mỗi khối, tương tự lazy_tag, s
-// biểu thị tổng các phần tử trong khối
+// Mảng a biểu thị mảng dữ liệu, mảng b ghi nhận giá trị cộng toàn khối của mỗi
+// khối, tương tự lazy_tag, s biểu thị tổng các phần tử trong khối
 void add(int l, int r, long long x) {  // Cộng trên đoạn
   int sid = id[l], eid = id[r];
   if (sid == eid) {  // Nằm trong cùng một khối
@@ -15,7 +16,8 @@ void add(int l, int r, long long x) {  // Cộng trên đoạn
   }
   for (int i = l; id[i] == sid; i++) a[i] += x, s[sid] += x;
   for (int i = sid + 1; i < eid; i++)
-    b[i] += x, s[i] += len * x;  // Cập nhật mảng tổng đoạn (các khối hoàn chỉnh)
+    b[i] += x,
+        s[i] += len * x;  // Cập nhật mảng tổng đoạn (các khối hoàn chỉnh)
   for (int i = r; id[i] == eid; i--) a[i] += x, s[eid] += x;
   // Hai dòng trên tính tổng trực tiếp các khối không hoàn chỉnh là được
 }
@@ -37,7 +39,8 @@ long long query(int l, int r, long long p) {  // Truy vấn trên đoạn
 int main() {
   int n;
   cin >> n;
-  len = sqrt(n);  // Theo bất đẳng thức Cauchy, độ phức tạp tối ưu là căn bậc hai của n
+  len = sqrt(
+      n);  // Theo bất đẳng thức Cauchy, độ phức tạp tối ưu là căn bậc hai của n
   for (int i = 1; i <= n; i++) {  // Theo yêu cầu đề bài
     cin >> a[i];
     id[i] = (i - 1) / len + 1;

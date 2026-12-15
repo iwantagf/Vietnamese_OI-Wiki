@@ -14,9 +14,9 @@ Theo [Quy tắc như thể (The as-if Rule)](https://en.cppreference.com/w/cpp/l
 
 ## Các tối ưu hóa trình biên dịch phổ biến
 
-### Gấp hằng (Constant Folding)
+### Constant Folding { #gấp-hằng-constant-folding }
 
-Gấp hằng, còn gọi là lan truyền hằng (Constant Propagation): nếu một biểu thức có thể xác định là hằng số, thì trước định nghĩa (Definition) tiếp theo của nó, có thể thực hiện lan truyền hằng.
+**Constant Folding** tính trước các biểu thức có toán hạng đã biết ngay khi biên dịch. **Constant Propagation** thay một biến bằng giá trị đã biết tại nơi biến được dùng. Hai kỹ thuật thường phối hợp với nhau. Chẳng hạn, sau khi thay `y` bằng `1`, trình biên dịch có thể tính luôn `2 * y` thành `2`.
 
 ```cpp
 int x = 1;
@@ -57,7 +57,7 @@ Sẽ được chuyển thành
 int test() { return 234; }
 ```
 
-Lưu ý rằng đoạn mã này được gấp hằng trước, xác định giá trị trả về là 234; `a`, `b` là các biến không còn hoạt động (dead variables), do đó bị xóa.
+Constant Folding xác định trước giá trị trả về là 234. Trình biên dịch có thể loại bỏ `a` và `b` vì chúng không còn được sử dụng.
 
 ### Xoay vòng lặp (Loop Rotate)
 
@@ -348,7 +348,8 @@ Nếu lời gọi đuôi của một hàm là chính nó, thì hàm đó là đ�
 ```cpp
 int fac(int n) {
   if (n < 2) return 1;
-  return /* sử dụng */ n * fac(n - 1); /* Đã sử dụng biến n, không thể tối ưu hóa đệ quy đuôi trực tiếp! */
+  return /* sử dụng */ n * fac(n - 1); /* Đã sử dụng biến n, không thể tối ưu
+                                          hóa đệ quy đuôi trực tiếp! */
 }
 ```
 
@@ -377,7 +378,8 @@ Vì hàm đã là đệ quy đuôi, ta có thể xóa trực tiếp câu lệnh 
 ???+ note "[Dãy Fibonacci](https://godbolt.org/z/4enof6Wcb)"
     ```cpp
     // Khai triển hạng tử fib(n - 2)
-    // fib(n - 1) không thể chuyển thành không đệ quy, mã sau tối ưu vẫn có độ phức tạp hàm mũ
+    // fib(n - 1) không thể chuyển thành không đệ quy, mã sau tối ưu vẫn có độ phức
+    // tạp hàm mũ
     int fib(int n) {
       if (n < 2) return 1;
       return fib(n - 1) + fib(n - 2);
@@ -386,7 +388,8 @@ Vì hàm đã là đệ quy đuôi, ta có thể xóa trực tiếp câu lệnh 
 
 ???+ note "[Giai thừa](https://godbolt.org/z/n64e75xrf)"
     ```cpp
-    // Khai triển thành vòng lặp vô hướng, sau đó thực hiện tự động vector hóa, mã sinh ra là SIMD
+    // Khai triển thành vòng lặp vô hướng, sau đó thực hiện tự động vector hóa, mã
+    // sinh ra là SIMD
     unsigned fac(unsigned n) {
       if (n < 2) return 1;
       return n * fac(n - 1);
@@ -395,9 +398,9 @@ Vì hàm đã là đệ quy đuôi, ta có thể xóa trực tiếp câu lệnh 
 
 Mã hợp ngữ (assembly) sau khi tối ưu của các hàm này hoàn toàn giống với phiên bản không đệ quy; trình biên dịch sẽ loại bỏ đệ quy trực tiếp. Đối với thí sinh OI, khi bật O2 có thể yên tâm viết phiên bản đệ quy của các thuật toán, sẽ không có sự khác biệt nào so với phiên bản không đệ quy. Nếu hàm bạn viết vốn dĩ không thể viết lại thành dạng không đệ quy, thì trình biên dịch cũng đành bó tay.
 
-### Giảm độ mạnh phép toán (Strength Reduction)
+### Strength Reduction { #giảm-độ-mạnh-phép-toán-strength-reduction }
 
-Là một tối ưu hóa biên dịch phổ biến. Ví dụ đơn giản nhất là biến `x * 2` thành `x << 1`; cách viết thứ hai rất thường gặp trong OI. Trình biên dịch sẽ tự động thực hiện tối ưu hóa tương tự; sau khi bật cờ tối ưu hóa, `x * 2` và `x << 1` hoàn toàn tương đương. Giảm độ mạnh phép toán (Strength Reduction) chuyển đổi các lệnh có chi phí cao thành các lệnh có chi phí thấp hơn.
+Là một tối ưu hóa biên dịch phổ biến. Ví dụ đơn giản nhất là biến `x * 2` thành `x << 1`; cách viết thứ hai rất thường gặp trong OI. Trình biên dịch sẽ tự động thực hiện tối ưu hóa tương tự; sau khi bật cờ tối ưu hóa, `x * 2` và `x << 1` hoàn toàn tương đương. Strength Reduction chuyển đổi các lệnh có chi phí cao thành các lệnh có chi phí thấp hơn.
 
 #### Biến đổi toán tử vô hướng
 
@@ -409,12 +412,13 @@ a = x * 2;   // bad!
 a = x << 1;  // good!
 ```
 
-Lưu ý rằng số có dấu và số không dấu có sự khác biệt rõ rệt về mặt dịch bit (shifting) và thăng cấp kiểu (promotion). Bit dấu được xử lý đặc biệt khi dịch bit, bao gồm hai loại là dịch số học và dịch logic. Điều này đặc biệt rõ khi viết các đoạn mã chứa nhiều phép chia hai như tìm kiếm nhị phân / cây phân đoạn (Segment Tree): phép chia số nguyên có dấu không thể tối ưu trực tiếp thành một bước dịch phải.
+Lưu ý rằng số có dấu và số không dấu có sự khác biệt rõ rệt về mặt dịch bit (shifting) và thăng cấp kiểu (promotion). Bit dấu được xử lý đặc biệt khi dịch bit, bao gồm hai loại là dịch số học và dịch logic. Điều này đặc biệt rõ khi viết các đoạn mã chứa nhiều phép chia hai như tìm kiếm nhị phân / Segment Tree: phép chia số nguyên có dấu không thể tối ưu trực tiếp thành một bước dịch phải.
 
 ```cpp
 int l, r;
 /* codes */
-int mid = (l + r) / 2; /* Nếu trình biên dịch không thể giả định l, r không âm, sẽ sinh ra mã kém hiệu quả hơn */
+int mid = (l + r) / 2; /* Nếu trình biên dịch không thể giả định l, r không âm,
+                          sẽ sinh ra mã kém hiệu quả hơn */
                        // Không thể tối ưu thành
                        // mid = (l + r) >> 1
                        // Phản ví dụ:
@@ -443,7 +447,7 @@ int x = a / 3;
 
 Quá trình này có thể biến đổi thành `x = a * 0x55555556 >> 32`; chi tiết có thể xem [bài trả lời Zhihu này](https://zhuanlan.zhihu.com/p/151038723) hoặc [bài báo gốc](https://dl.acm.org/doi/10.1145/773473.178249).
 
-#### Giảm độ mạnh biến chỉ số (IndVars)
+#### Tối ưu biến chỉ số (IndVars) { #giảm-độ-mạnh-biến-chỉ-số-indvars }
 
 Trình biên dịch tự động nhận diện biến chỉ số trong vòng lặp và chuyển đổi các thao tác chi phí cao liên quan thành chi phí thấp.
 

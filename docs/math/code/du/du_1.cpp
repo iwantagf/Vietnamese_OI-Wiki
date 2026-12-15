@@ -9,7 +9,9 @@ map<long long, long long> mp_mu;
 
 long long S_mu(long long x) {  // Tính tổng tiền tố của mu
   if (x < MAXN) return sum_mu[x];
-  if (mp_mu[x]) return mp_mu[x];  // Nếu trong map đã có giá trị mu của kích thước này thì trả về trực tiếp
+  if (mp_mu[x])
+    return mp_mu[x];  // Nếu trong map đã có giá trị mu của kích thước này thì
+                      // trả về trực tiếp
   long long ret = (long long)1;
   for (long long i = 2, j; i <= x; i = j + 1) {
     j = x / (x / i);

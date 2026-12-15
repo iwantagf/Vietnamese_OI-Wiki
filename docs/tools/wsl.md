@@ -10,29 +10,29 @@ Hiện nay, môi trường luyện tập lập trình thi đấu ở phần lớ
 
 Yêu cầu môi trường của kỳ thi NOI (từ ngày 1 tháng 9 năm 2021) như sau.[^ref2]
 
-| Danh mục | Phần mềm hoặc mô-đun | Phiên bản | Ghi chú |
-| :------------------ | :------------------------ | :----------------- | :------------------------------------------------------------------ |
-| Hệ thống | Nhân Linux | `5.4.0-42-generic` | 64-bit x86 (AMD64) |
-| Môi trường ngôn ngữ | GCC (`gcc` và `g++`) | `9.3.0` | Trình biên dịch C và C++ |
-| | FPC | `3.0.4` | Trình biên dịch Pascal (Lưu ý: Từ năm 2022, chuỗi kỳ thi NOI không còn hỗ trợ ngôn ngữ Pascal) |
-| | Python 2 | `2.7` | Ngôn ngữ không dùng trong thi đấu |
-| | Python 3 | `3.8` | Ngôn ngữ không dùng trong thi đấu |
-| Công cụ gỡ lỗi | GDB | `9.1` | |
-| | DDD | `3.3.12` | Giao diện đồ họa (GUI) cho GDB |
-| Môi trường phát triển tích hợp (IDE) | Code::Blocks | `20.03` | IDE cho C/C++ |
-| | Lazarus | `2.0.6` | IDE cho Pascal |
-| | Geany | `1.36` | IDE (nhẹ) cho C/C++/Pascal |
-| Trình soạn thảo văn bản | Visual Studio Code | `1.54.3` | |
-| | GNU Emacs | `26.3` | |
-| | gedit | `3.36.2` | |
-| | Vim | `8.1` | |
-| | Joe | `4.6` | |
-| | nano | `4.8` | |
-| | Sublime Text | `3.2.2` | |
-| Phần mềm khác | Firefox | `79.0` | Trình duyệt |
-| | Midnight Commander (`mc`) | `4.8.24` | Trình quản lý tệp |
-| | xterm (uxterm) | `3.5.3` | Terminal |
-| | Arbiter-local | `1.02` | Công cụ chấm bài tự động bản độc lập (single-machine) |
+| Danh mục                             | Phần mềm hoặc mô-đun      | Phiên bản          | Ghi chú                                                                                        |
+| :----------------------------------- | :------------------------ | :----------------- | :--------------------------------------------------------------------------------------------- |
+| Hệ thống                             | Nhân Linux                | `5.4.0-42-generic` | 64-bit x86 (AMD64)                                                                             |
+| Môi trường ngôn ngữ                  | GCC (`gcc` và `g++`)      | `9.3.0`            | Trình biên dịch C và C++                                                                       |
+|                                      | FPC                       | `3.0.4`            | Trình biên dịch Pascal (Lưu ý: Từ năm 2022, chuỗi kỳ thi NOI không còn hỗ trợ ngôn ngữ Pascal) |
+|                                      | Python 2                  | `2.7`              | Ngôn ngữ không dùng trong thi đấu                                                              |
+|                                      | Python 3                  | `3.8`              | Ngôn ngữ không dùng trong thi đấu                                                              |
+| Công cụ gỡ lỗi                       | GDB                       | `9.1`              |                                                                                                |
+|                                      | DDD                       | `3.3.12`           | Giao diện đồ họa (GUI) cho GDB                                                                 |
+| Môi trường phát triển tích hợp (IDE) | Code::Blocks              | `20.03`            | IDE cho C/C++                                                                                  |
+|                                      | Lazarus                   | `2.0.6`            | IDE cho Pascal                                                                                 |
+|                                      | Geany                     | `1.36`             | IDE (nhẹ) cho C/C++/Pascal                                                                     |
+| Trình soạn thảo văn bản              | Visual Studio Code        | `1.54.3`           |                                                                                                |
+|                                      | GNU Emacs                 | `26.3`             |                                                                                                |
+|                                      | gedit                     | `3.36.2`           |                                                                                                |
+|                                      | Vim                       | `8.1`              |                                                                                                |
+|                                      | Joe                       | `4.6`              |                                                                                                |
+|                                      | nano                      | `4.8`              |                                                                                                |
+|                                      | Sublime Text              | `3.2.2`            |                                                                                                |
+| Phần mềm khác                        | Firefox                   | `79.0`             | Trình duyệt                                                                                    |
+|                                      | Midnight Commander (`mc`) | `4.8.24`           | Trình quản lý tệp                                                                              |
+|                                      | xterm (uxterm)            | `3.5.3`            | Terminal                                                                                       |
+|                                      | Arbiter-local             | `1.02`             | Công cụ chấm bài tự động bản độc lập (single-machine)                                          |
 
 Môi trường phòng thi và môi trường thông thường sẽ có hàng loạt điểm khác biệt:
 
@@ -262,7 +262,7 @@ Có thể kiểm tra bằng lệnh `man help`.
 # apt install -y build-essential vim ddd gdb fpc emacs gedit anjuta lazarus
 ```
 
-Để cài đặt GUIDE, vui lòng tham khảo [Cài đặt GUIDE trên Debian hoặc Ubuntu](./editor/guide.md#在-debian-或-ubuntu-安装).
+Để cài đặt GUIDE, vui lòng tham khảo [Cài đặt GUIDE trên Debian hoặc Ubuntu](./editor/guide.md#cài-đặt-trên-debian-hoặc-ubuntu).
 
 Những gì được cài đặt ở đây là môi trường cơ bản + môi trường theo yêu cầu chính thức của NOI; nếu cần, bạn có thể dùng `sudo apt install <tên chương trình>` để cài đặt các gói phần mềm khác.
 Nếu muốn cài đặt các phiên bản khác, bạn có thể tham khảo [Sổ tay quản lý gói](https://www.debian.org/doc/manuals/debian-reference/ch02.zh-cn.html) chính thức của Debian.

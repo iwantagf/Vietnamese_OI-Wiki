@@ -119,7 +119,7 @@ Dễ thấy, đồ thị con cảm sinh của một đồ thị chỉ được q
 
 Nếu $H \subseteq G$ thỏa mãn $V' = V$, ta gọi $H$ là **đồ thị con bao trùm (spanning subgraph)** của $G$.
 
-Hiển nhiên, $G$ là đồ thị con, đồ thị con bao trùm, đồ thị con cảm sinh của chính nó; [đồ thị không cạnh](#特殊的图) là đồ thị con bao trùm của $G$. Đồ thị gốc $G$ và đồ thị không cạnh đều là các đồ thị con tầm thường của $G$.
+Hiển nhiên, $G$ là đồ thị con, đồ thị con bao trùm, đồ thị con cảm sinh của chính nó; [đồ thị không cạnh](#các-đồ-thị-đặc-biệt) là đồ thị con bao trùm của $G$. Đồ thị gốc $G$ và đồ thị không cạnh đều là các đồ thị con tầm thường của $G$.
 
 Nếu một đồ thị con bao trùm $F$ của đồ thị vô hướng $G$ là đồ thị $k$-chính quy, ta gọi $F$ là một **$k$-nhân tử ($k$-factor)** của $G$.
 

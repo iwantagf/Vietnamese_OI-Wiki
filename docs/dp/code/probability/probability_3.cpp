@@ -25,7 +25,8 @@ int main() {
   }
 
   for (int k = 1; k <= v; k++)
-    for (int i = 1; i <= v; i++)  // Phần trước đó, thực hiện chuyển trạng thái theo lời giải ở trên
+    for (int i = 1; i <= v; i++)  // Phần trước đó, thực hiện chuyển trạng thái
+                                  // theo lời giải ở trên
       for (int j = 1; j < i; j++)
         if (f[i][k] + f[k][j] < f[i][j]) f[i][j] = f[j][i] = f[i][k] + f[k][j];
 

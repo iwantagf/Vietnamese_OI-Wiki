@@ -11,7 +11,8 @@ struct Node {
 
 bool operator<(Node p, Node q) { return p.f > q.f; }
 
-int f(int t, int v) {  // Tính giá trị lớn nhất của các vật phẩm còn lại với thời gian hiện tại
+int f(int t, int v) {  // Tính giá trị lớn nhất của các vật phẩm còn lại với
+                       // thời gian hiện tại
   int tot = 0;
   for (int i = 1; t + i <= n; i++)
     if (v >= node[t + i].a) {
@@ -24,9 +25,12 @@ int f(int t, int v) {  // Tính giá trị lớn nhất của các vật phẩm 
 
 void work(int t, int p, int v) {
   ans = max(ans, v);
-  if (t > n) return;                         // Điều kiện biên: chỉ có n loại vật phẩm
-  if (f(t, p) + v > ans) work(t + 1, p, v);  // Cắt tỉa tối ưu (Optimality pruning)
-  if (node[t].a <= p) work(t + 1, p - node[t].a, v + node[t].b);  // Cắt tỉa khả thi (Feasibility pruning)
+  if (t > n) return;  // Điều kiện biên: chỉ có n loại vật phẩm
+  if (f(t, p) + v > ans)
+    work(t + 1, p, v);  // Cắt tỉa tối ưu (Optimality pruning)
+  if (node[t].a <= p)
+    work(t + 1, p - node[t].a,
+         v + node[t].b);  // Cắt tỉa khả thi (Feasibility pruning)
 }
 
 int main() {
@@ -34,7 +38,8 @@ int main() {
   cin >> m >> n;
   for (int i = 1; i <= n; i++) {
     cin >> node[i].a >> node[i].b;
-    node[i].f = 1.0 * node[i].b / node[i].a;  // f là tỷ lệ giá trị trên thời gian
+    node[i].f =
+        1.0 * node[i].b / node[i].a;  // f là tỷ lệ giá trị trên thời gian
   }
   sort(node + 1, node + n + 1);  // Sắp xếp theo tỷ lệ giá trị trên thời gian
   work(1, m, 0);

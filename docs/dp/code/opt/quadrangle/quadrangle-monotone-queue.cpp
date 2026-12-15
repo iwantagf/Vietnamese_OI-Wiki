@@ -14,7 +14,7 @@ constexpr val_t inf = 1e18;
 val_t w(int j, int i);  // Hàm chi phí
 val_t f[N];             // Giá trị tối ưu
 int opt[N];             // Quyết định tối ưu nhỏ nhất
-int lt[N], rt[N];       // Đoạn bài toán [l_j,r_j] mà quyết định j có thể giải quyết
+int lt[N], rt[N];  // Đoạn bài toán [l_j,r_j] mà quyết định j có thể giải quyết
 
 // Giải bài toán trên toàn bộ đoạn [1,n]
 void solve(int n) {

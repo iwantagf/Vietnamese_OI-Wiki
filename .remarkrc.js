@@ -7,7 +7,9 @@ export default {
     listItemIndent: "tab"
   },
   plugins: [
-    "remark-copywriting-correct",
+    // remark-copywriting-correct and remark-math-space are left out: their Chinese spacing rules
+    // treat Vietnamese letters as CJK and delete or pile up spaces around inline math
+    // ("số $x$" -> "số$x$", "**a** $S$" -> "**a**   $S$").
     "remark-preset-lint-markdown-style-guide",
     "remark-lint-no-duplicate-headings-in-section",
     ["remark-lint-no-duplicate-headings", false],
@@ -20,7 +22,6 @@ export default {
     ["remark-gfm", { stringLength: stringWidth }],
     ["remark-details", { normalize: true }],
     "remark-math",
-    "remark-math-space",
     "remark-lint-final-newline",
     "remark-tabbed",
     "remark-lint-no-tabs",

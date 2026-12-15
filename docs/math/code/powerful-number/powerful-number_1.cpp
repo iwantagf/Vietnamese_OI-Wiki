@@ -71,7 +71,8 @@ void sieve(int n) {
   for (int i = 1; i <= n; ++i) g[i] = mul(i, phi[i]);
 
   sg[0] = 0;
-  for (int i = 1; i <= n; ++i) sg[i] = add(sg[i - 1], g[i]);  // Tổng tiền tố của hàm g
+  for (int i = 1; i <= n; ++i)
+    sg[i] = add(sg[i - 1], g[i]);  // Tổng tiền tố của hàm g
 }
 
 int inv2, inv6;

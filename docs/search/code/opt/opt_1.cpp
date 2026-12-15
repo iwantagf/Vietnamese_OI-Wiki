@@ -1,13 +1,14 @@
 #include <iostream>
 constexpr int N = 16;
 int is_working[N] = {0};  // Công việc đã được phân công hay chưa
-int tm[N][N];             // Thời gian cần thiết để hoàn thành một công việc
+int tm[N][N];  // Thời gian cần thiết để hoàn thành một công việc
 int cost_time_total_min;  // Tổng thời gian nhỏ nhất để hoàn thành n công việc
 
 // i là người thứ mấy, count là tổng chi phí thời gian công việc
 void work(int i, int count, int n) {
-  // Nếu i vượt quá số lượng công việc tối đa có thể phân công, tức là đã phân công xong,
-  // và count nhỏ hơn cost_time_total_min hiện tại, thì cập nhật giá trị cost_time_total_min
+  // Nếu i vượt quá số lượng công việc tối đa có thể phân công, tức là đã phân
+  // công xong, và count nhỏ hơn cost_time_total_min hiện tại, thì cập nhật giá
+  // trị cost_time_total_min
   if (i > n && count < cost_time_total_min) {
     cost_time_total_min = count;
     return;
@@ -22,8 +23,8 @@ void work(int i, int count, int n) {
         is_working[j] = 1;
         // Giao công việc tiếp theo cho người thứ i + 1
         work(i + 1, count + tm[i][j], n);
-        // Sau khi hoàn thành một nhánh đệ quy, quay lui về người trước đó để phân công lại công việc này
-        // Đặt lại is_working[j] về 0
+        // Sau khi hoàn thành một nhánh đệ quy, quay lui về người trước đó để
+        // phân công lại công việc này Đặt lại is_working[j] về 0
         is_working[j] = 0;
       }
     }

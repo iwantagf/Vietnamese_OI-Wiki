@@ -2,23 +2,23 @@ author: ChungZH, billchenchina, Chrogeek, Early0v0, ethan-enhe, HeRaNO, hsfzLZH1
 
 ## Giới thiệu
 
-Như chúng ta đã biết, Cây phân đoạn (Segment Tree) có thể hỗ trợ truy vấn nhanh tổng hợp thông tin trên một đoạn, chẳng hạn như tổng đoạn con lớn nhất, tổng đoạn, tích liên tiếp các ma trận trên đoạn, v.v.
+Như chúng ta đã biết, Segment Tree có thể hỗ trợ truy vấn nhanh tổng hợp thông tin trên một đoạn, chẳng hạn như tổng đoạn con lớn nhất, tổng đoạn, tích liên tiếp các ma trận trên đoạn, v.v.
 
-Tuy nhiên, có một vấn đề là các truy vấn đoạn trên Cây phân đoạn thông thường có thể vẫn hơi chậm trong mắt một số người ra đề khắt khe.
+Tuy nhiên, có một vấn đề là các truy vấn đoạn trên Segment Tree thông thường có thể vẫn hơi chậm trong mắt một số người ra đề khắt khe.
 
-Việc dựng Cây phân đoạn cần $O(n)$ lần gộp, mỗi lần truy vấn đoạn cần $O(\log{n})$ lần gộp. Khi truy vấn tổng đoạn thì vẫn có thể chấp nhận được, nhưng với phép nhân ma trận trên đoạn, một lần gộp (tức là một phép nhân ma trận) có độ phức tạp lên tới $O(k^3)$; ngay cả khi chỉ thực hiện $O(\log{n})$ lần gộp, đôi khi thời gian chạy vẫn không thể chấp nhận được.
+Việc dựng Segment Tree cần $O(n)$ lần gộp, mỗi lần truy vấn đoạn cần $O(\log{n})$ lần gộp. Khi truy vấn tổng đoạn thì vẫn có thể chấp nhận được, nhưng với phép nhân ma trận trên đoạn, một lần gộp (tức là một phép nhân ma trận) có độ phức tạp lên tới $O(k^3)$; ngay cả khi chỉ thực hiện $O(\log{n})$ lần gộp, đôi khi thời gian chạy vẫn không thể chấp nhận được.
 
-Cái gọi là «Cây Mèo» (Cat Tree) chính là một loại Cây phân đoạn tĩnh không hỗ trợ cập nhật mà chỉ hỗ trợ truy vấn đoạn nhanh. Phương pháp này chỉ thực sự có giá trị rõ rệt khi số lượng truy vấn lớn ($m=\Omega(n)$).
+Cái gọi là «Cây Mèo» (Cat Tree) chính là một loại Segment Tree tĩnh không hỗ trợ cập nhật mà chỉ hỗ trợ truy vấn đoạn nhanh. Phương pháp này chỉ thực sự có giá trị rõ rệt khi số lượng truy vấn lớn ($m=\Omega(n)$).
 
-Việc xây dựng một Cây phân đoạn tĩnh như vậy cần $O(n\log{n})$ thao tác gộp, nhưng đổi lại mỗi lần truy vấn chỉ cần $O(1)$ thao tác gộp.
+Việc xây dựng một Segment Tree tĩnh như vậy cần $O(n\log{n})$ thao tác gộp, nhưng đổi lại mỗi lần truy vấn chỉ cần $O(1)$ thao tác gộp.
 
 Khi xử lý các thông tin có chi phí gộp đắt đỏ như phép nhân ma trận, sử dụng Cat Tree có thể giảm độ phức tạp mỗi lần truy vấn từ $O(k^3 \log n)$ xuống $O(k^3)$.
 
-Lưu ý rằng, đối với bài toán truy vấn cơ sở tuyến tính (linear basis) trên đoạn tĩnh, mặc dù Cat Tree có thể tối ưu độ phức tạp so với cơ sở tuyến tính trên đoạn cài đặt bằng Cây phân đoạn thông thường, nhưng vẫn có một cách làm tối ưu hơn về cả thời gian lẫn không gian: [Cơ sở tuyến tính tiền tố](../math/linear-algebra/basis.md#拓展前缀线性基). Hơn nữa, Cây phân đoạn thông thường có thể xử lý bài toán cơ sở tuyến tính trên đoạn động, còn đối với truy vấn cơ sở tuyến tính trên đoạn tĩnh, Cat Tree không chỉ cài đặt phức tạp hơn, không phải lời giải tối ưu, mà về mặt chức năng cũng không có gì khác biệt.
+Lưu ý rằng, đối với bài toán truy vấn cơ sở tuyến tính (linear basis) trên đoạn tĩnh, mặc dù Cat Tree có thể tối ưu độ phức tạp so với cơ sở tuyến tính trên đoạn cài đặt bằng Segment Tree thông thường, nhưng vẫn có một cách làm tối ưu hơn về cả thời gian lẫn không gian: [Cơ sở tuyến tính tiền tố](../math/linear-algebra/basis.md#mở-rộng-cơ-sở-tuyến-tính-tiền-tố). Hơn nữa, Segment Tree thông thường có thể xử lý bài toán cơ sở tuyến tính trên đoạn động, còn đối với truy vấn cơ sở tuyến tính trên đoạn tĩnh, Cat Tree không chỉ cài đặt phức tạp hơn, không phải lời giải tối ưu, mà về mặt chức năng cũng không có gì khác biệt.
 
 ## Nguyên lý
 
-Khi truy vấn tổng hợp thông tin của đoạn $[l,r]$, ta tìm LCA của nút đại diện cho $[l,l]$ và nút đại diện cho $[r,r]$ trên Cây phân đoạn. Giả sử đoạn mà nút $p$ này đại diện là $[L,R]$, ta sẽ phát hiện ra một số tính chất rất thú vị:
+Khi truy vấn tổng hợp thông tin của đoạn $[l,r]$, ta tìm LCA của nút đại diện cho $[l,l]$ và nút đại diện cho $[r,r]$ trên Segment Tree. Giả sử đoạn mà nút $p$ này đại diện là $[L,R]$, ta sẽ phát hiện ra một số tính chất rất thú vị:
 
 1.  Đoạn $[L,R]$ chắc chắn chứa đoạn $[l,r]$. Điều này hiển nhiên vì nó vừa là tổ tiên của $l$ vừa là tổ tiên của $r$.
 
@@ -28,9 +28,9 @@ Tận dụng hai tính chất này, độ phức tạp truy vấn có thể gi�
 
 ## Cài đặt
 
-Cụ thể, khi dựng cây, đối với một nút trên Cây phân đoạn, giả sử đoạn mà nó đại diện là $(l,r]$.
+Cụ thể, khi dựng cây, đối với một nút trên Segment Tree, giả sử đoạn mà nó đại diện là $(l,r]$.
 
-Khác với Cây phân đoạn truyền thống chỉ lưu tổng của $(l,r]$ tại nút này, chúng ta lưu thêm ở nút này mảng tổng hậu tố (suffix sum) của $(l,\mathit{mid}]$ và mảng tổng tiền tố (prefix sum) của $(\mathit{mid},r]$.
+Khác với Segment Tree truyền thống chỉ lưu tổng của $(l,r]$ tại nút này, chúng ta lưu thêm ở nút này mảng tổng hậu tố (suffix sum) của $(l,\mathit{mid}]$ và mảng tổng tiền tố (prefix sum) của $(\mathit{mid},r]$.
 
 Như vậy độ phức tạp dựng cây là $T(n)=2T(n/2)+O(n)=O(n\log{n})$, tương tự độ phức tạp không gian cũng tăng từ $O(n)$ ban đầu lên thành $O(n\log{n})$.
 
@@ -46,13 +46,13 @@ Và quá trình này chỉ cần $O(1)$ thao tác gộp!
 
 Nhưng hình như chúng ta đã bỏ sót điều gì đó?
 
-Độ phức tạp tìm LCA dường như vẫn chưa phải là $O(1)$: tìm trực tiếp (brute force) mất $O(\log{n})$, dùng nâng nhị phân (Binary Lifting) mất $O(\log{\log{n}})$, còn chuyển sang Sparse Table thì chi phí lại quá lớn……
+Độ phức tạp tìm LCA dường như vẫn chưa phải là $O(1)$: tìm trực tiếp (brute force) mất $O(\log{n})$, dùng Binary Lifting mất $O(\log{\log{n}})$, còn chuyển sang Sparse Table thì chi phí lại quá lớn……
 
 ## Dựng cây dạng đống (Heap-style)
 
-Cụ thể, chúng ta đệm thêm phần tử để độ dài dãy thành một lũy thừa nguyên của $2$, sau đó dựng Cây phân đoạn.
+Cụ thể, chúng ta đệm thêm phần tử để độ dài dãy thành một lũy thừa nguyên của $2$, sau đó dựng Segment Tree.
 
-Lúc này ta nhận thấy chỉ số LCA của hai nút trên Cây phân đoạn chính là tiền tố chung dài nhất (LCP) trong biểu diễn nhị phân của chỉ số hai nút đó.
+Lúc này ta nhận thấy chỉ số LCA của hai nút trên Segment Tree chính là tiền tố chung dài nhất (LCP) trong biểu diễn nhị phân của chỉ số hai nút đó.
 
 Suy nghĩ một chút sẽ thấy trong hệ nhị phân của $x$ và $y$, `lcp(x,y)=x>>digits[x^y]`. (Trong đó `digits[x]` biểu thị số chữ số của $x$ trong hệ nhị phân, tức là $\lfloor \log_2 x \rfloor+1$.)
 

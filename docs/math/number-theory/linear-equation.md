@@ -12,7 +12,7 @@ $$
 
 Để giải phương trình đồng dư tuyến tính, ta cần tìm tất cả các nghiệm $x$ trong đoạn $[0,n-1]$. Tất nhiên, khi cộng hoặc trừ chúng với một bội bất kỳ của $n$, kết quả vẫn là nghiệm của phương trình. Theo modulo $n$, đây chính là toàn bộ các nghiệm của phương trình đó.
 
-Phần tiếp theo của bài viết sẽ giới thiệu hai hướng tiếp cận để giải phương trình đồng dư tuyến tính, lần lượt sử dụng nghịch đảo modulo và phương trình Diophantine (phương trình nghiệm nguyên). Trong trường hợp tổng quát, việc tìm nghịch đảo modulo và giải phương trình nghiệm nguyên đều cần sử dụng [Thuật toán Euclid mở rộng](./gcd.md#扩展欧几里得算法), do đó hai hướng tiếp cận này thực chất là nhất quán với nhau.
+Phần tiếp theo của bài viết sẽ giới thiệu hai hướng tiếp cận để giải phương trình đồng dư tuyến tính, lần lượt sử dụng nghịch đảo modulo và phương trình Diophantine (phương trình nghiệm nguyên). Trong trường hợp tổng quát, việc tìm nghịch đảo modulo và giải phương trình nghiệm nguyên đều cần sử dụng [Thuật toán Euclid mở rộng](./gcd.md#thuật-toán-euclid-mở-rộng), do đó hai hướng tiếp cận này thực chất là nhất quán với nhau.
 
 ## Giải bằng nghịch đảo modulo
 
@@ -50,7 +50,7 @@ Tổng kết cả hai trường hợp, **số lượng nghiệm** của phương
 
 ## Giải bằng phương trình Diophantine
 
-Phương trình đồng dư tuyến tính tương đương với [phương trình Diophantine tuyến tính hai ẩn](./bezouts.md#两个变量的情形) theo $x,y$:
+Phương trình đồng dư tuyến tính tương đương với [phương trình Diophantine tuyến tính hai ẩn](./bezouts.md#trường-hợp-hai-biến) theo $x,y$:
 
 $$
 ax + ny = b.

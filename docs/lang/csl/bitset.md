@@ -48,7 +48,7 @@ std::bitset<1000> bs;  // a bitset with 1000 bits
 
 -   `bitset()`: mọi bit đều là `false`.
 -   `bitset(unsigned long val)`: thiết lập thành dạng nhị phân của `val`.
--   `bitset(const string& str)`: thiết lập thành xâu $01$ `str`.
+-   `bitset(const string& str)`: thiết lập thành string $01$ `str`.
 
 ### Toán tử
 
@@ -78,7 +78,7 @@ Ngoài ra, `bitset` còn hỗ trợ luồng nhập xuất (stream IO) của C++,
     2.  `reset(pos)`: đặt một bit nào đó thành `false`. Tương đương với `set(pos, false)`.
 -   1.  `flip()`: đảo ngược từng bit. ($0\leftrightarrow1$, tương đương với việc XOR với một `bitset` toàn bit $1$)
     2.  `flip(pos)`: đảo ngược một bit nào đó.
--   `to_string()`: trả về biểu diễn dạng xâu ký tự sau khi chuyển đổi.
+-   `to_string()`: trả về biểu diễn dạng string sau khi chuyển đổi.
 -   `to_ulong()`: trả về biểu diễn dạng `unsigned long` sau khi chuyển đổi (`long` trên hệ thống NT và POSIX 32-bit giống với `int`, trên hệ thống POSIX 64-bit giống với `long long`).
 -   `to_ullong()`: (từ **C++11** trở đi) trả về biểu diễn dạng `unsigned long long` sau khi chuyển đổi.
 
@@ -353,24 +353,24 @@ Về phần tiền xử lý, tiền xử lý $O(v\sqrt v)$ hoặc $O(v^2)$ khá 
 
 ### Kết hợp với sàng Eratosthenes
 
-Hiệu suất đọc ghi liên tiếp cao của `bitset` khiến nó rất thích hợp để kết hợp với [Sàng Eratosthenes](../../math/number-theory/sieve.md#埃拉托斯特尼筛法) để lập bảng số nguyên tố.
+Hiệu suất đọc ghi liên tiếp cao của `bitset` khiến nó rất thích hợp để kết hợp với [Sàng Eratosthenes](../../math/number-theory/sieve.md#sàng-eratosthenes) để lập bảng số nguyên tố.
 
 Cách dùng cũng rất đơn giản, chỉ cần thay thế mảng boolean trong sàng Eratosthenes bằng `bitset`.
 
 ??? note "Kiểm tra tốc độ"
     Sử dụng [Quick C++ Benchmarks](https://quick-bench.com) để kiểm tra, trình biên dịch sử dụng `GCC 13.2`, tham số biên dịch là `-std=c++20 -O2`.
     
-    | Thuật toán                                                                | Tên hàm                  |
-    | ------------------------------------------------------------------------- | ------------------------ |
-    | Sàng Eratosthenes + mảng bool kiểu C, không lưu các số nguyên tố đã sàng  | `Eratosthenes_CArray`    |
-    | Sàng Eratosthenes + `vector<bool>`, không lưu các số nguyên tố đã sàng    | `Eratosthenes_vector`    |
-    | Sàng Eratosthenes + `bitset`, không lưu các số nguyên tố đã sàng          | `Eratosthenes_bitset`    |
-    | Sàng Eratosthenes + mảng bool kiểu C, có lưu các số nguyên tố đã sàng     | `Eratosthenes_CArray_sp` |
-    | Sàng Eratosthenes + `vector<bool>`, có lưu các số nguyên tố đã sàng       | `Eratosthenes_vector_sp` |
-    | Sàng Eratosthenes + `bitset`, có lưu các số nguyên tố đã sàng             | `Eratosthenes_bitset_sp` |
-    | Sàng Euler + mảng bool kiểu C                                             | `Euler_CArray`           |
-    | Sàng Euler + `vector<bool>`                                               | `Euler_vector`           |
-    | Sàng Euler + `bitset`                                                     | `Euler_bitset`           |
+    | Thuật toán                                                               | Tên hàm                  |
+    | ------------------------------------------------------------------------ | ------------------------ |
+    | Sàng Eratosthenes + mảng bool kiểu C, không lưu các số nguyên tố đã sàng | `Eratosthenes_CArray`    |
+    | Sàng Eratosthenes + `vector<bool>`, không lưu các số nguyên tố đã sàng   | `Eratosthenes_vector`    |
+    | Sàng Eratosthenes + `bitset`, không lưu các số nguyên tố đã sàng         | `Eratosthenes_bitset`    |
+    | Sàng Eratosthenes + mảng bool kiểu C, có lưu các số nguyên tố đã sàng    | `Eratosthenes_CArray_sp` |
+    | Sàng Eratosthenes + `vector<bool>`, có lưu các số nguyên tố đã sàng      | `Eratosthenes_vector_sp` |
+    | Sàng Eratosthenes + `bitset`, có lưu các số nguyên tố đã sàng            | `Eratosthenes_bitset_sp` |
+    | Sàng Euler + mảng bool kiểu C                                            | `Euler_CArray`           |
+    | Sàng Euler + `vector<bool>`                                              | `Euler_vector`           |
+    | Sàng Euler + `bitset`                                                    | `Euler_bitset`           |
     
     -   Khi sàng Eratosthenes **có lưu** các số nguyên tố đã sàng:
     

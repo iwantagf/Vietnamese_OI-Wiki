@@ -124,7 +124,7 @@ $$
 f^{-1}_0=\dfrac{1}{f_0},f^{-1}_n=\dfrac{-1}{f_0}\sum_{k=0}^{n-1}f^{-1}_kf_{n-k}
 $$
 
-Tính trực tiếp $n$ số hạng đầu bằng công thức truy hồi mất $O(n^2)$; [Áp dụng FFT](./elementary-func.md#多项式求逆) có thể thu được thuật toán $O(n\log n)$.
+Tính trực tiếp $n$ số hạng đầu bằng công thức truy hồi mất $O(n^2)$; [Áp dụng FFT](./elementary-func.md#nghịch-đảo-đa-thức) có thể thu được thuật toán $O(n\log n)$.
 
 ???+ note "Ghi chú"
     Dễ thấy rằng nghịch đảo của $f(x)$ chính là khai triển Maclaurin vô hạn hạng của $\frac{1}{f(x)}$ (khai triển Taylor vô hạn hạng tại $x=0$).
@@ -397,7 +397,7 @@ trong đó $k_n(x)$ được gọi là hàm nhân (kernel function). Các hàm n
 
 1.  Hàm sinh thường: $k_n(x)=x^n$.
 2.  Hàm sinh mũ: $k_n(x)=\dfrac{x^n}{n!}$.
-3.  [Hàm sinh Dirichlet](../number-theory/dirichlet.md#dirichlet-生成函数): $k_n(x)=\dfrac{1}{n^x}$.
+3.  [Hàm sinh Dirichlet](../number-theory/dirichlet.md#hàm-sinh-dirichlet): $k_n(x)=\dfrac{1}{n^x}$.
 
 ## Tài liệu tham khảo và đọc thêm
 

@@ -28,9 +28,10 @@ Code tham khảo:
     int merge(int x, int y) {
       if (!x || !y) return x | y;  // Nếu một heap rỗng thì trả về heap còn lại
       if (t[x].val > t[y].val) swap(x, y);  // Chọn nút có giá trị nhỏ hơn làm gốc
-      t[x].rs = merge(t[x].rs, y);          // Đệ quy hợp nhất con phải với heap còn lại
+      t[x].rs = merge(t[x].rs, y);  // Đệ quy hợp nhất con phải với heap còn lại
       if (t[t[x].rs].d > t[t[x].ls].d)
-        swap(t[x].ls, t[x].rs);   // Nếu không thỏa mãn tính chất thiên lệch trái thì đổi chỗ hai con
+        swap(t[x].ls, t[x].rs);  // Nếu không thỏa mãn tính chất thiên lệch trái thì
+                                 // đổi chỗ hai con
       t[x].d = t[t[x].rs].d + 1;  // Cập nhật dist
       return x;
     }
@@ -77,7 +78,8 @@ Trước tiên hợp nhất con trái và con phải, sau đó cập nhật $\ma
     ```cpp
     int& rs(int x) { return t[x].ch[t[t[x].ch[1]].d < t[t[x].ch[0]].d]; }
     
-    // Có pushup rồi, chỉ cần merge trực tiếp hai con trái phải là xóa được nút và giữ nguyên tính chất thiên lệch trái
+    // Có pushup rồi, chỉ cần merge trực tiếp hai con trái phải là xóa được nút và
+    // giữ nguyên tính chất thiên lệch trái
     int merge(int x, int y) {
       if (!x || !y) return x | y;
       if (t[x].val < t[y].val) swap(x, y);
@@ -191,7 +193,7 @@ Cần lưu ý rằng:
 
 [「JLOI2015」城池攻占](https://loj.ac/problem/2107)
 
-Dạng bài này thường là mỗi nút duy trì một heap, hợp nhất với các con, rồi tùy theo yêu cầu đề bài mà đẩy ra, sửa đổi, tính đáp án, khá giống với các bài tập dùng hợp nhất cây phân đoạn (Segment Tree Merging).
+Dạng bài này thường là mỗi nút duy trì một heap, hợp nhất với các con, rồi tùy theo yêu cầu đề bài mà đẩy ra, sửa đổi, tính đáp án, khá giống với các bài tập dùng hợp nhất Segment Tree (Segment Tree Merging).
 
 ??? note "Mã nguồn tham khảo bài Công chiếm thành trì"
     ```cpp

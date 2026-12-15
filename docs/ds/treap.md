@@ -142,7 +142,7 @@ struct Node {
   Node *ch[2];  // Địa chỉ hai nút con
   int val, rank;
   int rep_cnt;  // Số lần xuất hiện lặp lại của giá trị (val) hiện tại
-  int siz;      // Kích thước cây con có gốc là nút hiện tại
+  int siz;  // Kích thước cây con có gốc là nút hiện tại
 
   Node(int val) : val(val), rep_cnt(1), siz(1) {
     ch[0] = ch[1] = nullptr;
@@ -178,7 +178,8 @@ Thao tác xoay trái và xoay phải là đối nghịch nhau, như hình dướ
 enum rot_type { LF = 1, RT = 0 };
 
 void _rotate(Node *&cur,
-             rot_type dir) {  // Tham số dir đại diện hướng xoay: 0 là xoay phải, 1 là xoay trái
+             rot_type dir) {  // Tham số dir đại diện hướng xoay: 0 là xoay
+                              // phải, 1 là xoay trái
   // Lưu ý cur truyền vào là tham chiếu tới con trỏ, tức là khi sửa cur này
   // thì biến bên ngoài cũng đổi theo; nếu cur này là nút con của cây khác,
   // khi tìm theo ch cũng sẽ trỏ tới đây
@@ -198,7 +199,8 @@ void _rotate(Node *&cur,
   cur->ch[dir] = tmp->ch[!dir];    // Cho con phải của A thành D
   tmp->ch[!dir] = cur;             // Cho con trái của C thành A
   cur->upd_siz(), tmp->upd_siz();  // Cập nhật thông tin kích thước
-  cur = tmp;  // Cuối cùng gán biến lưu tạm cây C vào nút gốc hiện tại (lưu ý cur là tham chiếu)
+  cur = tmp;  // Cuối cùng gán biến lưu tạm cây C vào nút gốc hiện tại (lưu ý
+              // cur là tham chiếu)
 }
 ```
 
@@ -217,12 +219,15 @@ void _insert(Node *&cur, int val) {
     cur->rep_cnt++;
     cur->siz++;
   } else if (val < cur->val) {
-    // Duy trì tính chất cây tìm kiếm: val nhỏ hơn nút hiện tại thì chèn sang trái, và ngược lại
+    // Duy trì tính chất cây tìm kiếm: val nhỏ hơn nút hiện tại thì chèn sang
+    // trái, và ngược lại
     _insert(cur->ch[0], val);
     if (cur->ch[0]->rank < cur->rank) {
       // Trong Min-Heap, độ ưu tiên của nút phía trên chắc chắn phải nhỏ hơn
-      // Vì nút con trái mới chèn nhỏ hơn nút cha, giờ cần đưa nút con trái lên làm nút cha
-      _rotate(cur, RT);  // Lưu ý tính chất xoay ở trên: muốn xoay nút con trái lên thì cần xoay phải
+      // Vì nút con trái mới chèn nhỏ hơn nút cha, giờ cần đưa nút con trái lên
+      // làm nút cha
+      _rotate(cur, RT);  // Lưu ý tính chất xoay ở trên: muốn xoay nút con trái
+                         // lên thì cần xoay phải
     }
     cur->upd_siz();  // Sau khi chèn kích thước sẽ thay đổi, cần cập nhật
   } else {
@@ -257,7 +262,8 @@ void _del(Node *&cur, int val) {
     uint8_t state = 0;
     state |= (cur->ch[0] != nullptr);
     state |= ((cur->ch[1] != nullptr) << 1);
-    // 00 không có con nào, 01 có trái không phải, 10 không trái có phải, 11 có cả hai
+    // 00 không có con nào, 01 có trái không phải, 10 không trái có phải, 11 có
+    // cả hai
     Node *tmp = cur;
     switch (state) {
       case 0:
@@ -267,8 +273,8 @@ void _del(Node *&cur, int val) {
         break;
       case 1:  // Có trái không phải
         cur = tmp->ch[0];
-        // Đổi gốc thành con trái, sau đó xóa nút gốc cũ; lưu ý tmp ở đây được sao chép
-        // từ cur, còn cur là tham chiếu
+        // Đổi gốc thành con trái, sau đó xóa nút gốc cũ; lưu ý tmp ở đây được
+        // sao chép từ cur, còn cur là tham chiếu
         delete tmp;
         break;
       case 2:  // Có phải không trái
@@ -279,14 +285,15 @@ void _del(Node *&cur, int val) {
         rot_type dir = cur->ch[0]->rank < cur->ch[1]->rank
                            ? RT
                            : LF;  // dir là nút con có rank nhỏ hơn
-        _rotate(cur, dir);  // Phép xoay ở đây có thể đưa con có độ ưu tiên nhỏ hơn lên trên,
-                            // RT là 0 còn LF là 1, vừa khít ngược lại với chỉ số cây con thực tế
-        _del(
-            cur->ch[!dir],
-            val);  // Sau khi xoay xong nút gốc cũ nằm ở phía hướng xoay, vì vậy cần
-                   // tiếp tục xóa nút gốc cũ này.
-                   // Nếu nút cần xóa nằm ở "tầng trên" của cả cây, ta sẽ liên tục dùng
-                   // thao tác xoay ở đây để đẩy nó xuống tới khi không còn cây con (hoặc chỉ có một), rồi mới xóa nó.
+        _rotate(cur, dir);  // Phép xoay ở đây có thể đưa con có độ ưu tiên nhỏ
+                            // hơn lên trên, RT là 0 còn LF là 1, vừa khít ngược
+                            // lại với chỉ số cây con thực tế
+        _del(cur->ch[!dir],
+             val);  // Sau khi xoay xong nút gốc cũ nằm ở phía hướng xoay, vì
+                    // vậy cần tiếp tục xóa nút gốc cũ này. Nếu nút cần xóa nằm
+                    // ở "tầng trên" của cả cây, ta sẽ liên tục dùng thao tác
+                    // xoay ở đây để đẩy nó xuống tới khi không còn cây con
+                    // (hoặc chỉ có một), rồi mới xóa nó.
         cur->upd_siz();
         // Xóa sẽ làm thay đổi kích thước
         break;
@@ -310,16 +317,19 @@ int _query_rank(Node *cur, int val) {
     if (cur->ch[0] != nullptr)
       return _query_rank(cur->ch[0], val);
     else
-      return 1;  // Nếu cây con trái rỗng, chứng tỏ nhỏ hơn cả nút nhỏ nhất, vậy số này là nhỏ nhất
+      return 1;  // Nếu cây con trái rỗng, chứng tỏ nhỏ hơn cả nút nhỏ nhất, vậy
+                 // số này là nhỏ nhất
   } else {
     if (cur->ch[1] != nullptr)
-      // Nếu giá trị cần tìm lớn hơn nút này, thì cây con trái và bản thân nút này chắc chắn đều nhỏ hơn giá trị cần tìm
-      // Vì vậy phải cộng hai giá trị này, rồi cộng thêm kết quả tìm sang bên phải
-      // (thứ hạng của giá trị val trong cây con có gốc là cây con phải)
+      // Nếu giá trị cần tìm lớn hơn nút này, thì cây con trái và bản thân nút
+      // này chắc chắn đều nhỏ hơn giá trị cần tìm Vì vậy phải cộng hai giá trị
+      // này, rồi cộng thêm kết quả tìm sang bên phải (thứ hạng của giá trị val
+      // trong cây con có gốc là cây con phải)
       return less_siz + cur->rep_cnt + _query_rank(cur->ch[1], val);
     else
       return cur->siz + 1;
-    // Nếu không có cây con phải thì trả về kích thước cả cây + 1, tương đương less_siz + cur->rep_cnt + 1
+    // Nếu không có cây con phải thì trả về kích thước cả cây + 1, tương đương
+    // less_siz + cur->rep_cnt + 1
   }
 }
 ```
@@ -330,9 +340,9 @@ int _query_rank(Node *cur, int val) {
 
 Dưới đây là bảng phương pháp phán đoán:
 
-| Cây con trái               | Nút gốc / Nút hiện tại                                                      | Cây con phải                               |
-| -------------------------- | --------------------------------------------------------------------------- | ------------------------------------------ |
-| Thứ hạng ≤ kích thước trái | Thứ hạng > kích thước trái, và ≤ kích thước trái + số lần lặp của nút gốc   | Thứ hạng > kích thước trái + số lần lặp của nút gốc |
+| Cây con trái               | Nút gốc / Nút hiện tại                                                    | Cây con phải                                        |
+| -------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------- |
+| Thứ hạng ≤ kích thước trái | Thứ hạng > kích thước trái, và ≤ kích thước trái + số lần lặp của nút gốc | Thứ hạng > kích thước trái + số lần lặp của nút gốc |
 
 Lưu ý, khi đệ quy sang cây con phải cần điều chỉnh lại `rank` ban đầu. Khi đệ quy, việc đó tương đương với đi tìm giá trị có thứ hạng này trong cây con phải; để chuyển đổi thứ hạng sang dựa trên cây con phải, ta cần lấy `rank` ban đầu trừ đi kích thước cây con trái và số lần lặp của nút gốc.
 
@@ -358,7 +368,8 @@ int _query_val(Node *cur, int rank) {
   else if (rank <= less_siz + cur->rep_cnt)
     return cur->val;
   else
-    return _query_val(cur->ch[1], rank - less_siz - cur->rep_cnt);  // Xem giải thích ở trên
+    return _query_val(cur->ch[1],
+                      rank - less_siz - cur->rep_cnt);  // Xem giải thích ở trên
 }
 ```
 
@@ -376,10 +387,12 @@ int _query_prev(Node *cur, int val) {
   } else {
     // Chỉ khi vào được nhánh else này mới cập nhật giá trị q_prev_tmp
     q_prev_tmp = cur->val;
-    // Nút hiện tại đã nhỏ hơn val, nhưng chưa chắc có phải lớn nhất không, nên phải sang cây con phải tìm tiếp
+    // Nút hiện tại đã nhỏ hơn val, nhưng chưa chắc có phải lớn nhất không, nên
+    // phải sang cây con phải tìm tiếp
     if (cur->ch[1] != nullptr) _query_prev(cur->ch[1], val);
     // Các lần đệ quy tiếp theo có thể không làm thay đổi q_prev_tmp nữa,
-    // vậy cứ trả về giá trị này; tóm lại giá trị trả về chính là cur->val ở lần cuối cùng vào nhánh else này
+    // vậy cứ trả về giá trị này; tóm lại giá trị trả về chính là cur->val ở lần
+    // cuối cùng vào nhánh else này
     return q_prev_tmp;
   }
   return NIL;
@@ -405,12 +418,12 @@ int _query_nex(Node *cur, int val) {
 
 ## Treap không xoay
 
-Cách thức thao tác của Treap không xoay giúp nó hỗ trợ tự nhiên các đặc tính như duy trì dãy số, tính chất bền bỉ (persistent), v.v.
+Cách thức thao tác của Treap không xoay giúp nó hỗ trợ tự nhiên các đặc tính như duy trì dãy số, tính persistent, v.v.
 
 **Treap không xoay** còn gọi là Treap tách-gộp (split-merge Treap). Nó chỉ có hai thao tác cốt lõi, đó là **tách (split)** và **gộp (merge)**. Thông qua hai thao tác này, trong nhiều trường hợp ta có thể cài đặt các thao tác khác thuận tiện hơn so với Treap xoay. Dưới đây sẽ giới thiệu lần lượt hai thao tác này.
 
 ???+ note "Chú thích"
-    Khi giảng về Treap không xoay, cần nhắc đến **FHQ-Treap** (bởi Phạm Hạo Cường - Fan Haoqiang), tức là Treap không xoay có thể bền bỉ và hỗ trợ thao tác đoạn. Để biết thêm nội dung, vui lòng tham khảo slide *"Phạm Hạo Cường bàn về cấu trúc dữ liệu"*.
+    Khi giảng về Treap không xoay, cần nhắc đến **FHQ-Treap** (bởi Phạm Hạo Cường - Fan Haoqiang), tức là Treap không xoay có thể persistent và hỗ trợ thao tác đoạn. Để biết thêm nội dung, vui lòng tham khảo slide *"Phạm Hạo Cường bàn về cấu trúc dữ liệu"*.
 
 ### Tách (split)
 
@@ -434,8 +447,9 @@ pair<Node *, Node *> split(Node *cur, int key) {
     auto temp = split(cur->ch[1], key);
     // Nhưng nó có thể có một phần cây con phải cũng nhỏ hơn hoặc bằng key
     cur->ch[1] = temp.first;
-    // Ta lấy phần nhỏ hơn hoặc bằng key đó ra làm cây con phải của cur, như vậy toàn bộ cur đều <= key
-    // Phần cây con phải còn lại trở thành Treap thứ hai sau khi tách
+    // Ta lấy phần nhỏ hơn hoặc bằng key đó ra làm cây con phải của cur, như vậy
+    // toàn bộ cur đều <= key Phần cây con phải còn lại trở thành Treap thứ hai
+    // sau khi tách
     cur->upd_siz();
     // Sau khi tách kích thước cây sẽ thay đổi, cần cập nhật
     return {cur, temp.second};
@@ -469,8 +483,10 @@ tuple<Node *, Node *, Node *> split_by_rk(Node *cur, int rk) {
     // Nút có thứ hạng bằng rk nằm ở cây con trái
     Node *l, *mid, *r;
     tie(l, mid, r) = split_by_rk(cur->ch[0], rk);
-    cur->ch[0] = r;  // Các nút trong Treap thứ ba trả về đều có thứ hạng lớn hơn rk
-    // Sau khi cây con trái của cur được gán bằng r, mọi nút trong cur đều có thứ hạng lớn hơn rk
+    cur->ch[0] =
+        r;  // Các nút trong Treap thứ ba trả về đều có thứ hạng lớn hơn rk
+    // Sau khi cây con trái của cur được gán bằng r, mọi nút trong cur đều có
+    // thứ hạng lớn hơn rk
     cur->upd_siz();
     return {l, mid, cur};
   } else if (rk <= ls_siz + cur->cnt) {
@@ -478,7 +494,8 @@ tuple<Node *, Node *, Node *> split_by_rk(Node *cur, int rk) {
     Node *lt = cur->ch[0];
     Node *rt = cur->ch[1];
     cur->ch[0] = cur->ch[1] = nullptr;
-    // Sau khi tách, Treap thứ hai chỉ có một nút, nên phải đặt các cây con của nó về rỗng
+    // Sau khi tách, Treap thứ hai chỉ có một nút, nên phải đặt các cây con của
+    // nó về rỗng
     return {lt, cur, rt};
   } else {
     // Nút có thứ hạng bằng rk nằm ở cây con phải
@@ -568,7 +585,8 @@ void insert(int val) {
   // Tách cả cây thành hai phần dựa theo giá trị val
   // Lưu ý cách cài đặt split: cây con bằng val nằm ở cây con trái
   auto l_tr = split(temp.first, val - 1);
-  // Cây con trái của l_tr <= val - 1; nếu có nút = val thì chắc chắn nằm ở cây con phải
+  // Cây con trái của l_tr <= val - 1; nếu có nút = val thì chắc chắn nằm ở cây
+  // con phải
   Node *new_node;
   if (l_tr.second == nullptr) {
     // Chưa có nút này thì tạo mới, ngược lại tăng trực tiếp số lần lặp.
@@ -600,7 +618,8 @@ void del(int val) {
     l_tr.first = merge(l_tr.first, l_tr.second);
   } else {
     if (temp.first == l_tr.second) {
-      // Có khả năng cả T_1 chỉ có mỗi nút này, nên cũng cần đặt điểm này thành null để đánh dấu đã xóa
+      // Có khả năng cả T_1 chỉ có mỗi nút này, nên cũng cần đặt điểm này thành
+      // null để đánh dấu đã xóa
       temp.first = nullptr;
     }
     delete l_tr.second;
@@ -623,7 +642,8 @@ Nếu giá trị trên cây và $\textit{val}$ là số nguyên, thì $T_1$ bao 
 ```cpp
 int qrank_by_val(Node* cur, int val) {
   auto temp = split(cur, val - 1);
-  int ret = (temp.first == nullptr ? 0 : temp.first->siz) + 1;  // Theo định nghĩa + 1
+  int ret =
+      (temp.first == nullptr ? 0 : temp.first->siz) + 1;  // Theo định nghĩa + 1
   root = merge(temp.first, temp.second);  // Tách xong lại dán lại
   return ret;
 }
@@ -739,13 +759,13 @@ Thao tác đảo ngược cụ thể là hoán đổi vị trí hai nút con tr�
 
 Lưu ý nếu đảo ngược theo cách này, thì mỗi lần đảo ngược đoạn $[l, r]$ sẽ cần hoán đổi vị trí của $r - l$ nút. Thao tác tốn kém thường xuyên như vậy rõ ràng không thể đáp ứng giới hạn dữ liệu $10^5$, độ phức tạp $O(n \times \log_2 n)$ cho một lần đảo ngược thậm chí còn tệ hơn cả vét cạn (vì ngoài việc mất thời gian tuyến tính để hoán đổi các nút, ta còn mất $O(\log_2 n)$ thời gian trên cây để tìm các nút cần hoán đổi).
 
-Quan sát lại yêu cầu đề bài, có thể thấy vì chỉ cần xuất ra dãy sau khi thực hiện hết các thao tác ở bước cuối cùng, nên không cần mỗi lần đều thực sự đi hoán đổi. Nhờ vậy, ta có thể sử dụng nhãn lười (lazy tag) thường dùng trong Cây phân đoạn (Segment Tree) để tối ưu độ phức tạp. Khi hoán đổi, chỉ cần đánh dấu lên nút cha, đại diện cho việc mọi nút con trái phải dưới cây con này đều cần phải hoán đổi.
+Quan sát lại yêu cầu đề bài, có thể thấy vì chỉ cần xuất ra dãy sau khi thực hiện hết các thao tác ở bước cuối cùng, nên không cần mỗi lần đều thực sự đi hoán đổi. Nhờ vậy, ta có thể sử dụng lazy tag thường dùng trong Segment Tree để tối ưu độ phức tạp. Khi hoán đổi, chỉ cần đánh dấu lên nút cha, đại diện cho việc mọi nút con trái phải dưới cây con này đều cần phải hoán đổi.
 
-Trong Cây phân đoạn, ta thường đẩy nhãn lười xuống (pushdown) khi cập nhật và truy vấn. Đó là vì khi cập nhật và truy vấn, phạm vi ta muốn cập nhật/truy vấn không nhất thiết trùng khớp với phạm vi mà nhãn lười đại diện, nên phải đẩy nhãn xuống trước để đảm bảo giá trị tìm được và cập nhật là chính xác.
+Trong Segment Tree, ta thường đẩy lazy tag xuống (pushdown) khi cập nhật và truy vấn. Đó là vì khi cập nhật và truy vấn, phạm vi ta muốn cập nhật/truy vấn không nhất thiết trùng khớp với phạm vi mà lazy tag đại diện, nên phải đẩy nhãn xuống trước để đảm bảo giá trị tìm được và cập nhật là chính xác.
 
-Trong Treap không xoay cũng vậy. Khi thao tác cụ thể, ta sẽ tách Treap thành ba cây như đã nói ở trên, rồi gắn nhãn lười cho cây ở giữa rồi gộp ba cây lại. Vì đoạn ta muốn đảo ngược và đoạn mà nhãn lười đại diện không nhất thiết trùng nhau, nên cần đẩy nhãn xuống khi tách. Hơn nữa, thao tác tách và gộp sẽ làm thay đổi các nút và phạm vi mà nhãn lười của chúng đại diện, nên cũng cần đẩy nhãn lười xuống trước khi gộp.
+Trong Treap không xoay cũng vậy. Khi thao tác cụ thể, ta sẽ tách Treap thành ba cây như đã nói ở trên, rồi gắn lazy tag cho cây ở giữa rồi gộp ba cây lại. Vì đoạn ta muốn đảo ngược và đoạn mà lazy tag đại diện không nhất thiết trùng nhau, nên cần đẩy nhãn xuống khi tách. Hơn nữa, thao tác tách và gộp sẽ làm thay đổi các nút và phạm vi mà lazy tag của chúng đại diện, nên cũng cần đẩy lazy tag xuống trước khi gộp.
 
-Nói cách khác, khi thao tác tách hoặc gộp làm thay đổi cấu trúc cây, cần đẩy nhãn xuống trước rồi mới sửa thông tin con trái phải của nút. Vì nhãn lười cần được đẩy xuống cho các nút con, nếu sửa thông tin con trái phải trước thì sẽ làm mất đối tượng để đẩy nhãn xuống.[^ref4]
+Nói cách khác, khi thao tác tách hoặc gộp làm thay đổi cấu trúc cây, cần đẩy nhãn xuống trước rồi mới sửa thông tin con trái phải của nút. Vì lazy tag cần được đẩy xuống cho các nút con, nếu sửa thông tin con trái phải trước thì sẽ làm mất đối tượng để đẩy nhãn xuống.[^ref4]
 
 <!-- TODO: 可以加一张图解释为什么需要在分裂和合并时下传标记 -->
 
@@ -755,7 +775,7 @@ Vì phần lớn các thao tác trong thao tác đoạn đều giống với Tre
 
 #### Đẩy nhãn xuống (pushdown)
 
-Lưu ý, nhãn lười ở đây biểu thị cần hoán đổi hai nút con trái và phải của mọi nút trong cây này. Vì vậy nếu nút con của nút hiện tại cũng có nhãn lười, thì hai lần đảo ngược sẽ triệt tiêu lẫn nhau. Nếu nút con không cần đảo ngược, thì cần tiếp tục đẩy nhãn lười này xuống nút con.
+Lưu ý, lazy tag ở đây biểu thị cần hoán đổi hai nút con trái và phải của mọi nút trong cây này. Vì vậy nếu nút con của nút hiện tại cũng có lazy tag, thì hai lần đảo ngược sẽ triệt tiêu lẫn nhau. Nếu nút con không cần đảo ngược, thì cần tiếp tục đẩy lazy tag này xuống nút con.
 
 ```cpp
 // pushdown ở đây là hàm thành viên của lớp Node, trong đó to_rev là nhãn lười
@@ -796,7 +816,8 @@ pair<Node*, Node*> split(Node* cur, int sz) {
     auto temp =
         split(cur->ch[1],
               sz - siz(cur->ch[0]) -
-                  1);  // Phép chuyển đổi ở đây đã được giảng trong phần "Truy vấn giá trị theo thứ hạng" của Treap xoay
+                  1);  // Phép chuyển đổi ở đây đã được giảng trong phần "Truy
+                       // vấn giá trị theo thứ hạng" của Treap xoay
     cur->ch[1] = temp.first;
     cur->upd_siz();
     return {cur, temp.second};
@@ -806,7 +827,7 @@ pair<Node*, Node*> split(Node* cur, int sz) {
 
 #### Gộp (merge)
 
-Điểm duy nhất cần lưu ý là đẩy nhãn lười xuống trước khi gộp.
+Điểm duy nhất cần lưu ý là đẩy lazy tag xuống trước khi gộp.
 
 ```cpp
 Node *merge(Node *sm, Node *bg) {
@@ -896,7 +917,8 @@ void print(Node* cur) {
      private:
       Node *root;
     
-      constexpr static int NIL = -1;  // Dùng để biểu thị giá trị truy vấn không tồn tại
+      constexpr static int NIL =
+          -1;  // Dùng để biểu thị giá trị truy vấn không tồn tại
     
       enum rot_type { LF = 1, RT = 0 };
     
@@ -947,7 +969,8 @@ void print(Node* cur) {
           uint8_t state = 0;
           state |= (cur->ch[0] != nullptr);
           state |= ((cur->ch[1] != nullptr) << 1);
-          // 00 không có con nào, 01 có trái không phải, 10 không trái có phải, 11 có cả hai
+          // 00 không có con nào, 01 có trái không phải, 10 không trái có phải, 11
+          // có cả hai
           Node *tmp = cur;
           switch (state) {
             case 0:
@@ -1308,8 +1331,9 @@ Dưới đây là mã mẫu cây cân bằng thông thường trên bzoj, cài �
       void pushdown() {
         swap(ch[0], ch[1]);
         if (ch[0] != nullptr) ch[0]->to_rev ^= 1;
-        // Nếu ban đầu nút con cũng cần đảo ngược, thì hai lần đảo ngược triệt tiêu nhau;
-        // nếu nút con không đảo ngược, thì tag này cần tiếp tục được push xuống nút con
+        // Nếu ban đầu nút con cũng cần đảo ngược, thì hai lần đảo ngược triệt tiêu
+        // nhau; nếu nút con không đảo ngược, thì tag này cần tiếp tục được push
+        // xuống nút con
         if (ch[1] != nullptr) ch[1]->to_rev ^= 1;
         to_rev = false;
       }
@@ -1330,12 +1354,14 @@ Dưới đây là mã mẫu cây cân bằng thông thường trên bzoj, cài �
         if (sz <= siz(cur->ch[0])) {
           // Cây con bên trái đã đủ
           auto temp = split(cur->ch[0], sz);
-          // Cây con bên trái không nhất thiết lấy hết, temp.second là phần không cần
+          // Cây con bên trái không nhất thiết lấy hết, temp.second là phần không
+          // cần
           cur->ch[0] = temp.second;
           cur->upd_siz();
           return {temp.first, cur};
         } else {
-          // Phần bên trái cộng thêm một phần bên phải (tất nhiên gồm cả bản thân nút này)
+          // Phần bên trái cộng thêm một phần bên phải (tất nhiên gồm cả bản thân
+          // nút này)
           auto temp = split(cur->ch[1], sz - siz(cur->ch[0]) - 1);
           cur->ch[1] = temp.first;
           cur->upd_siz();

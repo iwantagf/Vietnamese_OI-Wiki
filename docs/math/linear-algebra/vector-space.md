@@ -1,12 +1,12 @@
 author: codewasp942, Tiphereth-A
 
-Không gian tuyến tính là sự mở rộng của không gian Euclid $d$ chiều ($0\leq d\leq 3$), v.v.; mối liên hệ giữa các khái niệm liên quan có thể tham khảo tại [Mối quan hệ giữa không gian Euclid và không gian tuyến tính](#欧氏空间与线性空间的关系).
+Không gian tuyến tính là sự mở rộng của không gian Euclid $d$ chiều ($0\leq d\leq 3$), v.v.; mối liên hệ giữa các khái niệm liên quan có thể tham khảo tại [Mối quan hệ giữa không gian Euclid và không gian tuyến tính](#mối-quan-hệ-giữa-không-gian-euclid-và-không-gian-tuyến-tính).
 
 Kiến thức tiên quyết: Nhóm Abel, Trường.
 
 Nói một cách nôm na, một tập hợp đóng đối với một phép toán, thỏa mãn tính kết hợp, có phần tử đơn vị và phần tử nghịch đảo thì tạo thành một nhóm. Nếu thỏa mãn thêm tính giao hoán, nó tạo thành một nhóm Abel.
 
-Nếu một tập hợp đóng đối với bốn phép toán số học cơ bản, nó tạo thành một trường. Định nghĩa chi tiết xem tại [Các khái niệm cơ bản của đại số trừu tượng](../algebra/basic.md#域).
+Nếu một tập hợp đóng đối với bốn phép toán số học cơ bản, nó tạo thành một trường. Định nghĩa chi tiết xem tại [Các khái niệm cơ bản của đại số trừu tượng](../algebra/basic.md#trường).
 
 ## Định nghĩa
 
@@ -288,14 +288,14 @@ Thì $\sigma$ được gọi là **ánh xạ đẳng cấu** từ $V$ vào $V'$,
 
 Lấy không gian Euclid ba chiều quen thuộc nhất làm ví dụ, sự tương ứng của một số khái niệm liên quan trong không gian tuyến tính được thể hiện trong bảng sau:
 
-| Không gian Euclid ba chiều | Không gian tuyến tính            |
-| -------------------------- | -------------------------------- |
-| Vectơ                      | Vectơ                            |
-| Vuông góc                  | Trực giao (tức tích vô hướng $=0$) |
-| Ba vectơ cộng tuyến/đồng phẳng | $k$ vectơ phụ thuộc tuyến tính |
-| Ba vectơ không đồng phẳng  | $k$ vectơ độc lập tuyến tính     |
-| Vectơ cơ sở                | [Cơ sở tuyến tính](./basis.md)   |
-| Số chiều của không gian    | Số chiều của không gian          |
+| Không gian Euclid ba chiều     | Không gian tuyến tính              |
+| ------------------------------ | ---------------------------------- |
+| Vectơ                          | Vectơ                              |
+| Vuông góc                      | Trực giao (tức tích vô hướng $=0$) |
+| Ba vectơ cộng tuyến/đồng phẳng | $k$ vectơ phụ thuộc tuyến tính     |
+| Ba vectơ không đồng phẳng      | $k$ vectơ độc lập tuyến tính       |
+| Vectơ cơ sở                    | [Cơ sở tuyến tính](./basis.md)     |
+| Số chiều của không gian        | Số chiều của không gian            |
 
 ## Ứng dụng
 

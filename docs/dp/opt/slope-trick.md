@@ -200,7 +200,7 @@ $$
 
 Do đó, nếu đã duy trì độ dốc của các hàm lồi $f$ và $g$, để thu được độ dốc của tổ hợp tuyến tính không âm $\alpha f+\beta g$, ta chỉ cần tính từng đoạn một.
 
-Trong các bài toán duy trì độ dốc, thường có một hàm có dạng khá đơn giản; khi đó có thể dùng đánh dấu lười (lazy tag) để giảm độ phức tạp chỉnh sửa. Trong các bài toán duy trì điểm gãy, để tính các điểm gãy độ dốc của $f+g$, chỉ cần gộp các điểm gãy độ dốc của $f$ và $g$ lại với nhau.
+Trong các bài toán duy trì độ dốc, thường có một hàm có dạng khá đơn giản; khi đó có thể dùng lazy tag để giảm độ phức tạp chỉnh sửa. Trong các bài toán duy trì điểm gãy, để tính các điểm gãy độ dốc của $f+g$, chỉ cần gộp các điểm gãy độ dốc của $f$ và $g$ lại với nhau.
 
 ### Tích chập cận dưới (Tổng Minkowski)
 
@@ -217,7 +217,7 @@ $$
 ??? example "Giải thích hình minh họa"
     Như minh họa trong hình, để tìm tích chập cận dưới $h$ của $f$ và $g$, ta có thể coi mỗi điểm trên đồ thị của $f$ (đường nét đứt màu đỏ ở hình thứ ba) như gốc tọa độ, và vẽ đồ thị của $g$ (đường nét đứt màu xanh ở hình thứ ba) trong hệ tọa độ tương ứng. Khi gốc tọa độ di chuyển dọc theo đồ thị của $f$, đường bao quỹ đạo di chuyển của đồ thị (epigraph) của $g$ (tức bao lồi dưới) chính là đồ thị của $h$. Có thể thấy, mỗi đoạn độ dốc của $h$ đều hoặc là một đoạn độ dốc của $f$, hoặc là một đoạn độ dốc của $g$: chúng chỉ được sắp xếp lại theo thứ tự độ lớn của độ dốc. Trong quá trình này, vai trò của $f$ và $g$ có thể hoán đổi cho nhau, tức là cho đồ thị của $f$ di chuyển dọc theo đồ thị của $g$ thì kết quả thu được vẫn nhất quán.
 
-Về mặt trực quan hình học, $\operatorname{epi}h$ chính là [Tổng Minkowski](../../geometry/convex-hull.md#闵可夫斯基和) của $\operatorname{epi}f$ và $\operatorname{epi}g$. Nếu $f$ và $g$ đều là hàm tuyến tính từng khúc, thì $h$ cũng là hàm tuyến tính từng khúc, và các đoạn độ dốc của nó có thể xem như kết quả của việc gộp (rồi sắp xếp lại) các đoạn độ dốc của $f$ và $g$.
+Về mặt trực quan hình học, $\operatorname{epi}h$ chính là [Tổng Minkowski](../../geometry/convex-hull.md#tổng-minkowski) của $\operatorname{epi}f$ và $\operatorname{epi}g$. Nếu $f$ và $g$ đều là hàm tuyến tính từng khúc, thì $h$ cũng là hàm tuyến tính từng khúc, và các đoạn độ dốc của nó có thể xem như kết quả của việc gộp (rồi sắp xếp lại) các đoạn độ dốc của $f$ và $g$.
 
 ??? note "Chứng minh"
     Giả sử $f,g$ đều là hàm lồi, $h$ là tích chập cận dưới của chúng. Giả sử $x_1<x_2$ và $\alpha\in(0,1)$. Theo định nghĩa tích chập cận dưới, với mọi $\varepsilon>0$, tồn tại $y_i,z_i\in\mathbf R$ sao cho $y_i+z_i=x_i$ và
@@ -324,7 +324,7 @@ Giá trị nhỏ nhất của nó chính là $f(\xi_{-1})=f(\xi_1)$, và có th�
 ??? note "Lời giải"
     Trước hết, $\{b_i\}$ tăng ngặt tương đương với $\{b'_i\}=\{b_i-i\}$ không giảm. Vì vậy, ta chỉ cần tìm dãy không giảm $\{b'_i\}=\{b_i-i\}$ có sai khác nhỏ nhất so với $\{a'_i\}=\{a_i-i\}$ rồi khôi phục lại thành dãy $\{b_i\}$.
     
-    Xét lời giải DP ngây thơ. Gọi $f_i(x)$ là độ chênh lệch nhỏ nhất giữa $i$ số đầu tiên đã chọn và $i$ số đầu tiên của $\{a'_i\}$, khi đã chọn $i$ số đầu tiên của dãy $\{b'_i\}$ và số thứ $i$ không vượt quá $x$:
+    Xét lời giải DP naive. Gọi $f_i(x)$ là độ chênh lệch nhỏ nhất giữa $i$ số đầu tiên đã chọn và $i$ số đầu tiên của $\{a'_i\}$, khi đã chọn $i$ số đầu tiên của dãy $\{b'_i\}$ và số thứ $i$ không vượt quá $x$:
     
     $$
     f_i(x) = \min\sum_{j=1}^i|a'_j-b'_j|\text{ s.t. }b'_1\le b'_2\le\cdots\le b'_i\le x.
@@ -407,7 +407,7 @@ Bài tập mẫu:
     1.  Dịch chuyển toàn bộ các đoạn độ dốc âm sang trái $h$ đơn vị, dịch chuyển toàn bộ các đoạn độ dốc dương sang phải $h$ đơn vị;
     2.  Chèn hai lần giá trị $a_i$.
     
-    Rõ ràng, đối với bài toán này, việc duy trì riêng các đoạn độ dốc âm và dương sẽ thuận tiện hơn. Vì các thao tác chủ yếu tập trung quanh đoạn có độ dốc bằng không, nên ta nghĩ đến việc sử dụng [Hai heap đối đỉnh](../../ds/binary-heap.md#对顶堆), tức là lần lượt dùng max-heap và min-heap để duy trì các điểm gãy của đoạn độ dốc âm và đoạn độ dốc dương. Thao tác tịnh tiến toàn bộ các điểm gãy được thực hiện bằng đánh dấu lười (lazy tag). Thao tác bước hai cần chèn một giá trị $a_i$ vào mỗi heap; hơn nữa, sau khi chèn xong, đỉnh của max-heap chưa chắc vẫn nhỏ hơn hoặc bằng đỉnh của min-heap. Lúc này, chỉ cần hoán đổi hai đỉnh heap cho đến khi quan hệ thứ tự giữa hai đỉnh được thỏa mãn.
+    Rõ ràng, đối với bài toán này, việc duy trì riêng các đoạn độ dốc âm và dương sẽ thuận tiện hơn. Vì các thao tác chủ yếu tập trung quanh đoạn có độ dốc bằng không, nên ta nghĩ đến việc sử dụng [Hai heap đối đỉnh](../../ds/binary-heap.md#cặp-heap-đối-đỉnh), tức là lần lượt dùng max-heap và min-heap để duy trì các điểm gãy của đoạn độ dốc âm và đoạn độ dốc dương. Thao tác tịnh tiến toàn bộ các điểm gãy được thực hiện bằng lazy tag. Thao tác bước hai cần chèn một giá trị $a_i$ vào mỗi heap; hơn nữa, sau khi chèn xong, đỉnh của max-heap chưa chắc vẫn nhỏ hơn hoặc bằng đỉnh của min-heap. Lúc này, chỉ cần hoán đổi hai đỉnh heap cho đến khi quan hệ thứ tự giữa hai đỉnh được thỏa mãn.
     
     Cuối cùng, xét cách cập nhật giá trị nhỏ nhất trong quá trình thao tác. Vì thao tác tịnh tiến ở bước đầu không làm thay đổi giá trị nhỏ nhất, nên chỉ cần xét thao tác hoán đổi đỉnh heap. Giả sử $\xi_{-1}>\xi_1$, khi hoán đổi đỉnh heap $\xi_{-1}$ và $\xi_1$, hàm số chuyển từ
     
@@ -439,7 +439,7 @@ Bài tập mẫu:
 
 ## Duy trì độ dốc
 
-Còn có một số bài toán mà việc duy trì độ dốc sẽ thuận tiện hơn. Loại bài toán này thường cũng có thể giải bằng tư tưởng [Tham lam quay lui](../../basic/greedy.md#后悔解法) hoặc mô phỏng luồng chi phí cực tiểu. Trong mô hình luồng chi phí cực tiểu, chi phí nhỏ nhất thường là hàm lồi của lưu lượng luồng, điều này cung cấp cơ sở cho việc sử dụng Slope Trick.
+Còn có một số bài toán mà việc duy trì độ dốc sẽ thuận tiện hơn. Loại bài toán này thường cũng có thể giải bằng tư tưởng [Tham lam quay lui](../../basic/greedy.md#cách-giải-tham-lam-hối-hận-regret-greedy) hoặc mô phỏng luồng chi phí cực tiểu. Trong mô hình luồng chi phí cực tiểu, chi phí nhỏ nhất thường là hàm lồi của lưu lượng luồng, điều này cung cấp cơ sở cho việc sử dụng Slope Trick.
 
 ### Bài tập ví dụ: Bài toán giao dịch cổ phiếu
 
@@ -447,7 +447,7 @@ Còn có một số bài toán mà việc duy trì độ dốc sẽ thuận ti�
     Cho dãy giá cổ phiếu trong $n$ ngày $\{p_i\}$ (đều là số dương), ban đầu nắm giữ $0$ cổ phiếu, mỗi ngày có thể mua một cổ phiếu, bán một cổ phiếu hoặc không giao dịch, hãy tìm lợi nhuận tối đa sau $n$ ngày.
 
 ??? note "Lời giải"
-    Trước hết xét lời giải DP ngây thơ. Gọi $f_i(x)$ là lợi nhuận tối đa khi kết thúc ngày thứ $i$ với số cổ phiếu đang nắm giữ là $x\ge 0$, khi đó
+    Trước hết xét lời giải DP naive. Gọi $f_i(x)$ là lợi nhuận tối đa khi kết thúc ngày thứ $i$ với số cổ phiếu đang nắm giữ là $x\ge 0$, khi đó
     
     $$
     f_i(x) = \max\{f_{i-1}(x-1)-p_i,f_{i-1}(x),f_{i-1}(x+1)+p_i\}.
@@ -477,7 +477,7 @@ Còn có một số bài toán mà việc duy trì độ dốc sẽ thuận ti�
     
     Còn cần duy trì giá trị $f_i(0)$. Vì giá trị của hàm thu được sau bước một tại $x=-1$ chính là $f_{i-1}(0)+p_i$, nên giá trị của nó tại $x=0$ chính bằng giá trị này cộng với đỉnh heap sắp bị pop ra — nó chính là độ dốc của hàm trên đoạn $[-1,0]$. Vì việc cắt bỏ không làm thay đổi giá trị của hàm tại $x=0$, nên đây chính là $f_i(0)$.
     
-    So sánh cài đặt thuật toán này với mã nguồn của [Dãy tăng với chi phí nhỏ nhất](#bai-tap-vi-du-day-tang-voi-chi-phi-nho-nhat) ở trên, có thể thấy thuật toán này tương đương với việc tìm chi phí nhỏ nhất để biến giá cổ phiếu thành một dãy không tăng.
+    So sánh cài đặt thuật toán này với mã nguồn của [Dãy tăng với chi phí nhỏ nhất](#bài-tập-ví-dụ-dãy-tăng-với-chi-phí-nhỏ-nhất) ở trên, có thể thấy thuật toán này tương đương với việc tìm chi phí nhỏ nhất để biến giá cổ phiếu thành một dãy không tăng.
     
     Độ phức tạp thời gian là $O(n\log n)$.
     
@@ -495,7 +495,7 @@ Bài tập mẫu:
     Cho hai dãy $\{a_i\}$ và $\{b_i\}$ có độ dài $n$, lần lượt biểu thị lượng đất hiện có và lượng đất cần thiết của khu vườn thứ $i$ (không được thừa cũng không được thiếu). Giá mua một đơn vị đất đặt vào khu vườn bất kỳ là $X$, giá chuyển đi một đơn vị đất từ khu vườn bất kỳ là $Y$, giá vận chuyển một đơn vị đất từ khu vườn $i$ sang khu vườn $j$ là $Z|i-j|$. Tìm chi phí nhỏ nhất để đáp ứng nhu cầu của tất cả các khu vườn. ($a_i,b_i\le 10$)
 
 ??? note "Lời giải"
-    Xét lời giải DP ngây thơ. Gọi $f_i(x)$ là chi phí nhỏ nhất khi đáp ứng đủ nhu cầu của $i$ khu vườn đầu tiên và còn dư ròng $x$ đơn vị đất chuyển sang các khu vườn phía sau. Nếu $x<0$, điều đó tương đương với việc thiếu hụt ròng $|x|$ đơn vị đất cần được vận chuyển từ các khu vườn phía sau tới. Khi đó, ta có thể viết công thức chuyển trạng thái:
+    Xét lời giải DP naive. Gọi $f_i(x)$ là chi phí nhỏ nhất khi đáp ứng đủ nhu cầu của $i$ khu vườn đầu tiên và còn dư ròng $x$ đơn vị đất chuyển sang các khu vườn phía sau. Nếu $x<0$, điều đó tương đương với việc thiếu hụt ròng $|x|$ đơn vị đất cần được vận chuyển từ các khu vườn phía sau tới. Khi đó, ta có thể viết công thức chuyển trạng thái:
     
     $$
     f_i(x) = \min_{y\in\mathbf R} f_{i-1}(y) + |y|Z + h((x-y)+(b_i-a_i)).
@@ -527,7 +527,7 @@ Bài tập mẫu:
     2.  Thay thế toàn bộ các đoạn độ dốc nhỏ hơn $-Y$ thành $-Y$, thay thế toàn bộ các đoạn độ dốc lớn hơn $X$ thành $X$;
     3.  Tịnh tiến toàn bộ các đoạn độ dốc sang trái $(b_i-a_i)$ đơn vị.
     
-    Trong đề bài gốc, $a_i$ và $b_i$ rất nhỏ, nên chỉ cần duy trì một số đoạn độ dốc có độ dài bằng $1$ là đủ. Tuy có vô số đoạn độ dốc, nhưng chúng có cận trên $X$ và cận dưới $-Y$, và số lượng đoạn độ dốc nằm chặt giữa hai cận này không nhiều. Vì không liên quan đến thao tác chèn vào giữa, ta có thể dùng hai ngăn xếp (stack) để duy trì các đoạn độ dốc ở hai bên gốc tọa độ, các thao tác cộng trên đoạn và lấy cực trị trên đoạn đều thực hiện bằng đánh dấu lười (lazy tag). Ba bước thao tác trên lần lượt tương ứng với:
+    Trong đề bài gốc, $a_i$ và $b_i$ rất nhỏ, nên chỉ cần duy trì một số đoạn độ dốc có độ dài bằng $1$ là đủ. Tuy có vô số đoạn độ dốc, nhưng chúng có cận trên $X$ và cận dưới $-Y$, và số lượng đoạn độ dốc nằm chặt giữa hai cận này không nhiều. Vì không liên quan đến thao tác chèn vào giữa, ta có thể dùng hai ngăn xếp (stack) để duy trì các đoạn độ dốc ở hai bên gốc tọa độ, các thao tác cộng trên đoạn và lấy cực trị trên đoạn đều thực hiện bằng lazy tag. Ba bước thao tác trên lần lượt tương ứng với:
     
     1.  Đặt lazy tag cho hai ngăn xếp trái và phải, bên trái cộng $-Z$, bên phải cộng $Z$;
     2.  Mỗi khi lấy phần tử ra khỏi ngăn xếp, đều lấy giá trị lớn nhất với $-Y$ và nhỏ nhất với $X$. Nếu ngăn xếp trái rỗng thì lấy ra $-Y$. Nếu ngăn xếp phải rỗng thì lấy ra $X$;

@@ -11,7 +11,7 @@ Hàm đếm số nguyên tố: số lượng các số nguyên tố nhỏ hơn h
 Có hai loại kiểm tra tính nguyên tố:
 
 1.  Kiểm tra tất định: xác định chắc chắn tuyệt đối một số có phải là số nguyên tố hay không. Các ví dụ phổ biến bao gồm chia thử, kiểm tra Lucas–Lehmer và chứng minh tính nguyên tố bằng đường cong elliptic.
-2.  Kiểm tra xác suất: thường nhanh hơn nhiều so với kiểm tra tất định, nhưng có khả năng (mặc dù xác suất rất nhỏ) nhận diện nhầm [hợp số](./basic.md#素数与合数) thành số nguyên tố (mặc dù điều ngược lại không xảy ra). Do đó, các số vượt qua kiểm tra tính nguyên tố xác suất được gọi là **số có thể nguyên tố** (probable prime), cho đến khi tính nguyên tố của chúng được chứng minh một cách tất định. Còn các số vượt qua kiểm tra nhưng thực chất là hợp số được gọi là **số giả nguyên tố** (pseudoprime). Có nhiều loại số giả nguyên tố cụ thể, phổ biến nhất là số giả nguyên tố Fermat, là các hợp số thỏa mãn định lý nhỏ Fermat. Các ví dụ phổ biến về kiểm tra xác suất bao gồm kiểm tra Miller–Rabin.
+2.  Kiểm tra xác suất: thường nhanh hơn nhiều so với kiểm tra tất định, nhưng có khả năng (mặc dù xác suất rất nhỏ) nhận diện nhầm [hợp số](./basic.md#số-nguyên-tố-và-hợp-số) thành số nguyên tố (mặc dù điều ngược lại không xảy ra). Do đó, các số vượt qua kiểm tra tính nguyên tố xác suất được gọi là **số có thể nguyên tố** (probable prime), cho đến khi tính nguyên tố của chúng được chứng minh một cách tất định. Còn các số vượt qua kiểm tra nhưng thực chất là hợp số được gọi là **số giả nguyên tố** (pseudoprime). Có nhiều loại số giả nguyên tố cụ thể, phổ biến nhất là số giả nguyên tố Fermat, là các hợp số thỏa mãn định lý nhỏ Fermat. Các ví dụ phổ biến về kiểm tra xác suất bao gồm kiểm tra Miller–Rabin.
 
 ### Chia thử
 
@@ -73,7 +73,7 @@ Vì $1$ chắc chắn là ước nên không cần kiểm tra nó.
 
 **Kiểm tra tính nguyên tố Fermat** là phép kiểm tra tính nguyên tố xác suất đơn giản nhất.
 
-Chúng ta có thể rút ra một ý tưởng kiểm tra số nguyên tố dựa trên [Định lý nhỏ Fermat](./fermat.md#费马小定理):
+Chúng ta có thể rút ra một ý tưởng kiểm tra số nguyên tố dựa trên [Định lý nhỏ Fermat](./fermat.md#định-lý-nhỏ-fermat):
 
 Ý tưởng cơ bản là liên tục chọn cơ số $a$ trong đoạn $[2, n-1]$ và kiểm tra xem mỗi lần đều có $a^{n-1} \equiv 1 \pmod n$ hay không.
 
@@ -83,7 +83,8 @@ Chúng ta có thể rút ra một ý tưởng kiểm tra số nguyên tố dựa
         bool fermat(int n) {
           if (n < 3) return n == 2;
           // test_time là số lần kiểm tra, nên đặt là số nguyên không nhỏ hơn 8
-          // để đảm bảo độ chính xác, nhưng cũng không nên quá lớn, nếu không sẽ ảnh hưởng đến hiệu năng
+          // để đảm bảo độ chính xác, nhưng cũng không nên quá lớn, nếu không sẽ ảnh
+          // hưởng đến hiệu năng
           for (int i = 1; i <= test_time; ++i) {
             int a = rand() % (n - 2) + 2;
             if (quickPow(a, n - 1, n) != 1) return false;
@@ -108,7 +109,7 @@ Chúng ta có thể rút ra một ý tưởng kiểm tra số nguyên tố dựa
 
 Nếu $a^{n-1} \equiv 1 \pmod n$ nhưng $n$ không phải là số nguyên tố, thì $n$ được gọi là **số giả nguyên tố Fermat** cơ số $a$. Trong thực tế, chúng ta quan sát thấy rằng nếu $a^{n-1} \equiv 1 \pmod n$, thì $n$ thường là số nguyên tố. Nhưng thực ra vẫn có phản ví dụ: với $n = 341$ và $a = 2$, mặc dù có $2^{340}\equiv 1 {\pmod {341}}$, nhưng $341 = 11 \cdot 31$ là hợp số. Thực tế, với bất kỳ cơ số $a$ cố định nào, đều có vô số phản ví dụ như vậy[^inf-fermat-pp].
 
-Vì đối với một cơ số đơn lẻ, phép kiểm tra tính nguyên tố Fermat không thể đảm bảo tính đúng đắn, một ý tưởng tự nhiên là kiểm tra thêm nhiều cơ số khác nhau. Tuy nhiên, ngay cả khi kiểm tra tất cả các cơ số $a$ nguyên tố cùng nhau với $n$, vẫn không thể đảm bảo $n$ là số nguyên tố. Nói cách khác, định lý đảo của định lý nhỏ Fermat không đúng: ngay cả khi với mọi $a\perp n$, đều có $a^{n-1}\equiv 1\pmod n$, thì $n$ cũng chưa chắc là số nguyên tố. Những số như vậy được gọi là [số Carmichael](./primitive-root.md#carmichael-数). Cũng có vô số số như vậy. Điều này buộc chúng ta phải tìm kiếm các phép kiểm tra tính nguyên tố chặt chẽ hơn.
+Vì đối với một cơ số đơn lẻ, phép kiểm tra tính nguyên tố Fermat không thể đảm bảo tính đúng đắn, một ý tưởng tự nhiên là kiểm tra thêm nhiều cơ số khác nhau. Tuy nhiên, ngay cả khi kiểm tra tất cả các cơ số $a$ nguyên tố cùng nhau với $n$, vẫn không thể đảm bảo $n$ là số nguyên tố. Nói cách khác, định lý đảo của định lý nhỏ Fermat không đúng: ngay cả khi với mọi $a\perp n$, đều có $a^{n-1}\equiv 1\pmod n$, thì $n$ cũng chưa chắc là số nguyên tố. Những số như vậy được gọi là [số Carmichael](./primitive-root.md#số-carmichael). Cũng có vô số số như vậy. Điều này buộc chúng ta phải tìm kiếm các phép kiểm tra tính nguyên tố chặt chẽ hơn.
 
 ### Kiểm tra tính nguyên tố Miller–Rabin
 
@@ -122,7 +123,7 @@ Khi không xét độ phức tạp phép nhân, độ phức tạp thời gian �
     Nếu $p$ là số nguyên tố lẻ, thì nghiệm của $x^2 \equiv 1 \pmod p$ là $x \equiv 1 \pmod p$ hoặc $x \equiv p - 1 \pmod p$.
 
 ??? note "Chứng minh"
-    Dễ dàng kiểm chứng, khi $p$ là số nguyên tố lẻ, $x\equiv 1\pmod p$ và $x\equiv p-1\pmod p$ đều làm cho phương trình trên thỏa mãn. Theo [Định lý Lagrange](./congruence-equation.md#素数模同余方程), đây là tất cả các nghiệm của phương trình này.
+    Dễ dàng kiểm chứng, khi $p$ là số nguyên tố lẻ, $x\equiv 1\pmod p$ và $x\equiv p-1\pmod p$ đều làm cho phương trình trên thỏa mãn. Theo [Định lý Lagrange](./congruence-equation.md#phương-trình-đồng-dư-modulo-số-nguyên-tố), đây là tất cả các nghiệm của phương trình này.
 
 Kết hợp định lý nhỏ Fermat và định lý kiểm tra bậc hai lại, ta thu được kiểm tra tính nguyên tố Miller–Rabin:
 
@@ -147,18 +148,23 @@ Như vậy ta có được cài đặt Miller–Rabin khá chuẩn xác: (từ f
           int u = n - 1, t = 0;
           while (u % 2 == 0) u /= 2, ++t;
           // test_time là số lần kiểm tra, nên đặt là số nguyên không nhỏ hơn 8
-          // để đảm bảo độ chính xác, nhưng cũng không nên quá lớn, nếu không sẽ ảnh hưởng đến hiệu năng
+          // để đảm bảo độ chính xác, nhưng cũng không nên quá lớn, nếu không sẽ ảnh
+          // hưởng đến hiệu năng
           for (int i = 0; i < test_time; ++i) {
-            // 0, 1, n-1 có thể vượt qua kiểm tra trực tiếp, phạm vi giá trị của a là [2, n-2]
+            // 0, 1, n-1 có thể vượt qua kiểm tra trực tiếp, phạm vi giá trị của a là
+            // [2, n-2]
             int a = rand() % (n - 3) + 2, v = quickPow(a, u, n);
             if (v == 1) continue;
             int s;
             for (s = 0; s < t; ++s) {
-              if (v == n - 1) break;  // Nhận được căn bậc hai tầm thường n-1, vượt qua vòng kiểm tra này
+              if (v == n - 1)
+                break;  // Nhận được căn bậc hai tầm thường n-1, vượt qua vòng kiểm tra
+                        // này
               v = (long long)v * v % n;
             }
-            // Nếu tìm thấy căn bậc hai không tầm thường, sẽ không thể break sớm mà chạy đến s == t
-            // Nếu không vượt qua kiểm tra tính nguyên tố Fermat, thì trước khi chạy đến s == t, v sẽ không bao giờ bằng -1
+            // Nếu tìm thấy căn bậc hai không tầm thường, sẽ không thể break sớm mà chạy
+            // đến s == t Nếu không vượt qua kiểm tra tính nguyên tố Fermat, thì trước
+            // khi chạy đến s == t, v sẽ không bao giờ bằng -1
             if (s == t) return 0;
           }
           return 1;
@@ -220,11 +226,11 @@ Có thể chứng minh[^millerrabinproof] rằng xác suất một hợp số l�
     S\subseteq S' = \{a\bmod n:a^{u2^{\ell-1}}\equiv\pm 1{\textstyle\pmod n}\}.
     $$
     
-    Các phần tử $a$ trong tập $S$ chỉ có hai khả năng. Nếu $a^u\equiv 1\pmod n$, thì hiển nhiên $a^{u2^{\ell-1}}\equiv 1\pmod n$ cũng đúng, tức là $a\in S'$. Nếu với $0\le i < t$ ta có $a^{u2^i}\equiv -1\pmod n$, thì với mọi ước nguyên tố $p\mid n$, đều có $a^{u2^i}\equiv-1\pmod p$. Đặt $\delta_p(a)$ là [bậc](./primitive-root.md#阶) của $a$ modulo $p$, khi đó hiển nhiên có $\delta_p(a)\mid u2^{i+1}$ nhưng $\delta_p(a)\nmid u2^{i}$, điều này cho thấy trong phân tích thừa số nguyên tố của $\delta_p(a)$, số mũ của $2$ đúng bằng $i+1$, do đó $2^{i+1}\mid\delta_p(a)$. Theo định lý nhỏ Fermat, ta có $\delta_p(a)\mid p-1$, nên $2^{i+1}\mid p-1$. Điều này đúng với mọi ước nguyên tố $p$ của $n$. Vì vậy, $i+1\le\ell$. Điều này suy ra $a^{u2^{\ell-1}} = (a^{u2^i})^{2^{\ell-1-i}} \equiv \pm 1 \pmod n$, cũng có $a\in S'$. Tổng hợp cả hai khả năng, ta được $S\subseteq S'$.
+    Các phần tử $a$ trong tập $S$ chỉ có hai khả năng. Nếu $a^u\equiv 1\pmod n$, thì hiển nhiên $a^{u2^{\ell-1}}\equiv 1\pmod n$ cũng đúng, tức là $a\in S'$. Nếu với $0\le i < t$ ta có $a^{u2^i}\equiv -1\pmod n$, thì với mọi ước nguyên tố $p\mid n$, đều có $a^{u2^i}\equiv-1\pmod p$. Đặt $\delta_p(a)$ là [bậc](./primitive-root.md#bậc) của $a$ modulo $p$, khi đó hiển nhiên có $\delta_p(a)\mid u2^{i+1}$ nhưng $\delta_p(a)\nmid u2^{i}$, điều này cho thấy trong phân tích thừa số nguyên tố của $\delta_p(a)$, số mũ của $2$ đúng bằng $i+1$, do đó $2^{i+1}\mid\delta_p(a)$. Theo định lý nhỏ Fermat, ta có $\delta_p(a)\mid p-1$, nên $2^{i+1}\mid p-1$. Điều này đúng với mọi ước nguyên tố $p$ của $n$. Vì vậy, $i+1\le\ell$. Điều này suy ra $a^{u2^{\ell-1}} = (a^{u2^i})^{2^{\ell-1-i}} \equiv \pm 1 \pmod n$, cũng có $a\in S'$. Tổng hợp cả hai khả năng, ta được $S\subseteq S'$.
     
     **Bước 2**: Tính kích thước của $|S'|$.
     
-    Giả sử $n$ có phân tích thừa số nguyên tố $n = p_1^{e_1}p_2^{e_2}\cdots p_k^{e_k}$, khi đó, theo [Định lý thặng dư Trung Hoa](./crt.md), điều kiện $a^{u2^{\ell - 1}}\equiv 1\pmod n$ tương đương với $a^{u2^{\ell - 1}}\equiv 1\pmod{p_i^{e_i}}$ đúng với mọi $p_i^{e_i}$. Vì [căn nguyên thủy](./primitive-root.md#原根) modulo lũy thừa số nguyên tố lẻ $p_i^{e_i}$ luôn tồn tại, nên [số lượng nghiệm](./residue.md#性质) của phương trình đồng dư $a^{u2^{\ell - 1}}\equiv 1\pmod{p_i^{e_i}}$ là
+    Giả sử $n$ có phân tích thừa số nguyên tố $n = p_1^{e_1}p_2^{e_2}\cdots p_k^{e_k}$, khi đó, theo [Định lý thặng dư Trung Hoa](./crt.md), điều kiện $a^{u2^{\ell - 1}}\equiv 1\pmod n$ tương đương với $a^{u2^{\ell - 1}}\equiv 1\pmod{p_i^{e_i}}$ đúng với mọi $p_i^{e_i}$. Vì [căn nguyên thủy](./primitive-root.md#căn-nguyên-thủy) modulo lũy thừa số nguyên tố lẻ $p_i^{e_i}$ luôn tồn tại, nên [số lượng nghiệm](./residue.md#tính-chất) của phương trình đồng dư $a^{u2^{\ell - 1}}\equiv 1\pmod{p_i^{e_i}}$ là
     
     $$
     \gcd(u2^{\ell-1},p_i^{e_i-1}(p_i-1)) = \gcd(u2^{\ell-1},p_i-1) = 2^{\ell-1}\gcd(u,p_i-1).

@@ -85,11 +85,11 @@ Từ bây giờ, bạn đã biết cách dùng ngôn ngữ C++ để hoàn thàn
 
 -   [Đệ quy & Chia để trị](../basic/divide-and-conquer.md)
 
-### 2.3 Xâu ký tự
+### 2.3 String { #23-xâu-ký-tự }
 
-Khi làm các bài tập tin học, một kiểu dữ liệu rất thường gặp là xâu ký tự (string); bạn cần học một số hàm STL dùng để thao tác với xâu ký tự. Tất nhiên, mô phỏng cũng là một phương pháp tốt để giải quyết các bài toán về xâu.
+Khi làm các bài tập tin học, một kiểu dữ liệu rất thường gặp là string; bạn cần học một số hàm STL dùng để thao tác với string. Tất nhiên, mô phỏng cũng là một phương pháp tốt để giải quyết các bài toán về string.
 
--   [Xâu ký tự cơ bản](../string/basic.md)
+-   [String cơ bản](../string/basic.md)
 -   [Các hàm STL](../string/lib-func.md)
 
 ### 2.4 Sắp xếp
@@ -106,21 +106,21 @@ Các phương pháp sắp xếp hơi nhiều một chút, nhưng sau khi hiểu 
 -   [Sắp xếp theo cơ số (Radix Sort)](../basic/radix-sort.md)
 -   [Sắp xếp nhanh (Quick Sort)](../basic/quick-sort.md)
 -   [Sắp xếp trộn (Merge Sort)](../basic/merge-sort.md)
--   [Sắp xếp vun đống (Heap Sort)](../basic/heap-sort.md)
+-   [Heap Sort](../basic/heap-sort.md)
 -   [Sắp xếp theo thùng (Bucket Sort)](../basic/bucket-sort.md)
 -   [STL liên quan đến sắp xếp](../basic/stl-sort.md)
 
 Trong đề cương NOI cấp độ sơ cấp chỉ yêu cầu học ba thuật toán sắp xếp là sắp xếp chọn, sắp xếp nổi bọt và sắp xếp chèn, nhưng các thuật toán còn lại độ khó cũng không lớn và có thể xuất hiện trong vòng sơ loại, nên được liệt kê chung tại đây.
 
-### 2.5 Tìm kiếm nhị phân và Nâng nhị phân
+### 2.5 Tìm kiếm nhị phân và Binary Lifting { #25-tìm-kiếm-nhị-phân-và-nâng-nhị-phân }
 
 Tìm kiếm nhị phân về bản chất là vận dụng tư tưởng chia để trị, liên tục thu hẹp phạm vi tìm kiếm cho đến khi tìm thấy đáp án. Tuy nhiên cần lưu ý rằng phương thức tìm kiếm này bắt buộc phải áp dụng trên cấu trúc dữ liệu có thứ tự.
 
 -   [Tìm kiếm nhị phân](../basic/binary.md)
 
-Còn nâng nhị phân (Binary Lifting) thì khác: nó liên tục nhân đôi để chuyển đổi việc xử lý trong phạm vi tuyến tính thành cấp độ logarit, tối ưu hóa đáng kể độ phức tạp thời gian. (Kiến thức này cần một chút nền tảng toán học, tạm thời bỏ qua cũng không sao.)
+Còn Binary Lifting thì khác: nó liên tục nhân đôi để chuyển đổi việc xử lý trong phạm vi tuyến tính thành cấp độ logarit, tối ưu hóa đáng kể độ phức tạp thời gian. (Kiến thức này cần một chút nền tảng toán học, tạm thời bỏ qua cũng không sao.)
 
--   [Nâng nhị phân (Binary Lifting)](../basic/binary-lifting.md)
+-   [Binary Lifting](../basic/binary-lifting.md)
 
 ### 2.6 Tìm kiếm
 
@@ -168,11 +168,11 @@ Do quy hoạch động không phải là một thuật toán cụ thể nào đ�
 
 -   [Giới thiệu về Quy hoạch động](../dp/index.md)
 
-#### 2.8.1 Bài toán cái túi (Knapsack)
+#### 2.8.1 Bài toán Knapsack { #281-bài-toán-cái-túi-knapsack }
 
-Tức là cho một cái túi có sức chứa giới hạn, chọn bỏ vào một số vật phẩm có khối lượng và giá trị, tìm cách xếp sao cho tổng giá trị đạt lớn nhất. Đây là rào cản đầu tiên cản bước rất nhiều OIer; bắt đầu từ đây, thuật toán trở nên hơi khó hiểu.
+Tức là cho một túi có sức chứa giới hạn, chọn bỏ vào một số vật phẩm có khối lượng và giá trị, tìm cách xếp sao cho tổng giá trị đạt lớn nhất. Đây là rào cản đầu tiên cản bước rất nhiều OIer; bắt đầu từ đây, thuật toán trở nên hơi khó hiểu.
 
--   [DP cái túi](../dp/knapsack/basic.md)
+-   [DP Knapsack](../dp/knapsack/basic.md)
 
 #### 2.8.2 Quy hoạch động tuyến tính
 

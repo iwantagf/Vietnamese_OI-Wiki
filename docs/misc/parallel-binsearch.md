@@ -15,7 +15,7 @@ Các bài toán có thể giải quyết bằng tìm kiếm nhị phân song son
 Gọi $[l,r]$ là miền giá trị của đáp án, và $[L,R]$ là miền xác định của đáp án (tức là khi tìm đáp án chỉ xét các thao tác và truy vấn có chỉ số nằm trong đoạn $[L,R]$, trong đó đáp án của các truy vấn nằm trong $[l,r]$).
 
 -   Trước tiên, ta lưu tất cả các thao tác vào một mảng **theo thứ tự thời gian**, sau đó bắt đầu chia để trị.
--   Ở mỗi tầng chia để trị, sử dụng cấu trúc dữ liệu (thường là Cây chỉ số nhị phân - Fenwick Tree / BIT) để thống kê mối quan hệ giữa đáp án của truy vấn hiện tại và $mid$.
+-   Ở mỗi tầng chia để trị, sử dụng cấu trúc dữ liệu (thường là Fenwick Tree - Fenwick Tree / BIT) để thống kê mối quan hệ giữa đáp án của truy vấn hiện tại và $mid$.
 -   Dựa vào mối quan hệ giữa đáp án truy vấn được và $mid$ (nhỏ hơn hoặc bằng $mid$ và lớn hơn $mid$), chia dãy thao tác đang xử lý thành hai phần $q1$ và $q2$, rồi đệ quy xử lý từng phần.
 -   Khi $l=r$, ta đã tìm được đáp án; chỉ cần ghi nhận đáp án và trả về.
 
@@ -45,7 +45,7 @@ Bắt đầu từ tìm kiếm nhị phân thông thường:
     
     Trước hết hãy xét bản chất của tìm kiếm nhị phân: giả sử cần đoán một số trong khoảng $[l,r]$, sau khi đoán sẽ biết là đoán quá lớn, quá nhỏ hay vừa đúng. Tất nhiên có thể duyệt từ $l$ đến $r$, nhưng phương pháp tối ưu hơn là tìm kiếm nhị phân: đoán đáp án là $m = \lfloor\frac{l + r}{2}\rfloor$, sau đó kiểm tra tính đúng đắn của $m$, rồi điều chỉnh cận. Làm như vậy độ phức tạp cho mỗi truy vấn là $O(\log n)$, nếu số lượng truy vấn là $q$, thì độ phức tạp thời gian là $O(q\log n)$.
     
-    Quay lại bài toán, đối với tất cả các truy vấn hiện tại, ta có thể đoán đáp án của tất cả chúng đều là $mid$, sau đó lần lượt kiểm tra xem đáp án của từng truy vấn là nhỏ hơn hoặc bằng $mid$ hay lớn hơn $mid$, và chia các truy vấn thành hai phần (không lớn hơn / lớn hơn), rồi tiếp tục tìm kiếm nhị phân cho từng phần. Chú ý: nếu đáp án của một truy vấn lớn hơn $mid$, thì trước khi đẩy nó sang nửa bên phải cần cập nhật giá trị $k$ của nó, tức là nếu trong dãy số hiện tại có $t$ số nhỏ hơn hoặc bằng $mid$, thì sau khi phân chia, truy vấn thực chất đang tìm số nhỏ thứ $k - t$ ở khoảng bên phải. Nếu một phần có $l = r$, thì kết thúc tìm kiếm nhị phân cho phần này. Sử dụng kiến thức về Cây phân đoạn (Segment Tree), mỗi lần ta chia toàn bộ khoảng $[1,n]$ mà đáp án có thể rơi vào (giả sử đã rời rạc hóa) thành nhiều phần, quá trình phân chia như vậy thực hiện tổng cộng $O(\log n)$ lần, mỗi lần phân chia sẽ thao tác trên toàn bộ dãy thao tác một lần. Nếu độ phức tạp thời gian để thao tác trên toàn bộ dãy và hỗ trợ các truy vấn tương ứng là $O(T)$, thì độ phức tạp thời gian của tìm kiếm nhị phân song song là $O(T\log n)$.
+    Quay lại bài toán, đối với tất cả các truy vấn hiện tại, ta có thể đoán đáp án của tất cả chúng đều là $mid$, sau đó lần lượt kiểm tra xem đáp án của từng truy vấn là nhỏ hơn hoặc bằng $mid$ hay lớn hơn $mid$, và chia các truy vấn thành hai phần (không lớn hơn / lớn hơn), rồi tiếp tục tìm kiếm nhị phân cho từng phần. Chú ý: nếu đáp án của một truy vấn lớn hơn $mid$, thì trước khi đẩy nó sang nửa bên phải cần cập nhật giá trị $k$ của nó, tức là nếu trong dãy số hiện tại có $t$ số nhỏ hơn hoặc bằng $mid$, thì sau khi phân chia, truy vấn thực chất đang tìm số nhỏ thứ $k - t$ ở khoảng bên phải. Nếu một phần có $l = r$, thì kết thúc tìm kiếm nhị phân cho phần này. Sử dụng kiến thức về Segment Tree, mỗi lần ta chia toàn bộ khoảng $[1,n]$ mà đáp án có thể rơi vào (giả sử đã rời rạc hóa) thành nhiều phần, quá trình phân chia như vậy thực hiện tổng cộng $O(\log n)$ lần, mỗi lần phân chia sẽ thao tác trên toàn bộ dãy thao tác một lần. Nếu độ phức tạp thời gian để thao tác trên toàn bộ dãy và hỗ trợ các truy vấn tương ứng là $O(T)$, thì độ phức tạp thời gian của tìm kiếm nhị phân song song là $O(T\log n)$.
 
 ??? note "Code tham khảo"
     ```cpp
@@ -53,8 +53,10 @@ Bắt đầu từ tìm kiếm nhị phân thông thường:
       int id, k;  // chỉ số của truy vấn này, giá trị k của truy vấn này
     };
     
-    int ans[N], a[N];  // ans[i] biểu thị đáp án của truy vấn có chỉ số i, a là dãy số ban đầu
-    int val[N], cnt[N];  // sau khi rời rạc hóa, lưu giá trị tương ứng và số lần xuất hiện (giả sử đã xử lý xong)
+    int ans[N], a[N];  // ans[i] biểu thị đáp án của truy vấn có chỉ số i, a là dãy
+                       // số ban đầu
+    int val[N], cnt[N];  // sau khi rời rạc hóa, lưu giá trị tương ứng và số lần
+                         // xuất hiện (giả sử đã xử lý xong)
     
     // Trả về số lượng các số trong dãy ban đầu có giá trị nằm trong [l,r]
     int check(int l, int r) {
@@ -91,7 +93,7 @@ Bắt đầu từ tìm kiếm nhị phân thông thường:
     Thực hiện nhiều truy vấn tìm số nhỏ thứ $k$ trong một đoạn của dãy số.
 
 ??? note "Lời giải"
-    Khi liên quan đến truy vấn trên một đoạn cho trước, việc tiếp tục tìm kiếm nhị phân theo cách trước đó sẽ làm độ phức tạp thời gian của hàm `check` bùng nổ. Ta vẫn xét mối quan hệ giữa truy vấn và điểm giữa $m$ của miền giá trị: nếu trong đoạn truy vấn có $t$ số nhỏ hơn hoặc bằng $m$, và ta đang hỏi số nhỏ thứ $k$ trong đoạn, thì khi $k \leq t$, đáp án phải nhỏ hơn hoặc bằng $m$; ngược lại, đáp án phải lớn hơn $m$ (chú ý vấn đề cận biên). Ở đây cần ghi nhận số lượng các số nhỏ hơn hoặc bằng một giá trị chỉ định trong một đoạn, tức là cập nhật điểm và tính tổng đoạn, có thể dùng Cây chỉ số nhị phân (Fenwick Tree / BIT) để xử lý nhanh. Để tăng hiệu quả, chỉ thống kê các số trong dãy có giá trị nằm trong miền giá trị $[l,r]$, tức là trước khi đệ quy tiếp, không chỉ chia các truy vấn mà còn chia các số đang xử lý thành hai nửa theo miền giá trị.
+    Khi liên quan đến truy vấn trên một đoạn cho trước, việc tiếp tục tìm kiếm nhị phân theo cách trước đó sẽ làm độ phức tạp thời gian của hàm `check` bùng nổ. Ta vẫn xét mối quan hệ giữa truy vấn và điểm giữa $m$ của miền giá trị: nếu trong đoạn truy vấn có $t$ số nhỏ hơn hoặc bằng $m$, và ta đang hỏi số nhỏ thứ $k$ trong đoạn, thì khi $k \leq t$, đáp án phải nhỏ hơn hoặc bằng $m$; ngược lại, đáp án phải lớn hơn $m$ (chú ý vấn đề cận biên). Ở đây cần ghi nhận số lượng các số nhỏ hơn hoặc bằng một giá trị chỉ định trong một đoạn, tức là cập nhật điểm và tính tổng đoạn, có thể dùng Fenwick Tree (BIT) để xử lý nhanh. Để tăng hiệu quả, chỉ thống kê các số trong dãy có giá trị nằm trong miền giá trị $[l,r]$, tức là trước khi đệ quy tiếp, không chỉ chia các truy vấn mà còn chia các số đang xử lý thành hai nửa theo miền giá trị.
 
 ??? note "Code tham khảo (phần chính)"
     ```cpp
@@ -136,7 +138,7 @@ Bắt đầu từ tìm kiếm nhị phân thông thường:
     }
     ```
 
-Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm kiếm nhị phân song song cho bài [【Mẫu】Cây phân đoạn bền bỉ 2](https://www.luogu.com.cn/problem/P3834).
+Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm kiếm nhị phân song song cho bài [【Mẫu】Persistent Segment Tree 2](https://www.luogu.com.cn/problem/P3834).
 
 ??? note "Code tham khảo"
     ```cpp
@@ -149,27 +151,29 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
     Cho một dãy số, cần hỗ trợ cập nhật điểm (sửa đổi một phần tử) và truy vấn số nhỏ thứ $k$ trên một đoạn.
 
 ??? note "Lời giải"
-    Thao tác sửa đổi có thể hiểu trực tiếp là xóa một số khỏi dãy ban đầu rồi thêm một số mới vào. Để thuận tiện, ta gọi chung truy vấn và sửa đổi là «thao tác». Do các thao tác sau phụ thuộc vào các thao tác trước đó, không thể tách riêng việc thống kê và xử lý truy vấn như Bài 3, nên ta có thể lưu tất cả các thao tác vào một mảng, dùng cờ đánh dấu để phân biệt loại và lần lượt xử lý từng thao tác. Để dễ xử lý trên Cây chỉ số nhị phân (Fenwick Tree), thao tác sửa đổi có thể tách thành thao tác xóa và thao tác chèn.
+    Thao tác sửa đổi có thể hiểu trực tiếp là xóa một số khỏi dãy ban đầu rồi thêm một số mới vào. Để thuận tiện, ta gọi chung truy vấn và sửa đổi là «thao tác». Do các thao tác sau phụ thuộc vào các thao tác trước đó, không thể tách riêng việc thống kê và xử lý truy vấn như Bài 3, nên ta có thể lưu tất cả các thao tác vào một mảng, dùng cờ đánh dấu để phân biệt loại và lần lượt xử lý từng thao tác. Để dễ xử lý trên Fenwick Tree, thao tác sửa đổi có thể tách thành thao tác xóa và thao tác chèn.
     
     **Tối ưu**
     
     1.  Nhận thấy mỗi lần phân loại các thao tác chỉ làm thay đổi thứ tự của chúng, nên có thể thao tác trực tiếp trên mảng gốc. Cụ thể khi cài đặt, trong quá trình tìm kiếm nhị phân, ta thay thế hai mảng $q, a$ lưu các thao tác bằng một mảng toàn cục lớn; thông tin ghi nhận khi tìm kiếm nhị phân trở thành $L, R$, tức là các thao tác đang xử lý nằm trên đoạn nào của mảng toàn cục. Sử dụng các mảng tạm để ghi lại kết quả phân loại hiện tại, trước khi đệ quy tiếp thì ghi ngược thông tin từ mảng tạm về mảng gốc.
-    2.  Việc làm rỗng hoàn toàn Cây chỉ số nhị phân mỗi lần sẽ khiến độ phức tạp thời gian bùng nổ; có thể ghi lại các vị trí vừa sửa đổi khi dùng Cây chỉ số nhị phân (điều này đã được thực hiện thông qua mảng tạm ở mục 1), sau khi kết thúc lượt xử lý hiện tại thì cộng $-1$ vào các vị trí cũ để xóa nhanh.
+    2.  Việc làm rỗng hoàn toàn Fenwick Tree mỗi lần sẽ khiến độ phức tạp thời gian bùng nổ; có thể ghi lại các vị trí vừa sửa đổi khi dùng Fenwick Tree (điều này đã được thực hiện thông qua mảng tạm ở mục 1), sau khi kết thúc lượt xử lý hiện tại thì cộng $-1$ vào các vị trí cũ để xóa nhanh.
     3.  Thao tác khởi tạo dãy số ban đầu có thể đơn giản hóa thành các thao tác chèn.
 
 ??? note "Code tham khảo (phần chính)"
     ```cpp
     struct Opt {
       int x, y, k, type, id;
-      // Đối với truy vấn, type = 1, x, y là hai đầu mút trái phải của đoạn, k là tìm số nhỏ thứ k
-      // Đối với sửa đổi, type = 0, x là vị trí sửa đổi, y là giá trị sau khi sửa đổi,
-      // k biểu thị thao tác hiện tại là chèn (1) hay xóa (-1), dùng khi cập nhật Fenwick Tree.
-      // id lưu chỉ số ban đầu của mỗi thao tác, vì thứ tự thao tác sẽ bị xáo trộn khi tìm kiếm nhị phân
+      // Đối với truy vấn, type = 1, x, y là hai đầu mút trái phải của đoạn, k là
+      // tìm số nhỏ thứ k Đối với sửa đổi, type = 0, x là vị trí sửa đổi, y là giá
+      // trị sau khi sửa đổi, k biểu thị thao tác hiện tại là chèn (1) hay xóa (-1),
+      // dùng khi cập nhật Fenwick Tree. id lưu chỉ số ban đầu của mỗi thao tác, vì
+      // thứ tự thao tác sẽ bị xáo trộn khi tìm kiếm nhị phân
     };
     
     Opt q[N], q1[N], q2[N];
     // q là tất cả các thao tác,
-    // Trong quá trình tìm kiếm nhị phân, các thao tác chia sang trái lưu vào q1, chia sang phải lưu vào q2.
+    // Trong quá trình tìm kiếm nhị phân, các thao tác chia sang trái lưu vào q1,
+    // chia sang phải lưu vào q2.
     int ans[N];
     void add(int p, int x);
     int query(int p);  // Các hàm Fenwick Tree, ý nghĩa xem Bài 3
@@ -202,7 +206,8 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
         if (q1[i].type == 0) add(q1[i].x, -q1[i].k);  // Làm rỗng Fenwick Tree
       for (int i = 1; i <= cnt1; i++) q[L + i - 1] = q1[i];
       for (int i = 1; i <= cnt2; i++)
-        q[L + cnt1 + i - 1] = q2[i];  // Gộp các phần tử từ mảng tạm trở lại mảng gốc
+        q[L + cnt1 + i - 1] =
+            q2[i];  // Gộp các phần tử từ mảng tạm trở lại mảng gốc
       solve(l, m, L, L + cnt1 - 1), solve(m + 1, r, L + cnt1, R);
       return;
     }
@@ -210,24 +215,24 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
 
 ### Tối ưu cho dãy tĩnh
 
-???+ note "Bài 5 ([【Mẫu】Cây phân đoạn bền bỉ 2](https://www.luogu.com.cn/problem/P3834))"
+???+ note "Bài 5 ([【Mẫu】Persistent Segment Tree 2](https://www.luogu.com.cn/problem/P3834))"
     Cho một dãy số, truy vấn số nhỏ thứ $k$ trên một đoạn.
 
 ??? note "Lời giải"
-    Độ phức tạp của cây lồng cây (Segment Tree trong Fenwick Tree) và tìm kiếm nhị phân song song khi giải bài toán tìm số nhỏ thứ $k$ trên đoạn có cập nhật đều là $O(n \log^2 n)$. Tuy nhiên, bài toán tìm số nhỏ thứ $k$ trên đoạn tĩnh có thể giải bằng Cây phân đoạn bền bỉ (Persistent Segment Tree) với độ phức tạp thời gian $O(n \log n)$, trong khi hầu hết các code tìm kiếm nhị phân song song giải bài toán này đều có độ phức tạp thời gian $O(n \log^2 n)$, đối mặt với nguy cơ TLE khi dữ liệu lớn (ở đây mặc định miền giá trị cùng bậc với độ dài dãy số; trường hợp miền giá trị không cùng bậc có thể chuyển về cùng bậc thông qua rời rạc hóa).
+    Độ phức tạp của cây lồng cây (Segment Tree trong Fenwick Tree) và tìm kiếm nhị phân song song khi giải bài toán tìm số nhỏ thứ $k$ trên đoạn có cập nhật đều là $O(n \log^2 n)$. Tuy nhiên, bài toán tìm số nhỏ thứ $k$ trên đoạn tĩnh có thể giải bằng Persistent Segment Tree với độ phức tạp thời gian $O(n \log n)$, trong khi hầu hết các code tìm kiếm nhị phân song song giải bài toán này đều có độ phức tạp thời gian $O(n \log^2 n)$, đối mặt với nguy cơ TLE khi dữ liệu lớn (ở đây mặc định miền giá trị cùng bậc với độ dài dãy số; trường hợp miền giá trị không cùng bậc có thể chuyển về cùng bậc thông qua rời rạc hóa).
     
     **Tối ưu**
     
     1.  Ở mỗi vòng phân chia, nếu trong dãy hiện tại có $t$ số nhỏ hơn hoặc bằng $mid$, thì sau khi phân chia, truy vấn thực chất đang hỏi số nhỏ thứ $k - t$ ở khoảng bên phải, do đó các truy vấn được chia sang khoảng bên phải đã bị sửa đổi. Nếu miền giá trị ban đầu của đáp án là $[L,R]$, và miền giá trị của đáp án ở một lần phân chia là $[l,r]$, thì đối với các truy vấn tham gia lần phân chia này, ảnh hưởng của mọi giá trị trong $[L,l)$ đối với chúng đã được loại bỏ từ trước đó.
-    2.  Do cần làm cho mỗi vòng phân chia chỉ liên quan đến miền giá trị đáp án hiện tại $[l,r]$, Cây chỉ số nhị phân cần phải được nạp lại và làm rỗng nhiều lần.
+    2.  Do cần làm cho mỗi vòng phân chia chỉ liên quan đến miền giá trị đáp án hiện tại $[l,r]$, Fenwick Tree cần phải được nạp lại và làm rỗng nhiều lần.
     
     Vậy nếu việc phân chia không chỉ liên quan đến miền giá trị đáp án hiện tại thì sao?
     
-    Từ đó ta có thể thu được một phương pháp tối ưu liên quan đến toàn bộ dãy số: duy trì một con trỏ $pos$ theo dõi giá trị $mid$ (tâm chia để trị) của mỗi vòng phân chia, đặt giá trị tại các chỉ số tương ứng với mọi phần tử $\leq pos$ trong Cây chỉ số nhị phân thành $1$, các vị trí còn lại trong Cây chỉ số nhị phân là $0$. Trước mỗi lần phân chia, di chuyển $pos$ và cập nhật Cây chỉ số nhị phân. Số lần di chuyển của con trỏ $pos$ cùng bậc với $n \log n$. Khi phân chia, với mỗi truy vấn ta tra cứu giá trị của đoạn tương ứng trong Cây chỉ số nhị phân, nếu thỏa mãn thì chia sang khoảng bên trái, ngược lại chia sang khoảng bên phải, **không cần sửa đổi truy vấn**.
+    Từ đó ta có thể thu được một phương pháp tối ưu liên quan đến toàn bộ dãy số: duy trì một con trỏ $pos$ theo dõi giá trị $mid$ (tâm chia để trị) của mỗi vòng phân chia, đặt giá trị tại các chỉ số tương ứng với mọi phần tử $\leq pos$ trong Fenwick Tree thành $1$, các vị trí còn lại trong Fenwick Tree là $0$. Trước mỗi lần phân chia, di chuyển $pos$ và cập nhật Fenwick Tree. Số lần di chuyển của con trỏ $pos$ cùng bậc với $n \log n$. Khi phân chia, với mỗi truy vấn ta tra cứu giá trị của đoạn tương ứng trong Fenwick Tree, nếu thỏa mãn thì chia sang khoảng bên trái, ngược lại chia sang khoảng bên phải, **không cần sửa đổi truy vấn**.
     
-    Vì cần theo dõi tâm chia để trị, ta phải để $pos$ cập nhật chính xác Cây chỉ số nhị phân. Trước khi tìm kiếm nhị phân song song, sắp xếp dãy số theo giá trị phần tử và ghi lại chỉ số tương ứng của phần tử đó; khi con trỏ di chuyển, thực hiện cập nhật tương ứng trên Cây chỉ số nhị phân tại các chỉ số này. Đối với phần lớn các bài toán **có thể giải bằng tìm kiếm nhị phân song song và không có thao tác sửa đổi**, đều có thể áp dụng tối ưu này để giảm đáng kể số lần sử dụng cấu trúc dữ liệu.
+    Vì cần theo dõi tâm chia để trị, ta phải để $pos$ cập nhật chính xác Fenwick Tree. Trước khi tìm kiếm nhị phân song song, sắp xếp dãy số theo giá trị phần tử và ghi lại chỉ số tương ứng của phần tử đó; khi con trỏ di chuyển, thực hiện cập nhật tương ứng trên Fenwick Tree tại các chỉ số này. Đối với phần lớn các bài toán **có thể giải bằng tìm kiếm nhị phân song song và không có thao tác sửa đổi**, đều có thể áp dụng tối ưu này để giảm đáng kể số lần sử dụng cấu trúc dữ liệu.
     
-    Do giảm bớt rất nhiều thao tác nạp và làm rỗng Cây chỉ số nhị phân, việc áp dụng tối ưu này thường cải thiện rõ rệt hiệu suất của tìm kiếm nhị phân song song (ngay cả khi chỉ là tối ưu hằng số); trên bài toán tìm giá trị nhỏ thứ $k$ trên đoạn tĩnh, hiệu suất không hề thua kém Cây phân đoạn bền bỉ vốn có độ phức tạp thời gian tốt hơn. Chú ý rằng bài toán tìm giá trị nhỏ thứ $k$ trên đoạn tĩnh cũng tồn tại cách cài đặt tìm kiếm nhị phân song song với độ phức tạp thời gian $O(n \log n)$.
+    Do giảm bớt rất nhiều thao tác nạp và làm rỗng Fenwick Tree, việc áp dụng tối ưu này thường cải thiện rõ rệt hiệu suất của tìm kiếm nhị phân song song (ngay cả khi chỉ là tối ưu hằng số); trên bài toán tìm giá trị nhỏ thứ $k$ trên đoạn tĩnh, hiệu suất không hề thua kém Persistent Segment Tree vốn có độ phức tạp thời gian tốt hơn. Chú ý rằng bài toán tìm giá trị nhỏ thứ $k$ trên đoạn tĩnh cũng tồn tại cách cài đặt tìm kiếm nhị phân song song với độ phức tạp thời gian $O(n \log n)$.
 
 ??? note "Code tham khảo (phần chính)"
     ```cpp
@@ -250,7 +255,8 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
         return;
       }
       int cnt1 = 0, cnt2 = 0, mid = (ql + qr) >> 1;
-      // Theo dõi tâm chia để trị, coi như các giá trị trong [1,pos] đã được nạp vào Fenwick Tree
+      // Theo dõi tâm chia để trị, coi như các giá trị trong [1,pos] đã được nạp vào
+      // Fenwick Tree
       while (pos <= n - 1 && a[pos + 1].first <= mid)
         add(a[pos + 1].second, 1), ++pos;
       while (pos >= 1 && a[pos].first > mid) add(a[pos].second, -1), --pos;
@@ -298,7 +304,7 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
     
     Xét việc dùng tìm kiếm nhị phân song song để giải quyết bài toán này: tìm kiếm nhị phân song song là một thuật toán ngoại tuyến (offline) giải hiệu quả bài toán tìm phần tử nhỏ thứ $k$ trên đoạn, còn [Chia để trị CDQ](./cdq-divide.md) có thể giải hiệu quả bài toán tìm thứ hạng trong đoạn theo cách ngoại tuyến. Chạy một lần chia để trị CDQ trước để tìm thứ hạng, sau đó có thể dùng tìm kiếm nhị phân song song để thu được phần tử đứng trước và phần tử đứng sau trong đoạn.
     
-    Bài toán này cũng có thể giải ngoại tuyến trong một lần bằng chia để trị CDQ lồng Cây phân đoạn (Segment Tree), nhưng hiệu suất kém hơn nhiều so với việc chạy hai lần gồm chia để trị CDQ + tìm kiếm nhị phân song song.
+    Bài toán này cũng có thể giải ngoại tuyến trong một lần bằng chia để trị CDQ lồng Segment Tree, nhưng hiệu suất kém hơn nhiều so với việc chạy hai lần gồm chia để trị CDQ + tìm kiếm nhị phân song song.
 
 ### Xây dựng dãy đơn điệu
 
@@ -325,7 +331,9 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
         return;
       }
       int cnt = 0,
-          mid = ql + ((qr - ql) >> 1);  // Mặc định ban đầu điền mid+1, chia hết sang khoảng bên phải
+          mid = ql +
+                ((qr - ql) >>
+                 1);  // Mặc định ban đầu điền mid+1, chia hết sang khoảng bên phải
       long long res = 0ll, sum = 0ll;
       for (int i = l; i <= r; i++) sum += abs(a[i] - (mid + 1));
       res = sum;
@@ -333,7 +341,9 @@ Dưới đây là cách viết theo phong cách thi đấu sử dụng tìm ki�
            i++) {  // Thử đổi [l,i] từ mid+1 thành mid và chia sang khoảng bên trái
         sum -= abs(a[i] - (mid + 1));
         sum += abs(a[i] - mid);
-        if (sum < res) cnt = i - l + 1, res = sum;  // Phát hiện [l,i] lấy mid tối ưu hơn, cập nhật
+        if (sum < res)
+          cnt = i - l + 1,
+          res = sum;  // Phát hiện [l,i] lấy mid tối ưu hơn, cập nhật
       }
       overall_binary(l, l + cnt - 1, ql, mid);
       overall_binary(l + cnt, r, mid + 1, qr);

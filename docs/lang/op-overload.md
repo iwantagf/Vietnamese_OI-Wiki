@@ -94,9 +94,9 @@ Ngoài ra, trong các toán tử tăng giảm dựng sẵn, toán tử tiền t�
 Đối với kiểu T, định nghĩa nạp chồng toán tử tăng điển hình như sau:
 
 | Định nghĩa nạp chồng (lấy `++` làm ví dụ) | Hàm thành viên          | Hàm không phải thành viên  |
-| ---------------------------------------- | ----------------------- | -------------------------- |
-| Tiền tố                                  | `T& T::operator++();`   | `T& operator++(T& a);`     |
-| Hậu tố                                   | `T T::operator++(int);` | `T operator++(T& a, int);` |
+| ----------------------------------------- | ----------------------- | -------------------------- |
+| Tiền tố                                   | `T& T::operator++();`   | `T& operator++(T& a);`     |
+| Hậu tố                                    | `T T::operator++(int);` | `T operator++(T& a, int);` |
 
 ### Toán tử gọi hàm
 

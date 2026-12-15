@@ -21,7 +21,8 @@ char t[N];
 
 // Thêm tuần tự, khi truy vấn thì đảo ngược xâu truy vấn
 // Tiền tố kết thúc tại i tương ứng với nút có chỉ số là i
-// Lưu ý: Không được cài đặt xóa lười (lazy deletion), nếu không có thể làm hỏng cấu trúc cây
+// Lưu ý: Không được cài đặt xóa lười (lazy deletion), nếu không có thể làm hỏng
+// cấu trúc cây
 constexpr double alpha = 0.75;
 int root;
 int sz[N], L[N], R[N];

@@ -17,7 +17,8 @@ void sift_down(int arr[], int start, int end) {
     // Nếu nút cha lớn hơn nút con, việc điều chỉnh hoàn tất, thoát hàm ngay
     if (arr[parent] >= arr[child])
       return;
-    else {  // Ngược lại, hoán đổi nút cha và nút con, rồi tiếp tục so sánh nút con với nút cháu
+    else {  // Ngược lại, hoán đổi nút cha và nút con, rồi tiếp tục so sánh nút
+            // con với nút cháu
       swap(arr[parent], arr[child]);
       parent = child;
       child = parent * 2 + 1;
@@ -26,9 +27,12 @@ void sift_down(int arr[], int start, int end) {
 }
 
 void heap_sort(int arr[], int len) {
-  // Bắt đầu sift down từ nút cha của nút cuối cùng để hoàn thành việc tạo heap (heapify)
+  // Bắt đầu sift down từ nút cha của nút cuối cùng để hoàn thành việc tạo heap
+  // (heapify)
   for (int i = (len - 1 - 1) / 2; i >= 0; i--) sift_down(arr, i, len - 1);
-  // Đổi chỗ phần tử đầu tiên với phần tử ngay trước các phần tử đã sắp xếp, rồi điều chỉnh lại (các phần tử trước phần tử vừa đổi), cho đến khi sắp xếp xong
+  // Đổi chỗ phần tử đầu tiên với phần tử ngay trước các phần tử đã sắp xếp, rồi
+  // điều chỉnh lại (các phần tử trước phần tử vừa đổi), cho đến khi sắp xếp
+  // xong
   for (int i = len - 1; i > 0; i--) {
     swap(arr[0], arr[i]);
     sift_down(arr, 0, i - 1);

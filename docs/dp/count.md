@@ -39,7 +39,7 @@ Từ đây ta có thể dùng phương pháp DP để giải bài toán.
 
 Có thể thấy, cả DP đếm và DP tối ưu hóa đều là tìm một giá trị (kích thước tập hợp, giá trị tối ưu) trong một phạm vi $\Omega$; giá trị này thu được bằng cách xử lý từng phần tử trong $\Omega$, sau đó tổng hợp các giá trị đã xử lý lại.
 
-Ví dụ, trong bài toán cái túi 0-1, mỗi phương án $S$ trong $\Omega$ là một tập hợp đồ vật hợp lệ. Xử lý $S$ sẽ thu được $w(S)$, tức tổng giá trị các đồ vật trong $S$. Lấy giá trị lớn nhất trong tất cả các giá trị đã xử lý sẽ được đáp án.
+Ví dụ, trong bài toán Knapsack 0-1, mỗi phương án $S$ trong $\Omega$ là một tập hợp đồ vật hợp lệ. Xử lý $S$ sẽ thu được $w(S)$, tức tổng giá trị các đồ vật trong $S$. Lấy giá trị lớn nhất trong tất cả các giá trị đã xử lý sẽ được đáp án.
 
 Đối với bài toán đếm, các phần tử trong $\Omega$ chính là các phần tử của tập hợp $S$ cần đếm số lượng. Phép xử lý ở đây là biến mọi phần tử trong $S$ thành $1$, rồi cộng các số $1$ này lại; vì mỗi phần tử trong $S$ tương ứng với một số $1$, nên giá trị thu được chính là số lượng phần tử của $S$.
 

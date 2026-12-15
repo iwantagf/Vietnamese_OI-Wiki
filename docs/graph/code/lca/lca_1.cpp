@@ -11,9 +11,11 @@ int fa[MXN][31], cost[MXN][31], dep[MXN];
 int n, m;
 int a, b, c;
 
-// dfs, dùng để chuẩn bị cho thuật toán lca. Nhận hai tham số: đỉnh bắt đầu dfs và đỉnh cha của nó.
+// dfs, dùng để chuẩn bị cho thuật toán lca. Nhận hai tham số: đỉnh bắt đầu dfs
+// và đỉnh cha của nó.
 void dfs(int root, int fno) {
-  // Khởi tạo: tổ tiên thứ 2^0 = 1 chính là đỉnh cha của nó, dep cũng lớn hơn đỉnh cha 1 đơn vị.
+  // Khởi tạo: tổ tiên thứ 2^0 = 1 chính là đỉnh cha của nó, dep cũng lớn hơn
+  // đỉnh cha 1 đơn vị.
   fa[root][0] = fno;
   dep[root] = dep[fa[root][0]] + 1;
   // Khởi tạo: các đỉnh tổ tiên khác: tổ tiên thứ 2^i là tổ tiên thứ
@@ -31,7 +33,8 @@ void dfs(int root, int fno) {
   }
 }
 
-// lca. Dùng thuật toán nâng nhị phân (Binary Lifting) để tính đỉnh lca của x và y.
+// lca. Dùng thuật toán nâng nhị phân (Binary Lifting) để tính đỉnh lca của x và
+// y.
 int lca(int x, int y) {
   // Đảm bảo y sâu hơn x.
   if (dep[x] > dep[y]) swap(x, y);
@@ -60,7 +63,8 @@ void Solve() {
   memset(fa, 0, sizeof(fa));
   memset(cost, 0, sizeof(cost));
   memset(dep, 0, sizeof(dep));
-  // Đọc dữ liệu cây: tổng cộng có n đỉnh, m truy vấn, mỗi lần tìm đỉnh lca của hai đỉnh.
+  // Đọc dữ liệu cây: tổng cộng có n đỉnh, m truy vấn, mỗi lần tìm đỉnh lca của
+  // hai đỉnh.
   cin >> n >> m;
   // Khởi tạo cạnh và trọng số cạnh của cây
   for (int i = 1; i <= n; ++i) {

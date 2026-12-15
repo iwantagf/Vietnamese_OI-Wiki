@@ -54,7 +54,7 @@ Các kiểu số nguyên thông thường có 5 mức theo độ rộng bit: `ch
 
 Chuẩn C++ đảm bảo `1 == sizeof(char) <= sizeof(short) <= sizeof(int) <= sizeof(long) <= sizeof(long long)`
 
-Vì lý do lịch sử, độ rộng bit của kiểu số nguyên có nhiều mô hình phổ biến khác nhau; để giải quyết vấn đề này, C99/C++11 đã giới thiệu [Kiểu số nguyên độ rộng cố định](#定宽整数类型).
+Vì lý do lịch sử, độ rộng bit của kiểu số nguyên có nhiều mô hình phổ biến khác nhau; để giải quyết vấn đề này, C99/C++11 đã giới thiệu [Kiểu số nguyên độ rộng cố định](#kiểu-số-nguyên-độ-rộng-cố-định).
 
 ???+ note "Kích thước của kiểu `int`"
     Trong chuẩn C++, quy định số bit của `int` **ít nhất** là $16$ bit.
@@ -76,27 +76,27 @@ Kích thước:
 
 Bảng dưới đây trình bày độ rộng bit và phạm vi biểu diễn của các kiểu số nguyên trong **trường hợp thông thường** (trên một số ít nền tảng, phạm vi biểu diễn của một số kiểu có thể khác với bảng dưới đây):
 
-| Tên kiểu                                                              | Kiểu tương đương         | Độ rộng bit (Chuẩn C++) | Độ rộng bit (Phổ biến) | Độ rộng bit (Ít gặp hơn)                     |
-| --------------------------------------------------------------------- | ------------------------ | ----------------------- | ---------------------- | -------------------------------------------- |
-| `signed char`                                                         | `signed char`            | $8$                     | -                      | -                                            |
-| `unsigned char`                                                       | `unsigned char`          | $8$                     | -                      | -                                            |
-| `short`,`short int`,`signed short`,`signed short int`                 | `short int`              | $\geq 16$               | $16$                   | -                                            |
-| `unsigned short`,`unsigned short int`                                 | `unsigned short int`     | $\geq 16$               | $16$                   | -                                            |
-| `int`,`signed`,`signed int`                                           | `int`                    | $\geq 16$               | $32$                   | $16$ (thường gặp ở Win16 API)                |
-| `unsigned`,`unsigned int`                                             | `unsigned int`           | $\geq 16$               | $32$                   | $16$ (thường gặp ở Win16 API)                |
-| `long`,`long int`,`signed long`,`signed long int`                     | `long int`               | $\geq 32$               | $32$                   | $64$ (thường gặp trên Linux, macOS 64-bit)   |
-| `unsigned long`,`unsigned long int`                                   | `unsigned long int`      | $\geq 32$               | $32$                   | $64$ (thường gặp trên Linux, macOS 64-bit)   |
-| `long long`,`long long int`,`signed long long`,`signed long long int` | `long long int`          | $\geq 64$               | $64$                   | -                                            |
-| `unsigned long long`,`unsigned long long int`                         | `unsigned long long int` | $\geq 64$               | $64$                   | -                                            |
+| Tên kiểu                                                              | Kiểu tương đương         | Độ rộng bit (Chuẩn C++) | Độ rộng bit (Phổ biến) | Độ rộng bit (Ít gặp hơn)                   |
+| --------------------------------------------------------------------- | ------------------------ | ----------------------- | ---------------------- | ------------------------------------------ |
+| `signed char`                                                         | `signed char`            | $8$                     | -                      | -                                          |
+| `unsigned char`                                                       | `unsigned char`          | $8$                     | -                      | -                                          |
+| `short`,`short int`,`signed short`,`signed short int`                 | `short int`              | $\geq 16$               | $16$                   | -                                          |
+| `unsigned short`,`unsigned short int`                                 | `unsigned short int`     | $\geq 16$               | $16$                   | -                                          |
+| `int`,`signed`,`signed int`                                           | `int`                    | $\geq 16$               | $32$                   | $16$ (thường gặp ở Win16 API)              |
+| `unsigned`,`unsigned int`                                             | `unsigned int`           | $\geq 16$               | $32$                   | $16$ (thường gặp ở Win16 API)              |
+| `long`,`long int`,`signed long`,`signed long int`                     | `long int`               | $\geq 32$               | $32$                   | $64$ (thường gặp trên Linux, macOS 64-bit) |
+| `unsigned long`,`unsigned long int`                                   | `unsigned long int`      | $\geq 32$               | $32$                   | $64$ (thường gặp trên Linux, macOS 64-bit) |
+| `long long`,`long long int`,`signed long long`,`signed long long int` | `long long int`          | $\geq 64$               | $64$                   | -                                          |
+| `unsigned long long`,`unsigned long long int`                         | `unsigned long long int` | $\geq 64$               | $64$                   | -                                          |
 
 Khi độ rộng bit là $x$, phạm vi biểu diễn của kiểu có dấu là $-2^{x-1}\sim 2^{x-1}-1$[^note16], và phạm vi biểu diễn của kiểu không dấu là $0 \sim 2^x-1$. Cụ thể, có bảng sau:
 
-| Độ rộng bit | Phạm vi biểu diễn                                               |
-| ----------- | --------------------------------------------------------------- |
-| $8$         | Có dấu: $-2^{7}\sim 2^{7}-1$, Không dấu: $0 \sim 2^{8}-1$       |
-| $16$        | Có dấu: $-2^{15}\sim 2^{15}-1$, Không dấu: $0 \sim 2^{16}-1$    |
-| $32$        | Có dấu: $-2^{31}\sim 2^{31}-1$, Không dấu: $0 \sim 2^{32}-1$    |
-| $64$        | Có dấu: $-2^{63}\sim 2^{63}-1$, Không dấu: $0 \sim 2^{64}-1$    |
+| Độ rộng bit | Phạm vi biểu diễn                                            |
+| ----------- | ------------------------------------------------------------ |
+| $8$         | Có dấu: $-2^{7}\sim 2^{7}-1$, Không dấu: $0 \sim 2^{8}-1$    |
+| $16$        | Có dấu: $-2^{15}\sim 2^{15}-1$, Không dấu: $0 \sim 2^{16}-1$ |
+| $32$        | Có dấu: $-2^{31}\sim 2^{31}-1$, Không dấu: $0 \sim 2^{32}-1$ |
+| $64$        | Có dấu: $-2^{63}\sim 2^{63}-1$, Không dấu: $0 \sim 2^{64}-1$ |
 
 ???+ note "Cách viết kiểu tương đương"
     Nếu không gây nhập nhằng, có thể lược bỏ một số từ khóa bổ nghĩa hoặc thay đổi thứ tự của chúng. Điều này có nghĩa là cùng một kiểu có thể có nhiều cách viết tương đương.
@@ -208,12 +208,12 @@ Dùng để lưu trữ "số thực" (lưu ý đây không phải số thực th
 -   `double`: kiểu dấu phẩy động độ chính xác kép. Nếu được hỗ trợ sẽ khớp với định dạng IEEE-754 binary64.
 -   `long double`: kiểu dấu phẩy động độ chính xác mở rộng. Nếu được hỗ trợ sẽ khớp với định dạng IEEE-754 binary128; nếu không, nếu được hỗ trợ sẽ khớp với định dạng mở rộng IEEE-754 binary64; nếu không nữa sẽ khớp với một định dạng dấu phẩy động mở rộng không thuộc IEEE-754 có độ chính xác tốt hơn binary64 và miền giá trị ít nhất tốt bằng binary64; nếu không nữa sẽ khớp với định dạng IEEE-754 binary64.
 
-| Định dạng dấu phẩy động              | Độ rộng bit | Số dương lớn nhất          | Số chữ số chính xác |
-| ------------------------------------ | ----------- | -------------------------- | ------------------- |
-| Định dạng IEEE-754 binary32          | $32$        | $3.4\times 10^{38}$        | $6\sim 9$           |
-| Định dạng IEEE-754 binary64          | $64$        | $1.8\times 10^{308}$       | $15\sim 17$         |
-| Định dạng mở rộng IEEE-754 binary64  | $\geq 80$   | $\geq 1.2\times 10^{4932}$ | $\geq 18\sim 21$    |
-| Định dạng IEEE-754 binary128         | $128$       | $1.2\times 10^{4932}$      | $33\sim 36$         |
+| Định dạng dấu phẩy động             | Độ rộng bit | Số dương lớn nhất          | Số chữ số chính xác |
+| ----------------------------------- | ----------- | -------------------------- | ------------------- |
+| Định dạng IEEE-754 binary32         | $32$        | $3.4\times 10^{38}$        | $6\sim 9$           |
+| Định dạng IEEE-754 binary64         | $64$        | $1.8\times 10^{308}$       | $15\sim 17$         |
+| Định dạng mở rộng IEEE-754 binary64 | $\geq 80$   | $\geq 1.2\times 10^{4932}$ | $\geq 18\sim 21$    |
+| Định dạng IEEE-754 binary128        | $128$       | $1.2\times 10^{4932}$      | $33\sim 36$         |
 
 > Số âm nhỏ nhất của định dạng dấu phẩy động IEEE-754 là số đối của số dương lớn nhất.
 
@@ -231,7 +231,7 @@ Kiểu `void` là kiểu không có giá trị (vô kiểu). Khác với các ki
 
 ### Kiểu con trỏ rỗng
 
-Vui lòng tham khảo [chương tương ứng của con trỏ](./pointer.md#空指针)
+Vui lòng tham khảo [chương tương ứng của con trỏ](./pointer.md#con-trỏ-null)
 
 ## Kiểu số nguyên độ rộng cố định
 
@@ -295,13 +295,16 @@ Ngoài ra, C++ cung cấp mẫu lớp (class template) `std::numeric_limits` tro
 #include <cstdint>
 #include <limits>
 
-std::numeric_limits<int32_t>::max();  // Giá trị lớn nhất của int32_t, 2'147'483'647
-std::numeric_limits<int32_t>::min();  // Giá trị nhỏ nhất của int32_t, -2'147'483'648
+std::numeric_limits<int32_t>::max();  // Giá trị lớn nhất của int32_t,
+                                      // 2'147'483'647
+std::numeric_limits<int32_t>::min();  // Giá trị nhỏ nhất của int32_t,
+                                      // -2'147'483'648
 
-std::numeric_limits<double>::min();  // Giá trị chuẩn hóa dương nhỏ nhất của double,
-                                     // xấp xỉ 2.22507e-308
-std::numeric_limits<double>::epsilon();  // Hiệu giữa 1.0 và giá trị biểu diễn được tiếp theo của double,
-                                         // xấp xỉ 2.22045e-16
+std::numeric_limits<double>::min();  // Giá trị chuẩn hóa dương nhỏ nhất của
+                                     // double, xấp xỉ 2.22507e-308
+std::numeric_limits<double>::epsilon();  // Hiệu giữa 1.0 và giá trị biểu diễn
+                                         // được tiếp theo của double, xấp
+                                         // xỉ 2.22045e-16
 ```
 
 ## Chuyển đổi kiểu
@@ -437,7 +440,7 @@ Trong quá trình chuyển đổi giá trị số, giá trị có thể bị tha
 
     Ví dụ khi chuyển đổi `(unsigned int)4'294'967'295` (`(unsigned int)0b1111'1111'1111'1111'1111'1111'1111'1111`) sang kiểu `short`, kết quả là `(short)-1` (`(short)0b1111'1111'1111'1111`).
 
--   Nếu kiểu đích là `bool`, thì đó là [Chuyển đổi Boolean](#布尔转换).
+-   Nếu kiểu đích là `bool`, thì đó là [Chuyển đổi Boolean](#chuyển-đổi-boolean).
 
 -   Nếu kiểu nguồn là `bool`, thì `false` chuyển thành 0 của kiểu tương ứng, `true` chuyển thành 1 của kiểu tương ứng.
 
@@ -451,7 +454,7 @@ Khi chuyển đổi số dấu phẩy động có độ rộng bit lớn hơn sa
 
 -   Khi chuyển đổi số dấu phẩy động sang số nguyên, toàn bộ phần thập phân của số dấu phẩy động sẽ bị loại bỏ.
 
-    Nếu kiểu đích là `bool`, thì đó là [Chuyển đổi Boolean](#布尔转换).
+    Nếu kiểu đích là `bool`, thì đó là [Chuyển đổi Boolean](#chuyển-đổi-boolean).
 
 -   Khi chuyển đổi số nguyên sang số dấu phẩy động, số đó sẽ được làm tròn đến giá trị gần nhất trong kiểu đích.
 
@@ -540,4 +543,4 @@ Nếu sửa đổi giá trị của hằng số, ở bước biên dịch sẽ b
 
 [^note15]: Nói chính xác hơn là [điểm khai báo (point of declaration)](https://zh.cppreference.com/w/cpp/language/scope#.E5.A3.B0.E6.98.8E.E7.82.B9).
 
-[^note16]: Trước C++20 quy định số nguyên có dấu ít nhất phải bao phủ phạm vi biểu diễn của [mã bù 1 (ones' complement)](../math/bit.md#整数与位序列) (tức $-2^{x-1}+1\sim 2^{x-1}-1$), nhưng thực tế đại đa số cài đặt đều dùng [mã bù 2 (two's complement)](../math/bit.md#整数与位序列); từ C++20 quy định thêm rằng số nguyên có dấu bắt buộc phải cài đặt bằng mã bù 2. Xem chi tiết tại [Range of values - cppreference](https://en.cppreference.com/w/cpp/language/types.html#Range_of_values).
+[^note16]: Trước C++20 quy định số nguyên có dấu ít nhất phải bao phủ phạm vi biểu diễn của [mã bù 1 (ones' complement)](../math/bit.md#số-nguyên-và-dãy-bit) (tức $-2^{x-1}+1\sim 2^{x-1}-1$), nhưng thực tế đại đa số cài đặt đều dùng [mã bù 2 (two's complement)](../math/bit.md#số-nguyên-và-dãy-bit); từ C++20 quy định thêm rằng số nguyên có dấu bắt buộc phải cài đặt bằng mã bù 2. Xem chi tiết tại [Range of values - cppreference](https://en.cppreference.com/w/cpp/language/types.html#Range_of_values).

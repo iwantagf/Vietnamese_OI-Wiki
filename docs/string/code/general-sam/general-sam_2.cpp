@@ -3,18 +3,19 @@
 using namespace std;
 
 constexpr int MAXN = 2000000;  // Gấp đôi độ dài xâu
-constexpr int CHAR_NUM = 30;   // Kích thước bảng chữ cái, chú ý sửa (-'a') bên dưới
-constexpr int NUM = 15;        // Số lượng xâu
+constexpr int CHAR_NUM =
+    30;  // Kích thước bảng chữ cái, chú ý sửa (-'a') bên dưới
+constexpr int NUM = 15;  // Số lượng xâu
 
 struct exSAM {
   int len[MAXN];             // Độ dài nút
   int link[MAXN];            // Liên kết hậu tố (suffix link)
   int next[MAXN][CHAR_NUM];  // Chuyển trạng thái
   int tot;                   // Tổng số nút: [0, tot)
-  int lenSorted[MAXN];   // Mảng đã sắp xếp theo len, chỉ sắp xếp đoạn [1, tot),
-                         // phạm vi chỉ số cuối cùng là [0, tot - 1)
+  int lenSorted[MAXN];  // Mảng đã sắp xếp theo len, chỉ sắp xếp đoạn [1, tot),
+                        // phạm vi chỉ số cuối cùng là [0, tot - 1)
   int sizeC[MAXN][NUM];  // Biểu thị số lượng xâu con của một xâu nào đó
-  int curString;         // Số lượng xâu thực tế
+  int curString;  // Số lượng xâu thực tế
   /**
    * Mảng phụ trợ dùng cho sắp xếp đếm (counting sort)
    */

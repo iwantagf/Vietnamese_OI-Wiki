@@ -13,7 +13,8 @@ author: Xeonacid, ksyx, Early0v0
 ### Định nghĩa
 
 ```cpp
-std::stack<TypeName> s;  // Sử dụng container nền mặc định là deque, kiểu dữ liệu là TypeName
+std::stack<TypeName>
+    s;  // Sử dụng container nền mặc định là deque, kiểu dữ liệu là TypeName
 std::stack<TypeName, Container> s;  // Sử dụng Container làm container nền
 std::stack<TypeName> s2(s1);        // Sao chép s1 để khởi tạo s2
 ```
@@ -55,7 +56,8 @@ std::cout << s1.empty() << " " << s2.empty() << std::endl;  // 1 0
 ### Định nghĩa
 
 ```cpp
-std::queue<TypeName> q;  // Sử dụng container nền mặc định là deque, kiểu dữ liệu là TypeName
+std::queue<TypeName>
+    q;  // Sử dụng container nền mặc định là deque, kiểu dữ liệu là TypeName
 std::queue<TypeName, Container> q;  // Sử dụng Container làm container nền
 
 std::queue<TypeName> q2(q1);  // Sao chép q1 để khởi tạo q2
@@ -98,15 +100,17 @@ Hàng đợi ưu tiên `std::priority_queue` là một loại [Heap](../../ds/he
 ### Định nghĩa
 
 ```cpp
-std::priority_queue<TypeName> q;             // Kiểu dữ liệu là TypeName
-std::priority_queue<TypeName, Container> q;  // Sử dụng Container làm container nền
+std::priority_queue<TypeName> q;  // Kiểu dữ liệu là TypeName
+std::priority_queue<TypeName, Container>
+    q;  // Sử dụng Container làm container nền
 std::priority_queue<TypeName, Container, Compare> q;
 // Sử dụng Container làm container nền, sử dụng Compare làm kiểu so sánh
 
 // Mặc định sử dụng container nền là vector
 // Kiểu so sánh là less<TypeName> (lúc này top() trả về giá trị lớn nhất)
-// Nếu muốn top() trả về giá trị nhỏ nhất, có thể đặt kiểu so sánh là greater<TypeName>
-// Lưu ý: không được bỏ qua Container để truyền trực tiếp Compare
+// Nếu muốn top() trả về giá trị nhỏ nhất, có thể đặt kiểu so sánh là
+// greater<TypeName> Lưu ý: không được bỏ qua Container để truyền trực tiếp
+// Compare
 
 // Từ C++11 trở đi, nếu dùng hàm lambda để tùy chỉnh Compare
 // thì cần truyền nó làm tham số cho hàm tạo, ví dụ:

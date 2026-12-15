@@ -25,12 +25,12 @@ Chiều rộng của các hình chữ nhật nhỏ (không nhất thiết chỉ 
 
 ### Cài đặt
 
-Dùng Cây phân đoạn (Segment Tree) để duy trì chiều dài của hình chữ nhật, tức là các điểm có số lần bao phủ lớn hơn 0 trên toàn trục số. Các yêu cầu cần đáp ứng gồm:
+Dùng Segment Tree để duy trì chiều dài của hình chữ nhật, tức là các điểm có số lần bao phủ lớn hơn 0 trên toàn trục số. Các yêu cầu cần đáp ứng gồm:
 
 -   Cộng 1 hoặc trừ 1 vào trọng số của một đoạn.
 -   Thống kê "tổng độ dài các đoạn" có trọng số lớn hơn 0 trên toàn trục số.
 
-Nếu bạn thử cài đặt trực tiếp bằng mẫu Cây phân đoạn thông thường, có thể sẽ gặp một chút trở ngại. Cụ thể, khi thực hiện cộng trên đoạn, ngay cả khi đoạn cần sửa đổi trùng khớp với đoạn mà nút đang quản lý, ta vẫn không thể biết được số lần bao phủ thay đổi như thế nào trong thời gian hằng số. Đó là vì ta không thể biết trực tiếp trong phạm vi quản lý có bao nhiêu độ dài chuyển từ 1 thành 0 (hoặc từ 0 thành 1).
+Nếu bạn thử cài đặt trực tiếp bằng mẫu Segment Tree thông thường, có thể sẽ gặp một chút trở ngại. Cụ thể, khi thực hiện cộng trên đoạn, ngay cả khi đoạn cần sửa đổi trùng khớp với đoạn mà nút đang quản lý, ta vẫn không thể biết được số lần bao phủ thay đổi như thế nào trong thời gian hằng số. Đó là vì ta không thể biết trực tiếp trong phạm vi quản lý có bao nhiêu độ dài chuyển từ 1 thành 0 (hoặc từ 0 thành 1).
 
 Bài toán này chỉ cần chia để trị đơn giản là có thể cài đặt được: duy trì hai thông tin cho đoạn mà mỗi nút quản lý là "số lần đoạn bị bao phủ hoàn toàn `v[]`" (tương tự như lazy tag không cần đẩy xuống) và "độ dài đã được bao phủ `w[]`".
 
@@ -54,7 +54,7 @@ Cần sử dụng [Rời rạc hóa](../misc/discrete.md).
     -   Đóng góp của các cạnh ngang chính là lượng thay đổi của độ dài bị bao phủ.
     -   Tính riêng một lần theo mỗi phương (ngang và dọc) có thể tránh được việc phải xét riêng các cạnh thẳng đứng.
     -   Khi sắp xếp các thao tác, chú ý xét trường hợp hai cạnh của hình chữ nhật trùng nhau.
-    -   Giới hạn dữ liệu cho phép không cần dùng Cây phân đoạn, có thể mô phỏng trực tiếp trong thời gian bình phương.
+    -   Giới hạn dữ liệu cho phép không cần dùng Segment Tree, có thể mô phỏng trực tiếp trong thời gian bình phương.
 
 ## Phạm vi trực giao $B$ chiều
 
@@ -64,7 +64,7 @@ Nói chung, phạm vi trực giao 1 chiều gọi tắt là đoạn (khoảng), 
 
 Khi xử lý các bài toán 2 chiều tĩnh, ta có thể dùng đường quét để quét một chiều, và dùng cấu trúc dữ liệu để duy trì chiều còn lại.
 Khi đường quét quét từ trái sang phải, nó sẽ tạo ra các thao tác cập nhật và truy vấn trên chiều được duy trì bởi cấu trúc dữ liệu.
-Nếu thông tin truy vấn có tính chất khả hiệu (có thể tính bằng phép trừ hiệu), ta dùng trực tiếp phép hiệu; ngược lại, cần sử dụng chia để trị. Phép hiệu thường được duy trì bằng Cây chỉ số nhị phân (Fenwick Tree / BIT) và Cây phân đoạn, nhưng do Cây chỉ số nhị phân dễ viết và có hằng số nhỏ hơn nên đa số mọi người sẽ chọn dùng Cây chỉ số nhị phân để duy trì. Chia để trị thường là chia để trị CDQ (nhưng ở đây không đề cập đến chia để trị).
+Nếu thông tin truy vấn có tính chất khả hiệu (có thể tính bằng phép trừ hiệu), ta dùng trực tiếp phép hiệu; ngược lại, cần sử dụng chia để trị. Phép hiệu thường được duy trì bằng Fenwick Tree (BIT) và Segment Tree, nhưng do Fenwick Tree dễ viết và có hằng số nhỏ hơn nên đa số mọi người sẽ chọn dùng Fenwick Tree để duy trì. Chia để trị thường là chia để trị CDQ (nhưng ở đây không đề cập đến chia để trị).
 
 Cũng có thể hiểu theo góc độ dãy số thay vì mặt phẳng 2D để trực quan hơn: đường quét duyệt đầu mút phải $r = 1 \cdots n$, duy trì một cấu trúc dữ liệu hỗ trợ truy vấn sau: với $r$ hiện tại và $l$ cho trước, tìm đáp án từ $l$ đến $r$. Tức là đường quét quét qua đầu mút phải của truy vấn, cấu trúc dữ liệu duy trì đáp án cho mọi đầu mút trái; hay nói cách khác là duyệt một chiều, cấu trúc dữ liệu duy trì chiều còn lại.
 
@@ -74,11 +74,11 @@ Cũng có thể hiểu theo góc độ dãy số thay vì mặt phẳng 2D để
 
 Cho một dãy số độ dài $n$ và $m$ truy vấn, mỗi truy vấn hỏi số lượng phần tử trong đoạn $[l, r]$ có giá trị nằm trong khoảng $[x, y]$.
 
-Bài toán này được gọi là đếm điểm 2D (2D Point Counting). Nó tương đương với việc truy vấn số điểm nằm bên trong một hình chữ nhật trên mặt phẳng 2D. Ở đây ta sẽ trình bày phương pháp xử lý đơn giản nhất cho bài toán này: Đường quét + Cây chỉ số nhị phân (Fenwick Tree / BIT).
+Bài toán này được gọi là đếm điểm 2D (2D Point Counting). Nó tương đương với việc truy vấn số điểm nằm bên trong một hình chữ nhật trên mặt phẳng 2D. Ở đây ta sẽ trình bày phương pháp xử lý đơn giản nhất cho bài toán này: Đường quét + Fenwick Tree (BIT).
 
-Rõ ràng đây là một bài toán 2 chiều tĩnh; thông qua đường quét, ta có thể chuyển bài toán 2 chiều tĩnh thành bài toán 1 chiều động. Để duy trì bài toán 1 chiều động, ta sử dụng cấu trúc dữ liệu để quản lý dãy số, ở đây có thể dùng Cây chỉ số nhị phân.
+Rõ ràng đây là một bài toán 2 chiều tĩnh; thông qua đường quét, ta có thể chuyển bài toán 2 chiều tĩnh thành bài toán 1 chiều động. Để duy trì bài toán 1 chiều động, ta sử dụng cấu trúc dữ liệu để quản lý dãy số, ở đây có thể dùng Fenwick Tree.
 
-Trước tiên rời rạc hóa tất cả các truy vấn, dùng Cây chỉ số nhị phân để duy trì trọng số; với mỗi truy vấn có $l$ và $r$, khi duyệt đến $l-1$ ta thống kê số lượng các số hiện tại nằm trong đoạn $[x, y]$ là $a$, tiếp tục duyệt về sau, khi duyệt đến $r$ ta thống kê số lượng các số hiện tại nằm trong đoạn $[x, y]$ là $b$, khi đó $b - a$ chính là đáp án của truy vấn đó.
+Trước tiên rời rạc hóa tất cả các truy vấn, dùng Fenwick Tree để duy trì trọng số; với mỗi truy vấn có $l$ và $r$, khi duyệt đến $l-1$ ta thống kê số lượng các số hiện tại nằm trong đoạn $[x, y]$ là $a$, tiếp tục duyệt về sau, khi duyệt đến $r$ ta thống kê số lượng các số hiện tại nằm trong đoạn $[x, y]$ là $b$, khi đó $b - a$ chính là đáp án của truy vấn đó.
 
 ### Bài tập ví dụ
 
@@ -91,7 +91,7 @@ Trước tiên rời rạc hóa tất cả các truy vấn, dùng Cây chỉ s�
         ```
 
 ???+ note "[Luogu P1908 Cặp nghịch thế](https://www.luogu.com.cn/problem/P1908)"
-    Bài toán cặp nghịch thế cũng có thể giải bằng đường quét. Xét việc chuyển bài toán đếm số cặp nghịch thế thành: duyệt từng vị trí $i$ từ sau ra trước, tìm số lượng điểm trong đoạn $[i+1, n]$ có giá trị nằm trong khoảng $[0, a_i)$. Giới hạn dữ liệu của bài là $10^9$ nên hiển nhiên phải rời rạc hóa trước; ta có thể duyệt mảng từ sau ra trước, mỗi khi duyệt tới một số thì cập nhật Cây chỉ số nhị phân (hoặc Cây phân đoạn), rồi thống kê xem trong các số đã duyệt có bao nhiêu số nhỏ hơn giá trị hiện tại. Do duyệt từ sau ra trước, đó chính là số lượng cặp nghịch thế do số hiện tại tạo thành; ta có thể dùng Cây chỉ số nhị phân hoặc Cây phân đoạn để cập nhật điểm và truy vấn đoạn.
+    Bài toán cặp nghịch thế cũng có thể giải bằng đường quét. Xét việc chuyển bài toán đếm số cặp nghịch thế thành: duyệt từng vị trí $i$ từ sau ra trước, tìm số lượng điểm trong đoạn $[i+1, n]$ có giá trị nằm trong khoảng $[0, a_i)$. Giới hạn dữ liệu của bài là $10^9$ nên hiển nhiên phải rời rạc hóa trước; ta có thể duyệt mảng từ sau ra trước, mỗi khi duyệt tới một số thì cập nhật Fenwick Tree (hoặc Segment Tree), rồi thống kê xem trong các số đã duyệt có bao nhiêu số nhỏ hơn giá trị hiện tại. Do duyệt từ sau ra trước, đó chính là số lượng cặp nghịch thế do số hiện tại tạo thành; ta có thể dùng Fenwick Tree hoặc Segment Tree để cập nhật điểm và truy vấn đoạn.
     
     ??? note "Mã nguồn"
         ```cpp
@@ -129,7 +129,7 @@ Trước tiên rời rạc hóa tất cả các truy vấn, dùng Cây chỉ s�
 
 ## Tài liệu tham khảo
 
--   [cnblogs/Yang1208: Giảng giải về Đường quét, Cây phân đoạn cấp phát động](https://www.cnblogs.com/yangsongyi/p/8378629.html)
+-   [cnblogs/Yang1208: Giảng giải về Đường quét, Segment Tree cấp phát động](https://www.cnblogs.com/yangsongyi/p/8378629.html)
 -   [csdn/riba2534: Lời giải POJ1151 Atlantis](https://blog.csdn.net/riba2534/article/details/76851233)
 -   [csdn/刀刀狗 0102: Lời giải POJ1151 Atlantis](https://blog.csdn.net/winddreams/article/details/38495093)
 -   [Bàn sơ lược về Đường quét](https://www.luogu.com.cn/article/f8q5bmnz)

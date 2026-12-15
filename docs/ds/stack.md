@@ -30,13 +30,15 @@ Có thể dùng mảng để mô phỏng ngăn xếp, như sau:
     === "C++"
         ```cpp
         int st[N];
-        // Ở đây dùng st[0] (tức *st) để biểu thị số lượng phần tử trong ngăn xếp, đồng thời cũng là chỉ số đỉnh ngăn xếp
+        // Ở đây dùng st[0] (tức *st) để biểu thị số lượng phần tử trong ngăn xếp, đồng
+        // thời cũng là chỉ số đỉnh ngăn xếp
         
         // Đẩy vào ngăn xếp (push):
         st[++*st] = var1;
         // Lấy đỉnh ngăn xếp (top):
         int u = st[*st];
-        // Lấy ra khỏi ngăn xếp (pop): chú ý vấn đề vượt giới hạn, khi *st == 0 thì không thể pop tiếp
+        // Lấy ra khỏi ngăn xếp (pop): chú ý vấn đề vượt giới hạn, khi *st == 0 thì
+        // không thể pop tiếp
         if (*st) --*st;
         // Làm rỗng ngăn xếp
         *st = 0;

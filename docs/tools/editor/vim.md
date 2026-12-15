@@ -83,7 +83,7 @@ Một số lệnh khác:
 -   `==` tự động thụt lề dòng hiện tại.
 -   Lệnh `.` có thể lặp lại lệnh vừa thực hiện trước đó. (Xem phần 「Kiến thức nâng cao」)
 
-Ở chế độ lệnh, nhấn <kbd>/</kbd>, phía dưới sẽ xuất hiện ô tìm kiếm; nhập chuỗi cần tìm rồi nhấn Enter để xem kết quả tìm kiếm. Nếu có nhiều kết quả, nhấn <kbd>n</kbd> để nhảy đến kết quả tiếp theo; nhấn <kbd>N</kbd> để nhảy về kết quả trước đó.
+Ở chế độ lệnh, nhấn <kbd>/</kbd>, phía dưới sẽ xuất hiện ô tìm kiếm; nhập string cần tìm rồi nhấn Enter để xem kết quả tìm kiếm. Nếu có nhiều kết quả, nhấn <kbd>n</kbd> để nhảy đến kết quả tiếp theo; nhấn <kbd>N</kbd> để nhảy về kết quả trước đó.
 
 Ở chế độ lệnh, nhấn <kbd>\*</kbd> có thể tìm kiếm từ đang nằm dưới con trỏ hiện tại.
 

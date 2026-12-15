@@ -14,11 +14,11 @@ int get_digit(string* arr, int i, int dig) {
 void MSD_radix_sort_string_base(string* arr, int* begin, int* end,
                                 int digit)  // Hàm chính
 // Sắp xếp các xâu chỉ gồm chữ cái thường
-// Tham số biểu thị các phần tử trong [begin,end) hiện có các vị trí [0,digit) giống nhau
-// Bây giờ bắt đầu sắp xếp từ vị trí digit
-// Ví dụ gọi hàm: MSD_radix_sort_string(a, a + n)
-// Gần như giống hệt đoạn code trước, nên có ít chú thích hơn
-// Để tiết kiệm không gian và thời gian, ta sắp xếp mảng chỉ số, hàm so sánh vẫn so sánh vị trí tương ứng của xâu
+// Tham số biểu thị các phần tử trong [begin,end) hiện có các vị trí [0,digit)
+// giống nhau Bây giờ bắt đầu sắp xếp từ vị trí digit Ví dụ gọi hàm:
+// MSD_radix_sort_string(a, a + n) Gần như giống hệt đoạn code trước, nên có ít
+// chú thích hơn Để tiết kiệm không gian và thời gian, ta sắp xếp mảng chỉ số,
+// hàm so sánh vẫn so sánh vị trí tương ứng của xâu
 {
   if (begin >= end) return;
   static int tmp[MAXN + 5];
@@ -26,7 +26,8 @@ void MSD_radix_sort_string_base(string* arr, int* begin, int* end,
   vector<int> beg;
   beg.resize(28);
   // Q: Tại sao lại khai báo kích thước 28?
-  // A: 0=ký tự rỗng, 1-26=a-z, 27=khoảng trống dự phòng (tránh vượt quá giới hạn)
+  // A: 0=ký tự rỗng, 1-26=a-z, 27=khoảng trống dự phòng (tránh vượt quá giới
+  // hạn)
   for (int i = 0; i < 28; i++) cnt[i] = beg[i] = 0;
   for (int* it = begin; it != end; it++) cnt[get_digit(arr, *it, digit)] += 1;
   beg[0] = 0;

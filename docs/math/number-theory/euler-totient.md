@@ -10,13 +10,13 @@ Khi $n$ là số nguyên tố, hiển nhiên ta có $\varphi(n) = n - 1$.
 
 ## Tính chất
 
--   Hàm phi Euler là [hàm nhân tính](./basic.md#积性函数).
+-   Hàm phi Euler là [hàm nhân tính](./basic.md#hàm-nhân-tính).
 
     Tức là với mọi số nguyên $a, b$ thỏa mãn $\gcd(a, b) = 1$, ta có $\varphi(ab) = \varphi(a)\varphi(b)$.
 
     Đặc biệt, khi $n$ là số lẻ thì $\varphi(2n) = \varphi(n)$.
 
-    Phần chứng minh xem tại [Phép hợp của hệ thặng dư](./basic.md#剩余系的复合).
+    Phần chứng minh xem tại [Phép hợp của hệ thặng dư](./basic.md#hợp-thành-của-hệ-thặng-dư).
 
 -   $n = \sum_{d \mid n}{\varphi(d)}$.
 
@@ -95,7 +95,7 @@ Nếu chỉ cần tính giá trị hàm phi Euler của một số, ta có thể
 
 Nếu cần tính giá trị hàm phi Euler của nhiều số, ta có thể dùng sàng nguyên tố tuyến tính sẽ được đề cập ở phần sau.
 
-Xem chi tiết: [Tính hàm phi Euler bằng sàng nguyên tố](./sieve.md#筛法求欧拉函数)
+Xem chi tiết: [Tính hàm phi Euler bằng sàng nguyên tố](./sieve.md#sàng-hàm-phi-euler)
 
 ## Ứng dụng
 

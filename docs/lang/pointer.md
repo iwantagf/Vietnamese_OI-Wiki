@@ -150,11 +150,12 @@ void my_swap(int *a, int *b) {
 int main() {
   int a = 6, b = 10;
   my_swap(&a, &b);
-  // Sau khi gọi, giá trị của biến a trong hàm main trở thành 10, giá trị của biến b trở thành 6
+  // Sau khi gọi, giá trị của biến a trong hàm main trở thành 10, giá trị của
+  // biến b trở thành 6
 }
 ```
 
-C++ đã giới thiệu khái niệm tham chiếu (reference), dễ sử dụng hơn và cũng an toàn hơn so với con trỏ. Chi tiết có thể xem tại [C++: Tham chiếu](./reference.md) và [Sự khác biệt giữa C và C++: Con trỏ và Tham chiếu](./cpp-other-langs.md#指针与引用).
+C++ đã giới thiệu khái niệm tham chiếu (reference), dễ sử dụng hơn và cũng an toàn hơn so với con trỏ. Chi tiết có thể xem tại [C++: Tham chiếu](./reference.md) và [Sự khác biệt giữa C và C++: Con trỏ và Tham chiếu](./cpp-other-langs.md#con-trỏ-và-tham-chiếu).
 
 ### Khởi tạo đối tượng động
 

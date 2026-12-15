@@ -10,13 +10,14 @@ struct node {
   int x, y;
 };  // Định nghĩa struct tọa độ
 
-int dx[] = {0, 0, 1, -1}, dy[] = {1, -1, 0, 0};  // Mảng hướng (phải, trái, xuống, lên)
+int dx[] = {0, 0, 1, -1},
+    dy[] = {1, -1, 0, 0};  // Mảng hướng (phải, trái, xuống, lên)
 
 // Kiểm tra tọa độ có hợp lệ không
 bool chk(int x, int y) {
   return (x >= 1 && x <= n && y >= 1 && y <= m  // Kiểm tra biên
           && !vis[x][y]                         // Chưa được thăm
-          && a[x][y] != '#');                   // Không phải chướng ngại vật
+          && a[x][y] != '#');  // Không phải chướng ngại vật
 }
 
 bool bfs() {

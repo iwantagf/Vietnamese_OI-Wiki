@@ -22,7 +22,7 @@ Thông thường sử dụng Bellman–Ford hoặc Bellman–Ford tối ưu bằ
 
 Tóm tắt đề bài: Giải hệ ràng buộc hiệu, có $m$ điều kiện ràng buộc, mỗi điều kiện có dạng $x_a-x_b\geq c_k$, $x_a-x_b\leq c_k$ hoặc $x_a=x_b$, kiểm tra xem hệ ràng buộc hiệu này có nghiệm hay không.
 
-|  Yêu cầu đề bài   |                  Biến đổi                   |           Nối cạnh            |
+|   Yêu cầu đề bài   |                   Biến đổi                  |            Nối cạnh           |
 | :----------------: | :-----------------------------------------: | :---------------------------: |
 | $x_a - x_b \geq c$ |             $x_b - x_a \leq -c$             |        `add(a, b, -c);`       |
 | $x_a - x_b \leq c$ |              $x_a - x_b \leq c$             |        `add(b, a, c);`        |

@@ -75,13 +75,14 @@ bool ok(int i, int j, int cc) {
   int c1 = 0, c2 = 0;
   for (int i = 0; i < m + 1; i++)
     if (i != j + 1) {
-      if (b[i] == b[j + 1]) {  // Tính liên thông giống nhau, màu sắc nhất định giống nhau
+      if (b[i] == b[j + 1]) {  // Tính liên thông giống nhau, màu sắc nhất định
+                               // giống nhau
         assert(c[i] == c[j + 1]);
       }
       if (c[i] == c[j + 1] && b[i] == b[j + 1]) ++c1;
       if (c[i] == c[j + 1]) ++c2;
     }
-  if (!c1) {               // Nếu sẽ tạo ra thành phần liên thông khép kín mới
+  if (!c1) {  // Nếu sẽ tạo ra thành phần liên thông khép kín mới
     if (c2) return false;  // Nếu trên đường viền vẫn còn màu giống nhau
     if (i < n - 1 || j < m - 2) return false;
   }
@@ -93,7 +94,7 @@ void trans(int i, int j, int u, int cc) {
   int lf = j ? c[j - 1] : -1, lu = b[j] ? c[j] : -1,
       up = b[j + 1] ? c[j + 1] : -1;  // Không có màu cũng là một loại màu!
   if (lf == cc && up == cc) {         // Hợp nhất
-    if (lu == cc) return;             // Trường hợp hình chữ nhật con 2x2 giống nhau
+    if (lu == cc) return;  // Trường hợp hình chữ nhật con 2x2 giống nhau
     int lf_b = b[j - 1], up_b = b[j + 1];
     for (int i = 0; i < m + 1; i++)
       if (b[i] == up_b) {
@@ -105,12 +106,15 @@ void trans(int i, int j, int u, int cc) {
       b[j] = b[j - 1];
     else
       b[j] = b[j + 1];
-  } else {                                             // Tạo mới
-    if (i == n - 1 && j == m - 1 && lu == cc) return;  // Xét trường hợp đặc biệt
+  } else {  // Tạo mới
+    if (i == n - 1 && j == m - 1 && lu == cc)
+      return;  // Xét trường hợp đặc biệt
     b[j] = m + 2;
   }
   c[j] = cc;
-  if (!ok(i, j, cc)) return;  // Kiểm tra xem có bị không hợp lệ do tạo thành phần liên thông khép kín không
+  if (!ok(i, j, cc))
+    return;  // Kiểm tra xem có bị không hợp lệ do tạo thành phần liên thông
+             // khép kín không
   H1->push(encode(), H0->key[u], u);
 }
 

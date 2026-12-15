@@ -19,7 +19,7 @@ Tổng độ phức tạp thời gian là $O(n^2m)$.
 
 ### Dijkstra
 
-Liên kết liên quan: [Đường đi ngắn nhất / Dijkstra](./shortest-path.md#dijkstra-算法)
+Liên kết liên quan: [Đường đi ngắn nhất / Dijkstra](./shortest-path.md#thuật-toán-dijkstra)
 
 #### Quy trình
 
@@ -31,7 +31,7 @@ Duyệt qua tất cả các cạnh, mỗi lần xóa một cạnh rồi chạy D
 
 ### Floyd
 
-Liên kết liên quan: [Đường đi ngắn nhất / Floyd](./shortest-path.md#floyd-算法)
+Liên kết liên quan: [Đường đi ngắn nhất / Floyd](./shortest-path.md#thuật-toán-floyd)
 
 #### Quy trình
 
@@ -78,7 +78,7 @@ Dưới đây là cài đặt tham khảo bằng C++ và Python (có lưu vết 
     ```cpp
     // Số đỉnh của đồ thị là n
     int val[MAXN + 1][MAXN + 1];  // Ma trận kề của đồ thị ban đầu
-    int cnt, path[MAXN + 5];      // Lưu đường đi và độ dài của chu trình nhỏ nhất
+    int cnt, path[MAXN + 5];  // Lưu đường đi và độ dài của chu trình nhỏ nhất
     
     void get_path(int u, int v) {  // Lấy đường đi giữa u và v
       if (pos[u][v] == 0) return;
@@ -97,16 +97,18 @@ Dưới đây là cài đặt tham khảo bằng C++ và Python (có lưu vết 
       for (int k = 1; k <= n; ++k) {
         for (int i = 1; i < k; ++i)
           for (int j = 1; j < i; ++j)
-            if (ans >
-                (long long)val[i][k] + val[k][j] + dis[i][j]) {  // Tìm thấy chu trình ngắn hơn
-              // Vì ở đây đảm bảo j<i<k nên ba đỉnh khác nhau, không xuất hiện chu trình 0 cạnh.
+            if (ans > (long long)val[i][k] + val[k][j] +
+                          dis[i][j]) {  // Tìm thấy chu trình ngắn hơn
+              // Vì ở đây đảm bảo j<i<k nên ba đỉnh khác nhau, không xuất hiện chu
+              // trình 0 cạnh.
               ans = val[i][k] + val[k][j] + dis[i][j], cnt = 0;
               path[++cnt] = i, path[++cnt] = k,
               path[++cnt] = j;  // Lần lượt thêm ba đỉnh i, k, j
               get_path(j, i);   // Thêm đường đi từ j đến i
             }
     
-        for (int i = 1; i <= n; ++i)  // Cập nhật đường đi ngắn nhất theo Floyd thông thường
+        for (int i = 1; i <= n;
+             ++i)  // Cập nhật đường đi ngắn nhất theo Floyd thông thường
           for (int j = 1; j <= n; ++j) {
             if (dis[i][j] > dis[i][k] + dis[k][j]) {
               dis[i][j] = dis[i][k] + dis[k][j];
@@ -264,7 +266,8 @@ Dưới đây là cài đặt tham khảo bằng C++ và Python (có lưu vết 
     // Định nghĩa một hằng số đủ lớn để biểu thị số đỉnh tối đa của đồ thị
     const int MAXN = 110;
     
-    // Định nghĩa một giá trị đủ lớn để biểu thị vô cực, khởi tạo độ dài chu trình nhỏ nhất
+    // Định nghĩa một giá trị đủ lớn để biểu thị vô cực, khởi tạo độ dài chu trình
+    // nhỏ nhất
     lint ans = 1e9;  // lint là bí danh của long long
     
     // Số đỉnh n, số cạnh m của đồ thị
@@ -273,14 +276,16 @@ Dưới đây là cài đặt tham khảo bằng C++ và Python (có lưu vết 
     int n, m, cnt, path[MAXN];
     
     // g lưu ma trận kề của đồ thị ban đầu
-    // dis lưu ma trận đường đi ngắn nhất (cập nhật trong quá trình chạy thuật toán Floyd-Warshall)
-    // pos lưu đỉnh trung gian của đường đi ngắn nhất, pos[i][j] = k nghĩa là đường đi ngắn nhất từ i đến j đi qua k
+    // dis lưu ma trận đường đi ngắn nhất (cập nhật trong quá trình chạy thuật toán
+    // Floyd-Warshall) pos lưu đỉnh trung gian của đường đi ngắn nhất, pos[i][j] = k
+    // nghĩa là đường đi ngắn nhất từ i đến j đi qua k
     int g[MAXN][MAXN], dis[MAXN][MAXN], pos[MAXN][MAXN];
     
-    // Hàm đệ quy: lấy các đỉnh trung gian trên đường đi ngắn nhất từ đỉnh u đến đỉnh v
-    // Khôi phục đường đi dựa trên ma trận pos
+    // Hàm đệ quy: lấy các đỉnh trung gian trên đường đi ngắn nhất từ đỉnh u đến
+    // đỉnh v Khôi phục đường đi dựa trên ma trận pos
     void get_path(int u, int v) {
-      // Nếu pos[u][v] bằng 0, nghĩa là từ u đến v không có đỉnh trung gian, trả về trực tiếp
+      // Nếu pos[u][v] bằng 0, nghĩa là từ u đến v không có đỉnh trung gian, trả về
+      // trực tiếp
       if (pos[u][v] == 0) return;
     
       // Lấy đỉnh trung gian k
@@ -297,21 +302,24 @@ Dưới đây là cài đặt tham khảo bằng C++ và Python (có lưu vết 
     void Floyd() {
       // Vòng lặp ngoài: k đóng vai trò đỉnh trung gian (từ 1 đến n)
       for (int k = 1; k <= n; ++k) {
-        // Vòng lặp trong: i và j, dùng để kiểm tra qua đỉnh k có tạo thành chu trình nhỏ hơn không
-        // Thứ tự lặp ở đây là i từ 1 đến k-1, j từ 1 đến i-1
+        // Vòng lặp trong: i và j, dùng để kiểm tra qua đỉnh k có tạo thành chu
+        // trình nhỏ hơn không Thứ tự lặp ở đây là i từ 1 đến k-1, j từ 1 đến i-1
         // Như vậy có thể kiểm tra chu trình tạo bởi i -> k -> j -> ... -> i
         for (int i = 1; i < k; ++i)
           for (int j = 1; j < i; ++j)
-            // Kiểm tra xem nối i và j qua đỉnh k có tạo thành chu trình nhỏ hơn không
-            // Độ dài chu trình là trọng số cạnh gốc từ i đến k g[i][k] + trọng số cạnh gốc từ k đến j g[k][j]
+            // Kiểm tra xem nối i và j qua đỉnh k có tạo thành chu trình nhỏ hơn
+            // không Độ dài chu trình là trọng số cạnh gốc từ i đến k g[i][k] +
+            // trọng số cạnh gốc từ k đến j g[k][j]
             // + đường đi ngắn nhất hiện tại từ i đến j dis[i][j]
             if (ans > (long long)g[i][k] + g[k][j] + dis[i][j]) {
               // Tìm thấy chu trình nhỏ hơn
-              ans = g[i][k] + g[k][j] + dis[i][j];  // Cập nhật độ dài chu trình nhỏ nhất
-              cnt = 0;                              // Đặt lại bộ đếm đường đi
+              ans = g[i][k] + g[k][j] +
+                    dis[i][j];  // Cập nhật độ dài chu trình nhỏ nhất
+              cnt = 0;          // Đặt lại bộ đếm đường đi
               // Lần lượt thêm i, k, j vào đường đi
               path[++cnt] = i, path[++cnt] = k, path[++cnt] = j;
-              // Lấy các đỉnh trung gian trên đường đi ngắn nhất từ j đến i, thêm vào đường đi
+              // Lấy các đỉnh trung gian trên đường đi ngắn nhất từ j đến i, thêm
+              // vào đường đi
               get_path(j, i);
             }
     
@@ -334,7 +342,8 @@ Dưới đây là cài đặt tham khảo bằng C++ và Python (có lưu vết 
     int main() {
       // Đọc số đỉnh n và số cạnh m
       std::cin >> n >> m;
-      // Khởi tạo ma trận kề gốc g, gán trọng số tất cả các cạnh bằng vô cực (0x3f thường biểu thị một giá trị rất lớn)
+      // Khởi tạo ma trận kề gốc g, gán trọng số tất cả các cạnh bằng vô cực (0x3f
+      // thường biểu thị một giá trị rất lớn)
       memset(g, 0x3f, sizeof(g));
       // Gán khoảng cách từ một đỉnh đến chính nó bằng 0
       for (int i = 1; i <= n; ++i) g[i][i] = 0;
@@ -348,17 +357,20 @@ Dưới đây là cài đặt tham khảo bằng C++ và Python (có lưu vết 
       memcpy(dis, g, sizeof(g));
       // Gọi thuật toán Floyd để tìm chu trình nhỏ nhất
       Floyd();
-      // Dựa vào độ dài chu trình nhỏ nhất để kiểm tra xem có tồn tại chu trình hay không
-      if (ans == 1e9) {  // Nếu độ dài chu trình nhỏ nhất vẫn là vô cực, nghĩa là không tồn tại chu trình
+      // Dựa vào độ dài chu trình nhỏ nhất để kiểm tra xem có tồn tại chu trình hay
+      // không
+      if (ans == 1e9) {  // Nếu độ dài chu trình nhỏ nhất vẫn là vô cực, nghĩa là
+                         // không tồn tại chu trình
         puts("No solution.");
       } else {
         // Nếu tồn tại chu trình, in các đỉnh trên đường đi
-        // std::cout << "ans = " << ans << std::endl; // In độ dài chu trình nhỏ nhất (đã comment)
-        // In các đỉnh trên đường đi, cách nhau bởi dấu cách
+        // std::cout << "ans = " << ans << std::endl; // In độ dài chu trình nhỏ
+        // nhất (đã comment) In các đỉnh trên đường đi, cách nhau bởi dấu cách
         for (int i = 1; i <= cnt; ++i)
           std::cout << path[i]
-                    << (i == cnt ? "" : " ");  // Sau đỉnh cuối cùng không có dấu cách
-        std::cout << std::endl;                // Xuống dòng sau khi in xong đường đi
+                    << (i == cnt ? ""
+                                 : " ");  // Sau đỉnh cuối cùng không có dấu cách
+        std::cout << std::endl;  // Xuống dòng sau khi in xong đường đi
       }
       return 0;
     }
@@ -548,11 +560,11 @@ Làm thế nào để xử lý trực tuyến?
 
 Ép thành ngoại tuyến (offline), dùng phương pháp ngoại tuyến để tránh thao tác xóa.
 
-Sắp xếp các truy vấn theo thứ tự thời gian, xây dựng một cây phân đoạn (Segment Tree) trên các truy vấn này.
+Sắp xếp các truy vấn theo thứ tự thời gian, xây dựng một Segment Tree trên các truy vấn này.
 
-Thời gian tồn tại của mỗi đỉnh phủ toàn bộ các truy vấn ngoại trừ thời điểm truy vấn đỉnh đó; giả sử một đỉnh bị truy vấn $x$ lần, thì thời gian tồn tại của nó có thể xem như $x + 1$ đoạn, chèn vào cây phân đoạn.
+Thời gian tồn tại của mỗi đỉnh phủ toàn bộ các truy vấn ngoại trừ thời điểm truy vấn đỉnh đó; giả sử một đỉnh bị truy vấn $x$ lần, thì thời gian tồn tại của nó có thể xem như $x + 1$ đoạn, chèn vào Segment Tree.
 
-Sau khi hoàn thành, duyệt toàn bộ cây phân đoạn; khi đi qua một nút thì lưu lại một bản sao lưu của mảng Floyd, rồi thêm tất cả các đỉnh đã chèn vào đoạn này, và khi rời khỏi nút thì dùng mảng sao lưu để khôi phục lại.
+Sau khi hoàn thành, duyệt toàn bộ Segment Tree; khi đi qua một nút thì lưu lại một bản sao lưu của mảng Floyd, rồi thêm tất cả các đỉnh đã chèn vào đoạn này, và khi rời khỏi nút thì dùng mảng sao lưu để khôi phục lại.
 
 Độ phức tạp thời gian của cách làm này là $O(qn^2\log q)$.
 

@@ -1,1 +1,1 @@
-Sitemap: https://oi-wiki.org/sitemap.xml
+Sitemap: https://vietnamese-oi-wiki.vercel.app/sitemap.xml

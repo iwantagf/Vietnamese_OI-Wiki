@@ -2,21 +2,21 @@ author: Dev-jqe, HeRaNO, huaruoji
 
 ## Ứng dụng phổ biến
 
-Trong lập trình thi đấu, khi cần duy trì thông tin đa chiều, ta thường sử dụng cấu trúc cây lồng cây (tree-in-tree). Nếu cần duy trì phần tử đứng trước (tiền nhiệm), phần tử đứng sau (hậu nhiệm), phần tử lớn thứ $k$, thứ hạng (rank) của một số, hoặc hỗ trợ thêm và xóa, ta thường cần dùng đến cây cân bằng, tức là Cây phân đoạn (Segment Tree) lồng cây cân bằng.
+Trong lập trình thi đấu, khi cần duy trì thông tin đa chiều, ta thường sử dụng cấu trúc cây lồng cây (tree-in-tree). Nếu cần duy trì phần tử đứng trước (tiền nhiệm), phần tử đứng sau (hậu nhiệm), phần tử lớn thứ $k$, thứ hạng (rank) của một số, hoặc hỗ trợ thêm và xóa, ta thường cần dùng đến cây cân bằng, tức là Segment Tree lồng cây cân bằng.
 
 ## Quy trình
 
 Dưới đây lấy bài toán **Cây cân bằng (二逼平衡树)** làm ví dụ để giải thích nguyên lý cài đặt.
 
-Khi khởi tạo, cây phân đoạn ở lớp ngoài được xây dựng như bình thường, sau đó tạo một cây cân bằng cho mỗi nút để chứa dãy con mà nút đó quản lý. Ta có thể lần lượt chèn từng phần tử của dãy vào; mỗi khi đi qua một nút của cây phân đoạn, ta thêm phần tử đó vào cây cân bằng của nút tương ứng.
+Khi khởi tạo, Segment Tree ở lớp ngoài được xây dựng như bình thường, sau đó tạo một cây cân bằng cho mỗi nút để chứa dãy con mà nút đó quản lý. Ta có thể lần lượt chèn từng phần tử của dãy vào; mỗi khi đi qua một nút của Segment Tree, ta thêm phần tử đó vào cây cân bằng của nút tương ứng.
 
-Thao tác 1: Tìm thứ hạng (rank) của một giá trị trong một đoạn: cây phân đoạn lớp ngoài truy vấn như bình thường, cây cân bằng tại các nút thuộc đoạn truy vấn sẽ trả về số lượng phần tử nhỏ hơn giá trị đó, khi hợp nhất các đoạn ta chỉ cần lấy tổng. Cuối cùng cộng thêm $1$ vào giá trị trả về, đó chính là thứ hạng của giá trị đó trong đoạn.
+Thao tác 1: Tìm thứ hạng (rank) của một giá trị trong một đoạn: Segment Tree lớp ngoài truy vấn như bình thường, cây cân bằng tại các nút thuộc đoạn truy vấn sẽ trả về số lượng phần tử nhỏ hơn giá trị đó, khi hợp nhất các đoạn ta chỉ cần lấy tổng. Cuối cùng cộng thêm $1$ vào giá trị trả về, đó chính là thứ hạng của giá trị đó trong đoạn.
 
 Thao tác 2: Tìm giá trị có thứ hạng $k$ trong một đoạn: có thể áp dụng chiến lược tìm kiếm nhị phân. Một giá trị có thể xuất hiện nhiều lần, tương ứng với một khoảng thứ hạng, và có những giá trị không tồn tại trong dãy ban đầu. Do đó, tương tự như thao tác 1, ta dùng số lượng phần tử nhỏ hơn giá trị đó làm căn cứ để tìm kiếm nhị phân thì sẽ tìm được đáp án.
 
-Thao tác 3: Thay thế một số bằng một số khác: ta chỉ cần xóa số cũ trong tất cả các cây cân bằng có chứa nó, sau đó chèn số mới vào. Lớp ngoài vẫn thực hiện thao tác cây phân đoạn như bình thường.
+Thao tác 3: Thay thế một số bằng một số khác: ta chỉ cần xóa số cũ trong tất cả các cây cân bằng có chứa nó, sau đó chèn số mới vào. Lớp ngoài vẫn thực hiện thao tác Segment Tree như bình thường.
 
-Thao tác 4: Tìm phần tử đứng trước (tiền nhiệm) của một giá trị trong một đoạn: cây phân đoạn lớp ngoài truy vấn như bình thường, cây cân bằng tại các nút thuộc đoạn truy vấn trả về tiền nhiệm của giá trị đó, khi hợp nhất kết quả các đoạn ta chỉ cần lấy giá trị lớn nhất.
+Thao tác 4: Tìm phần tử đứng trước (tiền nhiệm) của một giá trị trong một đoạn: Segment Tree lớp ngoài truy vấn như bình thường, cây cân bằng tại các nút thuộc đoạn truy vấn trả về tiền nhiệm của giá trị đó, khi hợp nhất kết quả các đoạn ta chỉ cần lấy giá trị lớn nhất.
 
 ## Tính chất
 
@@ -26,12 +26,12 @@ Mỗi phần tử được thêm vào $O(\log n)$ cây cân bằng, nên độ p
 
 ### Độ phức tạp thời gian
 
--   Các thao tác 1, 3, 4 thực hiện $O(\log{n})$ lần thao tác trên cây phân đoạn lớp ngoài, mỗi lần lại thực hiện $O(\log{n})$ lần thao tác trên một cây cân bằng lớp trong, do đó độ phức tạp thời gian là $O(\log^2{n})$.
+-   Các thao tác 1, 3, 4 thực hiện $O(\log{n})$ lần thao tác trên Segment Tree lớp ngoài, mỗi lần lại thực hiện $O(\log{n})$ lần thao tác trên một cây cân bằng lớp trong, do đó độ phức tạp thời gian là $O(\log^2{n})$.
 -   Đối với thao tác 2, có thêm một bước tìm kiếm nhị phân nên độ phức tạp là $O(\log^3{n})$.
 
 ## Bài tập ví dụ kinh điển
 
-[Cây cân bằng (二逼平衡树)](https://loj.ac/problem/106): Lớp ngoài là cây phân đoạn, lớp trong là cây cân bằng.
+[Cây cân bằng (二逼平衡树)](https://loj.ac/problem/106): Lớp ngoài là Segment Tree, lớp trong là cây cân bằng.
 
 ## Cài đặt
 

@@ -60,13 +60,13 @@ std::cout << "Hello World!" << std::endl;
 `std::cout` là lệnh xuất dữ liệu. Có thể bạn đã thấy một số chương trình C++ viết trực tiếp là `cout`.
 
 ??? note "Về tiền tố std::"
-    Về vấn đề tiền tố `std::` này, vui lòng xem ghi chú "std là gì?" ở cuối [mục này](basic.md#cin-与-cout).
+    Về vấn đề tiền tố `std::` này, vui lòng xem ghi chú "std là gì?" ở cuối [mục này](basic.md#cin-và-cout).
 
 Dấu `<<` ở giữa biểu thị dòng chảy một cách rất trực quan, thực chất nó biểu thị dữ liệu xuất ra "chảy" như thế nào. Ý nghĩa của dòng mã này là trước tiên đẩy `"Hello World!"` vào luồng xuất, sau đó đẩy tiếp `std::endl` vào luồng xuất.
 
 Còn `std::endl` là lệnh **xuất** ký tự xuống dòng, tương tự như `writeln` trong Pascal, tuy nhiên trong C++ không có `coutln`. Sự khác biệt giữa Pascal và C++ nằm ở chỗ, `write('Hello World!')` tương đương với `std::cout << "Hello World!"`, còn `writeln('Hello World!')` tương đương với `std::cout << "Hello World!" << std::endl`.
 
-Ở đây `"Hello World!"` là một chuỗi ký tự; trong Pascal chuỗi ký tự đều dùng dấu nháy đơn `'` chứ không được dùng dấu nháy kép, còn chuỗi ký tự trong C++ bắt buộc phải dùng dấu nháy kép. Ký tự được bao bởi dấu nháy đơn trong C++ sẽ có ý nghĩa khác, phần sau sẽ đề cập lại.
+Ở đây `"Hello World!"` là một string; trong Pascal string đều dùng dấu nháy đơn `'` chứ không được dùng dấu nháy kép, còn string trong C++ bắt buộc phải dùng dấu nháy kép. Ký tự được bao bởi dấu nháy đơn trong C++ sẽ có ý nghĩa khác, phần sau sẽ đề cập lại.
 
 Được rồi, đến đây phần giải thích về Hello World cơ bản đã xong.
 
@@ -74,7 +74,7 @@ Có thể có bạn thắc mắc `return 0` ở phía sau có nghĩa là gì? `i
 
 #### Bài tập đơn giản
 
-1.  Thử đổi sang xuất một chuỗi ký tự khác.
+1.  Thử đổi sang xuất một string khác.
 2.  Thử tìm hiểu về các ký tự thoát (escape characters).
 
 ### A+B Problem: Chương trình C++ thứ hai
@@ -135,13 +135,13 @@ int a = 0, b = 0, c = 0;
 #### Bài tập đơn giản
 
 1.  Viết lại đoạn mã một lần, nộp lên OJ và đạt AC.
-2.  Tham khảo thêm cú pháp nhập xuất tại [mục này](basic.md#scanf-与-printf), và thử tìm hiểu về xuất dữ liệu có định dạng trong C++.
+2.  Tham khảo thêm cú pháp nhập xuất tại [mục này](basic.md#scanf-và-printf), và thử tìm hiểu về xuất dữ liệu có định dạng trong C++.
 
 ### Lời kết và bước tiếp theo
 
 Được rồi, đến đây bạn đã nắm được một số kiến thức cơ bản nhất, phần còn lại là tìm các cú pháp tương ứng và những đặc điểm khác biệt giữa Pascal và C++.
 
-Tuy nhiên trước đó, rất khuyến khích bạn xem trước mục [Phạm vi biến: Biến toàn cục và biến cục bộ](#变量作用域全局变量与局部变量).
+Tuy nhiên trước đó, rất khuyến khích bạn xem trước mục [Phạm vi biến: Biến toàn cục và biến cục bộ](#phạm-vi-biến-biến-toàn-cục-và-biến-cục-bộ).
 
 Hãy tận dụng tốt phím <kbd>Alt</kbd>+<kbd>←</kbd> và <kbd>Alt</kbd>+<kbd>→</kbd> để quay lại và chuyển tiếp.
 
@@ -160,7 +160,7 @@ C++ và Pascal về cơ bản khá giống nhau, các kiểu thường gặp g�
 -   `char`: Kiểu ký tự
 -   `void`: Kiểu rỗng (không có kiểu)
 
-Dấu nháy đơn trong C++ được dùng riêng để biểu diễn một ký tự đơn lẻ (kiểu ký tự), ví dụ `'a'`, còn chuỗi ký tự (mảng kiểu ký tự) bắt buộc phải dùng dấu nháy kép.
+Dấu nháy đơn trong C++ được dùng riêng để biểu diễn một ký tự đơn lẻ (kiểu ký tự), ví dụ `'a'`, còn string (mảng kiểu ký tự) bắt buộc phải dùng dấu nháy kép.
 
 C++ còn có rất nhiều kiểu dữ liệu bổ sung khác, vui lòng tham khảo [Kiểu cơ bản - cppreference.com](https://zh.cppreference.com/w/cpp/language/types).
 
@@ -313,7 +313,7 @@ Tác dụng của `break` trong C++ giống hệt Pascal, dùng để thoát kh�
 
 Còn `continue` cũng giống vậy, bỏ qua lượt lặp hiện tại và chuyển sang lượt lặp tiếp theo (quay lại đầu vòng lặp).
 
-### Mảng và chuỗi ký tự
+### Mảng và string { #mảng-và-chuỗi-ký-tự }
 
 #### Mảng độ dài động: Kiểu Vector trong thư viện chuẩn
 
@@ -326,7 +326,8 @@ Thư viện chuẩn C++ cung cấp `vector`, tương đương với mảng có �
 #include <vector>  // Nhập thư viện vector
 
 int main() {
-  std::vector<int> a;  // Khai báo vector a và định nghĩa a là một đối tượng vector rỗng
+  std::vector<int>
+      a;  // Khai báo vector a và định nghĩa a là một đối tượng vector rỗng
   int n;
 
   std::cin >> n;
@@ -334,16 +335,18 @@ int main() {
   for (int i = 0; i < n; i++) {
     int t;
     std::cin >> t;
-    a.push_back(t);  // Đưa số t vừa đọc vào cuối vector a; thao tác này có độ phức tạp O(1)
-    /* Ở đây không thể dùng truy cập theo chỉ số để gán giá trị, vì khi khai báo kích thước của a vẫn rỗng,
-    việc dùng `a[i] = t;` ở đây là sai.
+    a.push_back(t);  // Đưa số t vừa đọc vào cuối vector a; thao tác này có độ
+                     // phức tạp O(1)
+    /* Ở đây không thể dùng truy cập theo chỉ số để gán giá trị, vì khi khai báo
+    kích thước của a vẫn rỗng, việc dùng `a[i] = t;` ở đây là sai.
     */
   }
 
   // In ra tất cả các số đã đọc vào a
   for (int i = 0; i < n; i++) {
     std::cout << a[i] << ", ";  // !Chú ý, phần tử đầu tiên trong a là a[0];
-    // Nếu chỉ số vượt quá giới hạn, nó sẽ trả về một giá trị không xác định (tràn bộ nhớ), chứ không báo lỗi
+    // Nếu chỉ số vượt quá giới hạn, nó sẽ trả về một giá trị không xác định
+    // (tràn bộ nhớ), chứ không báo lỗi
   }
   std::cout << std::endl;
 
@@ -353,7 +356,7 @@ int main() {
 
 Cách truy cập phần tử mảng trong C++ tương tự Pascal, nhưng có một điểm khác biệt rất quan trọng: phần tử đầu tiên của mảng là `a[0]`, trong khi ở Pascal có thể tự chỉ định chỉ số bắt đầu.
 
-#### Chuỗi ký tự: Kiểu String trong thư viện chuẩn
+#### String: Kiểu String trong thư viện chuẩn { #chuỗi-ký-tự-kiểu-string-trong-thư-viện-chuẩn }
 
 Vui lòng tham khảo nội dung tại trang [string](csl/string.md).
 
@@ -367,7 +370,8 @@ int main() {
   std::string s;  // Khai báo string s
 
   std::cin >> s;  // Đọc s;
-  // Khi đọc sẽ bỏ qua tất cả ký tự khoảng trắng ở đầu (dấu cách, xuống dòng, tab), chuỗi đọc vào kéo dài cho đến ký tự khoảng trắng tiếp theo.
+  // Khi đọc sẽ bỏ qua tất cả ký tự khoảng trắng ở đầu (dấu cách, xuống dòng,
+  // tab), chuỗi đọc vào kéo dài cho đến ký tự khoảng trắng tiếp theo.
 
   std::cout << s << std::endl;
 
@@ -387,7 +391,7 @@ Mảng kiểu C có liên hệ mật thiết với con trỏ nên ở đây khô
 
 ### Phạm vi biến: Biến toàn cục và biến cục bộ
 
-C++ gần như có thể khai báo biến ở **bất kỳ đâu**. Vui lòng tham khảo [Phạm vi biến](var.md#变量作用域).
+C++ gần như có thể khai báo biến ở **bất kỳ đâu**. Vui lòng tham khảo [Phạm vi biến](var.md#phạm-vi-của-biến).
 
 Khi viết thủ tục/hàm trong Pascal, rất dễ quên khai báo biến cục bộ `i` hoặc `j`, mà thông thường chương trình chính lại có vòng lặp, nên phần lớn trường hợp `i` và `j` là biến toàn cục; lúc này việc thao tác với `i` trong thủ tục/hàm cực kỳ dễ gây lỗi. Tai hại hơn là nếu quên khai báo biến cục bộ loại này, trình biên dịch không hề báo lỗi và chương trình vẫn chạy được. (Rất nhiều bug khó tìm xuất phát từ đây.)
 
@@ -418,7 +422,7 @@ float b = a;  // Lúc này b = 3.0
 Phép `/` là chia lấy nguyên hay chia số thực phụ thuộc vào kiểu của số bị chia và số chia
 
 ```cpp
-float a = 32 / 10;    // Kết quả của 32/10 là 3 (chia lấy nguyên); a = 3.0
+float a = 32 / 10;  // Kết quả của 32/10 là 3 (chia lấy nguyên); a = 3.0
 float b = 32.0 / 10;  // Kết quả của 32.0/10 là 3.2; b = 3.2
 ```
 
@@ -662,7 +666,7 @@ Trong thư viện chuẩn C++, `<algorithm>` có rất nhiều hàm hữu ích n
 
 Ngoài ra còn có các container STL, như mảng, vector (mảng có kích thước thay đổi được), hàng đợi, ngăn xếp,… đi kèm rất nhiều hàm. Vui lòng tham khảo trang [Giới thiệu container STL](csl/container.md).
 
-Nếu cần tìm các hàm thao tác với chuỗi ký tự, xem tại
+Nếu cần tìm các hàm thao tác với string, xem tại
 
 -   [std::basic\_string - cppreference.com](https://zh.cppreference.com/w/cpp/string/basic_string)
 -   [`<string>`- C++ Reference](https://www.cplusplus.com/reference/string/)
@@ -689,7 +693,7 @@ Con trỏ trong C/C++ là thứ rất linh hoạt, bạn có thể tham khảo t
 
 Viết đến đây, nhiều bạn sẽ thấy bài viết này chẳng "cấp cứu" chút nào cả, còn rất nhiều thứ chưa được nhắc tới. Điều đó cũng đành chịu thôi.
 
-Dù mục đích là để cấp cứu, nhưng nhiều nội dung như làm sao chuyển chuỗi ký tự thành số, làm sao tìm kiếm ký tự trong chuỗi,… đều không phù hợp với một bài viết cấp cứu ngắn gọn súc tích; nếu viết hết những thứ đó ra thì thành giáo trình nhập môn C++ mất rồi, vì vậy hãy tận dụng tối đa Wiki này, sổ tay tham khảo và công cụ tìm kiếm.
+Dù mục đích là để cấp cứu, nhưng nhiều nội dung như làm sao chuyển string thành số, làm sao tìm kiếm ký tự trong string,… đều không phù hợp với một bài viết cấp cứu ngắn gọn súc tích; nếu viết hết những thứ đó ra thì thành giáo trình nhập môn C++ mất rồi, vì vậy hãy tận dụng tối đa Wiki này, sổ tay tham khảo và công cụ tìm kiếm.
 
 Một điểm cần chỉ rõ là trong các cú pháp C++ được nói ở trên, thực ra có rất nhiều cú pháp bắt nguồn từ ngôn ngữ C, nên đặt tiêu đề thế này sẽ chuẩn hơn — *Bài viết cấp cứu chuyển từ Pascal sang C/C++*.
 
@@ -719,33 +723,33 @@ Chỉ bao gồm các toán tử và hàm thường dùng nhất.
 
 ### Logic
 
-|     | Pascal    | C++                   |
-| --- | --------- | --------------------- |
-| Phủ | `not(a)`  | `!a`                  |
-| Và  | `a and b` | `a && b`              |
-| Hoặc| `a or b`  | <code>a \|\| b</code> |
+|      | Pascal    | C++                   |
+| ---- | --------- | --------------------- |
+| Phủ  | `not(a)`  | `!a`                  |
+| Và   | `a and b` | `a && b`              |
+| Hoặc | `a or b`  | <code>a \|\| b</code> |
 
 ### So sánh
 
-|                  | Pascal   | C++      |
-| ---------------- | -------- | -------- |
-| Bằng             | `a = b`  | `a == b` |
-| Khác             | `a <> b` | `a != b` |
-| Lớn hơn          | `a > b`  | `a > b`  |
-| Nhỏ hơn          | `a < b`  | `a < b`  |
-| Lớn hơn hoặc bằng| `a >= b` | `a >= b` |
-| Nhỏ hơn hoặc bằng| `a <= b` | `a <= b` |
+|                   | Pascal   | C++      |
+| ----------------- | -------- | -------- |
+| Bằng              | `a = b`  | `a == b` |
+| Khác              | `a <> b` | `a != b` |
+| Lớn hơn           | `a > b`  | `a > b`  |
+| Nhỏ hơn           | `a < b`  | `a < b`  |
+| Lớn hơn hoặc bằng | `a >= b` | `a >= b` |
+| Nhỏ hơn hoặc bằng | `a <= b` | `a <= b` |
 
 ### Phép gán
 
-| Pascal                            | C++      |
-| --------------------------------- | -------- |
-| `a := b`                          | `a = b`  |
-| `a := a + b`                      | `a += b` |
-| `a := a - b`                      | `a -= b` |
-| `a := a * b`                      | `a *= b` |
-| `a := a div b` hoặc `a := a / b`  | `a /= b` |
-| `a := a mod b`                    | `a %= b` |
+| Pascal                           | C++      |
+| -------------------------------- | -------- |
+| `a := b`                         | `a = b`  |
+| `a := a + b`                     | `a += b` |
+| `a := a - b`                     | `a -= b` |
+| `a := a * b`                     | `a *= b` |
+| `a := a div b` hoặc `a := a / b` | `a /= b` |
+| `a := a mod b`                   | `a %= b` |
 
 ### Tăng / Giảm
 
@@ -760,13 +764,13 @@ Chỉ bao gồm các toán tử và hàm thường dùng nhất.
 
 Khi sử dụng cần nhập thư viện `<cmath>`.
 
-|                  | Pascal     | C++                     |
-| ---------------- | ---------- | ----------------------- |
-| Giá trị tuyệt đối| `abs(a)`   | `abs(a)` (số nguyên)    |
-| Giá trị tuyệt đối| `abs(a)`   | `fabs(a)` (số thực)     |
-| $a^b$            | N/A[^ref1] | `pow(a, b)`             |
-| Cắt phần thập phân| `trunc(a)` | `trunc(a)`              |
-| Làm tròn gần nhất| `round(a)` | `round(a)`              |
+|                    | Pascal     | C++                  |
+| ------------------ | ---------- | -------------------- |
+| Giá trị tuyệt đối  | `abs(a)`   | `abs(a)` (số nguyên) |
+| Giá trị tuyệt đối  | `abs(a)`   | `fabs(a)` (số thực)  |
+| $a^b$              | N/A[^ref1] | `pow(a, b)`          |
+| Cắt phần thập phân | `trunc(a)` | `trunc(a)`           |
+| Làm tròn gần nhất  | `round(a)` | `round(a)`           |
 
 [^ref1]: Trong Extended Pascal có `a**b`, nhưng cần nhập thư viện `Math`.
 

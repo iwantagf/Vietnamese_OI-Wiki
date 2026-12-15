@@ -81,7 +81,8 @@ int main() {
     for (int x = pam::last; x > 1; x = slink[x]) {
       g[x] = dp[i - len[slink[x]] - dif[x]];
       if (dif[x] == dif[fail[x]]) g[x] = add(g[x], g[fail[x]]);
-      if (i % 2 == 0) dp[i] = add(dp[i], g[x]);  // Cập nhật mảng dp tại các vị trí chẵn
+      if (i % 2 == 0)
+        dp[i] = add(dp[i], g[x]);  // Cập nhật mảng dp tại các vị trí chẵn
     }
   }
   cout << dp[n];

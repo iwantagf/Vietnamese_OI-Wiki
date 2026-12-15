@@ -173,14 +173,16 @@ Nhưng còn một trường hợp nữa: nếu xuất phát từ đỉnh $S$ mà
         bool bellmanford(int n, int s) {
           memset(dis, 0x3f, (n + 1) * sizeof(int));
           dis[s] = 0;
-          bool flag = false;  // Kiểm tra xem trong một vòng lặp có xảy ra thao tác nới lỏng hay không
+          bool flag = false;  // Kiểm tra xem trong một vòng lặp có xảy ra thao tác nới
+                              // lỏng hay không
           for (int i = 1; i <= n; i++) {
             flag = false;
             for (int j = 0; j < edge.size(); j++) {
               u = edge[j].u, v = edge[j].v, w = edge[j].w;
               if (dis[u] == INF) continue;
               // Vô cùng cộng trừ với hằng số vẫn là vô cùng
-              // Do đó cạnh xuất phát từ đỉnh có độ dài đường đi ngắn nhất là INF không thể xảy ra thao tác nới lỏng
+              // Do đó cạnh xuất phát từ đỉnh có độ dài đường đi ngắn nhất là INF không
+              // thể xảy ra thao tác nới lỏng
               if (dis[v] > dis[u] + w) {
                 dis[v] = dis[u] + w;
                 flag = true;
@@ -191,7 +193,8 @@ Nhưng còn một trường hợp nữa: nếu xuất phát từ đỉnh $S$ mà
               break;
             }
           }
-          // Nếu vòng lặp thứ n vẫn nới lỏng được chứng tỏ từ s có thể đi tới một chu trình âm
+          // Nếu vòng lặp thứ n vẫn nới lỏng được chứng tỏ từ s có thể đi tới một chu
+          // trình âm
           return flag;
         }
         ```
@@ -266,8 +269,9 @@ SPFA cũng có thể dùng để kiểm tra xem đỉnh $s$ có thể đi tới 
                 dis[v] = dis[u] + w;
                 cnt[v] = cnt[u] + 1;  // Ghi lại số cạnh mà đường đi ngắn nhất đã đi qua
                 if (cnt[v] >= n) return false;
-                // Trong trường hợp không đi qua chu trình âm, đường đi ngắn nhất đi qua tối đa n - 1 cạnh
-                // Do đó nếu đi qua nhiều hơn hoặc bằng n cạnh, chắc chắn đã đi qua chu trình âm
+                // Trong trường hợp không đi qua chu trình âm, đường đi ngắn nhất đi qua
+                // tối đa n - 1 cạnh Do đó nếu đi qua nhiều hơn hoặc bằng n cạnh, chắc
+                // chắn đã đi qua chu trình âm
                 if (!vis[v]) q.push(v), vis[v] = 1;
               }
             }
@@ -356,7 +360,7 @@ Có thể dùng heap để tối ưu quá trình này: mỗi khi nới lỏng th
 
 Đặc biệt, có thể sử dụng hàng đợi ưu tiên (`priority_queue`) để duy trì; lúc này không thể thực hiện thao tác Decrease-key, nhưng có thể chèn lại đỉnh đó mỗi khi nới lỏng, và khi pop ra thì kiểm tra xem đỉnh đó đã được xử lý hay chưa, nếu rồi thì bỏ qua. Độ phức tạp là $O(m\log n)$, ưu điểm là cài đặt tương đối đơn giản.
 
-Heap ở đây cũng có thể được cài đặt bằng Cây phân đoạn (Segment Tree), độ phức tạp là $O(m\log n)$; với một số cách cài đặt Segment Tree không đệ quy đặc biệt, hằng số của cách này còn nhỏ hơn cả heap. Hơn nữa Segment Tree hỗ trợ nhiều thao tác hơn, trong một số bài toán đồ thị đặc biệt chỉ có thể dùng Segment Tree để duy trì.
+Heap ở đây cũng có thể được cài đặt bằng Segment Tree, độ phức tạp là $O(m\log n)$; với một số cách cài đặt Segment Tree không đệ quy đặc biệt, hằng số của cách này còn nhỏ hơn cả heap. Hơn nữa Segment Tree hỗ trợ nhiều thao tác hơn, trong một số bài toán đồ thị đặc biệt chỉ có thể dùng Segment Tree để duy trì.
 
 Trong đồ thị thưa, $m = O(n)$, thuật toán Dijkstra tối ưu bằng heap có ưu thế lớn về hiệu năng; còn trong đồ thị dày, $m = O(n^2)$, lúc này dùng cách cài đặt cơ bản sẽ tối ưu hơn.
 
@@ -581,12 +585,12 @@ Như vậy, ta đã chứng minh xong tính đúng đắn của thuật toán Jo
 
 ## So sánh các phương pháp khác nhau
 
-| Thuật toán đường đi ngắn nhất | Floyd | Bellman–Ford | Dijkstra | Johnson |
-| --- | --- | --- | --- | --- |
-| Loại đường đi ngắn nhất | Đường đi ngắn nhất giữa mọi cặp đỉnh | Đường đi ngắn nhất từ một nguồn | Đường đi ngắn nhất từ một nguồn | Đường đi ngắn nhất giữa mọi cặp đỉnh |
-| Áp dụng cho | Mọi đồ thị | Mọi đồ thị | Đồ thị có trọng số không âm | Mọi đồ thị |
-| Có phát hiện được chu trình âm không? | Có | Có | Không | Có |
-| Độ phức tạp thời gian | $O(N^3)$ | $O(NM)$ | $O(M\log M)$ | $O(NM\log M)$ |
+| Thuật toán đường đi ngắn nhất         | Floyd                                | Bellman–Ford                    | Dijkstra                        | Johnson                              |
+| ------------------------------------- | ------------------------------------ | ------------------------------- | ------------------------------- | ------------------------------------ |
+| Loại đường đi ngắn nhất               | Đường đi ngắn nhất giữa mọi cặp đỉnh | Đường đi ngắn nhất từ một nguồn | Đường đi ngắn nhất từ một nguồn | Đường đi ngắn nhất giữa mọi cặp đỉnh |
+| Áp dụng cho                           | Mọi đồ thị                           | Mọi đồ thị                      | Đồ thị có trọng số không âm     | Mọi đồ thị                           |
+| Có phát hiện được chu trình âm không? | Có                                   | Có                              | Không                           | Có                                   |
+| Độ phức tạp thời gian                 | $O(N^3)$                             | $O(NM)$                         | $O(M\log M)$                    | $O(NM\log M)$                        |
 
 Ghi chú: Thuật toán Dijkstra trong bảng khi tính độ phức tạp đều được cài đặt bằng `priority_queue`.
 
@@ -598,8 +602,8 @@ Ví dụ: Floyd thì ghi lại `pre[i][j] = k;`, Bellman–Ford và Dijkstra th�
 
 ## Một số trường hợp đặc biệt
 
--   Đường đi ngắn nhất trên đồ thị có trọng số cạnh chỉ gồm $0$ và $1$: [0-1 BFS](./bfs.md#双端队列-bfs);
--   Bài toán đường đi ngắn nhất cho phép tối đa $k$ lần thay đổi chi phí đường đi, v.v.: [Đường đi ngắn nhất trên đồ thị phân tầng](./node.md#分层图最短路).
+-   Đường đi ngắn nhất trên đồ thị có trọng số cạnh chỉ gồm $0$ và $1$: [0-1 BFS](./bfs.md#bfs-hàng-đợi-hai-đầu-0-1-bfs);
+-   Bài toán đường đi ngắn nhất cho phép tối đa $k$ lần thay đổi chi phí đường đi, v.v.: [Đường đi ngắn nhất trên đồ thị phân tầng](./node.md#đường-đi-ngắn-nhất-trên-đồ-thị-phân-tầng).
 
 ## Tài liệu tham khảo và chú thích
 

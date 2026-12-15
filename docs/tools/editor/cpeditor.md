@@ -38,14 +38,14 @@ Xem tại [Cài đặt | CP Editor](https://cpeditor.org/zh/docs/installation/).
 
 -   Phím tắt
 
-    |                      Lệnh                     |          Thao tác          |
-    | :-------------------------------------------: | :------------------------: |
-    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> |         Biên dịch.         |
-    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> |     Biên dịch và chạy.     |
-    |          <kbd>Ctrl</kbd>+<kbd>R</kbd>         |           Chạy.            |
-    |  <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>  |   Chạy trong terminal.     |
-    |          <kbd>Ctrl</kbd>+<kbd>K</kbd>         |   Dừng tất cả tiến trình.  |
-    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> |       Định dạng code.      |
+    |                      Lệnh                     |         Thao tác        |
+    | :-------------------------------------------: | :---------------------: |
+    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> |        Biên dịch.       |
+    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> |    Biên dịch và chạy.   |
+    |          <kbd>Ctrl</kbd>+<kbd>R</kbd>         |          Chạy.          |
+    |  <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd>  |   Chạy trong terminal.  |
+    |          <kbd>Ctrl</kbd>+<kbd>K</kbd>         | Dừng tất cả tiến trình. |
+    | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> |     Định dạng code.     |
 
     Chi tiết có thể xem tại [Tài liệu chính thức](https://cpeditor.org/zh/docs/preferences/key-bindings/).
 

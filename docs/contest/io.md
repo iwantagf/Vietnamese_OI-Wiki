@@ -39,15 +39,15 @@ std::cin.tie(nullptr);
     std::cin.tie(nullptr);
     std::cout << "Please input your name: "
               << std::flush;  // Hoặc: std::endl;
-                              // Vì mỗi lần gọi std::endl đều sẽ flush bộ đệm xuất, còn \n
-                              // thì không.
+                              // Vì mỗi lần gọi std::endl đều sẽ flush bộ đệm xuất,
+                              // còn \n thì không.
     // Nếu bỏ std::flush, thông báo nhắc sẽ không hiển thị trước khi nhập tên
     std::cin >> name;
     ```
 
 ## I/O theo phong cách C
 
-`scanf` và `printf` vẫn còn dư địa để cải thiện hiệu năng, các phương pháp cải thiện đều dựa trên việc chuyển đổi giữa số nguyên và chuỗi ký tự.
+`scanf` và `printf` vẫn còn dư địa để cải thiện hiệu năng, các phương pháp cải thiện đều dựa trên việc chuyển đổi giữa số nguyên và string.
 
 ???+ note "Lưu ý"
     Các tối ưu hóa đọc và xuất được giới thiệu trong trang này đều nhắm vào dữ liệu kiểu số nguyên. Việc tối ưu hóa đọc và xuất số thực dấu phẩy động rất phức tạp; về tối ưu hóa đọc có thể tham khảo [thuật toán Bellerophon](https://dl.acm.org/doi/10.1145/93542.93557), về tối ưu hóa xuất có thể tham khảo [thuật toán Ryū](https://dl.acm.org/doi/10.1145/3192366.3192369).
@@ -55,7 +55,7 @@ std::cin.tie(nullptr);
 ### Thiết kế cài đặt
 
 ???+ note "Lưu ý"
-    Các phương pháp tối ưu hiện tại tập trung vào việc tăng tốc I/O, còn trong quá trình chuyển đổi dữ liệu đều dùng phương pháp ngây thơ, chưa tận dụng hết đặc tính phần cứng. Ngày nay phần lớn CPU kiến trúc x86 đều hỗ trợ tập lệnh AVX2, có thể tận dụng SIMD để tăng tốc chuyển đổi giữa số nguyên và chuỗi ký tự. Các hàm thư viện chuẩn chưa sử dụng tối ưu hóa SIMD, chẳng hạn [cài đặt](https://github.com/gcc-mirror/gcc/blob/releases/gcc-14.3.0/libstdc%2B%2B-v3/include/bits/charconv.h#L81) của libstdc++ chuyển đổi hai chữ số liên tiếp mỗi lần và tra bảng để đổi thành ký tự, do đó tối ưu hóa quá trình chuyển đổi dữ liệu cũng có thể mang lại lợi ích. Tuy nhiên trong phạm vi thi đấu, các phương pháp tối ưu được đề cập trong bài viết này đã đủ đáp ứng phần lớn các tình huống.
+    Các phương pháp tối ưu hiện tại tập trung vào việc tăng tốc I/O, còn trong quá trình chuyển đổi dữ liệu đều dùng phương pháp naive, chưa tận dụng hết đặc tính phần cứng. Ngày nay phần lớn CPU kiến trúc x86 đều hỗ trợ tập lệnh AVX2, có thể tận dụng SIMD để tăng tốc chuyển đổi giữa số nguyên và string. Các hàm thư viện chuẩn chưa sử dụng tối ưu hóa SIMD, chẳng hạn [cài đặt](https://github.com/gcc-mirror/gcc/blob/releases/gcc-14.3.0/libstdc%2B%2B-v3/include/bits/charconv.h#L81) của libstdc++ chuyển đổi hai chữ số liên tiếp mỗi lần và tra bảng để đổi thành ký tự, do đó tối ưu hóa quá trình chuyển đổi dữ liệu cũng có thể mang lại lợi ích. Tuy nhiên trong phạm vi thi đấu, các phương pháp tối ưu được đề cập trong bài viết này đã đủ đáp ứng phần lớn các tình huống.
 
 #### Tối ưu hóa đọc
 
@@ -67,7 +67,7 @@ Trong quá trình đọc phần chữ số, cần kiểm tra xem ký tự đọc
 
 #### Tối ưu hóa xuất
 
-Khi xuất cần chuyển đổi số nguyên thành chuỗi ký tự, thông thường áp dụng thuật toán ngây thơ, tức là tính trực tiếp từng chữ số của số nguyên từ hàng thấp đến hàng cao, chuyển thành ký tự rồi in theo thứ tự ngược lại.
+Khi xuất cần chuyển đổi số nguyên thành string, thông thường áp dụng thuật toán naive, tức là tính trực tiếp từng chữ số của số nguyên từ hàng thấp đến hàng cao, chuyển thành ký tự rồi in theo thứ tự ngược lại.
 
 ### Chi tiết cài đặt
 

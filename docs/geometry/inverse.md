@@ -154,8 +154,9 @@ Sau khi tìm được các tiếp tuyến chung, ta nghịch đảo ngược l�
       Point point(double a) { return Point(c.x + cos(a) * r, c.y + sin(a) * r); }
     };
     
-    // Tiếp tuyến chung của hai đường tròn; trả về số lượng tiếp tuyến, -1 nghĩa là vô số tiếp tuyến
-    // a[i] và b[i] lần lượt là tiếp điểm của tiếp tuyến thứ i trên đường tròn A và đường tròn B
+    // Tiếp tuyến chung của hai đường tròn; trả về số lượng tiếp tuyến, -1 nghĩa là
+    // vô số tiếp tuyến a[i] và b[i] lần lượt là tiếp điểm của tiếp tuyến thứ i trên
+    // đường tròn A và đường tròn B
     int getTangents(Circle A, Circle B, Point* a, Point* b) {
       int cnt = 0;
       if (A.r < B.r) {
@@ -200,7 +201,8 @@ Sau khi tìm được các tiếp tuyến chung, ta nghịch đảo ngược l�
       return cnt;
     }
     
-    // Điểm O nằm ngoài đường tròn A, tìm đường tròn nghịch đảo B của A, R là bán kính nghịch đảo
+    // Điểm O nằm ngoài đường tròn A, tìm đường tròn nghịch đảo B của A, R là bán
+    // kính nghịch đảo
     Circle Inversion_C2C(Point O, double R, Circle A) {
       double OA = Length(A.c - O);
       double RB = 0.5 * ((1 / (OA - A.r)) - (1 / (OA + A.r))) * R * R;
@@ -210,7 +212,8 @@ Sau khi tìm được các tiếp tuyến chung, ta nghịch đảo ngược l�
       return Circle(Point(Bx, By), RB);
     }
     
-    // Nghịch đảo đường thẳng thành đường tròn B đi qua điểm O, R là bán kính nghịch đảo
+    // Nghịch đảo đường thẳng thành đường tròn B đi qua điểm O, R là bán kính nghịch
+    // đảo
     Circle Inversion_L2C(Point O, double R, Point A, Vector v) {
       Point P = GetLineProjection(O, A, A + v);
       double d = Length(O - P);
